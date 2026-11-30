@@ -1,0 +1,63 @@
+{
+"id": "ux-onboarding",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Onboarding goals", "gist": "Effective onboarding shows just enough, is quick, and is pleasant, scaled to what the app needs.", "weight": "major", "pages": [613, 614]},
+  {"name": "Rule of three onboarding", "gist": "Apple-style first screen with three features, a sentence or two each, and one obvious dismiss button.", "weight": "major", "pages": [614, 615]},
+  {"name": "Demonstrative onboarding", "gist": "Show, don't tell: drop users into the app with demo content and guides they open at their own pace.", "weight": "minor", "pages": [616, 617]},
+  {"name": "Interactive walkthrough onboarding", "gist": "Show and tell: a short guided pass over the real UI with a skip option and a tutorial project to revisit.", "weight": "minor", "pages": [617, 618]},
+  {"name": "Robust onboarding layout", "gist": "Even a simple onboarding screen must survive rotation, landscape launch, maximum Dynamic Type and scrolling.", "weight": "minor", "pages": [618, 619]},
+  {"name": "Skippable and repeatable onboarding", "gist": "Always offer a skip control and a way back in, for example from settings.", "weight": "major", "pages": [619, 620]},
+  {"name": "Tracking onboarding completion", "gist": "Persist a Bool flag so only fresh installs see onboarding, then pick the root UI from it.", "weight": "major", "pages": [620, 622]},
+  {"name": "Background loading of onboarding assets", "gist": "Never block onboarding on downloads; fetch media in the background or move it to a self-paced place.", "weight": "minor", "pages": [622, 623]},
+  {"name": "Skipping onboarding on reinstall", "gist": "Sync the viewed flag through iCloud so another device or reinstall can skip onboarding.", "weight": "minor", "pages": [623, 624]},
+  {"name": "Legal text in onboarding", "gist": "If terms must appear, show them small, in secondary color, near the bottom, but reachable.", "weight": "minor", "pages": [624]},
+  {"name": "Deferred login", "gist": "Let people use the app, or part of it, before forcing sign-up or sign-in.", "weight": "minor", "pages": [625]}
+],
+"apis": [
+  {"name": "UserDefaults", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Store a Bool key such as hasViewedOnboarding; read it at launch, set it when onboarding ends.", "pages": [620, 621]},
+  {"name": "@AppStorage", "framework": "SwiftUI", "kind": "other", "weight": "major", "note": "Property wrapper backed by user defaults; drives the onboarding-or-content branch in the App struct.", "pages": [622]},
+  {"name": "NSUbiquitousKeyValueStore", "framework": "Foundation", "kind": "class", "weight": "minor", "note": "Syncing counterpart of UserDefaults for the viewed flag across devices; may not have synced by launch.", "pages": [623]},
+  {"name": "UIWindow", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "In the scene delegate, set rootViewController to the main or onboarding controller, then makeKeyAndVisible.", "pages": [621, 622]}
+],
+"mentions": ["WindowGroup", "CloudKit", "on-demand resources", "Dynamic Type", "Translate", "Craft Docs", "Things 3"],
+"rules": [
+  {"rule": "Show only the app's value or critical information, then get out of the way; no terms modals, sign-up demands or feature carousels.", "kind": "do", "pages": [613]},
+  {"rule": "Keep onboarding very fast; no loading indicator should sit for more than a few seconds, and show nothing besides the key information.", "kind": "do", "pages": [613]},
+  {"rule": "For the rule-of-three style, show three value adds (one or two sentences each) and one clear dismiss button at the bottom; more than three dilutes them.", "kind": "do", "pages": [614, 615]},
+  {"rule": "If the app serves many use cases or varied audiences, let users straight into demo documents and guides they can open when they want.", "kind": "if-then", "pages": [616, 617]},
+  {"rule": "If using an interactive walkthrough, keep it abbreviated, informative and skippable, and keep a how-to project available for later.", "kind": "if-then", "pages": [617, 618]},
+  {"rule": "Test the onboarding screen in rotation, in landscape launch and at the maximum Dynamic Type size.", "kind": "test", "pages": [618]},
+  {"rule": "Make the onboarding view scroll and respond to accessibility settings and different view sizes.", "kind": "do", "pages": [619]},
+  {"rule": "Always provide a skip button, however the onboarding is built; forced onboarding hurts reviews like an early ratings prompt does.", "kind": "do", "pages": [619]},
+  {"rule": "Make onboarding easy to reopen later, for example from a settings or help screen, such as an action that recreates a demo project.", "kind": "do", "pages": [619, 620]},
+  {"rule": "Show onboarding only on fresh installs, tracked with a persisted Bool in UserDefaults.", "kind": "do", "pages": [620, 621]},
+  {"rule": "In UIKit, choose between MainViewController and OnboardingViewController as window root in the scene delegate; in SwiftUI, branch on @AppStorage in the App struct.", "kind": "if-then", "pages": [621, 622]},
+  {"rule": "Do not make users wait for onboarding media downloads; prefetch in the background (on-demand resources or own networking) or move media to settings.", "kind": "dont", "pages": [622, 623]},
+  {"rule": "If the app uses CloudKit, also set the viewed flag in NSUbiquitousKeyValueStore so reinstalls and second devices can skip onboarding.", "kind": "if-then", "pages": [623]},
+  {"rule": "Treat the synced flag as best effort: it may not have arrived at launch, so onboarding must stay skippable.", "kind": "fact", "pages": [623, 624]},
+  {"rule": "If legal text is unavoidable, show it unobtrusively in secondary color near the bottom while keeping it accessible.", "kind": "if-then", "pages": [624]},
+  {"rule": "Avoid gating the app behind sign-up or login; let users try it or part of it first.", "kind": "dont", "pages": [625]}
+],
+"code_patterns": [
+  {"shows": "Store type with a static defaults key, a read-only didViewOnboarding Bool and a markOnboardingViewed method writing to UserDefaults.", "framework": "other", "pages": [620, 621]},
+  {"shows": "Scene delegate willConnectTo creating the UIWindow and choosing MainViewController or OnboardingViewController from the stored flag.", "framework": "uikit", "pages": [621, 622]},
+  {"shows": "SwiftUI App struct whose WindowGroup shows ContentView or OnboardingView based on an @AppStorage flag in a store passed via environmentObject.", "framework": "swiftui", "pages": [622]},
+  {"shows": "One-line write of the viewed flag to NSUbiquitousKeyValueStore.default.", "framework": "other", "pages": [623]}
+],
+"references": [
+  {"to": "ux-on-demand-resources", "why": "Apple's framework for fetching assets in the background, announced for later in the book", "pages": [623]}
+],
+"synonyms": [
+  {"term": "onboarding", "also": ["first-run experience", "welcome screen", "walkthrough", "first launch"]},
+  {"term": "rule of three", "also": ["What's New screen"]},
+  {"term": "deferred login", "also": ["guest mode", "login wall"]}
+],
+"version_sensitive": [
+  {"claim": "Apple's stock apps, shown with the iOS Translate What's New screen, almost always use the rule-of-three layout with a bottom Continue button.", "ios": null, "why": "Apple's own onboarding screens and app features change between releases.", "risk": "low", "pages": [614, 615]},
+  {"claim": "Things 3 offers Settings, then Help, then Create Tutorial Project to rebuild its demo project.", "ios": null, "why": "Third-party app menus and paths may have changed.", "risk": "low", "pages": [620]},
+  {"claim": "SwiftUI sample injects the store with @StateObject and environmentObject.", "ios": null, "why": "ObservableObject-based injection may have newer alternatives.", "risk": "low", "pages": [622]},
+  {"claim": "NSUbiquitousKeyValueStore is used for the viewed flag and may not have synced by the time the app launches.", "ios": null, "why": "iCloud key-value sync timing and behavior may have changed.", "risk": "low", "pages": [623]}
+]
+}

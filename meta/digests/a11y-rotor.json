@@ -1,0 +1,71 @@
+{
+"id": "a11y-rotor",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Rotor Control", "gist": "VoiceOver dial (two-finger twist) that limits swipe navigation to one category, such as headings.", "weight": "major", "pages": [50, 52]},
+  {"name": "Custom rotors in UIKit", "gist": "Assign rotor objects to a view; each has a name or system type and a closure returning the next item for the swipe direction.", "weight": "major", "pages": [53, 56]},
+  {"name": "Custom rotors in SwiftUI", "gist": "Expose rotors with the accessibilityRotor modifier and AccessibilityRotorEntry, matching entries to views by identity.", "weight": "major", "pages": [59, 61]},
+  {"name": "Namespaced rotor entries", "gist": "Without a List or ForEach, tag target views with an id and namespace and pair them with a rotor defined elsewhere.", "weight": "major", "pages": [61, 65]},
+  {"name": "Text range rotors", "gist": "Rotors that jump to ranges inside text: UIKit returns a text view and range, SwiftUI takes an array of string ranges.", "weight": "major", "pages": [57, 67]},
+  {"name": "System rotors and accessibility traits", "gist": "Built-in rotors such as Headings only list elements with the matching trait, so custom header-like views need it.", "weight": "major", "pages": [52, 53]},
+  {"name": "System rotor types", "gist": "SystemRotorType names system rotors; a custom rotor with a system type can add one missing by default, such as images.", "weight": "minor", "pages": [68, 70]},
+  {"name": "Dead rotors", "gist": "A rotor that never appears usually returns elements that are not accessibility items or lack navigational traits.", "weight": "minor", "pages": [73, 74]}
+],
+"apis": [
+  {"name": "accessibilityCustomRotors", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set on a view or NSObject; its rotors are active while that element is focused.", "pages": [53, 68]},
+  {"name": "UIAccessibilityCustomRotor", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with a name or systemType and a search closure returning the next result.", "pages": [53, 55]},
+  {"name": "UIAccessibilityCustomRotorItemResult", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Return with targetElement and targetRange; return nil from the closure when nothing is left.", "pages": [53, 71]},
+  {"name": "UIAccessibilityCustomRotorSearchPredicate", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Closure argument with the current item and direction; not an NSPredicate.", "pages": [53, 72]},
+  {"name": "searchDirection", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Switch over .next and .previous, plus @unknown default, to pick the item to focus.", "pages": [55, 72]},
+  {"name": "SystemRotorType", "framework": "UIKit", "kind": "enum", "weight": "minor", "note": "Pass a case such as .image to the systemType initializer instead of a name.", "pages": [68, 70]},
+  {"name": "isAccessibilityItem", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Must be true on returned elements or the rotor fails to show.", "pages": [73]},
+  {"name": "NSAttributedString.Key", "framework": "Foundation", "kind": "struct", "weight": "minor", "note": "Extend with a static custom key to tag text ranges such as version headers.", "pages": [72, 73]},
+  {"name": "accessibilityRotor", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Define a rotor from entries with entryLabel, a ViewBuilder of entries, or textRanges of Range<String.Index>.", "pages": [59, 67]},
+  {"name": "AccessibilityRotorEntry", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Entry from a label and id, optionally with a namespace and a trailing closure.", "pages": [61, 75]},
+  {"name": "accessibilityRotorEntry", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Mark a view as a rotor target by id and namespace; pair with .id.", "pages": [62, 64]},
+  {"name": "accessibilityElement", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Use accessibilityElement(children: .combine) to give a view the container trait rotors need.", "pages": [74]},
+  {"name": "ScrollViewReader", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "Call scrollTo from the entry closure to reveal an offscreen target.", "pages": [74, 75]}
+],
+"mentions": ["UITextRange", "NSPredicate", "currentItem", "targetElement", "targetRange", "UITextPostition", "enumerateAttribute", "@Namespace", "List", "ForEach", "accessibilityTraits"],
+"rules": [
+  {"rule": "If the screen has categories users would navigate by and no system rotor covers them, supply a custom rotor.", "kind": "if-then", "pages": [52]},
+  {"rule": "Give custom header-like elements the right accessibility trait so the system rotors can find them.", "kind": "do", "pages": [52, 53]},
+  {"rule": "Return nil from the rotor closure when no further item exists; that signals the start or end.", "kind": "do", "pages": [71]},
+  {"rule": "Shape rotors like sighted users scan the UI, for example one rotor per row or one that steps row to row.", "kind": "do", "pages": [56]},
+  {"rule": "Up and down swipes move within the active rotor's category; left and right swipes still traverse the hierarchy.", "kind": "fact", "pages": [55]},
+  {"rule": "If you can restructure the view so targets are plain objects, prefer that over text-range rotors.", "kind": "if-then", "pages": [58]},
+  {"rule": "In SwiftUI, match entries to views by id, identifiable data or namespace.", "kind": "do", "pages": [59]},
+  {"rule": "If the model has a flag like isFavorited, pass the filtered array to accessibilityRotor(_:entries:entryLabel:).", "kind": "if-then", "pages": [59, 60]},
+  {"rule": "If the content is a List or ForEach with stable ids, build the rotor from AccessibilityRotorEntry values with those ids.", "kind": "if-then", "pages": [60, 61]},
+  {"rule": "If views lack an identity-bearing container, add .id and accessibilityRotorEntry(id:in:) to each target and share one @Namespace.", "kind": "if-then", "pages": [62, 64]},
+  {"rule": "For text in SwiftUI, hand accessibilityRotor an array of Range<String.Index>, for instance from regex matches.", "kind": "do", "pages": [65, 67]},
+  {"rule": "Assign rotors on the view that owns the content; they are active only while it is focused.", "kind": "do", "pages": [68]},
+  {"rule": "Check SystemRotorType for types your UI does not expose by default, such as images, and create them yourself.", "kind": "do", "pages": [68, 70]},
+  {"rule": "Read the last focused item from the predicate's currentItem.targetElement and its searchDirection to choose the next item.", "kind": "do", "pages": [71, 72]},
+  {"rule": "Locate text for rotors via a custom NSAttributedString.Key instead of matching raw text.", "kind": "do", "pages": [72, 73]},
+  {"rule": "If a custom rotor does not show up, confirm isAccessibilityItem is true and the traits are navigational.", "kind": "if-then", "pages": [73, 74]},
+  {"rule": "Do not return static text as a rotor target; .staticText is not navigational.", "kind": "dont", "pages": [73, 74]},
+  {"rule": "If a SwiftUI view is not picked up by a rotor, apply accessibilityElement(children: .combine) for the container trait.", "kind": "if-then", "pages": [74]},
+  {"rule": "If targets may be offscreen in a ScrollViewReader, call scrollTo in the AccessibilityRotorEntry trailing closure.", "kind": "if-then", "pages": [74, 75]}
+],
+"code_patterns": [
+  {"shows": "UIKit rotor per color row: finds the focused square in a stack view, steps the index by direction, returns nil past the ends.", "framework": "uikit", "pages": [55, 56]},
+  {"shows": "UIKit text rotor returning a UITextView with a text range for each release heading.", "framework": "uikit", "pages": [57, 58]},
+  {"shows": "Custom NSAttributedString.Key applied to text and found with enumerateAttribute.", "framework": "uikit", "pages": [72, 73]},
+  {"shows": "SwiftUI rotor on a List from a filtered array, with entryLabel; and the ViewBuilder equivalent with AccessibilityRotorEntry.", "framework": "swiftui", "pages": [59, 61]},
+  {"shows": "SwiftUI Color Rows rotor: .id and accessibilityRotorEntry(id:in:) per HStack with a shared @Namespace.", "framework": "swiftui", "pages": [63, 64]},
+  {"shows": "SwiftUI TextEditor rotor over regex-found phone number ranges via textRanges.", "framework": "swiftui", "pages": [66, 67]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Rotor Control", "also": ["rotor", "VoiceOver rotor", "custom rotor"]},
+  {"term": "search predicate", "also": ["previous rotor item"]},
+  {"term": "Headings rotor", "also": ["header trait", "SystemRotorType.heading"]}
+],
+"version_sensitive": [
+  {"claim": "The entryLabel key path of accessibilityRotor only has an effect on macOS.", "ios": null, "why": "Platform support for the label may have been extended.", "risk": "medium", "pages": [60]},
+  {"claim": "No Images rotor is provided by default; a custom rotor with the .image system type adds one.", "ios": null, "why": "The default rotor set may have changed.", "risk": "medium", "pages": [69, 70]},
+  {"claim": "List and LazyVStack carry the container trait; other SwiftUI views need accessibilityElement(children: .combine).", "ios": null, "why": "SwiftUI accessibility behavior may have changed.", "risk": "medium", "pages": [74]}
+]
+}

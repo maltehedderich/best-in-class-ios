@@ -1,0 +1,72 @@
+{
+"id": "ux-undo",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "System undo and redo entry points", "gist": "Shake alert, three-finger swipe, keyboard shortcuts, edit menu and text controls all use UndoManager.", "weight": "major", "pages": [813, 817]},
+  {"name": "UndoManager stack model", "gist": "Registered actions sit on an undo stack; undoing pops one and pushes its inverse onto the redo stack.", "weight": "major", "pages": [817, 820]},
+  {"name": "UndoManager notifications", "gist": "Eight notifications report undo, redo and group events; the object is the manager.", "weight": "minor", "pages": [821, 822]},
+  {"name": "Undo grouping and Undo All", "gist": "A manual undo group lets one undo reverse a batch of actions.", "weight": "major", "pages": [822, 823]},
+  {"name": "Naming undo and redo actions", "gist": "Action names put the verb and item into the shake alert and edit menu.", "weight": "minor", "pages": [823, 824]},
+  {"name": "Showing the result of undo and redo", "gist": "Highlight or scroll to whatever an undo or redo changed.", "weight": "minor", "pages": [825, 826]},
+  {"name": "Enabling the shake alert", "gist": "The shake alert needs a responder that can become first responder; SwiftUI needs a UIKit wrapper.", "weight": "minor", "pages": [826]},
+  {"name": "Choosing what is undoable", "gist": "Operations of the screen's primary task share one stack; stale entries must be checked.", "weight": "minor", "pages": [827]},
+  {"name": "Undo and redo buttons", "gist": "Optional buttons with system symbols in a bar, enabled from canUndo and canRedo.", "weight": "minor", "pages": [827, 829]},
+  {"name": "Disabling system editing gestures", "gist": "A responder can opt out of the three-finger gestures, with future side effects.", "weight": "minor", "pages": [829, 830]}
+],
+"apis": [
+  {"name": "UndoManager", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Single source of truth for undo and redo; every system entry point uses it.", "pages": [817, 829]},
+  {"name": "undoManager", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Each UIViewController already has one.", "pages": [820]},
+  {"name": "registerUndo", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Register the inverse action, via closure (preferred) or target-action.", "pages": [818, 820]},
+  {"name": "beginUndoGrouping", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Opens a manual undo group; balance with endUndoGrouping.", "pages": [822]},
+  {"name": "endUndoGrouping", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Closes the group; omitting it throws NSInternalInconsistencyException.", "pages": [822, 823]},
+  {"name": "groupsByEvent", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "True by default, giving standard grouping.", "pages": [822, 823]},
+  {"name": "setActionName", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Call before registerUndo to label the alert, such as Undo Add Pizza.", "pages": [823, 824]},
+  {"name": "redoMenuTitle", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Changes edit menu titles for an action.", "pages": [824]},
+  {"name": "canUndo", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Drives the undo button's enabled state.", "pages": [829]},
+  {"name": "canRedo", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Drives the redo button's enabled state.", "pages": [829]},
+  {"name": "canBecomeFirstResponder", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Return true so the shake shows the undo alert.", "pages": [826]},
+  {"name": "editingInteractionConfiguration", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Return .none to disable the three-finger gestures.", "pages": [829]},
+  {"name": "NSUndoManagerCheckpoint", "framework": "Foundation", "kind": "notification", "weight": "minor", "note": "One of eight undo notifications; spell it Notification.Name.NSUndoManagerCheckpoint in Swift.", "pages": [821, 822]}
+],
+"mentions": ["TextField", "TextEditor", "UITextField", "UITextView", "CoreText", "PencilKit", "NSUndoManagerDidOpenUndoGroup", "NSUndoManagerWillCloseUndoGroup", "NSUndoManagerDidCloseUndoGroup", "NSUndoManagerWillUndoChange", "NSUndoManagerDidUndoChange", "NSUndoManagerWillRedoChange", "NSUndoManagerDidRedoChange"],
+"rules": [
+  {"rule": "Support undo and redo in every shipped version of the app.", "kind": "do", "pages": [831]},
+  {"rule": "Register undo through UndoManager so shake, swipe, shortcuts and edit menu work without manual shortcuts.", "kind": "do", "pages": [813, 816]},
+  {"rule": "If the screen uses standard text controls, add nothing for text undo; custom CoreText-based views need their own handling.", "kind": "if-then", "pages": [817]},
+  {"rule": "Register the inverse in each mutating function: add registers a remove, remove registers an add.", "kind": "do", "pages": [819, 820]},
+  {"rule": "Prefer the closure form of registerUndo over the target-action selector.", "kind": "do", "pages": [818]},
+  {"rule": "Keep the UndoManager on the data store in SwiftUI; use the view controller's undoManager in UIKit.", "kind": "do", "pages": [819, 820]},
+  {"rule": "Balance beginUndoGrouping with endUndoGrouping, or the system throws NSInternalInconsistencyException.", "kind": "fact", "pages": [822]},
+  {"rule": "For Undo All, end the group, set groupsByEvent to true, call undo, then begin a new group.", "kind": "if-then", "pages": [822, 823]},
+  {"rule": "Call setActionName with the verb and item before registerUndo so alerts read Undo Add Pizza, not Undo.", "kind": "do", "pages": [823, 824]},
+  {"rule": "Visibly call out the interface change an undo or redo caused.", "kind": "do", "pages": [825]},
+  {"rule": "For the shake alert, make canBecomeFirstResponder return true; SwiftUI needs a representable wrapper. The alert cannot be shown by hand.", "kind": "if-then", "pages": [826]},
+  {"rule": "Make operations tied to the screen's primary task undoable, mixing operation kinds in one manager.", "kind": "do", "pages": [827]},
+  {"rule": "Before running an undo or redo, check the target still exists, since sync or other changes may have removed it.", "kind": "if-then", "pages": [827]},
+  {"rule": "Add undo and redo buttons when actions are high impact or the app edits content; Apple says only when necessary.", "kind": "if-then", "pages": [827, 828]},
+  {"rule": "Use the SF Symbols undo and redo symbols, placed in a navigation bar or toolbar.", "kind": "do", "pages": [828]},
+  {"rule": "Bind button enabled state to canUndo and canRedo, not the data model, so no enabled button does nothing.", "kind": "do", "pages": [828, 829]},
+  {"rule": "Avoid overriding system undo gestures unless the interaction demands it; the override also drops future editing gestures.", "kind": "dont", "pages": [829, 830]},
+  {"rule": "Test by adding several items, then undoing and redoing with each gesture and button.", "kind": "test", "pages": [819, 822]}
+],
+"code_patterns": [
+  {"shows": "Add and remove each register the other as the undo closure; SwiftUI store holds the manager, UIKit controller uses its own.", "framework": "both", "pages": [818, 820]},
+  {"shows": "Undo All: begin grouping at start, then end group, set groupsByEvent, undo and regroup.", "framework": "both", "pages": [822, 823]},
+  {"shows": "Highlighting a re-added row after redo with State and listRowBackground, reset after a delay.", "framework": "swiftui", "pages": [825, 826]},
+  {"shows": "Overrides of canBecomeFirstResponder and editingInteractionConfiguration.", "framework": "uikit", "pages": [826, 829]}
+],
+"references": [],
+"synonyms": [
+  {"term": "shake to undo", "also": ["undo shake", "undo alert"]},
+  {"term": "UndoManager", "also": ["undo stack", "redo stack"]}
+],
+"version_sensitive": [
+  {"claim": "Shake alert, three-finger swipe banner and edit menu appear as pictured.", "ios": null, "why": "System alert, banner and menu look may have changed.", "risk": "medium", "pages": [814, 816]},
+  {"claim": "Redo shortcut is given as Command-R and undo as Command-Z.", "ios": null, "why": "Printed shortcut needs checking.", "risk": "low", "pages": [816]},
+  {"claim": "The undo and redo APIs show their age; closure-based registerUndo is preferred.", "ios": null, "why": "Newer undo APIs may exist.", "risk": "medium", "pages": [818, 831]},
+  {"claim": "SwiftUI needs a view controller representable for the shake alert, which cannot be triggered manually.", "ios": null, "why": "SwiftUI may have gained support.", "risk": "medium", "pages": [826]},
+  {"claim": "Undo and redo buttons go in a navigation bar or toolbar with arrow.uturn.backward symbols.", "ios": null, "why": "iOS 26 redesigned bars; symbols may differ.", "risk": "high", "pages": [827, 828]},
+  {"claim": "Returning .none from editingInteractionConfiguration disables all system three-finger gestures.", "ios": null, "why": "Gesture set may have grown.", "risk": "medium", "pages": [829, 830]}
+]
+}

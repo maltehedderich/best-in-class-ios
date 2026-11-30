@@ -1,0 +1,63 @@
+{
+"id": "tech-safari",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Safari view controller", "gist": "System in-app Safari browser, presented with a URL, that users recognize and trust.", "weight": "major", "pages": [1276, 1278]},
+  {"name": "Safari view controller in SwiftUI", "gist": "No SwiftUI-native browsing view exists, so wrap SFSafariViewController in a representable.", "weight": "major", "pages": [1276, 1280]},
+  {"name": "Modal presentation only", "gist": "The controller carries its own navigation controller, so pushing it gives two stacked bars.", "weight": "major", "pages": [1280, 1282]},
+  {"name": "Safari view configuration and tinting", "gist": "Configuration sets reader mode and bar collapsing; preferred tint colors adjust the bars.", "weight": "major", "pages": [1282, 1285]},
+  {"name": "Preloading web content", "gist": "Prewarm connections to slow known sites and keep the token to cancel later.", "weight": "minor", "pages": [1285]},
+  {"name": "Safari view delegate", "gist": "Delegate callbacks report finish and initial load; SwiftUI gets them via a coordinator.", "weight": "minor", "pages": [1286, 1287]},
+  {"name": "URL entry fields", "gist": "Input feeding the Safari view should use URL content type, URL keyboard and a submit action.", "weight": "minor", "pages": [1287, 1289]},
+  {"name": "Avoiding custom browsers", "gist": "Copying Safari is discouraged and mostly serves tracking; use WKWebView for one-off page interactions.", "weight": "minor", "pages": [1289, 1290]}
+],
+"apis": [
+  {"name": "SFSafariViewController", "framework": "SafariServices", "kind": "class", "weight": "major", "note": "Create with a valid URL and present modally; app cannot see interactions inside it.", "pages": [1276, 1280]},
+  {"name": "SFSafariViewController.Configuration", "framework": "SafariServices", "kind": "class", "weight": "major", "note": "Pass at creation: entersReaderIfAvailable for reader mode, barCollapsingEnabled for bar collapse.", "pages": [1282, 1283]},
+  {"name": "preferredBarTintColor", "framework": "SafariServices", "kind": "property", "weight": "minor", "note": "Also preferredControlTintColor; the system may override both tints.", "pages": [1282, 1283]},
+  {"name": "prewarmConnections", "framework": "SafariServices", "kind": "method", "weight": "minor", "note": "Takes URLs, returns a token; hold the token strongly to keep the prewarm.", "pages": [1285]},
+  {"name": "SFSafariViewControllerDelegate", "framework": "SafariServices", "kind": "protocol", "weight": "minor", "note": "Assign to delegate for finish and initial-load callbacks and share sheet tweaks.", "pages": [1286, 1287]},
+  {"name": "UIViewControllerRepresentable", "framework": "SwiftUI", "kind": "protocol", "weight": "major", "note": "Wraps the Safari view for SwiftUI; add a coordinator for the delegate.", "pages": [1278, 1287]},
+  {"name": "fullScreenCover", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Present the wrapper by item binding, with ignoresSafeArea on the wrapper.", "pages": [1280]},
+  {"name": "primaryAction", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Pass a UIAction so the keyboard's default button loads the URL.", "pages": [1288]},
+  {"name": "WKWebView", "framework": "WebKit", "kind": "class", "weight": "minor", "note": "For one-off interactions needing full web access in a page.", "pages": [1290]}
+],
+"mentions": ["ASWebAuthenticationSession", "WebKit", "UIActivity", "NavigationLink"],
+"rules": [
+  {"rule": "Use SFSafariViewController for in-app web content instead of building a custom web view or browser.", "kind": "do", "pages": [1276, 1291]},
+  {"rule": "Present the Safari view modally, never via pushViewController or NavigationLink, since it has its own navigation controller.", "kind": "dont", "pages": [1280, 1282]},
+  {"rule": "Wrap SFSafariViewController in UIViewControllerRepresentable for SwiftUI, passing at least the URL.", "kind": "do", "pages": [1276, 1279]},
+  {"rule": "Get AutoFill, history and website data from the Safari view instead of rebuilding them.", "kind": "fact", "pages": [1278]},
+  {"rule": "Choose legible tint colors, keep system defaults unless matching branding, and expect preferred tints to be overridable.", "kind": "do", "pages": [1282, 1284]},
+  {"rule": "If a known site loads slowly (several seconds), prewarm it and retain the token; a timeout can still occur.", "kind": "if-then", "pages": [1285]},
+  {"rule": "Set the delegate to observe load and finish events; in SwiftUI use a Coordinator conforming to the delegate protocol.", "kind": "do", "pages": [1286, 1287]},
+  {"rule": "For URL entry, set textContentType and keyboardType to URL, add a placeholder, set autocapitalizationType to none, and load on the default key.", "kind": "do", "pages": [1287, 1289]},
+  {"rule": "Skip custom browsers unless tracking is the goal; Apple discourages replicating Safari.", "kind": "dont", "pages": [1289, 1290]},
+  {"rule": "If a page needs one-off interactions with full web access, use WKWebView.", "kind": "if-then", "pages": [1290]},
+  {"rule": "Never hide or background the Safari view to capture browsing events; risk is rejection or losing the developer account.", "kind": "dont", "pages": [1290]},
+  {"rule": "Check that presenting the Safari view shows one navigation bar, not two.", "kind": "test", "pages": [1280, 1281]}
+],
+"code_patterns": [
+  {"shows": "UIKit text field whose primaryAction builds a URL and presents SFSafariViewController.", "framework": "uikit", "pages": [1276, 1277]},
+  {"shows": "SwiftUI wrapper creating SFSafariViewController, presented from a URL TextField via fullScreenCover.", "framework": "swiftui", "pages": [1278, 1280]},
+  {"shows": "Anti-pattern: pushing the Safari view (pushViewController, NavigationLink) causes a double bar.", "framework": "both", "pages": [1281]},
+  {"shows": "Wrapper taking Configuration and tints, with an observable options model building the Configuration.", "framework": "swiftui", "pages": [1282, 1284]},
+  {"shows": "Prewarming a URL list and storing the returned token.", "framework": "other", "pages": [1285]},
+  {"shows": "Delegate callbacks via UIKit extension, and via a SwiftUI Coordinator from makeCoordinator.", "framework": "both", "pages": [1286, 1287]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Safari view controller", "also": ["SFSafariViewController", "SafariServices", "in-app browser"]},
+  {"term": "custom browser", "also": ["web view", "WKWebView"]}
+],
+"version_sensitive": [
+  {"claim": "Safari Services and SFSafariViewController arrived with iOS 9.", "ios": "iOS 9", "why": "Historical availability claim.", "risk": "low", "pages": [1276]},
+  {"claim": "No SwiftUI-first browsing view exists, so the UIKit controller must be wrapped.", "ios": null, "why": "SwiftUI may have gained a native web view.", "risk": "medium", "pages": [1276]},
+  {"claim": "Safari view bars show Done, address, AA and reload (plus back, forward, share on iPad) and can collapse on scroll.", "ios": null, "why": "Bar chrome may have changed in the iOS 26 redesign.", "risk": "high", "pages": [1278, 1283]},
+  {"claim": "The Safari view sits in a navigation controller by default, so a push shows a double bar.", "ios": null, "why": "System bar behavior may differ in iOS 26.", "risk": "medium", "pages": [1280, 1281]},
+  {"claim": "Bar and control tints use preferred properties, which the system may override.", "ios": null, "why": "Tinting may behave differently with new materials.", "risk": "medium", "pages": [1282, 1283]},
+  {"claim": "The HIG Web Browsing section discourages replicating Safari in an app.", "ios": null, "why": "HIG wording may have been revised.", "risk": "low", "pages": [1289, 1290]},
+  {"claim": "Hiding the Safari view to track browsing violates App Store review guidelines, risking rejection or account loss.", "ios": null, "why": "Review rules and enforcement may have changed.", "risk": "medium", "pages": [1290]}
+]
+}

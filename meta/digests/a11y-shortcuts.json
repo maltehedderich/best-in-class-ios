@@ -1,0 +1,35 @@
+{
+"id": "a11y-shortcuts",
+"shape": "workflow",
+"frameworks": [],
+"concepts": [
+  {"name": "Accessibility Shortcut", "gist": "A Settings choice that maps a triple press of the side or home button to a menu of accessibility features to toggle.", "weight": "major", "pages": [379, 380]},
+  {"name": "Control Center accessibility controls", "gist": "Accessibility Shortcuts and Text Size controls added to Control Center for one-tap access to the same toggles.", "weight": "major", "pages": [380, 382]},
+  {"name": "Screen Curtain", "gist": "A VoiceOver feature that blacks out the display so testing relies on audio only.", "weight": "major", "pages": [382]},
+  {"name": "Siri Shortcuts for accessibility", "gist": "Gallery shortcuts that toggle accessibility features by tap or voice, plus custom shortcuts bundling several settings.", "weight": "major", "pages": [383]}
+],
+"apis": [],
+"mentions": ["Background Sounds", "Switch Control", "Voice Control", "Guided Access", "Increase Contrast"],
+"rules": [
+  {"rule": "Toggle assistive technologies with system shortcuts rather than feature flags, hard-coded paths or Settings trips, and test constantly.", "kind": "do", "pages": [378]},
+  {"rule": "Pick the features to toggle under Settings > Accessibility > Accessibility Shortcut, then triple-press the side button to open the menu.", "kind": "do", "pages": [379]},
+  {"rule": "If the device has a home button, triple-press it instead of the sleep/wake button to open the Accessibility Shortcuts menu.", "kind": "if-then", "pages": [379]},
+  {"rule": "Add the Accessibility Shortcuts and Text Size controls under Settings > Control Center; long-press the icon in Control Center to see options.", "kind": "do", "pages": [380, 381]},
+  {"rule": "Test VoiceOver flows with Screen Curtain on, so no visual cues are available.", "kind": "test", "pages": [382]},
+  {"rule": "While VoiceOver runs, three-finger triple tap anywhere to toggle Screen Curtain.", "kind": "fact", "pages": [382]},
+  {"rule": "Run the Toggle shortcuts from the Shortcuts Gallery (Accessibility) or by voice, such as 'toggle increase contrast'.", "kind": "do", "pages": [383]},
+  {"rule": "If a test flow needs several settings at once, build one Shortcut combining them, for example large Dynamic Type with bold text.", "kind": "if-then", "pages": [383]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Accessibility Shortcut", "also": ["triple-click side button", "triple-click home button", "accessibility triple click"]},
+  {"term": "Screen Curtain", "also": ["VoiceOver blackout", "blank screen VoiceOver"]},
+  {"term": "Text Size control", "also": ["Dynamic Type button", "Control Center text size"]}
+],
+"version_sensitive": [
+  {"claim": "Siri Shortcuts Gallery offers Toggle shortcuts for accessibility features, runnable by Hey Siri.", "ios": null, "why": "Siri and Shortcuts changed; App Intents and Gallery content may differ.", "risk": "high", "pages": [383]},
+  {"claim": "Settings > Accessibility > Accessibility Shortcut lists the features for triple-click; triple-click side or home button opens them.", "ios": null, "why": "Settings paths, feature list and device buttons may have changed.", "risk": "medium", "pages": [379, 380]},
+  {"claim": "Control Center settings offer Accessibility Shortcuts and Text Size controls, opened by long press.", "ios": null, "why": "Control Center was reworked with customizable controls; names and layout may differ.", "risk": "medium", "pages": [380, 382]}
+]
+}

@@ -1,0 +1,45 @@
+{
+"id": "design-feedback",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Feedback and reinforcement", "gist": "Design cues that confirm, inform, allow reversal or add physical response so users feel confident about their actions.", "weight": "major", "pages": [505, 520]},
+  {"name": "User confidence", "gist": "Users stay engaged when they trust that expected results happened, started tasks finished and mistakes can be undone.", "weight": "major", "pages": [506, 510]},
+  {"name": "Four types of feedback", "gist": "Confirmational, informational, reversible and tactile; one cue can fit several, but thinking per type helps decide when to use it.", "weight": "major", "pages": [510, 511]},
+  {"name": "Confirmational feedback", "gist": "Shows that an intended action was carried out, making the app predictable; for example button highlight states and a banner after a drag between lists.", "weight": "major", "pages": [511, 513]},
+  {"name": "Informational feedback", "gist": "Conveys status or context without blocking anything, such as Mail's toolbar status text and system connection banners.", "weight": "major", "pages": [513, 514]},
+  {"name": "Reversible feedback and undo", "gist": "Tells users they can undo or redo a recent action, via coaching, an alert, persistent buttons or recovery flows.", "weight": "major", "pages": [515, 517]},
+  {"name": "Tactile feedback and haptics", "gist": "Binds the user's action to the device with haptics or sound, as Apple Pay does on success.", "weight": "major", "pages": [517, 518]},
+  {"name": "Overabundance of feedback", "gist": "Most interactions need no feedback; excess banners, alerts and haptics annoy and block users.", "weight": "major", "pages": [518, 518]}
+],
+"apis": [],
+"mentions": ["haptics", "Apple Pencil", "Apple Pay", "Mail", "Pro Create"],
+"rules": [
+  {"rule": "Build confidence by showing that the expected result happened, that a started task finished, and that a mistake can be undone.", "kind": "do", "pages": [506, 510]},
+  {"rule": "Give every tappable control a visible response, such as a highlighted state that reverts when the finger lifts.", "kind": "do", "pages": [511, 512]},
+  {"rule": "If users may doubt whether an action with a high-impact result completed, confirm what happened (for example a banner after a drag between lists).", "kind": "if-then", "pages": [512, 513]},
+  {"rule": "After a high-impact action such as delete or unfollow, consider a transient message with an immediate undo, if it suits the app.", "kind": "if-then", "pages": [505, 506]},
+  {"rule": "Put status such as last fetch time, new items or errors in a quiet text label, as Mail does in its toolbar.", "kind": "do", "pages": [513, 514]},
+  {"rule": "Keep informational feedback out of the way: no extra steps to reach it and no blocking of interface operations.", "kind": "dont", "pages": [514]},
+  {"rule": "Support the system undo and redo (shake and gestures); many users do not know they exist.", "kind": "do", "pages": [515]},
+  {"rule": "If users may want to reverse an action, tell them how: a coaching overlay, an alert about shake to undo, or persistent undo and redo buttons.", "kind": "if-then", "pages": [515, 517]},
+  {"rule": "If the app is used with Apple Pencil, show undo and redo buttons all the time, as the system tool picker does.", "kind": "if-then", "pages": [517]},
+  {"rule": "Offer a way back after deletion, such as an archive, recently deleted items or a grace period before permanent removal.", "kind": "do", "pages": [517]},
+  {"rule": "Use haptics, and possibly sound, to reinforce an action; system pickers already play haptics when their value changes, so look for other interactions a small bump would improve.", "kind": "do", "pages": [517, 518]},
+  {"rule": "Do not add feedback to every interaction, such as success banners for trivial input like entering a name; most need none.", "kind": "dont", "pages": [518]},
+  {"rule": "Do not spam alerts, block interaction while reinforcing, or add haptics to every control.", "kind": "dont", "pages": [518]},
+  {"rule": "Ask, as the user, which actions need reinforcing, which they would want to undo, and which state info is useful without intruding.", "kind": "do", "pages": [518]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "feedback", "also": ["reinforcement", "user feedback cues"]},
+  {"term": "undo", "also": ["shake to undo", "redo", "reversible actions", "recently deleted", "grace period"]},
+  {"term": "haptics", "also": ["tactile feedback", "haptic feedback"]}
+],
+"version_sensitive": [
+  {"claim": "Mail shows status text (last fetch, checking for mail) inside its bottom toolbar between the filter and compose buttons.", "ios": null, "why": "Toolbar layout and appearance were redesigned by Liquid Glass in iOS 26.", "risk": "high", "pages": [509, 514]},
+  {"claim": "The system Silent Mode banner appears at the top of the screen right after flipping the mute switch, and a similar banner appears when AirPods connect.", "ios": null, "why": "System banner design and placement may have changed in iOS 26.", "risk": "medium", "pages": [508, 513]},
+  {"claim": "The system Apple Pencil tool picker is a floating bar with always-visible undo and redo buttons.", "ios": null, "why": "Tool picker layout and appearance may have changed in newer iOS versions.", "risk": "medium", "pages": [517]}
+]
+}

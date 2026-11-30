@@ -1,0 +1,48 @@
+{
+"id": "design-modality",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Modality on iOS", "gist": "Presenting content over other content to focus attention on one task the user must act on, then leave.", "weight": "major", "pages": [492, 494]},
+  {"name": "When modality makes sense", "gist": "A short checklist: focused task, different enough from the current context, and (universal apps) not enough room to inline.", "weight": "major", "pages": [498, 500]},
+  {"name": "Focus versus context", "gist": "Modality buys focus by hiding the screen underneath, so the user loses its context; weigh the two for each presentation.", "weight": "major", "pages": [500, 501]},
+  {"name": "System modals", "gist": "Built-in modal controls (alerts, share sheet, action sheet, activity views) used for here-and-now tasks.", "weight": "major", "pages": [495, 498]},
+  {"name": "Exit control for modals", "gist": "Every modal needs a visible way out; full-screen presentations do not supply one.", "weight": "minor", "pages": [501]},
+  {"name": "Modals on iPadOS versus iOS", "gist": "Larger iPad screens and the sidebar make inline content or inline editing preferable to the iPhone modal.", "weight": "minor", "pages": [501, 502]},
+  {"name": "Modal presentation styles", "gist": "Sheet-like styles (automatic, page, form), fullscreen and popover differ in coverage and dismissal.", "weight": "minor", "pages": [502, 503]},
+  {"name": "Half-height sheets", "gist": "A sheet presented halfway keeps the content visible while offering editing controls; a compromise to inlining.", "weight": "minor", "pages": [503, 504]}
+],
+"apis": [
+  {"name": "Form Sheets", "framework": "iOS", "kind": "other", "weight": "minor", "note": "Sheet style with rounded edges that never covers the whole view; no close button is required.", "pages": [502]},
+  {"name": "Fullscreen", "framework": "iOS", "kind": "other", "weight": "minor", "note": "Covers the whole view; add an explicit close button.", "pages": [502]},
+  {"name": "Popover", "framework": "iOS", "kind": "other", "weight": "minor", "note": "Small modal, the tool tip of iOS; used mostly on iPadOS.", "pages": [502]}
+],
+"mentions": ["Calendar", "Reminders", "Shortcuts", "Notes", "activity views", "App Store overlays", "sidebar"],
+"rules": [
+  {"rule": "Use modality only for a focused task that needs the user's attention and has a clear start and end; dismiss it when the task ends.", "kind": "do", "pages": [492, 500]},
+  {"rule": "Make a modal view self-sufficient: include everything the user needs to finish the task.", "kind": "do", "pages": [493, 494]},
+  {"rule": "If the covered content matters to the task (such as existing events), show it inside the modal or avoid modality.", "kind": "if-then", "pages": [494]},
+  {"rule": "If the task is focused and different enough from the current context, modality fits.", "kind": "if-then", "pages": [498, 499]},
+  {"rule": "In a universal app, check whether the iPad screen has room to inline the content; if it does, do not use a modal.", "kind": "if-then", "pages": [499]},
+  {"rule": "Reserve alerts for matters needing action now: no connectivity, critical errors, high-value confirmations, permission requests.", "kind": "do", "pages": [495, 496]},
+  {"rule": "Use an action sheet to confirm a high-impact action related to a task the user just started.", "kind": "do", "pages": [497, 498]},
+  {"rule": "Weigh focus against lost context for every modal, and decide where and why to present it.", "kind": "do", "pages": [500, 501]},
+  {"rule": "If a presentation provides no exit by default, add an explicit exit control.", "kind": "if-then", "pages": [501]},
+  {"rule": "On iPadOS, prefer inline content over modals, especially where a sidebar can hold it; fall back to the modal at compact sizes.", "kind": "if-then", "pages": [501, 502]},
+  {"rule": "Edit names and other text inline when possible instead of in a modal.", "kind": "do", "pages": [502]},
+  {"rule": "If controls cannot go inline in a list, show them in a half-height sheet so the data stays visible.", "kind": "if-then", "pages": [503, 504]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "modal", "also": ["modal view", "modally presented view", "modal presentation"]},
+  {"term": "share sheet", "also": ["activity view"]},
+  {"term": "half-height sheet", "also": ["half sheet", "partial sheet", "bottom sheet"]}
+],
+"version_sensitive": [
+  {"claim": "Recent iOS sheets are rounded, padded at the top and can be slid to dismiss; form and page sheets do not cover the whole view.", "ios": null, "why": "Sheet appearance and dismissal are system chrome that iOS 26 redesigned.", "risk": "high", "pages": [502]},
+  {"claim": "Notes shows a half-height Format sheet through sheet presentation APIs, leaving the note visible.", "ios": null, "why": "Partial sheets and their materials changed with Liquid Glass.", "risk": "high", "pages": [503]},
+  {"claim": "Action sheets present at the bottom of the view.", "ios": null, "why": "Alert and action sheet presentation may differ in iOS 26.", "risk": "medium", "pages": [497]},
+  {"claim": "Since iOS 14 the iPadOS sidebar let Apple apps inline former modals; Calendar replaced a pre-iOS 14 popover with a sidebar.", "ios": "iOS 14", "why": "Sidebar and navigation chrome on iPadOS changed in iOS 26.", "risk": "medium", "pages": [501, 502]}
+]
+}

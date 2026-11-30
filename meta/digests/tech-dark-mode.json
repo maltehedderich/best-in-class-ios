@@ -1,0 +1,66 @@
+{
+"id": "tech-dark-mode",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Dark Mode", "gist": "System preference for a darker interface, manual or scheduled; apps follow it.", "weight": "major", "pages": [1102, 1104]},
+  {"name": "Detecting the interface style", "gist": "Read and observe the style via UIKit traits or the SwiftUI color scheme.", "weight": "major", "pages": [1104, 1106]},
+  {"name": "Semantic colors", "gist": "System colors named by purpose that adapt to the style automatically.", "weight": "major", "pages": [1107]},
+  {"name": "Custom colors for Dark Mode", "gist": "Per-appearance asset catalog values, or colors computed from the style in code.", "weight": "major", "pages": [1107, 1109]},
+  {"name": "Materials and vibrancy", "gist": "Blur materials suit Dark Mode and add depth; vibrancy keeps text legible.", "weight": "major", "pages": [1109, 1112]},
+  {"name": "Elevation", "gist": "iOS shifts colors by modal elevation so stacked surfaces stay distinct.", "weight": "minor", "pages": [1113, 1114]},
+  {"name": "Dark Mode images", "gist": "Per-appearance images in an asset catalog swap automatically.", "weight": "minor", "pages": [1114]}
+],
+"apis": [
+  {"name": "UIUserInterfaceStyle", "framework": "UIKit", "kind": "enum", "weight": "major", "note": "Whether Dark Mode is on; compare with .light and .dark.", "pages": [1104]},
+  {"name": "UITraitCollection", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Holds userInterfaceStyle; also queryable for elevation.", "pages": [1104, 1113]},
+  {"name": "traitCollectionDidChange", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to learn of style changes.", "pages": [1104, 1105]},
+  {"name": "colorScheme", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Environment value matching the UIKit style; read, do not set.", "pages": [1105, 1106]},
+  {"name": "preferredColorScheme", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Forces a scheme, propagating up the view tree.", "pages": [1106]},
+  {"name": "dynamicProvider", "framework": "UIKit", "kind": "method", "weight": "major", "note": "UIColor.init(dynamicProvider:) vends a color per trait collection.", "pages": [1108, 1109]},
+  {"name": "asset catalogs", "framework": "Xcode", "kind": "tool", "weight": "major", "note": "Hold Any Appearance and Dark values for colors and images.", "pages": [1107, 1114]},
+  {"name": "UIVisualEffectView", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Hosts blur or vibrancy; add vibrant content to contentView.", "pages": [1110, 1111]},
+  {"name": "UIVibrancyEffect", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Built from a blur effect and style; keeps labels legible.", "pages": [1110, 1112]}
+],
+"mentions": ["UIBlurEffect", "Siri"],
+"rules": [
+  {"rule": "Use the system Dark Mode APIs, not an in-app theme toggle.", "kind": "do", "pages": [1103]},
+  {"rule": "In UIKit, read traitCollection.userInterfaceStyle and override traitCollectionDidChange to refresh style-dependent UI.", "kind": "do", "pages": [1104, 1105]},
+  {"rule": "In SwiftUI, read @Environment(\\.colorScheme); assigning it affects only that view and its children.", "kind": "do", "pages": [1105, 1106]},
+  {"rule": "If the scheme must be forced in SwiftUI, use preferredColorScheme(_:).", "kind": "if-then", "pages": [1106]},
+  {"rule": "If colorSchemeContrast is .increased, adjust colors for readability.", "kind": "if-then", "pages": [1106]},
+  {"rule": "Check Dark Mode with the Device Settings preview button, the UIKit Environment Overrides button, or Control Center.", "kind": "test", "pages": [1106]},
+  {"rule": "Prefer system semantic colors; system-prefixed ones, even systemRed, adapt to the style.", "kind": "do", "pages": [1107]},
+  {"rule": "On custom controls, pick semantic colors by purpose; system controls adapt by themselves, custom ones do not.", "kind": "do", "pages": [1107]},
+  {"rule": "Set Any Appearance (light mode) and Dark values for brand colors in an asset catalog.", "kind": "do", "pages": [1107, 1108]},
+  {"rule": "For code-defined colors, use a UIColor dynamic provider, or branch on colorScheme in SwiftUI.", "kind": "do", "pages": [1108, 1109]},
+  {"rule": "Keep contrast at 4.5:1 or higher; aim for 7:1 on custom colors, especially small text.", "kind": "fact", "pages": [1109]},
+  {"rule": "Use system materials for blurred surfaces such as modal bottom sheets.", "kind": "do", "pages": [1109, 1110]},
+  {"rule": "Put text over materials or images in a UIVisualEffectView contentView with a UIVibrancyEffect; in SwiftUI use .secondary.", "kind": "do", "pages": [1110, 1112]},
+  {"rule": "If the style alternates when the app leaves the foreground, treat it as snapshot rendering, not a user change.", "kind": "if-then", "pages": [1113]},
+  {"rule": "Provide dark variants of bright images in the asset catalog; no code needed.", "kind": "do", "pages": [1114]}
+],
+"code_patterns": [
+  {"shows": "UIKit label refreshed in traitCollectionDidChange; SwiftUI view branching on colorScheme.", "framework": "both", "pages": [1104, 1106]},
+  {"shows": "Dynamic UIColor per style, and SwiftUI color chosen from colorScheme.", "framework": "both", "pages": [1108, 1109]},
+  {"shows": "Vibrancy label over an image, with the SwiftUI .secondary twin.", "framework": "both", "pages": [1110, 1112]}
+],
+"references": [
+  {"to": "design-color", "why": "Semantic colors, covered in the Design book's Colors chapter.", "pages": [1104]}
+],
+"synonyms": [
+  {"term": "Dark Mode", "also": ["user interface style", "color scheme"]}
+],
+"version_sensitive": [
+  {"claim": "Dark Mode arrived natively with iOS 13.", "ios": "iOS 13", "why": "Version baseline.", "risk": "low", "pages": [1103]},
+  {"claim": "Style changes are observed by overriding traitCollectionDidChange.", "ios": null, "why": "UIKit trait observation may have been replaced.", "risk": "medium", "pages": [1104, 1105]},
+  {"claim": "Previews offer a Device Settings button and UIKit an Environment Overrides button.", "ios": null, "why": "Xcode control names may have changed.", "risk": "medium", "pages": [1106]},
+  {"claim": "On a device, Dark Mode toggles via Control Center or by asking Siri.", "ios": null, "why": "Siri and Control Center behavior may have changed.", "risk": "high", "pages": [1106]},
+  {"claim": "System materials work with Dark Mode; bottom sheets with materials follow the Maps pattern.", "ios": null, "why": "Materials, blur and sheets changed with Liquid Glass.", "risk": "high", "pages": [1109, 1110]},
+  {"claim": "Vibrancy styles adapt to alpha except .label; SwiftUI .secondary yields vibrancy.", "ios": null, "why": "Vibrancy may differ under Liquid Glass.", "risk": "medium", "pages": [1111, 1112]},
+  {"claim": "Contrast should be 4.5:1 at least, and 7:1 for custom foreground and background colors.", "ios": null, "why": "Numeric guidance may differ now.", "risk": "low", "pages": [1109]},
+  {"claim": "Asset catalog color sets have Any Appearance and Dark swatches.", "ios": null, "why": "Xcode asset catalog UI may have changed.", "risk": "low", "pages": [1108]},
+  {"claim": "iOS toggles the color scheme in the background to snapshot apps for multitasking.", "ios": null, "why": "Snapshot behavior may have changed.", "risk": "medium", "pages": [1113]},
+  {"claim": "Elevation cannot be set by the app but can be queried in UITraitCollection.", "ios": null, "why": "Book hedges with 'as far as I can tell'.", "risk": "medium", "pages": [1113]}
+]
+}

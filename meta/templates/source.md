@@ -4,7 +4,7 @@ id: book-slug                  # chapter id from raw/toc.yaml; equals the filena
 title: ""                      # chapter title as printed
 book: a11y                     # intro | a11y | design | ux | tech | journal
 pages: [0, 0]                  # from raw/toc.yaml; boundary pages may be shared with neighbours
-frameworks: []                 # code the chapter shows: swiftui, uikit, both, or [] for none
+frameworks: []                 # UI frameworks the chapter shows code for: [swiftui], [uikit], [swiftui, uikit] or []
 ingested: YYYY-MM-DD
 ---
 
@@ -16,9 +16,10 @@ Raw text: [raw/chapters/book-slug.md](../raw/chapters/book-slug.md) · Digest: [
 <!-- 3–5 sentences, paraphrased: what the chapter teaches, which APIs it centers on, what it assumes. -->
 
 ## Three Key Takeaways
-<!-- The chapter's own takeaways, paraphrased, each with its page.
-     No takeaways section (Journal chapters, epilogues)? Write "The chapter has no takeaways section."
-     and list its 1–3 main points instead. -->
+<!-- The chapter's own takeaways, paraphrased, each with its page, one line each.
+     No takeaways section (Design, Journal, epilogues, introduction)? Start with "The chapter has no takeaways section;"
+     and say where the points come from ("its TL;DR" for Design, else "its main ideas"), then list 1–5 of them
+     as "- point [@book-slug p.0]". Rubric: meta/templates/digest.md. -->
 1. Takeaway. [@book-slug p.0]
 
 ## Section map

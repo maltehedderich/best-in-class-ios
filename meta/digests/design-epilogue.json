@@ -1,0 +1,24 @@
+{
+"id": "design-epilogue",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Iterative design process", "gist": "Design is learned and practiced through repeated small refinements of work and thinking, not through one large revelation.", "weight": "major", "pages": [604, 604]},
+  {"name": "Design versus code skill", "gist": "Being able to write and ship working code does not make the result look good; design is a separate skill that has to be learned.", "weight": "minor", "pages": [603, 604]},
+  {"name": "Non-linear design revision", "gist": "Unlike coding, early design choices often do not survive; the final product can differ completely from the first version.", "weight": "minor", "pages": [604, 604]}
+],
+"apis": [],
+"mentions": ["iOS 7"],
+"rules": [
+  {"rule": "Plan for many design revisions and do not assume the first approach will survive to the final product.", "kind": "do", "pages": [604]},
+  {"rule": "Treat design quality as separate from working code: an app that functions can still look amateur and needs its own design pass.", "kind": "do", "pages": [603, 604]},
+  {"rule": "Improve design in small steps to your work or thought process instead of waiting for one big breakthrough.", "kind": "do", "pages": [604]},
+  {"rule": "Step back from the work after each revision and judge the whole result before deciding on the next change.", "kind": "do", "pages": [604]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "iterative design", "also": ["design iteration", "design revisions", "tiny improvements", "micro improvements"]}
+],
+"version_sensitive": []
+}

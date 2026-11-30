@@ -1,0 +1,59 @@
+{
+"id": "tech-live-photos",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Displaying Live Photos", "gist": "Show a Live Photo in PHLivePhotoView so it plays instead of appearing as a static image.", "weight": "major", "pages": [1150, 1158]},
+  {"name": "Loading Live Photos from the system picker", "gist": "PHPickerViewController and PhotosPicker filter to Live Photos and return one without library access.", "weight": "major", "pages": [1152, 1154]},
+  {"name": "Live Photo resources", "gist": "PHLivePhoto is display-only; the paired video and photo come from PHAssetResource, e.g. for uploads.", "weight": "minor", "pages": [1151, 1161]},
+  {"name": "SwiftUI wrapper for PHLivePhotoView", "gist": "SwiftUI has no Live Photo view, so wrap PHLivePhotoView in a UIViewRepresentable.", "weight": "minor", "pages": [1156, 1158]},
+  {"name": "Live Photo badge", "gist": "Show the system LIVE badge image so users know a press plays the photo.", "weight": "minor", "pages": [1158, 1159]},
+  {"name": "Hint at playback", "gist": "Play a short silent preview when a Live Photo scrolls into view, as Photos does.", "weight": "minor", "pages": [1159, 1160]},
+  {"name": "Live Photos on the web", "gist": "Apple ships LivePhotosKit JS for Live Photos on web pages.", "weight": "minor", "pages": [1161, 1162]}
+],
+"apis": [
+  {"name": "PHLivePhoto", "framework": "Photos", "kind": "class", "weight": "major", "note": "Display-only model of a Live Photo; assign it to a PHLivePhotoView.", "pages": [1151]},
+  {"name": "PHLivePhotoView", "framework": "PhotosUI", "kind": "class", "weight": "major", "note": "Assign livePhoto to show it, like a UIImageView; press and hold plays it.", "pages": [1155]},
+  {"name": "PhotosPicker", "framework": "PhotosUI", "kind": "view", "weight": "major", "note": "SwiftUI picker; pass matching .livePhotos to limit to Live Photos.", "pages": [1152]},
+  {"name": "PHPickerViewController", "framework": "PhotosUI", "kind": "class", "weight": "major", "note": "Preferred UIKit picker; out of process, so no library access needed.", "pages": [1152, 1153]},
+  {"name": "PHAssetResource", "framework": "Photos", "kind": "class", "weight": "major", "note": "assetResources(for:) returns the media behind a PHLivePhoto; read via PHAssetResourceManager.", "pages": [1151, 1152]},
+  {"name": "PHImageManager", "framework": "Photos", "kind": "class", "weight": "minor", "note": "requestLivePhoto(for:) loads a Live Photo from a PHAsset.", "pages": [1154, 1155]},
+  {"name": "PHLivePhotoBadgeOptions", "framework": "Photos", "kind": "other", "weight": "minor", "note": "Options for livePhotoBadgeImage: .overContent, or .liveOff.", "pages": [1159]},
+  {"name": "startPlayback", "framework": "PhotosUI", "kind": "method", "weight": "minor", "note": "startPlayback(with: .hint) previews silently; .full plays everything.", "pages": [1160]},
+  {"name": "LivePhotosKit JS", "framework": "LivePhotosKit JS", "kind": "framework", "weight": "minor", "note": "Apple's JavaScript library for Live Photos on the web.", "pages": [1161]}
+],
+"mentions": ["PHAsset", "UIImagePickerController", "PHPickerConfiguration", "Transferable", "PHLivePhotoViewDelegate", "pairedVideo", "playbackGestureRecognizer"],
+"rules": [
+  {"rule": "Show a Live Photo in PHLivePhotoView, not as a static image, so users get the playback they expect.", "kind": "do", "pages": [1150]},
+  {"rule": "To load a Live Photo, use PhotosPicker or PHPickerViewController, filtered with .livePhotos; no library access is required.", "kind": "do", "pages": [1152, 1153]},
+  {"rule": "In UIKit, check canLoadObject(ofClass: PHLivePhoto.self) before loadObject, then assign the result and dismiss on the main queue.", "kind": "do", "pages": [1153, 1156]},
+  {"rule": "In SwiftUI, load the picked item with loadTransferable(type: PHLivePhoto.self) and handle both outcomes.", "kind": "do", "pages": [1154]},
+  {"rule": "If using UIImagePickerController instead, put both image and Live Photo types in mediaTypes; read editingInfo's livePhoto key.", "kind": "if-then", "pages": [1154]},
+  {"rule": "If you hold a PHAsset, call PHImageManager requestLivePhoto with PHLivePhotoRequestOptions.", "kind": "if-then", "pages": [1154, 1155]},
+  {"rule": "If you need the video and photo of a displayed Live Photo, call PHAssetResource.assetResources(for:) and read them via PHAssetResourceManager.", "kind": "if-then", "pages": [1151, 1161]},
+  {"rule": "Upload every resource if a server must rebuild the Live Photo; otherwise it degrades to a static image.", "kind": "if-then", "pages": [1160, 1161]},
+  {"rule": "In SwiftUI, wrap PHLivePhotoView in a UIViewRepresentable and use a Coordinator as its delegate.", "kind": "do", "pages": [1156, 1157]},
+  {"rule": "Add the badge via PHLivePhotoView.livePhotoBadgeImage(options:); the view does not draw it.", "kind": "do", "pages": [1158, 1159]},
+  {"rule": "To hint playback as a Live Photo scrolls into view, call startPlayback(with: .hint).", "kind": "if-then", "pages": [1159, 1160]}
+],
+"code_patterns": [
+  {"shows": "PhotosPicker limited to Live Photos, and PHPickerViewController with the livePhotos filter.", "framework": "both", "pages": [1152, 1153]},
+  {"shows": "Picker delegate loading a PHLivePhoto through the item provider into a PHLivePhotoView.", "framework": "uikit", "pages": [1153, 1156]},
+  {"shows": "UIViewRepresentable wrapper of PHLivePhotoView with a Coordinator implementing the playback delegate.", "framework": "swiftui", "pages": [1156, 1158]},
+  {"shows": "Reading every PHAssetResource of a Live Photo with requestData.", "framework": "other", "pages": [1160, 1161]}
+],
+"references": [
+  {"to": "tech-drag-and-drop", "why": "item providers in UIKit and Transferable in SwiftUI", "pages": [1153]}
+],
+"synonyms": [
+  {"term": "Live Photo badge", "also": ["LIVE badge"]}
+],
+"version_sensitive": [
+  {"claim": "Loading a Live Photo via a picker is the quick route since iOS 14.", "ios": "iOS 14", "why": "Older methods may be deprecated.", "risk": "low", "pages": [1151, 1152]},
+  {"claim": "PHPickerViewController succeeds UIImagePickerController, which is not officially deprecated.", "ios": null, "why": "Deprecation status may have changed.", "risk": "medium", "pages": [1152]},
+  {"claim": "The UIImagePickerController route uses kUTTypeImage and kUTTypeLivePhoto in mediaTypes.", "ios": null, "why": "kUTType constants are an older API.", "risk": "medium", "pages": [1154]},
+  {"claim": "Photos shows a LIVE badge and hints playback when swiping to a Live Photo.", "ios": null, "why": "Photos app behavior may have changed.", "risk": "medium", "pages": [1158, 1159]},
+  {"claim": "LivePhotosKit JS comes from a CDN script tag (path lpk/1) or the npm package livephotoskit.", "ios": null, "why": "URL, package and version may have changed.", "risk": "medium", "pages": [1161, 1162]},
+  {"claim": "3D Touch and peek and pop are defunct, largely replaced by context menus.", "ios": null, "why": "Platform state as of 2025.", "risk": "low", "pages": [1149]}
+]
+}

@@ -1,0 +1,52 @@
+{
+"id": "ux-haptics",
+"shape": "feature-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Haptic feedback", "gist": "A physical response that makes a digital interaction feel tangible; found by playing with the app, not by mockups.", "weight": "major", "pages": [802, 804]},
+  {"name": "Impact haptics", "gist": "Five force levels (light, medium, heavy, rigid, soft) for snapping, collisions and other physical metaphors.", "weight": "major", "pages": [805, 806]},
+  {"name": "Notification haptics", "gist": "Three patterns (success, warning, error) that reinforce the outcome of a task.", "weight": "major", "pages": [806, 807]},
+  {"name": "Selection haptics", "gist": "One pattern that plays when an element changes its selection, such as a scrolling picker.", "weight": "minor", "pages": [807]},
+  {"name": "Core Haptics", "gist": "Framework for custom patterns, AHAP files and audio sync; aimed at games, rarely needed otherwise.", "weight": "minor", "pages": [807, 808]},
+  {"name": "Haptics on buttons", "gist": "Standard buttons give no haptic by default; add one only for a meaningful outcome.", "weight": "minor", "pages": [808, 809]},
+  {"name": "Haptics wrapper", "gist": "A struct of static helpers that creates, prepares and fires the right feedback generator in one call.", "weight": "minor", "pages": [809, 810]},
+  {"name": "Optional haptics setting", "gist": "A stored boolean preference lets people turn app haptics off.", "weight": "minor", "pages": [810, 811]}
+],
+"apis": [
+  {"name": "UIImpactFeedbackGenerator", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Impact haptics; create with a FeedbackStyle, then call impactOccurred, optionally with an intensity.", "pages": [809]},
+  {"name": "UIImpactFeedbackGenerator.FeedbackStyle", "framework": "UIKit", "kind": "enum", "weight": "minor", "note": "Impact force: light, medium, heavy, rigid, soft.", "pages": [806, 809]},
+  {"name": "UINotificationFeedbackGenerator", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Outcome haptics; call notificationOccurred with a FeedbackType (success, warning, error).", "pages": [810]},
+  {"name": "UISelectionFeedbackGenerator", "framework": "UIKit", "kind": "class", "weight": "major", "note": "The single selection haptic; call selectionChanged.", "pages": [809]},
+  {"name": "CHHapticEngine", "framework": "Core Haptics", "kind": "class", "weight": "minor", "note": "Custom haptics engine; also reaches haptic-capable game controllers.", "pages": [808]},
+  {"name": "AHAP", "framework": "Core Haptics", "kind": "file", "weight": "minor", "note": "JSON file (Apple Haptic Audio Pattern) defining custom haptic patterns.", "pages": [807]}
+],
+"mentions": ["Taptic Engine", "Button", "UIButton"],
+"rules": [
+  {"rule": "Find haptic spots by trying the app during development; haptics are not designed in mockup tools.", "kind": "do", "pages": [804]},
+  {"rule": "Do not add haptics to sliders, switches or pickers; system controls already play them.", "kind": "dont", "pages": [804]},
+  {"rule": "If an element snaps, collides or hits a bound, play an impact haptic and pick the style by the force of the metaphor.", "kind": "if-then", "pages": [805, 806]},
+  {"rule": "If an async task or high-impact flow ends with a known outcome, play the matching notification haptic; warning fits partial success.", "kind": "if-then", "pages": [806, 807]},
+  {"rule": "Play the selection haptic whenever an element changes its selection.", "kind": "do", "pages": [807]},
+  {"rule": "Prefer stock haptics, which people recognize; use Core Haptics only for custom patterns, audio sync or AHAP files.", "kind": "do", "pages": [807, 808]},
+  {"rule": "Do not return early on the iPad idiom before haptic setup; paired game controllers can play them via CHHapticEngine.", "kind": "dont", "pages": [808]},
+  {"rule": "Do not play a haptic on every button tap; add one only when the button yields an outcome, such as placing an order or posting.", "kind": "dont", "pages": [808, 809]},
+  {"rule": "Wrap the generators in one helper so any stock haptic is a single call.", "kind": "do", "pages": [809, 810]},
+  {"rule": "Offer an in-app haptics switch stored as a boolean in user defaults, and check it at the start of each wrapper function.", "kind": "do", "pages": [810, 811]},
+  {"rule": "Keep haptics complementary to interactions so they never overpower them.", "kind": "do", "pages": [812]},
+  {"rule": "Try every stock pattern in the HapticsFig1View playground of the demo project.", "kind": "test", "pages": [807]}
+],
+"code_patterns": [
+  {"shows": "Haptics struct of static helpers for selection, impact (style, optional intensity) and notification feedback, plus an OCR call site.", "framework": "uikit", "pages": [809, 810]},
+  {"shows": "Early-return guard on a stored haptics preference at the top of a wrapper function.", "framework": "uikit", "pages": [810, 811]}
+],
+"references": [],
+"synonyms": [
+  {"term": "haptics", "also": ["haptic feedback", "Taptic Engine", "vibration"]},
+  {"term": "Core Haptics", "also": ["custom haptics", "AHAP", "Apple Haptic Audio Pattern"]}
+],
+"version_sensitive": [
+  {"claim": "The system keyboard gained haptic feedback in iOS 16.", "ios": "iOS 16", "why": "Version-specific system behavior stated in passing.", "risk": "low", "pages": [802]},
+  {"claim": "System sliders, switches and pickers play haptics by default; Button and UIButton do not.", "ios": null, "why": "Default control behavior may have changed.", "risk": "medium", "pages": [804, 809]},
+  {"claim": "Bluetooth game controllers, such as Xbox and PlayStation ones, play haptics through CHHapticEngine.", "ios": null, "why": "Controller support may have changed.", "risk": "low", "pages": [808]}
+]
+}

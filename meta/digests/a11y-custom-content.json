@@ -1,0 +1,54 @@
+{
+"id": "a11y-custom-content",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Customized accessibility content", "gist": "Vends detailed information about an element only when the user asks, instead of loading the label with it.", "weight": "major", "pages": [112, 114]},
+  {"name": "More Content rotor", "gist": "VoiceOver rotor option that steps through an element's custom content, announcing each label and value.", "weight": "minor", "pages": [113, 117]},
+  {"name": "Custom content in UIKit", "gist": "Adopt AXCustomContentProvider on a class and return AXCustomContent label and value pairs.", "weight": "major", "pages": [114, 117]},
+  {"name": "Custom content in SwiftUI", "gist": "Stack accessibilityCustomContent modifiers, each with a key, a value and optionally an importance.", "weight": "major", "pages": [117, 118]},
+  {"name": "Custom content importance", "gist": "High importance makes VoiceOver speak an item with the label even without More Content; use sparingly.", "weight": "major", "pages": [119, 120]},
+  {"name": "Typed custom content keys", "gist": "Extend AccessibilityCustomContentKey so a key reused across views is defined once.", "weight": "minor", "pages": [121, 122]},
+  {"name": "Custom content before iOS 15", "gist": "Reach the UIKit API from SwiftUI by wrapping a UIKit view in UIViewRepresentable.", "weight": "minor", "pages": [122, 123]}
+],
+"apis": [
+  {"name": "AXCustomContentProvider", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Adopt on a class (not a SwiftUI View struct); its one requirement is accessibilityCustomContent.", "pages": [114, 117]},
+  {"name": "AXCustomContent", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Dictionary-like label and value pair; return one per metadata item. Has an importance property.", "pages": [114, 119]},
+  {"name": "accessibilityCustomContent", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Takes key, value, optional importance; repeat it per item. UIKit's protocol property has the same name.", "pages": [114, 118]},
+  {"name": "importance", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set to .high to elevate an item into the spoken description; also a modifier parameter in SwiftUI.", "pages": [119, 120]},
+  {"name": "AccessibilityCustomContentKey", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Extend with static properties for reusable typed keys, then pass the key to the modifier.", "pages": [121, 122]},
+  {"name": "UIViewRepresentable", "framework": "SwiftUI", "kind": "protocol", "weight": "minor", "note": "Wrap a UIKit view that adopts AXCustomContentProvider to use it from SwiftUI.", "pages": [122, 123]}
+],
+"mentions": ["Photos app", "Voice Control", "accessibilityLabel"],
+"rules": [
+  {"rule": "If an element holds dense information that does not fit in its label, expose the extra details as custom content instead of announcing them all up front.", "kind": "if-then", "pages": [112, 113]},
+  {"rule": "Keep the accessibility label short enough for navigation and move secondary metadata into custom content.", "kind": "do", "pages": [115, 116]},
+  {"rule": "In UIKit, adopt AXCustomContentProvider and return one AXCustomContent(label:value:) per metadata pair from accessibilityCustomContent.", "kind": "do", "pages": [116, 117]},
+  {"rule": "In SwiftUI, add one accessibilityCustomContent modifier per item; do not adopt the protocol on a View struct, which cannot conform because it needs a class.", "kind": "do", "pages": [117, 118]},
+  {"rule": "On a complex SwiftUI view, put the custom content modifiers on the container and hide children that repeat the same data with accessibilityHidden(true).", "kind": "if-then", "pages": [118]},
+  {"rule": "Do not mark custom content important when the label is already descriptive, or mark many items; the spoken description grows too long.", "kind": "dont", "pages": [119]},
+  {"rule": "If one item must always be announced, set its importance to .high; it is read after the label even when More Content is not active.", "kind": "if-then", "pages": [119, 120]},
+  {"rule": "In SwiftUI, either omit the label and let .high custom content stand in for it, or combine both; both are spoken by default, so watch for overload.", "kind": "if-then", "pages": [120]},
+  {"rule": "Audit each element: is there useful detail too big for the label, is any of it critical enough to always announce, can omitted data now be exposed? Any yes means adopt the API.", "kind": "do", "pages": [120, 121]},
+  {"rule": "If the same custom content key is used in more than one or two places, define it once as a static property on AccessibilityCustomContentKey.", "kind": "if-then", "pages": [121, 122]},
+  {"rule": "If SwiftUI must support iOS 14, wrap a UIKit view that adopts AXCustomContentProvider in UIViewRepresentable.", "kind": "if-then", "pages": [122, 123]},
+  {"rule": "Check the result in the rotor: choose More Content on the focused element, then swipe up or down to hear each label and value.", "kind": "test", "pages": [113, 117]}
+],
+"code_patterns": [
+  {"shows": "UIImageView subclass conforming to AXCustomContentProvider, mapping a metadata dictionary to AXCustomContent pairs; one key gets importance .high.", "framework": "uikit", "pages": [116, 119]},
+  {"shows": "SwiftUI image with stacked accessibilityCustomContent modifiers, one with importance .high; container variant hides the duplicate HStack.", "framework": "swiftui", "pages": [117, 118]},
+  {"shows": "Static property on AccessibilityCustomContentKey, used in the modifier as .location.", "framework": "swiftui", "pages": [121, 122]},
+  {"shows": "UIViewRepresentable wrapper hosting the UIKit image view inside SwiftUI.", "framework": "swiftui", "pages": [122, 123]}
+],
+"references": [
+  {"to": "a11y-voice-control", "why": "Input labels for Voice Control, named as another way to handle dense elements", "pages": [112]}
+],
+"synonyms": [
+  {"term": "customized accessibility content", "also": ["custom content", "accessibility custom content", "AXCustomContent"]}
+],
+"version_sensitive": [
+  {"claim": "Customized accessibility content was added in iOS 14.", "ios": "iOS 14", "why": "Version claim; the API may have gained features since.", "risk": "low", "pages": [113]},
+  {"claim": "The SwiftUI accessibilityCustomContent modifier arrived in iOS 15; before that SwiftUI needs a UIViewRepresentable wrapper.", "ios": "iOS 15", "why": "Deployment targets have moved on, so the workaround may be moot.", "risk": "low", "pages": [122]},
+  {"claim": "The Photos app announces photo metadata through More Content as the reference example.", "ios": null, "why": "Photos and VoiceOver behavior may have changed in iOS 26.", "risk": "medium", "pages": [113, 114]}
+]
+}

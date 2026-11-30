@@ -1,0 +1,53 @@
+{
+"id": "a11y-switch-control",
+"shape": "feature-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Switch Control", "gist": "Input for limited mobility: switches move focus through accessible elements (auto, manual or step scanning) and open an action menu.", "weight": "major", "pages": [88, 90]},
+  {"name": "Error-tolerant interfaces", "gist": "With Switch Control on, accidental activations are likely, so consequential actions get a confirmation step.", "weight": "major", "pages": [89, 90]},
+  {"name": "Switch Control navigation order", "gist": "Control how Switch Control groups and orders elements when layout differs from top-to-bottom, left-to-right.", "weight": "major", "pages": [91, 94]},
+  {"name": "Marking elements as interactive", "gist": "Tell the accessibility engine an element responds to interaction when it cannot infer that.", "weight": "minor", "pages": [94, 95]},
+  {"name": "Automatic actions on accessibility focus", "gist": "Run low-cost actions when an element gains or loses accessibility focus to save switch users steps.", "weight": "major", "pages": [96, 98]},
+  {"name": "Designing for the navigation medium", "gist": "Switch users respond slower and bystanders can see their screens, so relax timeouts and allow hiding sensitive data.", "weight": "minor", "pages": [98]}
+],
+"apis": [
+  {"name": "UIAccessibility.isSwitchControlRunning", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Check it to apply error-tolerant tweaks such as confirmation steps.", "pages": [90]},
+  {"name": "switchControlStatusDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Observe to react when Switch Control is toggled at runtime, then query the value.", "pages": [90]},
+  {"name": "accessibilityNavigationStyle", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Container setting: .automatic (default), .separate (children individually) or .combined (one entity); Switch Control only.", "pages": [91, 94]},
+  {"name": "accessibilityElements", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Assign subviews in the intended order to fix navigation order.", "pages": [94]},
+  {"name": "accessibilityRespondsToUserInteraction", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true for elements like a label with a gesture recognizer (iOS 13).", "pages": [94, 95]},
+  {"name": "accessibilityElementDidBecomeFocused", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to run a low-cost action, such as showing details, on focus.", "pages": [97]},
+  {"name": "accessibilityElementDidLoseFocus", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to undo the focus action, such as hiding details.", "pages": [97]}
+],
+"mentions": ["VoiceOver", "custom actions", "system actions", "accessibilityTraits", "isAccessibilityElement", "NotificationCenter"],
+"rules": [
+  {"rule": "If UIAccessibility.isSwitchControlRunning is true, make the interface more error tolerant, for example by adding a confirm step.", "kind": "if-then", "pages": [89, 90]},
+  {"rule": "Always confirm destructive actions, doubly so with Switch Control on, since Delete may sit next to Save.", "kind": "do", "pages": [90]},
+  {"rule": "Build strong VoiceOver support first (labels, values, hints, custom and system actions); it carries over to Switch Control.", "kind": "do", "pages": [90, 91]},
+  {"rule": "If the intended element order is not top-to-bottom, left-to-right, set accessibilityNavigationStyle on the container.", "kind": "if-then", "pages": [91, 94]},
+  {"rule": "Use .combined to make a container one navigation stop and .separate to navigate its children individually.", "kind": "if-then", "pages": [91, 92]},
+  {"rule": "Pair .combined with an explicit accessibilityElements order so users pick a section, then step through its items in order.", "kind": "do", "pages": [93, 94]},
+  {"rule": "If an element has interactivity the system cannot see, such as a gesture recognizer on a label, set accessibilityRespondsToUserInteraction to true.", "kind": "if-then", "pages": [94]},
+  {"rule": "accessibilityRespondsToUserInteraction is derived from other properties and is false when the notEnabled trait is set; the button trait with isAccessibilityElement is an alternative.", "kind": "fact", "pages": [94, 95]},
+  {"rule": "Provide custom actions early; the Switch Control menu lists them with gestures and swipe actions.", "kind": "do", "pages": [95]},
+  {"rule": "Auto-perform an action on focus only if it is low cost (no deletion, no new screen) and helpful every time it fires.", "kind": "do", "pages": [96, 98]},
+  {"rule": "If Switch Control is on, use a more relaxed timeout, for example for a two-factor authentication code.", "kind": "if-then", "pages": [98]},
+  {"rule": "Offer a toggle to show or hide sensitive information for Switch Control users.", "kind": "do", "pages": [98]}
+],
+"code_patterns": [
+  {"shows": "Check isSwitchControlRunning and subscribe to the status-change notification with a NotificationCenter publisher.", "framework": "uikit", "pages": [90]},
+  {"shows": "Containers with scattered buttons: .combined navigation style plus accessibilityElements set to subviews for a fixed order.", "framework": "uikit", "pages": [93, 94]},
+  {"shows": "Override the focus gained and lost callbacks to show and hide a detail overlay automatically.", "framework": "uikit", "pages": [96, 97]}
+],
+"references": [
+  {"to": "a11y-actions", "why": "Custom and system actions are named as already known and relied on for Switch Control menus", "pages": [90, 95]},
+  {"to": "a11y-voiceover", "why": "Strong VoiceOver support is the basis for Switch Control support", "pages": [90, 91]}
+],
+"synonyms": [
+  {"term": "Switch Control", "also": ["switch hardware", "switch navigation", "auto scanning", "step scanning"]},
+  {"term": "accessibilityNavigationStyle", "also": ["UIAccessibilityNavigationStyle", "navigation style"]}
+],
+"version_sensitive": [
+  {"claim": "accessibilityRespondsToUserInteraction was added in iOS 13.", "ios": "iOS 13", "why": "Version-tied availability claim to verify", "risk": "low", "pages": [94]}
+]
+}

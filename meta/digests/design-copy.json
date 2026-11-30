@@ -1,0 +1,44 @@
+{
+"id": "design-copy",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Audience-appropriate copy", "gist": "Wording, including error messages, should fit the audience (tech savvy, general or niche) and the app voice.", "weight": "major", "pages": [541, 544]},
+  {"name": "Avoiding developer-speak and raw errors", "gist": "Labels and alerts must not read like code, jargon or exception output.", "weight": "major", "pages": [543, 544]},
+  {"name": "Actionable text", "gist": "Interactive elements are labeled with verbs, or verb-noun pairs when context is unclear.", "weight": "major", "pages": [545]},
+  {"name": "Concise explanations", "gist": "Explanations of technical options are cut to one or two sentences about why to use them.", "weight": "major", "pages": [545, 547]},
+  {"name": "Date formatting", "gist": "Choose relative words or full dates, with or without time, by context.", "weight": "minor", "pages": [547, 548]},
+  {"name": "Currency and number formatting", "gist": "iOS has prebuilt number and currency styles; rounding, symbol and granularity depend on context.", "weight": "minor", "pages": [548, 549]},
+  {"name": "Pluralization", "gist": "Copy must match the item count, with distinct singular and plural wording.", "weight": "minor", "pages": [549, 550]}
+],
+"apis": [],
+"mentions": ["Calendar", "NSIndexOutOfRangeException"],
+"rules": [
+  {"rule": "Write for the specific audience; if it is unknown, assume a general one and be direct, polite and simple.", "kind": "do", "pages": [542, 543]},
+  {"rule": "Do not label UI with programmer phrasing, such as request-style wording for an avatar upload.", "kind": "dont", "pages": [543, 544]},
+  {"rule": "Never surface raw exception text in an alert; show a human message instead.", "kind": "dont", "pages": [544]},
+  {"rule": "Avoid jargon unless the audience is developers, and even then use it sparingly.", "kind": "if-then", "pages": [544]},
+  {"rule": "Start labels of interactive elements with a verb; if context is unclear use verb plus noun, e.g. Delete Message, not Delete.", "kind": "do", "pages": [545]},
+  {"rule": "Assume a first draft of an explanation is too long and cut it, especially when stating consequences of technical actions.", "kind": "do", "pages": [545, 546]},
+  {"rule": "If an option needs explaining, use at most two sentences on why someone would use it.", "kind": "if-then", "pages": [546, 547]},
+  {"rule": "In date pickers, prefer words like Today, Tomorrow and Yesterday over literal dates where they help.", "kind": "do", "pages": [547]},
+  {"rule": "If a date belongs to creating an event, show date and time; over a long span, show weekday and day of month without time.", "kind": "if-then", "pages": [547, 548]},
+  {"rule": "Check date formatting against time zones and ask whether the output is understandable and sufficient.", "kind": "test", "pages": [548]},
+  {"rule": "iOS has ten built-in styles for 12.21: none, decimal, currency (localized), percent, scientific, spell out, ordinal, ISO code, plural, accounting.", "kind": "fact", "pages": [548, 549]},
+  {"rule": "Decide per context whether to round, show the currency symbol and how much granularity to show; a wrong format such as $1.2 versus $1.2k misleads.", "kind": "do", "pages": [549]},
+  {"rule": "Change copy with the item count (one, two, many), e.g. Close This Tab, Close Both Tabs, Close All 3 Tabs.", "kind": "do", "pages": [549, 550]},
+  {"rule": "Never show a plural noun for one unit, as in a countdown that reads One Minutes Remaining.", "kind": "dont", "pages": [550]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-voice", "why": "The app's voice, referred to as discussed earlier, drives who the copy talks to.", "pages": [541, 542]}
+],
+"synonyms": [
+  {"term": "Copy", "also": ["UI text", "interface text", "microcopy", "UX writing"]},
+  {"term": "Actionable text", "also": ["button labels", "verb-noun labels"]},
+  {"term": "Pluralization", "also": ["singular and plural", "plural forms"]}
+],
+"version_sensitive": [
+  {"claim": "iOS formats 12.21 out of the box in ten styles (none, decimal, currency, percent, scientific, spell out, ordinal, ISO code, plural, accounting).", "ios": null, "why": "List of system styles and sample outputs may have changed.", "risk": "low", "pages": [548, 549]}
+]
+}

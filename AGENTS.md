@@ -52,7 +52,7 @@ The PDF has 1,461 pages, and the PDF page index equals the printed page number, 
 
 What to know when you read it:
 
-- Most chapters run intro → "How it Works" → "Tips" → "Three Key Takeaways". Book Two (Design), the Journal, the epilogues and the introduction chapters have no takeaways; Design chapters open with a "The TL;DR" blurb instead.
+- Most chapters run intro → "How it Works" → "Tips" → "Three Key Takeaways". Book Two (Design), the Journal, the epilogues and the introduction chapters have no takeaways; Design chapters end with a "The TL;DR" section instead.
 - Chapters start mid-page. A chapter's heading usually follows the previous chapter's takeaways on the same page (p. 34 ends `a11y-basics` and starts `a11y-voiceover`), so neighbouring chapters share a boundary page. Split chapters at the heading, never at a page break.
 - The PDF outline is wrong in places. Trust `raw/toc.yaml`, not the PDF bookmarks.
 - The book predates iOS 26. Advice on bars, materials, navigation chrome and Siri/App Intents may be stale. Treat anything tied to an iOS version as version-sensitive.
@@ -139,13 +139,18 @@ Wiki pages and source cards cite chapters by id, with a page locator:
 
 ## Source cards
 
-There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. Copy [meta/templates/source.md](meta/templates/source.md).
+There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. The format is [meta/templates/source.md](meta/templates/source.md). `uv run tools/ingest.py prep <id>` writes the skeleton: frontmatter, links, section map and the generated block come from `raw/toc.yaml`, and the agent fills in only `frameworks`, the summary, the takeaways and optional notes.
 
 - The filename and `id` are the chapter id. `pages` and `title` come from `raw/toc.yaml`.
+- `frameworks` is a list: `swiftui`, `uikit`, both, or `[]` when the chapter shows no UI-framework code.
 - The summary is 3–5 sentences: what the chapter teaches, which APIs it centers on, and what it assumes.
-- Paraphrase the chapter's "Three Key Takeaways", each with its page.
+- Paraphrase the chapter's "Three Key Takeaways", each with its page. A chapter without a takeaways section (Design, Journal, epilogues, introduction) says so and lists 1–5 main points instead; for Design chapters they come from the closing "The TL;DR".
 - The section map lists every section in `raw/toc.yaml` with its page, linked to the raw anchor.
 - The card holds no rules or code. Those go in the digest and then in wiki pages.
+
+## Digests
+
+`meta/digests/<chapter-id>.json` is the structured extraction Phase 3 designs the wiki from: shape of the chapter, concepts, APIs taught (and mentioned), rules, code patterns, references to other chapters, synonyms, and version-sensitive claims. Schema: [meta/digests/schema.json](meta/digests/schema.json). Rubric for the agent that writes one: [meta/templates/digest.md](meta/templates/digest.md). `uv run tools/ingest.py check` validates cards and digests: schema, pages inside the chapter, API names that occur in the chapter text, valid chapter ids, no long word-for-word copying, and a size limit that scales with the chapter.
 
 ## Wiki pages
 
@@ -160,10 +165,11 @@ There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. Copy [
 
 ### Ingest a chapter
 
-1. Read `raw/chapters/<chapter-id>.md` and nothing else from the book.
-2. Write `sources/<chapter-id>.md` from the template.
-3. Write `meta/digests/<chapter-id>.json`, valid against `meta/digests/schema.json`.
-4. Append a log entry: `## [YYYY-MM-DD] ingest | <chapter-id>`.
+1. `uv run tools/ingest.py prep <chapter-id>` writes the card skeleton.
+2. Read `raw/chapters/<chapter-id>.md` and nothing else from the book.
+3. Fill in `sources/<chapter-id>.md` and write `meta/digests/<chapter-id>.json`, following [meta/templates/digest.md](meta/templates/digest.md).
+4. `uv run tools/ingest.py check <chapter-id>` must report 0 errors.
+5. Append a log entry: `## [YYYY-MM-DD] ingest | <chapter-id>`. A batch of chapters gets one entry.
 
 ## Log
 
@@ -195,6 +201,7 @@ There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. Copy [
 uv run tools/extract.py        # PDF → raw/chapters, raw/assets
 uv run tools/verify_extract.py check   # coverage, structure, code and indentation checks on raw/chapters; exit 1 on errors
 uv run tools/describe_images.py status # image descriptions: batches, checks, merge into raw/image-alt.yaml (see the module docstring)
+uv run tools/ingest.py status  # source cards and digests: done / invalid / started / missing (also: ids, prep, check, format, stats)
 uv run tools/wiki.py build     # regenerate index.md, backlinks, backlog gaps
 uv run tools/wiki.py lint      # structure and citation rules; exit 1 on errors
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios

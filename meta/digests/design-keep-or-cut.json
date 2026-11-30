@@ -1,0 +1,37 @@
+{
+"id": "design-keep-or-cut",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Keep or cut", "gist": "Deciding which designs and features ship in a release and which are pushed back or dropped.", "weight": "major", "pages": [597, 601]},
+  {"name": "Mission statement filter", "gist": "Judge each design item by whether it helps the app do its core job better; this is the main test for keeping.", "weight": "major", "pages": [598, 598]},
+  {"name": "Security-driven design work", "gist": "Security fixes can need copy, alerts and explanations, so designers help ship them quickly.", "weight": "minor", "pages": [598, 599]},
+  {"name": "Major differentiator", "gist": "A novel hook that sets the app apart; make room for one or two per release.", "weight": "minor", "pages": [599, 599]},
+  {"name": "Designer-developer collaboration", "gist": "Show designs to developers early to learn which parts are hard or easy, and accept their scope calls.", "weight": "major", "pages": [599, 600]},
+  {"name": "Unfinished design", "gist": "A design that is not working should not ship; work on something else until it comes together.", "weight": "minor", "pages": [600, 600]},
+  {"name": "Navigating disagreements", "gist": "Argue keep-or-cut calls by being agreeable and reframing objections as questions.", "weight": "major", "pages": [601, 601]}
+],
+"apis": [],
+"mentions": [],
+"rules": [
+  {"rule": "Define the app's mission statement and measure each candidate design against it before starting work.", "kind": "do", "pages": [598, 598]},
+  {"rule": "If a design item does not support the mission statement, propose cutting or postponing it first.", "kind": "if-then", "pages": [598, 600]},
+  {"rule": "If a design does not clearly support the mission statement, check why and whether it can be changed to fit the app's purpose.", "kind": "if-then", "pages": [600, 600]},
+  {"rule": "If a fix has security implications, such as leaked data or one user seeing another's data, ship it and its design first, without lowering quality.", "kind": "if-then", "pages": [598, 599]},
+  {"rule": "Help with the copy, alerts and explanations that security fixes need; do not treat them as developer-only work.", "kind": "do", "pages": [599, 599]},
+  {"rule": "Limit differentiating features to one or two per release and still do them.", "kind": "fact", "pages": [599, 599]},
+  {"rule": "Do not label every item a differentiator; many are only fun or new and can wait.", "kind": "dont", "pages": [599, 599]},
+  {"rule": "Show a design to a developer early; small tweaks like a corner radius may be hard, and items assumed hard may be easy.", "kind": "do", "pages": [599, 599]},
+  {"rule": "If a developer says an item is out of scope or too hard for this release, cut it for now.", "kind": "if-then", "pages": [600, 600]},
+  {"rule": "If a design is not coming together, do not ship it when avoidable; work on something else until it is ready.", "kind": "if-then", "pages": [600, 600]},
+  {"rule": "Expect keep-or-cut disagreements and enter them agreeably, considering that your own view may be partly wrong.", "kind": "do", "pages": [601, 601]},
+  {"rule": "Phrase objections as questions, for example asking whether moving a toggle would fit the rest of the interface better.", "kind": "do", "pages": [601, 601]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Keep or cut", "also": ["scope cutting", "feature prioritization", "release scoping"]},
+  {"term": "Mission statement", "also": ["app purpose", "core purpose"]}
+],
+"version_sensitive": []
+}

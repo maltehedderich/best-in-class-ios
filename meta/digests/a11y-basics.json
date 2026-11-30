@@ -1,0 +1,55 @@
+{
+"id": "a11y-basics",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Six core UIAccessibility properties", "gist": "Element flag, traits, frame, label, value and hint; standard controls set most already.", "weight": "major", "pages": [22, 24]},
+  {"name": "Custom accessibility elements", "gist": "Group views into one UIAccessibilityElement, or give a non-view drawing its own.", "weight": "major", "pages": [24, 28]},
+  {"name": "Accessibility label", "gist": "Short string naming the element; derived from the title in UIKit controls, mostly automatic in SwiftUI. Custom image views need isAccessibilityElement set too.", "weight": "major", "pages": [28, 31]},
+  {"name": "Accessibility hint", "gist": "Short phrase on what activating the element does; the label says what it is.", "weight": "major", "pages": [30, 32]},
+  {"name": "Accessibility value", "gist": "Current value or content, such as a slider position or text field text; not every element has one.", "weight": "major", "pages": [32, 33]}
+],
+"apis": [
+  {"name": "UIAccessibility", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Informal protocol behind system accessibility.", "pages": [22, 24]},
+  {"name": "isAccessibilityElement", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true so assistive tech sees a view; false by default for image views.", "pages": [23, 31]},
+  {"name": "accessibilityTraits", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Declares the element's role; the icon sample sets .button.", "pages": [23, 31]},
+  {"name": "accessibilityLabel", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set a short, localized name when the default is missing or wrong.", "pages": [24, 30]},
+  {"name": "accessibilityValue", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set the current value, localized, and keep it updated.", "pages": [24, 33]},
+  {"name": "accessibilityHint", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set a short, localized phrase on what activation does.", "pages": [24, 32]},
+  {"name": "UIAccessibilityElement", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with accessibilityContainer, then set label and frame.", "pages": [24, 28]},
+  {"name": "accessibilityFrameInContainerSpace", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Frame of a custom element; sample uses the union of child frames.", "pages": [27]},
+  {"name": "accessibilityElements", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Assign the custom elements array to the container view.", "pages": [27]},
+  {"name": "accessibility", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Takes hidden:, hint:, label: or value:; mirrors UIKit properties.", "pages": [31, 32]}
+],
+"mentions": ["Voice Control", "UIImageView", "UIAccessibilityContainer", "Combine"],
+"rules": [
+  {"rule": "Start with the six core properties: isAccessibilityElement, accessibilityTraits, accessibilityFrame, accessibilityLabel, accessibilityValue, accessibilityHint; localize label, value and hint.", "kind": "do", "pages": [23, 24]},
+  {"rule": "Expect standard controls to be mostly accessible; add code only where VoiceOver output is wrong or absent.", "kind": "fact", "pages": [23]},
+  {"rule": "If VoiceOver reads related views out of order (all captions, then all values), group each caption and value into one UIAccessibilityElement.", "kind": "if-then", "pages": [25, 27]},
+  {"rule": "For a grouped element, set one combined accessibilityLabel and an accessibilityFrameInContainerSpace spanning the children; assign to accessibilityElements.", "kind": "do", "pages": [27]},
+  {"rule": "If an interface piece is not backed by a UIView, such as a custom-drawn icon, expose it through its own UIAccessibilityElement.", "kind": "if-then", "pages": [27, 28]},
+  {"rule": "Set isAccessibilityElement to true and an accessibilityLabel on custom image views; otherwise VoiceOver reads nothing.", "kind": "do", "pages": [29, 30]},
+  {"rule": "Write the label as what the element is and the hint as what happens when it is used.", "kind": "do", "pages": [30, 32]},
+  {"rule": "If an image view acts as a button, set label, hint, isAccessibilityElement, .button traits and isUserInteractionEnabled.", "kind": "if-then", "pages": [31]},
+  {"rule": "If the element has a value (slider position, text content), set accessibilityValue and update it when the data changes.", "kind": "if-then", "pages": [32, 33]},
+  {"rule": "Do not merge hint and value into accessibilityLabel; iOS decides what to speak from the separate properties.", "kind": "dont", "pages": [33]},
+  {"rule": "Run VoiceOver on custom views to confirm what is read.", "kind": "test", "pages": [29, 30]}
+],
+"code_patterns": [
+  {"shows": "Group caption and value labels into UIAccessibilityElements with combined label and union frame; set accessibilityElements.", "framework": "uikit", "pages": [27]},
+  {"shows": "UIImageView subclass made accessible in init with isAccessibilityElement and a label.", "framework": "uikit", "pages": [29, 30]},
+  {"shows": "Play-icon image view as a button with label, hint and traits; SwiftUI twin uses accessibility modifiers.", "framework": "both", "pages": [30, 32]},
+  {"shows": "Text field whose accessibilityValue mirrors its text; SwiftUI twin sets accessibility(value:).", "framework": "both", "pages": [32]}
+],
+"references": [
+  {"to": "a11y-swiftui", "why": "SwiftUI counterparts of these UIKit properties are recapped there.", "pages": [22, 28]},
+  {"to": "a11y-rotor", "why": "The rotor control is the first advanced feature after these basics.", "pages": [24]}
+],
+"synonyms": [
+  {"term": "VoiceOver", "also": ["Voice Over"]},
+  {"term": "The Big Three", "also": ["UIAccessibilityLabel", "UIAccessibilityHint", "UIAccessibilityValue"]}
+],
+"version_sensitive": [
+  {"claim": "SwiftUI samples use accessibility(hidden:), accessibility(hint:), accessibility(label:) and accessibility(value:).", "ios": null, "why": "Newer dedicated modifier spellings may have replaced these forms.", "risk": "medium", "pages": [31, 32]}
+]
+}

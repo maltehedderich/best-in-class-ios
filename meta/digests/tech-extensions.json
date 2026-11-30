@@ -1,0 +1,77 @@
+{
+"id": "tech-extensions",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Share extension", "gist": "Target that sends data from the share sheet to your app or a service; prominent, shows the app icon.", "weight": "major", "pages": [1309, 1311]},
+  {"name": "Action extension", "gist": "Target that transforms supplied data and can return it; grayscale icon, lower in the share sheet.", "weight": "major", "pages": [1311, 1311]},
+  {"name": "Share versus action differences", "gist": "Only the template class name, the returned items and the default base class differ.", "weight": "major", "pages": [1317, 1318]},
+  {"name": "Extension process and restrictions", "gist": "Extensions run in a separate, constrained process; some APIs and long tasks are unavailable.", "weight": "major", "pages": [1311, 1312]},
+  {"name": "Activation rules", "gist": "Declare accepted data types in the extension's property list to control when it appears.", "weight": "major", "pages": [1312, 1313]},
+  {"name": "Reading input data", "gist": "Get input through the extension context, its items and item providers, matched by type identifier.", "weight": "major", "pages": [1314, 1316]},
+  {"name": "Finishing or cancelling an extension", "gist": "Tell the extension context when done, failed or cancelled so iOS dismisses the extension.", "weight": "major", "pages": [1316, 1316]},
+  {"name": "Extensions without storyboards", "gist": "Swap the template's storyboard key for a principal class to build the UI in code.", "weight": "minor", "pages": [1318, 1319]},
+  {"name": "SwiftUI in extensions", "gist": "Show SwiftUI through a hosting controller, embedded as a child or presented.", "weight": "minor", "pages": [1319, 1320]},
+  {"name": "App Groups for extensions", "gist": "Enable App Groups on extension targets to share user defaults with the main app.", "weight": "minor", "pages": [1320, 1321]},
+  {"name": "One share extension limit", "gist": "One share extension per app: spend it on a critical workflow and extend it, never replace it.", "weight": "minor", "pages": [1321, 1322]},
+  {"name": "Extension memory limits", "gist": "Extension memory is tight and undocumented; large images crash the process unless downsampled.", "weight": "minor", "pages": [1322, 1323]},
+  {"name": "Hinting users at extensions", "gist": "Users rarely find extensions; show TipKit or modal how-to steps.", "weight": "minor", "pages": [1323, 1324]}
+],
+"apis": [
+  {"name": "NSExtension", "framework": "Foundation", "kind": "other", "weight": "major", "note": "Property list key declaring accepted data and the default view controller.", "pages": [1312]},
+  {"name": "NSExtensionActivationRule", "framework": "Foundation", "kind": "other", "weight": "major", "note": "Rule dictionary or predicate restricting which content shows the extension.", "pages": [1312, 1313]},
+  {"name": "NSExtensionContext", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Holds inputItems and signals completion; read from any view controller's extensionContext.", "pages": [1314]},
+  {"name": "NSExtensionItem", "framework": "Foundation", "kind": "class", "weight": "major", "note": "One input item; its attachments are NSItemProvider instances.", "pages": [1314, 1315]},
+  {"name": "NSItemProvider", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Check with hasItemConformingToTypeIdentifier, then loadItem.", "pages": [1315, 1316]},
+  {"name": "completeRequest", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Call on the context when done; returningItems takes items or an empty array.", "pages": [1316, 1317]},
+  {"name": "cancelRequest", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Call on the context with an error on failure or user cancel.", "pages": [1316]},
+  {"name": "SLComposeServiceViewController", "framework": "Social", "kind": "class", "weight": "minor", "note": "Default share template base class; usually swap for UIViewController.", "pages": [1317, 1318]},
+  {"name": "NSExtensionPrincipalClass", "framework": "Foundation", "kind": "other", "weight": "minor", "note": "Replaces NSExtensionMainStoryboard; value is the view controller class name.", "pages": [1318]},
+  {"name": "UIHostingController", "framework": "SwiftUI", "kind": "class", "weight": "minor", "note": "Hosts a SwiftUI root view inside the extension.", "pages": [1319, 1320]},
+  {"name": "App Groups", "framework": "Xcode", "kind": "other", "weight": "minor", "note": "Capability per target for shared user defaults and stores.", "pages": [1320, 1321]}
+],
+"mentions": ["TRUEPREDICATE", "NSExtensionActivationSupportsImageWithMaxCount", "inputItems", "NSExtensionMainStoryboard", "UTType", "NS_EXTENSION_UNAVAILABLE", "UIApplication.sharedApplication", "TipKit", "ShareViewController", "ActionViewController"],
+"rules": [
+  {"rule": "If data must flow from elsewhere into your app or a service, build a share extension.", "kind": "if-then", "pages": [1311]},
+  {"rule": "If the extension should transform supplied data and hand it back, build an action extension.", "kind": "if-then", "pages": [1311]},
+  {"rule": "Keep extension work minimal; it runs in a separate process, so avoid long-running tasks.", "kind": "do", "pages": [1311, 1312]},
+  {"rule": "Do not use UIApplication.sharedApplication, the microphone, or HealthKit and EventKit UI; APIs marked NS_EXTENSION_UNAVAILABLE are off limits.", "kind": "dont", "pages": [1312]},
+  {"rule": "Declare accepted data under NSExtension with NSExtensionActivationRule, using UTIs or a SUBQUERY predicate for niche cases.", "kind": "do", "pages": [1312, 1313]},
+  {"rule": "Replace TRUEPREDICATE with specific rules before shipping, or the app is rejected.", "kind": "do", "pages": [1313]},
+  {"rule": "Read input via extensionContext inputItems, each item's attachments, a type check, then load.", "kind": "do", "pages": [1314, 1315]},
+  {"rule": "On every exit path call completeRequest or cancelRequest; wrap failures in a custom Error enum.", "kind": "do", "pages": [1316]},
+  {"rule": "In an action extension, return items via completeRequest(returningItems:); in a share extension pass an empty array.", "kind": "do", "pages": [1317]},
+  {"rule": "If the default SLComposeServiceViewController UI is too rigid, inherit from UIViewController instead.", "kind": "if-then", "pages": [1317]},
+  {"rule": "To skip storyboards, remove NSExtensionMainStoryboard and set NSExtensionPrincipalClass; in Swift prefix with $(PRODUCT_MODULE_NAME).", "kind": "do", "pages": [1318]},
+  {"rule": "If hosting SwiftUI, pass the extension context or use Combine to signal finish, and show a spinner during slow item processing.", "kind": "if-then", "pages": [1320]},
+  {"rule": "Enable App Groups on extension targets; share model code through Swift Packages or frameworks.", "kind": "do", "pages": [1320, 1321]},
+  {"rule": "Each app target gets one share extension, action extensions are unlimited; add to a share flow rather than changing it.", "kind": "fact", "pages": [1321, 1322]},
+  {"rule": "Expect roughly 10 to 15 MB of memory in a share extension; downsample large assets.", "kind": "fact", "pages": [1322, 1323]},
+  {"rule": "Test with the largest photo in the library to reveal memory crashes.", "kind": "test", "pages": [1322, 1323]},
+  {"rule": "Tell users the extension exists with TipKit or a modal showing how to enable it.", "kind": "do", "pages": [1323, 1324]}
+],
+"code_patterns": [
+  {"shows": "Activation rule plist for one image, and a nested SUBQUERY predicate on UTI-conforming attachments", "framework": "other", "pages": [1312, 1313]},
+  {"shows": "viewDidLoad that reads the first input item and provider, checks the type, loads the image, handles errors on main", "framework": "uikit", "pages": [1314, 1315]},
+  {"shows": "finishExtension and cancelExtension helpers plus a custom error enum", "framework": "uikit", "pages": [1316]},
+  {"shows": "UIHostingController embedded as a child with constraints, or presented with .currentContext", "framework": "both", "pages": [1319, 1320]}
+],
+"references": [
+  {"to": "tech-drag-and-drop", "why": "Transferable and item providers", "pages": [1316]},
+  {"to": "tech-airdrop", "why": "Transferable and item providers", "pages": [1316]}
+],
+"synonyms": [
+  {"term": "share extension", "also": ["ShareViewController"]},
+  {"term": "action extension", "also": ["ActionViewController", "Edit Actions"]}
+],
+"version_sensitive": [
+  {"claim": "Share and action extensions exist since iOS 8.", "ios": "iOS 8", "why": "Old baseline.", "risk": "low", "pages": [1308]},
+  {"claim": "Share extensions sit higher with app icons; action extensions lower with grayscale icons.", "ios": null, "why": "iOS 26 redesigned sheets and system chrome.", "risk": "high", "pages": [1309, 1311]},
+  {"claim": "Users enable extensions via the share sheet Edit button or Edit Actions at the list end.", "ios": null, "why": "Share sheet entry points may have changed.", "risk": "medium", "pages": [1310, 1324]},
+  {"claim": "Xcode share template imports Social, defaults to SLComposeServiceViewController (called dated) and a storyboard.", "ios": null, "why": "Template contents may have changed.", "risk": "medium", "pages": [1310, 1318]},
+  {"claim": "TRUEPREDICATE activation rule gets the app rejected; Xcode warns about it.", "ios": null, "why": "Review rule and warning text may change.", "risk": "medium", "pages": [1313]},
+  {"claim": "Unavailable in extensions: UIApplication.sharedApplication, microphone, HealthKit and EventKit UI.", "ios": null, "why": "API availability may have changed.", "risk": "medium", "pages": [1312]},
+  {"claim": "Only one share extension per app target; action extensions unlimited.", "ios": null, "why": "Apple limit may have changed.", "risk": "medium", "pages": [1321, 1322]},
+  {"claim": "Share extension memory is undocumented, reported as 10 to 15 MB; a 20 MB photo crashed it.", "ios": null, "why": "Numeric limit may have changed.", "risk": "medium", "pages": [1322, 1323]}
+]
+}

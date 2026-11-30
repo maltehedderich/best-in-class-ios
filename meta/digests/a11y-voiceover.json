@@ -1,0 +1,66 @@
+{
+"id": "a11y-voiceover",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "VoiceOver", "gist": "Screen reader that moves a cursor over accessibility elements and speaks each one's role and content; the app supplies information and stays navigable.", "weight": "major", "pages": [34, 35]},
+  {"name": "VoiceOver gestures", "gist": "One- to four-finger gestures for selecting, activating, navigating, scrolling and escaping, needed to test with VoiceOver.", "weight": "major", "pages": [36, 37]},
+  {"name": "Layout and screen change notifications", "gist": "Post a notification when content changes dynamically or a new view takes over the screen, so VoiceOver resets focus.", "weight": "major", "pages": [37, 39]},
+  {"name": "Accessibility traits", "gist": "Bitmask saying what kind of element something is; the system sets it for standard controls.", "weight": "major", "pages": [39, 41]},
+  {"name": "Screen Curtain", "gist": "Blanks the screen while VoiceOver runs to test the app with no visual aid.", "weight": "major", "pages": [41, 42]},
+  {"name": "The Big Three", "gist": "Accessibility label, value and hint: what the element is, its current value, and what using it does.", "weight": "minor", "pages": [42, 43]},
+  {"name": "Flattening hierarchy", "gist": "Merge child elements into one accessibility element with a combined label so users swipe less and keep context.", "weight": "major", "pages": [43, 45]},
+  {"name": "Modal dismissal for VoiceOver", "gist": "Gesture-only modals and sheets need a visible dismiss button or an escape handler, or VoiceOver users get trapped.", "weight": "major", "pages": [45, 47]},
+  {"name": "Implied modality", "gist": "A plain view imitating a modal presentation should be flagged modal so elements beneath it are ignored.", "weight": "minor", "pages": [46, 47]},
+  {"name": "Gesture-driven controls", "gist": "Controls completed by a drag or slide need an activation path so a VoiceOver double tap does the same.", "weight": "major", "pages": [47, 49]}
+],
+"apis": [
+  {"name": "UIAccessibility.post", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Post .layoutChanged or .screenChanged with a string, an element or nil.", "pages": [38, 39]},
+  {"name": "UIAccessibilityLayoutChangedNotification", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Signals a change within the current screen.", "pages": [38]},
+  {"name": "UIAccessibilityScreenChangedNotification", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Signals a new screen context.", "pages": [38, 39]},
+  {"name": "accessibilityTraits", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Bitmask of roles; assign a set, or use insert or formUnion to keep existing traits.", "pages": [40, 41]},
+  {"name": "isAccessibilityElement", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set false on children when the parent supplies one combined label.", "pages": [44]},
+  {"name": "accessibilityPerformEscape", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Dismiss the modal here and return true; the two-finger scrub invokes it.", "pages": [46]},
+  {"name": "accessibilityViewIsModal", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set true on a view acting as modal so elements beneath are skipped.", "pages": [47]},
+  {"name": "accessibilityActivate()", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to run the control's logic on a VoiceOver double tap; return true.", "pages": [48, 49]}
+],
+"mentions": ["UIAccessibilityElement", "UIAccessibilityPath", "UIAction", "Rotor", "Item Chooser", "App Switcher", "Control Center", "Notification Center", "switch control", "AXCustomContentProvider"],
+"rules": [
+  {"rule": "Give VoiceOver users no surprises: each element they can land on must carry enough context to choose the next step.", "kind": "do", "pages": [35]},
+  {"rule": "Leave traits alone for standard controls; edit them only for custom controls or when an element's meaning changes.", "kind": "if-then", "pages": [39, 40]},
+  {"rule": "If a control plays several roles, assign them as one set, for example [.button, .header] on a tappable heading.", "kind": "if-then", "pages": [40]},
+  {"rule": "If a SwiftUI view gains traits, remove implicit traits that no longer apply, such as .isStaticText.", "kind": "if-then", "pages": [40]},
+  {"rule": "Add to existing traits with insert or formUnion; plain assignment overwrites earlier values.", "kind": "do", "pages": [40, 41]},
+  {"rule": "If content appears, disappears or changes dynamically within a screen, post .layoutChanged.", "kind": "if-then", "pages": [37, 38]},
+  {"rule": "If a new view becomes the focus of nearly the whole screen without a controller being dismissed, such as switching browser tabs, post .screenChanged.", "kind": "if-then", "pages": [39]},
+  {"rule": "Pass a string to describe the change or an element to take focus; nil on .screenChanged focuses the top-left-most element.", "kind": "do", "pages": [38, 39]},
+  {"rule": "Avoid forcing focus onto a specific element unless nearly every user would go there next.", "kind": "dont", "pages": [38]},
+  {"rule": "Set label, value and hint first: what it is, its current state, the outcome of using it.", "kind": "do", "pages": [42, 43]},
+  {"rule": "Flatten a cell: mark child labels and images as non-accessibility elements and give the container one combined label.", "kind": "do", "pages": [43, 44]},
+  {"rule": "Look for containers with three or four child elements and report the container as the only accessibility element.", "kind": "do", "pages": [47]},
+  {"rule": "If a modal or sheet closes only by gesture, add a visible dismiss button.", "kind": "if-then", "pages": [45, 46]},
+  {"rule": "Implement accessibilityPerformEscape to dismiss the modal and return true.", "kind": "do", "pages": [46]},
+  {"rule": "If a plain UIView imitates a modal view controller, set accessibilityViewIsModal to true.", "kind": "if-then", "pages": [47]},
+  {"rule": "If a control completes through a gesture such as a full-width slide, run the same logic in accessibilityActivate() and return true.", "kind": "if-then", "pages": [48, 49]},
+  {"rule": "Test with Screen Curtain (three-finger triple tap) and finish a real task, such as adding then editing a list item.", "kind": "test", "pages": [41, 42]}
+],
+"code_patterns": [
+  {"shows": "Tappable label with combined button and header traits, UIKit and SwiftUI side by side.", "framework": "both", "pages": [40]},
+  {"shows": "Flatten a game list cell: hide child labels, set one combined accessibility label.", "framework": "both", "pages": [44]},
+  {"shows": "Slide control calling the same completion logic from its pan handler and accessibilityActivate().", "framework": "uikit", "pages": [49]}
+],
+"references": [
+  {"to": "a11y-basics", "why": "The Big Three (label, value, hint) refresher", "pages": [42, 43]},
+  {"to": "a11y-custom-content", "why": "AXCustomContentProvider for optional extra detail", "pages": [47]},
+  {"to": "a11y-switch-control", "why": "Named as a later chapter on other key concepts", "pages": [49]},
+  {"to": "a11y-actions", "why": "Custom actions, named as a later chapter", "pages": [49]}
+],
+"synonyms": [
+  {"term": "VoiceOver", "also": ["screen reader", "VO"]},
+  {"term": "Flattening hierarchy", "also": ["combine accessibility elements", "container as single element"]},
+  {"term": "accessibilityPerformEscape", "also": ["escape gesture", "two-finger scrub"]}
+],
+"version_sensitive": [
+  {"claim": "Gestures use vibration cues: slide from bottom opens Home then App Switcher; slide from top opens Control Center then Notification Center.", "ios": null, "why": "System gesture behavior may have changed.", "risk": "medium", "pages": [36]}
+]
+}

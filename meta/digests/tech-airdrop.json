@@ -1,0 +1,58 @@
+{
+"id": "tech-airdrop",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Sharing simple types over AirDrop", "gist": "Text, images and URLs offer AirDrop automatically in the share sheet; there is no AirDrop framework.", "weight": "major", "pages": [1042, 1045]},
+  {"name": "Sharing custom data models over AirDrop", "gist": "Custom UTType, Xcode declaration, model association, share sheet, then handle the incoming URL.", "weight": "major", "pages": [1045, 1053]},
+  {"name": "Custom UTType declaration in Xcode", "gist": "Exported Type Identifiers and Document Types entries in the target Info tab declare and claim the type.", "weight": "major", "pages": [1046, 1048]},
+  {"name": "Transferable model for ShareLink", "gist": "A Codable model conforms to Transferable via CodableRepresentation tied to the custom UTType.", "weight": "major", "pages": [1048, 1049]},
+  {"name": "UIActivityItemSource wrapper for UIKit", "gist": "A class wraps the struct model and reports the custom type identifier to the share sheet.", "weight": "major", "pages": [1050, 1051]},
+  {"name": "Receiving an AirDropped model", "gist": "The receiver gets a file URL and decodes it, via onOpenURL or the scene delegate.", "weight": "major", "pages": [1049, 1052]}
+],
+"apis": [
+  {"name": "ShareLink", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Shares simple types or a Transferable model; AirDrop appears automatically.", "pages": [1045, 1049]},
+  {"name": "UIActivityViewController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Present with activity items; AirDrop shows without configuration.", "pages": [1043, 1052]},
+  {"name": "excludedActivityTypes", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Add UIActivity.ActivityType.airDrop to hide AirDrop; the book sees no reason to.", "pages": [1044, 1045]},
+  {"name": "UTType", "framework": "UniformTypeIdentifiers", "kind": "struct", "weight": "major", "note": "Declare the custom type as a static property via UTType(exportedAs:).", "pages": [1048]},
+  {"name": "Transferable", "framework": "CoreTransferable", "kind": "protocol", "weight": "major", "note": "Conform the model; also powers drag and drop and copy and paste.", "pages": [1046, 1049]},
+  {"name": "CodableRepresentation", "framework": "CoreTransferable", "kind": "struct", "weight": "major", "note": "Return it from transferRepresentation with contentType set to the custom UTType.", "pages": [1048, 1049]},
+  {"name": "onOpenURL", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Receives the AirDropped file URL; read the data and decode it.", "pages": [1049, 1050]},
+  {"name": "startAccessingSecurityScopedResource", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Call on the incoming URL, and return if it fails, before reading.", "pages": [1050]},
+  {"name": "UIActivityItemSource", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Adopt in an NSObject wrapper that supplies the model and its type identifier.", "pages": [1050, 1051]},
+  {"name": "dataTypeIdentifierForActivityType", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Return the custom UTType identifier; this wires model to type in UIKit.", "pages": [1051]},
+  {"name": "openURLContexts", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Scene delegate method that receives the incoming URL; decode the model there.", "pages": [1050, 1052]}
+],
+"mentions": ["UIScene", "NSObject", "popoverPresentationController", "JSONDecoder", "public.data", "public.json"],
+"rules": [
+  {"rule": "Do nothing extra to get AirDrop for text, images or URLs; the share sheet shows it automatically.", "kind": "fact", "pages": [1043, 1045]},
+  {"rule": "If AirDrop must be hidden, add UIActivity.ActivityType.airDrop to excludedActivityTypes.", "kind": "if-then", "pages": [1044, 1045]},
+  {"rule": "For a custom model: make a UTType, declare it in Xcode, associate the model, present the share sheet, handle the incoming URL.", "kind": "do", "pages": [1045]},
+  {"rule": "Fill Exported Type Identifiers with a short Description, a reverse-DNS Identifier (the target's bundle identifier is typical), Conforms To and an Extension.", "kind": "do", "pages": [1046]},
+  {"rule": "If the model is serialized to JSON with Codable, set Conforms To to public.data and public.json.", "kind": "if-then", "pages": [1046, 1053]},
+  {"rule": "Add a Document Types entry whose Types value is the same identifier, with Handler Rank Owner if the app defines the format.", "kind": "do", "pages": [1047]},
+  {"rule": "Set Supports opening documents in place to YES in Info.plist; if the Xcode warning persists, quit and reopen Xcode.", "kind": "do", "pages": [1048]},
+  {"rule": "Link the model to the custom UTType through the contentType parameter of CodableRepresentation.", "kind": "do", "pages": [1048, 1049]},
+  {"rule": "On the receiving device, take security-scoped access to the URL, load Data and decode it like any JSON response.", "kind": "do", "pages": [1049, 1050]},
+  {"rule": "In UIKit, wrap a struct model in an NSObject subclass, because UIActivityItemSource requires an object.", "kind": "if-then", "pages": [1050]},
+  {"rule": "Return the custom UTType identifier from dataTypeIdentifierForActivityType to connect the UIKit model to its type.", "kind": "do", "pages": [1051]},
+  {"rule": "Make the model layer Codable by default, since saving, JSON and sharing all need it.", "kind": "do", "pages": [1053]},
+  {"rule": "Keep a dedicated UIActivityItemSource model for sharing, since item logic such as titles can grow.", "kind": "do", "pages": [1054]}
+],
+"code_patterns": [
+  {"shows": "Share a text label with UIActivityViewController, with and without AirDrop excluded.", "framework": "uikit", "pages": [1043, 1045]},
+  {"shows": "Static UTType extension plus Transferable conformance via CodableRepresentation, then ShareLink with SharePreview.", "framework": "swiftui", "pages": [1048, 1049]},
+  {"shows": "onOpenURL handler that takes security-scoped access, reads Data and decodes with JSONDecoder.", "framework": "swiftui", "pages": [1050]},
+  {"shows": "NSObject wrapper implementing the three UIActivityItemSource methods, presented from a row selection.", "framework": "uikit", "pages": [1050, 1052]},
+  {"shows": "Decode the wrapper in scene(_:openURLContexts:) and push the chapter onto the root controller.", "framework": "uikit", "pages": [1052]}
+],
+"references": [],
+"synonyms": [
+  {"term": "UTType", "also": ["UTI", "Uniform Type Identifier", "custom file type"]},
+  {"term": "UIActivityViewController", "also": ["activity view controller", "activity item controller", "share sheet"]}
+],
+"version_sensitive": [
+  {"claim": "Custom types are declared in the Xcode target Info tab under Exported Type Identifiers and Document Types, with fields Description, Identifier, Conforms To, Extensions, Types and Handler Rank.", "ios": null, "why": "Xcode UI layout and field names can change between versions.", "risk": "medium", "pages": [1046, 1048]},
+  {"claim": "A persistent warning about Supports opening documents in place is fixed by closing and reopening Xcode.", "ios": null, "why": "Xcode behavior workaround; may no longer apply.", "risk": "low", "pages": [1048]}
+]
+}

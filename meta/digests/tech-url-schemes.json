@@ -1,0 +1,60 @@
+{
+"id": "tech-url-schemes",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Custom URL schemes", "gist": "App-specific URLs with paths and query parameters that deep link into an app, from your own app or others.", "weight": "major", "pages": [1406, 1408]},
+  {"name": "Opening another app's URL scheme", "gist": "Open another app's documented scheme through UIApplication; mailto, tel and sms do this for Apple's apps.", "weight": "major", "pages": [1406, 1410]},
+  {"name": "Registering and handling a custom scheme", "gist": "Register a URL Types entry in Xcode, then parse incoming URLs in the scene delegate or a SwiftUI handler.", "weight": "major", "pages": [1407, 1414]},
+  {"name": "URL scheme security", "gist": "Anyone can call any scheme, so validate every URL and expose nothing destructive.", "weight": "major", "pages": [1414]},
+  {"name": "Deep links in Markdown text", "gist": "Inline Markdown links in SwiftUI Text use a custom scheme that opens an in-app sheet.", "weight": "minor", "pages": [1415, 1417]},
+  {"name": "Universal Links versus custom URL schemes", "gist": "Custom schemes only deep link; Universal Links are HTTP(S) URLs tied to a website through associated domains.", "weight": "minor", "pages": [1417, 1418]}
+],
+"apis": [
+  {"name": "UIApplication", "framework": "UIKit", "kind": "class", "weight": "major", "note": "UIApplication.shared.open(url) opens any URL, including another app's custom scheme.", "pages": [1407, 1411]},
+  {"name": "URL Schemes", "framework": "Xcode", "kind": "other", "weight": "major", "note": "URL Types entry in the target Info tab: Identifier, URL Schemes, Role (Editor or Viewer).", "pages": [1410]},
+  {"name": "UIOpenURLContext", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Holds the incoming URL and options, such as the sending app, in the scene delegate.", "pages": [1413]},
+  {"name": "openURLContexts", "framework": "UIKit", "kind": "method", "weight": "major", "note": "scene(_:openURLContexts:) receives incoming URLs; try the custom scheme first.", "pages": [1413]},
+  {"name": "openURL", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Receives incoming URLs at the App level; pass them to a parsing function.", "pages": [1416]},
+  {"name": "URLComponents", "framework": "Foundation", "kind": "struct", "weight": "major", "note": "Init with resolvingAgainstBaseURL true and read queryItems; the scene sample uses NSURLComponents.", "pages": [1412, 1416]},
+  {"name": "fullScreenCover", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Item-based presentation of the destination the handler sets.", "pages": [1417]},
+  {"name": "AttributedString", "framework": "Foundation", "kind": "struct", "weight": "minor", "note": "Text built from Markdown shows inline links that can use a custom scheme.", "pages": [1415]},
+  {"name": "mailto", "framework": "Apple Mail", "kind": "other", "weight": "minor", "note": "Compose an email; optional subject and body parameters. tel: calls, sms: opens Messages.", "pages": [1409, 1410]}
+],
+"mentions": ["twitter://", "Ivory", "UISceneOpenURLOptions", "Universal Links", "App Clip", "AirDrop"],
+"rules": [
+  {"rule": "Register a custom scheme in Xcode only to handle it yourself; opening another app's scheme needs no registration.", "kind": "if-then", "pages": [1408]},
+  {"rule": "Give the registered scheme a reverse DNS identifier with the company domain and app name; use the Editor role for schemes you create.", "kind": "do", "pages": [1407, 1408]},
+  {"rule": "Build scheme URLs like web links: path after the scheme, parameters after ?, more parameters joined with &.", "kind": "do", "pages": [1406]},
+  {"rule": "Pick the incoming-URL API by app type: app delegate functions, scene functions with UIKit scenes, the openURL modifier in SwiftUI.", "kind": "if-then", "pages": [1408]},
+  {"rule": "Do not rely on a scheme being exclusive; with several apps registering it, which one opens is undefined.", "kind": "dont", "pages": [1408, 1409]},
+  {"rule": "Document public schemes on the app's website or inside the app.", "kind": "do", "pages": [1410]},
+  {"rule": "Return a Bool from the URL helper to say whether the URL was handled, and parse it with URLComponents and queryItems.", "kind": "do", "pages": [1412]},
+  {"rule": "If scene(_:openURLContexts:) also handles other payloads such as AirDrop files, check the custom scheme first and fall through otherwise.", "kind": "if-then", "pages": [1413]},
+  {"rule": "Map query values onto a known enum and log and ignore a URL that matches no destination.", "kind": "do", "pages": [1416, 1417]},
+  {"rule": "Validate every parameter of every incoming URL and reject malformed URLs.", "kind": "do", "pages": [1414]},
+  {"rule": "Make handlers safe even for undocumented schemes: no damage and no access to user data.", "kind": "do", "pages": [1414]},
+  {"rule": "Do not create schemes that delete an account or perform other destructive actions.", "kind": "dont", "pages": [1414]},
+  {"rule": "Handle inline Markdown links in SwiftUI Text through a custom scheme at the App level, presenting the result with fullScreenCover(item:).", "kind": "do", "pages": [1415, 1417]},
+  {"rule": "If links must work from the web, when the app is not installed, or with App Clips and SEO, use Universal Links instead.", "kind": "if-then", "pages": [1417, 1418]},
+  {"rule": "Check handling with a breakpoint in the handler to inspect the URL and its options.", "kind": "test", "pages": [1411]}
+],
+"code_patterns": [
+  {"shows": "SwiftUI Form with buttons opening an external scheme and the app's own scheme via UIApplication.shared.open.", "framework": "swiftui", "pages": [1410, 1411]},
+  {"shows": "Scene delegate parsing a chapter query item, navigating, returning a Bool; openURLContexts tries it before AirDrop file handling.", "framework": "uikit", "pages": [1412, 1414]},
+  {"shows": "Deep link enum plus ObservableObject mapping query items to a destination, set from an App-level openURL handler.", "framework": "swiftui", "pages": [1415, 1417]}
+],
+"references": [
+  {"to": "tech-airdrop", "why": "The same scene open-URL function already handles AirDrop payloads.", "pages": [1413]}
+],
+"synonyms": [
+  {"term": "custom URL scheme", "also": ["URL scheme", "deep link", "deep linking", "openURL"]},
+  {"term": "Universal Links", "also": ["associated domains", "HTTPS deep links"]}
+],
+"version_sensitive": [
+  {"claim": "Twitter has a public documented scheme, shown as twitter://status?id=[Tweet ID], used to open a tweet.", "ios": null, "why": "Third-party scheme controlled by another company.", "risk": "medium", "pages": [1406, 1407]},
+  {"claim": "Apple documents mailto:, tel: and sms: stock-app schemes with the parameter forms shown.", "ios": null, "why": "Apple-owned scheme parameters may change.", "risk": "low", "pages": [1409, 1410]},
+  {"claim": "Register schemes in the Xcode target Info tab under URL Types with Identifier, URL Schemes and Role fields.", "ios": null, "why": "Xcode UI layout and field names may differ.", "risk": "low", "pages": [1407, 1410]},
+  {"claim": "iOS has no API to rank apps registering the same scheme; behavior is undefined.", "ios": null, "why": "Scheme collision handling may have changed.", "risk": "low", "pages": [1408, 1409]}
+]
+}

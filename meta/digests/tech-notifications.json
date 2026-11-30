@@ -1,0 +1,72 @@
+{
+"id": "tech-notifications",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Alert vs background notifications", "gist": "Alert pushes are visible and need permission; background pushes deliver data, usually without permission. Both can be local or remote.", "weight": "minor", "pages": [1224]},
+  {"name": "Setting up push notifications", "gist": "Assign a UNUserNotificationCenterDelegate at launch, register for remote pushes if needed, then request authorization.", "weight": "major", "pages": [1225, 1227]},
+  {"name": "Permission prompt timing and copy", "gist": "Explain the benefit before the system prompt.", "weight": "minor", "pages": [1233]},
+  {"name": "Handling incoming notifications", "gist": "Delegate callbacks route taps from payload metadata and let foreground banners show.", "weight": "major", "pages": [1228, 1229]},
+  {"name": "Alert notification payload", "gist": "A dictionary: the aps key follows Apple's format, custom metadata sits beside it.", "weight": "major", "pages": [1227, 1228]},
+  {"name": "Scheduling local notifications", "gist": "Build content, a trigger and a request, then add it to the notification center.", "weight": "major", "pages": [1229, 1232]},
+  {"name": "Notification trigger types", "gist": "Time-interval, calendar and location triggers decide when a local notification fires.", "weight": "major", "pages": [1232, 1233]},
+  {"name": "Interruption levels and Focus Modes", "gist": "Passive, active, time sensitive and critical levels control presentation under Focus.", "weight": "major", "pages": [1234, 1235]},
+  {"name": "In-app notification settings link", "gist": "Opt in so Settings shows a button that opens the app's own notification settings.", "weight": "major", "pages": [1235, 1237]},
+  {"name": "Testing push notifications locally", "gist": "Send a payload to the simulator with simctl or by dropping an .apns file.", "weight": "major", "pages": [1237, 1238]}
+],
+"apis": [
+  {"name": "UNUserNotificationCenter", "framework": "UserNotifications", "kind": "class", "weight": "major", "note": "current() sets the delegate, requests authorization and adds requests.", "pages": [1225, 1231]},
+  {"name": "UNUserNotificationCenterDelegate", "framework": "UserNotifications", "kind": "protocol", "weight": "major", "note": "Conform to handle taps, banners and in-app settings.", "pages": [1225, 1236]},
+  {"name": "requestAuthorization", "framework": "UserNotifications", "kind": "method", "weight": "major", "note": "Pass options such as .alert and .sound.", "pages": [1226]},
+  {"name": "aps", "framework": "APNS", "kind": "other", "weight": "major", "note": "Apple-defined payload fields (alert, sound, badge); custom data goes outside it.", "pages": [1227, 1228]},
+  {"name": "didReceive", "framework": "UserNotifications", "kind": "method", "weight": "major", "note": "Tap callback; read userInfo from the response and always call the completion handler.", "pages": [1228, 1229]},
+  {"name": "willPresent", "framework": "UserNotifications", "kind": "method", "weight": "major", "note": "Pass .banner, .badge, .sound so the banner shows.", "pages": [1228, 1229]},
+  {"name": "UNMutableNotificationContent", "framework": "UserNotifications", "kind": "class", "weight": "major", "note": "Sets title, body, userInfo, categoryIdentifier, sound, interruptionLevel.", "pages": [1229, 1230]},
+  {"name": "UNNotificationRequest", "framework": "UserNotifications", "kind": "class", "weight": "major", "note": "Bundles identifier, content and trigger.", "pages": [1230]},
+  {"name": "UNTimeIntervalNotificationTrigger", "framework": "UserNotifications", "kind": "class", "weight": "major", "note": "Fires after a set number of seconds.", "pages": [1230, 1233]},
+  {"name": "UNCalendarNotificationTrigger", "framework": "UserNotifications", "kind": "class", "weight": "minor", "note": "Fires at a specific time or day.", "pages": [1233]},
+  {"name": "UNLocationNotificationTrigger", "framework": "UserNotifications", "kind": "class", "weight": "minor", "note": "Geofence trigger from a CLRegion; fires on entering or leaving.", "pages": [1233]},
+  {"name": "interruptionLevel", "framework": "UserNotifications", "kind": "property", "weight": "major", "note": "Set on content, for example .passive, to shape presentation under Focus.", "pages": [1234]},
+  {"name": "providesAppNotificationSettings", "framework": "UserNotifications", "kind": "other", "weight": "major", "note": "Authorization option adding a Settings button to the app's own settings.", "pages": [1235]},
+  {"name": "openSettingsFor", "framework": "UserNotifications", "kind": "method", "weight": "major", "note": "Delegate method that presents the app's notification settings.", "pages": [1236, 1237]},
+  {"name": "xcrun simctl push", "framework": "simctl", "kind": "tool", "weight": "major", "note": "Sends a JSON payload to the booted simulator for a bundle id.", "pages": [1237]}
+],
+"mentions": ["APNS", "Live Activities", "CloudKit", "UIHostingController", "registerForRemoteNotifications", "UIApplicationDelegateAdaptor"],
+"rules": [
+  {"rule": "Do not use push notifications for promotions or to pull people back into the app artificially.", "kind": "dont", "pages": [1222, 1223]},
+  {"rule": "Request authorization (include alert) before sending alert pushes, local or remote; critical alerts are rare.", "kind": "do", "pages": [1224, 1227]},
+  {"rule": "Use background notifications, which usually need no permission, to deliver data such as CloudKit change signals.", "kind": "fact", "pages": [1224]},
+  {"rule": "Assign the notification center delegate at launch and call registerForRemoteNotifications for remote pushes.", "kind": "do", "pages": [1225]},
+  {"rule": "If the app is SwiftUI, host the delegate via UIApplicationDelegateAdaptor or an object created at launch.", "kind": "if-then", "pages": [1225]},
+  {"rule": "Keep Apple-defined fields inside aps and custom routing metadata in keys outside it.", "kind": "do", "pages": [1228]},
+  {"rule": "Implement willPresent and pass presentation options, or the banner will not show.", "kind": "do", "pages": [1228, 1229]},
+  {"rule": "Call the completion handler in didReceive on every path, even when payload parsing fails.", "kind": "do", "pages": [1229]},
+  {"rule": "Schedule a local notification: build content, choose a trigger, add a request.", "kind": "do", "pages": [1229, 1230]},
+  {"rule": "Use a time-interval trigger for a delay, a calendar trigger for a date, a location trigger for a place (needs When In Use Core Location access).", "kind": "do", "pages": [1232, 1233]},
+  {"rule": "Explain the benefit before the system prompt (\"Allow notifications so (benefit)\"); do not show it at the start of onboarding.", "kind": "do", "pages": [1233]},
+  {"rule": "Set an interruptionLevel on each local notification, and server-side for remote ones; Focus changes presentation, not delivery.", "kind": "do", "pages": [1234]},
+  {"rule": "Pick the level by urgency: passive for leisure info, active (default) for timely info, time sensitive for immediate action, critical only for health or safety.", "kind": "if-then", "pages": [1234]},
+  {"rule": "Only time sensitive and critical break through Focus; only critical overrides the Ring/Silent switch.", "kind": "fact", "pages": [1235]},
+  {"rule": "To link to the app's notification settings, request providesAppNotificationSettings and implement openSettingsFor.", "kind": "if-then", "pages": [1235, 1237]},
+  {"rule": "Test with xcrun simctl push booted <bundle id> <payload>.json, or drop an .apns file with a Simulator Target Bundle key on the simulator.", "kind": "test", "pages": [1237, 1238]}
+],
+"code_patterns": [
+  {"shows": "UIKit delegate setup and a SwiftUI requestAuthorization call (alert, sound).", "framework": "both", "pages": [1225, 1226]},
+  {"shows": "Alert payload JSON: aps plus custom keys.", "framework": "other", "pages": [1227, 1228]},
+  {"shows": "didReceive reading userInfo and willPresent returning banner, badge, sound.", "framework": "uikit", "pages": [1228, 1229]},
+  {"shows": "Local push: content, time-interval trigger, request with UUID identifier, add.", "framework": "swiftui", "pages": [1230, 1231]},
+  {"shows": "openSettingsFor presenting a SwiftUI view via UIHostingController.", "framework": "both", "pages": [1236, 1237]}
+],
+"references": [],
+"synonyms": [
+  {"term": "push notifications", "also": ["alert push", "remote notification", "local notification", "APNS"]},
+  {"term": "interruption level", "also": ["Focus Mode integration", "time sensitive", "critical alert"]}
+],
+"version_sensitive": [
+  {"claim": "Test via xcrun simctl push on the booted simulator or by dropping an .apns file on it.", "ios": null, "why": "Simulator tooling may have changed; screenshot shows iOS 17.0.", "risk": "medium", "pages": [1237, 1238]},
+  {"claim": "Only time sensitive and critical levels break through Focus; only critical overrides Ring/Silent.", "ios": null, "why": "Focus and delivery behavior may have changed.", "risk": "medium", "pages": [1234, 1235]},
+  {"claim": "Settings shows an app-named button at the page bottom that opens the app's own settings.", "ios": null, "why": "Settings layout and labels may have changed.", "risk": "medium", "pages": [1235, 1236]},
+  {"claim": "System permission alert and mute menu (Mute for 1 Hour, Mute for Today, Turn Off) look as pictured.", "ios": null, "why": "System alert and menu styling may have changed in iOS 26.", "risk": "medium", "pages": [1223, 1226]},
+  {"claim": "Lock screen notification list and expanded cards with actions look as pictured.", "ios": null, "why": "Notification presentation may have changed in iOS 26.", "risk": "medium", "pages": [1224]}
+]
+}

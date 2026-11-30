@@ -1,0 +1,54 @@
+{
+"id": "a11y-scenarios",
+"shape": "api-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Custom accessibility focus frame", "gist": "Replace the default rounded-rectangle VoiceOver focus frame with a path that matches the element's shape.", "weight": "major", "pages": [303, 306]},
+  {"name": "Accessible drag and drop", "gist": "Expose drag sources and drop points to VoiceOver, which offers them as actions in the Actions rotor.", "weight": "major", "pages": [307, 311]},
+  {"name": "Accessibility location descriptors", "gist": "A descriptor holds a name, an optional point and a view, and tells the accessibility engine where a drag or drop happens.", "weight": "major", "pages": [308, 310]},
+  {"name": "Flattening the hierarchy for drag sources", "gist": "A covering subview such as a label blocks the drag descriptor unless it is opted out of accessibility.", "weight": "minor", "pages": [314, 315]},
+  {"name": "Multiple drag or drop zones in one view", "gist": "The descriptor properties are arrays so one view can expose several drag points or drop zones.", "weight": "minor", "pages": [315, 316]},
+  {"name": "Drag and drop in table and collection views", "gist": "UIKit supplies the descriptors for built-in drag and drop, and you can override them for better names.", "weight": "minor", "pages": [316, 317]}
+],
+"apis": [
+  {"name": "accessibilityPath", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Override to return a UIBezierPath in screen coordinates that VoiceOver draws as the focus frame; nil restores the default.", "pages": [303, 314]},
+  {"name": "convert", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Call convert(_:to:) with nil as the target to get screen coordinates for the path.", "pages": [312, 313]},
+  {"name": "UIAccessibilityDragging", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Informal protocol on NSObject with two properties for drag sources and drop points; any view or accessibility element can use it.", "pages": [308]},
+  {"name": "accessibilityDragSourceDescriptors", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign location descriptors for where a drag can begin in the object.", "pages": [308, 315]},
+  {"name": "accessibilityDropPointDescriptors", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign location descriptors for where a drop can occur in the object.", "pages": [308, 316]},
+  {"name": "UIAccessibilityLocationDescriptor", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with a name, a view and optionally a point; VoiceOver announces the name.", "pages": [308, 316]},
+  {"name": "isAccessibilityElement", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set false on a covering label and true on the drag source view.", "pages": [314]}
+],
+"mentions": ["MKMapView", "UIDragInteraction", "UIDropInteraction", "UIAccessibilityElement", "UILabel", "UIBezierPath"],
+"rules": [
+  {"rule": "If an element is a circle, a custom shape or a map annotation, override accessibilityPath so the focus frame follows its geometry.", "kind": "if-then", "pages": [304, 306]},
+  {"rule": "Override accessibilityPath with a computing getter and an empty setter instead of assigning a path, so it is recomputed when the element moves.", "kind": "do", "pages": [313, 314]},
+  {"rule": "Return the path in screen coordinates, converting with convert(_:to: nil).", "kind": "do", "pages": [311, 312]},
+  {"rule": "For a shape without a UIBezierPath initializer, build the path and convert each point to screen coordinates while drawing.", "kind": "do", "pages": [305, 313]},
+  {"rule": "Assign nil to accessibilityPath to return to the default focus frame when a custom path no longer applies.", "kind": "do", "pages": [306]},
+  {"rule": "Use UIKit for accessibilityPath and the drag and drop descriptors; the book calls them unavailable in SwiftUI as of iOS 15.", "kind": "fact", "pages": [303]},
+  {"rule": "If unfamiliar with custom actions, read that chapter first; VoiceOver offers drags through the Actions rotor like custom actions.", "kind": "if-then", "pages": [307]},
+  {"rule": "Give each drag source a location descriptor in accessibilityDragSourceDescriptors and each drop target one in accessibilityDropPointDescriptors, named by action since VoiceOver announces the name.", "kind": "do", "pages": [308, 310]},
+  {"rule": "Omit the point when the drag or drop is at the view's center, which is the default; pass a point only for off-center or multiple locations.", "kind": "fact", "pages": [310]},
+  {"rule": "If a subview such as a label covers the drag source, set it not to be an accessibility element, or pass that subview as the descriptor's view.", "kind": "if-then", "pages": [314, 315]},
+  {"rule": "If a view has several drag points or drop zones, create one descriptor per location with its point and view, and assign them all in the array.", "kind": "if-then", "pages": [315, 316]},
+  {"rule": "If using the built-in drag and drop of table or collection views, skip custom descriptors unless the default names are not descriptive enough.", "kind": "if-then", "pages": [316, 317]},
+  {"rule": "Check that every area with UIDragInteraction or UIDropInteraction is reachable through VoiceOver's Actions rotor.", "kind": "test", "pages": [311, 318]}
+],
+"code_patterns": [
+  {"shows": "Override accessibilityPath: bounds converted to screen coordinates, oval, rect or drawn triangle by shape, empty setter.", "framework": "uikit", "pages": [305, 313]},
+  {"shows": "Drag source and drop target setup: a descriptor with name and self view assigned to the drag source or drop point descriptor array.", "framework": "uikit", "pages": [310]},
+  {"shows": "Flattened drag source: label opted out, host view set as an accessibility element with a button trait and drag descriptor.", "framework": "uikit", "pages": [314, 315]},
+  {"shows": "Two drop descriptors with points inside one well view assigned together as the drop point descriptor array.", "framework": "uikit", "pages": [316]}
+],
+"references": [
+  {"to": "a11y-actions", "why": "Custom actions, to read before drag and drop accessibility", "pages": [307]}
+],
+"synonyms": [
+  {"term": "accessibilityPath", "also": ["accessibility focus frame", "VoiceOver focus outline"]},
+  {"term": "accessible drag and drop", "also": ["VoiceOver drag", "Drag Item action"]}
+],
+"version_sensitive": [
+  {"claim": "accessibilityPath and the drag and drop descriptors are described as UIKit-only, not available in SwiftUI.", "ios": "iOS 15", "why": "SwiftUI accessibility API may have gained equivalents since.", "risk": "medium", "pages": [303]}
+]
+}

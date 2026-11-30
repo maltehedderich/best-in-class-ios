@@ -1,0 +1,92 @@
+{
+"id": "tech-widgetkit",
+"shape": "feature-guide",
+"frameworks": ["swiftui"],
+"concepts": [
+  {"name": "Widget timelines and reload policy", "gist": "A TimelineProvider vends dated entries plus a policy for what happens when the timeline runs out.", "weight": "major", "pages": [1382, 1383]},
+  {"name": "Widget update budget", "gist": "The system rations reloads from usage patterns; some triggers are free.", "weight": "major", "pages": [1381, 1382]},
+  {"name": "Widget building blocks", "gist": "Widget struct, SwiftUI view, TimelineEntry model and TimelineProvider controller make one widget.", "weight": "major", "pages": [1387, 1392]},
+  {"name": "Interactive widgets", "gist": "On iOS 17 and later, a widget Button or Toggle runs an App Intent and reloads with animation.", "weight": "major", "pages": [1384, 1396]},
+  {"name": "Widget families and placement", "gist": "Small to extra large and accessory families appear in different places per platform.", "weight": "major", "pages": [1385, 1387]},
+  {"name": "Per-size and signed-out widget views", "gist": "One view switches on widget family and shows sign-in or empty states first.", "weight": "minor", "pages": [1397, 1398]},
+  {"name": "Selective widget reloads", "gist": "Reload only the affected widget kind, and reach WidgetCenter from Objective-C through a Swift shim.", "weight": "minor", "pages": [1398, 1399]},
+  {"name": "Iterative widget design", "gist": "Start with one small widget, then add sizes, configuration and platforms.", "weight": "minor", "pages": [1400]},
+  {"name": "Widget discovery callouts", "gist": "Tell users the app has widgets and how to add them, with tips or a guide screen.", "weight": "minor", "pages": [1400, 1402]},
+  {"name": "Smart Stack visibility", "gist": "Intent donation, relevant intents and entry relevance scores raise a widget's rank in Smart Stacks.", "weight": "major", "pages": [1402, 1405]}
+],
+"apis": [
+  {"name": "TimelineProvider", "framework": "WidgetKit", "kind": "protocol", "weight": "major", "note": "Supplies placeholder, snapshot and timeline; controls updating.", "pages": [1382, 1390]},
+  {"name": "TimelineEntry", "framework": "WidgetKit", "kind": "protocol", "weight": "major", "note": "Widget data model; needs a date saying when to show it; optional relevance.", "pages": [1388, 1389]},
+  {"name": "Timeline", "framework": "WidgetKit", "kind": "struct", "weight": "major", "note": "Wraps entries and a policy: .atEnd, .after(Date) or .never.", "pages": [1382, 1391]},
+  {"name": "getTimeline", "framework": "WidgetKit", "kind": "method", "weight": "major", "note": "Core update hook; builds dated entries and a policy.", "pages": [1390]},
+  {"name": "Widget", "framework": "WidgetKit", "kind": "protocol", "weight": "major", "note": "One widget the app provides: kind, configuration, sizes, provider, view.", "pages": [1388, 1391]},
+  {"name": "StaticConfiguration", "framework": "WidgetKit", "kind": "struct", "weight": "major", "note": "Configuration with kind, provider and view when users get no options.", "pages": [1391, 1396]},
+  {"name": "supportedFamilies", "framework": "WidgetKit", "kind": "modifier", "weight": "minor", "note": "Limits offered sizes; all sizes by default.", "pages": [1391]},
+  {"name": "containerBackground", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Samples apply .fill.tertiary for the .widget placement.", "pages": [1391, 1396]},
+  {"name": "widgetFamily", "framework": "WidgetKit", "kind": "property", "weight": "major", "note": "Environment key holding the WidgetFamily; switch on it for per-size layout.", "pages": [1385, 1397]},
+  {"name": "Button(intent:)", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Pass an App Intent; a tap runs it and reloads the timeline.", "pages": [1385, 1396]},
+  {"name": "AppIntent", "framework": "AppIntents", "kind": "protocol", "weight": "major", "note": "Action a widget button runs; share one type between app and widget.", "pages": [1385, 1396]},
+  {"name": "WidgetCenter", "framework": "WidgetKit", "kind": "class", "weight": "major", "note": "App-side entry point to reload timelines; Swift-only.", "pages": [1398, 1399]},
+  {"name": "reloadTimelines", "framework": "WidgetKit", "kind": "method", "weight": "major", "note": "Call reloadTimelines(ofKind:) to reload one widget; avoid reloadAllTimelines.", "pages": [1398, 1399]},
+  {"name": "IntentDonationManager", "framework": "AppIntents", "kind": "class", "weight": "minor", "note": "Donate a widget-backed intent; intent.donate() does the same.", "pages": [1402, 1403]},
+  {"name": "RelevantIntentManager", "framework": "WidgetKit", "kind": "class", "weight": "minor", "note": "updateRelevantIntents takes RelevantIntent values with a date range.", "pages": [1404]},
+  {"name": "TimelineEntryRelevance", "framework": "WidgetKit", "kind": "struct", "weight": "minor", "note": "Score returned from an entry's relevance to rank it.", "pages": [1405]}
+],
+"mentions": ["Live Activities", "StandBy", "Today View", "macOS Sonoma", "Smart Stacks", "App Groups", "UserDefaults", "scenePhase", "getCurrentConfigurations", "Spotlight", "Siri watch face", "WidgetBundle"],
+"rules": [
+  {"rule": "Add widgets as a WidgetKit extension target; keep shared models in a framework or Swift package and share data through an app group.", "kind": "do", "pages": [1381]},
+  {"rule": "Build widget UI with SwiftUI only.", "kind": "fact", "pages": [1381]},
+  {"rule": "Request the fewest updates that keep the widget useful; the system has the final say and does not guarantee reloads.", "kind": "do", "pages": [1381, 1382]},
+  {"rule": "Reloads in these cases do not use budget: app in foreground, active audio or navigation session, app intent run, animation, locale change, Dynamic Type or accessibility change.", "kind": "fact", "pages": [1382]},
+  {"rule": "If the widget should refresh when entries run out, use .atEnd; to refresh after a date, use .after(Date); if the app or an intent reloads it, use .never.", "kind": "if-then", "pages": [1382, 1383]},
+  {"rule": "Use only Button and Toggle for widget interaction; lists fail, and a giant red X means an unsupported view.", "kind": "fact", "pages": [1384]},
+  {"rule": "Run the widget to catch unsupported views by the red X.", "kind": "test", "pages": [1384]},
+  {"rule": "Drive widget buttons and toggles with App Intents (iOS 17 and later) by passing an existing intent.", "kind": "do", "pages": [1384, 1385]},
+  {"rule": "Read the widgetFamily environment value to show a different view per size.", "kind": "do", "pages": [1385, 1397]},
+  {"rule": "Do not offer accessory corner outside watchOS; extra large is iPad and macOS only in the book's table.", "kind": "fact", "pages": [1385, 1387]},
+  {"rule": "Give every TimelineEntry a date and add a helper returning demo data for placeholder and snapshot.", "kind": "do", "pages": [1388, 1389]},
+  {"rule": "If users must choose what the widget shows, use a dynamic configuration instead of StaticConfiguration.", "kind": "if-then", "pages": [1391]},
+  {"rule": "Enable App Groups on both app and widget extension targets before sharing UserDefaults(suiteName:) data.", "kind": "do", "pages": [1393, 1394]},
+  {"rule": "Use the same App Intent type in the app target and the widget.", "kind": "do", "pages": [1396]},
+  {"rule": "If the user may be signed out or data empty, check that before layout and show a sign-in or empty view.", "kind": "if-then", "pages": [1397, 1398]},
+  {"rule": "If the app is Objective-C, wrap WidgetCenter calls in an @objc Swift class and import AppName-Swift.h.", "kind": "if-then", "pages": [1398, 1399]},
+  {"rule": "Do not call reloadAllTimelines by default; excess reloads risk being ignored.", "kind": "dont", "pages": [1398, 1399]},
+  {"rule": "Reload only the affected widget with reloadTimelines(ofKind:).", "kind": "do", "pages": [1399]},
+  {"rule": "Ship one small widget first, asking what quick information to show, whether it is interactive and which sizes fit.", "kind": "do", "pages": [1400]},
+  {"rule": "Add an in-app callout or widget guide telling users the widgets exist and how to add them.", "kind": "do", "pages": [1400, 1402]},
+  {"rule": "If users repeat an intent that powers a widget, donate it; donations also surface in Spotlight, Lock Screen suggestions and the Siri watch face.", "kind": "if-then", "pages": [1402, 1403]},
+  {"rule": "If an intent will matter later, such as a team's game, push a RelevantIntent with a date range beforehand.", "kind": "if-then", "pages": [1403, 1404]},
+  {"rule": "Return TimelineEntryRelevance scores on a self-chosen absolute scale, such as 1-10 or 1-100.", "kind": "do", "pages": [1405]}
+],
+"code_patterns": [
+  {"shows": "TimelineEntry model with date, app data and placeholder helper; provider building hourly entries with .atEnd.", "framework": "swiftui", "pages": [1388, 1391]},
+  {"shows": "Widget struct with StaticConfiguration, containerBackground, supportedFamilies, gallery name and description, plus entry view.", "framework": "swiftui", "pages": [1391, 1392]},
+  {"shows": "Interactive counter: AppIntent bumps app-group UserDefaults, provider with .never, Button(intent:), app view reading scenePhase.", "framework": "swiftui", "pages": [1393, 1396]},
+  {"shows": "Widget view switching on widgetFamily after sign-in and empty-state checks.", "framework": "swiftui", "pages": [1397, 1398]},
+  {"shows": "Swift shim exposing reloadAllTimelines to Objective-C; single-widget reload via getCurrentConfigurations.", "framework": "other", "pages": [1398, 1399]},
+  {"shows": "Intent donation via IntentDonationManager or intent.donate(), and a RelevantIntent with a date range.", "framework": "swiftui", "pages": [1402, 1404]},
+  {"shows": "TimelineEntry computing TimelineEntryRelevance from game status (10, 5, 0).", "framework": "swiftui", "pages": [1405]}
+],
+"references": [
+  {"to": "tech-siri-shortcuts", "why": "Book's 'App Shortcuts chapter': App Intents behind widget buttons", "pages": [1385, 1396]}
+],
+"synonyms": [
+  {"term": "WidgetKit", "also": ["widgets", "Home Screen widget", "Lock Screen widget"]},
+  {"term": "Widget update budget", "also": ["reload budget", "refresh budget"]},
+  {"term": "Smart Stack", "also": ["widget stack"]},
+  {"term": "Interactive widget", "also": ["widget button", "widget toggle"]},
+  {"term": "App group", "also": ["shared user defaults"]}
+],
+"version_sensitive": [
+  {"claim": "WidgetKit began with iOS 14; widgets later reached Lock Screen, StandBy, Live Activities, watchOS, iPad and macOS Sonoma.", "ios": "iOS 14", "why": "Surfaces and platforms have grown.", "risk": "medium", "pages": [1378, 1380]},
+  {"claim": "Interactive Button and Toggle via App Intents, plus smooth animations and most transitions, need iOS 17 or later.", "ios": "iOS 17", "why": "App Intents and interactivity may have changed.", "risk": "high", "pages": [1384, 1385]},
+  {"claim": "Only Button and Toggle work for interaction; lists do not and unsupported views show a red X.", "ios": null, "why": "Supported widget views may have expanded.", "risk": "medium", "pages": [1383, 1384]},
+  {"claim": "Reloads free of budget: foreground app, audio or navigation session, app intent, animation, locale change, Dynamic Type or accessibility change.", "ios": null, "why": "Apple documents and may change this list.", "risk": "medium", "pages": [1382]},
+  {"claim": "iOS tunes update patterns from the previous 24-hour usage window; frequency is not a hard rule.", "ios": null, "why": "System scheduling heuristics may change.", "risk": "medium", "pages": [1381, 1382]},
+  {"claim": "Size-by-platform table covers small to extra large and four accessory families (for example, extra large not on iPhone).", "ios": null, "why": "Families and placements may differ now.", "risk": "medium", "pages": [1386, 1387]},
+  {"claim": "Samples use .containerBackground(.fill.tertiary, for: .widget) and completion-handler TimelineProvider from the Xcode template.", "ios": "iOS 17", "why": "Widget backgrounds, iOS 26 visuals and template style may have changed.", "risk": "medium", "pages": [1383, 1396]},
+  {"claim": "Intent donation, RelevantIntentManager and TimelineEntryRelevance raise Smart Stack visibility and also reach Spotlight, Lock Screen and the Siri watch face.", "ios": null, "why": "App Intents, Siri and suggestion surfaces changed.", "risk": "high", "pages": [1402, 1405]},
+  {"claim": "Widget buttons run App Intents shared with the app target, as in the earlier App Shortcuts chapter.", "ios": null, "why": "App Intents and Shortcuts API may have changed.", "risk": "high", "pages": [1385, 1396]},
+  {"claim": "Buffer's guide: press and hold the Home Screen, tap +, then choose a widget.", "ios": null, "why": "System UI steps may differ in iOS 26.", "risk": "low", "pages": [1402]}
+]
+}

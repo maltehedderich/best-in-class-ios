@@ -1,0 +1,75 @@
+{
+"id": "ux-keyboards",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Hardware keyboard support", "gist": "Two goals: discoverable shortcuts and focus-aware navigation.", "weight": "major", "pages": [877, 878]},
+  {"name": "UIKit shortcuts via menu builder", "gist": "UIKeyCommand items inside UIMenu objects, inserted via UIMenuBuilder.", "weight": "major", "pages": [880, 881]},
+  {"name": "Shortcut discoverability overlay", "gist": "Holding Command on iPad lists shortcuts by menu; categories, titles and enabled state matter.", "weight": "major", "pages": [879, 893]},
+  {"name": "SwiftUI keyboard shortcuts", "gist": "The keyboardShortcut modifier on a Button, including semantic keys.", "weight": "major", "pages": [881, 885]},
+  {"name": "Selection follows focus", "gist": "In lists, selection tracks focus and the open action moves to a primary-action callback.", "weight": "major", "pages": [886, 887]},
+  {"name": "Standard edit actions", "gist": "Override UIResponderStandardEditActions methods for cut, copy, paste and styling shortcuts.", "weight": "minor", "pages": [887, 889]},
+  {"name": "Focus styles and debugging", "gist": "Tune or replace the focus halo; inspect focus with LLDB and a launch argument.", "weight": "minor", "pages": [893, 895]},
+  {"name": "Raw key presses and key conventions", "gist": "Handle single keys with pressesBegan; keep Tab, arrow and Return or Space behavior.", "weight": "minor", "pages": [889, 891]}
+],
+"apis": [
+  {"name": "UIKeyCommand", "framework": "UIKit", "kind": "class", "weight": "major", "note": "A shortcut; add to UIMenu children, not the legacy keyCommands override.", "pages": [878, 881]},
+  {"name": "UIMenuBuilder", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Insert menus with insertChild or insertSibling; guard system == .main.", "pages": [880, 881]},
+  {"name": "buildMenu", "framework": "UIKit", "kind": "method", "weight": "major", "note": "App delegate override; call super, then insert menus holding key commands.", "pages": [880, 881]},
+  {"name": "keyboardShortcut", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "On a Button; modifiers default to Command; pass an empty array for a bare key.", "pages": [882, 885]},
+  {"name": "KeyEquivalent", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Constants for arrows, escape, delete, home, end, page keys, tab, space, return.", "pages": [883, 884]},
+  {"name": "defaultAction", "framework": "SwiftUI", "kind": "constant", "weight": "minor", "note": "Semantic key resolved from keyboard type and locale; Return without Command in US.", "pages": [885]},
+  {"name": "selectionFollowsFocus", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true with allowsFocus on table and collection views for keyboard navigation.", "pages": [886]},
+  {"name": "performPrimaryActionForRowAt", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Put open logic here instead of didSelectRowAt; runs on tap and on Return.", "pages": [886, 887]},
+  {"name": "UIResponderStandardEditActions", "framework": "UIKit", "kind": "protocol", "weight": "minor", "note": "Override cut, copy, paste, selectAll, toggleBoldface, toggleItalics, toggleUnderline, increaseSize, decreaseSize.", "pages": [887, 889]},
+  {"name": "pressesBegan", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Read press.key.keyCode; call super for unhandled keys; pair with pressesEnded.", "pages": [889, 890]},
+  {"name": "wantsPriorityOverSystemBehavior", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "On UIKeyCommand, overrides system key behavior; the book advises against it.", "pages": [891]},
+  {"name": "discoverabilityTitle", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Overrides the shortcut's title in the overlay.", "pages": [892]},
+  {"name": "canPerformAction", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Return false to dim a shortcut in the overlay; validate retitles a command from app state.", "pages": [892, 893]},
+  {"name": "focusEffect", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Assign a UIFocusHaloEffect to reshape the halo, or nil for a custom style.", "pages": [893, 894]},
+  {"name": "didUpdateFocus", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Check context.nextFocusedItem == self to restyle the focused view.", "pages": [894]},
+  {"name": "UIFocusDebugger.checkFocusability", "framework": "UIKit", "kind": "function", "weight": "minor", "note": "po in LLDB; why a view is or is not focusable. checkFocusGroupTree lists its focus groups.", "pages": [894, 895]},
+  {"name": "-UIFocusLookDebuggerEnabled", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Scheme launch argument (YES) for a tab-order overlay; screenshot spells it Loop.", "pages": [895]}
+],
+"mentions": ["UIMenu", "UIFocusHaloEffect", "allowsFocus", "selectionFollowsFocusForItemAt", "insertChild", "insertSibling", "canBecomeFirstResponder", "pressesEnded", "LLDB", "keyCommands", "checkFocusGroupTree", "validate"],
+"rules": [
+  {"rule": "Define UIKit shortcuts as UIKeyCommand children of UIMenu items inserted in buildMenu(with:), not through keyCommands.", "kind": "do", "pages": [879, 881]},
+  {"rule": "Avoid the keyCommands override: its shortcuts appear uncategorized in the overlay and it is not the API Apple promotes.", "kind": "dont", "pages": [879, 880]},
+  {"rule": "If shortcuts come from the menu builder, skip canBecomeFirstResponder and becomeFirstResponder; only supply the action method.", "kind": "if-then", "pages": [881]},
+  {"rule": "Attach keyboardShortcut to a control that already performs an action, typically a Button; its title is the overlay title.", "kind": "do", "pages": [881, 883]},
+  {"rule": "If keyboardShortcut gets no modifiers argument, SwiftUI adds Command; pass an empty array for a bare key.", "kind": "if-then", "pages": [883]},
+  {"rule": "Do not bind plain Space with Command: Command-Space is the system search shortcut.", "kind": "dont", "pages": [883]},
+  {"rule": "If a list or grid needs keyboard focus, set allowsFocus and selectionFollowsFocus to true.", "kind": "if-then", "pages": [886]},
+  {"rule": "If selection follows focus, move the open logic from didSelectRowAt to performPrimaryActionForRowAt, or focusing a row opens it.", "kind": "if-then", "pages": [886, 887]},
+  {"rule": "Override UIResponderStandardEditActions methods for Command-X, C, V, A, B, I, U, plus and minus; they also fire from editing gestures.", "kind": "do", "pages": [887, 889]},
+  {"rule": "If a standard edit action does not fire, check whether the view is first responder or another responder handles it.", "kind": "test", "pages": [889]},
+  {"rule": "Keep key conventions: Tab between groups, arrows within an area, Return or Space selects.", "kind": "do", "pages": [890]},
+  {"rule": "For a custom shortcut category, insert a titled UIMenu with insertSibling, then add to it with insertChild by identifier.", "kind": "do", "pages": [891]},
+  {"rule": "Disable unavailable shortcuts instead of removing them, via canPerformAction, so people see they exist.", "kind": "do", "pages": [892, 893]},
+  {"rule": "For a custom focus look, set focusEffect to nil and restyle in didUpdateFocus.", "kind": "do", "pages": [893, 894]},
+  {"rule": "Debug focus with po UIFocusDebugger.checkFocusability(for:) in LLDB, or the scheme launch argument plus Option (and Control).", "kind": "test", "pages": [894, 895]}
+],
+"code_patterns": [
+  {"shows": "buildMenu override inserting an inline UIMenu with a UIKeyCommand into the Edit menu", "framework": "uikit", "pages": [880, 881]},
+  {"shows": "Button with keyboardShortcut using space, return and defaultAction", "framework": "swiftui", "pages": [882, 885]}
+],
+"references": [
+  {"to": "ux-pointer", "why": "The iPadOS pointer is covered in the next chapter", "pages": [877]}
+],
+"synonyms": [
+  {"term": "keyboard shortcuts", "also": ["hotkeys", "key commands", "key equivalents"]},
+  {"term": "discoverability overlay", "also": ["discoverability interface", "discoverability window"]},
+  {"term": "hardware keyboard", "also": ["external keyboard", "keyboard navigation"]},
+  {"term": "focus halo", "also": ["focus ring", "focus effect"]}
+],
+"version_sensitive": [
+  {"claim": "Hardware keyboards and the pointer APIs became first-class on iPadOS around iOS 13.4.", "ios": "iOS 13.4", "why": "Historical framing; iPad keyboard behavior has evolved.", "risk": "low", "pages": [877]},
+  {"claim": "keyCommands is the old way and UIMenuBuilder is the blessed API; legacy shortcuts show uncategorized.", "ios": null, "why": "Replacement advice; iPadOS 26 menu bar may change this.", "risk": "medium", "pages": [878, 880]},
+  {"claim": "Holding Command on iPad shows the discoverability overlay with File, Edit and View tabs and a search icon.", "ios": null, "why": "System chrome may have changed with the iPadOS 26 redesign.", "risk": "medium", "pages": [879, 880]},
+  {"claim": "Starting with iOS 15, first responder status follows focus, so menu-based shortcuts need no first-responder code.", "ios": "iOS 15", "why": "Tied to an older iOS version.", "risk": "medium", "pages": [881]},
+  {"claim": "keyboardShortcut must attach to an action-performing control like Button; ad hoc closures are not accepted.", "ios": null, "why": "New SwiftUI API may have changed this.", "risk": "low", "pages": [881, 882]},
+  {"claim": "defaultAction maps to Return without Command on American localization.", "ios": null, "why": "System mapping may change.", "risk": "low", "pages": [885]},
+  {"claim": "Most views use UIFocusHaloEffect by default; table and collection items use a highlighted effect.", "ios": null, "why": "Default focus visuals may differ in iOS 26.", "risk": "medium", "pages": [893]},
+  {"claim": "Launch argument -UIFocusLookDebuggerEnabled YES, then Option or Option and Control, shows focus overlays.", "ios": null, "why": "Xcode scheme UI; spelling differs in screenshot (Loop).", "risk": "medium", "pages": [895]}
+]
+}

@@ -1,0 +1,51 @@
+{
+"id": "a11y-focus",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Accessibility focus", "gist": "The element an assistive technology currently rests on; focused is not selected, and a focused element can then be activated.", "weight": "major", "pages": [126, 127]},
+  {"name": "Responding to focus in UIKit", "gist": "Override the three UIAccessibilityFocus methods on an accessibility element to run logic on focus changes.", "weight": "major", "pages": [127, 131]},
+  {"name": "Responding to focus in SwiftUI", "gist": "Bind an AccessibilityFocusState value to views with accessibilityFocused to read focus and set it from code.", "weight": "major", "pages": [128, 130]},
+  {"name": "Automatic actions on focus", "gist": "Run a low-cost action when an element gains focus so assistive users need fewer steps.", "weight": "minor", "pages": [130, 131]},
+  {"name": "Switch Control versus VoiceOver focus", "gist": "Tell the technologies apart with identifiers, or scope a SwiftUI focus state to one technology.", "weight": "minor", "pages": [132, 135]}
+],
+"apis": [
+  {"name": "UIAccessibilityFocus", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Informal protocol with the three focus callbacks and the technology identifier query.", "pages": [126, 132]},
+  {"name": "accessibilityElementDidBecomeFocused", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to react when the element gains focus.", "pages": [127, 131]},
+  {"name": "accessibilityElementDidLoseFocus", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to react when the element loses focus.", "pages": [127, 131]},
+  {"name": "accessibilityElementIsFocused", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override; returns a Bool for the focus state.", "pages": [127, 131]},
+  {"name": "AccessibilityFocusState", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Property wrapper holding focus; init(for:) limits it to one technology.", "pages": [128, 135]},
+  {"name": "accessibilityFocused", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Bind a view to the focus state; equals: ties it to one value.", "pages": [128, 134]},
+  {"name": "AssistiveTechnologyIdentifier", "framework": "UIKit", "kind": "other", "weight": "minor", "note": "Values .notificationSwitchControl and .notificationVoiceOver name the active technology.", "pages": [132, 133]},
+  {"name": "accessibilityAssistiveTechnologyFocusedIdentifiers", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Call on an element or view controller; nil when no technology is active.", "pages": [132]},
+  {"name": "UIAccessibility.focusedElement", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Static query; optional AssistiveTechnologyIdentifier via using:.", "pages": [133]},
+  {"name": "AccessibilityTechnologies", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Pass a value such as .voiceOver to AccessibilityFocusState(for:).", "pages": [134, 135]}
+],
+"mentions": ["VoiceOver", "Switch Control"],
+"rules": [
+  {"rule": "Do not treat focus as selection or activation; a focused element only becomes activatable.", "kind": "dont", "pages": [126]},
+  {"rule": "In UIKit, override the focus methods of UIAccessibilityFocus to run logic on focus changes.", "kind": "do", "pages": [127]},
+  {"rule": "In SwiftUI, bind an @AccessibilityFocusState property with accessibilityFocused and read it to know the focus state.", "kind": "do", "pages": [128, 129]},
+  {"rule": "Expect SwiftUI to reset the bound value to false (Bool) or nil (custom type) when focus leaves.", "kind": "fact", "pages": [129]},
+  {"rule": "To move focus from code in SwiftUI, assign the focus state property.", "kind": "do", "pages": [129]},
+  {"rule": "When setting initial focus in onAppear, delay the assignment briefly; the sample waits 0.35 seconds.", "kind": "do", "pages": [130]},
+  {"rule": "If an action is low cost (no deletion, no screen change) and helpful on every focus, run it automatically on focus.", "kind": "if-then", "pages": [130, 131]},
+  {"rule": "If Switch Control and VoiceOver need different behavior, compare accessibilityAssistiveTechnologyFocusedIdentifiers with the identifier values.", "kind": "if-then", "pages": [132]},
+  {"rule": "Pass nil to UIAccessibility.focusedElement to get the latest focused element from any technology.", "kind": "do", "pages": [133]},
+  {"rule": "Make a focus state used with equals: an optional Hashable type, since SwiftUI sets it to nil when focus leaves.", "kind": "do", "pages": [134]},
+  {"rule": "If only one technology matters in SwiftUI, create the state with AccessibilityFocusState(for:) and an AccessibilityTechnologies value.", "kind": "if-then", "pages": [134, 135]}
+],
+"code_patterns": [
+  {"shows": "Boolean AccessibilityFocusState with accessibilityFocused and onChange updating text per focus state.", "framework": "swiftui", "pages": [128, 129]},
+  {"shows": "Enum-based focus state with equals:, moving focus to a text field from a delayed onAppear.", "framework": "swiftui", "pages": [129, 130]},
+  {"shows": "UIView overrides of the three focus methods updating a label.", "framework": "uikit", "pages": [131]},
+  {"shows": "Reading the active technology identifier and the VoiceOver-focused element.", "framework": "uikit", "pages": [132, 133]}
+],
+"references": [
+  {"to": "a11y-switch-control", "why": "Its focus section covers moving focus in UIKit and automatic low-cost actions.", "pages": [129, 130]}
+],
+"synonyms": [
+  {"term": "Accessibility focus", "also": ["VoiceOver focus"]}
+],
+"version_sensitive": []
+}

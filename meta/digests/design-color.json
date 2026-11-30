@@ -1,0 +1,59 @@
+{
+"id": "design-color",
+"shape": "design-guidance",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Typography colors first", "gist": "Choose colors for heading, subheading, body and description text before other colors; text color sets the visual hierarchy.", "weight": "major", "pages": [523, 529]},
+  {"name": "Color hierarchy", "gist": "Rank text and controls with color: lighter shade for subheadings, tint for tappable rows, soft gray to group content.", "weight": "major", "pages": [524, 527]},
+  {"name": "Fewer colors on iOS", "gist": "iOS interfaces need fewer colors than web; don't overdo color.", "weight": "minor", "pages": [520, 523]},
+  {"name": "Semantic colors", "gist": "Colors named by role (label, secondaryLabel) instead of value; iOS ships many and they adapt to color scheme and accessibility settings.", "weight": "major", "pages": [530, 532]},
+  {"name": "Asset catalog color sets", "gist": "Custom semantic colors live in an Xcode asset catalog with light, dark and high-contrast values under one name.", "weight": "major", "pages": [530, 531]},
+  {"name": "Dark mode design", "gist": "Design dark mode from the start, test on device, and watch for contrast issues; iOS also shifts colors of elevated surfaces.", "weight": "major", "pages": [532, 534]},
+  {"name": "App-wide themes", "gist": "A custom theme option is hard to implement; tell developers early. A light/dark/system picker is not a theme.", "weight": "minor", "pages": [534, 535]},
+  {"name": "Tint and accent color", "gist": "The tint colors system elements such as the back button; use the brand color for it and for primary button fill or text.", "weight": "major", "pages": [536, 537]},
+  {"name": "Color accessibility and localization", "gist": "Check contrast, color blind users, regional color meanings and increased-contrast or reduced-transparency settings.", "weight": "major", "pages": [537, 538]},
+  {"name": "SF Symbols colors and rendering styles", "gist": "SF Symbols follow light/dark, fonts and weight, accept colors, and render as monochrome, palette or hierarchical.", "weight": "major", "pages": [538, 540]}
+],
+"apis": [
+  {"name": "labelColor", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Semantic text color; secondaryLabelColor and lower tiers give lighter text.", "pages": [530]},
+  {"name": "systemBackgroundColor", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Semantic primary background; secondary and tertiary variants layer grouped content.", "pages": [530]},
+  {"name": "UIUserInterfaceLevel", "framework": "UIKit", "kind": "enum", "weight": "minor", "note": "Elevation level that makes iOS adjust control colors in dark mode.", "pages": [533]},
+  {"name": "Accessibility Inspector", "framework": "Xcode", "kind": "tool", "weight": "minor", "note": "Its color contrast calculator checks contrast while testing.", "pages": [537]},
+  {"name": "SF Symbols", "framework": "SF Symbols", "kind": "tool", "weight": "minor", "note": "Free macOS app to preview symbols, colors and rendering styles and prototype icons.", "pages": [538, 540]}
+],
+"mentions": [],
+"rules": [
+  {"rule": "Decide the colors for heading, subheading, body and description text first, and pick the background early since it shapes how content chunks look.", "kind": "do", "pages": [528, 529]},
+  {"rule": "Make subheadings a few shades lighter than headings to show their lower role in the hierarchy.", "kind": "do", "pages": [524]},
+  {"rule": "Apply the tint to rows or controls that are actionable, not merely informational, so they read as tappable.", "kind": "do", "pages": [524, 525]},
+  {"rule": "If using a grouped gray background, put rows on soft white; if the screen needs a white background, use rows in a soft gray lighter than the default gray.", "kind": "if-then", "pages": [525, 527]},
+  {"rule": "Do not copy the large palettes common on web; expect fewer colors on iOS and treat that as a good sign.", "kind": "dont", "pages": [522, 523]},
+  {"rule": "Define app colors as semantic colors named by purpose, not by raw value or plain color name, even for a specific gray.", "kind": "do", "pages": [530, 531]},
+  {"rule": "Create custom colors in the Xcode asset catalog with light, dark and high-contrast values under one name, not one name per mode.", "kind": "do", "pages": [530, 531]},
+  {"rule": "Design dark mode from the start, not only light mockups, and test it on a device early; contrast mistakes are the most common problem.", "kind": "do", "pages": [532, 533]},
+  {"rule": "If a surface is elevated, such as a sheet over a view with the same background, expect iOS to shift its color slightly; rely on system colors to keep depth.", "kind": "if-then", "pages": [533, 534]},
+  {"rule": "If the app needs an app-wide theme option, tell developers early; it is complex and full of edge cases.", "kind": "if-then", "pages": [534]},
+  {"rule": "Offer a light, dark or follow-system appearance picker as a cheap setting; the system supports it directly.", "kind": "do", "pages": [535]},
+  {"rule": "Use the brand's primary color as the app tint, with close light and dark variants, and reuse it as primary button fill or text color.", "kind": "do", "pages": [536, 537]},
+  {"rule": "Treat a 7:1 contrast ratio as the iOS target; system semantic colors mostly meet it, but some combinations still fail.", "kind": "fact", "pages": [537]},
+  {"rule": "Check contrast values in the design tool, or with the Accessibility Inspector color contrast calculator.", "kind": "test", "pages": [537]},
+  {"rule": "Consider color blind users; the Color Filter setting can tint what they see.", "kind": "do", "pages": [537, 538]},
+  {"rule": "Do not let color alone carry meaning, since meanings vary by region; pair it with an icon, such as a trash can on delete.", "kind": "dont", "pages": [538]},
+  {"rule": "If increased contrast or reduced transparency would clash with your colors, supply different colors for those settings.", "kind": "if-then", "pages": [538]},
+  {"rule": "Prefer SF Symbols for icons; they follow light/dark, align with fonts and accept colors in several rendering styles.", "kind": "do", "pages": [538, 540]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "semantic colors", "also": ["dynamic colors", "system colors", "named colors"]},
+  {"term": "dark mode", "also": ["dark appearance"]}
+],
+"version_sensitive": [
+  {"claim": "iOS has used semantic colors since iOS 13.", "ios": "iOS 13", "why": "Version-tied claim.", "risk": "low", "pages": [530]},
+  {"claim": "The navigation bar back button takes the tint color (blue in Shortcuts, green in Fitness).", "ios": null, "why": "Nav bar chrome was redesigned with Liquid Glass in iOS 26.", "risk": "high", "pages": [536]},
+  {"claim": "A sheet shows a slightly lighter dark color when elevated above its presenting view (Mail compose).", "ios": null, "why": "Sheet and material appearance changed with Liquid Glass.", "risk": "high", "pages": [533, 534]},
+  {"claim": "System colors have default and accessible RGB values for light and dark (red light 255/59/48, dark 255/69/58).", "ios": null, "why": "Apple may adjust system color values.", "risk": "medium", "pages": [531, 532]},
+  {"claim": "7:1 is the gold-standard contrast ratio on iOS.", "ios": null, "why": "A number that guidance may change.", "risk": "medium", "pages": [537]},
+  {"claim": "Dark mode toggles from Notification Center and is offered at device setup.", "ios": null, "why": "The control location and setup flow may differ.", "risk": "medium", "pages": [533]}
+]
+}

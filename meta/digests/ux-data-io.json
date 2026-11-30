@@ -1,0 +1,74 @@
+{
+"id": "ux-data-io",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Data import and export", "gist": "Let people get data into and out of the app; ownership builds trust and covers shutdown, migration and sharing.", "weight": "major", "pages": [968, 969]},
+  {"name": "Content types (Uniform Type Identifiers)", "gist": "Hierarchical UT types tell other apps what kind of data is sent; custom models need a custom type.", "weight": "major", "pages": [970, 970]},
+  {"name": "Codable models", "gist": "Conform models to Codable to encode to and decode from JSON or disk.", "weight": "major", "pages": [970, 972]},
+  {"name": "Transferable", "gist": "Declarative protocol for sharing a model via copy and paste, drag and drop, share sheet and disk, using ordered representations.", "weight": "major", "pages": [972, 975]},
+  {"name": "Placing import and export controls", "gist": "Put I/O in obvious places: settings, a button in the editing context, or an action revealed by selection.", "weight": "major", "pages": [976, 978]},
+  {"name": "Avoiding custom share sheets", "gist": "Use the system share sheet; rebuilding it adds friction and wasted effort.", "weight": "minor", "pages": [982, 983]},
+  {"name": "Share sheet", "gist": "The trusted system export UI, shown with the share glyph and driven by UIActivityViewController or ShareLink.", "weight": "major", "pages": [983, 986]}
+],
+"apis": [
+  {"name": "Codable", "framework": "Swift", "kind": "protocol", "weight": "major", "note": "Adopt on models from the start; synthesized when all properties are Codable.", "pages": [970, 971]},
+  {"name": "Uniform Type Identifiers", "framework": "UniformTypeIdentifiers", "kind": "framework", "weight": "major", "note": "Hierarchical content types; create a custom type for a custom model.", "pages": [970, 970]},
+  {"name": "Transferable", "framework": "SwiftUI", "kind": "protocol", "weight": "major", "note": "Adopt to share a model via copy and paste, drag and drop, share sheet and disk.", "pages": [972, 975]},
+  {"name": "transferRepresentation", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Static property returning ordered representations; first one the receiver supports wins.", "pages": [973, 975]},
+  {"name": "CodableRepresentation", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Shares via Codable, JSON by default; needs a content type. Prose spells it CodeableRepresentation.", "pages": [973, 975]},
+  {"name": "DataRepresentation", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Convert to or from Data, for blobs or formats such as csv.", "pages": [973, 973]},
+  {"name": "FileRepresentation", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Share as a file and pass a URL; avoids loading large items into memory.", "pages": [973, 973]},
+  {"name": "ProxyRepresentation", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Expose part of a model, such as text, as a type the system supports.", "pages": [973, 974]},
+  {"name": "UIPasteBoard", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Copy and paste support; avoid querying it at launch. Spelled as printed.", "pages": [983, 983]},
+  {"name": "UIActivityViewController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Presents the system share sheet; takes activityItems and optional applicationActivities.", "pages": [984, 985]},
+  {"name": "UIViewControllerRepresentable", "framework": "SwiftUI", "kind": "protocol", "weight": "minor", "note": "Wrap UIActivityViewController for SwiftUI use.", "pages": [984, 985]},
+  {"name": "ShareLink", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Direct SwiftUI route to the share sheet; takes item, subject and message.", "pages": [985, 986]},
+  {"name": "square.and.arrow.up", "framework": "SF Symbols", "kind": "constant", "weight": "minor", "note": "Standard share glyph name, with several variants.", "pages": [983, 984]}
+],
+"mentions": ["Encodable", "Decodable", "UIPasteButton", "PDFKit", "TabularData", "AirPrint", "AirDrop", "Drag and Drop", "iCloud", "Siri Shortcuts"],
+"rules": [
+  {"rule": "Offer data import and export so people own their data and can move it elsewhere.", "kind": "do", "pages": [968, 969]},
+  {"rule": "Give a model two abilities for data I/O: conversion to and from binary data, and a declared content type.", "kind": "fact", "pages": [969, 969]},
+  {"rule": "If sharing basic types such as text, images or media, rely on the system; for a custom model, create a custom content type.", "kind": "if-then", "pages": [970, 970]},
+  {"rule": "Make models conform to Codable from the start; it is synthesized when every property is Codable, else implement the coding initializers manually.", "kind": "do", "pages": [970, 971]},
+  {"rule": "If JSON keys do not match property names, use a CodingKeys enum rather than naming a property after the key.", "kind": "if-then", "pages": [971, 972]},
+  {"rule": "If a value is nested in a wrapper object, use an intermediary model or custom encoding and decoding.", "kind": "if-then", "pages": [972, 972]},
+  {"rule": "Adopt Transferable on models to get copy and paste, drag and drop, share sheet and saving to disk together.", "kind": "do", "pages": [972, 973]},
+  {"rule": "If an item is large (such as video), use FileRepresentation; if only one property is needed, such as text, use ProxyRepresentation.", "kind": "if-then", "pages": [973, 974]},
+  {"rule": "Provide a content type for every Transferable representation, ordered from most specific to most general; the receiver uses the first it supports.", "kind": "do", "pages": [974, 975]},
+  {"rule": "Place import and export where people look first: a settings view, or the editing view when they are changing data.", "kind": "do", "pages": [976, 976]},
+  {"rule": "If exporting applies to selected items, reveal the export action once something is selected.", "kind": "if-then", "pages": [978, 978]},
+  {"rule": "If an export takes long to gather, such as years of server-side data, state that it finishes later and how it will be delivered.", "kind": "if-then", "pages": [978, 979]},
+  {"rule": "If client-side import or export is expensive and not asynchronous, show progress or status updates.", "kind": "if-then", "pages": [979, 980]},
+  {"rule": "If several formats exist, make that obvious and make choosing one clear, for example by listing formats in the row.", "kind": "if-then", "pages": [980, 981]},
+  {"rule": "Use the system share sheet for export but keep the app's colors and fonts in the surrounding screens.", "kind": "do", "pages": [981, 982]},
+  {"rule": "Do not recreate the system share sheet; only specialize export to a social network through deep links, if at all.", "kind": "dont", "pages": [982, 983]},
+  {"rule": "Do not query the pasteboard at launch or similar lifecycle points, since iOS shows an alert; use editing menu items for copy and paste.", "kind": "dont", "pages": [983, 983]},
+  {"rule": "Present sharing with the box-and-up-arrow glyph, SF Symbols name square.and.arrow.up or a variant.", "kind": "do", "pages": [983, 984]},
+  {"rule": "In UIKit, supply UIActivity items to UIActivityViewController; in SwiftUI, use ShareLink or wrap the controller in a representable.", "kind": "do", "pages": [984, 986]},
+  {"rule": "Consider AirPrint, PDFKit (PDF), TabularData (CSV), AirDrop, drag and drop and iCloud as further data I/O routes.", "kind": "do", "pages": [986, 986]}
+],
+"code_patterns": [
+  {"shows": "CodingKeys enum mapping a differently named JSON key onto a property.", "framework": "swiftui", "pages": [972, 972]},
+  {"shows": "Transferable extension exporting only a text property with ProxyRepresentation.", "framework": "swiftui", "pages": [974, 974]},
+  {"shows": "Transferable extension offering a custom content type first and plain text as fallback with CodableRepresentation.", "framework": "swiftui", "pages": [975, 975]},
+  {"shows": "UIViewControllerRepresentable wrapping UIActivityViewController with items, excluded types and a completion handler.", "framework": "both", "pages": [984, 985]},
+  {"shows": "ShareLink sharing a URL with a title, subject and message.", "framework": "swiftui", "pages": [985, 986]}
+],
+"references": [
+  {"to": "ux-loading-states", "why": "Progress and status for long-running tasks such as imports and exports", "pages": [980, 980]}
+],
+"synonyms": [
+  {"term": "Data I/O", "also": ["import and export", "get a copy of your data"]},
+  {"term": "Share sheet", "also": ["activity view controller", "share button"]},
+  {"term": "Content types", "also": ["UT types", "UTType"]}
+],
+"version_sensitive": [
+  {"claim": "Transferable was introduced in iOS 16 for serializing models and sharing them.", "ios": "iOS 16", "why": "Newer iOS releases may have added representations.", "risk": "low", "pages": [972, 972]},
+  {"claim": "The system share sheet is shown as a familiar sheet with an app row and Copy and Save to Files actions.", "ios": null, "why": "Sheet appearance and layout may have changed with Liquid Glass.", "risk": "high", "pages": [977, 977]},
+  {"claim": "Querying the pasteboard at launch triggers a constant system alert; UIPasteButton is called the more nascent option.", "ios": null, "why": "Pasteboard permission behavior and paste APIs may have changed.", "risk": "medium", "pages": [983, 983]},
+  {"claim": "Siri Shortcuts and similar automation are named as ways data lives on beyond the app.", "ios": null, "why": "Siri and Shortcuts integration moved toward App Intents.", "risk": "high", "pages": [968, 968]},
+  {"claim": "The share glyph is the SF Symbols name square.and.arrow.up, with several listed variants.", "ios": null, "why": "SF Symbols names and variants may have changed.", "risk": "low", "pages": [983, 984]}
+]
+}

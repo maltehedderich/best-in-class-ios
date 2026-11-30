@@ -1,0 +1,65 @@
+{
+"id": "design-navigation",
+"shape": "design-guidance",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Hierarchical navigation", "gist": "One route per destination; users drill down with a navigation controller and retrace steps with back buttons.", "weight": "major", "pages": [452, 454]},
+  {"name": "Flat navigation", "gist": "Distinct content categories are peers, usually presented through a tab bar with one tab per path.", "weight": "major", "pages": [454, 455]},
+  {"name": "Context or experience driven navigation", "gist": "The experience dictates navigation and content is discovered along the way; suits games and immersive apps.", "weight": "minor", "pages": [456]},
+  {"name": "Combining navigation types", "gist": "Real apps mix types, such as a hierarchical stack inside one tab of a flat layout.", "weight": "minor", "pages": [457, 458]},
+  {"name": "Use stock navigation controls", "gist": "Following the stock UIKit and SwiftUI controls gives correct push direction and system behaviors without extra work.", "weight": "major", "pages": [458, 461]},
+  {"name": "Navigation on iPadOS", "gist": "The iPhone structure may not fit iPad; adapt with size classes, such as a split view at regular width and a tab bar at compact width.", "weight": "major", "pages": [461, 464]},
+  {"name": "Persist selections in hierarchical navigation", "gist": "Keep the tapped row highlighted on push and deselect it as the user pops back, so the breadcrumb stays.", "weight": "major", "pages": [464, 466]},
+  {"name": "Chevrons imply push", "gist": "The right chevron promises a push onto the navigation stack, not a modal presentation.", "weight": "minor", "pages": [467]},
+  {"name": "Segmented controls and toolbars are not navigation", "gist": "Segmented controls switch data in the current context; toolbars hold actions for the visible view.", "weight": "minor", "pages": [467, 468]}
+],
+"apis": [
+  {"name": "UISplitViewController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Assign a controller per column plus a compact fallback so one structure adapts across size classes.", "pages": [462]},
+  {"name": "setViewController", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Sets the controller for .primary, .supplementary, .secondary and .compact columns.", "pages": [462]},
+  {"name": "horizontalSizeClass", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Read from traitCollection and compare with .regular to choose the navigation layout instead of checking the device.", "pages": [463]},
+  {"name": "@Environment", "framework": "SwiftUI", "kind": "keyword", "weight": "minor", "note": "Use @Environment(\\.horizontalSizeClass) to switch between a tab layout and a split layout.", "pages": [463, 464]},
+  {"name": "userInterfaceIdiom", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Do not branch navigation on UIDevice.current.userInterfaceIdiom == .pad.", "pages": [463]},
+  {"name": "transitionCoordinator", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Animate row deselection alongside the pop and restore the selection if the transition is cancelled.", "pages": [465, 466]}
+],
+"mentions": ["UITableView", "List", "Slide Over", "Swift Playgrounds"],
+"rules": [
+  {"rule": "Keep navigation in a background role: it should work without drawing attention.", "kind": "do", "pages": [451, 469]},
+  {"rule": "If the app's primary content is of one central type, use hierarchical navigation with a navigation controller.", "kind": "if-then", "pages": [452, 454]},
+  {"rule": "If the app has distinct content categories that make little sense bundled together, use flat navigation with a tab bar, one tab per path.", "kind": "if-then", "pages": [454, 455]},
+  {"rule": "If the experience itself should drive navigation (game, immersive magazine, kids' learning app), use context driven navigation and reveal content gradually.", "kind": "if-then", "pages": [456, 466]},
+  {"rule": "Mix navigation types when the app calls for it, such as a drill-down stack in one tab of a tab layout; consider a page control for readable content.", "kind": "do", "pages": [457, 458]},
+  {"rule": "Make navigation clear: no guesswork, useful navigation bar titles, copy that shows where the user is, and a clear way back at every point.", "kind": "do", "pages": [458]},
+  {"rule": "Use navigation bars and tab bars as designed; use the stock UIKit and SwiftUI controls instead of reinventing navigation.", "kind": "do", "pages": [458, 460]},
+  {"rule": "In left-to-right locales, content is pushed by sliding in from the right edge; stock controls handle this, so do not skip them.", "kind": "fact", "pages": [459, 461]},
+  {"rule": "Use stock controls to get system additions free, such as long-pressing the back button to pick a screen to pop to.", "kind": "do", "pages": [460, 461]},
+  {"rule": "If the app targets iPad, revisit the iPhone navigation structure; a merely stretched layout is baseline effort.", "kind": "if-then", "pages": [461, 464]},
+  {"rule": "If the app uses flat navigation, show a split view at regular size classes and a tab bar at compact size classes.", "kind": "if-then", "pages": [462, 463]},
+  {"rule": "Do not switch navigation on userInterfaceIdiom == .pad; use horizontalSizeClass via traitCollection (UIKit) or @Environment (SwiftUI).", "kind": "dont", "pages": [463, 464]},
+  {"rule": "Account for multitasking: an iPad app in a small Slide Over window must not get navigation meant for a large screen.", "kind": "fact", "pages": [464]},
+  {"rule": "Do not deselect a tapped row right after pushing; keep it highlighted and deselect it as the user pops back.", "kind": "dont", "pages": [464, 465]},
+  {"rule": "With a table or collection view controller or a SwiftUI List, the pop-time deselection is automatic; with a view you embedded yourself, implement it.", "kind": "if-then", "pages": [465]},
+  {"rule": "Animate deselection via transitionCoordinator and reselect the row in the completion if the transition was cancelled.", "kind": "do", "pages": [465, 466]},
+  {"rule": "Check against the Settings app: tap an option, swipe back and watch the highlight fade during the pop.", "kind": "test", "pages": [465]},
+  {"rule": "Choose the type from the content: many unique experiences mean flat, centralized content that builds on itself means hierarchical.", "kind": "if-then", "pages": [466]},
+  {"rule": "Do not show a right chevron for a modal presentation; the chevron signals a push.", "kind": "dont", "pages": [467]},
+  {"rule": "Do not use a segmented control or toolbar for navigation; use segments to switch data in the current context and toolbars for the view's common actions.", "kind": "dont", "pages": [467, 468]}
+],
+"code_patterns": [
+  {"shows": "UISplitViewController with controllers per column (.primary, .supplementary, .secondary) and a tab bar controller for .compact.", "framework": "uikit", "pages": [462]},
+  {"shows": "Branching navigation on horizontalSizeClass (UIKit trait collection, SwiftUI @Environment), not on device idiom.", "framework": "both", "pages": [463, 464]},
+  {"shows": "UIViewController extension deselecting the selected table row via the transitionCoordinator and reselecting it if the pop is cancelled.", "framework": "uikit", "pages": [465, 466]}
+],
+"references": [],
+"synonyms": [
+  {"term": "hierarchical navigation", "also": ["drill-down navigation", "push navigation", "navigation stack"]},
+  {"term": "flat navigation", "also": ["tab-based navigation", "tab bar navigation"]},
+  {"term": "split view", "also": ["sidebar", "master-detail"]},
+  {"term": "size class", "also": ["compact width", "regular width"]}
+],
+"version_sensitive": [
+  {"claim": "Navigation bars, tab bars and toolbars are described and pictured in their iOS 15 era form; navigation is said to have barely changed since iOS 1.", "ios": "iOS 15", "why": "Liquid Glass in iOS 26 redesigned navigation bars, tab bars and toolbars.", "risk": "high", "pages": [450, 469]},
+  {"claim": "On iPad, flat navigation is a sidebar split view at regular width and a bottom tab bar at compact width (Photos example).", "ios": null, "why": "iPad tab bar and sidebar chrome and adaptive behavior may have changed.", "risk": "high", "pages": [462, 463]},
+  {"claim": "Example apps (News with five tabs on iOS 15.3, Photos, Podcasts, Books, Settings) reflect their iOS 15-era structure.", "ios": "iOS 15", "why": "Stock app structure and navigation chrome have been redesigned since.", "risk": "medium", "pages": [454, 459]},
+  {"claim": "setViewController(_:for:) with .primary, .supplementary, .secondary and .compact is presented as a recent way to adapt split views to size classes.", "ios": null, "why": "The API and its recommended use may have been superseded or extended.", "risk": "medium", "pages": [462]}
+]
+}

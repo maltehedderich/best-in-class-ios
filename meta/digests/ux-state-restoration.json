@@ -1,0 +1,67 @@
+{
+"id": "ux-state-restoration",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "State restoration with NSUserActivity", "gist": "The app records a small activity describing where the user is; the system returns it at next launch so the app reopens there.", "weight": "major", "pages": [736, 743]},
+  {"name": "UIKit scene state restoration", "gist": "Register the activity type, set the scene's activity while navigating, opt in in the scene delegate, restore in willConnectTo.", "weight": "major", "pages": [738, 743]},
+  {"name": "SwiftUI state restoration", "gist": "Vend the activity with the userActivity modifier and consume it with onContinueUserActivity on the WindowGroup content.", "weight": "major", "pages": [743, 745]},
+  {"name": "SceneStorage", "gist": "A property wrapper used like @State whose value is restored per scene, for small plist-type values.", "weight": "major", "pages": [745, 747]},
+  {"name": "Choosing activity types", "gist": "One activity per scene delegate is usually enough; add more only for drastically different flows.", "weight": "minor", "pages": [747, 748]},
+  {"name": "Testing state restoration", "gist": "Force quit clears preserved state, so leave to the Home Screen and relaunch from Xcode instead.", "weight": "minor", "pages": [749, 749]},
+  {"name": "Restoration extension", "gist": "Request more time for slow restoration; the launch image stays up while the work runs.", "weight": "minor", "pages": [749, 750]}
+],
+"apis": [
+  {"name": "NSUserActivity", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Carries restoration data: an activityType plus userInfo entries.", "pages": [737, 740]},
+  {"name": "NSUserActivityTypes", "framework": "Xcode", "kind": "property", "weight": "major", "note": "Info.plist array listing each activity type string; it must equal activityType.", "pages": [739, 743]},
+  {"name": "addUserInfoEntries", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Add identifiers to restore from.", "pages": [740, 744]},
+  {"name": "userActivity", "framework": "UIKit", "kind": "property", "weight": "major", "note": "On UIWindowScene, holds the scene's activity; SwiftUI's modifier of the same name vends it.", "pages": [740, 744]},
+  {"name": "stateRestorationActivity(for:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Scene delegate method; return scene.userActivity to opt in.", "pages": [741, 743]},
+  {"name": "stateRestorationActivity", "framework": "UIKit", "kind": "property", "weight": "major", "note": "On UISceneSession; holds the previous activity at connect time.", "pages": [742, 748]},
+  {"name": "scene(_:willConnectTo:options:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Read the saved activity here and navigate to the stored state.", "pages": [741, 743]},
+  {"name": "onContinueUserActivity", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Attach to WindowGroup content to receive the activity and navigate.", "pages": [744, 745]},
+  {"name": "@SceneStorage", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Use like @State for per-scene restored values.", "pages": [745, 747]},
+  {"name": "scene(_:restoreInteractionStateWith:)", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Hook for slow restoration work.", "pages": [749, 750]},
+  {"name": "extendStateRestoration", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Ask for more time; finish with completeStateRestoration.", "pages": [749, 750]},
+  {"name": "setTypedPayload", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Save a Codable model into the activity; typedPayload reads it back.", "pages": [750, 750]}
+],
+"mentions": ["Spotlight search", "handoff", "universal links", "quick notes", "jetsam", "UIStateRestoration"],
+"rules": [
+  {"rule": "Store just enough in the activity, such as an identifier, and restore the task or last viewed item, not scroll offsets.", "kind": "do", "pages": [737, 737]},
+  {"rule": "Do not use the classic view-controller-based restoration from before iOS 12; migrate any UIStateRestoration use to user activities.", "kind": "dont", "pages": [737, 752]},
+  {"rule": "Add each activity type string to the NSUserActivityTypes array in Info.plist and use the same string as the activity's activityType.", "kind": "do", "pages": [739, 743]},
+  {"rule": "Create or update the scene's activity when the user opens the item to remember, such as in a row selection handler.", "kind": "do", "pages": [740, 741]},
+  {"rule": "Opt in by returning the scene's userActivity from stateRestorationActivity(for:), and call becomeCurrent in sceneDidBecomeActive.", "kind": "do", "pages": [741, 743]},
+  {"rule": "On restore, read session.stateRestorationActivity in scene(_:willConnectTo:options:), check activityType and unwrap userInfo values before navigating.", "kind": "do", "pages": [741, 743]},
+  {"rule": "In SwiftUI, vend with userActivity and handle with onContinueUserActivity where the WindowGroup is defined.", "kind": "do", "pages": [744, 745]},
+  {"rule": "If the app has several scene types, read connectionOptions.userActivities.first and fall back to session.stateRestorationActivity.", "kind": "if-then", "pages": [747, 748]},
+  {"rule": "Use one activity type per scene delegate; add another per flow only when userInfo grows unwieldy or flows differ drastically.", "kind": "if-then", "pages": [747, 747]},
+  {"rule": "Put only primitives, arrays, data, dictionaries, sets or a URL in userInfo; a model object crashes the app. Store an enum's rawValue instead.", "kind": "fact", "pages": [748, 748]},
+  {"rule": "If a SwiftUI model is Codable, store it with setTypedPayload and read it with typedPayload instead of using a dictionary.", "kind": "if-then", "pages": [750, 750]},
+  {"rule": "Do not test by force quitting; the system clears preserved state then, and after a launch crash on device.", "kind": "fact", "pages": [749, 749]},
+  {"rule": "Test by triggering the activity code, returning to the Home Screen, stopping the debugger and running again.", "kind": "test", "pages": [749, 749]},
+  {"rule": "If restoration may take more than a second or two, call extendStateRestoration and then completeStateRestoration in scene(_:restoreInteractionStateWith:).", "kind": "if-then", "pages": [749, 750]},
+  {"rule": "Keep @SceneStorage small, such as tabs and picker values; no large models or sensitive data. Keys need only be unique within the app.", "kind": "do", "pages": [747, 750]}
+],
+"code_patterns": [
+  {"shows": "Info.plist NSUserActivityTypes entry, and a UIViewController extension that sets the window scene's activity with userInfo entries", "framework": "uikit", "pages": [739, 740]},
+  {"shows": "Updating the scene activity in didSelectRowAt; opt-in via stateRestorationActivity(for:) and becomeCurrent", "framework": "uikit", "pages": [740, 741]},
+  {"shows": "Restoring in willConnectTo: build the window, validate activity type and userInfo, then push the saved screen", "framework": "uikit", "pages": [741, 742]},
+  {"shows": "SwiftUI userActivity modifier filling userInfo, and onContinueUserActivity on WindowGroup content parsing it", "framework": "swiftui", "pages": [744, 745]},
+  {"shows": "@SceneStorage with a String-backed enum bound to a segmented Picker", "framework": "swiftui", "pages": [746, 747]},
+  {"shows": "Multi-scene activity lookup; restoration extension with extend and complete calls", "framework": "uikit", "pages": [747, 749]},
+  {"shows": "Typed payload save and load with a Codable model", "framework": "swiftui", "pages": [750, 750]}
+],
+"references": [],
+"synonyms": [
+  {"term": "state restoration", "also": ["scene restoration", "lightweight state restoration"]},
+  {"term": "NSUserActivity", "also": ["user activity"]},
+  {"term": "@SceneStorage", "also": ["scene storage"]}
+],
+"version_sensitive": [
+  {"claim": "The classic view-controller-based state restoration used before iOS 12 is formally deprecated.", "ios": "iOS 12", "why": "Deprecation advice; confirm current status", "risk": "low", "pages": [737, 737]},
+  {"claim": "Multiple windows arrived with iPadOS 13, which motivated activity-based, per-scene restoration.", "ios": "iPadOS 13", "why": "Multi-window behavior may have changed in later iPadOS", "risk": "low", "pages": [736, 743]},
+  {"claim": "Force quitting in the Simulator or a launch crash on device clears preserved state, so test by leaving to the Home Screen and re-running.", "ios": null, "why": "Simulator and system behavior may differ now", "risk": "medium", "pages": [749, 749]},
+  {"claim": "Restoration that exceeds about a second or two should request an extension, keeping the launch image up and the run loop active.", "ios": null, "why": "A timing threshold Apple may change", "risk": "low", "pages": [749, 750]}
+]
+}

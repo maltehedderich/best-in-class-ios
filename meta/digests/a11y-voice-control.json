@@ -1,0 +1,62 @@
+{
+"id": "a11y-voice-control",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Voice Control", "gist": "System feature that lets users operate iOS by speech alone; it cannot run alongside VoiceOver.", "weight": "major", "pages": [99, 102]},
+  {"name": "Voice Control screen overlays", "gist": "Item names, numbers and grid decorate the screen so users can say which element or square to activate.", "weight": "major", "pages": [102, 104]},
+  {"name": "Command mode and Dictation mode", "gist": "Dictation enters spoken words into a text control; Command mode navigates. Users switch by saying the mode name.", "weight": "minor", "pages": [102]},
+  {"name": "Accessibility input labels", "gist": "An array of spoken names per element; the first entry is shown in the item-names overlay and any entry can be spoken.", "weight": "major", "pages": [104, 106]},
+  {"name": "Shortening verbose labels for Voice Control", "gist": "Flattened cells get long accessibility labels; add short input labels so users can say a brief name.", "weight": "major", "pages": [106, 110]},
+  {"name": "Localizing input labels", "gist": "Input labels can hold localized strings in UIKit and SwiftUI.", "weight": "minor", "pages": [110]},
+  {"name": "Voice Control as an accessibility smoke test", "gist": "The item-names and numbers overlays show missing labels and poor grouping or order; it also hints at Switch Control support.", "weight": "minor", "pages": [110, 111]}
+],
+"apis": [
+  {"name": "accessibilityUserInputLabels", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set a [String] of spoken names on an element; first entry is the overlay text.", "pages": [104, 108]},
+  {"name": "accessibilityInputLabels", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "SwiftUI counterpart; takes an array of Text values, first one shown in the overlay.", "pages": [105, 110]},
+  {"name": "accessibilityElement", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Use children .combine on a row; without it input labels land on every child.", "pages": [108, 109]},
+  {"name": "NSLocalizedString", "framework": "Foundation", "kind": "function", "weight": "minor", "note": "Produces the localized string for a UIKit input label.", "pages": [110]},
+  {"name": "LocalizedStringKey", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Wrap in Text to localize a SwiftUI input label.", "pages": [110]}
+],
+"mentions": ["Siri", "Face ID", "VoiceOver", "Switch Control", "UIBarButtonItem"],
+"rules": [
+  {"rule": "Set sensible label, value and traits on every element first; Voice Control builds on them with no extra work.", "kind": "do", "pages": [104]},
+  {"rule": "Expect the item-names overlay to show each element's accessibility label.", "kind": "fact", "pages": [104]},
+  {"rule": "If an element has several natural names (settings, gear, cog), list all of them in the input labels array.", "kind": "if-then", "pages": [105, 106]},
+  {"rule": "Put the preferred name first in the input labels array, since only the first is displayed in the overlay.", "kind": "do", "pages": [106]},
+  {"rule": "If the default label is too long to speak, give a shorter input label.", "kind": "if-then", "pages": [106]},
+  {"rule": "If a flattened cell yields a long combined label, set input labels to a short form such as name plus vendor.", "kind": "if-then", "pages": [106, 108]},
+  {"rule": "Keep flattened hierarchies and add input labels on top; VoiceOver and Voice Control never run together, so the two do not conflict.", "kind": "do", "pages": [109]},
+  {"rule": "In SwiftUI rows, combine children with accessibilityElement(children: .combine) so input labels apply to one element and not to every child.", "kind": "do", "pages": [109]},
+  {"rule": "Run SwiftUI lists through Voice Control several times; traits, grouping and labels are easy to get wrong in custom views.", "kind": "test", "pages": [109, 110]},
+  {"rule": "If a label does not come from user input and needs custom spoken names, localize the input labels.", "kind": "if-then", "pages": [110]},
+  {"rule": "Check the item-names overlay to see at a glance whether elements have accessibility labels.", "kind": "test", "pages": [111]},
+  {"rule": "Check the numbers overlay to see whether elements are grouped and ordered sensibly.", "kind": "test", "pages": [111]},
+  {"rule": "Treat Voice Control testing as an early scan only; still walk through flows manually.", "kind": "do", "pages": [111]},
+  {"rule": "Anything operable with Voice Control is operable with Switch Control, and the reverse also holds.", "kind": "fact", "pages": [111]},
+  {"rule": "Download Voice Control's one-time setup file on every test device before development; find it under Settings, Accessibility, Voice Control.", "kind": "test", "pages": [100]},
+  {"rule": "Phrase test commands as verb plus noun, such as Tap Settings; a bare name triggers a suggestions popup.", "kind": "test", "pages": [101, 102]},
+  {"rule": "If a screen has many elements (maps, tens of targets), expect users to use the grid overlay and say a square number.", "kind": "if-then", "pages": [103, 104]}
+],
+"code_patterns": [
+  {"shows": "Several spoken names for an icon-only bar button: UIKit assigns the array on the item, SwiftUI passes [Text] to the modifier on a gear image.", "framework": "both", "pages": [105, 106]},
+  {"shows": "Table cell or list row with a long custom accessibility label plus a short name-and-vendor input label; SwiftUI row uses combine and the button trait.", "framework": "both", "pages": [107, 108]},
+  {"shows": "Input labels built from localized strings via NSLocalizedString (UIKit) or LocalizedStringKey wrapped in Text (SwiftUI).", "framework": "both", "pages": [110]}
+],
+"references": [
+  {"to": "a11y-basics", "why": "The Big Three properties (label, value, traits) that Voice Control relies on.", "pages": [104]},
+  {"to": "a11y-switch-control", "why": "Error tolerance and confirmation prompts; Switch Control parity with Voice Control.", "pages": [101, 111]}
+],
+"synonyms": [
+  {"term": "accessibility input labels", "also": ["accessibilityUserInputLabels", "accessibilityInputLabels", "spoken names"]},
+  {"term": "Voice Control", "also": ["voice commands", "hands-free control"]},
+  {"term": "screen overlay", "also": ["item names", "numbers overlay", "grid overlay"]}
+],
+"version_sensitive": [
+  {"claim": "Voice Control was introduced in iOS 13.", "ios": "iOS 13", "why": "Feature has probably gained options since.", "risk": "low", "pages": [99]},
+  {"claim": "Setup needs a one-time file download via Settings, Accessibility, Voice Control.", "ios": null, "why": "Settings path and download step may differ now.", "risk": "medium", "pages": [100]},
+  {"claim": "Voice Control can be turned on by asking Siri; commands follow a verb-noun pattern.", "ios": null, "why": "Siri behavior changed in recent releases.", "risk": "high", "pages": [101]},
+  {"claim": "Attention Aware activation starts Voice Control when the user looks at a Face ID device.", "ios": null, "why": "Setting names and behavior may have changed.", "risk": "medium", "pages": [101]},
+  {"claim": "Overlays are item names, numbers and grid, selected by saying Show plus the option name.", "ios": null, "why": "Overlay set and phrasing may have changed.", "risk": "medium", "pages": [102, 103]}
+]
+}

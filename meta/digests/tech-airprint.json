@@ -1,0 +1,59 @@
+{
+"id": "tech-airprint",
+"shape": "api-guide",
+"frameworks": ["uikit", "swiftui"],
+"concepts": [
+  {"name": "AirPrint", "gist": "System printing built into most printers; UIKit APIs pick a printer and shape the content.", "weight": "major", "pages": [1031, 1033]},
+  {"name": "Printing images, URLs and Data", "gist": "Assign a ready-to-print item to the print controller and present it.", "weight": "major", "pages": [1033, 1034]},
+  {"name": "Print job metadata", "gist": "UIPrintInfo sets job name, orientation, duplex and output type; defaults apply if omitted.", "weight": "major", "pages": [1035, 1036]},
+  {"name": "Print formatters", "gist": "Formatters print text, attributed strings, HTML or the content of web, text and map views.", "weight": "major", "pages": [1036, 1038]},
+  {"name": "Print command shortcut", "gist": "An Info.plist key adds Cmd+P, handled by a responder-chain method.", "weight": "minor", "pages": [1038, 1039]},
+  {"name": "Printing from SwiftUI", "gist": "Call the UIKit print controller from a button action with an existing formatter.", "weight": "minor", "pages": [1040, 1041]}
+],
+"apis": [
+  {"name": "UIPrintInteractionController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Runs the print flow; configure the shared instance, then present it.", "pages": [1033]},
+  {"name": "present", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Shows print UI; variants present(animated:) and present(from:in:animated:).", "pages": [1033, 1040]},
+  {"name": "printingItem", "framework": "UIKit", "kind": "property", "weight": "major", "note": "One URL, Data or UIImage to print; printingItems takes an array.", "pages": [1033, 1034]},
+  {"name": "UIPrintInfo", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Job metadata (jobName, orientation, outputType); assign to printInfo.", "pages": [1035, 1036]},
+  {"name": "printFormatter", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign a print formatter for text, markup or view content.", "pages": [1037, 1038]},
+  {"name": "UISimpleTextPrintFormatter", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Prints text or attributed text via init(attributedText:).", "pages": [1037]},
+  {"name": "viewPrintFormatter", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Built-in formatter of web, text and map views.", "pages": [1037, 1038]},
+  {"name": "UIPrintPageRenderer", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Subclass for full control of header, content, footer.", "pages": [1038]},
+  {"name": "UIGraphicsPDFRenderer", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "pdfData draws a document; assign it to printingItem.", "pages": [1038]},
+  {"name": "UIApplicationSupportsPrintCommand", "framework": "UIKit", "kind": "constant", "weight": "major", "note": "Info.plist key; YES enables the Cmd+P shortcut.", "pages": [1038, 1039]},
+  {"name": "printContent", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Optional responder method called on the print command.", "pages": [1039]}
+],
+"mentions": ["UIImage", "NSAttributedString", "userInterfaceIdiom", "showsNumberOfCopies"],
+"rules": [
+  {"rule": "Use AirPrint for any printing in an iOS app; most modern printers support it.", "kind": "do", "pages": [1031, 1032]},
+  {"rule": "Expect no native SwiftUI API; use the UIKit classes and call them from SwiftUI code.", "kind": "fact", "pages": [1032, 1033]},
+  {"rule": "Present UIPrintInteractionController.shared and handle errors or success in the completion handler.", "kind": "do", "pages": [1033]},
+  {"rule": "If printing one URL, UIImage or Data, assign printingItem; for several, assign printingItems.", "kind": "if-then", "pages": [1033, 1034]},
+  {"rule": "Use either items or a renderer/formatter: assigning items sets printPageRenderer and printFormatter to nil.", "kind": "dont", "pages": [1034]},
+  {"rule": "Create a UIPrintInfo only to change job name, orientation, duplex or output type; UIKit supplies defaults.", "kind": "do", "pages": [1035, 1036]},
+  {"rule": "Do not set the printer identifier; it is read-only and the user picks the printer.", "kind": "dont", "pages": [1035]},
+  {"rule": "If printing text or an attributed string, assign a UISimpleTextPrintFormatter to printFormatter.", "kind": "if-then", "pages": [1036, 1037]},
+  {"rule": "Pick the formatter by content: view, simple text, or markup (HTML).", "kind": "if-then", "pages": [1037]},
+  {"rule": "If printing a web, text or map view, assign its viewPrintFormatter() to printFormatter.", "kind": "if-then", "pages": [1037, 1038]},
+  {"rule": "If a complex PDF must print, draw it with UIGraphicsPDFRenderer and assign the data to printingItem.", "kind": "if-then", "pages": [1038]},
+  {"rule": "Add UIApplicationSupportsPrintCommand = YES and implement printContent(_:) to get Cmd+P on iPadOS and macOS.", "kind": "do", "pages": [1038, 1039]},
+  {"rule": "Present with present(from:in:animated:) on iPad (popover-capable); it also works on iPhone, so use it for both.", "kind": "do", "pages": [1039, 1040]}
+],
+"code_patterns": [
+  {"shows": "Print a UIImage via printingItem with a UIPrintInfo, presented with a completion handler.", "framework": "uikit", "pages": [1033, 1035]},
+  {"shows": "Print an attributed list with UISimpleTextPrintFormatter; print a map via viewPrintFormatter().", "framework": "uikit", "pages": [1036, 1038]},
+  {"shows": "Branch on the interface idiom to pick the present variant and log errors.", "framework": "uikit", "pages": [1039, 1040]},
+  {"shows": "SwiftUI toolbar printer button calling a function that prints through the UIKit controller.", "framework": "swiftui", "pages": [1040, 1041]}
+],
+"references": [],
+"synonyms": [
+  {"term": "AirPrint", "also": ["printing", "print dialog"]},
+  {"term": "Cmd+P", "also": ["print command", "print shortcut"]}
+],
+"version_sensitive": [
+  {"claim": "AirPrint is UIKit only; there is no proper SwiftUI API.", "ios": null, "why": "SwiftUI may have gained a printing API.", "risk": "medium", "pages": [1032, 1033]},
+  {"claim": "SwiftUI sample uses ToolbarItem placement .navigationBarTrailing.", "ios": null, "why": "Placement may be superseded; toolbars restyled in iOS 26.", "risk": "low", "pages": [1040, 1041]},
+  {"claim": "present(animated:) is a slide-up modal on iPhone; present(from:in:animated:) supports iPad popovers.", "ios": null, "why": "System print UI presentation may have changed.", "risk": "medium", "pages": [1039, 1040]},
+  {"claim": "UIApplicationSupportsPrintCommand gives Cmd+P on iPadOS keyboards and the macOS menu bar.", "ios": null, "why": "iPadOS menu handling may have changed.", "risk": "medium", "pages": [1038, 1039]}
+]
+}

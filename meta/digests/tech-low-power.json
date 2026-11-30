@@ -1,0 +1,49 @@
+{
+"id": "tech-low-power",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Reacting to Low Power Mode", "gist": "Read the system's Low Power Mode state and cut battery-heavy work in the app while it is on.", "weight": "major", "pages": [1141, 1145]},
+  {"name": "ProcessInfo wrapper for UIKit and SwiftUI", "gist": "One ObservableObject vends ProcessInfo values and publishers for both UI frameworks.", "weight": "major", "pages": [1143, 1145]},
+  {"name": "Thermal state monitoring", "gist": "ProcessInfo reports the device's thermal state, which can drive reduced work like Low Power Mode does.", "weight": "minor", "pages": [1146, 1147]}
+],
+"apis": [
+  {"name": "ProcessInfo", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Thread-safe singleton via .processInfo; source of power and thermal state.", "pages": [1141, 1147]},
+  {"name": "isLowPowerModeEnabled", "framework": "Foundation", "kind": "property", "weight": "major", "note": "Boolean for the current Low Power Mode state.", "pages": [1142, 1144]},
+  {"name": "NSProcessInfoPowerStateDidChange", "framework": "Foundation", "kind": "notification", "weight": "major", "note": "Posted when Low Power Mode toggles; observe it.", "pages": [1143, 1145]},
+  {"name": "thermalState", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Cases nominal, fair, serious, critical; add @unknown default.", "pages": [1146, 1147]},
+  {"name": "thermalStateDidChangeNotification", "framework": "Foundation", "kind": "notification", "weight": "minor", "note": "Posted when thermal state changes.", "pages": [1143, 1147]},
+  {"name": "onReceive", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Attach the wrapper's publisher to react to changes.", "pages": [1144, 1145]},
+  {"name": "_suddenTerminationDisablingCount", "framework": "LLDB", "kind": "other", "weight": "minor", "note": "Selector queried in LLDB when debugging a sudden termination.", "pages": [1147]}
+],
+"mentions": ["viewDidLoad()", "onAppear", "Combine", "Control Center", "ProMotion"],
+"rules": [
+  {"rule": "Read isLowPowerModeEnabled and pause or skip battery-heavy work when it is true.", "kind": "do", "pages": [1142, 1143]},
+  {"rule": "If Low Power Mode is on, skip expensive animations, make blur and vibrancy opaque, pause background networking and turn off non-critical location services.", "kind": "if-then", "pages": [1142]},
+  {"rule": "If Low Power Mode is on, update from cache instead of aggressive network calls, and disable non-critical syncing and automatic backups.", "kind": "if-then", "pages": [1145]},
+  {"rule": "Do not check the state once in viewDidLoad() or onAppear; observe the power-state notification.", "kind": "dont", "pages": [1143]},
+  {"rule": "The state can flip any time: the user toggles it in Control Center, and iOS turns it off at 80 percent charge.", "kind": "fact", "pages": [1143]},
+  {"rule": "Wrap ProcessInfo values in one ObservableObject shared by UIKit and SwiftUI; SwiftUI's environment does not offer them.", "kind": "do", "pages": [1143, 1144]},
+  {"rule": "Initialize the published value from ProcessInfo, then update it in a weak-self sink stored in a cancellable array.", "kind": "do", "pages": [1144]},
+  {"rule": "If thermal state worsens, reduce work such as network calls; switch over ThermalState with @unknown default.", "kind": "if-then", "pages": [1146, 1147]},
+  {"rule": "Low Power Mode throttles CPU and GPU, pauses background and discretionary work including networking, dims the screen and shortens auto-lock.", "kind": "fact", "pages": [1141]},
+  {"rule": "To debug a sudden termination, run the book's LLDB expression on NSProcessInfo.", "kind": "test", "pages": [1147]}
+],
+"code_patterns": [
+  {"shows": "ProcessUtil ObservableObject: @Published lowPowerModeOn, Combine publishers for power and thermal changes, weak-self sink.", "framework": "swiftui", "pages": [1143, 1144]},
+  {"shows": "Form showing Low Power Mode via @StateObject; onReceive with the wrapper's publisher.", "framework": "swiftui", "pages": [1144, 1145]},
+  {"shows": "Color-coded thermal state switch, plus @Published thermalState and its sink in ProcessUtil.", "framework": "swiftui", "pages": [1146, 1147]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Low Power Mode", "also": ["LPM", "battery saver"]},
+  {"term": "ProcessInfo", "also": ["NSProcessInfo"]}
+],
+"version_sensitive": [
+  {"claim": "Low Power Mode arrived in iOS 9, and on iPad and Mac with iPadOS 15 and macOS Monterey.", "ios": "iOS 9", "why": "Platform availability statement.", "risk": "low", "pages": [1141]},
+  {"claim": "Low Power Mode changes: CPU/GPU, background work, brightness, auto-lock, mail fetch, wallpapers, ProMotion, 5G on iPhone 12.", "ios": null, "why": "System behavior list may have changed.", "risk": "medium", "pages": [1141]},
+  {"claim": "iOS turns Low Power Mode off automatically at 80 percent charge.", "ios": null, "why": "Numeric threshold Apple may change.", "risk": "medium", "pages": [1143]},
+  {"claim": "SwiftUI does not offer Low Power Mode state in the environment, so a wrapper class is needed.", "ios": null, "why": "New SwiftUI API may expose it.", "risk": "medium", "pages": [1143]},
+  {"claim": "The wrapper uses ObservableObject, @Published, @StateObject and Combine publishers.", "ios": null, "why": "Newer observation APIs may be preferred.", "risk": "low", "pages": [1143, 1144]}
+]
+}

@@ -1,0 +1,30 @@
+{
+"id": "a11y-mindset",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Accessibility mindset", "gist": "Treat accessibility as a default part of every task, for engineers, designers and managers alike, not an optional extra.", "weight": "major", "pages": [17, 18]},
+  {"name": "Accessibility impact check", "gist": "Before starting a feature, review its accessibility impact and propose changes if needed; this adds time but gives better products.", "weight": "major", "pages": [18, 18]},
+  {"name": "Business case for accessibility", "gist": "Accessibility is the right thing to do and a competitive advantage that can win users from apps that ignore it.", "weight": "major", "pages": [18, 19]},
+  {"name": "Learning accessibility incrementally", "gist": "Start with fundamentals and grow, since the topic is large and APIs keep changing.", "weight": "minor", "pages": [19, 19]},
+  {"name": "Empathy through assistive technology use", "gist": "Awareness of accessibility APIs plus daily use of your own app with assistive technologies builds the understanding needed to code well.", "weight": "major", "pages": [19, 20]}
+],
+"apis": [],
+"mentions": ["Voice Over", "Voice Control", "screen curtain"],
+"rules": [
+  {"rule": "Consider the accessibility impact of a task before beginning work, and propose changes if the check finds problems.", "kind": "do", "pages": [18, 18]},
+  {"rule": "Run this accessibility check in design and specification stages as well as in code, and involve every discipline where possible.", "kind": "do", "pages": [18, 18]},
+  {"rule": "Do not treat accessibility as a nice-to-have; commit to finishing it.", "kind": "dont", "pages": [17, 17]},
+  {"rule": "If the team cannot justify accessibility work on ethics alone, argue for it as a competitive advantage that wins users from inaccessible apps.", "kind": "if-then", "pages": [19, 19]},
+  {"rule": "If you do not know where to start, begin with the foundations and add advanced support step by step.", "kind": "if-then", "pages": [19, 19]},
+  {"rule": "Use your own app with VoiceOver, Voice Control and Screen Curtain enabled to learn what needs support.", "kind": "test", "pages": [19, 20]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "accessibility mindset", "also": ["a11y mindset", "accessibility-first thinking"]},
+  {"term": "assistive technologies", "also": ["assistive tech", "accessibility features"]},
+  {"term": "Voice Over", "also": ["VoiceOver"]}
+],
+"version_sensitive": []
+}

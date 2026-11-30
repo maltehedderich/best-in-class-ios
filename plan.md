@@ -22,7 +22,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 1.3 Verify extraction (automatic checks + visual comparison)
     - [x] 1.4 Describe images
     - [x] 1.5 Freeze `raw/`, human skim of three chapters
-- [ ] **Phase 2: Source cards and digests for every chapter**
+- [x] **Phase 2: Source cards and digests for every chapter**
 - [ ] **Phase 3: Design the wiki**
     - [ ] Page types, templates, frontmatter schema
     - [ ] `meta/manifest.yaml`
@@ -62,7 +62,7 @@ Findings from probing the PDF with PyMuPDF:
 | Body text is full of soft hyphens (U+00AD), has line-end hyphenation, and each page starts with its page number.                                                                                                                                                                                | Cleanup rules are needed. Naive extraction turns "accessibility" into "ac­ces­si­bil­ity".            |
 | The PDF outline has 939 entries with nesting errors. For example, every chapter from "In-App Purchases" (p. 688) and from "Share and Action Extensions" (p. 1308) onward sits at level 1, and some "How it Works" and "Tips" sections hang off the wrong parent. The printed TOC is on pp. 1–5. | The outline has to be repaired before chapters can be split.                                          |
 | 492 images on 480 pages (485 exported; 13 tiny inline glyphs are dropped), mostly UI screenshots and diagrams. 17 pages have almost no text.                                                                                                                                                    | Agents won't see the images, so informative ones need text descriptions.                              |
-| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters open with a TL;DR blurb instead.                                                            | Summaries and rule lists come almost free.                                                            |
+| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters end with a TL;DR section instead.                                                            | Summaries and rule lists come almost free.                                                            |
 | Chapters start mid-page: a chapter's heading follows the previous chapter's takeaways on the same page (p. 34 ends Basics and starts VoiceOver).                                                                                                                                                | Neighbouring chapters share a boundary page. Extraction splits at headings, not page breaks.          |
 | Published May 2025, before iOS 26 (Liquid Glass) and later releases.                                                                                                                                                                                                                            | Some advice is stale, especially on bars, materials and newer APIs. That needs explicit handling.     |
 
@@ -166,9 +166,11 @@ A fresh agent per chapter reads only that chapter and writes two files:
 - `sources/<chapter-id>.md`: page range, a 3–5 sentence summary, the chapter's "Three Key Takeaways" (paraphrased, with page refs), and a section map with page anchors.
 - `meta/digests/<chapter-id>.json`: candidate concepts; APIs and types the chapter really teaches (with pages); rules (do/don't, if→then); code patterns (what each shows, with pages); references to other chapters; synonyms; **version-sensitive claims** (anything tied to an iOS version or likely changed since May 2025); and whether the chapter covers SwiftUI, UIKit or both.
 
-A script validates every digest against a JSON schema.
+A script validates every digest against a JSON schema. `tools/ingest.py` does that and more: `prep` writes the card skeleton, `check` validates cards and digests (schema, pages inside the chapter, API names that occur in the chapter text, no long word-for-word copying, a size limit that scales with the chapter), `status` and `stats` report progress and size. The schema is `meta/digests/schema.json`; the rubric every agent follows is `meta/templates/digest.md`.
 
 This step comes before the structure design for a reason: Fable can then see the whole book's conceptual inventory in about 150k tokens instead of rereading 400k.
+
+**Result:** 106 cards and digests, 0 errors. The inventory came out larger than planned: cards plus digests are about 258k tokens (cards 72k, digests 185k), against 483k tokens of raw text. Phase 3 should read the digests first and open the cards only where it needs a chapter's takeaways or section map.
 
 **Done when:** every chapter has a card and a valid digest.
 

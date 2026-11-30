@@ -1,0 +1,82 @@
+{
+"id": "tech-cksyncengine",
+"shape": "api-guide",
+"frameworks": ["swiftui"],
+"concepts": [
+  {"name": "CKSyncEngine", "gist": "High-level, event-driven CloudKit sync API; hides tokens, subscriptions, push and scheduling.", "weight": "major", "pages": [1078, 1080]},
+  {"name": "Sync engine setup", "gist": "Create the engine early from a Configuration with private database, cached state token and delegate.", "weight": "major", "pages": [1080, 1081]},
+  {"name": "Queueing local changes", "gist": "Report creates, edits and deletes as pending record zone changes; the engine syncs later.", "weight": "major", "pages": [1081, 1082]},
+  {"name": "Sending record batches", "gist": "The delegate turns pending changes into updated CKRecords when the engine is ready to send.", "weight": "major", "pages": [1082, 1084]},
+  {"name": "Handling sync engine events", "gist": "One delegate method receives state tokens, remote changes and account changes.", "weight": "major", "pages": [1084, 1086]},
+  {"name": "Custom record zone creation", "gist": "The engine does not create the zone; do it on the account event on every device.", "weight": "minor", "pages": [1086, 1097]},
+  {"name": "National Parks sync example", "gist": "Park model, local store and sync actor that keep a list of parks synced across devices.", "weight": "major", "pages": [1087, 1096]},
+  {"name": "Sync state token persistence", "gist": "Save each new state token so the engine does delta syncs, not full refetches.", "weight": "minor", "pages": [1085, 1098]},
+  {"name": "Encrypted record values", "gist": "Store personal, non-queried fields via encryptedValues so they are encrypted at rest.", "weight": "minor", "pages": [1097, 1098]},
+  {"name": "Sync timing and manual flush", "gist": "System heuristics pick sync time; fetch and send can be forced by hand.", "weight": "minor", "pages": [1098, 1099]},
+  {"name": "Mapping records to models", "gist": "Embed the CKRecord in the local model and archive its system fields; trades coupling for simpler sync.", "weight": "major", "pages": [1100, 1101]}
+],
+"apis": [
+  {"name": "CKSyncEngine", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Create once at launch; queue changes on its state and let it schedule syncs.", "pages": [1078, 1081]},
+  {"name": "CKSyncEngine.Configuration", "framework": "CloudKit", "kind": "struct", "weight": "major", "note": "Takes database, cached stateSerialization and delegate to build the engine.", "pages": [1080, 1081]},
+  {"name": "CKSyncEngineDelegate", "framework": "CloudKit", "kind": "protocol", "weight": "major", "note": "Supply outgoing batches and handle incoming events; most CloudKit logic lives here.", "pages": [1079, 1082]},
+  {"name": "stateSerialization", "framework": "CloudKit", "kind": "property", "weight": "major", "note": "State token: configuration input and payload of state updates; cache it.", "pages": [1081, 1098]},
+  {"name": "pendingRecordZoneChanges", "framework": "CloudKit", "kind": "property", "weight": "major", "note": "Queue .saveRecord or .deleteRecord via state.add; read and prune it in batches.", "pages": [1082, 1083]},
+  {"name": "pendingDatabaseChanges", "framework": "CloudKit", "kind": "property", "weight": "minor", "note": "Queue .saveZone via state.add to create the custom zone.", "pages": [1086, 1095]},
+  {"name": "nextRecordZoneChangeBatch", "framework": "CloudKit", "kind": "method", "weight": "major", "note": "Delegate method: filter pending changes by scope, build batch, refresh each CKRecord.", "pages": [1082, 1084]},
+  {"name": "CKSyncEngine.RecordZoneChangeBatch", "framework": "CloudKit", "kind": "struct", "weight": "major", "note": "Built from pending changes plus a closure returning each CKRecord, or nil.", "pages": [1083]},
+  {"name": "handleEvent", "framework": "CloudKit", "kind": "method", "weight": "major", "note": "Delegate method switching over CKSyncEngine.Event.", "pages": [1084, 1086]},
+  {"name": "CKSyncEngine.Event", "framework": "CloudKit", "kind": "enum", "weight": "major", "note": "Act on stateUpdate, fetchedRecordZoneChanges, accountChange; other cases are informational.", "pages": [1084, 1086]},
+  {"name": "fetchChanges", "framework": "CloudKit", "kind": "method", "weight": "minor", "note": "Manually pull remote changes, e.g. pull to refresh.", "pages": [1099]},
+  {"name": "sendChanges", "framework": "CloudKit", "kind": "method", "weight": "minor", "note": "Manually push pending changes now.", "pages": [1099]},
+  {"name": "encryptedValues", "framework": "CloudKit", "kind": "property", "weight": "minor", "note": "CKRecord subscript for fields stored encrypted at rest; no setup needed.", "pages": [1097, 1098]},
+  {"name": "recordName", "framework": "CloudKit", "kind": "property", "weight": "minor", "note": "Set to the model's identifier so local and server records match.", "pages": [1097]},
+  {"name": "encodeSystemFields", "framework": "CloudKit", "kind": "method", "weight": "minor", "note": "Archive record metadata with a secure NSKeyedArchiver to rebuild without network.", "pages": [1100]}
+],
+"mentions": ["CKRecord", "CKContainer", "CKRecordZone", "CKSyncEngine.SendChangesContext", "NSKeyedArchiver", "NSSecureCoding", "WidgetKit", "Freeform", "NSUbiquitousKeyValueStore"],
+"rules": [
+  {"rule": "Use CKSyncEngine for CloudKit sync when targeting iOS 17 and later.", "kind": "do", "pages": [1078]},
+  {"rule": "Create and keep the engine at app launch, e.g. where the SwiftUI App is defined.", "kind": "do", "pages": [1080]},
+  {"rule": "Pass the private database to the configuration; the default and public databases are not allowed.", "kind": "dont", "pages": [1081, 1099]},
+  {"rule": "Queue creates and edits as .saveRecord and deletes as .deleteRecord through state.add(pendingRecordZoneChanges:).", "kind": "do", "pages": [1081, 1082]},
+  {"rule": "Do not expect an immediate sync after queueing; timing follows battery, connectivity and usage heuristics.", "kind": "fact", "pages": [1082, 1098]},
+  {"rule": "In nextRecordZoneChangeBatch, filter pending changes by the context's scope and refresh each model's CKRecord before returning it.", "kind": "do", "pages": [1083, 1084]},
+  {"rule": "If a pending save has no local model, remove that pending change and return nil.", "kind": "if-then", "pages": [1083]},
+  {"rule": "On stateUpdate, persist stateSerialization (UserDefaults, file or keychain); otherwise the next launch refetches the whole zone.", "kind": "do", "pages": [1085, 1098]},
+  {"rule": "On fetchedRecordZoneChanges, update models by recordName, insert new ones, remove deleted ones, then save locally.", "kind": "do", "pages": [1085]},
+  {"rule": "Create the custom zone in the accountChange handler, which also fires at engine start; the engine will not create it.", "kind": "do", "pages": [1086, 1097]},
+  {"rule": "Set each record's recordName to the model's identifier.", "kind": "do", "pages": [1097]},
+  {"rule": "Use encryptedValues for personal data that is never queried with NSPredicate.", "kind": "do", "pages": [1097, 1098]},
+  {"rule": "Mark every delete explicitly with .deleteRecord; deletions are never inferred.", "kind": "do", "pages": [1098]},
+  {"rule": "Call fetchChanges() and sendChanges() only for pull to refresh or a settings retry; otherwise let the engine run.", "kind": "if-then", "pages": [1099]},
+  {"rule": "Use a custom zone in the private database, or the shared database; the default zone and public database do not work.", "kind": "fact", "pages": [1099]},
+  {"rule": "On accountChange after sign-out or account switch, clear caches and local state and reinitialize the engine.", "kind": "if-then", "pages": [1099]},
+  {"rule": "When embedding a CKRecord in a model, archive system fields with a secure NSKeyedArchiver, update fields before sending and handle nil records.", "kind": "do", "pages": [1100, 1101]},
+  {"rule": "Treat server data as the source of truth and keep local data hydrated from it.", "kind": "do", "pages": [1101]}
+],
+"code_patterns": [
+  {"shows": "Lazy engine property built from Configuration with private database, cached token and self as delegate.", "framework": "other", "pages": [1080, 1081]},
+  {"shows": "Queueing saves and deletes by mapping record IDs to pending record zone changes.", "framework": "other", "pages": [1081, 1082]},
+  {"shows": "nextRecordZoneChangeBatch: filter by scope, build batch, update each CKRecord or drop orphaned changes.", "framework": "other", "pages": [1083, 1095]},
+  {"shows": "handleEvent switch: save token, apply fetched modifications and deletions, set up zone on account change.", "framework": "other", "pages": [1084, 1096]},
+  {"shows": "Full list of event cases in one switch with @unknown default, for logging.", "framework": "other", "pages": [1085, 1086]},
+  {"shows": "NSSecureCoding model holding a CKRecord, archiving system fields in encode(with:).", "framework": "other", "pages": [1087, 1090]},
+  {"shows": "Observable local store on UserDefaults plus sync actor that JSON-encodes the token and queues saves, deletions and zone setup.", "framework": "swiftui", "pages": [1090, 1095]}
+],
+"references": [
+  {"to": "tech-cloudkit", "why": "Previous chapter: records, zones, subscriptions and core CloudKit types.", "pages": [1078, 1079]}
+],
+"synonyms": [
+  {"term": "CKSyncEngine", "also": ["CloudKit sync", "iCloud sync"]},
+  {"term": "stateSerialization", "also": ["sync token", "change token"]},
+  {"term": "Delta sync", "also": ["incremental sync"]},
+  {"term": "Pending record zone changes", "also": ["sync queue"]}
+],
+"version_sensitive": [
+  {"claim": "CKSyncEngine arrived in iOS 17 and is the recommended CloudKit sync API for iOS 17 and up.", "ios": "iOS 17", "why": "Availability tied to an iOS version.", "risk": "low", "pages": [1078, 1079]},
+  {"claim": "Book rates it the simplest dependable option for syncing private CloudKit data, and says Apple uses it in Freeform.", "ios": null, "why": "May 2025 recommendation may have shifted.", "risk": "medium", "pages": [1079, 1102]},
+  {"claim": "Default zone and public database are unsupported; misuse errors or fails silently.", "ios": "iOS 17", "why": "Constraint and failure behavior may have changed.", "risk": "low", "pages": [1081, 1099]},
+  {"claim": "Sync timing is chosen by system heuristics (battery, network, usage); app cannot control it.", "ios": null, "why": "Apple-internal scheduling can change.", "risk": "low", "pages": [1082, 1098]},
+  {"claim": "accountChange also fires at first engine start; no persisted token means a full zone refetch.", "ios": null, "why": "Event timing and token behavior may change.", "risk": "low", "pages": [1086, 1098]},
+  {"claim": "Event cases: stateUpdate, accountChange, fetched and sent database or record zone changes, will/did fetch and send events; manual fetchChanges() and sendChanges() exist.", "ios": "iOS 17", "why": "Event set and method signatures may have grown.", "risk": "low", "pages": [1086, 1099]}
+]
+}

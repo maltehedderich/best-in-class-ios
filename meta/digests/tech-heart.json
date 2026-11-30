@@ -1,0 +1,26 @@
+{
+"id": "tech-heart",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Role of system frameworks", "gist": "Apple's frameworks are what draw and keep users on iOS, and each year's new ones can create outsized opportunity for apps.", "weight": "major", "pages": [1014, 1016]},
+  {"name": "WidgetKit as a marquee API", "gist": "Widgets were an old idea, but WidgetKit made them mainstream on iOS, and the Widgetsmith app reached number one in downloads on that wave.", "weight": "minor", "pages": [1014, 1016]},
+  {"name": "Reader assumptions", "gist": "The book assumes iOS programming experience: functions, delegates, view controllers, Auto Layout versus frames, or SwiftUI comfort.", "weight": "minor", "pages": [1016]},
+  {"name": "Book Four scope and chapter format", "gist": "Covers the big W.W.D.C. frameworks and some lesser-known ones; each chapter introduces the framework, shows how it works, then gives deeper tips.", "weight": "major", "pages": [1017]}
+],
+"apis": [],
+"mentions": ["WidgetKit", "Voice Control", "Siri", "iMessage App framework", "AirPrint", "Widgetsmith", "W.W.D.C."],
+"rules": [
+  {"rule": "Follow new Apple frameworks and APIs each year, because a marquee API can shift what users expect and what apps can do.", "kind": "do", "pages": [1016, 1018]},
+  {"rule": "Do not expect to know every iOS framework; accept feeling behind and learn the ones relevant to the app at hand.", "kind": "do", "pages": [1018]},
+  {"rule": "Treat the reader as an experienced iOS developer when using Book Four material: no basics of functions, delegates, view controllers or layout are taught.", "kind": "fact", "pages": [1016]},
+  {"rule": "Expect each framework chapter to run in three steps: introduction, high-level mechanics, then in-depth tips.", "kind": "fact", "pages": [1017]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "iOS word tag cloud", "also": ["WWDC keynote feature slide", "new APIs slide"]},
+  {"term": "Book Four", "also": ["iOS Technologies and Frameworks", "tech book"]}
+],
+"version_sensitive": []
+}

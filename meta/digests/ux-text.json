@@ -1,0 +1,82 @@
+{
+"id": "ux-text",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Text that works principles", "gist": "Four beliefs: accessibility over design preference, wrap over clip, hierarchy via size, weight and color, and platform features for the user's way.", "weight": "major", "pages": [924, 926]},
+  {"name": "Text controls in UIKit and SwiftUI", "gist": "UILabel, UITextField and UITextView map to SwiftUI Text, TextField and a multi-line view; TextKit2 is for custom low-level rendering.", "weight": "minor", "pages": [926, 927]},
+  {"name": "Dynamic Type and text styles", "gist": "Choose fonts by semantic text style so size follows the user's setting; SwiftUI does so by default, UIKit needs an opt-in.", "weight": "major", "pages": [927, 929]},
+  {"name": "Scrolling views for large text", "gist": "Wrap content in a scroll view so large accessibility sizes on small phones cannot cut text off.", "weight": "major", "pages": [929, 931]},
+  {"name": "Wrapping instead of clipping or truncation", "gist": "Use flexible height, or a minimum scale factor, so labels that confirm actions stay fully readable.", "weight": "major", "pages": [932, 934]},
+  {"name": "Custom fonts and Dynamic Type", "gist": "System fonts bring accessibility sizes and weights; if a custom font is needed, limit it and scale it with UIFontMetrics.", "weight": "minor", "pages": [934, 935]},
+  {"name": "Editing controller custom actions", "gist": "The menu on selected text accepts custom actions beside system ones, and can stay open for repeatable actions.", "weight": "major", "pages": [935, 937]},
+  {"name": "Text content types (autofill)", "gist": "A semantic content type on an input enables autofill suggestions and a fitting keyboard.", "weight": "major", "pages": [937, 939]},
+  {"name": "ViewThatFits for adaptive text", "gist": "Shows the first of several alternative views that fits the axis; suited to long and short string variants.", "weight": "major", "pages": [940, 941]},
+  {"name": "Variable system font widths", "gist": "System fonts offer compressed, condensed, expanded and standard widths that combine with weights and animate in SwiftUI.", "weight": "minor", "pages": [941, 942]},
+  {"name": "Safe areas for text", "gist": "Respect safe area guides so text avoids notch, Dynamic Island and other cutouts.", "weight": "minor", "pages": [942, 943]},
+  {"name": "Testing text sizes with Xcode Previews", "gist": "Preview the smallest and largest size categories to catch clipping early, in SwiftUI and UIKit.", "weight": "minor", "pages": [943, 944]}
+],
+"apis": [
+  {"name": "Font.TextStyle", "framework": "SwiftUI", "kind": "enum", "weight": "major", "note": "Pick fonts by text style, not fixed size, so they scale with Dynamic Type.", "pages": [927]},
+  {"name": "UIFont.preferredFont", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Returns the Dynamic Type font for a text style (forTextStyle).", "pages": [928]},
+  {"name": "adjustsFontForContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true so text updates with the user's size setting.", "pages": [928, 935]},
+  {"name": "ScrollView", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Wrap text-heavy content; UIScrollView is the UIKit equivalent.", "pages": [931]},
+  {"name": "minimumScaleFactor", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Value 0 to 1 sets how far text may shrink; also a UIKit property.", "pages": [933, 934]},
+  {"name": "UIFontMetrics", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Scales a custom font to a text style via scaledFont(for:).", "pages": [934, 935]},
+  {"name": "editMenuForTextIn", "framework": "UIKit", "kind": "method", "weight": "major", "note": "UITextViewDelegate callback; return a UIMenu of suggestedActions plus custom actions.", "pages": [936, 937]},
+  {"name": "textContentType", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Declares an input's meaning for autofill and keyboard; same-named SwiftUI modifier.", "pages": [938, 939]},
+  {"name": "ViewThatFits", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "List children largest to smallest; shows the first that fits the axis.", "pages": [940, 941]},
+  {"name": "fontWidth", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Applies a system font width; UIKit uses the width argument of systemFont.", "pages": [942]}
+],
+"mentions": ["UILabel", "UITextField", "UITextView", "TextField", "TextEntry", "TextKit2", "SF Symbols"],
+"rules": [
+  {"rule": "Let accessibility needs win over design preferences when styling text.", "kind": "do", "pages": [926]},
+  {"rule": "Convey hierarchy with size, weight and color; a header must not be smaller than the text under it.", "kind": "do", "pages": [925, 926]},
+  {"rule": "Use Dynamic Type: set SwiftUI fonts with a Font.TextStyle, not a hardcoded point size; Text without a font uses the body style.", "kind": "do", "pages": [927]},
+  {"rule": "In UIKit, set numberOfLines to 0, adjustsFontForContentSizeCategory to true and the font from UIFont.preferredFont(forTextStyle:).", "kind": "do", "pages": [928]},
+  {"rule": "Pick a text style by the text's role (large title, title levels, headline, body, callout, footnote, caption), not by point size.", "kind": "do", "pages": [928]},
+  {"rule": "Wrap nearly every view in ScrollView or UIScrollView, and start development with a scrolling view.", "kind": "do", "pages": [931]},
+  {"rule": "Test the smallest iPhone at the largest accessibility size; content that fits a typical iPhone may be cut off there.", "kind": "test", "pages": [931]},
+  {"rule": "Do not clip or truncate text that belongs to a larger body of information or that confirms an action.", "kind": "dont", "pages": [932]},
+  {"rule": "Give text flexible height, and optionally flexible width, instead of flexible width with fixed height.", "kind": "do", "pages": [932]},
+  {"rule": "If height must stay fixed, use minimumScaleFactor; text shrinks to the factor times its font size, then clips if still too long.", "kind": "if-then", "pages": [933, 934]},
+  {"rule": "Question custom fonts; if one is needed, limit it to headers or titles.", "kind": "do", "pages": [934]},
+  {"rule": "Scale a custom UIKit font with UIFontMetrics(forTextStyle:).scaledFont(for:) and set adjustsFontForContentSizeCategory.", "kind": "do", "pages": [934, 935]},
+  {"rule": "Add custom edit menu actions in the UITextViewDelegate callback, appended to suggestedActions; add or drop them by selection (range.length > 0).", "kind": "do", "pages": [936, 937]},
+  {"rule": "If an edit action is likely repeated, such as indenting, create the UIAction with .keepsMenuPresented.", "kind": "if-then", "pages": [937]},
+  {"rule": "If a custom text control is first responder and overrides editing methods such as paste, the edit menu actions still show.", "kind": "if-then", "pages": [935, 936]},
+  {"rule": "Set textContentType on each input with a known meaning (names, address parts, username, newPassword, oneTimeCode, emailAddress, telephoneNumber, creditCardNumber and others).", "kind": "do", "pages": [937, 939]},
+  {"rule": "Order ViewThatFits children from largest to smallest and use it to swap a long string for a short one when width is limited.", "kind": "do", "pages": [940, 941]},
+  {"rule": "Combine font widths (compressed, condensed, expanded, standard) with weights for variety.", "kind": "do", "pages": [942]},
+  {"rule": "Respect safe area layout guides and margins; SwiftUI does by default, in UIKit constrain to safeAreaLayoutGuide.", "kind": "do", "pages": [942, 943]},
+  {"rule": "Check font sizes in Xcode Previews by setting the sizeCategory environment to extremes such as .extraSmall and .accessibilityExtraExtraExtraLarge.", "kind": "test", "pages": [943, 944]}
+],
+"code_patterns": [
+  {"shows": "SwiftUI Text of a markdown string wrapped in ScrollView to survive large accessibility sizes.", "framework": "swiftui", "pages": [930, 931]},
+  {"shows": "minimumScaleFactor set to 0.4 in SwiftUI and UIKit.", "framework": "both", "pages": [933]},
+  {"shows": "Edit menu callback returning suggestedActions plus a selection-only custom UIAction, with keepsMenuPresented variant.", "framework": "uikit", "pages": [936, 937]},
+  {"shows": "ViewThatFits choosing between a long and short string; a tap toggles font size to re-trigger the fit.", "framework": "swiftui", "pages": [940, 941]},
+  {"shows": "PreviewProvider rendering one view at two extreme size categories.", "framework": "swiftui", "pages": [943, 944]}
+],
+"references": [
+  {"to": "a11y-dynamic-type", "why": "Advanced Dynamic Type discussion, including custom font support", "pages": [929, 934]},
+  {"to": "ux-keyboards", "why": "Overriding editing patterns such as paste", "pages": [935, 936]},
+  {"to": "ux-sf-symbols", "why": "SF Symbols, covered in the next chapter", "pages": [934]}
+],
+"synonyms": [
+  {"term": "Dynamic Type", "also": ["text styles", "content size category", "preferred font"]},
+  {"term": "Text truncation", "also": ["clipping", "ellipsis"]},
+  {"term": "Editing controller", "also": ["edit menu"]},
+  {"term": "Text content type", "also": ["autofill", "one-time code autofill"]}
+],
+"version_sensitive": [
+  {"claim": "Previews set text sizes with PreviewProvider and the sizeCategory environment key.", "ios": null, "why": "Preview and size APIs may have newer replacements.", "risk": "medium", "pages": [943, 944]},
+  {"claim": "ViewThatFits is described as a recent API that made adaptive text much easier in SwiftUI.", "ios": null, "why": "No version is given; confirm availability.", "risk": "low", "pages": [940]},
+  {"claim": "Font widths via fontWidth and the UIKit systemFont width argument; Photos memories use expanded.", "ios": null, "why": "New API with no stated version.", "risk": "low", "pages": [941, 942]},
+  {"claim": "Body text spans 14 pt at the smallest setting to 53 pt at the largest accessibility size.", "ios": null, "why": "Numbers Apple may change.", "risk": "medium", "pages": [929]},
+  {"claim": "Text editing menu shows Cut, Copy, Paste, Replace with a chevron; custom actions use the UITextViewDelegate edit menu callback.", "ios": null, "why": "Edit menu chrome and API may have changed in iOS 26.", "risk": "medium", "pages": [935, 937]},
+  {"claim": "TextKit 2 is not directly available in SwiftUI, though it may be used for rendering.", "ios": null, "why": "SwiftUI text APIs may have expanded; author unsure.", "risk": "medium", "pages": [927]},
+  {"claim": "The text content type table lists fixed values such as oneTimeCode and shipmentTrackingNumber.", "ios": null, "why": "Apple may have added values.", "risk": "low", "pages": [938, 939]},
+  {"claim": "Notch and Dynamic Island are the cutouts text must avoid; the smallest iPhone is the stress device.", "ios": null, "why": "Device lineup and cutouts change.", "risk": "low", "pages": [931, 942]}
+]
+}

@@ -1,0 +1,46 @@
+{
+"id": "design-playfulness",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Playfulness", "gist": "Small, optional touches of delight that make an app feel cared for; added by intuition where context fits, never forced.", "weight": "major", "pages": [551, 563]},
+  {"name": "Physical metaphors", "gist": "Interface elements respond like real objects (sliding, falling, scaling, sticking), adding fun and tactile feedback.", "weight": "major", "pages": [552, 555]},
+  {"name": "Surprise and delight", "gist": "An unrequested bonus people may stumble upon, such as tilt-to-reveal on a clipped full-screen image, backed by a conventional alternative.", "weight": "major", "pages": [555, 558]},
+  {"name": "Novelty", "gist": "Non-essential extras such as seasonal greetings, birthday touches and Easter eggs that people can ignore.", "weight": "major", "pages": [558, 560]},
+  {"name": "Playful copy", "gist": "Lighter wording in low-impact moments, such as a birthday greeting on a sign-up form; risky, so test it.", "weight": "minor", "pages": [560, 561]},
+  {"name": "Easter eggs", "gist": "Hidden items, such as a secret-area field in settings or unlockable extras, that build community when shared.", "weight": "minor", "pages": [559, 560]}
+],
+"apis": [],
+"mentions": ["UIKitDynamics", "accelerometer", "Picture-in-Picture", "Lock Screen", "skeuomorphic"],
+"rules": [
+  {"rule": "Add playfulness where it feels right for the context; do not force it into places where it makes no sense.", "kind": "do", "pages": [551]},
+  {"rule": "Apply the least playfulness that gets the effect; overuse saturates and stops being a net positive.", "kind": "do", "pages": [561, 562]},
+  {"rule": "Keep playful touches non-critical: nothing important may depend on a user discovering them.", "kind": "do", "pages": [557]},
+  {"rule": "Make playful touches ignorable so they never block or annoy someone who opened the app to get a task done.", "kind": "do", "pages": [557, 559]},
+  {"rule": "If a playful interaction reveals something people may want, also offer a conventional way to reach it.", "kind": "if-then", "pages": [557]},
+  {"rule": "Scale a button down while it is pressed and back on release; the tactile feedback also helps usability.", "kind": "do", "pages": [554]},
+  {"rule": "Match physical expectations: pushed things slide, dropped things gain speed, a swiped Picture-in-Picture window sticks to a corner.", "kind": "do", "pages": [553, 555]},
+  {"rule": "If a developer builds physics-style interactions, refer them to UIKitDynamics.", "kind": "if-then", "pages": [555]},
+  {"rule": "If a full-screen modal image is clipped by its aspect ratio, optionally reveal the hidden parts as the device tilts, using the accelerometer.", "kind": "if-then", "pages": [555, 557]},
+  {"rule": "Also let people swipe left or right to see the rest of a clipped image; never offer device panning alone.", "kind": "do", "pages": [557]},
+  {"rule": "Tie novelty to existing UI and the moment, such as a Christmas greeting row in a notifications feed or birthday decoration on a profile.", "kind": "do", "pages": [558, 559]},
+  {"rule": "Avoid many novel touches; too many become a roadblock for people trying to finish a task.", "kind": "dont", "pages": [559]},
+  {"rule": "Consider gamified rewards or Easter eggs, such as unlocking an extra app icon, that people enjoy sharing.", "kind": "do", "pages": [559]},
+  {"rule": "Do not use playful or patronizing copy in error situations; it upsets people who are already frustrated.", "kind": "dont", "pages": [560]},
+  {"rule": "Use playful copy only in light, low-impact situations, such as a happy-birthday line when the entered birth date matches today.", "kind": "do", "pages": [560, 561]},
+  {"rule": "Test playful copy with people before committing to it, since many attempts do not land.", "kind": "test", "pages": [561]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-voice", "why": "Finding the app's voice, which also covers playful tone.", "pages": [560]},
+  {"to": "design-copy", "why": "Previous chapter on copy; playful copy rules are not repeated here.", "pages": [560]}
+],
+"synonyms": [
+  {"term": "Playfulness", "also": ["delight", "fun", "micro animation", "whimsy"]},
+  {"term": "Physical metaphors", "also": ["skeuomorphic design", "physics-based interaction"]},
+  {"term": "Easter eggs", "also": ["secret area", "hidden feature", "gamification"]}
+],
+"version_sensitive": [
+  {"claim": "Sliding the Lock Screen up toward the camera and releasing it halfway makes the wallpaper bounce.", "ios": "iOS 7", "why": "Illustrative system behavior; Lock Screen has been redesigned since.", "risk": "low", "pages": [551]}
+]
+}

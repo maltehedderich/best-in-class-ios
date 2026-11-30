@@ -1,0 +1,88 @@
+{
+"id": "tech-cloudkit",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "CloudKit sync", "gist": "CloudKit syncs and shares app data across a user's Apple devices; recommended for most apps despite a steep start.", "weight": "major", "pages": [1055, 1057]},
+  {"name": "Public, private and shared databases", "gist": "Public data is visible to all users, private is scoped to the iCloud account, shared exposes another user's shared data.", "weight": "major", "pages": [1060]},
+  {"name": "Record zones and record IDs", "gist": "Zones group records in a database; a record ID combines a unique name (what) with a zone ID (where).", "weight": "major", "pages": [1061, 1062]},
+  {"name": "Change tokens", "gist": "A server change token marks where a device is up to date and makes fetches incremental; nil fetches everything.", "weight": "major", "pages": [1062, 1063]},
+  {"name": "Operations and async modify APIs", "gist": "Operations batch and configure record changes; convenience and async modify functions suit simple cases.", "weight": "major", "pages": [1063, 1064]},
+  {"name": "Subscriptions and silent push", "gist": "Subscriptions deliver near-realtime change pushes that need no user permission.", "weight": "major", "pages": [1064, 1066]},
+  {"name": "Sync layer flow", "gist": "Cache, sign-in check, zone and subscription setup, offline push, fetch, commit.", "weight": "major", "pages": [1066, 1067]},
+  {"name": "Sharing data with CKShare", "gist": "Share hierarchically (parent with children) or by whole zone; a CKShare holds owner, participants and permissions.", "weight": "major", "pages": [1068, 1070]},
+  {"name": "UICloudSharingController", "gist": "System share UI; needs a representable wrapper in SwiftUI and a scene callback for acceptance.", "weight": "major", "pages": [1070, 1072]},
+  {"name": "Development versus production schema", "gist": "Types are created on the fly in development; deploy the schema to production in the dashboard.", "weight": "minor", "pages": [1072]},
+  {"name": "Custom sharing interface", "gist": "Build your own share UI with CKShare, participants and permissions.", "weight": "minor", "pages": [1073, 1074]},
+  {"name": "Account change handling", "gist": "Observe CKAccountChanged and check status at startup before syncing.", "weight": "minor", "pages": [1074, 1075]}
+],
+"apis": [
+  {"name": "CKAccountStatus", "framework": "CloudKit", "kind": "enum", "weight": "major", "note": "Require available before syncing; also couldNotDetermine, restricted, noAccount, temporarilyUnavailable.", "pages": [1059]},
+  {"name": "CKContainer", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "The app's CloudKit scope; gives access to the databases and account status.", "pages": [1059, 1060]},
+  {"name": "CKDatabase", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Public, private or shared store; CRUD runs here and operations are added to it.", "pages": [1060, 1064]},
+  {"name": "CKRecordZone", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Groups records; can be deleted or shared as a unit.", "pages": [1061]},
+  {"name": "CKRecord", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "One row of data; model it on your business types.", "pages": [1061, 1062]},
+  {"name": "CKServerChangeToken", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Cache from each fetch and pass next time; nil fetches all.", "pages": [1062, 1063]},
+  {"name": "CKModifyRecordsOperation", "framework": "CloudKit", "kind": "class", "weight": "minor", "note": "Batch save and delete; set perRecordSaveBlock and qualityOfService.", "pages": [1063, 1073]},
+  {"name": "CKDatabaseSubscription", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Default pick; zone and query subscriptions miss shared database changes.", "pages": [1064, 1076]},
+  {"name": "setParent", "framework": "CloudKit", "kind": "method", "weight": "minor", "note": "Make a record a child of a parent for hierarchical sharing.", "pages": [1068, 1069]},
+  {"name": "CKShare", "framework": "CloudKit", "kind": "class", "weight": "major", "note": "Owner, participants and permissions; init with a zone ID for zone shares.", "pages": [1069, 1070]},
+  {"name": "UICloudSharingController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "System share UI; init with share and container, set availablePermissions and delegate.", "pages": [1070, 1071]},
+  {"name": "userDidAcceptCloudKitShareWith", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Scene delegate callback with share metadata on acceptance.", "pages": [1071, 1072]},
+  {"name": "CKAccountChanged", "framework": "CloudKit", "kind": "notification", "weight": "major", "note": "Observe to start or stop private database sync on account changes.", "pages": [1074, 1075]},
+  {"name": "userRecordID", "framework": "CloudKit", "kind": "method", "weight": "minor", "note": "Returns the iCloud user record ID; use its recordName as a user key.", "pages": [1075]},
+  {"name": "CKSharingSupported", "framework": "CloudKit", "kind": "other", "weight": "minor", "note": "Info.plist boolean that enables sharing.", "pages": [1068]}
+],
+"mentions": ["Spend Stack", "NSPersistentCloudKitContainer"],
+"rules": [
+  {"rule": "If the app needs sync or sharing across a user's Apple devices, use CloudKit.", "kind": "if-then", "pages": [1055, 1057]},
+  {"rule": "Require CKAccountStatus available before syncing the private database; public-only use does not need an account.", "kind": "do", "pages": [1059]},
+  {"rule": "Use custom zones (private database only) to delete or share record groups together or trim fetches; otherwise the default zone.", "kind": "do", "pages": [1061]},
+  {"rule": "Reuse the model's identifier as the CKRecord record name; omit the zone ID to use the default zone.", "kind": "do", "pages": [1061, 1062]},
+  {"rule": "Cache the server change token from each fetch and pass it next time; pass nil to refetch everything.", "kind": "do", "pages": [1062, 1063]},
+  {"rule": "Use database convenience functions only for one-off changes; use operations or async modify functions otherwise.", "kind": "do", "pages": [1063, 1064]},
+  {"rule": "Use subscriptions instead of polling; pushes arrive in seconds as silent notifications without user permission.", "kind": "do", "pages": [1064, 1065]},
+  {"rule": "Handle CloudKit pushes in didReceiveRemoteNotification by notificationType (query, recordZone, database) and call the handler with newData or noData.", "kind": "do", "pages": [1065]},
+  {"rule": "Enable the CKSharingSupported Info.plist boolean and call setParent on children before sharing the root record.", "kind": "do", "pages": [1068, 1069]},
+  {"rule": "Order the sync layer: cache, sign-in check (stay on cache if signed out), zone, subscription, push offline changes, deletes and fetch, commit to cache.", "kind": "do", "pages": [1066, 1067]},
+  {"rule": "Wrap UICloudSharingController in a UIViewControllerRepresentable for SwiftUI, passing the share and container.", "kind": "do", "pages": [1070, 1071]},
+  {"rule": "Handle share acceptance in the scene delegate with CKAcceptSharesOperation; SwiftUI apps need UIApplicationDelegateAdaptor.", "kind": "do", "pages": [1071, 1072]},
+  {"rule": "Deploy the schema to production in the CloudKit dashboard, or every operation fails; no app update is needed.", "kind": "do", "pages": [1072]},
+  {"rule": "If a custom operation runs long, set qualityOfService such as userInitiated; the default utility can take up to seven days.", "kind": "if-then", "pages": [1073]},
+  {"rule": "For a custom share UI, find the participant by email, set its permission, add it to the CKShare and save it to the private database.", "kind": "do", "pages": [1073, 1074]},
+  {"rule": "Observe CKAccountChanged and query account status at launch; sync only on a good status; on temporarilyUnavailable just hint at Settings.", "kind": "do", "pages": [1074, 1075]},
+  {"rule": "Offer a local data export; sync is not protection against data loss.", "kind": "do", "pages": [1076]},
+  {"rule": "Subscribe to private and shared databases with CKDatabaseSubscription, then fetch zone changes with CKFetchRecordZoneChangesOperation; zone and query subscriptions miss shared changes.", "kind": "if-then", "pages": [1076, 1077]},
+  {"rule": "Use the user record ID as a lightweight cross-device user key when there is no backend.", "kind": "do", "pages": [1075, 1076]},
+  {"rule": "Treat the server as the source of truth and reconcile conflicts toward it.", "kind": "do", "pages": [1078]},
+  {"rule": "Use CKReference with deleteSelf to cascade-delete children.", "kind": "do", "pages": [1069]},
+  {"rule": "Do not mix hierarchical shares and a zone share in one zone.", "kind": "dont", "pages": [1069]},
+  {"rule": "Use one container per app unless apps must share data.", "kind": "do", "pages": [1060]}
+],
+"code_patterns": [
+  {"shows": "Saving with CKModifyRecordsOperation and database.add, plus the async modify equivalent.", "framework": "other", "pages": [1063, 1064]},
+  {"shows": "Handling CloudKit silent pushes in didReceiveRemoteNotification by CKNotification type.", "framework": "uikit", "pages": [1065]},
+  {"shows": "Hierarchical sharing with setParent and CKReference cascade, and a zone share via CKShare(recordZoneID:).", "framework": "other", "pages": [1068, 1069]},
+  {"shows": "SwiftUI representable wrapping UICloudSharingController with delegate callbacks.", "framework": "both", "pages": [1070, 1071]},
+  {"shows": "Custom sharing: email lookup, add participant, receiver accepts via share metadata.", "framework": "other", "pages": [1073, 1074]}
+],
+"references": [
+  {"to": "ux-data-io", "why": "Implementation details for letting users export data from the app.", "pages": [1076]}
+],
+"synonyms": [
+  {"term": "CloudKit", "also": ["iCloud sync", "iCloud syncing"]},
+  {"term": "silent push", "also": ["silent notification", "background push"]},
+  {"term": "change token", "also": ["server change token", "incremental fetch"]}
+],
+"version_sensitive": [
+  {"claim": "Database async modify functions are described as the newer, easier API beside operations.", "ios": null, "why": "Relative to May 2025.", "risk": "low", "pages": [1064]},
+  {"claim": "Zone-based sharing is the newer sharing method beside hierarchical sharing.", "ios": null, "why": "Relative claim, may have changed.", "risk": "low", "pages": [1068]},
+  {"claim": "CloudKit is very cheap and the author found no pricing for public database usage.", "ios": null, "why": "Pricing and quotas may change.", "risk": "medium", "pages": [1056]},
+  {"claim": "CloudKit-based apps can now be transferred when an app is acquired.", "ios": null, "why": "App transfer rules may change.", "risk": "medium", "pages": [1056]},
+  {"claim": "UICloudSharingController has no first-class SwiftUI view and needs a representable wrapper.", "ios": null, "why": "SwiftUI may have added native support.", "risk": "medium", "pages": [1070]},
+  {"claim": "Accepting a share in a SwiftUI app needs UIApplicationDelegateAdaptor for the scene delegate callback.", "ios": null, "why": "SwiftUI lifecycle APIs may have changed.", "risk": "medium", "pages": [1071]},
+  {"claim": "Schema deployment to production happens in the web dashboard at icloud.developer.apple.com.", "ios": null, "why": "Dashboard location and workflow may have changed.", "risk": "medium", "pages": [1072]},
+  {"claim": "The default quality of service is utility and can last up to seven days.", "ios": null, "why": "Numeric default and behavior may change.", "risk": "medium", "pages": [1073]},
+  {"claim": "Subscription pushes are silent, need no notification permission and arrive within a few seconds.", "ios": null, "why": "Push delivery behavior and timing may change.", "risk": "low", "pages": [1064, 1065]}
+]
+}

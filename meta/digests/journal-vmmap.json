@@ -1,0 +1,50 @@
+{
+"id": "journal-vmmap",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "vmmap", "gist": "Command line tool that shows how an app process uses virtual memory, by region type and memory kind.", "weight": "major", "pages": [1440, 1444]},
+  {"name": "Clean, dirty and compressed memory", "gist": "Allocated, in-use and long-unused memory differ; dirty and swapped memory is what to reduce.", "weight": "major", "pages": [1442, 1443]}
+],
+"apis": [
+  {"name": "vmmap", "framework": "Xcode", "kind": "tool", "weight": "major", "note": "One argument: process id, process name or .memgraph file.", "pages": [1440, 1441]},
+  {"name": "--summary", "framework": "vmmap", "kind": "flag", "weight": "major", "note": "Default choice: coalesced totals per region type.", "pages": [1441, 1442]},
+  {"name": ".memgraph", "framework": "Xcode", "kind": "file", "weight": "minor", "note": "Memory graph file; preferred vmmap input.", "pages": [1441]},
+  {"name": "-sortBySize", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Short -s; sort by dirty plus swapped.", "pages": [1441]},
+  {"name": "-wide", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Short -w; wide output.", "pages": [1441]},
+  {"name": "-verbose", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Short -v; -w plus submaps, split libs, no coalescing.", "pages": [1441]},
+  {"name": "-pages", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Sizes in page counts, not kilobytes.", "pages": [1441]},
+  {"name": "-allSplitLibs", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Include all system split libraries.", "pages": [1441]},
+  {"name": "-noCoalesce", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Keep adjacent identical regions apart.", "pages": [1442]},
+  {"name": "-stacks", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Allocation backtraces; needs MallocStackLogging.", "pages": [1442]},
+  {"name": "-fullStacks", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Backtraces, one line per frame.", "pages": [1442]},
+  {"name": "-forkCorpse", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Run vmmap on a corpse fork of the process.", "pages": [1442]},
+  {"name": "-interleaved", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "List all regions in address order, not non-writable then writable; implied by -stacks.", "pages": [1441]},
+  {"name": "-submaps", "framework": "vmmap", "kind": "flag", "weight": "minor", "note": "Print submap information; the -v row in the chapter's table spells it -submap.", "pages": [1441]}
+],
+"mentions": ["grep", "ImageIO", "Instruments", "Allocations", "VM Tracker"],
+"rules": [
+  {"rule": "Pass vmmap one argument: process id, process name or .memgraph file; prefer the .memgraph.", "kind": "do", "pages": [1440, 1441]},
+  {"rule": "Find the process name in Xcode under Debug -> Attach to Process.", "kind": "do", "pages": [1441]},
+  {"rule": "Run vmmap with --summary for a coalesced overview.", "kind": "do", "pages": [1442]},
+  {"rule": "Focus on dirty and swapped memory in the output; that is what to reduce.", "kind": "do", "pages": [1442]},
+  {"rule": "A memory page is about 16 KB, and an app may only use so many.", "kind": "fact", "pages": [1442]},
+  {"rule": "Read the Physical footprint lines, then grep the output for a suspect framework such as Image IO.", "kind": "test", "pages": [1444]},
+  {"rule": "If an image is not downsampled, expect large dirty memory in Image IO; cost follows pixel dimensions, not file size.", "kind": "if-then", "pages": [1443, 1444]},
+  {"rule": "Confirm a fix by capturing a second .memgraph and comparing the footprint.", "kind": "test", "pages": [1444]}
+],
+"code_patterns": [
+  {"shows": "vmmap --summary on a .memgraph, piped to grep for one region type; repeat after a fix to compare footprints", "framework": "other", "pages": [1441, 1444]}
+],
+"references": [],
+"synonyms": [
+  {"term": "dirty memory", "also": ["dirty size"]}
+],
+"version_sensitive": [
+  {"claim": "Compressed memory was added back in iOS 7.", "ios": "iOS 7", "why": "Historical claim tied to an old iOS version.", "risk": "low", "pages": [1443]},
+  {"claim": "A memory page is about 16 kilobytes.", "ios": null, "why": "Page size is a number Apple may change.", "risk": "medium", "pages": [1442]},
+  {"claim": "Process names come from Debug -> Attach to Process in Xcode.", "ios": null, "why": "Xcode menu path may have moved.", "risk": "low", "pages": [1441]},
+  {"claim": "vmmap flags and summary columns as listed.", "ios": null, "why": "Tool output may differ in newer Xcode.", "risk": "low", "pages": [1441, 1442]},
+  {"claim": "Instruments offers Allocations and VM Tracker templates.", "ios": null, "why": "Template names may change.", "risk": "low", "pages": [1444]}
+]
+}

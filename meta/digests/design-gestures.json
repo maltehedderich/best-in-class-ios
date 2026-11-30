@@ -1,0 +1,39 @@
+{
+"id": "design-gestures",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Gesture design rules", "gist": "Never gate a core action behind a gesture alone, avoid obscure or reinvented gestures, and avoid edge-based gestures outside games.", "weight": "major", "pages": [563, 565]},
+  {"name": "System edge gestures", "gist": "The top-left, top-right and bottom-center screen edges belong to Notifications, Control Center and the Home Screen; overriding them breaks system behavior.", "weight": "minor", "pages": [564, 565]},
+  {"name": "Standard iOS gesture vocabulary", "gist": "Expected gestures: swipe, pinch, tap, shake, rotation, tap and hold, scroll and flick, drag. Check new interactions against them.", "weight": "major", "pages": [565, 568]},
+  {"name": "Complementary gestures", "gist": "Gestures that shortcut an action already reachable through a visible control, so low discoverability does not matter.", "weight": "major", "pages": [568, 570]}
+],
+"apis": [],
+"mentions": ["Mail", "Photos", "Accessibility Zoom", "Control Center"],
+"rules": [
+  {"rule": "Do not make a core interaction available only through a gesture, such as adding a list item solely by swiping a cell.", "kind": "dont", "pages": [563, 564]},
+  {"rule": "Give every gesture action a visible, standard control as well, so it is discoverable, traditional and accessible.", "kind": "do", "pages": [564]},
+  {"rule": "Avoid obscure gestures and avoid making people relearn traditional ones.", "kind": "dont", "pages": [563]},
+  {"rule": "Avoid edge-based gestures unless building a game.", "kind": "dont", "pages": [564]},
+  {"rule": "Leave system gestures alone: top-left Notifications, top-right Control Center, bottom-center Home Screen.", "kind": "do", "pages": [564, 565]},
+  {"rule": "If a new interaction cannot be matched to an established gesture, choose a different interaction design.", "kind": "if-then", "pages": [565]},
+  {"rule": "Use pinch in and out to scale images or media, and two-finger rotation to rotate a photo.", "kind": "fact", "pages": [566, 567]},
+  {"rule": "Use tap and hold on text for an editing menu, scroll or flick for oversized content, and drag for drag and drop.", "kind": "fact", "pages": [567, 568]},
+  {"rule": "Reserve the shake gesture exclusively for Undo and Redo.", "kind": "do", "pages": [567]},
+  {"rule": "Add gestures to supplement an existing flow that already has a button path, never to replace it.", "kind": "do", "pages": [568, 570]},
+  {"rule": "If a gesture duplicates an action reachable through an obvious control, ship it even if it is hard to discover; it is a faster shortcut.", "kind": "if-then", "pages": [570]},
+  {"rule": "Consider a tool tip to coach people toward a complementary gesture.", "kind": "do", "pages": [570]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Tap and hold", "also": ["long press", "touch and hold"]},
+  {"term": "Edge gestures", "also": ["system gestures", "screen-edge gestures"]},
+  {"term": "Complementary gestures", "also": ["shortcut gestures", "secondary gestures"]}
+],
+"version_sensitive": [
+  {"claim": "Mail's multi-finger swipe selects every message passed over; bulk select was added in iOS 13.", "ios": "iOS 13", "why": "Added in an older release; Mail behavior may have changed.", "risk": "low", "pages": [568]},
+  {"claim": "Drag and drop was added in iOS 11 and uses the drag gesture.", "ios": "iOS 11", "why": "Tied to an older iOS version.", "risk": "low", "pages": [568]},
+  {"claim": "System gestures sit at top-left (Notifications), top-right (Control Center) and bottom-center (Home Screen).", "ios": null, "why": "System gesture zones and system chrome may differ in iOS 26.", "risk": "medium", "pages": [565]}
+]
+}

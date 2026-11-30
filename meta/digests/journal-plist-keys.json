@@ -1,0 +1,38 @@
+{
+"id": "journal-plist-keys",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "Property list keys", "gist": "Info.plist key-value metadata read at runtime; a missing key can crash the app.", "weight": "major", "pages": [1430, 1434]}
+],
+"apis": [
+  {"name": "CoreSpotlightContinuation", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Boolean; handle searches coming from Spotlight.", "pages": [1431]},
+  {"name": "INAlternativeAppNames", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Array; extra names Siri recognizes.", "pages": [1431]},
+  {"name": "UIViewControllerBasedStatusBarAppearance", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Boolean; view controller sets status bar style.", "pages": [1431, 1432]},
+  {"name": "UIWhitePointAdaptivityStyle", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; tunes True Tone (Standard, Reading, Photo, Video, Game).", "pages": [1432]},
+  {"name": "LSSupportsOpeningDocumentsInPlace", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Boolean; open the original file, not a copy.", "pages": [1432]},
+  {"name": "CFBundleDisplayName", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; app name on Home Screen and for Siri.", "pages": [1432]},
+  {"name": "CFBundleIdentifier", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; bundle identifier.", "pages": [1433]},
+  {"name": "CFBundleShortVersionString", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; version for Settings or debug files.", "pages": [1433]},
+  {"name": "NSExtensionActivationRule", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Dictionary; share sheet activation conditions.", "pages": [1433]},
+  {"name": "NSExtensionPrincipalClass", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; extension view controller class.", "pages": [1433]},
+  {"name": "UIDocumentPickerModes", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String array of picker modes (Import, Open, ExportToService, MoveToService).", "pages": [1434]},
+  {"name": "NSExtensionJavaScriptPreprocessingFile", "framework": "plist", "kind": "constant", "weight": "minor", "note": "String; JavaScript file for Share extension.", "pages": [1434]},
+  {"name": "ITSAppUsesNonExemptEncryption", "framework": "plist", "kind": "constant", "weight": "minor", "note": "Boolean; skips the App Store Connect encryption prompt.", "pages": [1434]}
+],
+"mentions": [],
+"rules": [
+  {"rule": "Add the matching key before using hardware such as the camera, since a missing key can crash the app.", "kind": "do", "pages": [1430]},
+  {"rule": "Scope a key with key-platform~device: iphoneos or macos, then iphone or ipad.", "kind": "fact", "pages": [1435]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [],
+"version_sensitive": [
+  {"claim": "Modern Xcode templates, such as SwiftUI ones, may hide info.plist until a privacy key is added.", "ios": null, "why": "Xcode template behavior.", "risk": "low", "pages": [1430]},
+  {"claim": "INAlternativeAppNames lists other names Siri recognizes for the app.", "ios": null, "why": "Siri changes.", "risk": "high", "pages": [1431]},
+  {"claim": "ITSAppUsesNonExemptEncryption skips the App Store Connect encryption prompt.", "ios": null, "why": "App Store rules.", "risk": "medium", "pages": [1434]},
+  {"claim": "The info.plist plus-button dropdown lists hundreds of readable key names.", "ios": null, "why": "Xcode UI.", "risk": "low", "pages": [1434]},
+  {"claim": "Platform suffix values are iphoneos, macos, iphone and ipad; visionOS expected to change this.", "ios": null, "why": "visionOS support.", "risk": "medium", "pages": [1435]}
+]
+}

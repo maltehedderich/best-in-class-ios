@@ -1,0 +1,77 @@
+{
+"id": "a11y-inspector",
+"shape": "workflow",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Accessibility Inspector app", "gist": "Stand-alone macOS tool that inspects and audits a running UIKit or SwiftUI app for accessibility issues; its window floats above all others.", "weight": "major", "pages": [356, 358]},
+  {"name": "Accessibility Inspector vs Xcode inspector panel", "gist": "The Xcode panel inspector works only for SwiftUI; the stand-alone app covers UIKit and SwiftUI and has more features, so use both.", "weight": "minor", "pages": [357]},
+  {"name": "Inspection mode", "gist": "Shows an element's accessibility values, previews what VoiceOver reads, and can auto-navigate the screen in accessibility order.", "weight": "major", "pages": [361, 365]},
+  {"name": "Audit mode", "gist": "Scans the chosen process and lists warnings such as contrast failures and unsupported Dynamic Text, each with a location and a fix suggestion.", "weight": "major", "pages": [365, 369]},
+  {"name": "Settings mode", "gist": "Toggles device accessibility settings and the Dynamic Type size from the Mac, to test an app under each condition.", "weight": "major", "pages": [369, 372]},
+  {"name": "Inspection detail sections", "gist": "Inspection also lists the element's actions (which can be performed), its class and address, and the full view hierarchy.", "weight": "minor", "pages": [373, 374]},
+  {"name": "Audit options", "gist": "The Options popover limits which audit categories are reported, which cuts noise when testing one concern.", "weight": "minor", "pages": [374, 375]},
+  {"name": "Color Contrast Calculator", "gist": "Computes the contrast ratio of a text and background color pair and reports whether it passes, with instant feedback while editing colors.", "weight": "minor", "pages": [375, 376]},
+  {"name": "Inspecting other apps", "gist": "With a device connected, any installed app can be inspected, or have its Dynamic Type changed, to see how Apple and others handle a case.", "weight": "minor", "pages": [373]},
+  {"name": "Accessibility testing routine", "gist": "A Shortcut that silences distractions and launches Xcode and Accessibility Inspector turns accessibility work into a habit.", "weight": "minor", "pages": [376, 377]}
+],
+"apis": [
+  {"name": "Accessibility Inspector", "framework": "Xcode", "kind": "tool", "weight": "major", "note": "Open from Xcode > Open Developer Tool, Finder search or Terminal; choose a process, then use Inspection, Audit or Settings.", "pages": [356, 360]},
+  {"name": "Contrast Calculator", "framework": "Accessibility Inspector", "kind": "tool", "weight": "minor", "note": "Opened from an audit fix suggestion; enter text and background colors to check the contrast ratio.", "pages": [367, 376]},
+  {"name": "accessibilityLabel", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Give the icon button a spoken label such as Add to Cart; UIKit uses the property of the same name.", "pages": [363]},
+  {"name": "accessibilityAddTraits", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Add .isButton to a tappable image and .isHeader to a section title.", "pages": [363, 365]},
+  {"name": "accessibilityTraits", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set .button on the tappable image view and .header on the summary label.", "pages": [363, 365]},
+  {"name": "isAccessibilityElement", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set true on an image view with a tap gesture so accessibility sees it.", "pages": [363]},
+  {"name": "adjustsFontForContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set true on labels so their text follows Dynamic Type; fixes the audit's unsupported font size warning.", "pages": [368]},
+  {"name": "font", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Use text styles like .title and .title3 so Text supports Dynamic Type.", "pages": [368, 369]},
+  {"name": "readableContentGuide", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Match the text stack's width to this guide so content has room at large sizes.", "pages": [371]},
+  {"name": "numberOfLines", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set to 0 on labels so large text wraps instead of truncating.", "pages": [371]}
+],
+"mentions": ["UITapGestureRecognizer", "onTapGesture", "Mail", "Run Shell Script", "header rotor"],
+"rules": [
+  {"rule": "Use both the Accessibility Inspector app and the Xcode inspector panel; the panel handles only SwiftUI, while the app also diagnoses UIKit.", "kind": "do", "pages": [357]},
+  {"rule": "Launch the app from Xcode > Open Developer Tool > Accessibility Inspector, from Finder search, or with open -a 'Accessibility Inspector'.", "kind": "fact", "pages": [356, 357]},
+  {"rule": "Pick the process to inspect first (the Simulator or a connected device); with no process chosen nothing is inspected.", "kind": "do", "pages": [357, 359]},
+  {"rule": "Prefer a real device over the Simulator, because an audit covers the whole process and flags Simulator UI elements you do not own.", "kind": "do", "pages": [361]},
+  {"rule": "In Inspection, click the target icon to pick one element, or the play icon to auto-navigate in accessibility order and hear VoiceOver's output.", "kind": "do", "pages": [361, 362]},
+  {"rule": "If auto navigation skips an element, check that it is exposed to accessibility, as an image view with only a tap gesture is not.", "kind": "if-then", "pages": [362, 363]},
+  {"rule": "For an icon that acts as a button, mark it an accessibility element, add the button trait and give it a label; SwiftUI needs only the trait and label.", "kind": "do", "pages": [363]},
+  {"rule": "If a title can repeat (such as one Summary per order), add the header trait; it adds semantics and makes it reachable by the header rotor.", "kind": "if-then", "pages": [364, 365]},
+  {"rule": "After each fix, reselect the element and read the Basic section to confirm label, value, traits, identifier and hint.", "kind": "test", "pages": [363, 365]},
+  {"rule": "Run Audit, then use the eyeball icon to see where a warning applies and the question mark icon to get a fix suggestion.", "kind": "do", "pages": [365, 367]},
+  {"rule": "Read every audit warning; ones that start with Potentially may be false positives.", "kind": "do", "pages": [368]},
+  {"rule": "Do not trust SwiftUI audit results alone; they can be unexpected, so also check Xcode's inspector and run on a device.", "kind": "dont", "pages": [365]},
+  {"rule": "Fix flagged contrast and Dynamic Type issues, then run the audit again to confirm they are gone.", "kind": "do", "pages": [368, 369]},
+  {"rule": "Use Settings mode to run views with blur, animation, custom typefaces or a custom text stack under each toggled accessibility setting.", "kind": "test", "pages": [369, 370]},
+  {"rule": "Test large Dynamic Type with the Settings slider after fixing scaling; in UIKit, clipped text needs a wider container and numberOfLines set to 0.", "kind": "test", "pages": [370, 371]},
+  {"rule": "In SwiftUI, the layout system prevents the large-text clipping seen in the UIKit sample.", "kind": "fact", "pages": [370]},
+  {"rule": "Run critical paths (sign-up flow, icon-only buttons, Dynamic Type) through the inspector in both new and established codebases.", "kind": "do", "pages": [372]},
+  {"rule": "Inspect other installed apps (on a connected device) and set their Dynamic Type from Settings to study how they handle a scenario.", "kind": "do", "pages": [373]},
+  {"rule": "Use the Inspection tab's Actions, Element and Hierarchy sections to run an element's actions and to debug the view tree.", "kind": "do", "pages": [373, 374]},
+  {"rule": "If audit output is noisy, open Options and keep only the categories you test, for example Large Text alone.", "kind": "if-then", "pages": [374, 375]},
+  {"rule": "Prefer system colors; if you use custom colors, verify each pair in the Contrast Calculator and adjust until it passes.", "kind": "do", "pages": [375, 376]}
+],
+"code_patterns": [
+  {"shows": "Before and after for a tappable cart icon: button trait, label and accessibility element in UIKit; isButton trait and label modifiers in SwiftUI.", "framework": "both", "pages": [362, 363]},
+  {"shows": "Header trait on a summary title, set via accessibilityTraits in UIKit and accessibilityAddTraits in SwiftUI.", "framework": "both", "pages": [365]},
+  {"shows": "Fix contrast and scaling: system label color plus adjustsFontForContentSizeCategory in UIKit, text styles via font in SwiftUI.", "framework": "both", "pages": [368, 369]},
+  {"shows": "Large Dynamic Type clipping fix: stack width tied to readableContentGuide, a minimum height and numberOfLines of 0.", "framework": "uikit", "pages": [371]},
+  {"shows": "Shortcut shell script action that launches Accessibility Inspector with open -a.", "framework": "other", "pages": [377]}
+],
+"references": [
+  {"to": "a11y-adaptable", "why": "Addresses blur, animation and other settings the Settings mode toggles.", "pages": [370]},
+  {"to": "a11y-notifications", "why": "Addresses settings changes and posting or reading accessibility notifications.", "pages": [370]},
+  {"to": "a11y-preferences", "why": "Covers reading accessibility preferences in SwiftUI.", "pages": [370]}
+],
+"synonyms": [
+  {"term": "Accessibility Inspector", "also": ["AX Inspector", "accessibility debugger", "Xcode developer tool for accessibility"]},
+  {"term": "Audit", "also": ["Run Audit", "accessibility scan", "accessibility lint"]},
+  {"term": "Contrast Calculator", "also": ["Color Contrast Calculator", "contrast ratio checker"]}
+],
+"version_sensitive": [
+  {"claim": "Open the app via Xcode > Open Developer Tool > Accessibility Inspector, or find it inside the Xcode package.", "ios": null, "why": "Xcode menu paths and tool locations can change between releases.", "risk": "low", "pages": [356, 357]},
+  {"claim": "The Xcode inspector panel accessibility inspector is SwiftUI-only; the standalone app has more capabilities.", "ios": null, "why": "Xcode may have extended the panel inspector since the book.", "risk": "medium", "pages": [357]},
+  {"claim": "Audit categories are Element Description, Contrast, Hit Region, Element Detection, Clipped Text, Traits and Large Text.", "ios": null, "why": "The tool's audit categories may have changed in newer Xcode.", "risk": "medium", "pages": [375]},
+  {"claim": "Settings mode lists nine toggles (Invert colors through Differentiate without color) plus a Dynamic Type slider.", "ios": null, "why": "Available settings and their labels may have changed.", "risk": "medium", "pages": [369]},
+  {"claim": "A Siri Shortcut with Do Not Disturb, Play Coding, Open Xcode and Run Shell Script can launch the routine; requires Monterey or later.", "ios": null, "why": "Shortcuts on macOS, Focus replacing Do Not Disturb, and action names may have changed.", "risk": "high", "pages": [376, 377]}
+]
+}

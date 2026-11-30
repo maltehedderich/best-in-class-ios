@@ -1,0 +1,77 @@
+{
+"id": "ux-reloading-data",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Reloading data experience tiers", "gist": "Bad has no indicator and no animation, better adds a loading indicator, best also animates the change; aim for best.", "weight": "major", "pages": [856, 861]},
+  {"name": "Animated reloads in SwiftUI", "gist": "State changes make animated reloads trivial through an implicit animation modifier or explicit withAnimation.", "weight": "major", "pages": [861, 862]},
+  {"name": "Diffable data source snapshots", "gist": "In UIKit, build a snapshot, apply it and let the data source diff and animate instead of managing index paths.", "weight": "major", "pages": [861, 863]},
+  {"name": "When not to animate reloads", "gist": "Skip animation for data available before display, such as local cache, and for drastic view hierarchy changes.", "weight": "major", "pages": [864, 865]},
+  {"name": "Empty data views", "gist": "A view shown when there is no data that hints at future content and offers a call to action.", "weight": "major", "pages": [866, 867]},
+  {"name": "ContentUnavailableView in SwiftUI", "gist": "System empty-data view that you show or hide from your own conditions; has label, description, actions and a search variant.", "weight": "major", "pages": [867, 870]},
+  {"name": "Content unavailable configurations in UIKit", "gist": "UIKit shows empty and loading views by assigning a UIContentUnavailableConfiguration to the view controller.", "weight": "major", "pages": [870, 871]},
+  {"name": "Custom empty data views", "gist": "SwiftUI uses a conditional overlay; UIKit checks for emptiness after each reload and adds or removes a view.", "weight": "major", "pages": [872, 874]},
+  {"name": "Transitions for added and removed rows", "gist": "The transition modifier sets how views enter and leave the view graph, such as slide in and scale-fade out.", "weight": "minor", "pages": [875, 876]},
+  {"name": "App voice in reload animations", "gist": "Data-driven interface animations, like like-count effects, may show personality if they stay pleasant when repeated.", "weight": "minor", "pages": [876]}
+],
+"apis": [
+  {"name": "animation", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Implicit animation: pass the data array as value so every change animates.", "pages": [862, 875]},
+  {"name": "withAnimation", "framework": "SwiftUI", "kind": "function", "weight": "major", "note": "Explicit animation: wrap each data mutation in it.", "pages": [862, 874]},
+  {"name": "transition", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Sets how a view animates in and out; used on empty views and ForEach rows.", "pages": [867, 876]},
+  {"name": "overlay", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Preferred way to show an empty view conditionally; centers content over greedy List or ScrollView.", "pages": [867, 873]},
+  {"name": "ContentUnavailableView", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Built-in empty-data view with label, description and actions, shown or hidden by your own state.", "pages": [866, 870]},
+  {"name": "ContentUnavailableView.search", "framework": "SwiftUI", "kind": "other", "weight": "major", "note": "Prebuilt localized no-results view; pass the searched string via text.", "pages": [868, 869]},
+  {"name": "UIContentUnavailableConfiguration", "framework": "UIKit", "kind": "struct", "weight": "major", "note": "Configuration for empty and loading views; offers title, text attributes, buttons, images.", "pages": [870, 871]},
+  {"name": "contentUnavailableConfiguration", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign a configuration to the view controller to show it; nil removes it.", "pages": [870, 871]},
+  {"name": "updateContentUnavailableConfiguration", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to rebuild the configuration from current state; return nil when data exists.", "pages": [871]},
+  {"name": "snapshot", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Take the snapshot, append sections and items, then apply; the data source diffs old and new.", "pages": [862, 863]},
+  {"name": "animatingDifferences", "framework": "UIKit", "kind": "flag", "weight": "major", "note": "Argument of apply on the data source; true animates the snapshot differences.", "pages": [862, 863]}
+],
+"mentions": ["NSIndexPath", "ForEach", "Combine", "UIContentUnavailableView"],
+"rules": [
+  {"rule": "Show a loading indicator and animate the change when data loads or reloads; an indicator alone is only the middle tier.", "kind": "do", "pages": [858, 859]},
+  {"rule": "Avoid blink reloads (no animation); keep them for last-resort cases or prototypes.", "kind": "dont", "pages": [861]},
+  {"rule": "Keep reload animations short and deliberate; a quick opacity fade signals empty-to-loaded without drawing attention, and flashy effects annoy on repeat.", "kind": "do", "pages": [859, 860]},
+  {"rule": "Animate insertions and removals in data already on screen so people see which item changed.", "kind": "do", "pages": [860, 861]},
+  {"rule": "In SwiftUI, animate every mutation of the displayed data, implicitly with a value-keyed modifier or explicitly with withAnimation.", "kind": "do", "pages": [862]},
+  {"rule": "Prefer the implicit modifier for lists, since explicit animation must wrap every mutation site.", "kind": "do", "pages": [875]},
+  {"rule": "In UIKit, use diffable data sources and apply snapshots with animatingDifferences: true instead of tracking NSIndexPath by hand.", "kind": "do", "pages": [861, 863]},
+  {"rule": "Create a fresh snapshot with current data on each update; compute differences yourself only for especially large data sets.", "kind": "do", "pages": [863]},
+  {"rule": "If data is ready before the interface appears, such as a disk cache or on returning to the foreground, show it immediately without animation.", "kind": "if-then", "pages": [864]},
+  {"rule": "If a reload replaces a large part of the view hierarchy, swap the views without animation; animate only small changes like a log in button.", "kind": "if-then", "pages": [864, 865]},
+  {"rule": "Show an empty data view when no data returns, a network error occurs or a call to action is warranted; hint at future content and offer the action.", "kind": "if-then", "pages": [866, 867]},
+  {"rule": "In SwiftUI, show or hide ContentUnavailableView from your own conditions and transition it in and out.", "kind": "do", "pages": [867, 868]},
+  {"rule": "For no-results states, use ContentUnavailableView.search with the query text.", "kind": "if-then", "pages": [868, 869]},
+  {"rule": "To add a call to action to an empty view, put the button in the actions parameter of ContentUnavailableView.", "kind": "do", "pages": [869, 870]},
+  {"rule": "In UIKit, set contentUnavailableConfiguration for loading or empty states and refresh it in updateContentUnavailableConfiguration.", "kind": "do", "pages": [870, 871]},
+  {"rule": "For a custom SwiftUI empty view, test emptiness inside an overlay rather than a ZStack with opacity or an if/else.", "kind": "do", "pages": [872, 873]},
+  {"rule": "With UIKit diffable data sources, wrap reloading in one function that checks the snapshot's itemIdentifiers afterwards and adds or removes the empty view.", "kind": "do", "pages": [873, 874]},
+  {"rule": "If UIKit data lives outside a diffable data source, observe it (Combine) and update the hierarchy on changes.", "kind": "if-then", "pages": [873]},
+  {"rule": "Use transition on ForEach rows in a stack, not List, since some view types override transition preferences.", "kind": "do", "pages": [875]},
+  {"rule": "Fit reload animations on interface elements to the app's voice, but only if they stay pleasant after hundreds of repeats.", "kind": "do", "pages": [876]},
+  {"rule": "SwiftUI and diffable data sources remove manual index bookkeeping and the index out of bounds crashes it caused.", "kind": "fact", "pages": [861]}
+],
+"code_patterns": [
+  {"shows": "SwiftUI list animated implicitly with animation(value:) or explicitly by wrapping the mutation in withAnimation.", "framework": "swiftui", "pages": [862]},
+  {"shows": "UIKit diffable data source update: snapshot, append section and items, apply with animatingDifferences.", "framework": "uikit", "pages": [863]},
+  {"shows": "ContentUnavailableView in an overlay shown when an array is empty, with transition; search and actions variants.", "framework": "swiftui", "pages": [867, 870]},
+  {"shows": "UIKit loading view via UIContentUnavailableConfiguration.loading, and an updateContentUnavailableConfiguration override using empty().", "framework": "uikit", "pages": [870, 871]},
+  {"shows": "Custom SwiftUI empty view in an overlay on a list, with ZStack and if/else alternatives.", "framework": "swiftui", "pages": [872, 873]},
+  {"shows": "UIKit reload helper that applies a snapshot, then adds or removes a centered empty view by itemIdentifiers.", "framework": "uikit", "pages": [873, 874]},
+  {"shows": "ForEach of cards with an asymmetric transition: slide in, fade and scale out.", "framework": "swiftui", "pages": [875, 876]}
+],
+"references": [
+  {"to": "ux-loading-states", "why": "Reloading data is described as similar to loading patterns.", "pages": [856]},
+  {"to": "ux-micro-animations", "why": "Reload animations on interface elements are micro animations covered earlier.", "pages": [876]}
+],
+"synonyms": [
+  {"term": "empty data view", "also": ["empty state", "zero state", "no results view"]},
+  {"term": "blink reload", "also": ["unanimated reload", "hard reload"]},
+  {"term": "batch reload", "also": ["animated reload", "diffed reload"]}
+],
+"version_sensitive": [
+  {"claim": "The author prefers Combine for observing data changes when UIKit data lives outside diffable data sources.", "ios": null, "why": "Newer observation APIs may have replaced Combine for this use.", "risk": "medium", "pages": [873]},
+  {"claim": "Some view types, such as List, override a transition modifier's effect, while a bare ForEach honors it.", "ios": null, "why": "Container behavior for transitions may have changed.", "risk": "low", "pages": [875]},
+  {"claim": "System empty-data screens (Shortcuts, Recents, Reminders) are shown as examples of the pattern's look.", "ios": null, "why": "Appearance of system apps and chrome may have changed.", "risk": "low", "pages": [866]}
+]
+}

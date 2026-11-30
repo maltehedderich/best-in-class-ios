@@ -1,0 +1,47 @@
+{
+"id": "design-scattering",
+"shape": "workflow",
+"frameworks": [],
+"concepts": [
+  {"name": "Low-fidelity flow sketching", "gist": "Early design happens on paper or in a drawing app, aiming at the app's flow and the list of screens, not at polish.", "weight": "major", "pages": [416, 417]},
+  {"name": "Comparing navigation patterns by sketching", "gist": "Sketch tab bar, navigation bar and other options as short screen sequences to see which fits before committing.", "weight": "minor", "pages": [417, 419]},
+  {"name": "Sketching the opening flow", "gist": "Start at the splash page; sketch splash, sign-up and subscription options side by side, without final copy or designs.", "weight": "major", "pages": [419, 421]},
+  {"name": "Deferring sign-up and monetization", "gist": "Let people use the app before any sign-up, keep the splash minimal, and introduce monetization only after the app has shown its value.", "weight": "minor", "pages": [421, 422]},
+  {"name": "Rule of 3 on the splash screen", "gist": "The splash view names up to three main features, matching the app's three-item focus.", "weight": "minor", "pages": [423]},
+  {"name": "Annotated wireframes", "gist": "Notes on sketches (Dynamic Type, accessibility, transitions) matter as much as the drawn components.", "weight": "minor", "pages": [423, 425]},
+  {"name": "Walking through the whole app", "gist": "After the opening flow, sketch every main screen in sequence and where each leads, until version one is covered.", "weight": "major", "pages": [424, 427]},
+  {"name": "Time-boxing data and provider decisions", "gist": "Do not spend days comparing API prices or data providers during sketching; set a time limit, pick a compromise and move on.", "weight": "minor", "pages": [426]},
+  {"name": "Holding the version-one scope", "gist": "Low-friction sketching invites extra screens and features; keep to the identified version one, defer the rest, and prefer momentum over polish.", "weight": "minor", "pages": [426, 428]}
+],
+"apis": [],
+"mentions": ["tab bar", "navigation stack", "Dynamic Type", "Activity VC", "MiniStocks"],
+"rules": [
+  {"rule": "Start design with paper or a drawing app, and sketch the flow between screens before any high-fidelity work.", "kind": "do", "pages": [416, 417]},
+  {"rule": "Sketch each candidate navigation pattern as a short sequence of screens, because a pattern's fit is hard to judge without drawing it.", "kind": "do", "pages": [417, 419]},
+  {"rule": "Begin at the splash page and decide how much to say upfront, whether sign-up exists, and whether subscription pricing appears.", "kind": "do", "pages": [419, 420]},
+  {"rule": "Keep early flow sketches shallow: note that a subscription flow exists, but do not write its copy or design its screens yet.", "kind": "dont", "pages": [420]},
+  {"rule": "After sketching options, picture each one in the running app and pick the one that feels better.", "kind": "do", "pages": [421]},
+  {"rule": "If the app has a sign-up component, defer it so people can use the app without signing up.", "kind": "if-then", "pages": [422]},
+  {"rule": "Keep the splash page minimal so people reach the main value fast, and put monetization after the app has proven itself.", "kind": "do", "pages": [421, 422]},
+  {"rule": "Limit the splash screen's feature notes to three (rule of 3).", "kind": "do", "pages": [423]},
+  {"rule": "Do not design onboarding details, copy or aligned components during flow sketching; a few scribbled lines for text controls are enough.", "kind": "dont", "pages": [423]},
+  {"rule": "Write notes on sketches for open questions, such as how Dynamic Type affects a screen or how a graph will be made accessible.", "kind": "do", "pages": [423, 425]},
+  {"rule": "If the audience is novices, preselect high-impact items instead of making them choose, which avoids hesitation.", "kind": "if-then", "pages": [426]},
+  {"rule": "Time-box choices about data sources and API providers, take a good compromise, and move forward.", "kind": "do", "pages": [426]},
+  {"rule": "Keep sketching only the screens of version one and push everything else to later versions.", "kind": "do", "pages": [426, 427]},
+  {"rule": "Repeat sketching until every main screen is drawn, then review screen count, navigation and what is deliberately absent.", "kind": "do", "pages": [426, 427]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-your-app", "why": "Earlier chapter that set the problem, audience, smallest version and feature list used here", "pages": [416, 424]}
+],
+"synonyms": [
+  {"term": "wireframing", "also": ["sketching", "low-fidelity design", "paper sketches"]},
+  {"term": "splash page", "also": ["splash screen", "splash view", "opening screen"]},
+  {"term": "version one", "also": ["v1", "first version", "smallest version"]}
+],
+"version_sensitive": [
+  {"claim": "Tab bar and navigation bar (with a search field below the title) are the navigation patterns sketched as options.", "ios": null, "why": "iOS 26 redesigned tab bars and navigation bars; the sketched look may no longer match", "risk": "high", "pages": [418]},
+  {"claim": "A sketch note says an iOS 15 API exists for making graphs accessible.", "ios": "iOS 15", "why": "Tied to an older iOS version; API may have changed", "risk": "medium", "pages": [425]}
+]
+}

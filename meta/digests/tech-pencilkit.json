@@ -1,0 +1,72 @@
+{
+"id": "tech-pencilkit",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "PencilKit canvas", "gist": "PKCanvasView is a drawing surface taking finger, Apple Pencil or stylus input.", "weight": "major", "pages": [1239, 1245]},
+  {"name": "Tool picker", "gist": "PKToolPicker offers inks, eraser, lasso and ruler; visibility follows the first responder.", "weight": "major", "pages": [1246, 1249]},
+  {"name": "Undo and redo in compact size classes", "gist": "The compact picker hides undo and redo, so the app adds its own buttons.", "weight": "minor", "pages": [1247, 1248]},
+  {"name": "Canvas delegate callbacks", "gist": "PKCanvasViewDelegate reports drawing changes, tool begin and end, and finished rendering.", "weight": "minor", "pages": [1249, 1250]},
+  {"name": "Left- and right-handed layouts", "gist": "A toggle moves custom controls over the canvas between leading and trailing.", "weight": "minor", "pages": [1250, 1252]},
+  {"name": "Drawing policy", "gist": "drawingPolicy decides whether the canvas accepts any input or only Apple Pencil.", "weight": "minor", "pages": [1252, 1252]},
+  {"name": "Apple Pencil double tap", "gist": "Honor the user's preferred double-tap action through UIPencilInteraction.", "weight": "minor", "pages": [1253, 1254]},
+  {"name": "Apple Pencil screenshot gesture", "gist": "UIScreenshotServiceDelegate can return custom data such as PDF for a Pencil screenshot.", "weight": "minor", "pages": [1254, 1255]},
+  {"name": "Scribble in empty space", "gist": "UIIndirectScribbleInteraction accepts handwriting in empty areas.", "weight": "minor", "pages": [1255, 1255]},
+  {"name": "Inspecting strokes", "gist": "Strokes are data models with path, ink, transform, mask and render bounds.", "weight": "minor", "pages": [1255, 1256]}
+],
+"apis": [
+  {"name": "PKCanvasView", "framework": "PencilKit", "kind": "class", "weight": "major", "note": "Drawing surface built on UIScrollView; make it first responder to show the picker.", "pages": [1243, 1244]},
+  {"name": "PKDrawing", "framework": "PencilKit", "kind": "struct", "weight": "major", "note": "Data model of a drawing; make images, thumbnails or raw data to persist or share.", "pages": [1243, 1243]},
+  {"name": "PKToolPicker", "framework": "PencilKit", "kind": "class", "weight": "major", "note": "Tool UI for inks, colors and opacity; not a view.", "pages": [1243, 1248]},
+  {"name": "PKToolPickerObserver", "framework": "PencilKit", "kind": "protocol", "weight": "minor", "note": "Adopt to hear picker frame changes and adjust insets.", "pages": [1248, 1248]},
+  {"name": "PKCanvasViewDelegate", "framework": "PencilKit", "kind": "protocol", "weight": "minor", "note": "Canvas events: drawing change, tool begin/end, finished rendering.", "pages": [1249, 1249]},
+  {"name": "drawingPolicy", "framework": "PencilKit", "kind": "property", "weight": "minor", "note": "Per-canvas input policy: any, pencil or default.", "pages": [1252, 1252]},
+  {"name": "UIPencilInteraction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Add to a view to receive Pencil double taps.", "pages": [1252, 1253]},
+  {"name": "preferredTapAction", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "User's double-tap setting; switch over its cases.", "pages": [1253, 1254]},
+  {"name": "overrideUserInterfaceStyle", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Pins light or dark to stop automatic adaptation.", "pages": [1254, 1254]},
+  {"name": "UIScreenshotServiceDelegate", "framework": "UIKit", "kind": "protocol", "weight": "minor", "note": "Supply custom screenshot output such as PDF.", "pages": [1254, 1255]},
+  {"name": "UIIndirectScribbleInteraction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Install on a view to take Scribble input in empty space.", "pages": [1255, 1255]},
+  {"name": "interpolatedPoints", "framework": "PencilKit", "kind": "method", "weight": "minor", "note": "Use on a stroke path instead of raw control points.", "pages": [1256, 1256]}
+],
+"mentions": ["UIScrollView", "CanvasView", "Core Graphics", "Smart Selection", "hover", "AirDrop", "UIViewControllerRepresentable", "setVisible", "addObserver", "registerForTraitChanges", "toolPickerFramesObscuredDidChange", "canvasViewDidFinishRendering", "UIPencilInteractionDelegate", "PKTool", "rulerActive", "prefersPencilOnlyDrawing", "frameObscured"],
+"rules": [
+  {"rule": "Use PencilKit for any drawing, markup or signing need.", "kind": "do", "pages": [1239, 1257]},
+  {"rule": "Show the tool picker: addObserver with the canvas, setVisible for it, and make the canvas first responder in viewWillAppear.", "kind": "do", "pages": [1243, 1244]},
+  {"rule": "If using SwiftUI, wrap the canvas controller in UIViewControllerRepresentable; SwiftUI's CanvasView is a Core Graphics view, not the PencilKit canvas.", "kind": "if-then", "pages": [1245, 1245]},
+  {"rule": "Show or hide the tool picker by changing first responder status, also inside SwiftUI wrappers.", "kind": "do", "pages": [1246, 1246]},
+  {"rule": "In compact size classes, add undo and redo buttons calling the canvas undoManager, and enable them on size class trait changes.", "kind": "if-then", "pages": [1247, 1248]},
+  {"rule": "Adopt PKToolPickerObserver and adjust insets or frames on picker frame changes so content stays unobscured.", "kind": "do", "pages": [1248, 1249]},
+  {"rule": "If restoring drawings from disk takes time, show a loading element until canvasViewDidFinishRendering.", "kind": "if-then", "pages": [1249, 1250]},
+  {"rule": "Offer a handedness toggle that moves custom canvas controls between leading and trailing.", "kind": "do", "pages": [1250, 1252]},
+  {"rule": "drawingPolicy values: any input; pencil (fingers only scroll or smart-select); default (global setting if picker shown, else pencil only).", "kind": "fact", "pages": [1252, 1252]},
+  {"rule": "Do not toggle the navigation bar background or blur to cut latency when targeting iOS 16 or later.", "kind": "dont", "pages": [1252, 1253]},
+  {"rule": "Follow the user's preferredTapAction for double taps; otherwise only do non-destructive mode switching.", "kind": "do", "pages": [1253, 1254]},
+  {"rule": "If a drawing needs fixed colors, set overrideUserInterfaceStyle to opt out of automatic dark mode.", "kind": "if-then", "pages": [1254, 1254]},
+  {"rule": "For a PDF from the Pencil screenshot gesture, set the window scene screenshotService delegate; PDF coordinates start at the bottom left.", "kind": "if-then", "pages": [1254, 1255]},
+  {"rule": "Read stroke paths with interpolatedPoints(by:), not the raw points, which are B-spline control points.", "kind": "do", "pages": [1255, 1256]}
+],
+"code_patterns": [
+  {"shows": "Minimal UIKit canvas controller with PKCanvasView and PKToolPicker, plus its SwiftUI wrapper.", "framework": "both", "pages": [1243, 1245]},
+  {"shows": "Undo/redo bar buttons enabled only in compact size classes via trait registration.", "framework": "uikit", "pages": [1247, 1248]},
+  {"shows": "SwiftUI hand mode toggle moving overlay controls over the canvas.", "framework": "swiftui", "pages": [1250, 1252]},
+  {"shows": "UIPencilInteraction setup and switch over preferredTapAction cases.", "framework": "uikit", "pages": [1253, 1254]},
+  {"shows": "Iterating strokes with path.interpolatedPoints(by: .distance(10)).", "framework": "uikit", "pages": [1256, 1256]}
+],
+"references": [],
+"synonyms": [
+  {"term": "PencilKit", "also": ["Apple Pencil drawing", "drawing canvas"]},
+  {"term": "Pencil double tap", "also": ["pencil tap"]},
+  {"term": "Scribble", "also": ["handwriting in empty space"]},
+  {"term": "Apple Pencil force", "also": ["pressure", "azimuth"]}
+],
+"version_sensitive": [
+  {"claim": "Toggling navigation bar blur or effect views to avoid latency is unnecessary from iOS 16.", "ios": "iOS 16", "why": "Navigation bar rendering changed with the iOS 26 redesign.", "risk": "medium", "pages": [1252, 1253]},
+  {"claim": "No SwiftUI component exists yet for the PencilKit canvas; bridge it.", "ios": null, "why": "SwiftUI may have added native support.", "risk": "medium", "pages": [1245, 1245]},
+  {"claim": "The tool picker once supported one instance; now one per window.", "ios": null, "why": "Picker API shape may have changed.", "risk": "medium", "pages": [1246, 1246]},
+  {"claim": "The compact picker docks at the bottom without undo/redo; the regular one can dock to any edge.", "ios": null, "why": "Picker chrome and layout may have changed.", "risk": "medium", "pages": [1247, 1247]},
+  {"claim": "Recent additions: Smart Selection, adding empty space, picker enhancements and hover.", "ios": null, "why": "Newer releases may have added or changed features.", "risk": "medium", "pages": [1242, 1242]},
+  {"claim": "Apple Pencil updates 240 times a second.", "ios": null, "why": "Hardware specs change with new models.", "risk": "low", "pages": [1240, 1240]},
+  {"claim": "Double-tap actions are set in Settings and read via preferredTapAction.", "ios": null, "why": "Pencil gestures and Settings may have changed.", "risk": "medium", "pages": [1253, 1254]},
+  {"claim": "Swiping from the bottom left with Apple Pencil takes a screenshot hookable by UIScreenshotServiceDelegate.", "ios": null, "why": "Gesture behavior may have changed.", "risk": "low", "pages": [1254, 1254]}
+]
+}

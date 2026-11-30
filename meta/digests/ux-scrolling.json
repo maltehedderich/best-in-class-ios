@@ -1,0 +1,82 @@
+{
+"id": "ux-scrolling",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Render loop and frame deadline", "gist": "Events become frames in three phases (app events, render server, display); a frame that misses its deadline is a hitch.", "weight": "major", "pages": [655, 657]},
+  {"name": "Blocking the main queue", "gist": "Heavy main-thread work starves UI updates; offload I/O and network work to background queues, with QoS hints.", "weight": "major", "pages": [658, 659]},
+  {"name": "Prefetching and cell reuse", "gist": "Collection and table views reuse cells and can prefetch data before display, so cell work is done early.", "weight": "major", "pages": [660, 662]},
+  {"name": "Lazy stacks in SwiftUI", "gist": "Lazy stacks create views on demand; the first fix for slow SwiftUI scrolling.", "weight": "major", "pages": [662, 663]},
+  {"name": "Expensive computed properties", "gist": "Heavy computed model properties read from body rerun on every evaluation.", "weight": "minor", "pages": [664, 665]},
+  {"name": "Text measurement cost", "gist": "Large or dense text is costly to lay out; split long text in scroll views.", "weight": "minor", "pages": [665]},
+  {"name": "Auto Layout vs manual layout", "gist": "Start with Auto Layout in UIKit lists; use manual frames and cached heights only when profiling justifies it.", "weight": "major", "pages": [666, 668]},
+  {"name": "Opaque backgrounds and blended layers", "gist": "Opaque views avoid per-frame blending; Simulator can highlight blended layers.", "weight": "major", "pages": [668, 670]},
+  {"name": "Animation Hitches instrument", "gist": "Instruments template with a hitch track showing duration, preceding code and phase.", "weight": "minor", "pages": [670, 671]},
+  {"name": "Image decoding and downsampling", "gist": "Decoded memory depends on pixel dimensions, not file or view size; downsample to display size and cache.", "weight": "major", "pages": [671, 674]}
+],
+"apis": [
+  {"name": "CFRunLoop", "framework": "Core Foundation", "kind": "class", "weight": "minor", "note": "Drives the render loop that processes input and display updates.", "pages": [656]},
+  {"name": "DispatchQueue", "framework": "Dispatch", "kind": "class", "weight": "minor", "note": "Run slow work on a global queue with a QoS; update UI on main.", "pages": [658, 659]},
+  {"name": "UICollectionViewDataSourcePrefetching", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Fetch images or models ahead of display, off main; set via prefetchDatasource (as printed).", "pages": [660, 661]},
+  {"name": "prefetchItemsAt", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Start downloads for upcoming index paths and cache for cells.", "pages": [661]},
+  {"name": "cancelPrefetchingForItemsAt", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Cancel prefetch work for items no longer needed.", "pages": [661]},
+  {"name": "LazyVStack", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Replaces VStack inside a ScrollView; builds rows on demand.", "pages": [662, 663]},
+  {"name": "viewWillLayoutSubviews", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Recompute manual frames here.", "pages": [666]},
+  {"name": "autoresizingMask", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "[.flexibleWidth, .flexibleHeight] keeps manual frames filling the container.", "pages": [666, 667]},
+  {"name": "boundingRect", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Compute text height from font, string and known width.", "pages": [667]},
+  {"name": "heightForRowAt", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Return cached row heights.", "pages": [668]},
+  {"name": "Color Blended Layers", "framework": "Simulator", "kind": "tool", "weight": "minor", "note": "Debug option: red marks blended layers, green opaque ones.", "pages": [669, 670]},
+  {"name": "Animation Hitches", "framework": "Instruments", "kind": "tool", "weight": "minor", "note": "Shows hitch duration, causing code and phase (commit, GPU).", "pages": [670, 671]},
+  {"name": "preparingThumbnail", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Shrink a UIImage to the image view's size before use.", "pages": [673]},
+  {"name": "CGImageSourceCreateThumbnailAtIndex", "framework": "Image I/O", "kind": "function", "weight": "minor", "note": "Granular downsampling with thumbnail options.", "pages": [673, 674]}
+],
+"mentions": ["Quality of Service", "Core Image", "Grand Central Dispatch", "Auto Layout", "UICollectionViewCompositionalLayout", "NSStringDrawingOptions", "kCGImageSourceShouldCache", "kCGImageSourceShouldCacheImmediately", "kCGImageSourceThumbnailMaxPixelSize", "kCGImageSourceCreateThumbnailFromImageAlways", "kCGImageSourceCreateThumbnailWithTransform", "backgroundColor", "@StateObject", "ForEach"],
+"rules": [
+  {"rule": "Finish each frame before its deadline, 8.33 ms on 120 Hz displays; a late frame is a hitch.", "kind": "fact", "pages": [656, 657]},
+  {"rule": "Create and update SwiftUI and UIKit interface elements only on the main thread; background use logs a console warning.", "kind": "dont", "pages": [657]},
+  {"rule": "If network, file I/O or other input-free work slows scrolling, run it on a background queue and update the UI back on the main queue.", "kind": "if-then", "pages": [658, 659]},
+  {"rule": "Do not offload to background queues by default; threading is easy to get wrong, so do it in response to a measured bottleneck.", "kind": "dont", "pages": [659]},
+  {"rule": "Pick the QoS by work type: .userInteractive for direct UI work, .userInitiated for critical non-UI work, .default baseline, .utility for long untracked work, .background for cleanup.", "kind": "do", "pages": [659]},
+  {"rule": "Adopt the prefetch API on collection and table views to load assets or models before cells appear, off the main queue; cache results and cancel abandoned items.", "kind": "do", "pages": [660, 661]},
+  {"rule": "Do a cell's data and sizing work in the preparation phase so nothing is left for the display phase; rely on reuse instead of allocating cells.", "kind": "do", "pages": [661, 662]},
+  {"rule": "If a SwiftUI list still cannot scroll smoothly, consider wrapping a collection or table view, whose imperative API controls reuse, measurement and layout.", "kind": "if-then", "pages": [662]},
+  {"rule": "Swap VStack and HStack in a ScrollView for LazyVStack and LazyHStack first, then reduce view updates.", "kind": "do", "pages": [662, 663]},
+  {"rule": "Profile SwiftUI scrolling with the Instruments SwiftUI template to find body invocations, property updates and slow frames.", "kind": "test", "pages": [663]},
+  {"rule": "Avoid computed model properties that do heavy work, such as decoding images, when body reads them; refactor the architecture instead.", "kind": "dont", "pages": [664, 665]},
+  {"rule": "Split large text, such as a whole book, across several views instead of one text view in a scroll view.", "kind": "do", "pages": [665]},
+  {"rule": "In UIKit lists, start with Auto Layout; move to manual layout only if Instruments shows the constraint solver taking noticeable time.", "kind": "if-then", "pages": [666, 668]},
+  {"rule": "With manual layout, recompute frames on size changes, for example in viewWillLayoutSubviews; autoresizingMask handles simple fills.", "kind": "do", "pages": [666, 667]},
+  {"rule": "If the width is known, compute text height with boundingRect and cache per-row heights for the delegate or layout.", "kind": "if-then", "pages": [667, 668]},
+  {"rule": "Make views opaque; set a cell's background to the container's actual color rather than .clear.", "kind": "do", "pages": [668, 669]},
+  {"rule": "Check blending with Simulator Debug > Color Blended Layers and aim for mostly green.", "kind": "test", "pages": [669, 670]},
+  {"rule": "Use the Animation Hitches template to see each hitch's duration, preceding code and phase; select a graph region to inspect its call tree.", "kind": "test", "pages": [670, 671]},
+  {"rule": "Estimate decoded image memory as width x height x 4 bytes (1718 x 2048 is about 13.42 MB), independent of file size and image view size.", "kind": "fact", "pages": [672]},
+  {"rule": "Downsample images to the size of the image view showing them, with preparingThumbnail or the CGImageSource thumbnail functions.", "kind": "do", "pages": [673]},
+  {"rule": "Cache images as with heights; bundled or downloaded images need more care, while asset catalog images are generally optimized.", "kind": "do", "pages": [674]}
+],
+"code_patterns": [
+  {"shows": "Offloading a data load to a global queue, then hopping to the main queue.", "framework": "other", "pages": [658]},
+  {"shows": "prefetchItemsAt starting image downloads per index path, and the cancel callback signature.", "framework": "uikit", "pages": [661]},
+  {"shows": "VStack swapped for LazyVStack inside a ScrollView with ForEach.", "framework": "swiftui", "pages": [662, 663]},
+  {"shows": "Anti-pattern: computed images property that decodes data, read through hasImages in body.", "framework": "swiftui", "pages": [664, 665]},
+  {"shows": "boundingRect height calculation plus a heightForRowAt that caches heights.", "framework": "uikit", "pages": [667, 668]},
+  {"shows": "preparingThumbnail and a CGImageSource downsample function returning a UIImage.", "framework": "uikit", "pages": [673, 674]}
+],
+"references": [],
+"synonyms": [
+  {"term": "hitch", "also": ["dropped frames", "choppy scrolling", "jank"]},
+  {"term": "render loop", "also": ["run loop", "game loop"]},
+  {"term": "lazy stacks", "also": ["LazyHStack"]},
+  {"term": "image decoding", "also": ["downsampling", "image thumbnails"]},
+  {"term": "Color Blended Layers", "also": ["blended layers", "opaque views"]}
+],
+"version_sensitive": [
+  {"claim": "Most iPhones refresh at 60 Hz, Pro Motion iPhones and iPads at 120 Hz, leaving 8.33 ms per frame.", "ios": null, "why": "Refresh rates and device lineup change.", "risk": "low", "pages": [656, 657]},
+  {"claim": "Collection and table views now prepare cells well before display, unlike earlier iOS versions.", "ios": null, "why": "Cell preparation behavior may have changed.", "risk": "low", "pages": [661, 662]},
+  {"claim": "Lazy stacks are a newer SwiftUI feature and the first thing to try for scrolling.", "ios": null, "why": "SwiftUI list performance advice may have changed.", "risk": "medium", "pages": [662, 663]},
+  {"claim": "iOS 12 made several common Auto Layout cases O(n) instead of O(n squared), with yearly gains since.", "ios": "iOS 12", "why": "Layout engine performance may have changed.", "risk": "medium", "pages": [666]},
+  {"claim": "Simulator Debug menu offers Color Blended Layers (red blended, green opaque).", "ios": null, "why": "Simulator menu names change between Xcode versions.", "risk": "medium", "pages": [669, 670]},
+  {"claim": "Instruments has Animation Hitches and SwiftUI templates for profiling.", "ios": null, "why": "Instruments template names and contents change.", "risk": "low", "pages": [663, 671]},
+  {"claim": "Decoded images cost about four bytes per pixel; asset catalog images are generally optimized.", "ios": null, "why": "Memory cost may differ with newer image formats.", "risk": "low", "pages": [672, 674]}
+]
+}

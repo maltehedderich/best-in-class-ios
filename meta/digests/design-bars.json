@@ -1,0 +1,80 @@
+{
+"id": "design-bars",
+"shape": "design-guidance",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Choosing the right bar", "gist": "Navigation goes to a navigation bar, tab bar or sidebar; actions in the current context go to a toolbar; searching goes to a search bar.", "weight": "major", "pages": [469, 481]},
+  {"name": "Navigation bar", "gist": "Top bar made of leading items, a title view and trailing items; informs navigation and context, usually with a navigation controller.", "weight": "major", "pages": [470, 474]},
+  {"name": "Tab bar", "gist": "Bottom bar where each item is a mode of the app; items carry an image and a title and can show badges.", "weight": "major", "pages": [475, 477]},
+  {"name": "Sidebar", "gist": "Vertical navigation list in split views for large screens; toggleable, can nest more than one level and holds arbitrary views.", "weight": "major", "pages": [477, 480]},
+  {"name": "Toolbar", "gist": "Bar that surfaces high-impact actions for what is on screen now rather than navigation.", "weight": "major", "pages": [480, 481]},
+  {"name": "Search bar", "gist": "System control for filtering data in the current context; supports placeholder text, trailing buttons and an own results view when focused.", "weight": "major", "pages": [481, 483]},
+  {"name": "Status bar", "gist": "System bar at the top with fixed critical information; design only decides when to hide it and keeps content from obstructing it.", "weight": "major", "pages": [483, 485]},
+  {"name": "Bar crowding and consistency", "gist": "Too many bar items are easy to mis-tap; cap the items and do not mix glyph and text items in one bar.", "weight": "minor", "pages": [485, 486]},
+  {"name": "Springloading bar items", "gist": "Dragging an item onto a spring-loaded bar item and holding it activates that item, enabling power-user flows on iPad.", "weight": "minor", "pages": [486, 487]},
+  {"name": "Toolbar as input accessory", "gist": "A toolbar attached above the keyboard offers a Done button or next-step actions for the focused text control.", "weight": "minor", "pages": [487, 488]},
+  {"name": "Toolbar and tab bar exclusivity", "gist": "Both sit at the bottom with different jobs, so a view should not show both unless the toolbar is an input accessory.", "weight": "minor", "pages": [488]},
+  {"name": "Bar material appearance", "gist": "By default bar background material is hidden when no content is under it and appears when content scrolls beneath; this can be restyled.", "weight": "minor", "pages": [488, 489]},
+  {"name": "Search tokens and scope control", "gist": "Tokens stand for common terms and combine for filtering; a segmented scope control narrows a search by category.", "weight": "minor", "pages": [489, 490]}
+],
+"apis": [
+  {"name": "UIBarButtonItem", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Builds leading and trailing navigation bar items in UIKit; adopts UISpringLoadedInteractionSupporting.", "pages": [470, 487]},
+  {"name": ".toolbar", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "SwiftUI way to supply leading and trailing navigation bar items.", "pages": [470, 471]},
+  {"name": "UISpringLoadedInteractionSupporting", "framework": "UIKit", "kind": "protocol", "weight": "minor", "note": "Support this on bar items so a drag held over them triggers going back or an action.", "pages": [486, 487]},
+  {"name": "UITabBarAppearance", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Customize tab bar blur, color and fonts, with separate looks for content scrolled beneath or not.", "pages": [489]}
+],
+"mentions": ["SF Symbols", "Human Interface Guidelines", "size classes", "split views", "navigation controllers", "safe area insets", "item prompt", "More button"],
+"rules": [
+  {"rule": "Decide between navigation and actions: use a tab bar or sidebar for navigation between modes, a toolbar for actions on what is showing now.", "kind": "if-then", "pages": [481]},
+  {"rule": "If the user is more than one level deep in the hierarchy, make the first leading item a back button.", "kind": "if-then", "pages": [470]},
+  {"rule": "Use the large title only if it emphasizes the content; skip it if it distracts from the content.", "kind": "if-then", "pages": [472]},
+  {"rule": "Put actionable items such as Add or Edit in the trailing slot to reinforce critical actions of the current context.", "kind": "do", "pages": [473]},
+  {"rule": "Place Done at the top right of a modal view, as Apple's own screens do; a standalone modal bar may use Cancel on the leading side.", "kind": "do", "pages": [470, 474]},
+  {"rule": "Give every tab bar item an image and a title; title-only items waste the space. Use SF Symbols for the images.", "kind": "do", "pages": [475]},
+  {"rule": "Keep tab bar items under five; more shows a More button, a sign to rethink top-level information or restructure navigation.", "kind": "fact", "pages": [475, 476]},
+  {"rule": "On iPadOS, a sidebar often fits better than a tab bar; swap them as the size class changes, since multitasking can make iPad compact.", "kind": "if-then", "pages": [476]},
+  {"rule": "Keep tab bar content modes constant between sessions; removing or reordering tabs disorients users.", "kind": "dont", "pages": [476]},
+  {"rule": "Do not disable tab items; if content is unavailable, say so in the content view or with an alert.", "kind": "dont", "pages": [477]},
+  {"rule": "Use tab badges sparingly, only when there is something important to show.", "kind": "do", "pages": [477]},
+  {"rule": "Offer users a way to show and hide a sidebar, using the system toggle control.", "kind": "do", "pages": [478, 479]},
+  {"rule": "Use a sidebar's nesting of up to two levels (three counting the detail view) to combine hierarchical and flat navigation.", "kind": "fact", "pages": [479, 480]},
+  {"rule": "On regular size classes put actions in the navigation bar; on compact size classes a toolbar works well because it is within reach.", "kind": "if-then", "pages": [481]},
+  {"rule": "Limit toolbar items to high-impact actions; do not mix titles and glyphs, crowd the bar or add a segmented control unless it filters current data.", "kind": "dont", "pages": [481]},
+  {"rule": "Use a search bar for any in-app search instead of a custom text field, which lacks the expected functionality.", "kind": "do", "pages": [481, 482]},
+  {"rule": "Leave the status bar alone; hide it only temporarily for video or media.", "kind": "do", "pages": [483, 484]},
+  {"rule": "If content scrolls under the status bar (safe area ignored, transparent element, no navigation bar), place a blur view or opaque color under it; better to avoid the case.", "kind": "if-then", "pages": [484, 485]},
+  {"rule": "If a navigation bar has a back button, add no further leading items; move extra actions to a toolbar.", "kind": "if-then", "pages": [485]},
+  {"rule": "Keep trailing navigation bar items to about three in compact horizontal size class and four in regular.", "kind": "fact", "pages": [485]},
+  {"rule": "Use either glyph items or text items in one bar, not both.", "kind": "dont", "pages": [485]},
+  {"rule": "Support spring loading on bar items through UISpringLoadedInteractionSupporting when drag and drop onto a back or action item helps the user.", "kind": "if-then", "pages": [486, 487]},
+  {"rule": "Give bar items a specific placement for each size class when adapting.", "kind": "do", "pages": [487]},
+  {"rule": "If using a custom back button image, supply a matching custom mask image, or popping shows clipping; the standard chevron is normally enough.", "kind": "if-then", "pages": [487]},
+  {"rule": "Attach a toolbar with Done or next-action items above the keyboard as an input accessory when users type in text controls.", "kind": "do", "pages": [487, 488]},
+  {"rule": "Do not show a toolbar and a tab bar in the same view, except a toolbar serving as an input accessory.", "kind": "dont", "pages": [488]},
+  {"rule": "To change the default hide-and-show background of tab and navigation bars, use UITabBarAppearance and set different styles for scrolled-under and not scrolled states.", "kind": "do", "pages": [488, 489]},
+  {"rule": "Use search tokens for common terms so users can combine filters and remove one with a tap.", "kind": "do", "pages": [489, 490]},
+  {"rule": "Add a scope control to the search bar for categorical filtering, and keep it to a segmented control to avoid crowding.", "kind": "do", "pages": [490]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-navigation", "why": "Previous chapter: segmenting data with tab bars and size class behavior under iPad multitasking.", "pages": [469, 476]},
+  {"to": "ux-sf-symbols", "why": "SF Symbols for tab bar item images, to be covered later.", "pages": [475]}
+],
+"synonyms": [
+  {"term": "Navigation bar", "also": ["nav bar", "UINavigationBar", "top bar"]},
+  {"term": "Tab bar", "also": ["tab bar items", "bottom tabs", "UITabBar"]},
+  {"term": "Sidebar", "also": ["side bar", "split view sidebar"]},
+  {"term": "Toolbar as input accessory", "also": ["keyboard toolbar", "input accessory view", "accessory input view"]},
+  {"term": "Springloading", "also": ["spring-loaded", "spring loading"]},
+  {"term": "Search tokens", "also": ["tokenization", "search tokenization"]}
+],
+"version_sensitive": [
+  {"claim": "Navigation bar sits at the top below the status bar with leading, title and trailing slots; large title style; tab bar at the bottom with icon above title.", "ios": null, "why": "Liquid Glass redesign of navigation bars and tab bars.", "risk": "high", "pages": [470, 475]},
+  {"claim": "Bar background material is hidden when no content is beneath and appears when content scrolls under; tunable with UITabBarAppearance.", "ios": null, "why": "iOS 26 changed bar materials and scroll edge behavior.", "risk": "high", "pages": [488, 489]},
+  {"claim": "A toolbar suits compact size classes at the bottom, and search bars sit under the navigation bar, pinned or collapsed.", "ios": null, "why": "iOS 26 changed toolbar, tab bar and search bar placement and styling.", "risk": "high", "pages": [480, 482]},
+  {"claim": "Tab bars should hold fewer than five items; past that a More button appears.", "ios": null, "why": "Tab bar item limits and overflow may have changed.", "risk": "medium", "pages": [475, 476]},
+  {"claim": "Sidebars nest up to two levels, or three with the detail view; tab bar and sidebar swap with size class on iPad.", "ios": null, "why": "iPadOS tab and sidebar behavior has been reworked.", "risk": "medium", "pages": [476, 479]},
+  {"claim": "Search tokens are described as a quiet enhancement that arrived in iOS 13.", "ios": "iOS 13", "why": "Tied to an old iOS version; search APIs may have changed.", "risk": "medium", "pages": [489, 490]},
+  {"claim": "Wallet's custom push and pop transition and Photos' size-class bar placement are cited as iOS 15 examples.", "ios": "iOS 15", "why": "Example app behavior from iOS 15 may differ now.", "risk": "medium", "pages": [486, 487]}
+]
+}

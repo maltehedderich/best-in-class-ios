@@ -1,0 +1,53 @@
+{
+"id": "a11y-settings",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "AccessibilitySettings API", "gist": "Read-only system accessibility preferences plus one Settings deep-link call.", "weight": "major", "pages": [344, 345]},
+  {"name": "Animated image (GIF) playback", "gist": "Animate GIFs only if the Animated Images setting allows it; otherwise show the first frame.", "weight": "major", "pages": [345, 347]},
+  {"name": "Deep linking to accessibility settings", "gist": "Open a specific accessibility Settings screen from the app; only two are supported.", "weight": "major", "pages": [347, 350]},
+  {"name": "Text preferences", "gist": "Read horizontal text layout and non-blinking insertion indicator preferences.", "weight": "major", "pages": [350, 351]},
+  {"name": "Assistive Access", "gist": "Simplified iOS mode; detect it, test layouts under it, optionally offer a streamlined UI.", "weight": "major", "pages": [351, 353]},
+  {"name": "Live checks", "gist": "React to setting changes at runtime through notifications.", "weight": "major", "pages": [353, 354]}
+],
+"apis": [
+  {"name": "AccessibilitySettings", "framework": "Accessibility", "kind": "struct", "weight": "major", "note": "Entry point for accessibility preferences and Settings deep links.", "pages": [344, 355]},
+  {"name": "animatedImagesEnabled", "framework": "Accessibility", "kind": "property", "weight": "major", "note": "Check before animating a GIF; if false, show a still frame.", "pages": [345, 347]},
+  {"name": "animatedImagesEnabledDidChangeNotification", "framework": "Accessibility", "kind": "notification", "weight": "minor", "note": "Observe to re-read animatedImagesEnabled.", "pages": [353, 354]},
+  {"name": "AccessibilitySettings.Feature", "framework": "Accessibility", "kind": "enum", "weight": "major", "note": "Picks the screen openSettings opens; cases include personalVoiceAllowAppsToRequestToUse.", "pages": [347, 349]},
+  {"name": "allowAppsToAddAudioToCalls", "framework": "Accessibility", "kind": "other", "weight": "minor", "note": "Feature case for audio calling; iOS 18.2+.", "pages": [348, 349]},
+  {"name": "openSettings", "framework": "Accessibility", "kind": "method", "weight": "major", "note": "Async throwing openSettings(for:) opens a Feature's screen.", "pages": [348, 350]},
+  {"name": "prefersHorizontalTextLayout", "framework": "Accessibility", "kind": "property", "weight": "minor", "note": "User prefers horizontal text where both layouts exist.", "pages": [350, 351]},
+  {"name": "prefersNonBlinkingTextInsertionIndicator", "framework": "Accessibility", "kind": "property", "weight": "minor", "note": "User wants a non-blinking cursor in editable text.", "pages": [350, 351]},
+  {"name": "isAssistiveAccessEnabled", "framework": "Accessibility", "kind": "property", "weight": "major", "note": "UIKit-side check for Assistive Access.", "pages": [352]},
+  {"name": "accessibilityAssistiveAccessEnabled", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "SwiftUI environment value for Assistive Access.", "pages": [352]},
+  {"name": "UISupportsFullScreenInAssisstiveAccess", "framework": "Foundation", "kind": "other", "weight": "minor", "note": "Info.plist key (spelled as printed) to opt out of reduced screen area.", "pages": [352]}
+],
+"mentions": ["CGAnimateImageAtURLWithBlock", "prefersHeadAnchorAlternative"],
+"rules": [
+  {"rule": "If animatedImagesEnabled is false, show only the first frame of a GIF instead of animating it.", "kind": "if-then", "pages": [345, 347]},
+  {"rule": "Read properties directly for the current value; subscribe to notifications to track changes.", "kind": "do", "pages": [350, 353]},
+  {"rule": "Call openSettings(for:) with try await inside a Task and do/catch to deep link.", "kind": "do", "pages": [348, 350]},
+  {"rule": "Gate allowAppsToAddAudioToCalls with #available(iOS 18.2, *).", "kind": "if-then", "pages": [348, 349]},
+  {"rule": "If the app uses custom-voice speech or audio calling APIs, offer the matching Settings deep link.", "kind": "if-then", "pages": [348]},
+  {"rule": "If Assistive Access is on, offer a streamlined app UI, but do not redesign the whole app for it.", "kind": "if-then", "pages": [352, 353]},
+  {"rule": "Test layouts under Assistive Access, which gives apps less space due to persistent navigation controls.", "kind": "test", "pages": [352]},
+  {"rule": "If using UISupportsFullScreenInAssisstiveAccess, ensure layouts do not hide navigation or interactive elements.", "kind": "if-then", "pages": [352]}
+],
+"code_patterns": [
+  {"shows": "GIF view: animate when animatedImagesEnabled, else extract frame 0 via CGImageSource.", "framework": "swiftui", "pages": [345, 347]},
+  {"shows": "Feature made CaseIterable and Identifiable, availability-gated, driving buttons that call openSettings.", "framework": "swiftui", "pages": [348, 350]},
+  {"shows": "NotificationCenter publisher wrapper (AXPublisher); SwiftUI onChange updating @State from the setting.", "framework": "both", "pages": [353, 354]}
+],
+"references": [
+  {"to": "a11y-notifications", "why": "Idiomatic pattern for reacting to preference changes.", "pages": [353]}
+],
+"synonyms": [
+  {"term": "Animated images", "also": ["GIF playback", "auto-play GIFs"]}
+],
+"version_sensitive": [
+  {"claim": "AccessibilitySettings is introduced in iOS 17 (backported) in one place and added in iOS 18 in another.", "ios": "iOS 17", "why": "Two introduction versions given; availability unclear.", "risk": "medium", "pages": [344, 345]},
+  {"claim": "Only two Feature cases exist for deep linking; allowAppsToAddAudioToCalls needs iOS 18.2.", "ios": "iOS 18.2", "why": "Case list expected to grow.", "risk": "medium", "pages": [347, 349]},
+  {"claim": "Assistive Access arrived in iOS 17 and could be detected only from iOS 18; apps get less space for persistent navigation controls.", "ios": "iOS 18", "why": "Assistive Access chrome and APIs may have changed.", "risk": "medium", "pages": [351, 352]}
+]
+}

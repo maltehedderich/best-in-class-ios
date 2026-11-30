@@ -1,0 +1,21 @@
+{
+"id": "a11y-assistive-access",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "SwiftUI and UIKit accessibility API parity", "gist": "The two frameworks expose accessibility features that are largely alike, so knowledge carries across.", "weight": "major", "pages": [356]},
+  {"name": "Accessibility by default is incomplete", "gist": "System defaults make an app partly accessible, but nearly every app needs extra work to finish the job.", "weight": "major", "pages": [356]},
+  {"name": "SwiftUI-specific accessibility techniques", "gist": "SwiftUI accessibility programming has its own techniques and mental model to learn.", "weight": "minor", "pages": [356]}
+],
+"apis": [],
+"mentions": ["Assistive Access"],
+"rules": [
+  {"rule": "If an app uses SwiftUI or UIKit, expect similar accessibility APIs in both and reuse what you know about one in the other.", "kind": "if-then", "pages": [356]},
+  {"rule": "Do not treat default framework accessibility as sufficient; plan extra accessibility work on top of it.", "kind": "dont", "pages": [356]},
+  {"rule": "Learn the techniques and way of thinking that are specific to accessibility in SwiftUI.", "kind": "do", "pages": [356]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [],
+"version_sensitive": []
+}

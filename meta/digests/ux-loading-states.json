@@ -1,0 +1,72 @@
+{
+"id": "ux-loading-states",
+"shape": "design-guidance",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Loading states", "gist": "Feedback shown while data loads; it should be informational, sensible and truthful.", "weight": "major", "pages": [722, 723]},
+  {"name": "Determinate loading", "gist": "Indicator showing work done and remaining; preferred when progress is measurable.", "weight": "major", "pages": [723, 724]},
+  {"name": "Indeterminate loading", "gist": "Spinner that shows loading without any measure of progress; the most common form.", "weight": "major", "pages": [724, 727]},
+  {"name": "Loading controls", "gist": "System controls to use first: progress bar, refresh control, activity indicator.", "weight": "major", "pages": [725, 728]},
+  {"name": "Refresh control", "gist": "Pull-down control that reloads content already on screen, not the initial load.", "weight": "minor", "pages": [726]},
+  {"name": "Failures and empty states", "gist": "Loads fail or return no data and must be reported gracefully; the printed section is cut off.", "weight": "minor", "pages": [722, 728]},
+  {"name": "Choosing determinate or indeterminate", "gist": "Few-second loads suit a spinner; longer ones need progress, chunked into countable units if bytes are unknown.", "weight": "major", "pages": [729, 730]},
+  {"name": "Skeleton UI", "gist": "Shimmering placeholder shapes swapped for real content; the book advises caution.", "weight": "minor", "pages": [730, 732]},
+  {"name": "Long-running load feedback", "gist": "After about five seconds, show text or counts so the app does not look stalled.", "weight": "minor", "pages": [732]},
+  {"name": "Human-readable loading text", "gist": "Plain wording and correctly pluralized, formatted counts and sizes in labels.", "weight": "minor", "pages": [732, 733]},
+  {"name": "Background updates", "gist": "Fetch data in the background so no loading UI appears on return.", "weight": "minor", "pages": [733]},
+  {"name": "Modeling progress in code", "gist": "Drive ProgressView (SwiftUI) or UIProgressView (UIKit) from Progress objects.", "weight": "major", "pages": [733, 735]}
+],
+"apis": [
+  {"name": "Progress", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Model loading work; aggregate several; supports cancel, pause and completion observation.", "pages": [733, 735]},
+  {"name": "ProgressView", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "Init with a Progress; updates itself and adds text feedback.", "pages": [733, 734]},
+  {"name": "UIProgressView", "framework": "UIKit", "kind": "class", "weight": "major", "note": "UIKit progress bar (.bar style); text feedback is manual.", "pages": [734, 735]},
+  {"name": "observedProgress", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign a Progress so the bar updates itself.", "pages": [735]},
+  {"name": "completedUnitCount", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Increment as work finishes; observable for label updates.", "pages": [734, 735]},
+  {"name": "publisher(for:)", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Observe completedUnitCount with Combine to update text.", "pages": [735]}
+],
+"mentions": ["Combine", "AnyCancellable", "Timer.publish", "DispatchQueue.main.asyncAfter", "totalUnitCount", "WidgetKit", "Safari"],
+"rules": [
+  {"rule": "Make loading informational: show how far along it is whenever possible.", "kind": "do", "pages": [722]},
+  {"rule": "Place the indicator by task weight: unobtrusive (toolbar) for minor loads, prominent for critical data.", "kind": "do", "pages": [723]},
+  {"rule": "Keep progress truthful: never show a nearly full indicator for barely started work.", "kind": "do", "pages": [723]},
+  {"rule": "If loading may exceed 10 seconds, use determinate loading; otherwise the app seems frozen.", "kind": "if-then", "pages": [724]},
+  {"rule": "If loading takes only a few seconds, use an indeterminate spinner; determinate detail can distract.", "kind": "if-then", "pages": [729]},
+  {"rule": "If bytes cannot be measured, split work into countable chunks (four data sets, a quarter each) and drive determinate progress from them.", "kind": "if-then", "pages": [729]},
+  {"rule": "Update a label per finished chunk (like \"2 of 4 workouts loaded\") and animate the bar rather than jumping.", "kind": "do", "pages": [729]},
+  {"rule": "Use a progress bar only when progress is accurately measurable; avoid it for quick loads.", "kind": "do", "pages": [725, 726]},
+  {"rule": "Use a refresh control for content already shown, via pull-down on scrolling views like table views.", "kind": "do", "pages": [726]},
+  {"rule": "Do not use a refresh control for the initial load; it needs a user action.", "kind": "dont", "pages": [726]},
+  {"rule": "Use an activity indicator for indeterminate loads, with a label unless the context is obvious.", "kind": "do", "pages": [727]},
+  {"rule": "If a spinner-only load runs past about five seconds, add text beneath it such as \"Loading Workouts...\".", "kind": "if-then", "pages": [727, 728]},
+  {"rule": "Prefer system loading controls over custom loading experiences, which suit games.", "kind": "do", "pages": [728]},
+  {"rule": "Be cautious with skeleton UI: placeholder counts and heights may not match real content, and people may think it is interactive.", "kind": "dont", "pages": [730, 731]},
+  {"rule": "WidgetKit placeholders differ from skeleton UI: they match the final layout nearly 1:1 and mask private data.", "kind": "fact", "pages": [731]},
+  {"rule": "Plan for slow loads: reveal progress text after about five seconds, or counts like \"2 of 6 Workouts\".", "kind": "do", "pages": [732]},
+  {"rule": "Write loading labels in plain language; avoid raw kilobyte counts.", "kind": "do", "pages": [732, 733]},
+  {"rule": "Use Foundation formatters so counts and sizes read right, like \"1 item left\" and \"3 mb\".", "kind": "do", "pages": [733]},
+  {"rule": "Fetch data in the background with iOS background APIs so returning users see content, not a spinner.", "kind": "do", "pages": [733]},
+  {"rule": "In SwiftUI, pass the Progress to ProgressView for automatic updates and text feedback.", "kind": "do", "pages": [733, 734]},
+  {"rule": "In UIKit, set observedProgress on UIProgressView and handle text yourself, e.g. via publisher(for:) on completedUnitCount.", "kind": "do", "pages": [734, 735]},
+  {"rule": "Report load failures gracefully; loading will fail, so design that state.", "kind": "do", "pages": [722]}
+],
+"code_patterns": [
+  {"shows": "Unhide a loading label after 5 seconds via asyncAfter, guarded by a loading flag.", "framework": "uikit", "pages": [732]},
+  {"shows": "Loader with Progress(totalUnitCount: 100) advanced by a Combine Timer; ProgressView(loader.work) under a title Text.", "framework": "swiftui", "pages": [733, 734]},
+  {"shows": "UIProgressView(.bar) centered with Auto Layout, bound to the Loader via observedProgress.", "framework": "uikit", "pages": [734, 735]},
+  {"shows": "Sink on publisher(for: \\.completedUnitCount) to update UI text, stored in AnyCancellable.", "framework": "uikit", "pages": [735]}
+],
+"references": [
+  {"to": "tech-widgetkit", "why": "Widget loading placeholders contrasted with skeleton UI", "pages": [731]}
+],
+"synonyms": [
+  {"term": "Skeleton UI", "also": ["skeleton screen", "loading skeleton", "shimmer"]},
+  {"term": "Activity indicator", "also": ["spinner", "loading spinner"]},
+  {"term": "Refresh control", "also": ["pull to refresh"]},
+  {"term": "Determinate loading", "also": ["progress bar", "determinant loading"]}
+],
+"version_sensitive": [
+  {"claim": "Safari's address bar sits at the bottom with a thin progress line, shown as the determinate-loading example.", "ios": null, "why": "Safari and bar chrome were redesigned in iOS 26.", "risk": "medium", "pages": [725]},
+  {"claim": "Settings > General > Software Update shows a spinner with \"Checking for Update...\" as the indeterminate example.", "ios": null, "why": "Settings layout and wording may have changed.", "risk": "low", "pages": [727]},
+  {"claim": "Samples use ObservableObject, StateObject and Combine; the book gives no version.", "ios": null, "why": "Newer SwiftUI observation APIs may supersede this.", "risk": "low", "pages": [733, 734]}
+]
+}

@@ -1,0 +1,73 @@
+{
+"id": "a11y-navigation",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Accessible navigation", "gist": "Navigation must be predictable and leave VoiceOver users no dead ends: no extra steps, hidden gestures or out-of-place controls.", "weight": "major", "pages": [172, 176]},
+  {"name": "VoiceOver navigation order", "gist": "VoiceOver moves a cursor over elements that report to the accessibility engine; hide decorative ones, group related ones.", "weight": "major", "pages": [176, 177]},
+  {"name": "Escape gesture", "gist": "The two-finger Z gesture dismisses modal or pushed views; custom popups, alerts and bottom sheets must handle it.", "weight": "major", "pages": [177, 180]},
+  {"name": "Accessibility scrolling for custom controls", "gist": "Custom paging views respond to VoiceOver scroll gestures and read-all auto-paging through accessibilityScroll.", "weight": "major", "pages": [180, 184]},
+  {"name": "Grouping accessibility elements", "gist": "Put views in a container flagged to keep subview order so VoiceOver reads related controls back to back.", "weight": "major", "pages": [184, 186]},
+  {"name": "Screen change focus", "gist": "After presenting a view, post .screenChanged with the most useful element instead of accepting the default first focus.", "weight": "major", "pages": [186, 188]},
+  {"name": "Screen Curtain navigation test", "gist": "Complete a goal from a cold start with the screen off to find missing navigation paths.", "weight": "minor", "pages": [189]},
+  {"name": "Gesture-based navigation", "gist": "Custom gesture navigation needs escape support, a non-gesture alternative under VoiceOver, and fuller labels and hints.", "weight": "minor", "pages": [189, 190]}
+],
+"apis": [
+  {"name": "accessibilityPerformEscape", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override on the view or container; run your dismissal, return true on success, false on failure.", "pages": [178, 179]},
+  {"name": "accessibilityScroll", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override on a custom paging view; page by direction, return false at the first or last item.", "pages": [181, 183]},
+  {"name": "causesPageTurn", "framework": "UIKit", "kind": "constant", "weight": "major", "note": "Trait (set via accessibilityTraits) that enables auto-paging while VoiceOver reads all content.", "pages": [181, 183]},
+  {"name": "pageScrolled", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Post with UIAccessibility.post after a successful accessibility scroll.", "pages": [181, 183]},
+  {"name": "isAccessibilityElement", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set false on decorative icons; set true on a custom control.", "pages": [176, 183]},
+  {"name": "accessibility(hidden:)", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Hide decorative views such as an arrow image from VoiceOver.", "pages": [177]},
+  {"name": "shouldGroupAccessibilityChildren", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true on a container so VoiceOver follows its subview order.", "pages": [185]},
+  {"name": "accessibilityElement(children:)", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Use .contain for container-style ordering when stacks do not already give it.", "pages": [186, 188]},
+  {"name": "screenChanged", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Post from viewDidAppear with the UIKit view to focus; never pass a SwiftUI element.", "pages": [187, 188]}
+],
+"mentions": ["The Big Three", "UIAccessibilityScrollDirection", "VStack", "onAppear", "Rotors"],
+"rules": [
+  {"rule": "Avoid extra confirmation steps, such as an action sheet plus an alert, before simple navigation like opening settings.", "kind": "dont", "pages": [173]},
+  {"rule": "Do not make a gesture the only way to reach a destination, and do not place navigation controls where iOS does not normally put them.", "kind": "dont", "pages": [174, 175]},
+  {"rule": "Opt purely decorative icons out of VoiceOver; keep every element that aids navigation reporting to it.", "kind": "do", "pages": [176, 177]},
+  {"rule": "Keep every part of the app reachable with VoiceOver; custom interfaces and gestures are fine if an accessible route to the same things exists.", "kind": "do", "pages": [177]},
+  {"rule": "Group elements logically, since VoiceOver reads left-to-right (locale dependent) then top-to-bottom, and add custom rotors for fast jumps.", "kind": "do", "pages": [177]},
+  {"rule": "If a view is dismissed by a tap or gesture only (custom popup, alert, dimming view, bottom sheet), implement the escape gesture too.", "kind": "if-then", "pages": [178, 179]},
+  {"rule": "Override accessibilityPerformEscape on the presented view, run your dismissal and return true; return false only if dismissal failed.", "kind": "do", "pages": [179]},
+  {"rule": "Check the app for places where a VoiceOver user could be stuck with no way back.", "kind": "test", "pages": [179]},
+  {"rule": "In SwiftUI there is no escape modifier; control presentations through the proper binding instead of fighting the framework.", "kind": "fact", "pages": [179, 180]},
+  {"rule": "Table and collection views already scroll with VoiceOver; implement accessibility scrolling only for custom controls.", "kind": "fact", "pages": [181]},
+  {"rule": "For a custom paging control, implement accessibilityScroll, add the .causesPageTurn trait and post .pageScrolled after a successful scroll.", "kind": "do", "pages": [181, 183]},
+  {"rule": "Return false from accessibilityScroll when the move is impossible or the content boundary is reached; the system then asks the parent view.", "kind": "do", "pages": [181, 184]},
+  {"rule": "Set isAccessibilityElement = true and the trait in the initializer so read-all auto-pages; test by swiping down with two fingers.", "kind": "test", "pages": [183, 184]},
+  {"rule": "If VoiceOver should read related views back to back, put them in a container view and set shouldGroupAccessibilityChildren = true.", "kind": "if-then", "pages": [185]},
+  {"rule": "In SwiftUI a VStack already groups reading order; use .accessibilityElement(children: .contain) when you need the same effect elsewhere.", "kind": "if-then", "pages": [186]},
+  {"rule": "If the default first-focused element is not the most useful after a screen appears, post .screenChanged with the element to focus.", "kind": "if-then", "pages": [187]},
+  {"rule": "Do not pass a SwiftUI element as the .screenChanged argument; the app is likely to crash.", "kind": "dont", "pages": [187, 188]},
+  {"rule": "Test with VoiceOver on and Screen Curtain toggled by a three-finger triple tap: finish a preset goal from a cold start; unreachable features are likely undiscoverable.", "kind": "test", "pages": [189]},
+  {"rule": "If a gesture is the only navigation, add another control, such as a present or dismiss button, while VoiceOver is active.", "kind": "if-then", "pages": [189]},
+  {"rule": "Give gesture-driven or visually grouped navigation more verbose labels and hints, and never ship navigation that is exclusively gesture based.", "kind": "do", "pages": [189, 190]}
+],
+"code_patterns": [
+  {"shows": "Opting a decorative icon out of VoiceOver: isAccessibilityElement = false (UIKit), accessibility(hidden: true) (SwiftUI).", "framework": "both", "pages": [176, 177]},
+  {"shows": "A custom popup view overriding accessibilityPerformEscape to run its dismiss animation and return true.", "framework": "uikit", "pages": [178, 179]},
+  {"shows": "A paging DocView overriding accessibilityScroll, posting .pageScrolled, returning false at the ends; initializer sets the trait.", "framework": "uikit", "pages": [182, 183]},
+  {"shows": "Container view with shouldGroupAccessibilityChildren = true holding two buttons; SwiftUI stack version needs no change.", "framework": "both", "pages": [185, 186]},
+  {"shows": "Posting .screenChanged with a view from viewDidAppear; the SwiftUI onAppear variant is the crashing counterexample.", "framework": "both", "pages": [187, 188]}
+],
+"references": [
+  {"to": "a11y-basics", "why": "Source of the accessibility properties called The Big Three.", "pages": [176]},
+  {"to": "a11y-rotor", "why": "Custom rotors for jumping around an interface.", "pages": [177]},
+  {"to": "design-navigation", "why": "Navigation from the design perspective, promised in its own chapter later.", "pages": [176]}
+],
+"synonyms": [
+  {"term": "Escape gesture", "also": ["two finger Z gesture", "Z gesture", "VoiceOver dismiss gesture"]},
+  {"term": "accessibilityScroll", "also": ["three finger swipe", "VoiceOver scroll gesture"]},
+  {"term": "VoiceOver order", "also": ["reading order", "focus order"]},
+  {"term": "VoiceOver cursor", "also": ["accessibility focus"]}
+],
+"version_sensitive": [
+  {"claim": "SwiftUI hides views from VoiceOver with the accessibility(hidden:) modifier.", "ios": null, "why": "Older modifier spelling; newer SwiftUI may offer a replacement.", "risk": "medium", "pages": [177]},
+  {"claim": "SwiftUI does not expose accessibilityPerformEscape as a view modifier.", "ios": null, "why": "SwiftUI accessibility API has grown since; claim may no longer hold.", "risk": "medium", "pages": [179, 180]},
+  {"claim": "Passing a SwiftUI element to the .screenChanged notification crashes with a SwiftValue serialization warning.", "ios": null, "why": "SwiftUI and accessibility internals may have changed this behavior.", "risk": "medium", "pages": [187, 188]},
+  {"claim": "Three-finger triple tap toggles Screen Curtain, three-finger swipe scrolls, two-finger Z is the escape gesture.", "ios": null, "why": "VoiceOver gesture assignments may differ in newer iOS.", "risk": "low", "pages": [177, 189]}
+]
+}

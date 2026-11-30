@@ -1,0 +1,88 @@
+{
+"id": "a11y-dynamic-type",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Dynamic Type", "gist": "Users pick a preferred text size in iOS; all text in an app should follow it, live.", "weight": "major", "pages": [191, 227]},
+  {"name": "Text styles", "gist": "Semantic font roles (body, headline, caption) that describe purpose instead of a point size.", "weight": "major", "pages": [194, 196]},
+  {"name": "Adaptable layout and axis flipping", "gist": "Stacks switch from horizontal to vertical at accessibility sizes and sit in scroll views so text never clips.", "weight": "major", "pages": [193, 218]},
+  {"name": "Opting UIKit text controls into Dynamic Type", "gist": "UILabel, UITextView and UITextField scale with a text-style font plus adjustsFontForContentSizeCategory.", "weight": "major", "pages": [197, 201]},
+  {"name": "UIFontMetrics", "gist": "Scales custom fonts and arbitrary values (border, radius, control size) relative to a text style.", "weight": "major", "pages": [201, 207]},
+  {"name": "SwiftUI Dynamic Type support", "gist": "SwiftUI text scales by default unless given a fixed point size; styles and relative custom fonts scale too.", "weight": "major", "pages": [207, 208]},
+  {"name": "Custom font weights with Dynamic Type", "gist": "Text styles imply a weight; another weight needs the style's scaled point size applied to a system font.", "weight": "minor", "pages": [210, 214]},
+  {"name": "Content size limits", "gist": "Cap text with a max point size or, better, min/max content size ranges that still allow large sizes.", "weight": "major", "pages": [218, 222]},
+  {"name": "Testing Dynamic Type", "gist": "Test smallest and largest sizes with Environment Overrides, Control Center and previews over all categories.", "weight": "major", "pages": [222, 226]}
+],
+"apis": [
+  {"name": "adjustsFontForContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set true on text controls so the font updates live when the user changes size.", "pages": [197, 198]},
+  {"name": "UIFont.TextStyle", "framework": "UIKit", "kind": "struct", "weight": "major", "note": "Styles from largeTitle and title1-3 down to caption1-2.", "pages": [195, 196]},
+  {"name": "Font.TextStyle", "framework": "SwiftUI", "kind": "enum", "weight": "major", "note": "SwiftUI styles for .font and as the relativeTo style.", "pages": [196, 197]},
+  {"name": "UIFontMetrics", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Scales custom fonts and values to a text style; default scales against body.", "pages": [201, 203]},
+  {"name": "scaledFont", "framework": "UIKit", "kind": "method", "weight": "major", "note": "UIFontMetrics: returns a custom font scaled for the current size.", "pages": [202, 203]},
+  {"name": "scaledValue", "framework": "UIKit", "kind": "method", "weight": "major", "note": "UIFontMetrics: scales a CGFloat such as border width or control size.", "pages": [204, 205]},
+  {"name": "UIContentSizeCategory.didChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Observe to re-apply non-font sizing when the user changes text size.", "pages": [199, 200]},
+  {"name": "registerForTraitChanges", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Watch the content size trait; the closure receives the previous trait collection.", "pages": [199, 200]},
+  {"name": "isAccessibilityCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "True at accessibility sizes; use it to flip layout axes.", "pages": [216, 218]},
+  {"name": "dynamicTypeSize", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Applies a min/max size range; as an environment value (\\.dynamicTypeSize) it reads the size.", "pages": [201, 220]},
+  {"name": "custom", "framework": "SwiftUI", "kind": "method", "weight": "minor", "note": "Font.custom(_:size:relativeTo:) scales a custom font against a text style.", "pages": [208]},
+  {"name": "fontWeight", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Sets a weight on a text-style font without losing scaling.", "pages": [213, 214]},
+  {"name": "minimumContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "UIView lower bound on content size; a child's range wins over its parent's.", "pages": [220, 222]},
+  {"name": "maximumContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "UIView upper bound on content size; a child's range wins over its parent's.", "pages": [220, 222]},
+  {"name": "appliedContentSizeCategoryLimitsDescription", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Debug string listing every size range in the view hierarchy.", "pages": [222]},
+  {"name": "adjustsImageSizeForAccessibilityContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Scales vector images with content size.", "pages": [203]},
+  {"name": "Environment Overrides", "framework": "Xcode", "kind": "tool", "weight": "major", "note": "Debug toolbar popover that changes text size and accessibility settings in the running app.", "pages": [223, 224]}
+],
+"mentions": ["UILabel", "UITextView", "UITextField", "Combine", "UIHostingController", "UIScrollView", "ScrollView", "UIStackView", "HStack", "VStack", "Control Center"],
+"rules": [
+  {"rule": "Make all text respond to Dynamic Type, keep layouts adaptable, and avoid truncating text.", "kind": "do", "pages": [192]},
+  {"rule": "Do not truncate or clip explanatory text at large sizes; content visible at small sizes must stay visible.", "kind": "dont", "pages": [193]},
+  {"rule": "Prefer text styles over fixed point sizes; they describe purpose and match the rest of the system.", "kind": "do", "pages": [195]},
+  {"rule": "In UIKit, set adjustsFontForContentSizeCategory to true and assign UIFont.preferredFont(forTextStyle:) on UILabel, UITextView and UITextField.", "kind": "do", "pages": [197, 198]},
+  {"rule": "Never set only the preferred font; without adjustsFontForContentSizeCategory it will not update while the app runs.", "kind": "dont", "pages": [197]},
+  {"rule": "If code needs the previous size, use registerForTraitChanges with UITraitPreferredContentSizeCategory in a view controller.", "kind": "if-then", "pages": [199, 200]},
+  {"rule": "If a SwiftUI view is not in a UIHostingController, use the didChangeNotification publisher or the dynamicTypeSize environment value, not registerForTraitChanges.", "kind": "if-then", "pages": [200, 201]},
+  {"rule": "Prefer the system font; use UIFontMetrics for custom fonts and for scaling icons or other non-text elements.", "kind": "do", "pages": [201]},
+  {"rule": "For a custom font, wrap it with scaledFont(for:) and still set adjustsFontForContentSizeCategory.", "kind": "do", "pages": [202, 203]},
+  {"rule": "UIFontMetrics.default scales against body; initialize with a text style such as headline to scale against another.", "kind": "fact", "pages": [203]},
+  {"rule": "If a custom control must scale, size it with scaledValue(for:) and recompute on didChangeNotification, or it stays stale until reallocated.", "kind": "if-then", "pages": [204, 207]},
+  {"rule": "In SwiftUI, Text scales automatically; avoid .font(.system(size:)) because a fixed size never responds.", "kind": "dont", "pages": [207]},
+  {"rule": "In SwiftUI use a text style with .font for most text, and .custom(name, size:, relativeTo:) for custom fonts.", "kind": "do", "pages": [207, 208]},
+  {"rule": "Design for Dynamic Type from the start; retrofitting mature apps is painful and needs design and engineering input.", "kind": "do", "pages": [209, 210]},
+  {"rule": "If views never scrolled or used static constraints, make them scroll and flexible; prefer stack views over plain containers.", "kind": "if-then", "pages": [210]},
+  {"rule": "To use another weight in UIKit, take the text style's pointSize, build UIFont.systemFont(ofSize:weight:), and rebuild it on each size change.", "kind": "if-then", "pages": [210, 212]},
+  {"rule": "In SwiftUI, pair a text-style font with fontWeight; scaling stays automatic.", "kind": "do", "pages": [213, 214]},
+  {"rule": "Flip horizontal layouts to vertical at accessibility sizes: UIStackView axis in UIKit, HStack versus VStack in SwiftUI.", "kind": "do", "pages": [215]},
+  {"rule": "Check UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory; a trait collection may report a different value because traits can be overridden.", "kind": "do", "pages": [216, 217]},
+  {"rule": "Put content in a ScrollView or UIScrollView; screens like About pages often clip at large sizes.", "kind": "do", "pages": [215, 218]},
+  {"rule": "Use a max point size sparingly; clamp by comparing preferredFont's pointSize to the cap and returning a system font at the cap.", "kind": "if-then", "pages": [218, 219]},
+  {"rule": "Prefer min/max ranges over fixed caps: SwiftUI dynamicTypeSize ranges, UIKit minimum/maximumContentSizeCategory, always allowing the largest size possible.", "kind": "do", "pages": [219, 222]},
+  {"rule": "In UIKit, still assign a text-style font and enable adjustsFontForContentSizeCategory; the range applies on top.", "kind": "fact", "pages": [220]},
+  {"rule": "Test at the smallest and the largest Dynamic Type sizes; if both work, sizes between them will too.", "kind": "test", "pages": [222, 223]},
+  {"rule": "Use Xcode's Environment Overrides popover to change text size while the app runs.", "kind": "test", "pages": [223, 224]},
+  {"rule": "Add Text Size to Control Center and change it with the app open to verify live updates.", "kind": "test", "pages": [224, 225]},
+  {"rule": "Preview SwiftUI views at every ContentSizeCategory with ForEach, previewLayout and the sizeCategory environment value.", "kind": "test", "pages": [225, 226]}
+],
+"code_patterns": [
+  {"shows": "Observing the content size trait and the Combine notification pipeline for size changes.", "framework": "uikit", "pages": [200]},
+  {"shows": "Scaling a custom font with UIFontMetrics, default or by text style.", "framework": "uikit", "pages": [202, 203]},
+  {"shows": "Scaled control: enum of scaledValue sizes applied in init and re-applied on size change.", "framework": "uikit", "pages": [204, 207]},
+  {"shows": "SwiftUI Text: default, fixed size, text style, and custom font relative to a style.", "framework": "swiftui", "pages": [207, 208]},
+  {"shows": "UILabel subclass keeping a text style's size with a custom weight.", "framework": "uikit", "pages": [211, 212]},
+  {"shows": "Adaptable stack: UIStackView subclass and SwiftUI view choosing axis from accessibility category.", "framework": "both", "pages": [215, 218]},
+  {"shows": "Min/max size ranges via dynamicTypeSize and minimum/maximumContentSizeCategory.", "framework": "both", "pages": [220, 221]}
+],
+"references": [
+  {"to": "a11y-images", "why": "adjustsImageSizeForAccessibilityContentSizeCategory is covered in the Image Adjustments chapter", "pages": [203]}
+],
+"synonyms": [
+  {"term": "Dynamic Type", "also": ["text size", "font size", "larger text", "content size category"]},
+  {"term": "accessibility size", "also": ["AX sizes", "larger accessibility sizes", "accessibility category"]},
+  {"term": "text style", "also": ["font style", "semantic font", "UIFontTextStyle"]},
+  {"term": "Environment Overrides", "also": ["Simulator Overrides"]}
+],
+"version_sensitive": [
+  {"claim": "Text size is set via Settings, Larger Text or Control Center, Text Size (swipe down from the top right).", "ios": null, "why": "Settings paths and Control Center layout may have changed.", "risk": "medium", "pages": [199, 224]},
+  {"claim": "Xcode's Environment Overrides button and popover exist since iOS 13 and Xcode of that era.", "ios": "iOS 13", "why": "Xcode UI and menu names change between versions.", "risk": "medium", "pages": [223, 224]},
+  {"claim": "Samples use @Environment(\\.sizeCategory), ContentSizeCategory and PreviewProvider, while the text names \\.dynamicTypeSize for the size.", "ios": null, "why": "SwiftUI environment and preview APIs may have been replaced.", "risk": "medium", "pages": [201, 225]}
+]
+}

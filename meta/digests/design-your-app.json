@@ -1,0 +1,58 @@
+{
+"id": "design-your-app",
+"shape": "workflow",
+"frameworks": [],
+"concepts": [
+  {"name": "Pre-design questions", "gist": "Before any design work, answer what problem the app solves, who it is for, and what its smallest version looks like.", "weight": "major", "pages": [400, 402]},
+  {"name": "Foundation before design", "gist": "Design starts with research and framing, like a writer who plans before drafting; the start is the hardest phase.", "weight": "minor", "pages": [398, 400]},
+  {"name": "App mission statement", "gist": "A one-sentence statement of the single thing the app sets out to do, used as a benchmark for features, focus and pitching.", "weight": "major", "pages": [402, 407]},
+  {"name": "Parent-child method", "gist": "When a mission statement holds two ideas, keep the one the other depends on (parent) and demote the dependent one (child) to a feature.", "weight": "minor", "pages": [404, 406]},
+  {"name": "Target audience definition", "gist": "Decide who the app is for, niche or general; a focused audience shows which pain points and features to pursue or skip.", "weight": "major", "pages": [407, 409]},
+  {"name": "Smallest shippable version", "gist": "Scope version one by sorting features into do now, do later and never, guided by the mission statement.", "weight": "major", "pages": [409, 413]},
+  {"name": "Lean 1.0 with full quality", "gist": "A first release leaves out features, never design, accessibility or UX quality; features are cut before quality.", "weight": "major", "pages": [411, 413]},
+  {"name": "MVP planning document", "gist": "A short document with a one-liner, a timeline checklist from mission statement to shipping, and the MVP feature list keeps the work on track.", "weight": "minor", "pages": [412]},
+  {"name": "Differentiating in a saturated market", "gist": "Building a better version of an existing app type is valid, but execution must make up for lack of originality.", "weight": "minor", "pages": [413]},
+  {"name": "iPad support", "gist": "Ship on iPad in version one or soon after, because modern layout tools make it easier and the iPhone already spans many sizes.", "weight": "minor", "pages": [414, 415]},
+  {"name": "North Star apps", "gist": "A few admired apps kept at hand as inspiration to revisit early and when stuck.", "weight": "minor", "pages": [415]}
+],
+"apis": [],
+"mentions": ["Sketch", "Figma", "AutoLayout", "SwiftUI", "UIKit", "iPadOS"],
+"rules": [
+  {"rule": "Answer three questions before designing: what problem the app solves, who is most likely to use it, and what its smallest version looks like.", "kind": "do", "pages": [400, 402]},
+  {"rule": "Do not open Sketch, Figma or pen and paper first; the starting phase is answering questions, and wrong questions lead to wrong designs.", "kind": "dont", "pages": [400]},
+  {"rule": "Time-box the three questions to roughly thirty minutes to an hour to avoid analysis paralysis.", "kind": "fact", "pages": [401]},
+  {"rule": "Postpone details and edge cases at this stage; they surface once elements are placed in the interface.", "kind": "dont", "pages": [401, 402]},
+  {"rule": "Write the app's mission statement as one short sentence, such as app name plus category plus problem solved, or app name plus value added.", "kind": "do", "pages": [403, 404]},
+  {"rule": "If the mission statement is long or ambitious, cut words and secondary features until it states one core responsibility that is quick to read.", "kind": "if-then", "pages": [404, 405]},
+  {"rule": "Check each proposed feature against the mission statement by asking whether it helps do that one thing; cut what does not.", "kind": "do", "pages": [405]},
+  {"rule": "If refocusing on the app's purpose, start by rereading the mission statement.", "kind": "if-then", "pages": [405]},
+  {"rule": "If the statement holds two ideas, apply the parent-child test: keep the idea that the other depends on and move the other to a complementary feature.", "kind": "if-then", "pages": [405, 406]},
+  {"rule": "Avoid several competing ideas in one app; many ideas fighting for attention signal the need to narrow focus.", "kind": "dont", "pages": [406, 407]},
+  {"rule": "Define a focused audience and tailor the execution to it; expect little benefit from an app aimed at everyone.", "kind": "do", "pages": [408, 409]},
+  {"rule": "If the audience is general, add educational content; if it is established or novice users, raise information density; if it is highly experienced users, add power-user features.", "kind": "if-then", "pages": [408, 409]},
+  {"rule": "Use the mission statement to sort features into what to do now, what to do later and what not to do at all.", "kind": "do", "pages": [410]},
+  {"rule": "Scope version one as one major feature, a few supporting features and one nice-to-have polish item.", "kind": "do", "pages": [410, 411]},
+  {"rule": "Cut features, not design considerations, for version one; users forgive missing features but delete apps that feel slow, web-view heavy or poorly designed.", "kind": "do", "pages": [411, 412]},
+  {"rule": "Keep a short planning document with a one-liner, a timeline checklist (mission, MVP, wireframes, build, test, market, ship) and the MVP feature list.", "kind": "do", "pages": [412]},
+  {"rule": "Make version one solid in accessibility, design and user experience; shipping too many features, not quality work, delays release.", "kind": "do", "pages": [412, 413]},
+  {"rule": "If building a better take on an existing kind of app, be realistic about saturation and invest in execution and timeless design.", "kind": "if-then", "pages": [413]},
+  {"rule": "Plan to ship on iPad, in version one or shortly after.", "kind": "do", "pages": [414]},
+  {"rule": "Pick a few North Star apps, keep them on the home screen, and revisit them early and whenever stuck on a problem.", "kind": "do", "pages": [415]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-learning", "why": "Spend Stack, the app used as a cautionary example, is introduced in the previous chapter", "pages": [403]},
+  {"to": "design-devices", "why": "How to support iPad in a lean way without losing design quality", "pages": [414]}
+],
+"synonyms": [
+  {"term": "mission statement", "also": ["app purpose", "value add", "North Star goal", "one-liner", "elevator pitch"]},
+  {"term": "MVP", "also": ["minimally viable product", "smallest shippable version", "version one", "1.0 scope"]},
+  {"term": "North Star apps", "also": ["reference apps", "inspiration apps"]},
+  {"term": "parent-child method", "also": ["core responsibility test"]},
+  {"term": "blank canvas syndrome", "also": ["blank page problem"]}
+],
+"version_sensitive": [
+  {"claim": "Supporting iPadOS is easier than ever thanks to AutoLayout, SwiftUI and UIKit, and should usually be done.", "ios": null, "why": "iPadOS windowing and layout behavior may have changed since the book", "risk": "low", "pages": [414]},
+  {"claim": "Apple's iOS device display table of resolutions, point sizes and scale factors, covering iPhone and iPad models up to iPhone X era, shows a large size spread.", "ios": null, "why": "Device lineup and screen numbers have grown since the table", "risk": "medium", "pages": [414]}
+]
+}

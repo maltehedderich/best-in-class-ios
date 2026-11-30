@@ -1,0 +1,21 @@
+{
+"id": "tech-epilogue",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Curiosity as a developer trait", "gist": "Curiosity is the quality that keeps designers and developers returning to learn more, and the author treats it as undervalued.", "weight": "major", "pages": [1419, 1420]},
+  {"name": "Continuous relearning on Apple platforms", "gist": "Developers repeatedly relearn core concepts because the frameworks change in major ways, unlike trades whose fundamentals stay stable.", "weight": "minor", "pages": [1419, 1420]},
+  {"name": "Framework generations", "gist": "SwiftUI is young compared with UIKit, and UIKit is young compared with AppKit; each generation shift restarts learning.", "weight": "minor", "pages": [1420]},
+  {"name": "Book as a living reference", "gist": "The book is expected to grow alongside the platform and the reader is invited to revisit it with each iOS release.", "weight": "minor", "pages": [1419, 1420]}
+],
+"apis": [],
+"mentions": ["SwiftUI", "UIKit", "AppKit"],
+"rules": [
+  {"rule": "Expect new iOS releases and frameworks to change concepts already learned, and recheck existing knowledge against each release.", "kind": "do", "pages": [1419, 1420]},
+  {"rule": "Treat the book's framework advice as a snapshot that the author expects to be extended as iOS evolves.", "kind": "fact", "pages": [1419]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [],
+"version_sensitive": []
+}

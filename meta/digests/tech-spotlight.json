@@ -1,0 +1,60 @@
+{
+"id": "tech-spotlight",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Core Spotlight indexing", "gist": "Build an attribute set and searchable item, then add it to the on-device index at any time.", "weight": "major", "pages": [1327, 1329]},
+  {"name": "NSUserActivity search indexing", "gist": "A searchable activity makes viewed content findable, resumable and a source for Siri Suggestions.", "weight": "major", "pages": [1329, 1331]},
+  {"name": "Core Spotlight vs user activity", "gist": "The APIs differ in timing, scope and public indexing; combine them via a shared identifier.", "weight": "major", "pages": [1331, 1333]},
+  {"name": "Content types and thumbnails", "gist": "Use a custom or generic content type and supply thumbnails.", "weight": "minor", "pages": [1333, 1334]},
+  {"name": "Keeping the index current", "gist": "Delete or re-index items when data changes; reindex from Settings while debugging.", "weight": "minor", "pages": [1334, 1336]},
+  {"name": "Continuing searches in-app", "gist": "Opt in so a Spotlight query can continue in the app's own search UI.", "weight": "minor", "pages": [1336, 1337]}
+],
+"apis": [
+  {"name": "CSSearchableItemAttributeSet", "framework": "CoreSpotlight", "kind": "class", "weight": "major", "note": "Metadata for both APIs; set title, displayName, relatedUniqueIdentifier.", "pages": [1327, 1333]},
+  {"name": "CSSearchableItem", "framework": "CoreSpotlight", "kind": "class", "weight": "major", "note": "The indexed item: uniqueIdentifier, domainIdentifier, attribute set.", "pages": [1327, 1328]},
+  {"name": "CSSearchableIndex", "framework": "CoreSpotlight", "kind": "class", "weight": "major", "note": "Use default() to index, update or remove items.", "pages": [1327, 1335]},
+  {"name": "deleteSearchableItems", "framework": "CoreSpotlight", "kind": "method", "weight": "minor", "note": "Remove items by identifiers when content is deleted.", "pages": [1335]},
+  {"name": "CSSearchableItemActionType", "framework": "CoreSpotlight", "kind": "constant", "weight": "major", "note": "Compare with activityType to detect a Core Spotlight launch.", "pages": [1329]},
+  {"name": "NSUserActivity", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Flexible activity API for search, navigation and Siri Suggestions.", "pages": [1329, 1333]},
+  {"name": "isEligibleForPrediction", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Set true so the activity can feed Siri Suggestions.", "pages": [1330]},
+  {"name": "becomeCurrent", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Activate the activity when no view controller exists, as in SwiftUI.", "pages": [1330, 1332]},
+  {"name": "onContinueUserActivity", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Handle Spotlight activities near the root view.", "pages": [1329]},
+  {"name": "CSQueryContinuationActionType", "framework": "CoreSpotlight", "kind": "constant", "weight": "minor", "note": "Activity type for continuing a Spotlight query in-app.", "pages": [1336, 1337]},
+  {"name": "CoreSpotlightContinuation", "framework": "Info.plist", "kind": "file", "weight": "minor", "note": "Boolean plist key; true opts in to query continuation.", "pages": [1336]}
+],
+"mentions": ["Handoff", "Reminders"],
+"rules": [
+  {"rule": "Always set displayName on the attribute set; without it the item may not appear.", "kind": "do", "pages": [1328]},
+  {"rule": "If activityType equals CSSearchableItemActionType, open the content; in SwiftUI use onContinueUserActivity near the root.", "kind": "if-then", "pages": [1328, 1329]},
+  {"rule": "Make an activity current via a view controller's userActivity, or becomeCurrent() without one.", "kind": "do", "pages": [1330]},
+  {"rule": "A user activity usually indexes only after the user views the content; Core Spotlight can index anything at any time.", "kind": "fact", "pages": [1331]},
+  {"rule": "If content must be indexed publicly on Apple's servers, use NSUserActivity; Core Spotlight is always local.", "kind": "if-then", "pages": [1331]},
+  {"rule": "Use both APIs for the same content: Core Spotlight display data, Siri Suggestions, search weight boost.", "kind": "do", "pages": [1331]},
+  {"rule": "Link both by setting relatedUniqueIdentifier to the searchable item's identifier; share one attribute-set builder.", "kind": "do", "pages": [1332, 1333]},
+  {"rule": "If the app has no custom content type, use .content; add a thumbnail, else the app icon shows.", "kind": "if-then", "pages": [1334]},
+  {"rule": "Delete or re-index items whenever indexed content is renamed, deleted or updated.", "kind": "do", "pages": [1334, 1335]},
+  {"rule": "To reindex during development, use Settings > Developer > Corespotlight Testing instead of code.", "kind": "test", "pages": [1335, 1336]},
+  {"rule": "To continue a query in-app, set CoreSpotlightContinuation to true, detect CSQueryContinuationActionType and read CSSearchQueryString.", "kind": "if-then", "pages": [1336, 1337]}
+],
+"code_patterns": [
+  {"shows": "Async function that builds and indexes a searchable item with its attribute set", "framework": "other", "pages": [1327, 1328]},
+  {"shows": "Detecting a Core Spotlight launch in the scene delegate and via onContinueUserActivity", "framework": "both", "pages": [1328, 1329]},
+  {"shows": "Searchable NSUserActivity assigned to a view controller and linked to an item", "framework": "uikit", "pages": [1329, 1333]}
+],
+"references": [
+  {"to": "ux-handoff", "why": "Spotlight launch handling follows the same user-activity pattern as Handoff", "pages": [1329]}
+],
+"synonyms": [
+  {"term": "Spotlight", "also": ["Core Spotlight", "on-device index"]},
+  {"term": "Siri Suggestions", "also": ["prediction"]}
+],
+"version_sensitive": [
+  {"claim": "isEligibleForPrediction on an activity feeds Siri Suggestions.", "ios": null, "why": "Siri, Shortcuts and App Intents changed.", "risk": "high", "pages": [1330, 1331]},
+  {"claim": "Public indexing on Apple's servers needs NSUserActivity plus the app's website, so content is searchable without the app installed.", "ios": null, "why": "Server-side indexing may have changed.", "risk": "medium", "pages": [1325, 1331]},
+  {"claim": "Combining both APIs boosts search weight.", "ios": null, "why": "Ranking behavior is undocumented.", "risk": "medium", "pages": [1331]},
+  {"claim": "Settings > Developer > Corespotlight Testing offers Reindex All Items, with or without identifiers.", "ios": null, "why": "Settings paths and names change.", "risk": "medium", "pages": [1335, 1336]},
+  {"claim": "Query continuation uses the CoreSpotlightContinuation plist key, called obscure.", "ios": null, "why": "Entry points may have changed.", "risk": "medium", "pages": [1336, 1337]},
+  {"claim": "Searchable content can surface in Safari results, Siri, Handoff and Reminders.", "ios": null, "why": "Surfaces may have changed.", "risk": "low", "pages": [1325]}
+]
+}

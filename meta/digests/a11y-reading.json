@@ -1,0 +1,64 @@
+{
+"id": "a11y-reading",
+"shape": "api-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "UIAccessibilityReadingContent", "gist": "Protocol that lets custom long-form reading views (TextKit, CoreText, plain UIKit) tell VoiceOver the line at a point, its text, its frame and the page text.", "weight": "major", "pages": [136, 146]},
+  {"name": "Line-by-line scanning with focus frames", "gist": "Scrubbing a finger focuses and speaks one line at a time, with the VoiceOver border hugging that line.", "weight": "major", "pages": [138, 139]},
+  {"name": "Global versus text-view line numbers", "gist": "Line numbers are global, so the text view's lines need an offset to reach its own line array.", "weight": "minor", "pages": [143, 144]},
+  {"name": "Automatic page turning", "gist": "Advance to the next page or controller after content is read.", "weight": "minor", "pages": [147]},
+  {"name": "Attributed strings for speech", "gist": "Optional attributed variants of the content functions control language, punctuation, pitch, queueing, IPA and spelling.", "weight": "major", "pages": [147, 149]}
+],
+"apis": [
+  {"name": "UIAccessibilityReadingContent", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Adopt on the custom reading view.", "pages": [136, 140]},
+  {"name": "accessibilityLineNumber(for:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Required. Line number at a touch point; NSNotFound if none.", "pages": [140, 142]},
+  {"name": "accessibilityContent(forLineNumber:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Required. Text for a line number, nil if out of range.", "pages": [140, 143]},
+  {"name": "accessibilityFrame(forLineNumber:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Required. Screen-space focus frame for a line.", "pages": [140, 145]},
+  {"name": "accessibilityPageContent", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Required. All text for read-all, in line order.", "pages": [140, 146]},
+  {"name": "accessibilityAttributedPageContent", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Optional attributed page text; supersedes the plain version.", "pages": [147]},
+  {"name": "accessibilityAttributedContent(forLineNumber:)", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Optional attributed line text; supersedes the plain version.", "pages": [148]},
+  {"name": "accessibilityScroll", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Override to page forward or backward by direction.", "pages": [147]},
+  {"name": ".causesPageTurn", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Trait marking the element as responsible for page turning.", "pages": [147]},
+  {"name": "UIAccessibilityPageScrolledNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Post after a scroll to start the page turn.", "pages": [147]},
+  {"name": "accessibilitySpeechLanguage", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; language code for foreign words.", "pages": [148]},
+  {"name": "accessibilitySpeechPunctuation", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; NSNumber to read punctuation literally, e.g. code.", "pages": [148]},
+  {"name": "accessibilitySpeechPitch", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; NSNumber 0 to 2, default 1.0.", "pages": [148]},
+  {"name": "accessibilitySpeechQueueAnnouncement", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; true interrupts current speech, else queued.", "pages": [148, 149]},
+  {"name": "accessibilitySpeechIPANotation", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; the string holds IPA symbols.", "pages": [149]},
+  {"name": "accessibilitySpeechSpellOut", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; true reads each letter.", "pages": [149]}
+],
+"mentions": ["TextKit", "CoreText", "UIAccessibilityConstants", "hitTest"],
+"rules": [
+  {"rule": "If VoiceOver speaks a custom reading view in one lump, skips it or scrambles its order, adopt UIAccessibilityReadingContent.", "kind": "if-then", "pages": [136]},
+  {"rule": "Check a custom reading view without the protocol with VoiceOver; it plays only a ding and reads nothing.", "kind": "test", "pages": [138]},
+  {"rule": "Implement all four required functions: line for point, content for line, frame for line, page content.", "kind": "do", "pages": [140]},
+  {"rule": "Number lines top to bottom across the whole view; each text line in a multi-line text view gets its own number.", "kind": "do", "pages": [140, 141]},
+  {"rule": "Convert the touch point to text-view coordinates, then add the text view's base line number to its local line.", "kind": "do", "pages": [142]},
+  {"rule": "Find the subview at the point by filtering subviews, not hitTest, which returns the furthest descendant, often the container.", "kind": "dont", "pages": [142, 143]},
+  {"rule": "For single-line views, return accessibilityLabel as content and accessibilityFrame as frame.", "kind": "do", "pages": [143, 145]},
+  {"rule": "Return a frame per text line, not for the whole text view, converted to window coordinates with to: nil.", "kind": "do", "pages": [145, 146]},
+  {"rule": "Build the page content in the same order as the line numbers so read-all matches scrubbing.", "kind": "do", "pages": [146]},
+  {"rule": "To auto-advance after reading, implement accessibilityScroll, add the .causesPageTurn trait and post UIAccessibilityPageScrolledNotification.", "kind": "if-then", "pages": [147]},
+  {"rule": "Attributed-string functions, when implemented, take precedence over the plain-string ones.", "kind": "fact", "pages": [148]},
+  {"rule": "If text has foreign-language words or code, set accessibilitySpeechLanguage or accessibilitySpeechPunctuation on those ranges.", "kind": "if-then", "pages": [148]},
+  {"rule": "Use an enum for line numbers instead of magic numbers in switch statements.", "kind": "do", "pages": [149, 150]},
+  {"rule": "If content needs no rich media or imagery, use one TextKit-customized text view to simplify the protocol.", "kind": "if-then", "pages": [150]}
+],
+"code_patterns": [
+  {"shows": "UIView subclass with image view, label, non-editable text view and a DisplayType enum of line numbers.", "framework": "uikit", "pages": [137, 138]},
+  {"shows": "Line-number, content and frame functions switching on the enum, with text-view line translation and per-line rects.", "framework": "uikit", "pages": [141, 145]},
+  {"shows": "NSAttributedString with accessibilitySpeechLanguage and accessibilitySpeechPunctuation attributes.", "framework": "uikit", "pages": [148]}
+],
+"references": [
+  {"to": "a11y-rotor", "why": "Direction handling resembles searchDirection on custom rotor predicates.", "pages": [147]},
+  {"to": "a11y-navigation", "why": "accessibilityScroll and page turning are covered in more detail.", "pages": [147]}
+],
+"synonyms": [
+  {"term": "UIAccessibilityReadingContent", "also": ["readable content protocol", "reading content protocol"]},
+  {"term": "line-by-line scanning", "also": ["scrubbing", "finger scrub"]},
+  {"term": "focus frame", "also": ["VoiceOver focus border", "black border"]}
+],
+"version_sensitive": [
+  {"claim": "Page turning uses UIAccessibilityPageScrolledNotification and UIAccessibilityScrollDirection, in legacy global-constant spelling.", "ios": null, "why": "Current Swift spellings may differ.", "risk": "low", "pages": [147]}
+]
+}

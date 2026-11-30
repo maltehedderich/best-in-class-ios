@@ -1,0 +1,61 @@
+{
+"id": "tech-app-clips",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "App Clips", "gist": "A slice of an app that downloads on the fly to do one task and lead to the full app.", "weight": "major", "pages": [1018, 1019]},
+  {"name": "App Clip entry points", "gist": "Ways to reach a clip: App Clip Codes (preferred), NFC, Smart App Banner, Messages, QR, Maps, Spotlight.", "weight": "major", "pages": [1019, 1022]},
+  {"name": "Anatomy of an App Clip", "gist": "Containing app, App Clip experience (registered URLs) and App Clip extension.", "weight": "major", "pages": [1022]},
+  {"name": "Frameworks and lifetime in a clip", "gist": "A clip acts like a normal app, but some frameworks fail and iOS deletes unused clips.", "weight": "minor", "pages": [1023]},
+  {"name": "Handling the clip launch URL", "gist": "Read the invocation URL from NSUserActivity so one clip target serves varied content.", "weight": "major", "pages": [1024, 1025]},
+  {"name": "Testing App Clips", "gist": "Run the target in Xcode, vary the URL by environment variable, or enable Local Experiences.", "weight": "major", "pages": [1025, 1026]},
+  {"name": "Checking the AASA file", "gist": "SWCutil shows what a domain's apple-app-site-association file really declares.", "weight": "minor", "pages": [1027]},
+  {"name": "Measuring and reducing App Clip size", "gist": "Export the clip with app thinning for size reports; trim assets, audio, dependencies.", "weight": "major", "pages": [1027, 1029]},
+  {"name": "Detecting the clip at compile time", "gist": "An APPCLIP compilation condition excludes code the clip cannot run.", "weight": "minor", "pages": [1029, 1030]},
+  {"name": "Prompting a full app download", "gist": "After the main task, show a StoreKit overlay offering the full app.", "weight": "minor", "pages": [1030]}
+],
+"apis": [
+  {"name": "NSUserActivity", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Query it at launch; webpageURL carries the invocation URL.", "pages": [1024, 1026]},
+  {"name": "onContinueUserActivity", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Use with NSUserActivityTypeBrowsingWeb to receive the launch URL.", "pages": [1024, 1025]},
+  {"name": "scene(_:willContinueUserActivityWithType:)", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Scene-based UIKit launch hook.", "pages": [1025]},
+  {"name": "_XCAppClipURL", "framework": "Xcode", "kind": "flag", "weight": "major", "note": "Scheme environment variable setting the test webpageURL.", "pages": [1025, 1026]},
+  {"name": "SWCutil", "framework": "Terminal", "kind": "tool", "weight": "minor", "note": "'SWCutil dl -d <domain>' prints appclips and applinks entries.", "pages": [1027]},
+  {"name": "APPCLIP", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Custom Swift condition; guard code with #if !APPCLIP.", "pages": [1029, 1030]},
+  {"name": "appStoreOverlay", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Shows the full-app banner via SKOverlay.AppClipConfiguration(position:).", "pages": [1030]},
+  {"name": "ASAuthorizationAppleIDProvider", "framework": "AuthenticationServices", "kind": "class", "weight": "minor", "note": "Persists sign-in status from clip to app.", "pages": [1023]}
+],
+"mentions": ["NSUserActivityTypeBrowsingWeb", "apple-app-site-association", "App Thinning Size Report.txt", "App Store Connect", "Smart App Banner", "Sign in with Apple", "Apple Pay", "SF Symbols"],
+"rules": [
+  {"rule": "Limit a clip to one focused task the app does well, as a quick taste that leads to the full app.", "kind": "do", "pages": [1018, 1019]},
+  {"rule": "Do not rely on clip data persisting: iOS deletes an unused clip, its keychain data and shared container.", "kind": "fact", "pages": [1023]},
+  {"rule": "Do not use Health and Fitness frameworks in a clip; CloudKit's public container is read-only there.", "kind": "dont", "pages": [1023]},
+  {"rule": "If sign-in or data should reach the full app, migrate it and persist sign-in status with ASAuthorizationAppleIDProvider.", "kind": "if-then", "pages": [1023, 1031]},
+  {"rule": "Use one clip target and branch on a URL parameter from the user activity, not one target per content variant.", "kind": "do", "pages": [1024]},
+  {"rule": "If using scenes, handle launch in scene(_:willContinueUserActivityWithType:); with the app delegate lifecycle, application(_:continue:restorationHandler:).", "kind": "if-then", "pages": [1025]},
+  {"rule": "Configure the clip in App Store Connect before launch and update the AASA file for universal links.", "kind": "do", "pages": [1025]},
+  {"rule": "Test URL variants by adding _XCAppClipURL to the clip scheme's environment variables.", "kind": "test", "pages": [1025, 1026]},
+  {"rule": "Test real entry points (Messages, Safari, NFC, codes, QR) by enabling Local Experiences in Developer Settings.", "kind": "test", "pages": [1026]},
+  {"rule": "Run SWCutil dl -d with the domain to catch a wrong or missing bundle identifier.", "kind": "test", "pages": [1027]},
+  {"rule": "To read clip sizes, archive the app's primary scheme (not the clip's), export the clip with app thinning variants and open App Thinning Size Report.txt.", "kind": "test", "pages": [1027, 1028]},
+  {"rule": "Shrink a clip: SVG icons, compressed audio (MP3 or AAC), audited dependencies, Apple frameworks and SF Symbols, asset catalogs, no stray files.", "kind": "do", "pages": [1028, 1029]},
+  {"rule": "Add APPCLIP to the clip target's Swift Compiler settings for both schemes and wrap unsupported code in #if !APPCLIP.", "kind": "do", "pages": [1029, 1030]},
+  {"rule": "After the main task completes, offer the full app with appStoreOverlay and SKOverlay.AppClipConfiguration.", "kind": "do", "pages": [1030]}
+],
+"code_patterns": [
+  {"shows": "SwiftUI App scene using onContinueUserActivity to parse webpageURL query items into a shared model.", "framework": "swiftui", "pages": [1024]},
+  {"shows": "appStoreOverlay bound to a purchase flag, returning SKOverlay.AppClipConfiguration.", "framework": "swiftui", "pages": [1030]}
+],
+"references": [],
+"synonyms": [
+  {"term": "AASA file", "also": ["apple-app-site-association"]},
+  {"term": "Local Experiences", "also": ["Developer Settings"]}
+],
+"version_sensitive": [
+  {"claim": "Settings > Developer Settings > Local Experiences enables on-device testing of clip entry points.", "ios": null, "why": "Settings path may have moved.", "risk": "medium", "pages": [1026]},
+  {"claim": "Size export: Product > Archive, Organizer Distribute App, Development, App Thinning Size Report.txt.", "ios": null, "why": "Xcode menus and steps may have changed.", "risk": "medium", "pages": [1027, 1028]},
+  {"claim": "Entry points include App Clip Codes scanned by Camera or Code Scanner, plus Maps and Siri suggestions in Spotlight.", "ios": null, "why": "System surfaces may have changed.", "risk": "medium", "pages": [1019, 1022]},
+  {"claim": "Health and Fitness frameworks fail in clips; CloudKit public container is read-only.", "ios": null, "why": "Framework support may have changed.", "risk": "medium", "pages": [1023]},
+  {"claim": "iOS deletes unused clips with their keychain data and shared container.", "ios": null, "why": "Retention behavior may have changed.", "risk": "low", "pages": [1023]},
+  {"claim": "Clips are set up in App Store Connect with an optional App Clip card.", "ios": null, "why": "App Store Connect rules may have changed.", "risk": "low", "pages": [1025]}
+]
+}

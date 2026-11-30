@@ -1,0 +1,25 @@
+{
+"id": "intro-welcome",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Multiplatform app", "gist": "One app binary can now run on iOS, iPadOS, tvOS, macOS, visionOS and watchOS, so apps are no longer iPhone-only.", "weight": "major", "pages": [6]},
+  {"name": "SwiftUI vs UIKit choice", "gist": "SwiftUI adds a new way to build apps across platforms, which raises the question of using UIKit, SwiftUI or a mix.", "weight": "minor", "pages": [6]},
+  {"name": "Design as the main quality factor", "gist": "Design covers look, feel, emotion, technology used and how an API is leveraged; the book treats it as the most important part of a great app.", "weight": "major", "pages": [7]},
+  {"name": "Missing iOS expectations", "gist": "Apps stumble when navigation depends on hidden gestures, colors feel off, or expected iOS features are absent.", "weight": "minor", "pages": [7]}
+],
+"apis": [],
+"mentions": ["iOS", "iPadOS", "tvOS", "macOS", "visionOS", "watchOS", "SwiftUI", "UIKit"],
+"rules": [
+  {"rule": "Do not make hidden gestures the only way to navigate the app.", "kind": "dont", "pages": [7]},
+  {"rule": "Include the features users expect to find in an iOS app.", "kind": "do", "pages": [7]},
+  {"rule": "Treat the way an API is used as part of design, alongside typography and color.", "kind": "do", "pages": [7]},
+  {"rule": "The original iPhone screen was 320 by 480 pixels; early app design aimed to fill it with enough information for quick tasks.", "kind": "fact", "pages": [6]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Multiplatform app", "also": ["single binary across Apple platforms", "cross-platform Apple app"]}
+],
+"version_sensitive": []
+}

@@ -1,0 +1,75 @@
+{
+"id": "tech-security",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Privacy pillars", "gist": "Four principles for user data: data minimization, on-device processing, transparency and control, security protections.", "weight": "major", "pages": [1261]},
+  {"name": "Permission state checks", "gist": "Authorization can be revoked in Settings, so check it at launch and before every read or write.", "weight": "major", "pages": [1260, 1264]},
+  {"name": "Tracking control settings", "gist": "Explain what is tracked and offer per-field toggles plus a disable-all control.", "weight": "major", "pages": [1262, 1265]},
+  {"name": "Text content types", "gist": "Content types on text controls enable Hide My Email, Mail Privacy Protection and Password AutoFill.", "weight": "minor", "pages": [1265, 1266]},
+  {"name": "Keychain storage", "gist": "Keychain Services is the encrypted local store for keys, certificates, identifiers and credentials.", "weight": "major", "pages": [1266, 1268]},
+  {"name": "Biometric authentication", "gist": "Local Authentication gates sensitive data behind Touch ID, Face ID, Optic ID or passcode, chosen by the system.", "weight": "major", "pages": [1268, 1273]},
+  {"name": "Hiding content until authenticated", "gist": "Blur sensitive screens until auth succeeds and again when the app is backgrounded.", "weight": "minor", "pages": [1270, 1273]},
+  {"name": "Auditing third-party code", "gist": "Analytics and other vendors can undermine privacy; vet them and prefer less tracking.", "weight": "minor", "pages": [1273, 1274]}
+],
+"apis": [
+  {"name": "LAContext", "framework": "LocalAuthentication", "kind": "class", "weight": "major", "note": "Create one, set localizedReason, then check and evaluate a policy.", "pages": [1269]},
+  {"name": "canEvaluatePolicy", "framework": "LocalAuthentication", "kind": "method", "weight": "minor", "note": "Check availability first; log the NSError on failure.", "pages": [1269]},
+  {"name": "evaluatePolicy", "framework": "LocalAuthentication", "kind": "method", "weight": "major", "note": "Async prompt; success unlocks content, a thrown error keeps it locked.", "pages": [1269]},
+  {"name": "NSFaceIDUsageDescription", "framework": "Info.plist", "kind": "constant", "weight": "major", "note": "Required key with a user-facing reason for biometric auth.", "pages": [1269]},
+  {"name": "SecItemAdd", "framework": "Security", "kind": "function", "weight": "major", "note": "Adds a keychain item from an attribute dictionary; compare status to errSecSuccess.", "pages": [1268]},
+  {"name": "kSecClassInternetPassword", "framework": "Security", "kind": "constant", "weight": "minor", "note": "Item class for a server credential, set under kSecClass.", "pages": [1267, 1268]},
+  {"name": "textContentType", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Always set it on text fields; UIKit has a property of the same name.", "pages": [1265]},
+  {"name": "requestAuthorization", "framework": "HealthKit", "kind": "method", "weight": "minor", "note": "Request share and read types; treat a throw as no access.", "pages": [1263]},
+  {"name": "LocationButton", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "Temporary, private location access; UIKit twin is CLLocationButton.", "pages": [1259]}
+],
+"mentions": ["CLLocationButton", "CloudKit", "HealthKit", "Core Location", "kSecAttrServer", "kSecAttrAccount", "kSecValueData", "errSecSuccess", "localizedReason", "deviceOwnerAuthenticationWithBiometrics", "thinMaterial", "Touch ID", "Face ID", "Optic ID", "ARKit", "visionOS", "deviceOwnerAuthentication", "authorizationStatus"],
+"rules": [
+  {"rule": "Check the authorization state of each permission-gated API before every read or write; users can revoke access in Settings at any time.", "kind": "do", "pages": [1260, 1262]},
+  {"rule": "Put the authorization request in its own function and call it at launch and before data access.", "kind": "do", "pages": [1262, 1263]},
+  {"rule": "Do not show the permission prompt at launch by reflex; ask in context and say why.", "kind": "dont", "pages": [1263]},
+  {"rule": "If access was lost, say so and name the data; if asking first, say what it is for and that it stays on the device.", "kind": "if-then", "pages": [1263]},
+  {"rule": "Before fetching HealthKit data, require authorizationStatus for that type to be .sharingAuthorized, else return an empty default.", "kind": "do", "pages": [1263, 1264]},
+  {"rule": "Permission is needed for personal data, user-generated content, protected resources (Bluetooth, Wi-Fi, local network), device capabilities, the advertising identifier, and on visionOS Full Space and ARKit data.", "kind": "fact", "pages": [1260]},
+  {"rule": "Request only the data needed and process it on the device instead of a server when possible.", "kind": "do", "pages": [1260, 1261]},
+  {"rule": "If only temporary location access is needed, use LocationButton or CLLocationButton.", "kind": "if-then", "pages": [1259]},
+  {"rule": "When tracking, ask first, state what is collected, link a readable privacy policy and offer an easy opt-out.", "kind": "do", "pages": [1262]},
+  {"rule": "Describe tracking inside the app too, with a toggle per field and one button that disables all tracking.", "kind": "do", "pages": [1264, 1265]},
+  {"rule": "Set the matching text content type on every text control.", "kind": "do", "pages": [1265]},
+  {"rule": "Keep notes, keys, certificates, identifiers and credentials in the keychain.", "kind": "do", "pages": [1266]},
+  {"rule": "After SecItemAdd, compare the status with errSecSuccess and throw an error carrying the OSStatus otherwise.", "kind": "do", "pages": [1268]},
+  {"rule": "Add NSFaceIDUsageDescription to Info.plist with a reason string.", "kind": "do", "pages": [1269]},
+  {"rule": "Overlay sensitive content with a material, start authentication on appear, and remove the overlay only on success.", "kind": "do", "pages": [1270, 1272]},
+  {"rule": "If the app uses only Face ID, start authentication from a button press, not automatically.", "kind": "if-then", "pages": [1273]},
+  {"rule": "When the scene goes to the background, restore the overlay so the app switcher shows nothing sensitive.", "kind": "do", "pages": [1273]},
+  {"rule": "The Simulator shows a passcode prompt for local authentication, so the flow is testable there.", "kind": "test", "pages": [1272, 1273]},
+  {"rule": "Audit every third-party SDK, especially analytics, and prefer a generated identifier over the user's email.", "kind": "do", "pages": [1273, 1274]},
+  {"rule": "Give users control over all their data and offer export.", "kind": "do", "pages": [1275]}
+],
+"code_patterns": [
+  {"shows": "HealthKit authorization helper returning Bool, plus an authorization check inside the fetch function.", "framework": "other", "pages": [1262, 1264]},
+  {"shows": "textContentType on a SwiftUI TextField and a UITextField.", "framework": "both", "pages": [1265]},
+  {"shows": "Form that stores an account and password as an internet-password keychain item with error reporting.", "framework": "swiftui", "pages": [1266, 1268]},
+  {"shows": "BiometricAuth class: lazy LAContext, canEvaluatePolicy check, async evaluatePolicy returning Bool.", "framework": "other", "pages": [1268, 1269]},
+  {"shows": "Form covered by a thin material until authentication succeeds, started from onAppear.", "framework": "swiftui", "pages": [1270, 1272]}
+],
+"references": [
+  {"to": "ux-text", "why": "Text content types in depth.", "pages": [1266]}
+],
+"synonyms": [
+  {"term": "Keychain", "also": ["Keychain Services", "SecItemAdd", "credential storage"]},
+  {"term": "Local Authentication", "also": ["biometric authentication", "Face ID", "Touch ID"]},
+  {"term": "App Tracking Transparency", "also": ["ATT alert", "tracking permission", "device identifier"]}
+],
+"version_sensitive": [
+  {"claim": "iOS 14.5 added an alert asking permission to use the device identifier for tracking.", "ios": "iOS 14.5", "why": "ATT alert wording or flow may have changed.", "risk": "low", "pages": [1257, 1258]},
+  {"claim": "iOS 15 added CloudKit encryption and key management for nearly all primitive data types.", "ios": "iOS 15", "why": "CloudKit encryption APIs may have changed.", "risk": "medium", "pages": [1259]},
+  {"claim": "Local Authentication picks Touch ID, Face ID, Optic ID or passcode by device.", "ios": null, "why": "Supported biometrics and policies may have grown.", "risk": "medium", "pages": [1268]},
+  {"claim": "A .thinMaterial rectangle is the blur that hides content until authentication succeeds.", "ios": null, "why": "iOS 26 Liquid Glass changed materials and blur.", "risk": "high", "pages": [1272]},
+  {"claim": "The Settings app's Privacy and Security section is where users switch off permissions.", "ios": null, "why": "Settings section names and layout may change.", "risk": "low", "pages": [1260]},
+  {"claim": "List of data and resources needing permission, including visionOS Full Space and ARKit data.", "ios": null, "why": "Apple adds permission-gated capabilities over time.", "risk": "medium", "pages": [1260]},
+  {"claim": "LocationButton and CLLocationButton give temporary, private location access.", "ios": null, "why": "Location permission APIs may have been extended.", "risk": "medium", "pages": [1259]},
+  {"claim": "The Simulator shows a passcode prompt for local authentication.", "ios": null, "why": "Simulator behavior may differ in newer Xcode.", "risk": "low", "pages": [1272, 1273]},
+  {"claim": "App Store privacy details show before download which data tracks or links to the user.", "ios": null, "why": "Listing layout and review rules may have changed.", "risk": "low", "pages": [1258, 1259]}
+]
+}

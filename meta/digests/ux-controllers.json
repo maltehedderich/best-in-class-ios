@@ -1,0 +1,55 @@
+{
+"id": "ux-controllers",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "View controller system chrome preferences", "gist": "Override a prefers property and call the matching setNeeds update to change status bar, home indicator, pointer lock or edge gestures.", "weight": "major", "pages": [988, 990]},
+  {"name": "Choosing the controller in charge of chrome", "gist": "Container root controllers forward chrome decisions to a child via childFor overrides, or the child's preferences are ignored.", "weight": "major", "pages": [990, 994]},
+  {"name": "Hiding system chrome in immersive contexts", "gist": "Hide the home indicator or status bar only for full-screen media or games.", "weight": "major", "pages": [994, 996]},
+  {"name": "Status bar animations", "gist": "Put the update call in an animation block and choose fade, slide or none.", "weight": "minor", "pages": [996, 997]},
+  {"name": "persistentSystemOverlays in SwiftUI", "gist": "A View modifier that hides or shows non-transient system views such as the home indicator.", "weight": "minor", "pages": [997, 998]}
+],
+"apis": [
+  {"name": "prefersStatusBarHidden", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Override to return the stored hide or show preference.", "pages": [989, 990]},
+  {"name": "setNeedsStatusBarAppearanceUpdate", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Call after changing the preference; call inside an animation block to animate.", "pages": [989, 997]},
+  {"name": "childForStatusBarStyle", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Override in the root container to return the controller deciding status bar style.", "pages": [991, 992]},
+  {"name": "childForStatusBarHidden", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Override in the root container to return the controller deciding status bar visibility.", "pages": [991, 992]},
+  {"name": "modalPresentationCapturesStatusBarAppearance", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Override when a modally presented controller changes the status bar.", "pages": [994]},
+  {"name": "prefersHomeIndicatorAutoHidden", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Return true to hide the home indicator for immersive content.", "pages": [995, 996]},
+  {"name": "setNeedsUpdateOfHomeIndicatorAutoHidden", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Call after setting the home indicator preference.", "pages": [996]},
+  {"name": "preferredStatusBarUpdateAnimation", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Return .fade, .slide or .none for status bar hide and show.", "pages": [997]},
+  {"name": "persistentSystemOverlays", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Pass .visible or .hidden to show or hide non-transient system views.", "pages": [997, 998]},
+  {"name": "View controller-based status bar appearance", "framework": "Xcode", "kind": "other", "weight": "minor", "note": "Info.plist key; set to YES so view controllers can update the status bar.", "pages": [988]}
+],
+"mentions": ["UINavigationController", "UIStatusBarAnimation", "prefersPointerLocked"],
+"rules": [
+  {"rule": "Set the Info.plist key View controller-based status bar appearance to YES before expecting a view controller to control the status bar.", "kind": "do", "pages": [988]},
+  {"rule": "Keep the desired chrome state in a variable, return it from the prefers override, and call the setNeeds update function after changing it.", "kind": "do", "pages": [989, 990]},
+  {"rule": "If a navigation or tab bar controller is the root and a child should control chrome, override childFor properties to return that child (viewControllers.last); otherwise the child's preferences are ignored.", "kind": "if-then", "pages": [990, 992]},
+  {"rule": "If the controller is presented modally and changes the status bar, also override modalPresentationCapturesStatusBarAppearance; a root controller needs only its own override.", "kind": "if-then", "pages": [993, 994]},
+  {"rule": "Chrome APIs come in three parts: a prefers property, a setNeeds update function, and an optional child controller property (pointer lock follows it too).", "kind": "fact", "pages": [993, 994]},
+  {"rule": "Hide the status bar or home indicator only for immersive full-screen content such as photos, video or games.", "kind": "do", "pages": [995, 996]},
+  {"rule": "If a game has touch controls near the screen edges, defer system gestures at those edges so swipes do not send the player home.", "kind": "if-then", "pages": [996]},
+  {"rule": "Do not hide or disable system chrome outside immersive contexts.", "kind": "dont", "pages": [996]},
+  {"rule": "To animate a status bar change, call setNeedsStatusBarAppearanceUpdate inside UIView.animate.", "kind": "do", "pages": [996, 997]},
+  {"rule": "In SwiftUI, use persistentSystemOverlays to toggle the home indicator, SharePlay indicator, multi-task indicator and iPad Picture-in-picture.", "kind": "do", "pages": [997, 998]},
+  {"rule": "Treat chrome changes as preferences the system may ignore; keep the UI usable if the chrome stays.", "kind": "dont", "pages": [998]}
+],
+"code_patterns": [
+  {"shows": "Toggling status bar visibility with a stored Bool, a prefersStatusBarHidden override and an update call.", "framework": "uikit", "pages": [989, 990]},
+  {"shows": "Navigation controller subclass forwarding childForStatusBarStyle and childForStatusBarHidden to viewControllers.last.", "framework": "uikit", "pages": [991, 992]},
+  {"shows": "Full-screen image controller hiding the home indicator via prefersHomeIndicatorAutoHidden.", "framework": "uikit", "pages": [995, 996]},
+  {"shows": "Animated status bar update using UIView.animate and a preferredStatusBarUpdateAnimation override.", "framework": "uikit", "pages": [996, 997]},
+  {"shows": "Button toggling State that drives persistentSystemOverlays between .visible and .hidden.", "framework": "swiftui", "pages": [997, 998]}
+],
+"references": [],
+"synonyms": [
+  {"term": "system chrome", "also": ["system UI", "system overlays"]}
+],
+"version_sensitive": [
+  {"claim": "Status bar and home indicator chrome can be hidden or restyled by view controller preferences; a hidden home indicator fades out.", "ios": null, "why": "System chrome appearance and behavior may have changed with the iOS 26 redesign.", "risk": "high", "pages": [988, 995]},
+  {"claim": "persistentSystemOverlays covers the home indicator, SharePlay indicator, multi-task indicator and iPad Picture-in-picture.", "ios": null, "why": "iPad multitasking and window controls may differ in iPadOS 26.", "risk": "high", "pages": [997, 998]},
+  {"claim": "The Info.plist key View controller-based status bar appearance must be YES, set in the Xcode Info editor.", "ios": null, "why": "Xcode project settings and Info.plist handling may have changed.", "risk": "medium", "pages": [988]},
+  {"claim": "The system can ignore chrome preferences; the book says it rarely sees this happen.", "ios": null, "why": "Behavior is undocumented per the book and may differ now.", "risk": "low", "pages": [998]}
+]
+}

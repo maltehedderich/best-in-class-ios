@@ -1,0 +1,35 @@
+{
+"id": "journal-assets",
+"shape": "tips",
+"frameworks": ["swiftui"],
+"concepts": [
+  {"name": "Development asset catalog", "gist": "Asset catalog for preview and test content that Xcode ignores when the app is archived, so it never ships.", "weight": "major", "pages": [1453, 1456]},
+  {"name": "Mock data and raw data assets in previews", "gist": "Mock JSON for Codable models and raw files such as a gif can live in the catalog as well as images.", "weight": "minor", "pages": [1455, 1456]}
+],
+"apis": [
+  {"name": "Preview Assets", "framework": "Xcode", "kind": "file", "weight": "major", "note": "Default development asset catalog, inside the Preview Content group of a new project.", "pages": [1454]},
+  {"name": "Development Assets", "framework": "Xcode", "kind": "other", "weight": "minor", "note": "Section at the bottom of target General settings to add a catalog to a target.", "pages": [1455]},
+  {"name": "Image", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "Load a development asset by name like any other asset.", "pages": [1455, 1456]},
+  {"name": "NSDataAsset", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Load a raw data asset from the catalog, for example gif data.", "pages": [1456]}
+],
+"mentions": ["Xcode Previews", "Codable"],
+"rules": [
+  {"rule": "Put preview-only images, mock .json files and raw data in a development asset catalog so they stay out of the shipped app.", "kind": "do", "pages": [1455, 1456]},
+  {"rule": "If a project or new target has no development asset catalog, add one under the target's General settings, Development Assets.", "kind": "if-then", "pages": [1454, 1455]},
+  {"rule": "Configure development assets for each target that needs them; the setting is not shared across targets.", "kind": "do", "pages": [1456]},
+  {"rule": "Reference development assets only from Xcode Preview code.", "kind": "do", "pages": [1456]},
+  {"rule": "Archiving ignores development asset catalogs, so their contents are not in the shipped bundle.", "kind": "fact", "pages": [1455, 1456]}
+],
+"code_patterns": [
+  {"shows": "Image created from a development asset name inside a #Preview block.", "framework": "swiftui", "pages": [1456]},
+  {"shows": "Reading raw data of a gif data asset with NSDataAsset for testing gif handling code.", "framework": "other", "pages": [1456]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Development asset catalog", "also": ["Preview Assets", "Preview Content", "testing assets", "preview assets"]}
+],
+"version_sensitive": [
+  {"claim": "Modern Xcode creates a development asset catalog (Preview Assets in Preview Content) by default in new projects.", "ios": null, "why": "Xcode project template and navigator layout may have changed.", "risk": "low", "pages": [1453, 1454]},
+  {"claim": "Development Assets section sits at the bottom of the target's General settings tab and is where catalogs are added.", "ios": null, "why": "Xcode settings paths and menu names may have changed.", "risk": "low", "pages": [1455]}
+]
+}

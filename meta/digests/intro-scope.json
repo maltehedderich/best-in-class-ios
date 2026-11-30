@@ -1,0 +1,25 @@
+{
+"id": "intro-scope",
+"shape": "overview",
+"frameworks": [],
+"concepts": [
+  {"name": "Out-of-scope frameworks", "gist": "A fixed list of Apple frameworks and products that the book series does not cover at all.", "weight": "major", "pages": [14, 15]},
+  {"name": "Book scope and coverage gaps", "gist": "Coverage of the major frameworks is broad, but individual APIs may be missing even inside covered areas.", "weight": "minor", "pages": [14]},
+  {"name": "Annual updates and edition changes", "gist": "The series is revised every year as frameworks and tooling ship, and the out-of-scope list can change between editions.", "weight": "minor", "pages": [15]}
+],
+"apis": [],
+"mentions": ["AirPlay", "Apple Arcade", "Games", "Game Center", "SceneKit", "SpriteKit", "ARKit", "Apple News Format", "Apple Pay", "Business Chat", "Bonjour", "CareKit", "ClassKit", "ResearchKit", "HealthKit", "Catalyst", "CarPlay", "Exposure Notifications", "MusicKit", "HomeKit", "iBeacon", "Keyboard Extensions", "Wallet", "Passkit"],
+"rules": [
+  {"rule": "If the task involves a framework from the out-of-scope list, do not look for guidance in this wiki; consult other sources.", "kind": "if-then", "pages": [14, 15]},
+  {"rule": "Do not read a missing topic as a recommendation against it; absence from the book only means it is not covered.", "kind": "dont", "pages": [14]},
+  {"rule": "If a specific API is not found for a covered framework, treat it as a possible gap, since the book does not claim to list every API.", "kind": "if-then", "pages": [14]},
+  {"rule": "Expect newer frameworks and tooling to be absent from this edition; the book adds them in its yearly updates.", "kind": "fact", "pages": [15]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Game frameworks", "also": ["Apple Arcade", "Game Center", "SceneKit", "SpriteKit"]},
+  {"term": "Passkit", "also": ["Wallet"]}
+],
+"version_sensitive": []
+}

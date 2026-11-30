@@ -1,0 +1,59 @@
+{
+"id": "a11y-convenience",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Color names for accessibility", "gist": "Convert a color into a readable name string for VoiceOver labels or any UI that lists colors.", "weight": "major", "pages": [290, 292]},
+  {"name": "Hearing device streaming state", "gist": "Query which ears stream audio, paired device identifiers and bidirectional support for hearing aids.", "weight": "major", "pages": [292, 295]},
+  {"name": "Zoom gesture conflicts", "gist": "Tell the system when an app gesture clashes with the Zoom gesture so the user chooses which one wins.", "weight": "major", "pages": [295, 298]},
+  {"name": "Directing the Zoom window", "gist": "Move the Zoom window to an important region, such as an error banner, that Zoom users could miss.", "weight": "major", "pages": [298, 301]}
+],
+"apis": [
+  {"name": "AXNameFromColor", "framework": "UIKit", "kind": "function", "weight": "major", "note": "Pass a CGColor to get a human-readable color name for labels or color lists.", "pages": [290, 292]},
+  {"name": "AXMFiHearingDevice", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Namespace for hearing device queries: streaming ear, paired identifiers, bidirectional support.", "pages": [292, 295]},
+  {"name": "streamingEar", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Returns which ears receive streamed audio: both, left or right.", "pages": [293]},
+  {"name": "streamingEarDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Observe to refresh the UI or call streamingEar again when the streaming ear changes.", "pages": [293]},
+  {"name": "pairedDeviceIdentifiers", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Returns unique IDs of paired hearing devices matching the app's entitlement.", "pages": [294]},
+  {"name": "pairedUUIDsDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Posted when the set of paired device identifiers changes, e.g. a new device connects.", "pages": [294]},
+  {"name": "supportsBidirectionalStreaming", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Static call that reports whether the device supports bidirectional streaming.", "pages": [294, 295]},
+  {"name": "registerGestureConflictWithZoom", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Call once when the view loads if your gesture matches Zoom's; the system asks the user.", "pages": [295, 297]},
+  {"name": "zoomFocusChanged", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Moves the Zoom window to a CGRect in a view; call when an important element appears.", "pages": [298, 301]},
+  {"name": "ZoomType", "framework": "UIKit", "kind": "enum", "weight": "minor", "note": "First argument of zoomFocusChanged; its only case is insertionPoint.", "pages": [298, 299]}
+],
+"mentions": ["CBCentralManager", "retrievePeripherals", "AirPods Pro"],
+"rules": [
+  {"rule": "Use AXNameFromColor with the CGColor (.cgColor of a UIColor or Color) to give VoiceOver a readable color name, or to list colors as text.", "kind": "do", "pages": [290, 292]},
+  {"rule": "If .cgColor returns nil, as often happens with dynamic colors, supply a sensible fallback string instead of passing nil on.", "kind": "if-then", "pages": [292]},
+  {"rule": "If the app serves hearing devices, check streaming state with AXMFiHearingDevice, since features that rely on streamed audio stop working when the user disables streaming.", "kind": "if-then", "pages": [292, 293]},
+  {"rule": "Observe streamingEarDidChangeNotification and pairedUUIDsDidChangeNotification to keep UI in sync with the hearing device state.", "kind": "do", "pages": [293, 294]},
+  {"rule": "Add the hearing.aid.app entitlement before using AXMFiHearingDevice device functions.", "kind": "fact", "pages": [294]},
+  {"rule": "To reach your own hearing devices, pass pairedDeviceIdentifiers to a CBCentralManager's retrievePeripherals, keep the connected ones and connect them.", "kind": "do", "pages": [294]},
+  {"rule": "Zoom is triggered by a three-finger double tap and only installs the gesture when the user has switched Zoom on in Settings.", "kind": "fact", "pages": [295]},
+  {"rule": "If your own gesture matches the Zoom gesture, call registerGestureConflictWithZoom (e.g. in viewDidLoad) so the user can choose; no matching unregister call is needed.", "kind": "if-then", "pages": [296, 297]},
+  {"rule": "Prefer changing your app's gesture over registering a Zoom conflict, unless users depend on it as muscle memory.", "kind": "do", "pages": [298]},
+  {"rule": "Do not plan on registerGestureConflictWithZoom in SwiftUI; the chapter says SwiftUI gesture modifiers cannot create the Zoom gesture, so the API has no use there.", "kind": "fact", "pages": [298]},
+  {"rule": "Leave Zoom's default focus following alone for standard controls; call zoomFocusChanged only for custom controls or non-input elements that need attention.", "kind": "if-then", "pages": [298, 299]},
+  {"rule": "Call zoomFocusChanged when an error or banner appears that a Zoom user might miss, passing its frame and the containing view.", "kind": "if-then", "pages": [299, 301]},
+  {"rule": "Use zoomFocusChanged sparingly; it overrides the user's choice of where the Zoom window sits.", "kind": "dont", "pages": [301]},
+  {"rule": "Do not expect a way to check whether Zoom is active; in a SwiftUI app that needs Zoom features, fall back to a UIKit representable view.", "kind": "fact", "pages": [301]},
+  {"rule": "Check supportsBidirectionalStreaming before offering bidirectional hearing features.", "kind": "do", "pages": [294, 295]}
+],
+"code_patterns": [
+  {"shows": "Switch over AXMFiHearingDevice.streamingEar() for both, left or right ears, and a Combine publisher for streamingEarDidChangeNotification.", "framework": "uikit", "pages": [293]},
+  {"shows": "Matching pairedDeviceIdentifiers against CBCentralManager.retrievePeripherals, filtering connected peripherals and connecting them.", "framework": "uikit", "pages": [294]},
+  {"shows": "Image view with a two-tap, three-touch recognizer that toggles chrome, plus registerGestureConflictWithZoom in viewDidLoad.", "framework": "uikit", "pages": [297]},
+  {"shows": "Send button action that animates an error banner in and calls zoomFocusChanged with the banner frame.", "framework": "uikit", "pages": [300, 301]}
+],
+"references": [
+  {"to": "a11y-notifications", "why": "Earlier discussion of discovering paired hearing aids", "pages": [292]}
+],
+"synonyms": [
+  {"term": "Zoom", "also": ["screen magnifier", "system zoom", "magnification window"]},
+  {"term": "AXMFiHearingDevice", "also": ["hearing aids", "hearing devices", "MFi hearing"]}
+],
+"version_sensitive": [
+  {"claim": "AXMFiHearingDevice is described as a nascent set of APIs for hearing devices.", "ios": null, "why": "Young API surface may have grown or changed.", "risk": "medium", "pages": [292]},
+  {"claim": "Zoom is switched on at Settings -> Accessibility -> Zoom and triggered by a three-finger double tap.", "ios": null, "why": "Settings path and gesture may have changed.", "risk": "low", "pages": [295]},
+  {"claim": "SwiftUI cannot create the Zoom gesture and has no interface to check whether Zoom is active.", "ios": null, "why": "Book says 'as of now'; newer SwiftUI may add this.", "risk": "medium", "pages": [298, 301]}
+]
+}

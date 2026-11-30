@@ -1,0 +1,71 @@
+{
+"id": "a11y-preferences",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Accessibility environment values", "gist": "SwiftUI exposes accessibility settings as mostly read-only EnvironmentValues, read via @Environment.", "weight": "major", "pages": [270, 272]},
+  {"name": "Accessibility Enabled", "gist": "True when any assistive technology is on; not which.", "weight": "minor", "pages": [272, 273]},
+  {"name": "VoiceOver-aware interface", "gist": "Hide cluttering controls; offer their function as a custom action.", "weight": "major", "pages": [273, 274]},
+  {"name": "Switch Control-aware animation", "gist": "Skip entrance animations that slow Switch Control users.", "weight": "major", "pages": [274, 275]},
+  {"name": "Reduce Transparency", "gist": "Swap blurred materials for opaque ones or solid color.", "weight": "major", "pages": [275, 277]},
+  {"name": "Reduce Motion", "gist": "Tone down or skip animations, including small ones.", "weight": "major", "pages": [277, 278]},
+  {"name": "Differentiate without Color", "gist": "Add a non-color cue such as an icon.", "weight": "major", "pages": [278, 280]},
+  {"name": "Invert Colors (Smart Invert)", "gist": "Replace custom colors that invert badly with adaptive ones.", "weight": "major", "pages": [280, 282]},
+  {"name": "Show Button Shapes", "gist": "System buttons get borders; custom text buttons need their own.", "weight": "major", "pages": [282, 283]},
+  {"name": "Bold Text (legibility weight)", "gist": "Text Styles already bold up; also thicken borders.", "weight": "major", "pages": [283, 285]},
+  {"name": "Custom environment keys", "gist": "Wrap a repeated compound check in an EnvironmentKey and EnvironmentValues property.", "weight": "major", "pages": [285, 288]}
+],
+"apis": [
+  {"name": "EnvironmentValues", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Vends the accessibility values; extend for custom keys.", "pages": [270, 286]},
+  {"name": "@Environment", "framework": "SwiftUI", "kind": "other", "weight": "major", "note": "Reads a value by key path.", "pages": [270, 272]},
+  {"name": "accessibilityEnabled", "framework": "SwiftUI", "kind": "property", "weight": "minor", "note": "Any assistive technology on; not which.", "pages": [272, 273]},
+  {"name": "accessibilityVoiceOverEnabled", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Hide clutter for VoiceOver users.", "pages": [273, 274]},
+  {"name": "accessibilitySwitchControlEnabled", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Drop animations in the way of Switch Control.", "pages": [274, 275]},
+  {"name": "accessibilityReduceTransparency", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Make translucent views more opaque.", "pages": [275, 276]},
+  {"name": "accessibilityReduceMotion", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Skip or soften animations.", "pages": [277, 278]},
+  {"name": "accessibilityDifferentiateWithoutColor", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Add icons or shapes beside color.", "pages": [278, 279]},
+  {"name": "accessibilityInvertColors", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Swap colors that invert poorly.", "pages": [280, 281]},
+  {"name": "accessibilityShowButtonShapes", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Give custom buttons a visible border.", "pages": [282, 283]},
+  {"name": "legibilityWeight", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Compare with .bold; thicken borders.", "pages": [283, 284]},
+  {"name": "EnvironmentKey", "framework": "SwiftUI", "kind": "protocol", "weight": "major", "note": "Needs a value type and defaultValue.", "pages": [286]},
+  {"name": "UIAccessibility.isVoiceOverRunning", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Pair with accessibilityEnabled to check for VoiceOver.", "pages": [272, 273]},
+  {"name": "accessibilityAction", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Carries a hidden control's function for VoiceOver.", "pages": [273, 274]}
+],
+"mentions": ["UIAccessibility.h", "Text Styles", "Smart Invert", "ultraThickMaterial"],
+"rules": [
+  {"rule": "In SwiftUI, read accessibility preferences from @Environment key paths and declare the view for each state instead of observing notifications.", "kind": "do", "pages": [270, 271]},
+  {"rule": "Do not rely on accessibilityEnabled to learn which assistive technology is on; use the specific value or a UIAccessibility check.", "kind": "dont", "pages": [272, 273]},
+  {"rule": "If VoiceOver is on, remove inline controls that clutter navigation and expose their function through an accessibility action.", "kind": "if-then", "pages": [273, 274]},
+  {"rule": "If Switch Control or Reduce Motion is on, skip entrance animations by passing nil to animation, e.g. animation(flag ? nil : .easeOut, value:).", "kind": "if-then", "pages": [274, 278]},
+  {"rule": "If Reduce Transparency is on, replace blurred materials with more opaque ones or a solid color.", "kind": "if-then", "pages": [275, 276]},
+  {"rule": "Do not convey meaning with color alone; color meanings differ between regions (red is positive in China).", "kind": "dont", "pages": [278]},
+  {"rule": "If Differentiate without Color is on, add an icon or shape to color-coded controls, e.g. a trash icon on a red delete button.", "kind": "if-then", "pages": [278, 280]},
+  {"rule": "If Invert Colors is on, swap custom colors and drawings that invert badly for adaptive colors such as label.", "kind": "if-then", "pages": [280, 281]},
+  {"rule": "If Show Button Shapes is on, add a border to custom text-based buttons; system buttons already get one.", "kind": "if-then", "pages": [282, 283]},
+  {"rule": "Give custom controls the matching accessibility traits in production code.", "kind": "do", "pages": [282]},
+  {"rule": "If Bold Text is on (legibilityWeight == .bold), thicken borders and similar elements; Text Styles already get heavier text.", "kind": "if-then", "pages": [283, 284]},
+  {"rule": "If the same combination of accessibility checks keeps recurring, define a custom EnvironmentKey and an EnvironmentValues property; add a setter only if it must be writable.", "kind": "if-then", "pages": [285, 287]}
+],
+"code_patterns": [
+  {"shows": "UIKit manual alpha toggle beside SwiftUI opacity driven by @State.", "framework": "both", "pages": [271]},
+  {"shows": "Splash view with scaleEffect in onAppear and animation(flag ? nil : .easeOut, value:) for Switch Control or Reduce Motion.", "framework": "swiftui", "pages": [274, 278]},
+  {"shows": "Floating bar picking ultraThickMaterial or ultraThinMaterial and a blend mode from Reduce Transparency.", "framework": "swiftui", "pages": [275, 276]},
+  {"shows": "Per-setting tweaks: trash icon on a red button, UIColor.label instead of indigo, stroke on a custom button, border width from legibilityWeight.", "framework": "swiftui", "pages": [278, 284]},
+  {"shows": "EnvironmentKey struct with defaultValue plus EnvironmentValues extension combining Reduce Motion and Reduce Transparency.", "framework": "swiftui", "pages": [285, 288]}
+],
+"references": [
+  {"to": "a11y-notifications", "why": "UIKit notifications and UIAccessibility flags behind these preferences", "pages": [270, 272]}
+],
+"synonyms": [
+  {"term": "Reduce Motion", "also": ["accessibilityReduceMotion"]},
+  {"term": "Reduce Transparency", "also": ["accessibilityReduceTransparency", "Opaque Background"]},
+  {"term": "Bold Text", "also": ["legibilityWeight", "Bolder Text"]},
+  {"term": "Invert Colors", "also": ["Smart Invert"]},
+  {"term": "Show Button Shapes", "also": ["Button Borders"]}
+],
+"version_sensitive": [
+  {"claim": "Reduce Transparency example swaps ultraThinMaterial for ultraThickMaterial; its screenshot shows a floating bottom bar turning opaque.", "ios": null, "why": "Liquid Glass redesigned materials, blur and tab bar chrome.", "risk": "high", "pages": [275, 277]},
+  {"claim": "With Show Button Shapes on, system buttons such as a navigation controller's Back button get borders or underlines.", "ios": null, "why": "Navigation bar and button chrome changed with Liquid Glass.", "risk": "high", "pages": [282]},
+  {"claim": "With Reduce Motion on, navigation controllers replace push and pop animations with fades.", "ios": null, "why": "System transitions may have changed.", "risk": "medium", "pages": [277]}
+]
+}

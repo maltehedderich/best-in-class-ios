@@ -1,0 +1,45 @@
+{
+"id": "design-home",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Feeling at home on iOS", "gist": "Design foundation: an app that uses iOS design paradigms, is easy to navigate and uses system features feels premium and trustworthy.", "weight": "major", "pages": [585, 586]},
+  {"name": "iOS design themes", "gist": "Apple's three themes since the iOS 7 redesign, clarity, deference and depth, act as a design compass and are best applied in that order.", "weight": "major", "pages": [586, 593]},
+  {"name": "Clarity", "gist": "Legible text at every size, precise icons, subtle adornments and well-measured negative space; the most important theme.", "weight": "major", "pages": [586, 589]},
+  {"name": "Deference", "gist": "Content is the hero; motion, translucency and a light interface support it and never compete with it.", "weight": "major", "pages": [589, 591]},
+  {"name": "Depth", "gist": "Layers, transitions and motion convey hierarchy: drill-down navigation shows where the user is, and top layers show what needs attention.", "weight": "major", "pages": [591, 593]},
+  {"name": "Breaking conventions tactfully", "gist": "Deviate from standard iOS patterns only when the result is understandable and fits the app's context, on top of the three themes.", "weight": "major", "pages": [594, 595]},
+  {"name": "Negative space", "gist": "Moderate spacing makes a screen feel right; oversized insets make it feel cramped.", "weight": "minor", "pages": [588, 589]},
+  {"name": "Inline data on list rows", "gist": "Unconventional on iPhone but justified when users skim for quick data, as in Apple Health.", "weight": "minor", "pages": [594, 595]}
+],
+"apis": [],
+"mentions": ["Things 3", "Apple Health", "Settings"],
+"rules": [
+  {"rule": "Check every design against clarity, deference and depth, in that order, and use them as the compass for decisions.", "kind": "do", "pages": [586, 593]},
+  {"rule": "Put clarity first; without it, following deference and depth does not rescue an app.", "kind": "do", "pages": [589]},
+  {"rule": "Keep text legible at every size and let type scale with the user's size setting.", "kind": "do", "pages": [586, 587]},
+  {"rule": "Check screens at a larger text size: text must stay legible and rows must reflow instead of breaking.", "kind": "test", "pages": [587]},
+  {"rule": "Ship icons that are crisp and correctly sized; blurry icons look like design was an afterthought.", "kind": "do", "pages": [587, 588]},
+  {"rule": "Use negative space to make screens feel right, and avoid insets so large that they squeeze content into extra wrapped lines.", "kind": "do", "pages": [588, 589]},
+  {"rule": "Make content the hero: let it fill the screen and use bezels, gradients and drop shadows sparingly.", "kind": "do", "pages": [589, 590]},
+  {"rule": "Do not add heavy shadows or other adornments that draw the eye away from the content.", "kind": "dont", "pages": [590, 591]},
+  {"rule": "Use navigation stacks for drill-down so users feel the depth increase and always know how they got there.", "kind": "do", "pages": [591, 592]},
+  {"rule": "Use layering (sheets, context menus, alerts) so the top layer shows what deserves attention now; an alert signals that no other choice exists.", "kind": "do", "pages": [593]},
+  {"rule": "Do not break iOS conventions just to look different; build on the three themes first.", "kind": "dont", "pages": [594]},
+  {"rule": "If you break a convention, make the result understandable, good to use and sensible for the app's context, as Things 3 does with its custom drag and drop.", "kind": "if-then", "pages": [594]},
+  {"rule": "If users skim a screen for quick data, consider showing key values inline on expanded rows instead of list-to-detail, and execute it well.", "kind": "if-then", "pages": [594, 595]},
+  {"rule": "Treat list-then-detail as the typical flow on iPhone; inline row data is the exception there and more common on iPadOS.", "kind": "fact", "pages": [594, 595]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Feeling at home", "also": ["design foundation", "iOS look and feel", "platform-native feel"]},
+  {"term": "Deference", "also": ["content first", "content over chrome"]},
+  {"term": "iOS design themes", "also": ["design compass", "clarity deference depth"]}
+],
+"version_sensitive": [
+  {"claim": "Clarity, deference and depth are presented as Apple's iOS design themes, quoted with Apple's definitions and tied to the iOS 7 redesign.", "ios": "iOS 7", "why": "Apple's published design themes and wording may have changed since.", "risk": "medium", "pages": [586, 593]},
+  {"claim": "Deference relies on translucency and blurring that hint at more content, with minimal bezels, gradients and shadows.", "ios": null, "why": "iOS 26 Liquid Glass redesigned materials, translucency and system chrome.", "risk": "high", "pages": [589, 590]},
+  {"claim": "Depth is shown by sheets that drag up and down, by a lifted photo over a blurred dimmed background with a menu, and by alerts that take over attention.", "ios": null, "why": "Sheet, menu and alert appearance and motion changed with Liquid Glass.", "risk": "high", "pages": [592, 593]}
+]
+}

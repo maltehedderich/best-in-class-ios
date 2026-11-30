@@ -1,0 +1,38 @@
+{
+"id": "journal-plutil",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "Convert a plist to another format", "gist": "plutil -convert turns a property list into a Swift or Objective-C dictionary, XML, binary or JSON.", "weight": "major", "pages": [1445, 1447]},
+  {"name": "Insert, replace and remove plist keys", "gist": "plutil can add, change or delete keys without opening the file in an editor.", "weight": "minor", "pages": [1448]},
+  {"name": "Validate a plist", "gist": "plutil -lint checks that a property list is still well formed after edits.", "weight": "minor", "pages": [1448]}
+],
+"apis": [
+  {"name": "plutil", "framework": "Xcode", "kind": "tool", "weight": "major", "note": "Command line tool from Xcode Tools to convert, edit and validate .plist files.", "pages": [1445, 1448]},
+  {"name": "-convert", "framework": "plutil", "kind": "flag", "weight": "major", "note": "Takes a target format (swift, objc, json, xml, binary) and a plist file.", "pages": [1445, 1448]},
+  {"name": "-header", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "With the objc target, also generates a header file.", "pages": [1447]},
+  {"name": "-r", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "Used on the json conversion; the book does not explain it.", "pages": [1447]},
+  {"name": "-insert", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "Adds a key to a plist.", "pages": [1448]},
+  {"name": "-replace", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "Changes the value of a key in a plist.", "pages": [1448]},
+  {"name": "-remove", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "Deletes a key from a plist.", "pages": [1448]},
+  {"name": "-lint", "framework": "plutil", "kind": "flag", "weight": "minor", "note": "Checks validity of a plist; prints the file name and OK when valid.", "pages": [1448]}
+],
+"mentions": ["Terminal", "Objective-C"],
+"rules": [
+  {"rule": "To read plist values in code, run plutil -convert swift on the file to get a dictionary of String to Any.", "kind": "do", "pages": [1445, 1446]},
+  {"rule": "To get the same data for Objective-C, run plutil -convert objc and add -header for a header file.", "kind": "do", "pages": [1447]},
+  {"rule": "If a third-party tool needs another plist format, convert to XML, binary or JSON.", "kind": "if-then", "pages": [1447]},
+  {"rule": "For hand edits, convert to JSON with -r, edit, then convert back to XML.", "kind": "do", "pages": [1447, 1448]},
+  {"rule": "Run plutil -lint on a plist after editing it to confirm it is valid.", "kind": "test", "pages": [1448]}
+],
+"code_patterns": [
+  {"shows": "Shell session converting Info.plist to Swift and Objective-C dictionaries, then JSON for editing and back to XML, ending in lint.", "framework": "other", "pages": [1445, 1448]}
+],
+"references": [],
+"synonyms": [
+  {"term": "property list", "also": ["plist", ".plist", "Info.plist"]}
+],
+"version_sensitive": [
+  {"claim": "plutil is found within Xcode Tools; its swift and objc output shapes are shown as in the demo project.", "ios": null, "why": "Tool location and generated output may differ in newer Xcode.", "risk": "low", "pages": [1445, 1447]}
+]
+}

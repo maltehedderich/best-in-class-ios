@@ -1,0 +1,60 @@
+{
+"id": "tech-maps",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "MapKit maps in SwiftUI", "gist": "The Map view takes result-builder content such as Marker to build a full map in a few lines.", "weight": "major", "pages": [1189, 1190]},
+  {"name": "Map styles", "gist": "mapStyle switches between standard, imagery and hybrid, and can change at runtime.", "weight": "major", "pages": [1191, 1193]},
+  {"name": "Map annotations and search", "gist": "Marker views flag places; MKLocalSearch results display as markers, and selection binds to Map.", "weight": "major", "pages": [1193, 1197]},
+  {"name": "Look Around", "gist": "LookAroundPreview shows a first-person street view and expands to full screen.", "weight": "major", "pages": [1197, 1200]},
+  {"name": "User location and map controls", "gist": "UserAnnotation marks the user; built-in views add compass, scale, location button, pitch toggle.", "weight": "major", "pages": [1200, 1201]},
+  {"name": "Built-in points of interest", "gist": "The standard MapStyle initializer can show place categories, traffic and elevation.", "weight": "minor", "pages": [1201, 1203]},
+  {"name": "Apple Maps logo and legal link", "gist": "Apps must not hide the logo and legal link; App Review can reject them.", "weight": "minor", "pages": [1204]}
+],
+"apis": [
+  {"name": "Map", "framework": "SwiftUI", "kind": "view", "weight": "major", "note": "SwiftUI map view; takes content closure and a selection binding.", "pages": [1189, 1197]},
+  {"name": "Marker", "framework": "MapKit", "kind": "view", "weight": "major", "note": "Pin for a coordinate or an MKMapItem, inside Map or ForEach.", "pages": [1189, 1196]},
+  {"name": "MapStyle", "framework": "MapKit", "kind": "struct", "weight": "major", "note": "Use .standard, .imagery or .hybrid; standard has options for elevation, emphasis, POIs, traffic.", "pages": [1191, 1202]},
+  {"name": "mapStyle", "framework": "MapKit", "kind": "modifier", "weight": "major", "note": "Applies a MapStyle; changing the value re-renders.", "pages": [1191, 1192]},
+  {"name": "MKMapView", "framework": "MapKit", "kind": "class", "weight": "minor", "note": "UIKit map view; add as subview with flexible width and height.", "pages": [1190]},
+  {"name": "MKLocalSearch", "framework": "MapKit", "kind": "class", "weight": "minor", "note": "Run a Request with start(); results come as mapItems.", "pages": [1194, 1196]},
+  {"name": "MKMapItem", "framework": "MapKit", "kind": "class", "weight": "minor", "note": "Search result; feeds Marker(item:), selection and Look Around.", "pages": [1194, 1197]},
+  {"name": "LookAroundPreview", "framework": "MapKit", "kind": "view", "weight": "major", "note": "Tappable Look Around preview from a scene binding; adapts to its frame.", "pages": [1197, 1199]},
+  {"name": "MKLookAroundSceneRequest", "framework": "MapKit", "kind": "class", "weight": "minor", "note": "Create from an MKMapItem; await scene.", "pages": [1198, 1199]},
+  {"name": "UserAnnotation", "framework": "MapKit", "kind": "view", "weight": "minor", "note": "Shows the user in Map content; does not center the map.", "pages": [1200, 1201]},
+  {"name": "MapUserLocationButton", "framework": "MapKit", "kind": "view", "weight": "minor", "note": "Focuses the map on the user's location.", "pages": [1200, 1201]}
+],
+"mentions": ["MapCompass", "MapScaleView", "MapPitchToggle", "MKLookAroundScene", "MKPointOfInterestCategory", "tag", "MKCoordinateRegion", "safeAreaInset", "MKPointAnnotation", "mapControls", "MapKit"],
+"rules": [
+  {"rule": "In SwiftUI, build maps with Map and result-builder content such as Marker.", "kind": "do", "pages": [1189, 1190]},
+  {"rule": "In UIKit, add an MKMapView with flexible autoresizing and MKPointAnnotation objects carrying title and coordinate.", "kind": "do", "pages": [1190]},
+  {"rule": "Switch between standard, imagery and hybrid with mapStyle; keep the style in @State.", "kind": "do", "pages": [1191, 1193]},
+  {"rule": "If the map is secondary to other data, use muted emphasis; otherwise keep the default saturated style.", "kind": "if-then", "pages": [1191]},
+  {"rule": "To show search results, run an MKLocalSearch.Request (naturalLanguageQuery, resultTypes, region) in a Task and render mapItems with Marker(item:).", "kind": "do", "pages": [1194, 1196]},
+  {"rule": "Pass Map(selection:) a binding of the Hashable type the markers represent, such as MKMapItem?.", "kind": "do", "pages": [1196, 1197]},
+  {"rule": "If marker data types differ, tag each marker with one type such as Int and select by that.", "kind": "if-then", "pages": [1197]},
+  {"rule": "On selection change, clear the scene, fetch MKLookAroundSceneRequest(mapItem:) in a Task, and show LookAroundPreview only if a scene exists.", "kind": "do", "pages": [1198, 1199]},
+  {"rule": "If showing the user, add UserAnnotation plus MapUserLocationButton, since the annotation does not focus on the user.", "kind": "if-then", "pages": [1200, 1201]},
+  {"rule": "Put MapCompass, MapScaleView, MapUserLocationButton and MapPitchToggle in mapControls, or anywhere as plain views.", "kind": "do", "pages": [1201]},
+  {"rule": "Try the standard MapStyle initializer (pointsOfInterest, elevation, traffic) before hand-placing annotations.", "kind": "do", "pages": [1201, 1202]},
+  {"rule": "Do not hide the Apple Maps logo and legal link; keep about 7 points side padding and 10 points vertical.", "kind": "dont", "pages": [1204]}
+],
+"code_patterns": [
+  {"shows": "Map with one Marker (SwiftUI) beside the MKMapView and MKPointAnnotation version.", "framework": "both", "pages": [1189, 1190]},
+  {"shows": "Parking search with MKLocalSearch shown via ForEach and Marker(item:), with selection binding.", "framework": "swiftui", "pages": [1194, 1197]},
+  {"shows": "Look Around fetched on selection, shown as clipped LookAroundPreview in safeAreaInset.", "framework": "swiftui", "pages": [1198, 1199]},
+  {"shows": "UserAnnotation with mapControls and a standard MapStyle with POIs and traffic.", "framework": "swiftui", "pages": [1200, 1202]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Look Around", "also": ["first-person view", "street-level view"]},
+  {"term": "Marker", "also": ["pin", "annotation"]}
+],
+"version_sensitive": [
+  {"claim": "Map became more flexible in iOS 17 with a result-builder API; the chapter's SwiftUI maps rely on it.", "ios": "iOS 17", "why": "New SwiftUI MapKit API; later releases may extend it.", "risk": "medium", "pages": [1189]},
+  {"claim": "Look Around in SwiftUI via LookAroundPreview is called a recent addition.", "ios": null, "why": "Recent API at book time.", "risk": "low", "pages": [1188, 1197]},
+  {"claim": "Searched places get automatic P pins; the author inferred this and could not confirm it in documentation.", "ios": null, "why": "Unconfirmed behavior.", "risk": "medium", "pages": [1195, 1203]},
+  {"claim": "MapStyle points of interest list about 40 categories such as parking, cafes and hospitals.", "ios": null, "why": "Apple may add or rename categories.", "risk": "low", "pages": [1202, 1203]},
+  {"claim": "App Review wants the Apple Maps logo and legal link visible, with about 7 points side and 10 points vertical padding; small maps (200x100) are treated differently.", "ios": null, "why": "Review rules and numbers may change; the small-map sentence is ambiguous.", "risk": "medium", "pages": [1204]}
+]
+}

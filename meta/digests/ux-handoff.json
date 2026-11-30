@@ -1,0 +1,57 @@
+{
+"id": "ux-handoff",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Handoff", "gist": "Start an activity on one Apple device and resume it on another; the system draws the prompt, the app supplies and handles a user activity.", "weight": "major", "pages": [913, 916]},
+  {"name": "Handoff prerequisites", "gist": "Same Team ID across apps, same Apple ID on each device, Bluetooth and Wi-Fi on.", "weight": "major", "pages": [915]},
+  {"name": "User activities for Handoff", "gist": "Describe the main flow with an NSUserActivity carrying only identifiers; its type is declared in Info.plist.", "weight": "major", "pages": [916, 918]},
+  {"name": "Receiving a Handoff", "gist": "The receiving scene delegate rebuilds the flow from the activity, ideally with the routing code used for state restoration.", "weight": "major", "pages": [919, 920]},
+  {"name": "Handoff in SwiftUI", "gist": "Advertise an activity with the userActivity modifier and handle it with onContinueUserActivity.", "weight": "minor", "pages": [921]},
+  {"name": "Payload versioning", "gist": "Put a version number in the activity userInfo so old and new app versions can read each other's payloads.", "weight": "minor", "pages": [922, 923]}
+],
+"apis": [
+  {"name": "NSUserActivity", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Represents the main flow; one per activity type.", "pages": [916, 918]},
+  {"name": "NSUserActivityTypes", "framework": "Foundation", "kind": "constant", "weight": "major", "note": "Info.plist array listing every activity type string, reverse-DNS.", "pages": [916, 917]},
+  {"name": "userActivity", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set on the window scene to publish; the SwiftUI modifier of the same name advertises one.", "pages": [917, 921]},
+  {"name": "addUserInfoEntries", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Add identifiers and a version number to the payload.", "pages": [918, 923]},
+  {"name": "scene(_:continue:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Scene delegate method that receives the activity; route here.", "pages": [919, 920]},
+  {"name": "onContinueUserActivity", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Handles an incoming activity of a given type in a view.", "pages": [921]},
+  {"name": "startAccessingSecurityScopedResource", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Call on URLs from an activity; require true before use.", "pages": [923]},
+  {"name": "stopAccessingSecurityScopedResource", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Balances the start call when done.", "pages": [923]}
+],
+"mentions": ["Spotlight Search", "Siri Shortcuts", "Universal Links", "Quick Notes"],
+"rules": [
+  {"rule": "Ship all participating apps under one Team ID, with the same Apple ID and Bluetooth and Wi-Fi on across devices.", "kind": "fact", "pages": [915]},
+  {"rule": "If Handoff fails after implementing the APIs, first check Team ID, Apple ID, Bluetooth and Wi-Fi.", "kind": "test", "pages": [915]},
+  {"rule": "Represent the main flow with an NSUserActivity and register its type under NSUserActivityTypes, named in reverse-DNS style.", "kind": "do", "pages": [916, 917]},
+  {"rule": "In UIKit, update the scene's userActivity whenever the user picks a new item or flow.", "kind": "do", "pages": [917, 918]},
+  {"rule": "Handle the incoming activity in scene(_:continue:), checking activityType and userInfo values before routing.", "kind": "do", "pages": [919, 920]},
+  {"rule": "Reuse one routing function for Handoff, state restoration and scene connect with a pending activity.", "kind": "do", "pages": [920]},
+  {"rule": "If the app uses the SwiftUI lifecycle, advertise with userActivity and handle with onContinueUserActivity.", "kind": "if-then", "pages": [921]},
+  {"rule": "Design routing and navigation early; push notifications and state restoration need it too.", "kind": "do", "pages": [922]},
+  {"rule": "Keep the activity payload under 3 KB; larger data needs other APIs.", "kind": "fact", "pages": [916]},
+  {"rule": "Send identifiers or the minimum needed to resume, not whole data models.", "kind": "dont", "pages": [916, 923]},
+  {"rule": "Support different activity sets per platform; watchOS can only send activities, never receive them.", "kind": "fact", "pages": [922]},
+  {"rule": "Add a version number to userInfo and branch on it to avoid crashes across app versions.", "kind": "do", "pages": [922, 923]},
+  {"rule": "If an activity carries file URLs, require startAccessingSecurityScopedResource to return true before use, and call stopAccessingSecurityScopedResource afterwards.", "kind": "if-then", "pages": [923]}
+],
+"code_patterns": [
+  {"shows": "UIViewController extension that creates or reuses the scene's NSUserActivity with chapter and interface keys, republished on each selection", "framework": "uikit", "pages": [917, 918]},
+  {"shows": "Scene delegate will-continue, failure and continue callbacks, routing through one shared validating function", "framework": "uikit", "pages": [919, 920]},
+  {"shows": "SwiftUI view advertising an activity with a payload and reading it in onContinueUserActivity", "framework": "swiftui", "pages": [921]},
+  {"shows": "Activity userInfo dictionary with an ID and a version number", "framework": "other", "pages": [922, 923]}
+],
+"references": [
+  {"to": "ux-state-restoration", "why": "Source of the activity type and routing function that Handoff reuses.", "pages": [917, 920]}
+],
+"synonyms": [
+  {"term": "Handoff", "also": ["continue on another device", "hand off"]}
+],
+"version_sensitive": [
+  {"claim": "A user activity can carry at most about 3 kilobytes before other APIs are needed.", "ios": null, "why": "Numeric limit Apple may have changed.", "risk": "low", "pages": [916]},
+  {"claim": "On watchOS an app can only send activities, not respond to them.", "ios": null, "why": "Platform capability may have changed.", "risk": "medium", "pages": [922]},
+  {"claim": "Handoff requires the same Team ID, same Apple ID, and Bluetooth and Wi-Fi enabled.", "ios": null, "why": "Requirements may have changed.", "risk": "low", "pages": [915]},
+  {"claim": "The Handoff prompt is a banner in the iOS app switcher and a badged app icon in the macOS Dock.", "ios": null, "why": "System UI that could change with redesigns.", "risk": "low", "pages": [914, 919]}
+]
+}

@@ -1,0 +1,38 @@
+{
+"id": "design-learning",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Design is learnable", "gist": "Design skill comes quickly to some and slowly to others; anyone who can learn programming can learn good design, and aptitude only changes the time needed.", "weight": "major", "pages": [389, 391]},
+  {"name": "Design drives app success", "gist": "Design is framed as a deciding factor next to performance and features, and as what makes people stay with an app.", "weight": "major", "pages": [387, 389]},
+  {"name": "Design versus user experience", "gist": "Design is how an app looks and how that serves its goal; UX is how it feels and works. They are separate, closely related topics.", "weight": "major", "pages": [395, 397]},
+  {"name": "Case study: same idea, better design", "gist": "A failed app and its redesign shared an idea and nearly the same features; the redesign succeeded, so design was the difference.", "weight": "major", "pages": [391, 394]},
+  {"name": "Habits for learning design", "gist": "Read the Human Interface Guidelines, write down why favorite apps feel the way they do, and keep inspiring apps within sight.", "weight": "minor", "pages": [392, 393]},
+  {"name": "Book stance and roadmap", "gist": "The book is opinionated, mixing Apple advice, the HIG and the author's views; it moves from starting a design, to shaping it, to iOS-specific design.", "weight": "minor", "pages": [397]}
+],
+"apis": [],
+"mentions": ["Human Interface Guidelines", "Sketch", "Figma", "Spend Stack", "App Store"],
+"rules": [
+  {"rule": "Treat design as a core success factor of the app, on par with performance and features, not as final polish.", "kind": "do", "pages": [388, 389]},
+  {"rule": "Do not assume design talent is required up front; expect to improve with deliberate practice and treat slow progress as normal.", "kind": "dont", "pages": [389, 394]},
+  {"rule": "Do not make gestures the only way to perform an operation; the failed first app relied on gesture-only actions.", "kind": "dont", "pages": [392]},
+  {"rule": "Support accessibility needs from the start; the failed first app ignored them.", "kind": "do", "pages": [392]},
+  {"rule": "Avoid loud, clashing color schemes; the failed first app's colors were a stated reason for its poor reception.", "kind": "dont", "pages": [392]},
+  {"rule": "Read Apple's Human Interface Guidelines when learning to design for iOS.", "kind": "do", "pages": [392]},
+  {"rule": "Keep a journal of why particular apps appeal to you and how they make you feel, and use it as input for your own designs.", "kind": "do", "pages": [392]},
+  {"rule": "Judge a design by whether its look serves the app's purpose, for example whether a finance app helps people manage money or a sports app helps them follow scores.", "kind": "test", "pages": [395]},
+  {"rule": "If a question is about layout, fonts, colors or rotation behavior, treat it as design; if it is about responsiveness, staying out of the way or handling a network request, treat it as user experience.", "kind": "if-then", "pages": [396, 397]},
+  {"rule": "Expect users, not the creator, to decide whether a design is good; verify design choices against real feedback.", "kind": "test", "pages": [394]},
+  {"rule": "Treat the book's design guidance as opinionated and adapt it to your own app instead of applying it as fixed law.", "kind": "do", "pages": [397]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-navigation", "why": "Roadmap names iOS navigation and its rules as a topic covered later in this book.", "pages": [397]}
+],
+"synonyms": [
+  {"term": "Human Interface Guidelines", "also": ["HIG", "Apple design guidelines"]},
+  {"term": "design", "also": ["UI design", "visual design", "app design"]},
+  {"term": "user experience", "also": ["UX"]}
+],
+"version_sensitive": []
+}

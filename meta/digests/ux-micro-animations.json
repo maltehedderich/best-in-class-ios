@@ -1,0 +1,50 @@
+{
+"id": "ux-micro-animations",
+"shape": "design-guidance",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Micro animations", "gist": "Tiny animations, usually under a second, that give confidence and delight and make up for the lost feel of hardware in touch software.", "weight": "major", "pages": [792, 793]},
+  {"name": "Purposes of micro animations", "gist": "Four buckets: inform, reinforce an action, direct attention, delight. An animation should fit at least one.", "weight": "major", "pages": [793, 796]},
+  {"name": "System micro animation examples", "gist": "Keyboard key pop-up, toaster banner, Messages Delivered label, disabled-element jiggle, button tap fade, row deselection fade.", "weight": "minor", "pages": [793, 797]},
+  {"name": "Micro animation duration", "gist": "Keep each animation snappy and well under a second; animations draw down the user's attention budget.", "weight": "major", "pages": [797, 798]},
+  {"name": "Combining micro animation purposes", "gist": "One animation can serve several purposes at once, such as a banner that reinforces an action and informs of the result.", "weight": "major", "pages": [798, 799]},
+  {"name": "App voice and micro animations", "gist": "The app's voice decides how micro animations look and feel, not whether they exist; serious apps use them too.", "weight": "major", "pages": [799]},
+  {"name": "When to use micro animations", "gist": "They are additive, intentional and tied to an event; check whether one would inform, ease anxiety, guide navigation or delight.", "weight": "major", "pages": [799, 800]},
+  {"name": "Micro animation inspiration collection", "gist": "Keep notes with screenshots of animations you liked and why, to inform your own design.", "weight": "minor", "pages": [800, 801]}
+],
+"apis": [
+  {"name": "UIButton", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Stock instances fade on tap, giving feedback with no extra work.", "pages": [796]},
+  {"name": "Button", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "The SwiftUI counterpart of UIButton; also fades on tap.", "pages": [796]}
+],
+"mentions": ["haptics", "iPadOS cursor", "cursor APIs", "Messages", "Settings app", "tool tips"],
+"rules": [
+  {"rule": "Use a micro animation when it informs, reinforces an action, directs attention or adds delight.", "kind": "if-then", "pages": [793, 795]},
+  {"rule": "Pair on-screen feedback with haptics where software replaces the feel of hardware.", "kind": "do", "pages": [792, 793]},
+  {"rule": "Keep micro animation duration under one second.", "kind": "fact", "pages": [797]},
+  {"rule": "Keep hover and pointer animations near instant, since waiting for a long animation breaks the interaction.", "kind": "dont", "pages": [797]},
+  {"rule": "Do not animate every element; an app where everything pops, scales and fades becomes a toy.", "kind": "dont", "pages": [795, 796]},
+  {"rule": "Keep stock button tap feedback; a button without it makes users doubt the tap or suspect a freeze.", "kind": "do", "pages": [796]},
+  {"rule": "Show a transient confirmation, such as a label that fades in and out after a few seconds, once an async action succeeds.", "kind": "do", "pages": [794, 795]},
+  {"rule": "If an element is disabled and tapped, play a jiggle with a haptic to show it is unavailable.", "kind": "if-then", "pages": [795]},
+  {"rule": "On returning from a pushed screen, fade the originating row out of selection slowly.", "kind": "do", "pages": [797]},
+  {"rule": "Combine purposes in one animation, such as a banner that reinforces an action and reports its outcome.", "kind": "do", "pages": [798, 799]},
+  {"rule": "If the app is serious, still use micro animations, but style them to match its voice.", "kind": "if-then", "pages": [799]},
+  {"rule": "Design the interaction to work without its micro animation; the animation only improves it.", "kind": "do", "pages": [799]},
+  {"rule": "Tie each micro animation to something that happened, and ensure it helps the user.", "kind": "do", "pages": [800]},
+  {"rule": "Keep micro animations short and review them regularly, because added animations pile up and spend the user's attention.", "kind": "do", "pages": [797, 798]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "micro animations", "also": ["little animations", "micro-interactions", "microinteractions"]},
+  {"term": "toaster banner", "also": ["toast", "banner"]}
+],
+"version_sensitive": [
+  {"claim": "iOS 16 added an option for haptic feedback on the system keyboard.", "ios": "iOS 16", "why": "Keyboard settings and feedback options may have changed.", "risk": "low", "pages": [792]},
+  {"claim": "The keyboard shows each tapped key popped up and enlarged.", "ios": null, "why": "Keyboard appearance may have changed with Liquid Glass in iOS 26.", "risk": "medium", "pages": [793]},
+  {"claim": "The toaster banner slides down and scales its contents, as in the AirPods connected example.", "ios": null, "why": "System banner look and motion may differ in iOS 26.", "risk": "medium", "pages": [793, 794]},
+  {"claim": "Stock UIButton and Button fade when tapped.", "ios": null, "why": "iOS 26 may add Liquid Glass button press effects.", "risk": "medium", "pages": [796]},
+  {"claim": "Messages shows a Delivered label that fades in and fades away after a few seconds.", "ios": null, "why": "Messages UI behavior may have changed.", "risk": "low", "pages": [794, 795]},
+  {"claim": "In Settings, the selected row fades out slowly after a swipe back.", "ios": null, "why": "Settings and navigation chrome may behave differently in iOS 26.", "risk": "low", "pages": [797]}
+]
+}

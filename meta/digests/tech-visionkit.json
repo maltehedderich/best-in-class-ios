@@ -1,0 +1,72 @@
+{
+"id": "tech-visionkit",
+"shape": "api-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "VisionKit vs Vision", "gist": "VisionKit wraps ready-made interfaces around common tasks; Vision is the lower-level framework for custom detection work.", "weight": "minor", "pages": [1357, 1358]},
+  {"name": "Data scanner", "gist": "A view controller that finds text or barcodes in a live camera feed without any capture-session code.", "weight": "major", "pages": [1358, 1366]},
+  {"name": "Live Text in image views", "gist": "An image interaction plus an analyzer adds the system Live Text experience to an existing image view; also subject lifting, Visual Lookup and codes.", "weight": "major", "pages": [1366, 1370]},
+  {"name": "Document scanner", "gist": "The system document camera: no UI setup, evens lighting, fixes perspective, lets users crop, returns a scan object.", "weight": "major", "pages": [1370, 1371]},
+  {"name": "Document text recognition with Vision", "gist": "A scan is only images; extracting text needs a Vision text request run on a page image.", "weight": "major", "pages": [1371, 1376]},
+  {"name": "Accuracy versus speed tuning", "gist": "Recognition options trade accuracy for processing time; the right setting differs for live feeds and one-off scans.", "weight": "minor", "pages": [1373, 1377]},
+  {"name": "Main-thread handoff for results", "gist": "Recognition runs off the main thread; hop back to the main queue before updating UI.", "weight": "minor", "pages": [1377]}
+],
+"apis": [
+  {"name": "DataScannerViewController", "framework": "VisionKit", "kind": "class", "weight": "major", "note": "Live data scanner; choose all options in its initializer, set delegate, present, then start scanning.", "pages": [1362, 1364]},
+  {"name": "RecognizedDataType", "framework": "VisionKit", "kind": "enum", "weight": "major", "note": "Selects text (languages plus textContentType, e.g. .URL) or barcode capture; passed as recognizedDataTypes.", "pages": [1359, 1360]},
+  {"name": "VNBarcodeSymbology", "framework": "Vision", "kind": "struct", "weight": "minor", "note": "Names each barcode type to scan, such as qr, ean13 or pdf417.", "pages": [1360, 1362]},
+  {"name": "qualityLevel", "framework": "VisionKit", "kind": "property", "weight": "minor", "note": "Initializer argument (.balanced, .fast, .accurate) trading speed for accuracy.", "pages": [1363]},
+  {"name": "recognizesMultipleItems", "framework": "VisionKit", "kind": "property", "weight": "minor", "note": "False focuses on the item at the center; true picks up everything in view.", "pages": [1363]},
+  {"name": "isHighFrameRateTrackingEnabled", "framework": "VisionKit", "kind": "property", "weight": "minor", "note": "Enable when overlaying own adornments on the feed; otherwise false.", "pages": [1364]},
+  {"name": "stopScanning", "framework": "VisionKit", "kind": "method", "weight": "minor", "note": "Call yourself before dismissing the data scanner.", "pages": [1364, 1365]},
+  {"name": "DataScannerViewControllerDelegate", "framework": "VisionKit", "kind": "protocol", "weight": "minor", "note": "Receives didAdd, didTapOn and becameUnavailableWithError callbacks.", "pages": [1365, 1366]},
+  {"name": "ImageAnalysisInteraction", "framework": "VisionKit", "kind": "class", "weight": "major", "note": "Interaction attached to an image view; set preferredInteractionTypes, then assign the analysis result.", "pages": [1366, 1368]},
+  {"name": "preferredInteractionTypes", "framework": "VisionKit", "kind": "property", "weight": "minor", "note": "Defaults to empty, so nothing happens until set; the sample switches to .automatic after analysis.", "pages": [1367, 1368]},
+  {"name": "ImageAnalyzer", "framework": "VisionKit", "kind": "class", "weight": "major", "note": "Awaits analyze(_:configuration:) with an ImageAnalyzer.Configuration naming the data to find.", "pages": [1367, 1368]},
+  {"name": "ImageAnalysisInteractionDelegate", "framework": "VisionKit", "kind": "protocol", "weight": "minor", "note": "Reports events such as the Live Text button showing or hiding.", "pages": [1369, 1370]},
+  {"name": "VNDocumentCameraViewController", "framework": "VisionKit", "kind": "class", "weight": "major", "note": "Check isSupported, set delegate, present; dismiss it yourself when done.", "pages": [1370, 1371]},
+  {"name": "VNDocumentCameraScan", "framework": "VisionKit", "kind": "class", "weight": "major", "note": "Multi-page result delivered to the delegate; check pageCount, read images with imageOfPage.", "pages": [1370, 1374]},
+  {"name": "VNRecognizeTextRequest", "framework": "Vision", "kind": "class", "weight": "major", "note": "Extracts text from scanned page images; the completion handler yields observations.", "pages": [1371, 1373]},
+  {"name": "recognitionLevel", "framework": "Vision", "kind": "property", "weight": "minor", "note": "Use .accurate (with usesLanguageCorrection true) for static scans; lower for live video.", "pages": [1373]},
+  {"name": "NSCameraUsageDescription", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "Info.plist key required for camera scanning; give a short, specific reason.", "pages": [1358, 1359]}
+],
+"mentions": ["Vision", "Live Text", "Visual Lookup", "UIInteraction", "RecognizedItem", "startScanning", "VNImageRequestHandler", "VNDocumentCameraViewControllerDelegate", "DispatchQueue"],
+"rules": [
+  {"rule": "Add NSCameraUsageDescription to Info.plist before using any camera-based scanner, with a short, specific reason.", "kind": "do", "pages": [1358, 1359]},
+  {"rule": "Use the data scanner for live camera data; use the document scanner when live capture is not needed, as it is faster and simpler.", "kind": "if-then", "pages": [1358, 1370]},
+  {"rule": "Request the narrowest data: one text content type and only the needed languages, which speeds detection and selects a better-suited model.", "kind": "do", "pages": [1359, 1377]},
+  {"rule": "Decide data types, quality, multi-item mode, tracking and highlighting up front; the initializer takes all of them.", "kind": "do", "pages": [1362, 1364]},
+  {"rule": "Set the scanner's delegate before presenting; without it results cannot be used.", "kind": "do", "pages": [1364]},
+  {"rule": "Check both isSupported and isAvailable before presenting the data scanner, call startScanning after presenting, stopScanning before dismissing.", "kind": "do", "pages": [1363, 1365]},
+  {"rule": "If recognizesMultipleItems is false, the scanner tracks the center item; the user can change focus by tapping.", "kind": "if-then", "pages": [1363]},
+  {"rule": "If custom adornments are drawn over the feed, enable isHighFrameRateTrackingEnabled; otherwise leave it false.", "kind": "if-then", "pages": [1364]},
+  {"rule": "Implement becameUnavailableWithError so the app reacts when scanning stops being available.", "kind": "do", "pages": [1366]},
+  {"rule": "Set preferredInteractionTypes on ImageAnalysisInteraction (default is empty) and pass the same data kinds to the analyzer configuration.", "kind": "do", "pages": [1367]},
+  {"rule": "After analyzing, assign the result to the interaction's analysis; VisionKit draws the Live Text chrome, and analysis runs in a Task.", "kind": "do", "pages": [1367, 1369]},
+  {"rule": "Present the document scanner only when VNDocumentCameraViewController.isSupported is true, and dismiss it yourself in the delegate callback.", "kind": "if-then", "pages": [1370, 1373]},
+  {"rule": "Guard pageCount above zero, then feed scan page images to a Vision request such as VNRecognizeTextRequest to read text.", "kind": "do", "pages": [1370, 1374]},
+  {"rule": "For static document scans use recognitionLevel .accurate and usesLanguageCorrection true; use lower values for live video.", "kind": "if-then", "pages": [1373]},
+  {"rule": "Start tuning with the most accurate quality settings and test on a real device every time rather than assuming speed.", "kind": "test", "pages": [1376, 1377]},
+  {"rule": "Default recognition languages to the device locale instead of a broad catch-all.", "kind": "do", "pages": [1377]},
+  {"rule": "Return to the main queue before updating UI from recognition results; the Xcode main thread checker flags misses, which can stall the app.", "kind": "do", "pages": [1377]},
+  {"rule": "In a SwiftUI app, bridge the UIKit scanner controllers; none has a native SwiftUI equivalent.", "kind": "if-then", "pages": [1362]}
+],
+"code_patterns": [
+  {"shows": "Presenting DataScannerViewController for English URL text with all five initializer options, delegate and availability check", "framework": "uikit", "pages": [1362, 1363]},
+  {"shows": "Extension combining isSupported and isAvailable plus a dismiss helper that stops scanning first", "framework": "uikit", "pages": [1364, 1365]},
+  {"shows": "Data scanner delegate for added items, taps on text items and unavailability errors", "framework": "uikit", "pages": [1365, 1366]},
+  {"shows": "Live Text on an image view: interaction, configuration, async analysis, assign analysis back", "framework": "uikit", "pages": [1368]},
+  {"shows": "Text request handler joining recognized lines for a text view, plus document delegate running it on a background queue", "framework": "uikit", "pages": [1372, 1374]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Data scanner", "also": ["live text scanner", "barcode scanner", "QR scanner"]},
+  {"term": "Live Text", "also": ["copy text from image", "text selection in images"]},
+  {"term": "Document scanner", "also": ["document camera", "scan documents"]}
+],
+"version_sensitive": [
+  {"claim": "The book says there is no native SwiftUI data scanner, image interaction or document scanner and hopes for a SwiftUI-first option later.", "ios": null, "why": "SwiftUI additions in later releases may supply native equivalents.", "risk": "medium", "pages": [1362]},
+  {"claim": "Barcode symbologies are tagged iOS 11, with a second revision adding codabar, GS1 DataBar and micro codes in iOS 15, and msiPlessey in iOS 17.", "ios": "iOS 17", "why": "Later releases may have added symbologies.", "risk": "low", "pages": [1360, 1362]},
+  {"claim": "Text content types are dateTimeDuration, emailAddress, flightNumber, fullStreetAddress, shipmentTrackingNumber, telephoneNumber, URL and currency.", "ios": null, "why": "The list of supported text content types may have grown.", "risk": "low", "pages": [1359, 1360]}
+]
+}

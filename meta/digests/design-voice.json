@@ -1,0 +1,48 @@
+{
+"id": "design-voice",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "App voice (tone)", "gist": "How the app presents itself overall; voice and tone are the same thing, and it shapes copy, color, type, navigation and how interactive the app feels.", "weight": "major", "pages": [438, 438]},
+  {"name": "Where voice shows up", "gist": "Tone appears in many more places than copy: error messages, colors, fonts, icons, labels and control shapes all carry it.", "weight": "major", "pages": [438, 442]},
+  {"name": "Tone in error messages", "gist": "Two alerts with the same function feel different when one is jokey and the other is plain, because the copy sets the voice.", "weight": "minor", "pages": [439, 439]},
+  {"name": "Tone in color, type and icons", "gist": "The same Settings screen reads as business-like or playful depending on tint color, font, small row icons and label wording.", "weight": "minor", "pages": [440, 440]},
+  {"name": "Corner radius and typeface as tone", "gist": "Square versus rounded button corners, and serif versus system font, shift how serious or relaxed identical content feels.", "weight": "minor", "pages": [441, 442]},
+  {"name": "Voice types", "gist": "Five sample voices (casual, playful, friendly, sarcastic, lively) shown through shipping apps; the list is illustrative, not complete.", "weight": "major", "pages": [443, 447]},
+  {"name": "Casual voice", "gist": "An approachable, low-opinion tone that suits nearly any audience (Apple's Calendar).", "weight": "minor", "pages": [443, 443]},
+  {"name": "Playful voice", "gist": "A fun, interactive tone that does not take itself too seriously while still serving the app's goal (Honk).", "weight": "minor", "pages": [444, 444]},
+  {"name": "Friendly voice", "gist": "An informal tone where the developer speaks in first person and the app feels personal (Apollo).", "weight": "minor", "pages": [444, 445]},
+  {"name": "Sarcastic and user-configurable voice", "gist": "The app lets users pick its personality, including a sarcastic, insulting persona (Carrot).", "weight": "minor", "pages": [445, 446]},
+  {"name": "Lively voice", "gist": "Bright colors, monospaced type, rounded corners and playful copy produce an energetic, low-stress, personal tone (Up Ahead).", "weight": "minor", "pages": [446, 447]},
+  {"name": "Choosing the right voice", "gist": "Derive the voice from the app's audience and purpose, ask how users should feel and what they will tell others, then commit to it.", "weight": "major", "pages": [447, 449]},
+  {"name": "Consistent tone", "gist": "Mixing two tones, such as a silly alert on a formal screen, makes the app feel incoherent.", "weight": "minor", "pages": [448, 448]},
+  {"name": "Voice as competitive advantage", "gist": "A distinct voice can set an app apart in a category, for example a lighter take on a field of serious apps.", "weight": "minor", "pages": [449, 449]}
+],
+"apis": [],
+"mentions": ["Calendar", "Honk", "Apollo", "Carrot", "Up Ahead"],
+"rules": [
+  {"rule": "Decide the app's voice early and keep it consistent everywhere.", "kind": "do", "pages": [438, 438]},
+  {"rule": "Settle the voice before detailed design choices, because colors, typography, copy and navigation follow from it.", "kind": "do", "pages": [438, 440]},
+  {"rule": "Audit every place the app expresses tone: alert and error copy, labels, colors, fonts, icons and control shapes.", "kind": "test", "pages": [438, 442]},
+  {"rule": "Write error alerts in the same voice as the rest of the app; a playful or a plain message changes how the identical failure feels.", "kind": "do", "pages": [439, 439]},
+  {"rule": "Use square corners on buttons for a sense of urgency or seriousness, and rounded corners for a less dramatic feel.", "kind": "if-then", "pages": [441, 441]},
+  {"rule": "Treat a typeface change as a tone change; pick fonts that match the chosen voice.", "kind": "do", "pages": [441, 442]},
+  {"rule": "For a playful feel, combine a brighter tint, small colored row icons and friendlier labels; for a businesslike feel, use plain labels and no row icons.", "kind": "if-then", "pages": [440, 440]},
+  {"rule": "Settle the voice only after goals, audience, mission statement and the first version's scope are known.", "kind": "do", "pages": [442, 442]},
+  {"rule": "Do not mix two tones in one app, for example a jokey alert over a formal settings screen.", "kind": "dont", "pages": [448, 448]},
+  {"rule": "If the team already defined the voice, follow it even where it was not your choice.", "kind": "if-then", "pages": [448, 448]},
+  {"rule": "Derive the voice from who the app is for and what it does, then ask how it should make people feel and how they should describe it to others.", "kind": "do", "pages": [448, 448]},
+  {"rule": "Consider a voice that differs from the dominant tone of the category to stand out, such as a lighter take on a serious genre.", "kind": "if-then", "pages": [449, 449]},
+  {"rule": "Do not limit the choice to the five sample voices; create your own and commit to it.", "kind": "do", "pages": [447, 447]},
+  {"rule": "A voice can be user-configurable: Carrot offers a personality setting from professional to an insulting, sarcastic persona.", "kind": "fact", "pages": [445, 446]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "voice", "also": ["tone", "tone of voice", "tonality", "personality"]},
+  {"term": "error message", "also": ["error alert", "alert copy", "network error alert"]},
+  {"term": "corner radius", "also": ["rounded corners", "square corners", "button shape"]},
+  {"term": "playful", "also": ["lively", "friendly", "casual"]}
+],
+"version_sensitive": []
+}

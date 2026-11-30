@@ -1,0 +1,68 @@
+{
+"id": "tech-quick-actions",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Home Screen Quick Actions", "gist": "Shortcuts shown above the system rows when a user touches and holds an app icon, each backed by a UIApplicationShortcutItem.", "weight": "major", "pages": [1338, 1340]},
+  {"name": "Static quick actions", "gist": "Always-relevant actions needing no runtime data, declared in the Info.plist.", "weight": "major", "pages": [1340, 1343]},
+  {"name": "Dynamic quick actions", "gist": "Context-specific actions built in code from user behavior, such as recently viewed items.", "weight": "major", "pages": [1343, 1346]},
+  {"name": "Handling quick actions", "gist": "Receive the action in the scene delegate on launch and while running, perform it and report success.", "weight": "major", "pages": [1346, 1350]},
+  {"name": "Quick actions in SwiftUI", "gist": "No native SwiftUI handler exists, so an app delegate adaptor installs a scene delegate that receives the actions.", "weight": "major", "pages": [1350, 1352]},
+  {"name": "Quick action icons", "gist": "Choose a built-in icon type or an SF Symbol name, in the plist or in code.", "weight": "minor", "pages": [1341, 1343]},
+  {"name": "Quick action titles and subtitles", "gist": "Short, predictable titles; a subtitle only when it adds essential context.", "weight": "minor", "pages": [1353, 1354]},
+  {"name": "Debugging quick action launches", "gist": "An Xcode scheme option lets the debugger attach at launch so breakpoints hit during startup.", "weight": "minor", "pages": [1354, 1355]}
+],
+"apis": [
+  {"name": "UIApplicationShortcutItem", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Container for one action: type, title, subtitle, icon, userInfo. Create it for dynamic actions.", "pages": [1340, 1344]},
+  {"name": "UIApplicationShortcutItems", "framework": "UIKit", "kind": "constant", "weight": "major", "note": "Info.plist array of dictionaries that defines the static actions.", "pages": [1340, 1341]},
+  {"name": "UIApplicationShortcutItemType", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Plist key for a developer-defined identifier that tells action kinds apart in the handler.", "pages": [1343]},
+  {"name": "UIApplicationShortcutItemIconType", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Plist key that picks a built-in icon.", "pages": [1341, 1342]},
+  {"name": "UIApplicationShortcutItemIconSymbolName", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Plist key that picks an SF Symbol as the icon.", "pages": [1342, 1343]},
+  {"name": "UIApplicationShortcutIcon", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Icon for dynamic actions: init(type:) for built-ins, init(systemImageName:) for SF Symbols.", "pages": [1342, 1343]},
+  {"name": "UIApplication.shared.shortcutItems", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign the dynamic actions here to show them; read the existing array first and append.", "pages": [1344]},
+  {"name": "connectionOptions.shortcutItem", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Non-nil in scene(_:willConnectTo:options:) when a quick action launched the app; save it.", "pages": [1348, 1349]},
+  {"name": "windowScene", "framework": "UIKit", "kind": "method", "weight": "major", "note": "windowScene(_:performActionFor:completionHandler:) gets actions while the app runs; call the completion handler.", "pages": [1349, 1350]},
+  {"name": "UIApplicationDelegateAdaptor", "framework": "SwiftUI", "kind": "other", "weight": "major", "note": "Wrapper on the App struct that attaches an app delegate returning a scene configuration with delegateClass set.", "pages": [1350, 1352]},
+  {"name": "Wait for the executable to be launched", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Scheme Run > Info > Launch option; lldb attaches at launch for breakpoints.", "pages": [1354, 1355]}
+],
+"mentions": ["Shortcuts", "3D Touch", "SF Symbol", "UIWindowSceneDelegate", "UIApplicationDelegate", "lldb"],
+"rules": [
+  {"rule": "Offer quick actions for the app's high-value tasks.", "kind": "do", "pages": [1356]},
+  {"rule": "Use a static Info.plist action for an always-relevant task with no runtime data.", "kind": "do", "pages": [1340]},
+  {"rule": "Use dynamic actions, created in code, for shortcuts driven by user choices.", "kind": "do", "pages": [1343]},
+  {"rule": "Plan for four quick actions in total, static and dynamic combined.", "kind": "fact", "pages": [1340, 1352]},
+  {"rule": "For a built-in plist icon, prepend UIApplicationShortcutIconType to the icon name without spaces; for an SF Symbol, use the symbol name key.", "kind": "do", "pages": [1342]},
+  {"rule": "Keep each action type string in a shared constant and compare shortcutItem.type against it.", "kind": "do", "pages": [1343, 1347]},
+  {"rule": "Write one handler that performs the action and returns a Bool; reuse it for every entry point.", "kind": "do", "pages": [1346, 1347]},
+  {"rule": "If a quick action launched the app, keep the item from connectionOptions and run it in sceneDidBecomeActive.", "kind": "if-then", "pages": [1348, 1349]},
+  {"rule": "If the app is already running, handle the action in performActionFor and call completionHandler with true or false.", "kind": "if-then", "pages": [1349, 1350]},
+  {"rule": "If the app is SwiftUI, add an app delegate via UIApplicationDelegateAdaptor and a scene delegate to receive actions.", "kind": "if-then", "pages": [1350, 1352]},
+  {"rule": "Do not trim dynamic actions to the free slots; assign all and iOS shows the most recent that fit, without crashing.", "kind": "dont", "pages": [1352, 1353]},
+  {"rule": "Check app state, such as sign-in, before acting, since an action can arrive when the app cannot perform it.", "kind": "do", "pages": [1353]},
+  {"rule": "Keep titles short enough to avoid truncation, allow for localization, and make the outcome obvious beforehand.", "kind": "do", "pages": [1353, 1354]},
+  {"rule": "Add a subtitle only when it gives essential context, such as an unread count.", "kind": "do", "pages": [1354]},
+  {"rule": "Update the actions as data changes, for example the most recently viewed items.", "kind": "do", "pages": [1354, 1356]},
+  {"rule": "To debug a launch from an action, enable Wait for the executable to be launched and break in scene(_:willConnectTo:options:).", "kind": "test", "pages": [1354, 1355]}
+],
+"code_patterns": [
+  {"shows": "Static action in the Info.plist with icon type, title and type keys; SF Symbol variant swaps the icon key.", "framework": "other", "pages": [1340, 1343]},
+  {"shows": "Vendor struct building a UIApplicationShortcutItem and appending it to shortcutItems on each view.", "framework": "uikit", "pages": [1343, 1345]},
+  {"shows": "Bool-returning handler that branches on shortcutItem.type and reads userInfo.", "framework": "uikit", "pages": [1346, 1347]},
+  {"shows": "Scene delegate saving the launch shortcut item, running it when active, and handling live actions.", "framework": "uikit", "pages": [1348, 1350]},
+  {"shows": "SwiftUI wiring: app delegate with scene configuration, scene delegate, adaptor on the App struct.", "framework": "swiftui", "pages": [1350, 1352]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Home Screen Quick Actions", "also": ["quick actions", "app icon shortcuts", "long-press app icon menu", "shortcut items"]},
+  {"term": "static quick actions", "also": ["Info.plist shortcut items"]},
+  {"term": "dynamic quick actions", "also": ["runtime shortcut items"]}
+],
+"version_sensitive": [
+  {"claim": "Quick Actions were introduced in iOS 12 and outlived 3D Touch, which was sunset.", "ios": "iOS 12", "why": "Version and hardware history stated by the book.", "risk": "low", "pages": [1338]},
+  {"claim": "The maximum is four quick actions, static and dynamic combined.", "ios": null, "why": "Numeric limit Apple may change.", "risk": "medium", "pages": [1340, 1352]},
+  {"claim": "No SwiftUI-first way to handle quick actions exists; delivery goes through a scene delegate, so an app delegate adaptor is required.", "ios": null, "why": "Newer SwiftUI API may offer a native handler.", "risk": "medium", "pages": [1347, 1352]},
+  {"claim": "The icon menu lists developer actions first, followed by system items (Edit Home Screen, Remove App).", "ios": null, "why": "System menu layout may have changed.", "risk": "medium", "pages": [1338, 1339]},
+  {"claim": "About 30 built-in icon types exist, usable in the plist and in code.", "ios": null, "why": "Apple may add or change icon types.", "risk": "low", "pages": [1341, 1342]},
+  {"claim": "Debug launch actions via Edit Scheme > Run > Info > Launch > Wait for the executable to be launched.", "ios": null, "why": "Xcode menu paths and labels may change.", "risk": "low", "pages": [1354, 1355]}
+]
+}

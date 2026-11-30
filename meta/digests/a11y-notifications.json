@@ -1,0 +1,68 @@
+{
+"id": "a11y-notifications",
+"shape": "api-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Observing accessibility notifications", "gist": "System accessibility changes arrive via NotificationCenter; observe with selector, block or Combine, then read the paired status property.", "weight": "major", "pages": [247, 250]},
+  {"name": "Posting accessibility notifications", "gist": "Report interface changes with UIAccessibility.post, which takes only typed accessibility notifications.", "weight": "major", "pages": [250, 251]},
+  {"name": "Screen, layout and page-scroll notifications", "gist": "Posted notifications for a new screen, a layout change in the current view, or a finished accessibility scroll.", "weight": "major", "pages": [251, 253]},
+  {"name": "VoiceOver announcements", "gist": "Post spoken announcements for changes the user cannot see; observe when one finishes.", "weight": "major", "pages": [255, 257]},
+  {"name": "Display preference notifications", "gist": "Observe text, color and motion settings (Bold Text, contrast, Invert Colors, Reduce Motion, Shake to Undo) and adapt custom UI.", "weight": "major", "pages": [257, 269]},
+  {"name": "Assistive technology and audio status notifications", "gist": "Observe Switch Control, AssistiveTouch, Guided Access, mono audio, Speak Screen and hearing devices; pause or resume Switch Control.", "weight": "major", "pages": [253, 267]}
+],
+"apis": [
+  {"name": "UIAccessibility.post", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Only way to post a UIAccessibility.Notification; takes an optional element or string argument.", "pages": [250, 251]},
+  {"name": "NotificationCenter", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Vends consumed accessibility notifications; observe via addObserver or publisher(for:object:).", "pages": [247, 249]},
+  {"name": "screenChanged", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Post on a major change (new view, tab); optionally pass the element to focus.", "pages": [251]},
+  {"name": "layoutChanged", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Post when the current view's layout changes; pass the element to focus.", "pages": [252]},
+  {"name": "pageScrolled", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Post after accessibilityScroll completes, with a position string.", "pages": [252, 253]},
+  {"name": "announcement", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "Post with a string to have it spoken for changes the user cannot see.", "pages": [255, 256]},
+  {"name": "announcementDidFinishNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Consume; userInfo holds announcementStringValueUserInfoKey and announcementWasSuccessfulUserInfoKey.", "pages": [256, 257]},
+  {"name": "elementFocusedNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Consume; userInfo[focusedElementUserInfoKey] is the newly focused element.", "pages": [253, 254]},
+  {"name": "pauseAssistiveTechnology", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Post with AssistiveTechnologyIdentifier.notificationSwitchControl to halt scanning.", "pages": [261, 262]},
+  {"name": "resumeAssistiveTechnology", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Post with the same identifier to balance an earlier pause.", "pages": [262, 263]},
+  {"name": "accessibilityIgnoresInvertColors", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "UIView property; set on views such as images that Invert Colors should skip.", "pages": [261]},
+  {"name": "prefersNonBlinkingTextInsertionIndicatorDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Consume; read AccessibilitySettings.prefersNonBlinkingTextInsertionIndicator.", "pages": [258, 259]},
+  {"name": "hearingDevicePairedEarDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "minor", "note": "Consume; read hearingDevicePairedEar and compare with HearingDeviceEar such as both.", "pages": [267]}
+],
+"mentions": ["Combine", "AnyCancellable", "accessibilityScroll", "voiceOverStatusDidChangeNotification", "switchControlStatusDidChangeNotification", "reduceTransparencyStatusDidChangeNotification", "boldTextStatusDidChangeNotification", "closedCaptioningStatusDidChangeNotification", "darkerSystemColorsStatusDidChangeNotification", "grayscaleStatusDidChangeNotification", "invertColorsStatusDidChangeNotification", "assistiveTouchStatusDidChangeNotification", "guidedAccessStatusDidChangeNotification", "monoAudioStatusDidChangeNotification", "speakScreenStatusDidChangeNotification", "speakSelectionStatusDidChangeNotification", "reduceMotionStatusDidChangeNotification", "shakeToUndoDidChangeNotification"],
+"rules": [
+  {"rule": "Use one observation style across the codebase (selector, block, Combine); the chapter favors Combine with sinks stored in AnyCancellable storage, and block observers risk retain cycles.", "kind": "do", "pages": [247, 249]},
+  {"rule": "In each consumed notification handler, read the paired UIAccessibility status property for the new state, then apply or undo the adaptation.", "kind": "do", "pages": [250]},
+  {"rule": "Post accessibility notifications only with UIAccessibility.post; NotificationCenter.post cannot send them.", "kind": "do", "pages": [250, 251]},
+  {"rule": "If a major part of the screen changes (new view, browser tab), post screenChanged, optionally with the element to focus.", "kind": "if-then", "pages": [251]},
+  {"rule": "If the current view's layout changes (element shown, hidden, moved), post layoutChanged with the element to focus.", "kind": "if-then", "pages": [252]},
+  {"rule": "After a custom accessibility scroll finishes, post pageScrolled with the new position text; repeating the same string signals the bounds were reached.", "kind": "do", "pages": [252, 253]},
+  {"rule": "If Switch Control, AssistiveTouch or Guided Access is running, adapt or hide custom UI it does not need; undo this when it stops.", "kind": "if-then", "pages": [253, 264]},
+  {"rule": "If Reduce Transparency is on, do not blur views.", "kind": "if-then", "pages": [254, 255]},
+  {"rule": "If VoiceOver is running, offer a VoiceOver-friendly presentation instead of custom navigation.", "kind": "if-then", "pages": [255]},
+  {"rule": "Post announcement with a short string for changes such as a modal loading indicator; when done, post another or move focus.", "kind": "do", "pages": [256]},
+  {"rule": "Observe announcementDidFinishNotification to run UI work after an announcement; it fires on failure too, so check the success flag.", "kind": "do", "pages": [256, 257]},
+  {"rule": "If Bold Text, Increase Contrast, Grayscale or Closed Captioning is on, strengthen contrast or boldness, adapt colors, or enable custom captions.", "kind": "if-then", "pages": [257, 260]},
+  {"rule": "If the app has custom text rendering or entry, respect the non-blinking cursor preference.", "kind": "if-then", "pages": [258, 259]},
+  {"rule": "Set accessibilityIgnoresInvertColors on views, typically images, that must not be inverted.", "kind": "do", "pages": [261]},
+  {"rule": "Balance every pauseAssistiveTechnology post with resumeAssistiveTechnology, e.g. around an animation where scanning makes no sense.", "kind": "do", "pages": [261, 263]},
+  {"rule": "Speak Screen and Speak Selection typically need no interface changes, unlike VoiceOver.", "kind": "fact", "pages": [265, 266]},
+  {"rule": "If Reduce Motion is on, pare back animations.", "kind": "if-then", "pages": [268]},
+  {"rule": "Offer undo and redo controls that do not rely on shaking; the sample does so in its isShakeToUndoEnabled branch.", "kind": "do", "pages": [268, 269]}
+],
+"code_patterns": [
+  {"shows": "Three ways to observe a notification: @objc selector, block observer, and Combine publisher(for:) with sink and store(in:).", "framework": "uikit", "pages": [248, 249]},
+  {"shows": "AXPublisher struct vending NotificationCenter publishers, consumed with sink and an if/else on a status property.", "framework": "uikit", "pages": [249, 250]},
+  {"shows": "UIAccessibility.post for screen, layout, scroll, announcement and Switch Control pause/resume; parsing announcementDidFinishNotification userInfo.", "framework": "uikit", "pages": [251, 263]}
+],
+"references": [
+  {"to": "a11y-preferences", "why": "SwiftUI environment values that expose several of these preferences", "pages": [246]}
+],
+"synonyms": [
+  {"term": "Increase Contrast", "also": ["darker system colors"]},
+  {"term": "Non-blinking cursor", "also": ["blinking cursor", "text insertion indicator"]},
+  {"term": "Speak Screen", "also": ["Screen Speak"]},
+  {"term": "Hearing device", "also": ["hearing aid"]}
+],
+"version_sensitive": [
+  {"claim": "Selector observers are called an Objective-C carryover; Combine is called the most modern, maintainable way to observe notifications.", "ios": null, "why": "Newer observation APIs may change the recommendation", "risk": "medium", "pages": [248, 249]},
+  {"claim": "When Reduce Transparency is on, skip blurring views.", "ios": null, "why": "iOS 26 redesigned materials and transparency (Liquid Glass)", "risk": "high", "pages": [254, 255]},
+  {"claim": "Pause and resume notifications currently apply only to Switch Control; the AssistiveTouch notification needs Guided Access enabled.", "ios": null, "why": "Supported technologies and behavior may have changed", "risk": "medium", "pages": [262, 263]}
+]
+}

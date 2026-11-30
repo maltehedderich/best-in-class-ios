@@ -1,0 +1,70 @@
+{
+"id": "ux-launch-time",
+"shape": "workflow",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Launch time goal", "gist": "Launch runs from icon tap to the first interactive view; Apple's bar is about 400 ms.", "weight": "major", "pages": [627, 628]},
+  {"name": "Cold launch, warm launch and resume", "gist": "Cold launch loads the app from disk, warm launch reuses a spawned app, resume is not a launch.", "weight": "major", "pages": [629]},
+  {"name": "Cold launch phases", "gist": "Six phases from system interface to an optional extended phase; most can be tuned.", "weight": "major", "pages": [629, 633]},
+  {"name": "dyld and static initializers", "gist": "Keep dyld caching effective and avoid load-time static initialization.", "weight": "minor", "pages": [630, 632]},
+  {"name": "Application initialization work", "gist": "Delegate and scene callbacks give the biggest launch gains; do the minimum and return.", "weight": "major", "pages": [632, 633]},
+  {"name": "Prewarming", "gist": "From iOS 15 the system may run the launch sequence up to main() ahead of time.", "weight": "minor", "pages": [634]},
+  {"name": "Measuring launch accurately", "gist": "Test Release builds on an old, a common and a Pro device, in Airplane Mode.", "weight": "major", "pages": [635]},
+  {"name": "Instruments App Launch template", "gist": "The main launch tool; find main-thread blocking, then minimize, prioritize and optimize work.", "weight": "major", "pages": [637, 639]}
+],
+"apis": [
+  {"name": "XCTOSSignpostMetric.applicationLaunch", "framework": "XCTest", "kind": "property", "weight": "major", "note": "Pass to measure(metrics:) around an XCUIApplication launch.", "pages": [636]},
+  {"name": "App Launch", "framework": "Instruments", "kind": "tool", "weight": "major", "note": "Instruments template for benchmarking launches, on a Release scheme.", "pages": [637, 638]},
+  {"name": "Organizer", "framework": "Xcode", "kind": "tool", "weight": "minor", "note": "Launch Time metric charts time to first frame per version.", "pages": [636, 637]},
+  {"name": "MXMetricManagerSubscriber", "framework": "MetricKit", "kind": "protocol", "weight": "minor", "note": "Conform to receive aggregated launch data.", "pages": [639]},
+  {"name": "applicationSupportDirectory", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "FileManager search path for data to back up; subdirectories allowed.", "pages": [634]},
+  {"name": "DLOpen", "framework": "System", "kind": "function", "weight": "minor", "note": "Avoid it and NSBundleLoad; hard link dependencies.", "pages": [631]},
+  {"name": "+[MyAmazingClass load]", "framework": "Objective-C", "kind": "method", "weight": "minor", "note": "Static initialization that runs each launch; use lazy +[Class initialize].", "pages": [631]},
+  {"name": "man dyld", "framework": "dyld", "kind": "tool", "weight": "minor", "note": "Lists DYLD_ variables to set as scheme environment variables.", "pages": [639]}
+],
+"mentions": ["libSystemInit", "dyld 3", "willConnectToSession", "sceneDidBecomeActive", "UIApplicationDidFinishLaunching", "UIApplication", "UIApplicationDelegate", "XCUIApplication", "Airplane Mode"],
+"rules": [
+  {"rule": "Aim for about 400 ms from icon tap to the first interactive view.", "kind": "fact", "pages": [627, 628]},
+  {"rule": "Optimize the cold launch, and never time a resume from the app switcher as a launch.", "kind": "do", "pages": [629]},
+  {"rule": "Remove linked frameworks that are no longer used.", "kind": "do", "pages": [631]},
+  {"rule": "Avoid DLOpen and NSBundleLoad, which undo dyld caching gains; hard link dependencies.", "kind": "dont", "pages": [631]},
+  {"rule": "If code, including third-party libraries, uses a class load method, switch to lazy initialization.", "kind": "if-then", "pages": [631, 632]},
+  {"rule": "If a UIApplication subclass or heavy UIApplicationDelegate initializer is unavoidable, push network, large assets and main-thread blocking to a background queue later.", "kind": "if-then", "pages": [632]},
+  {"rule": "In launch callbacks, set up only critical objects and interface, then return; share resources between scenes.", "kind": "do", "pages": [632, 633]},
+  {"rule": "Flatten the first view hierarchy and avoid complex layout work; load costly data off the main queue.", "kind": "do", "pages": [633]},
+  {"rule": "Put files created during launch in ~/Library subdirectories from FileManager; use application support for data to back up.", "kind": "do", "pages": [633, 634]},
+  {"rule": "If a launch is slightly faster with no code change, suspect prewarming.", "kind": "if-then", "pages": [634]},
+  {"rule": "Measure on the oldest supported device, the most common device and a Pro device.", "kind": "test", "pages": [635]},
+  {"rule": "Set the Run build configuration to Release before measuring, and test in Airplane Mode.", "kind": "test", "pages": [635]},
+  {"rule": "Add an XCTest launch measurement with XCTOSSignpostMetric.applicationLaunch to CI or run it by hand.", "kind": "test", "pages": [636]},
+  {"rule": "Compare Organizer launch times between versions to catch regressions; only opted-in users report, about 25 percent by the author's guess.", "kind": "test", "pages": [636, 637]},
+  {"rule": "Check main-thread blocking first in the App Launch template.", "kind": "do", "pages": [637, 638]},
+  {"rule": "Defer work not needed for the first frame, move critical loading off main, and trim launch-only data.", "kind": "do", "pages": [638, 639]},
+  {"rule": "Benchmark SwiftUI App-based apps with the same tools as UIKit apps.", "kind": "do", "pages": [639]},
+  {"rule": "Add DYLD_ variables to the scheme's environment to inspect dynamic linking in the Xcode console.", "kind": "test", "pages": [639, 640]},
+  {"rule": "Re-check launch speed as the app matures to avoid regressions.", "kind": "do", "pages": [641]}
+],
+"code_patterns": [
+  {"shows": "XCTest measure block with XCTOSSignpostMetric.applicationLaunch launching an XCUIApplication by bundle identifier.", "framework": "other", "pages": [636]}
+],
+"references": [
+  {"to": "ux-state-restoration", "why": "State preservation chapter, said to help launch time.", "pages": [637]}
+],
+"synonyms": [
+  {"term": "launch time", "also": ["app startup time", "time to first frame", "cold start"]},
+  {"term": "prewarming", "also": ["prewarm"]},
+  {"term": "dyld", "also": ["dynamic linker"]}
+],
+"version_sensitive": [
+  {"claim": "Apple's launch standard is 400 ms.", "ios": null, "why": "A number Apple may change.", "risk": "medium", "pages": [628]},
+  {"claim": "dyld 3 (around iOS 13) caches runtime dependencies.", "ios": "iOS 13", "why": "Linker behavior tied to an old version.", "risk": "medium", "pages": [630, 631]},
+  {"claim": "From iOS 15 the system may prewarm an app up to main().", "ios": "iOS 15", "why": "System launch behavior may have changed.", "risk": "medium", "pages": [634]},
+  {"claim": "Scheme editor Run action, Build Configuration set to Release.", "ios": null, "why": "Xcode scheme editor paths.", "risk": "low", "pages": [635]},
+  {"claim": "Organizer shows a Launch Time metric; data comes from opted-in users, about 25 percent.", "ios": null, "why": "Organizer layout, opt-in prompt and rate may have changed.", "risk": "medium", "pages": [636, 637]},
+  {"claim": "Instruments offers an App Launch template.", "ios": null, "why": "Template names may have changed.", "risk": "low", "pages": [637, 638]},
+  {"claim": "MetricKit aggregates over 24 hours and delivers to MXMetricManagerSubscriber.", "ios": null, "why": "Delivery interval and API may have changed.", "risk": "medium", "pages": [639]},
+  {"claim": "No official Apple documentation covers SwiftUI App launch lifecycle differences.", "ios": null, "why": "Apple may have documented it since.", "risk": "medium", "pages": [639]},
+  {"claim": "List of DYLD_ environment variables as of the book's writing.", "ios": null, "why": "The set of variables may have changed.", "risk": "medium", "pages": [639, 640]},
+  {"claim": "Scene-based apps are preferred over UIApplicationDelegate launch callbacks.", "ios": null, "why": "Scene lifecycle guidance may have changed.", "risk": "low", "pages": [632]}
+]
+}

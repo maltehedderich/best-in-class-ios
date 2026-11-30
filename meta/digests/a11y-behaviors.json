@@ -1,0 +1,32 @@
+{
+"id": "a11y-behaviors",
+"shape": "overview",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Accessibility behaviors", "gist": "Protocols and one struct that tell assistive technologies how to focus, read, interpret and size content.", "weight": "major", "pages": [125]}
+],
+"apis": [
+  {"name": "UIAccessibilityFocus", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Informal protocol that reports a focus state to VoiceOver: focused, focusable or should focus.", "pages": [125]},
+  {"name": "UIAccessibilityReadingContent", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Represents readable content, e.g. long-form articles or books.", "pages": [125]},
+  {"name": "UIAccessibilityContentSizeCategoryImageAdjusting", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Decides whether an image resizes per content size category and by how much.", "pages": [125]},
+  {"name": "UIAccessibilityTextualContext", "framework": "UIKit", "kind": "struct", "weight": "major", "note": "Static properties labeling what text is, such as source code or a message.", "pages": [125]}
+],
+"mentions": ["UIAccessibility", "VoiceOver"],
+"rules": [
+  {"rule": "Improve accessibility in small steps and keep it in mind throughout; expect no perfect first pass.", "kind": "do", "pages": [124]},
+  {"rule": "Consider users who mix swipe paging, keyboard navigation and the iPadOS pointer.", "kind": "do", "pages": [124]},
+  {"rule": "If VoiceOver needs a focus state for an element, adopt UIAccessibilityFocus.", "kind": "if-then", "pages": [125]},
+  {"rule": "If the app shows long-form readable content such as an article or a book, use UIAccessibilityReadingContent.", "kind": "if-then", "pages": [125]},
+  {"rule": "If an image should scale with content size category, use UIAccessibilityContentSizeCategoryImageAdjusting.", "kind": "if-then", "pages": [125]},
+  {"rule": "If text is source code or a chat message, set its context with UIAccessibilityTextualContext; VoiceOver needs differ.", "kind": "if-then", "pages": [125]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "a11y-focus", "why": "Covers UIAccessibilityFocus", "pages": [125]},
+  {"to": "a11y-reading", "why": "Covers UIAccessibilityReadingContent", "pages": [125]},
+  {"to": "a11y-images", "why": "Covers image size adjusting", "pages": [125]},
+  {"to": "a11y-textual-context", "why": "Covers text context", "pages": [125]}
+],
+"synonyms": [],
+"version_sensitive": []
+}

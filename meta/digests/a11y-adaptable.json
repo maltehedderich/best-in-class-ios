@@ -1,0 +1,62 @@
+{
+"id": "a11y-adaptable",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Accessibility audit of a screen", "gist": "Check each element (blur, animation, text) for the accessibility setting it must respect.", "weight": "major", "pages": [228, 230]},
+  {"name": "Reactive accessibility settings", "gist": "Read a setting at setup and subscribe to its change notification so the UI updates live, without reload or restart.", "weight": "major", "pages": [230, 232]},
+  {"name": "Reduce Transparency support", "gist": "Hide or flatten blur effects when the user prefers opaque backgrounds, and fix text contrast that depended on the blur.", "weight": "major", "pages": [232, 236]},
+  {"name": "Reduce Motion support", "gist": "Skip an animation when the user prefers less motion, and leave the interface in the animation's end state.", "weight": "major", "pages": [236, 242]},
+  {"name": "Conditional modifiers and view identity in SwiftUI", "gist": "Branching on a setting to apply modifiers changes view type and breaks animations; use inert values instead.", "weight": "major", "pages": [238, 242]},
+  {"name": "Fixing hardcoded font sizes", "gist": "Swap fixed point sizes for Dynamic Type text styles in UIKit and SwiftUI.", "weight": "major", "pages": [242, 244]}
+],
+"apis": [
+  {"name": "isReduceTransparencyEnabled", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Read from UIAccessibility; when true, make blurred backgrounds opaque or hidden.", "pages": [229, 232]},
+  {"name": "reduceTransparencyStatusDidChangeNotification", "framework": "UIKit", "kind": "notification", "weight": "major", "note": "UIAccessibility notification posted on toggle; wrap in a publisher to react live.", "pages": [232]},
+  {"name": "isReduceMotionEnabled", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Read from UIAccessibility; when true, skip animations.", "pages": [230, 236]},
+  {"name": "accessibilityReduceTransparency", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Environment value that updates itself; branch on it with a plain if.", "pages": [235]},
+  {"name": "accessibilityReduceMotion", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Environment value for Reduce Motion; fold it into modifier values.", "pages": [238, 239]},
+  {"name": "UIVisualEffectView", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Ignores Reduce Transparency by default; set effect to nil to honor it.", "pages": [233, 234]},
+  {"name": "adjustsFontForContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set true on a label so it follows Dynamic Type changes.", "pages": [242]},
+  {"name": "UIFont.preferredFont", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Use forTextStyle with a text style instead of a fixed point size.", "pages": [242]}
+],
+"mentions": ["UIAccessibility.h", "Combine", "Low Power Mode"],
+"rules": [
+  {"rule": "Audit each screen element by element once the design works, and ask which accessibility setting each blur, animation and text element must respect.", "kind": "do", "pages": [228, 229]},
+  {"rule": "If a screen has a blurred background, support Reduce Transparency by making the blur opaque or hiding it when isReduceTransparencyEnabled is on.", "kind": "if-then", "pages": [229, 230]},
+  {"rule": "If a screen has an animation, honor Reduce Motion (isReduceMotionEnabled); if it shows text, support Dynamic Type.", "kind": "if-then", "pages": [230]},
+  {"rule": "Query the setting at setup and react to its change notification, so a toggle in Settings updates a loaded view without reload or restart.", "kind": "do", "pages": [230, 232]},
+  {"rule": "Wrap a UIVisualEffectView in a view that sets effect to nil under Reduce Transparency and restores it otherwise; the stock view ignores the setting.", "kind": "do", "pages": [233, 234]},
+  {"rule": "When removing a blur drops text contrast, change the text color in the same callback.", "kind": "do", "pages": [234, 235]},
+  {"rule": "If using SwiftUI, read the accessibilityReduceTransparency environment value and wrap the blur in a plain if; no Combine is needed because body re-evaluates on change.", "kind": "if-then", "pages": [235, 236]},
+  {"rule": "If Reduce Motion is on, skip the animation and build the interface in its end state; apply the start state only when motion is allowed, or elements end up invisible.", "kind": "if-then", "pages": [237]},
+  {"rule": "Do not return two view branches to toggle an animation; keep one modifier chain and fold the reduce-motion flag into its values.", "kind": "dont", "pages": [238, 239]},
+  {"rule": "Avoid an if View extension that conditionally applies modifiers; branches are different view types, so identity changes and animation falls back to a fade.", "kind": "dont", "pages": [239, 241]},
+  {"rule": "Prefer a ternary inside one modifier, or nil for the off case (frame width), to keep view identity.", "kind": "do", "pages": [241]},
+  {"rule": "Replace hardcoded font sizes with text styles: UIKit adjustsFontForContentSizeCategory plus preferredFont(forTextStyle:); SwiftUI a style such as title2.", "kind": "do", "pages": [242, 244]},
+  {"rule": "If a custom weight must survive Dynamic Type in UIKit, use the Dynamic Type chapter's technique.", "kind": "if-then", "pages": [242, 243]},
+  {"rule": "At default Large size: Large Title 34 pt, Title 1 28, Title 2 22, Title 3 20, Headline 17 semibold, Body 17, Callout 16, Subhead 15, Footnote 13, Caption 1 12, Caption 2 11.", "kind": "fact", "pages": [243]},
+  {"rule": "If layout needs it at large sizes, observe content size changes and flip stacks to vertical.", "kind": "if-then", "pages": [243]},
+  {"rule": "Test on a device: open the view, toggle the setting in Settings, return to the app; the UI must update immediately.", "kind": "test", "pages": [234]}
+],
+"code_patterns": [
+  {"shows": "Settings wrapper class with computed Bool properties and a Combine publisher for the change notification.", "framework": "uikit", "pages": [231, 236]},
+  {"shows": "UIView subclass hosting a UIVisualEffectView that sets effect to nil or restores it from the publisher; controller recolors labels likewise.", "framework": "uikit", "pages": [233, 235]},
+  {"shows": "Environment value for reduced transparency with an if that drops the blur view.", "framework": "swiftui", "pages": [235, 236]},
+  {"shows": "UIKit fade-in guarded by the reduced-motion flag, with end-state layout as default.", "framework": "uikit", "pages": [237]},
+  {"shows": "One SwiftUI modifier chain where opacity folds in the reduced-motion flag; discouraged if extension and identity-safe ternary or nil alternatives.", "framework": "swiftui", "pages": [239, 241]},
+  {"shows": "Hardcoded font swapped for a text style in UIKit and SwiftUI.", "framework": "both", "pages": [242, 244]}
+],
+"references": [
+  {"to": "a11y-dynamic-type", "why": "Dynamic Type support, custom font weights in UIKit, and flipping the interface axis.", "pages": [230, 243]}
+],
+"synonyms": [
+  {"term": "Reduce Transparency", "also": ["reduced transparency", "opaque backgrounds"]},
+  {"term": "Reduce Motion", "also": ["reduced motion", "less motion", "reduced animations"]}
+],
+"version_sensitive": [
+  {"claim": "Reduce Transparency is listed under Settings > Display & Text Size, next to other options such as Increase Contrast.", "ios": null, "why": "Settings path and menu names may have moved.", "risk": "medium", "pages": [230, 232]},
+  {"claim": "A UIVisualEffectView does not respond to Reduce Transparency out of the box, so a wrapper must remove the blur.", "ios": null, "why": "Blur and transparency behavior of system materials changed with Liquid Glass.", "risk": "high", "pages": [233]},
+  {"claim": "SwiftUI samples call the animation modifier with only an Animation argument.", "ios": null, "why": "That form may be deprecated in favor of one with a value argument.", "risk": "medium", "pages": [238, 239]}
+]
+}

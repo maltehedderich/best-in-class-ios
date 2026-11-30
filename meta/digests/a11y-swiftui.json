@@ -1,0 +1,89 @@
+{
+"id": "a11y-swiftui",
+"shape": "api-guide",
+"frameworks": ["swiftui"],
+"concepts": [
+  {"name": "SwiftUI accessibility model", "gist": "SwiftUI builds accessibility elements from its view tree; goal is understandable, navigable, interactable apps by default.", "weight": "major", "pages": [321, 324]},
+  {"name": "Accessibility element grouping", "gist": "accessibilityElement(children:) with combine, contain or ignore sets how children reach VoiceOver; default is a container of separate children.", "weight": "major", "pages": [324, 329]},
+  {"name": "Accessibility representation", "gist": "Expose a stock control such as Button to accessibility in place of a custom-built view; the visual stays unchanged.", "weight": "major", "pages": [329, 332]},
+  {"name": "Accessible custom-drawn charts", "gist": "A Canvas graph has no accessibility; accessibilityRepresentation with a ForEach over its data makes each bar an element.", "weight": "minor", "pages": [332, 335]},
+  {"name": "Live accessibility debugging in Xcode Previews", "gist": "A running preview's inspector has an Accessibility Inspector tab with each element's label, value, identifier, traits and sort order.", "weight": "minor", "pages": [335, 336]},
+  {"name": "Accessibility sort priority", "gist": "Container elements navigate by sort priority (default 0, higher first), then insertion order; fixes reading order that differs from layout.", "weight": "major", "pages": [336, 339]},
+  {"name": "Accessibility zoom action", "gist": "Lets assistive technologies zoom content in and out, for users who cannot pinch.", "weight": "minor", "pages": [339, 340]},
+  {"name": "Custom tab bar accessibility", "gist": "A hand-built tab bar needs the tab bar trait, or accessibilityRepresentation, so VoiceOver treats it as one.", "weight": "minor", "pages": [340, 342]},
+  {"name": "Conditional accessibility labels", "gist": "Pass a Boolean to accessibilityLabel to switch the label on or off without removing the view.", "weight": "minor", "pages": [342, 343]}
+],
+"apis": [
+  {"name": "accessibilityElement", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "accessibilityElement(children:) takes an AccessibilityChildBehavior: .combine, .contain or .ignore.", "pages": [324, 329]},
+  {"name": ".combine", "framework": "SwiftUI", "kind": "constant", "weight": "minor", "note": "Flattens children into one element whose value is all child text; trait becomes static text.", "pages": [325, 326]},
+  {"name": ".contain", "framework": "SwiftUI", "kind": "constant", "weight": "minor", "note": "Makes the view an accessibility container; children are navigated in order and it joins the Container rotor.", "pages": [326, 327]},
+  {"name": ".ignore", "framework": "SwiftUI", "kind": "constant", "weight": "minor", "note": "Removes the view and its children from the accessibility tree; add label, value and traits yourself.", "pages": [327, 328]},
+  {"name": "accessibilityRepresentation", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Takes a ViewBuilder whose view replaces the real one for the accessibility engine; the visual is unchanged.", "pages": [329, 335]},
+  {"name": "accessibilitySortPriority", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Raises an element's navigation precedence within its container; default 0, higher first.", "pages": [336, 339]},
+  {"name": "accessibilityZoomAction", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Handler receives a zoomIn or zoomOut direction; reached through the Rotor's zoom option. Prose misspells it.", "pages": [339, 340]},
+  {"name": "AccessibilityNotification", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Post an Announcement with the zoom level after each zoom action; the code misspells the type name.", "pages": [340]},
+  {"name": "isTabBar", "framework": "SwiftUI", "kind": "constant", "weight": "minor", "note": "Trait added with accessibilityAddTraits to mark a custom control as a tab bar.", "pages": [342]},
+  {"name": "accessibilityAddTraits", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Adds traits such as isStaticText or isTabBar; needed after .ignore and on custom bars.", "pages": [328, 342]},
+  {"name": "accessibilityLabel", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Overload with isEnabled: applies the label only when the Boolean is true, without removing the view.", "pages": [342, 343]},
+  {"name": "Accessibility Inspector", "framework": "Xcode", "kind": "tool", "weight": "minor", "note": "Inspector tab of a running Xcode preview that lists element properties and updates with code changes.", "pages": [335, 336]}
+],
+"mentions": ["accessibilityCustomContent", "AXCustomContent", "UIViewRepresentable", "List", "ViewBuilder", "ForEach", "Button", "isStaticText", "isImage", "ultraThinMaterial", "Xcode Previews", "AppKit"],
+"rules": [
+  {"rule": "Test accessibility scenarios on a device; results depend on implementation and testing, not on knowing SwiftUI internals.", "kind": "test", "pages": [324]},
+  {"rule": "Use accessibilityElement(children: .combine) to flatten a depth-heavy view into one element for easier navigation.", "kind": "do", "pages": [325]},
+  {"rule": "Combine only when the children can semantically be treated as one element.", "kind": "do", "pages": [326]},
+  {"rule": "If a combined view holds stock controls such as Button, SwiftUI exposes their actions as custom accessibility actions automatically.", "kind": "if-then", "pages": [326]},
+  {"rule": "If a combined view holds custom controls, add their actions yourself and verify on device.", "kind": "if-then", "pages": [326]},
+  {"rule": "Use .contain for list-like content so users move through all children before reaching the next container, such as a toolbar.", "kind": "do", "pages": [326, 327]},
+  {"rule": "Use .ignore to hide decorative elements such as icons, or to replace a verbose view with one simpler element.", "kind": "do", "pages": [327, 328]},
+  {"rule": "If you use .ignore on a view that must stay accessible, add the label, value and traits yourself.", "kind": "if-then", "pages": [328]},
+  {"rule": "Pick the child behavior by data density, complexity and purpose: contain for lists, combine for easier navigation, ignore to simplify or opt out.", "kind": "do", "pages": [329]},
+  {"rule": "If a custom control looks and acts like a standard control, use accessibilityRepresentation with that stock control, so Apple's accessibility improvements to it apply for free.", "kind": "if-then", "pages": [329, 332]},
+  {"rule": "Keep the real interaction (such as onTapGesture) on the visible view; the representation is non-interactive and only builds accessibility elements.", "kind": "do", "pages": [332]},
+  {"rule": "If a view is drawn with Canvas, give it accessibilityRepresentation with a ForEach over the data that powers the drawing, one element per item.", "kind": "if-then", "pages": [332, 335]},
+  {"rule": "Give each representation element an accessibilityLabel and an accessibilityValue, and wrap the group in accessibilityElement(children: .contain).", "kind": "do", "pages": [335]},
+  {"rule": "Check label, value, identifier, traits, child count and sort order in the preview's Accessibility Inspector.", "kind": "test", "pages": [335, 336]},
+  {"rule": "Every element in a container starts at sort priority 0; equal priorities follow insertion order into the view tree.", "kind": "fact", "pages": [336]},
+  {"rule": "Higher accessibilitySortPriority values are navigated first.", "kind": "fact", "pages": [336]},
+  {"rule": "If layout order puts an action before the item it acts on, give the item a higher sort priority so VoiceOver reads it first.", "kind": "if-then", "pages": [338, 339]},
+  {"rule": "Audit every container for a sensible reading order, whatever the visual layout.", "kind": "test", "pages": [339]},
+  {"rule": "If content can be zoomed by pinching, add accessibilityZoomAction for users who struggle with pinch gestures.", "kind": "if-then", "pages": [339]},
+  {"rule": "Post an AccessibilityNotification announcement of the new zoom level inside each zoom case.", "kind": "do", "pages": [340]},
+  {"rule": "If a tab bar is custom-built, add the isTabBar trait via accessibilityAddTraits, or use accessibilityRepresentation.", "kind": "if-then", "pages": [340, 342]},
+  {"rule": "If a view must stay in the hierarchy but should not be labelled, pass a Boolean to accessibilityLabel (isEnabled) instead of removing the view.", "kind": "if-then", "pages": [342, 343]},
+  {"rule": "Without a child-behavior modifier, a VStack is a container and each Text child is a separate element.", "kind": "fact", "pages": [328, 329]}
+],
+"code_patterns": [
+  {"shows": "VStack of two Text views with .combine, .contain, .ignore (plus accessibilityValue, isStaticText) and no modifier; Button in a combined VStack", "framework": "swiftui", "pages": [325, 329]},
+  {"shows": "ZStack image-and-text custom control that adds accessibilityRepresentation { Button } while keeping onTapGesture", "framework": "swiftui", "pages": [330, 332]},
+  {"shows": "Canvas-drawn vertical bar chart with accessibilityRepresentation returning a ForEach of labelled, valued elements in a .contain VStack", "framework": "swiftui", "pages": [333, 335]},
+  {"shows": "accessibilitySortPriority(1) on the item-name Text so it is read before the Add to Order text", "framework": "swiftui", "pages": [337, 339]},
+  {"shows": "Image with scaleEffect and accessibilityZoomAction that switches on zoomIn/zoomOut and posts an announcement", "framework": "swiftui", "pages": [339, 340]},
+  {"shows": "Floating custom tab bar: HStack of icon Buttons on a Capsule material background, marked with .isTabBar", "framework": "swiftui", "pages": [341, 342]},
+  {"shows": "accessibilityLabel(Text, isEnabled:) on a play Button, tied to a state flag", "framework": "swiftui", "pages": [343]}
+],
+"references": [
+  {"to": "a11y-voiceover", "why": "VoiceOver, already covered", "pages": [320]},
+  {"to": "a11y-rotor", "why": "Rotor Control (zoom and Container rotors)", "pages": [320, 327]},
+  {"to": "a11y-actions", "why": "Custom actions, already covered", "pages": [320]},
+  {"to": "a11y-voice-control", "why": "Voice Control, already covered", "pages": [320]},
+  {"to": "a11y-custom-content", "why": "Customized content (AXCustomContent)", "pages": [320]},
+  {"to": "a11y-textual-context", "why": "Textual context, already covered", "pages": [320]},
+  {"to": "a11y-dynamic-type", "why": "Dynamic Type, already covered", "pages": [320]},
+  {"to": "a11y-adaptable", "why": "Adaptable interfaces, already covered", "pages": [320]},
+  {"to": "a11y-focus", "why": "Focus, already covered", "pages": [320]},
+  {"to": "a11y-preferences", "why": "User preferences, already covered", "pages": [320]}
+],
+"synonyms": [
+  {"term": "accessibility element grouping", "also": ["flatten hierarchy", "combine children", "accessibility container", "opt out of accessibility"]},
+  {"term": "accessibility representation", "also": ["accessibility stand-in view", "make custom control accessible", "accessible custom control"]},
+  {"term": "sort priority", "also": ["VoiceOver reading order", "navigation order", "focus order"]},
+  {"term": "Accessibility Inspector in previews", "also": ["GUI Inspector", "live accessibility debugging"]},
+  {"term": "custom tab bar", "also": ["floating tab bar", "isTabBar trait"]}
+],
+"version_sensitive": [
+  {"claim": "A custom floating tab bar (capsule on ultraThinMaterial, not the built-in tab bar APIs) is marked with the isTabBar trait.", "ios": null, "why": "iOS 26 redesigned tab bars and materials (Liquid Glass); built-in options may replace custom bars.", "risk": "high", "pages": [340, 342]},
+  {"claim": "Xcode Previews inspector offers an Accessibility Inspector tab with live element data.", "ios": null, "why": "Xcode UI and inspector layout change between releases.", "risk": "medium", "pages": [335, 336]},
+  {"claim": "SwiftUI exposes nearly all UIKit accessibility APIs and is close to parity.", "ios": null, "why": "The parity claim was true as of the book; newer releases may have added APIs.", "risk": "medium", "pages": [319]}
+]
+}

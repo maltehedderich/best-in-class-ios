@@ -1,0 +1,21 @@
+{
+"id": "journal-intro",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Journal entry format", "gist": "Each Journal entry is one short tip, at most 1,000 words, with few images and no large code samples.", "weight": "major", "pages": [1421, 1422]},
+  {"name": "Xcode custom schemes", "gist": "The preface's opening anecdote: creating a custom Xcode scheme saved time and is still a daily skill.", "weight": "minor", "pages": [1421]}
+],
+"apis": [],
+"mentions": ["schemes"],
+"rules": [
+  {"rule": "Treat each Journal entry as a standalone tip of at most 1,000 words that centers on one actionable idea.", "kind": "fact", "pages": [1421]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Journal", "also": ["quick tips", "tips and tricks", "developer tips"]},
+  {"term": "Xcode scheme", "also": ["custom scheme", "build scheme"]}
+],
+"version_sensitive": []
+}

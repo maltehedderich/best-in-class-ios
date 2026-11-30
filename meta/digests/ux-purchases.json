@@ -1,0 +1,77 @@
+{
+"id": "ux-purchases",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Selling versus listing a price", "gist": "A paywall should explain why the product is worth paying for, not just state a price next to a subscribe button.", "weight": "major", "pages": [689, 691]},
+  {"name": "Free versus paid comparison", "gist": "A table of free and paid columns, with usage limits and exclusive tags, lets people decide to convert on trusted information.", "weight": "major", "pages": [691, 693]},
+  {"name": "Time to paywall", "gist": "The span from app launch to the first sales prompt; it has no fixed answer, and an immediate pitch feels bad.", "weight": "major", "pages": [693, 694]},
+  {"name": "Discoverable paid features", "gist": "Freemium apps show paywalled features in the interface, labelled as paid, and open the paywall only on interaction.", "weight": "major", "pages": [694, 697]},
+  {"name": "Paywall in onboarding", "gist": "When a subscription is required, show the value over several screens before the offer, ideally with a demo mode.", "weight": "major", "pages": [697, 699]},
+  {"name": "Read-only demo mode", "gist": "A sandbox tour with fake data lets people test the product before paying, so only matched expectations convert.", "weight": "minor", "pages": [698, 699]},
+  {"name": "Action-based paywall", "gist": "Meter key actions or days of use locally and show the paywall once a threshold is reached, like a ratings prompt.", "weight": "major", "pages": [699, 700]},
+  {"name": "Call-to-action banner instead of modal", "gist": "A banner such as Explore Pro lets people start on their own terms; an unrequested modal paywall causes frustration.", "weight": "minor", "pages": [699]},
+  {"name": "Fun purchase experience", "gist": "Tailor the buying screens to the app's voice with graphics and playful copy.", "weight": "minor", "pages": [700, 701]},
+  {"name": "Refund requests", "gist": "Keep refunds easy by presenting the system refund interface from inside the app and reacting to its result.", "weight": "major", "pages": [701]},
+  {"name": "Subscription information in the app", "gist": "Show offer codes, renewal date, status and current tier in the app, read from StoreKit.", "weight": "major", "pages": [702]},
+  {"name": "Free trial expectations timeline", "gist": "Split the trial into three junctures (start, payment reminder, charge date) and state them before sign-up.", "weight": "major", "pages": [703, 704]},
+  {"name": "Avoiding dark patterns", "gist": "No hidden close buttons or dishonest copy on paywalls; shortcuts damage reputation.", "weight": "major", "pages": [704]},
+  {"name": "State-aware promotional copy", "gist": "Copy must match the purchase state (trial, expired trial, reactivation); show a trial offer only while eligible.", "weight": "major", "pages": [704, 705]}
+],
+"apis": [
+  {"name": "Transaction.beginRefundRequest", "framework": "StoreKit", "kind": "method", "weight": "major", "note": "Call with a transaction to present the system refund request UI from within the app.", "pages": [701]},
+  {"name": "Transaction.RefundRequestStatus", "framework": "StoreKit", "kind": "enum", "weight": "minor", "note": "Result of a refund request; branch on it to adjust in-app copy or offer more help.", "pages": [701]},
+  {"name": "Transaction.RefundRequestStatus.userCancelled", "framework": "StoreKit", "kind": "constant", "weight": "minor", "note": "The user cancelled the refund request.", "pages": [701]},
+  {"name": "Transaction.RefundRequestStatus.success", "framework": "StoreKit", "kind": "constant", "weight": "minor", "note": "The refund was processed.", "pages": [701]},
+  {"name": "subscriptionInfo", "framework": "StoreKit", "kind": "property", "weight": "major", "note": "Read it from a product to get renewal date, status and tier for in-app subscription management.", "pages": [702]},
+  {"name": "StoreKit", "framework": "StoreKit", "kind": "framework", "weight": "minor", "note": "Query subscription data and observe its notifications to track purchase state for copy.", "pages": [702, 705]}
+],
+"mentions": ["StoreKit 2", "Castro", "Flighty", "Craft Docs", "Apollo", "Buffer", "Ocean Journal", "push notification", "freemium", "S.a.a.S.", "offer codes", "ratings prompt"],
+"rules": [
+  {"rule": "Explain why the paid tier is worth buying with benefit-led screens; do not show a bare price and a subscribe button.", "kind": "do", "pages": [689, 691]},
+  {"rule": "Compare free and paid in a table with a column per tier, including usage limits, and tag paid-only rows (Exclusive, Best in Class); keep the free tier's value intact.", "kind": "do", "pages": [691, 693]},
+  {"rule": "Do not show a sales prompt right after launch; decide the time to paywall for the app's own experience.", "kind": "dont", "pages": [693, 694]},
+  {"rule": "If the app has a free or freemium tier, show paid features inline in the UI and present the paywall only when the user interacts with one.", "kind": "if-then", "pages": [694, 695]},
+  {"rule": "Mark inline paid features with a lock icon or Pro label so they are discoverable but not a surprise.", "kind": "do", "pages": [695]},
+  {"rule": "Offer an option to hide paid features so users keep control.", "kind": "do", "pages": [695]},
+  {"rule": "Place upsells at natural touch points: a prominent Settings row or the end of release notes for a big update.", "kind": "do", "pages": [695, 696]},
+  {"rule": "If the app needs a subscription to work, show welcome and feature screens that convey value before the offer screen.", "kind": "if-then", "pages": [697, 698]},
+  {"rule": "Add a read-only demo or tour mode when the paywall sits in onboarding.", "kind": "do", "pages": [698]},
+  {"rule": "Do not assume every user came from a web app with an existing paid account; design for organic discovery too.", "kind": "dont", "pages": [699]},
+  {"rule": "For action-based paywalls, count key actions, days or time of use, or both, and present the paywall after a threshold.", "kind": "do", "pages": [699]},
+  {"rule": "Prefer a banner like Explore Pro in a prominent view over a modal paywall the user did not request.", "kind": "do", "pages": [699, 700]},
+  {"rule": "Match the buying screens to the app's voice with graphics and playful copy.", "kind": "do", "pages": [700, 701]},
+  {"rule": "Present the system refund interface in-app with Transaction.beginRefundRequest instead of sending users to a support page or ticket.", "kind": "do", "pages": [701]},
+  {"rule": "Use the refund request result to tailor copy or offer extra help.", "kind": "do", "pages": [701]},
+  {"rule": "Show subscription status, renewal date and current tier in the app, read via StoreKit; list available offer codes there too.", "kind": "do", "pages": [702]},
+  {"rule": "Before a trial starts, show a timeline of three junctures: start today, payment reminder, charge date.", "kind": "do", "pages": [703, 704]},
+  {"rule": "Remind users before a trial ends by push notification, and by email if a backend exists and permission may be denied.", "kind": "if-then", "pages": [703, 704]},
+  {"rule": "Never hide the paywall close button or use dishonest copy.", "kind": "dont", "pages": [704]},
+  {"rule": "Track purchase state (in trial, trial used, up for reactivation) and verify copy in each flow; StoreKit 2 eases testing these states.", "kind": "test", "pages": [704, 705]},
+  {"rule": "If the user is eligible for a free trial, show a line like Try it Free for 7 Days; once the trial is used, stop showing it.", "kind": "if-then", "pages": [705]},
+  {"rule": "Monitor how purchase flows perform and be ready to change them quickly.", "kind": "do", "pages": [706]}
+],
+"code_patterns": [
+  {"shows": "Presenting the system refund request interface for a transaction with try? Transaction.beginRefundRequest.", "framework": "other", "pages": [701]},
+  {"shows": "Reading a product's subscriptionInfo to get renewal date and status for a subscription management view.", "framework": "other", "pages": [702]}
+],
+"references": [
+  {"to": "design-voice", "why": "Finding Your App's Voice, to tailor the buying experience to the app's voice.", "pages": [700]}
+],
+"synonyms": [
+  {"term": "paywall", "also": ["upsell screen", "subscription screen", "pro upgrade screen"]},
+  {"term": "in-app purchase", "also": ["IAP", "subscription flow"]},
+  {"term": "demo mode", "also": ["tour", "read-only sandbox"]},
+  {"term": "time to paywall", "also": ["paywall timing"]},
+  {"term": "freemium", "also": ["free tier", "free plan"]},
+  {"term": "free trial", "also": ["trial timeline", "trial reminder"]},
+  {"term": "refund", "also": ["refund request", "beginRefundRequest"]}
+],
+"version_sensitive": [
+  {"claim": "Transaction.beginRefundRequest is presented as a newer, easier in-app way to start refunds than sending users to Apple's refund page.", "ios": null, "why": "Book calls it new; signature and availability may have changed.", "risk": "medium", "pages": [701]},
+  {"claim": "The US refund page URL given is support.apple.com/en-us/HT204084, valid as of the book's writing.", "ios": null, "why": "Support URLs move or are replaced.", "risk": "medium", "pages": [701]},
+  {"claim": "StoreKit 2 is said to make testing purchase flows and states much easier than before.", "ios": null, "why": "Testing tools and StoreKit versions evolve.", "risk": "medium", "pages": [705]},
+  {"claim": "Apple itself now recommends a trial flow that states duration, reminder and charge timeline up front.", "ios": null, "why": "Apple guidance and App Store rules may have changed.", "risk": "low", "pages": [703]},
+  {"claim": "Subscription status, renewal date and tier can be queried from a product's subscriptionInfo.", "ios": null, "why": "StoreKit APIs may have been extended or renamed.", "risk": "low", "pages": [702]}
+]
+}

@@ -1,0 +1,29 @@
+{
+"id": "ux-epilogue",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "UX as feel", "gist": "Good user experience is judged by how an app feels more than by how it looks; the goal is to recognize what feels right.", "weight": "major", "pages": [1011]},
+  {"name": "Platform conventions versus custom design", "gist": "UX work balances a usable, predictable app against platform technologies plus the team's own design opinions; it is never finished.", "weight": "major", "pages": [1010, 1011]},
+  {"name": "Paper cut issues", "gist": "Small flaws scattered through an app that degrade how it feels; spotting them is part of improving UX.", "weight": "minor", "pages": [1011]},
+  {"name": "Empathy for the user", "gist": "Understand who the users are, what they need and why they chose the app, and let their feedback drive decisions.", "weight": "major", "pages": [1011]}
+],
+"apis": [],
+"mentions": ["App Store"],
+"rules": [
+  {"rule": "Look for small paper cut issues in an app, since they hurt how it feels.", "kind": "do", "pages": [1011]},
+  {"rule": "If a plain platform control will feel better than a customized version, use the platform control.", "kind": "if-then", "pages": [1011]},
+  {"rule": "If a part of the app needs personality, add custom flair there on purpose.", "kind": "if-then", "pages": [1011]},
+  {"rule": "Keep the person using the app the focus of every UX decision, including when applying the team's own design style.", "kind": "do", "pages": [1011]},
+  {"rule": "Work out who the users are, what they are after, what they are trying to do and why they expected the app to do it.", "kind": "do", "pages": [1011]},
+  {"rule": "Talk to real users where possible and use their feedback to guide decisions.", "kind": "do", "pages": [1011]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "ux-easy-flying", "why": "Start of Book Three, where UX is described as how something feels, not how it looks.", "pages": [1011]}
+],
+"synonyms": [
+  {"term": "paper cut issues", "also": ["paper cuts", "small UX flaws", "polish issues"]}
+],
+"version_sensitive": []
+}

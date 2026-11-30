@@ -1,0 +1,74 @@
+{
+"id": "tech-siri-shortcuts",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "App Shortcuts with App Intents", "gist": "An app vends small actions as App Intents that Siri, Shortcuts, Spotlight and widgets can run.", "weight": "major", "pages": [1291, 1298]},
+  {"name": "AppIntent anatomy", "gist": "An intent struct supplies a title and description, declares parameters and implements perform().", "weight": "major", "pages": [1293, 1295]},
+  {"name": "AppShortcutsProvider", "gist": "One provider struct lists the AppShortcut values the system picks up automatically.", "weight": "major", "pages": [1295, 1297]},
+  {"name": "Intent return types", "gist": "perform() returns IntentResult combined with ReturnsValue and ProvidesDialog.", "weight": "minor", "pages": [1298, 1300]},
+  {"name": "Sharing intents across targets", "gist": "Shared framework for model code and intents as the single code path for app, widget and Siri.", "weight": "minor", "pages": [1303, 1304]},
+  {"name": "Designing and ordering App Shortcuts", "gist": "Offer few quick, self-contained, single-responsibility actions in a chosen order.", "weight": "minor", "pages": [1305]},
+  {"name": "Intent dependencies", "gist": "Register shared objects once and inject them into intents.", "weight": "minor", "pages": [1306]},
+  {"name": "Surfacing and hiding shortcuts", "gist": "SiriTipView and ShortcutsLink advertise shortcuts; isDiscoverable hides widget-only intents.", "weight": "minor", "pages": [1306, 1307]}
+],
+"apis": [
+  {"name": "AppIntent", "framework": "App Intents", "kind": "protocol", "weight": "major", "note": "Conform one struct per shortcut: title, description, parameters, perform().", "pages": [1293, 1298]},
+  {"name": "perform", "framework": "App Intents", "kind": "method", "weight": "major", "note": "Async throwing method holding the shortcut logic.", "pages": [1294, 1300]},
+  {"name": "@Parameter", "framework": "App Intents", "kind": "property", "weight": "major", "note": "Declares each input; supports many value types.", "pages": [1294, 1295]},
+  {"name": "AppShortcutsProvider", "framework": "App Intents", "kind": "protocol", "weight": "major", "note": "One struct supplies appShortcuts, a result builder; needs no instantiation.", "pages": [1295, 1298]},
+  {"name": "AppShortcut", "framework": "App Intents", "kind": "struct", "weight": "major", "note": "Wraps an intent with phrases, shortTitle and systemImageName.", "pages": [1296, 1298]},
+  {"name": "IntentResult", "framework": "App Intents", "kind": "protocol", "weight": "major", "note": "Lead the return type; add ReturnsValue or ProvidesDialog as needed.", "pages": [1298, 1300]},
+  {"name": "needsValueError", "framework": "App Intents", "kind": "method", "weight": "minor", "note": "Throw on a parameter to prompt for a missing value.", "pages": [1294, 1301]},
+  {"name": "AppDependencyManager", "framework": "App Intents", "kind": "class", "weight": "minor", "note": "shared.add(dependency:) at app init registers intent dependencies.", "pages": [1306]},
+  {"name": "@Dependency", "framework": "App Intents", "kind": "property", "weight": "minor", "note": "Injects a registered object into AppIntent or EntityQuery.", "pages": [1306]},
+  {"name": "SiriTipView", "framework": "App Intents", "kind": "view", "weight": "minor", "note": "Takes intent and isVisible binding; SiriTipUIView in UIKit.", "pages": [1306, 1307]},
+  {"name": "isDiscoverable", "framework": "App Intents", "kind": "property", "weight": "minor", "note": "Static Bool; false keeps the intent out of suggestions.", "pages": [1307]}
+],
+"mentions": ["SiriKit", "WidgetBundle", "Live Activity"],
+"rules": [
+  {"rule": "Use App Intents for custom shortcuts and SiriKit only for its predefined domains.", "kind": "do", "pages": [1293]},
+  {"rule": "If the action is media, messaging, payments, car, lists and notes, workouts or VoIP, use SiriKit intents.", "kind": "if-then", "pages": [1293]},
+  {"rule": "Declare every intent input with @Parameter; Bool, Int, Double, String, Duration, Date, Decimal, Measurement, URL, arrays and sets are supported.", "kind": "fact", "pages": [1295]},
+  {"rule": "If a parameter is an enum, conform it to AppEnum; if a custom type, AppEntity.", "kind": "if-then", "pages": [1295]},
+  {"rule": "Provide one AppShortcutsProvider listing every AppShortcut with a phrase, short title and SF Symbol name.", "kind": "do", "pages": [1295, 1298]},
+  {"rule": "Provide a default init() and an init taking the parameters, or the intent may not run in other targets.", "kind": "do", "pages": [1300]},
+  {"rule": "Start a combined perform() return type with IntentResult; omitting it compiles but never runs perform().", "kind": "do", "pages": [1300]},
+  {"rule": "If the intent returns a value or speaks text, add ReturnsValue of its type or ProvidesDialog.", "kind": "if-then", "pages": [1299]},
+  {"rule": "If a parameter may be missing, throw needsValueError to prompt or disambiguate.", "kind": "if-then", "pages": [1301]},
+  {"rule": "Put models, API utilities and data fetching in a shared framework used by app, widget and intent targets.", "kind": "do", "pages": [1303]},
+  {"rule": "Make intents the single code path for common actions across app UI, widgets and Siri.", "kind": "do", "pages": [1303, 1304]},
+  {"rule": "Offer at most 10 App Shortcuts.", "kind": "fact", "pages": [1305]},
+  {"rule": "Offer only self-contained actions that work without opening the app and are quick and simple.", "kind": "do", "pages": [1305]},
+  {"rule": "Order appShortcuts deliberately; the order shows in Spotlight and Shortcuts, so put new or most relevant first.", "kind": "do", "pages": [1305]},
+  {"rule": "Register dependencies at app init, and in WidgetBundle too when intents run in the widget target.", "kind": "do", "pages": [1306]},
+  {"rule": "If an intent only serves one widget, set isDiscoverable to false.", "kind": "if-then", "pages": [1307]},
+  {"rule": "Test by adding the intent to a shortcut in the simulator's Shortcuts app and breaking on perform() in Xcode.", "kind": "test", "pages": [1298]}
+],
+"code_patterns": [
+  {"shows": "Minimal AppIntent with optional @Parameter, two initializers and a perform() that speaks or asks for the phrase.", "framework": "other", "pages": [1294]},
+  {"shows": "AppShortcutsProvider with an AppShortcut (phrases, short title, SF Symbol) and a shortcutTileColor override.", "framework": "other", "pages": [1296, 1302]},
+  {"shows": "SwiftUI Button created with an intent, reusable verbatim in a widget; @Dependency injection.", "framework": "swiftui", "pages": [1304, 1306]}
+],
+"references": [
+  {"to": "tech-widgetkit", "why": "The same intent Button is reused in a widget later in the book.", "pages": [1304]}
+],
+"synonyms": [
+  {"term": "App Shortcuts", "also": ["Siri Shortcuts", "App Intents actions"]},
+  {"term": "intent", "also": ["action", "AppIntent"]}
+],
+"version_sensitive": [
+  {"claim": "Shortcuts are the future of automation and App Intents is the modern way to build intents.", "ios": null, "why": "Siri and App Intents changed in iOS 26.", "risk": "high", "pages": [1291, 1293]},
+  {"claim": "SiriKit predefined intents are still required for media, messaging, payments, car, lists, workouts and VoIP.", "ios": null, "why": "Domain coverage may have moved to App Intents.", "risk": "high", "pages": [1293]},
+  {"claim": "App Shortcuts work from install and surface in Siri, Shortcuts, Spotlight, widgets and the listed system places.", "ios": null, "why": "System surfaces may have changed.", "risk": "high", "pages": [1292, 1297]},
+  {"claim": "Before iOS 16, shortcuts needed intent definition files and manual parameter resolution.", "ios": "iOS 16", "why": "Framework evolution.", "risk": "medium", "pages": [1295]},
+  {"claim": "An app may provide at most 10 App Shortcuts.", "ios": null, "why": "Numeric limit Apple may have changed.", "risk": "high", "pages": [1305]},
+  {"claim": "Default and parameter initializers must be handwritten because they cannot be synthesized yet.", "ios": null, "why": "Synthesis may have been added.", "risk": "medium", "pages": [1300]},
+  {"claim": "A combined return type without IntentResult compiles but never runs perform().", "ios": null, "why": "App Intents behavior may have changed.", "risk": "medium", "pages": [1300]},
+  {"claim": "ShortcutTileColor has 15 cases and no custom Asset Catalog colors.", "ios": null, "why": "Palette may have changed.", "risk": "medium", "pages": [1302, 1303]},
+  {"claim": "AppDependencyManager and @Dependency inject intent dependencies; widget bundles register them too.", "ios": null, "why": "App Intents API may have changed.", "risk": "high", "pages": [1306]},
+  {"claim": "SiriTipView, ShortcutsLink and asking Siri what can be done in the app expose App Shortcuts.", "ios": null, "why": "Siri behavior and views may have changed.", "risk": "high", "pages": [1306, 1307]},
+  {"claim": "isDiscoverable false keeps an intent out of Core Spotlight and suggestions.", "ios": null, "why": "Discovery behavior may have changed.", "risk": "high", "pages": [1307]},
+  {"claim": "Debug intents by running them in the simulator's Shortcuts app with LLDB on perform().", "ios": null, "why": "Xcode and Simulator workflow.", "risk": "low", "pages": [1298]}
+]
+}

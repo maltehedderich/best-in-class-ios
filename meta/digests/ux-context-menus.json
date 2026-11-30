@@ -1,0 +1,67 @@
+{
+"id": "ux-context-menus",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Context menus vs pull-down buttons", "gist": "Same menu API. A context menu extends a related element and can preview a destination; a pull-down button lists actions for itself or the screen.", "weight": "major", "pages": [832, 835]},
+  {"name": "Context menu navigation previews", "gist": "A menu can show the destination above it (successor of peek and pop) via a preview provider in UIKit or a preview closure in SwiftUI.", "weight": "major", "pages": [836, 839]},
+  {"name": "Delaying navigation from menu actions", "gist": "Without a preview provider, wait for the menu to dismiss before pushing or presenting a view.", "weight": "minor", "pages": [841, 843]},
+  {"name": "Curating menu contents", "gist": "A few high-value actions, never the only route to an action, one submenu level, about three groups.", "weight": "major", "pages": [843, 849]},
+  {"name": "Menu dividers and grouping", "gist": "Group actions by pattern and separate groups with Divider in SwiftUI or inline UIMenu in UIKit.", "weight": "minor", "pages": [846, 849]},
+  {"name": "Menu element sizes", "gist": "UIMenu.ElementSize renders a menu as an icon strip, a labelled strip or the default list.", "weight": "minor", "pages": [851, 853]},
+  {"name": "Deferred menu actions", "gist": "UIDeferredMenuElement loads items asynchronously while a spinner shows, but is the opposite of quick.", "weight": "minor", "pages": [853, 854]},
+  {"name": "Pull-down buttons replacing views", "gist": "Lightweight choices tied to the current screen can be a menu from a more button instead of another view controller.", "weight": "minor", "pages": [854]}
+],
+"apis": [
+  {"name": "UIContextMenuConfiguration", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Return it from delegate methods with a previewProvider and an actionProvider.", "pages": [837, 838]},
+  {"name": "UIContextMenuInteractionDelegate", "framework": "UIKit", "kind": "protocol", "weight": "minor", "note": "For custom views, to control the whole presentation; table and collection views do not need it.", "pages": [837]},
+  {"name": "contextMenuConfigurationForItemsAt", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Collection-view-only delegate method for several selected index paths.", "pages": [839]},
+  {"name": "UIMenu", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Menu container; inline for dividers, with preferredElementSize for sizes.", "pages": [838, 852]},
+  {"name": "UIAction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Menu item with title, image, handler and attributes such as .destructive.", "pages": [838, 848]},
+  {"name": ".displayInline", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "UIMenu option that renders children as a separated group, giving a divider.", "pages": [848]},
+  {"name": "UIMenu.ElementSize", "framework": "UIKit", "kind": "enum", "weight": "minor", "note": "Cases small, medium, large (default); pass as preferredElementSize.", "pages": [851]},
+  {"name": "UITargetedPreview", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Returned from delegate methods; build with UIPreviewParameters and a rounded path to clip the preview.", "pages": [850, 851]},
+  {"name": "UIDeferredMenuElement", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Takes a completion handler that supplies menu items after async work.", "pages": [853]},
+  {"name": ".contextMenu", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Attaches menu content; the variant with a preview closure shows a destination.", "pages": [838, 839]},
+  {"name": "Divider", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "Between button groups inside .contextMenu to separate sections.", "pages": [847]}
+],
+"mentions": ["UICollectionView"],
+"rules": [
+  {"rule": "If an item has data that can be edited, copied or otherwise acted on, give it a context menu, on every screen that lists such items.", "kind": "if-then", "pages": [840, 841]},
+  {"rule": "Show a one-time alert that tap and hold reveals more actions, unless the audience is developers who already know.", "kind": "do", "pages": [841]},
+  {"rule": "Use the table and collection view context menu delegate methods instead of UIContextMenuInteractionDelegate where possible.", "kind": "do", "pages": [837]},
+  {"rule": "If an item navigates somewhere, supply a preview provider (UIKit) or preview closure (SwiftUI) so the menu previews the destination.", "kind": "if-then", "pages": [837, 839]},
+  {"rule": "If a menu action pushes or presents a view without a preview provider, delay it about 0.33 s with asyncAfter, since dismissing the menu takes about that long.", "kind": "if-then", "pages": [841, 843]},
+  {"rule": "Offer only high-value, mission-critical actions and avoid long lists of everything possible.", "kind": "do", "pages": [843, 844]},
+  {"rule": "Do not make a menu the only route to an action; mirror its actions elsewhere, such as a toolbar.", "kind": "dont", "pages": [844, 845]},
+  {"rule": "Do not nest submenus deeper than one level; needing more means the menu does too much.", "kind": "dont", "pages": [846]},
+  {"rule": "Sort actions into buckets of similar patterns (data-specific, editing, destructive) and divide the menu along them.", "kind": "do", "pages": [846, 847]},
+  {"rule": "Stay at about three sections or fewer.", "kind": "fact", "pages": [848, 849]},
+  {"rule": "In SwiftUI separate groups with Divider() and mark deletion with role .destructive; in UIKit use inline UIMenu groups and a UIAction with .destructive.", "kind": "do", "pages": [847, 848]},
+  {"rule": "Leave the menu title empty by default, since the presenting element gives context.", "kind": "do", "pages": [849]},
+  {"rule": "If the menu acts on several selected items, or is a submenu, give it a title for orientation.", "kind": "if-then", "pages": [849]},
+  {"rule": "If the app has user-created data, offer add-new actions from a long press or right click on blank space, especially on iPadOS.", "kind": "if-then", "pages": [849, 850]},
+  {"rule": "If the default lifted preview does not fit the view, such as a square preview for a rounded cell, return a UITargetedPreview with UIPreviewParameters.", "kind": "if-then", "pages": [850]},
+  {"rule": "Small menu size shows icons only, at most four items, so use universally understood icons; medium shows icon and title, at most three.", "kind": "fact", "pages": [851]},
+  {"rule": "If a menu needs async or expensive data, use UIDeferredMenuElement, but avoid it when you can because menus should be quick.", "kind": "if-then", "pages": [853, 854]},
+  {"rule": "If choices are lightweight and tied to the current screen, show a pull-down button menu instead of another view controller.", "kind": "if-then", "pages": [854]}
+],
+"code_patterns": [
+  {"shows": "Collection view delegate returning UIContextMenuConfiguration with a destination previewProvider and an actionProvider building a UIMenu.", "framework": "uikit", "pages": [837, 838]},
+  {"shows": "SwiftUI List row with .contextMenu and a preview closure showing the destination view.", "framework": "swiftui", "pages": [838, 839]},
+  {"shows": "Menu actions that present a screen immediately or after a 0.33 s asyncAfter delay.", "framework": "both", "pages": [842, 843]},
+  {"shows": "Favorite, edit and delete groups with dividers: Divider() in SwiftUI, inline UIMenu in UIKit.", "framework": "both", "pages": [847, 848]},
+  {"shows": "UITargetedPreview with UIPreviewParameters and a rounded UIBezierPath for a cell.", "framework": "uikit", "pages": [850, 851]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Context menu", "also": ["long press menu", "Haptic Touch menu", "right-click menu"]},
+  {"term": "Pull-down button", "also": ["pull-down menu", "more button"]}
+],
+"version_sensitive": [
+  {"claim": "UIMenu.ElementSize and preferredElementSize arrived in iOS 16; small holds four items, medium three.", "ios": "iOS 16", "why": "Item caps and sizes may have changed.", "risk": "medium", "pages": [851]},
+  {"claim": "One context menu for several selected items is exclusive to collection view as of iOS 16.", "ios": "iOS 16", "why": "Support may have widened to other controls.", "risk": "medium", "pages": [839]},
+  {"claim": "Appearance of context menus and pull-down menus: blurred backdrop, preview lifted above rows, three-dot buttons.", "ios": null, "why": "iOS 26 Liquid Glass changed system menus and chrome.", "risk": "high", "pages": [832, 835]},
+  {"claim": "The system takes about 0.33 seconds to dismiss a context menu.", "ios": null, "why": "Animation timing may change.", "risk": "low", "pages": [842]}
+]
+}

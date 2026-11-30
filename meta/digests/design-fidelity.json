@@ -1,0 +1,44 @@
+{
+"id": "design-fidelity",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Design fidelity trade-off", "gist": "Choosing between a detailed design file up front and working out visuals in code is a choice of when to pay the time cost.", "weight": "major", "pages": [428, 429]},
+  {"name": "High fidelity design", "gist": "A design file that defines every flow, screen, button, color and copy before coding; costly to make, but it removes guessing and speeds up implementation.", "weight": "major", "pages": [429, 433]},
+  {"name": "Low fidelity design in code", "gist": "Working from a wireframe and deciding visuals while coding, in SwiftUI or UIKit, so design and implementation happen together.", "weight": "major", "pages": [434, 436]},
+  {"name": "Atomic design", "gist": "Building screens from predefined atoms, molecules and organisms (button, row, grouped table) so new screens are assembled, not drawn from scratch.", "weight": "minor", "pages": [432, 433]},
+  {"name": "Golden path designs", "gist": "Mockups that assume perfect data and fitting text; real input varies in length, size, direction and appearance.", "weight": "minor", "pages": [433, 434]},
+  {"name": "Loose design system for code-first design", "gist": "A lightweight reference for colors and similar values kept outside the code, so styles need not be looked up by running the app.", "weight": "minor", "pages": [436]},
+  {"name": "Hybrid fidelity approach", "gist": "Making a half-finished design as a guideline and finding the final look during development; the result may differ from the file.", "weight": "minor", "pages": [437]}
+],
+"apis": [],
+"mentions": ["Sketch", "Figma", "Xcode", "SwiftUI", "UIKit", "storyboard", "Dribbble", "Dynamic Type", "dark mode", "Spend Stack"],
+"rules": [
+  {"rule": "Decide fidelity by when to pay the time cost: upfront in a design file, or later as questions come up in code.", "kind": "do", "pages": [428]},
+  {"rule": "If using a design tool but wanting speed, make a low fidelity version of the wireframe that settles just enough, such as colors and font sizes.", "kind": "if-then", "pages": [428]},
+  {"rule": "Settle flows, button placement and text fit in the design file where possible; decisions there are cheaper than while coding.", "kind": "do", "pages": [430, 431]},
+  {"rule": "Define reusable components in a design system (buttons, button subtypes, colors, font weights) and compose new screens from them.", "kind": "do", "pages": [432, 433]},
+  {"rule": "Budget substantial time for a high fidelity design; if it is done well it should take a while.", "kind": "do", "pages": [433]},
+  {"rule": "Check a high fidelity mockup against real data: Dynamic Type, longer or shorter names, right-to-left text, dark mode and accessibility.", "kind": "test", "pages": [433, 434]},
+  {"rule": "Expect to handle clipped images, stacked layouts and changed interface axes that a polished mockup does not show.", "kind": "fact", "pages": [434]},
+  {"rule": "If a mockup assumes perfect data, account for the gaps yourself or ask the designer to cover them.", "kind": "if-then", "pages": [434]},
+  {"rule": "Do not assume low fidelity is faster overall; every change still needs a simulator or device to evaluate, and it can take longer.", "kind": "dont", "pages": [436]},
+  {"rule": "If a screen is deep in the app and takes several taps to reach with no shortcut, design that flow in a high fidelity file.", "kind": "if-then", "pages": [436]},
+  {"rule": "If designing mostly in code, keep a loose design system somewhere accessible instead of reading code files for values.", "kind": "if-then", "pages": [436]},
+  {"rule": "Treat a half-finished design file as a guideline; the shipped app may differ from it.", "kind": "fact", "pages": [437]},
+  {"rule": "If working in a team, expect high fidelity designs, which are far more common there; solo work leaves the choice free.", "kind": "if-then", "pages": [437]},
+  {"rule": "Consider designing directly in SwiftUI, which can be about as fast as, or faster than, a design tool.", "kind": "do", "pages": [437]},
+  {"rule": "Try the approach that seems least suited to you; lessons from it can improve your design flow.", "kind": "do", "pages": [437]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-scattering", "why": "Previous chapter: wireframe sketch and capturing momentum that this chapter starts from.", "pages": [428]}
+],
+"synonyms": [
+  {"term": "high fidelity design", "also": ["hi-fi", "pixel perfect design", "mockup", "design file"]},
+  {"term": "low fidelity design", "also": ["lo-fi", "design in code", "find it in code", "wireframe"]},
+  {"term": "golden path design", "also": ["happy path mockup", "ideal data design"]},
+  {"term": "atomic design", "also": ["design system components", "atoms molecules organisms"]}
+],
+"version_sensitive": []
+}

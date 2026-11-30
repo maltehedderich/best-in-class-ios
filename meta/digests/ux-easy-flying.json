@@ -1,0 +1,36 @@
+{
+"id": "ux-easy-flying",
+"shape": "overview",
+"frameworks": [],
+"concepts": [
+  {"name": "User experience vs design", "gist": "UX is how an app feels (speed, predictability, confidence); design is how it looks. They are separate topics that need each other.", "weight": "major", "pages": [606, 609]},
+  {"name": "Snappy, low-friction app feel", "gist": "A good UX means the app responds quickly and works without the user having to think about it, so users trust it to do what they expect.", "weight": "major", "pages": [607, 607]},
+  {"name": "Splash screen: UX vs design split", "gist": "Design decides layout, fonts, colors and rotation behavior; UX decides that the screen is fast, informative and never blocks progress on a network request.", "weight": "minor", "pages": [608, 609]},
+  {"name": "UX work is technical", "gist": "Book Three pairs design-minded goals with knowledge of Apple's APIs, so most topics quickly become programming questions.", "weight": "minor", "pages": [609, 610]},
+  {"name": "Scope of Book Three", "gist": "Covers avoiding disruptive errors mid-task, saving data so users can resume, fast entry into the app with minimal starter info, and avoiding blocking downloads.", "weight": "minor", "pages": [610, 610]},
+  {"name": "Chapter format of the book", "gist": "Each chapter presents the scenario and available APIs, the big picture of the API, nice-to-know tips, then three takeaways.", "weight": "minor", "pages": [610, 611]}
+],
+"apis": [],
+"mentions": ["on-demand resources API", "splash screen"],
+"rules": [
+  {"rule": "Judge a screen on how it feels (speed, predictability, user confidence) as well as how it looks; treat UX and design as separate checks that both must pass.", "kind": "do", "pages": [607, 608]},
+  {"rule": "Keep a splash screen snappy and informative without getting in the user's way.", "kind": "do", "pages": [608, 609]},
+  {"rule": "If a screen depends on a network request, handle the request so it does not hold up the user's progress.", "kind": "if-then", "pages": [608, 610]},
+  {"rule": "Defer network requests instead of running them in the launch path.", "kind": "do", "pages": [609, 610]},
+  {"rule": "Do not block the user while downloading a large asset such as a video when a view opens; use the on-demand resources API instead.", "kind": "dont", "pages": [610, 610]},
+  {"rule": "Make sure annoying errors do not appear while the user is in the middle of a task.", "kind": "do", "pages": [610, 610]},
+  {"rule": "Save the user's data so they can pick up where they left off.", "kind": "do", "pages": [610, 610]},
+  {"rule": "Get users into the app quickly, with just enough information to get started.", "kind": "do", "pages": [610, 610]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "ux-on-demand-resources", "why": "On-demand resources API named as the way to avoid blocking downloads when a view opens", "pages": [610, 610]}
+],
+"synonyms": [
+  {"term": "UX", "also": ["user experience"]},
+  {"term": "snappy", "also": ["responsive", "fast", "low latency"]},
+  {"term": "feel", "also": ["app feel", "polish"]},
+  {"term": "on-demand resources", "also": ["ODR"]}
+],
+"version_sensitive": []
+}

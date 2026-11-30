@@ -1,0 +1,42 @@
+{
+"id": "journal-schemes",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "Xcode build schemes", "gist": "A scheme stores per-action settings for targets; each new project and each added target (such as a widget extension) gets one.", "weight": "major", "pages": [1448, 1449]},
+  {"name": "Scheme editor tabs", "gist": "Six tabs, Build, Run, Test, Profile, Analyze and Archive, each controlling one Xcode action.", "weight": "major", "pages": [1449, 1453]},
+  {"name": "Default Instruments template", "gist": "The Profile tab sets the template Instruments opens with, such as Time Profiler.", "weight": "minor", "pages": [1451, 1452]}
+],
+"apis": [
+  {"name": "launch arguments", "framework": "Xcode", "kind": "other", "weight": "minor", "note": "Set under Run; a language argument tests other locales. Environment variables sit beside it.", "pages": [1448, 1451]},
+  {"name": "Find Implicit Dependencies", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Build option, on by default; helps Xcode schedule and speed up builds.", "pages": [1450]},
+  {"name": "main thread checker", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Run diagnostics option, like address sanitizer; disable when finished.", "pages": [1451]}
+],
+"mentions": ["Instruments", "LLDB", "APNS", "XCTest", "Organizer"],
+"rules": [
+  {"rule": "Create a scheme with a language launch argument to test another language instead of changing the device's Settings.", "kind": "do", "pages": [1448]},
+  {"rule": "Keep the parallel build order; the manual dependency order can slow builds and is deprecated.", "kind": "dont", "pages": [1450]},
+  {"rule": "Keep Find Implicit Dependencies enabled.", "kind": "do", "pages": [1450]},
+  {"rule": "Put pre-build and post-build tasks, launch arguments and environment variables in the Run action.", "kind": "do", "pages": [1451]},
+  {"rule": "If testing push notifications, switch the Run build configuration to Release to receive pushes from APNS.", "kind": "if-then", "pages": [1451]},
+  {"rule": "Turn off diagnostics such as the main thread checker and address sanitizer when done; they slow builds and LLDB.", "kind": "do", "pages": [1451]},
+  {"rule": "Manage the test plan and test build configuration in the Test action.", "kind": "fact", "pages": [1451]},
+  {"rule": "Set a default Instruments template (for example Time Profiler) in the Profile action.", "kind": "do", "pages": [1451, 1452]},
+  {"rule": "Analyze has one option, its build configuration; Archive adds the archive name and reveal in Organizer.", "kind": "fact", "pages": [1452, 1453]},
+  {"rule": "If shipping variants such as macOS or a website build, give each its own scheme.", "kind": "if-then", "pages": [1453]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "journal-environment", "why": "Launch arguments and environment variables used in the Run action", "pages": [1448, 1451]}
+],
+"synonyms": [
+  {"term": "scheme", "also": ["build scheme", "Xcode scheme", "scheme editor", "Edit Scheme"]}
+],
+"version_sensitive": [
+  {"claim": "Manual dependency build order is still supported in recent Xcode but deprecated.", "ios": null, "why": "Xcode build setting; may be removed.", "risk": "medium", "pages": [1450]},
+  {"claim": "Scheme editor has six tabs; Product -> Profile and Product -> Analyze use the Profile and Analyze tabs.", "ios": null, "why": "Xcode UI, menu names and paths may differ.", "risk": "medium", "pages": [1449, 1452]},
+  {"claim": "New projects get an XCTest test suite by default, managed by a test plan in the Test action.", "ios": null, "why": "Xcode default test setup may have changed.", "risk": "medium", "pages": [1451]},
+  {"claim": "Release build configuration receives pushes from APNS.", "ios": null, "why": "Push environment rules may have changed.", "risk": "low", "pages": [1451]},
+  {"claim": "Instruments template list includes Time Profiler, Swift Concurrency and SwiftUI.", "ios": null, "why": "Templates change across Xcode versions.", "risk": "low", "pages": [1452]}
+]
+}

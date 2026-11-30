@@ -1,0 +1,58 @@
+{
+"id": "a11y-actions",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Custom accessibility actions", "gist": "Named actions on an element that expose controls and swipe features to VoiceOver, Switch Control and the Actions rotor.", "weight": "major", "pages": [76, 81]},
+  {"name": "System accessibility actions", "gist": "Overrides of the UIAccessibilityAction informal protocol that tell the accessibility engine how an element activates, steps, scrolls or dismisses.", "weight": "major", "pages": [77, 78]},
+  {"name": "Magic Tap", "gist": "A two-finger double tap anywhere that runs the one most important action of the current screen.", "weight": "major", "pages": [78, 87]},
+  {"name": "Closing gaps in flattened and gesture-only UI", "gist": "Flattened cells and gesture-recognizer features need custom or system actions so assistive users keep the lost functions.", "weight": "minor", "pages": [83, 85]},
+  {"name": "Sharing action logic", "gist": "Accessibility overrides return a Bool, so wrap existing void logic instead of copying it.", "weight": "minor", "pages": [85, 87]}
+],
+"apis": [
+  {"name": "UIAccessibilityCustomAction", "framework": "UIKit", "kind": "class", "weight": "major", "note": "One instance per action: a name, a handler returning a Bool, optional image.", "pages": [78, 83]},
+  {"name": "accessibilityCustomActions", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign the array of custom actions to the element that offers them.", "pages": [78, 80]},
+  {"name": "UIAccessibilityAction", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Informal protocol holding the six system action overrides.", "pages": [77, 78]},
+  {"name": "accessibilityActivate", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to activate an element and return success; gives gesture-only controls an assistive trigger.", "pages": [77, 85]},
+  {"name": "accessibilityPerformMagicTap", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Override to run the screen's most critical action; return success.", "pages": [78, 86]},
+  {"name": "accessibilityIncrement", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Override to raise the element's value, for example in a picker.", "pages": [77]},
+  {"name": "accessibilityDecrement", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Override to lower the element's value.", "pages": [77]},
+  {"name": "accessibilityScroll", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Override to scroll in the passed direction; returns a Bool.", "pages": [78]},
+  {"name": "accessibilityPerformEscape", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Override to dismiss the current modal view; returns a Bool.", "pages": [78]},
+  {"name": "accessibilityAction", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Adds a custom action with named: or a system action such as .magicTap; closure returns no Bool.", "pages": [81, 82]}
+],
+"mentions": ["Switch Control", "Voice Control", "SF Symbols", "UITableViewDelegate", "UIPanGestureRecognizer"],
+"rules": [
+  {"rule": "Use custom actions for behavior specific to your controls and flows, and system action overrides for increment, decrement, scroll and similar operations.", "kind": "do", "pages": [78]},
+  {"rule": "Give each UIAccessibilityCustomAction a descriptive name, run the logic in its handler and return whether it succeeded.", "kind": "do", "pages": [80, 81]},
+  {"rule": "If swipe actions come from UITableViewDelegate methods, add nothing; VoiceOver already reports them as available actions.", "kind": "if-then", "pages": [79]},
+  {"rule": "If a function is reachable only through a small control such as a favorite star, add a custom action like Toggle Favorite.", "kind": "if-then", "pages": [79, 81]},
+  {"rule": "In SwiftUI, use accessibilityAction(named:) for custom actions and accessibilityAction(.magicTap) for Magic Tap.", "kind": "do", "pages": [81, 82]},
+  {"rule": "In UIKit, install Magic Tap by overriding accessibilityPerformMagicTap and returning true when handled.", "kind": "do", "pages": [82, 83]},
+  {"rule": "Attach an image, such as a UIImage(systemName:) SF Symbol, to custom actions so Switch Control can show them.", "kind": "do", "pages": [83]},
+  {"rule": "If you flatten a cell's accessibility hierarchy, re-expose the hidden subviews' functions via custom actions, accessibilityActivate or another accessibility API, and audit for lost controls.", "kind": "if-then", "pages": [83, 84]},
+  {"rule": "If a feature works only through a gesture recognizer, such as a pan-driven slider, override accessibilityActivate to run its end result and return true.", "kind": "if-then", "pages": [84, 85]},
+  {"rule": "Prefer accessibilityPerformMagicTap over accessibilityActivate when the action is critical for the whole current context.", "kind": "if-then", "pages": [85, 87]},
+  {"rule": "Call the existing void function from the accessibility override and return true; never copy its logic into the override.", "kind": "dont", "pages": [86, 87]},
+  {"rule": "Reserve Magic Tap for the screen's core action (send message, answer or hang up call, play or pause); it fires from anywhere, so avoid element-specific uses.", "kind": "do", "pages": [87]},
+  {"rule": "Test with VoiceOver: focus the element, listen for Actions Available, then swipe up or down or use the Actions rotor.", "kind": "test", "pages": [79]}
+],
+"code_patterns": [
+  {"shows": "UIKit cell helper builds a custom action named Toggle Favorite and assigns it to accessibilityCustomActions in the cell provider.", "framework": "uikit", "pages": [80]},
+  {"shows": "SwiftUI row with accessibilityLabel plus accessibilityAction(named:) to toggle a favorite.", "framework": "swiftui", "pages": [81]},
+  {"shows": "Magic Tap toggling a color: accessibilityAction(.magicTap) in SwiftUI versus an accessibilityPerformMagicTap override in UIKit.", "framework": "both", "pages": [81, 83]},
+  {"shows": "Custom Delete action with an SF Symbol image from UIImage(systemName:).", "framework": "uikit", "pages": [83]},
+  {"shows": "Magic Tap override reusing a void toggleFavorite and returning true, versus the duplicated-logic anti-pattern.", "framework": "uikit", "pages": [86]}
+],
+"references": [
+  {"to": "a11y-voiceover", "why": "Earlier accessibilityActivate example, flattening hierarchy and the gesture-only Slider View.", "pages": [77, 84]},
+  {"to": "a11y-rotor", "why": "Custom rotor API follows the same pattern as custom actions.", "pages": [80]}
+],
+"synonyms": [
+  {"term": "Magic Tap", "also": ["two-finger double tap"]},
+  {"term": "Custom actions", "also": ["Actions rotor", "Actions Available"]}
+],
+"version_sensitive": [
+  {"claim": "Six system actions exist on the UIAccessibilityAction informal protocol: activate, increment, decrement, scroll, escape, magic tap.", "ios": null, "why": "The book says there are currently six; Apple may have changed this.", "risk": "low", "pages": [77, 78]}
+]
+}

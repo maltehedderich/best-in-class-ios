@@ -1,0 +1,59 @@
+{
+"id": "ux-quick-look",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Quick Look file previewing", "gist": "System framework that previews files the app cannot open itself, avoiding an error on unsupported types.", "weight": "major", "pages": [676, 679]},
+  {"name": "Preview controller data source", "gist": "A data source returns the item count and one QLPreviewItem per index; the UTType picks the viewer.", "weight": "major", "pages": [678, 680]},
+  {"name": "Quick Look in SwiftUI", "gist": "The quickLookPreview modifier takes a URL binding; delegate access needs a representable wrapper.", "weight": "major", "pages": [678, 683]},
+  {"name": "Quick Look image viewer", "gist": "Built-in image viewing with zoom gestures and zoom transition, so a custom viewer is rarely needed.", "weight": "minor", "pages": [677, 683]},
+  {"name": "Presenting Quick Look from interactions", "gist": "Context menu actions and activation interactions open a preview in a prominent window.", "weight": "minor", "pages": [685, 687]}
+],
+"apis": [
+  {"name": "QLPreviewController", "framework": "QuickLook", "kind": "class", "weight": "major", "note": "Set dataSource and delegate, then present or push it like any view controller.", "pages": [678, 681]},
+  {"name": "QLPreviewControllerDataSource", "framework": "QuickLook", "kind": "protocol", "weight": "major", "note": "UIKit data source: item count (numberOfPreviewItems) and item at index.", "pages": [679]},
+  {"name": "QLPreviewItem", "framework": "QuickLook", "kind": "protocol", "weight": "major", "note": "What the controller displays; NSURL conforms, or conform a class to set the title.", "pages": [679, 684]},
+  {"name": "previewItemTitle", "framework": "QuickLook", "kind": "property", "weight": "minor", "note": "Title shown in the preview; set it with previewItemURL on a custom item class.", "pages": [684]},
+  {"name": "QLPreviewControllerDelegate", "framework": "QuickLook", "kind": "protocol", "weight": "minor", "note": "Optional callbacks for presenting, dismissing, in-place editing and the transition view.", "pages": [680]},
+  {"name": "transitionViewFor", "framework": "QuickLook", "kind": "method", "weight": "minor", "note": "Returns the source view (such as a cell's image view) for the zoom transition.", "pages": [680]},
+  {"name": "quickLookPreview", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Takes a URL binding, optionally a URL array to browse.", "pages": [678, 687]},
+  {"name": "QLPreviewSceneActivationConfiguration", "framework": "QuickLook", "kind": "class", "weight": "major", "note": "Built from file URLs and options; returned from scene activation for system-interaction previews.", "pages": [685, 687]},
+  {"name": "initialPreviewIndex", "framework": "QuickLook", "kind": "property", "weight": "minor", "note": "Option choosing which item opens first.", "pages": [685, 687]},
+  {"name": "UIWindowScene.ActivationInteraction", "framework": "UIKit", "kind": "other", "weight": "minor", "note": "Add to any UIView to open Quick Look from an interaction.", "pages": [686, 687]},
+  {"name": "QLPreviewingController", "framework": "QuickLook", "kind": "protocol", "weight": "minor", "note": "Takeaway: adopt it for the app's own file types so Quick Look opens them.", "pages": [688]}
+],
+"mentions": ["UTType", "AVPlayer", "UIViewControllerRepresentable", "UIWindowScene.ActivationAction", "UIInteraction"],
+"rules": [
+  {"rule": "If the app cannot open a file type natively, preview it with Quick Look instead of showing an error alert.", "kind": "if-then", "pages": [676]},
+  {"rule": "Supply preview content as file URLs; Quick Look reads each URL's UTType to choose the viewer.", "kind": "do", "pages": [679]},
+  {"rule": "In UIKit, adopt QLPreviewControllerDataSource with the item count and item-at-index methods.", "kind": "do", "pages": [679]},
+  {"rule": "In SwiftUI, use quickLookPreview with a URL; the modifier handles QLPreviewItem for you.", "kind": "do", "pages": [680]},
+  {"rule": "Return NSURL instances as preview items; NSURL conforms to QLPreviewItem.", "kind": "do", "pages": [679, 684]},
+  {"rule": "Adopt QLPreviewControllerDelegate and return the source view from transitionViewFor for the system zoom transition.", "kind": "do", "pages": [680]},
+  {"rule": "If a SwiftUI view needs the delegate, wrap QLPreviewController in a UIViewControllerRepresentable with the coordinator as dataSource and delegate.", "kind": "if-then", "pages": [681, 682]},
+  {"rule": "Use Quick Look's image viewer instead of building a custom one unless there are specific requirements.", "kind": "do", "pages": [683]},
+  {"rule": "If previews need views on top or video playback controls, use dedicated frameworks such as AVPlayer, not Quick Look.", "kind": "if-then", "pages": [683, 684]},
+  {"rule": "If a readable title is needed, use an NSObject subclass conforming to QLPreviewItem with previewItemURL and previewItemTitle; the default title is the URL.", "kind": "if-then", "pages": [684]},
+  {"rule": "To open Quick Look from a context menu, return QLPreviewSceneActivationConfiguration from a UIWindowScene.ActivationAction.", "kind": "do", "pages": [685]},
+  {"rule": "To support it from any UIView, add a UIWindowScene.ActivationInteraction with addInteraction.", "kind": "do", "pages": [686, 687]},
+  {"rule": "Set initialPreviewIndex in the options to choose the first item shown.", "kind": "do", "pages": [685, 687]},
+  {"rule": "With quickLookPreview and a URL array, the selected URL must be in the array.", "kind": "fact", "pages": [687]}
+],
+"code_patterns": [
+  {"shows": "Present or push a QLPreviewController; SwiftUI quickLookPreview on a button with URL state.", "framework": "both", "pages": [678]},
+  {"shows": "UIKit data source returning item count and a URL per index, plus delegate returning a cell's image view for the zoom transition.", "framework": "uikit", "pages": [679, 680]},
+  {"shows": "UIViewControllerRepresentable wrapper with coordinator as data source and delegate, presented in a sheet.", "framework": "swiftui", "pages": [681, 683]},
+  {"shows": "Custom QLPreviewItem class carrying URL and title.", "framework": "uikit", "pages": [684]},
+  {"shows": "Context menu action and activation interaction returning a scene activation configuration with initialPreviewIndex; SwiftUI quickLookPreview with a URL list.", "framework": "both", "pages": [685, 687]}
+],
+"references": [],
+"synonyms": [
+  {"term": "Quick Look", "also": ["QuickLook", "file preview"]},
+  {"term": "QLPreviewController", "also": ["preview controller"]}
+],
+"version_sensitive": [
+  {"claim": "The Quick Look framework was introduced with iOS 4.", "ios": "iOS 4", "why": "Historical claim; the API may have changed since.", "risk": "low", "pages": [675]},
+  {"claim": "The viewer bar shows Done, the file name as title, a markup button and a share button.", "ios": null, "why": "Bars and chrome were redesigned in iOS 26.", "risk": "high", "pages": [677, 686]},
+  {"claim": "Scene activation shows the preview in a prominent window on iPad.", "ios": null, "why": "iPad window presentation may have changed.", "risk": "medium", "pages": [685, 686]}
+]
+}

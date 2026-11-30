@@ -1,0 +1,64 @@
+{
+"id": "ux-pointer",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "iPadOS pointer design", "gist": "A fingertip-sized circle that morphs into the hovered element's shape; it extends touch rather than imitating a Mac arrow.", "weight": "major", "pages": [897, 899]},
+  {"name": "Pointer effects", "gist": "Stock highlight, lift and hover effects plus automatic, each suited to a size and background of element.", "weight": "major", "pages": [902, 904]},
+  {"name": "Pointer shapes and accessories", "gist": "Built-in or Bezier-path shapes and adornments signal what a control will do.", "weight": "major", "pages": [899, 907]},
+  {"name": "Auditing pointer support", "gist": "Stock controls mostly behave correctly; check padding, widths and custom controls by using the app with a pointer.", "weight": "major", "pages": [900, 902]},
+  {"name": "Pointer effects in UIKit", "gist": "Add a UIPointerInteraction with a delegate to a view, or opt a UIButton in via pointerStyleProvider.", "weight": "major", "pages": [904, 905]},
+  {"name": "Multi band selection", "gist": "Drag-to-select many items: free in non-list collection views with bulk selection, else UIBandSelectionInteraction.", "weight": "minor", "pages": [908, 909]},
+  {"name": "Revealing elements on pointer movement", "gist": "Show or hide elements as the pointer enters or leaves a region, animating with the pointer.", "weight": "minor", "pages": [909, 910]},
+  {"name": "Testing the pointer in Simulator", "gist": "Simulator turns the Mac trackpad or mouse into the iPad pointer.", "weight": "minor", "pages": [911, 912]}
+],
+"apis": [
+  {"name": "UIPointerInteraction", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with a delegate; add to a view with addInteraction.", "pages": [904, 905]},
+  {"name": "UIPointerStyle", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Pairs an effect with a shape; return it from the delegate's styleFor method.", "pages": [904, 906]},
+  {"name": "UIPointerEffect", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Stock effects; lift is built from a UITargetedPreview of the view.", "pages": [904, 905]},
+  {"name": "UIPointerShape", "framework": "UIKit", "kind": "enum", "weight": "major", "note": "Cases path, roundedRect, verticalBeam, horizontalBeam define a custom pointer shape.", "pages": [906]},
+  {"name": "isPointerInteractionEnabled", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set true on a UIButton to opt in; prose calls it allowsPointerInteraction.", "pages": [905]},
+  {"name": "pointerStyleProvider", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "UIButton closure returning the UIPointerStyle; can reuse the proposed preview and shape.", "pages": [905]},
+  {"name": "willEnter", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "With willExit: delegate methods on pointer entry and exit; add animations to their animator.", "pages": [909, 910]},
+  {"name": "shouldBeginMultipleSelectionInteractionAt", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Return true in the collection view delegate to enable band selection.", "pages": [908, 909]},
+  {"name": "UIBandSelectionInteraction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Add to a custom view; handle began, selecting and ended states.", "pages": [909]},
+  {"name": "hoverEffect", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Apply .highlight or .lift; no hover variant.", "pages": [907]},
+  {"name": "onHover", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Track hover state to build a hover effect or reveal views.", "pages": [907, 910]}
+],
+"mentions": ["UIPointerRegion", "UITargetedPreview", "UIBezierPath", "willExit"],
+"rules": [
+  {"rule": "Audit with a pointer; stock controls (bar button items, segmented controls, menus) mostly work, but verify their padding and look.", "kind": "test", "pages": [900, 901]},
+  {"rule": "If a button-like text control spans the full container width, set a narrower pointer width so the effect hugs the text.", "kind": "if-then", "pages": [900, 901]},
+  {"rule": "Check that scroll views take trackpad two-finger pinch and table view rows take two-finger swipes, especially after heavy customization.", "kind": "test", "pages": [901, 902]},
+  {"rule": "Use highlight for small transparent elements (tab bar items), lift for small opaque ones (Dock icons), hover for larger ones.", "kind": "if-then", "pages": [903, 904]},
+  {"rule": "Add a UIPointerInteraction to plain views; they have none by default.", "kind": "fact", "pages": [904]},
+  {"rule": "Opt each UIButton in with isPointerInteractionEnabled and a pointerStyleProvider; buttons have no pointer effect by default.", "kind": "do", "pages": [905]},
+  {"rule": "For a text-cursor look, return a verticalBeam shape with a vertical constrained axis; for other shapes pass a UIBezierPath through UIPointerShape.path.", "kind": "do", "pages": [906, 907]},
+  {"rule": "In SwiftUI use hoverEffect(.highlight) or (.lift); for hover, animate a background change inside onHover.", "kind": "do", "pages": [907, 908]},
+  {"rule": "In a non-list collection view with bulk selection, return true from shouldBeginMultipleSelectionInteractionAt for drag-to-select; for custom grids add a UIBandSelectionInteraction.", "kind": "if-then", "pages": [908, 909]},
+  {"rule": "To reveal or hide elements on hover in UIKit, animate inside the animator passed to willEnter and willExit; in SwiftUI use onHover.", "kind": "do", "pages": [909, 910]},
+  {"rule": "Do not add hover effects to every table row or button; their large tap targets already suffice.", "kind": "dont", "pages": [911]},
+  {"rule": "Test in Simulator with the circle icon in the window toolbar; press Escape to leave pointer mode.", "kind": "test", "pages": [911, 912]},
+  {"rule": "The pointer is about 19 points wide, close to a fingertip; size padding and hit areas accordingly.", "kind": "fact", "pages": [899]}
+],
+"code_patterns": [
+  {"shows": "UIPointerInteraction added to a UIView; delegate returns a lift UIPointerStyle from a UITargetedPreview.", "framework": "uikit", "pages": [904, 905]},
+  {"shows": "UIButton opt-in with isPointerInteractionEnabled and a pointerStyleProvider returning a lift style.", "framework": "uikit", "pages": [905]},
+  {"shows": "SwiftUI hoverEffect(.highlight) and (.lift), plus an onHover animated hover background.", "framework": "swiftui", "pages": [907, 908]},
+  {"shows": "Band selection: collection view delegate returning true, and UIBandSelectionInteraction with a state switch.", "framework": "uikit", "pages": [908, 909]},
+  {"shows": "verticalBeam style and crosshair UIBezierPath shape; willEnter and willExit animator reveal.", "framework": "uikit", "pages": [906, 910]}
+],
+"references": [],
+"synonyms": [
+  {"term": "pointer", "also": ["cursor", "mouse pointer", "trackpad"]},
+  {"term": "pointer effect", "also": ["hover effect", "content effect"]}
+],
+"version_sensitive": [
+  {"claim": "Bar button items, segmented controls and menu controllers get pointer effects automatically; tab bar items and Dock icons are the highlight and lift examples.", "ios": null, "why": "iOS 26 Liquid Glass redesigned bars and controls; pointer behavior may differ.", "risk": "high", "pages": [901, 904]},
+  {"claim": "Band selection arrived in iOS 15, expanded in iOS 16; non-list collection views with bulk selection get it free.", "ios": "iOS 16", "why": "Tied to older iOS versions; list support may have changed.", "risk": "medium", "pages": [908]},
+  {"claim": "SwiftUI hoverEffect offers only highlight and lift; UIBandSelectionInteraction has no SwiftUI equivalent.", "ios": null, "why": "New SwiftUI hover and selection APIs may exist.", "risk": "medium", "pages": [907, 909]},
+  {"claim": "The pointer is about 19 points wide; highlight uses parallax and scale on click, lift scales up with a shadow.", "ios": null, "why": "Size and visuals are system-controlled and may have changed.", "risk": "medium", "pages": [899, 903]},
+  {"claim": "Simulator toolbar circle icon enables the pointer and Escape exits; screenshot shows iPad Pro 11-inch, iOS 16.1.", "ios": null, "why": "Simulator toolbar layout changes between Xcode versions.", "risk": "medium", "pages": [911, 912]},
+  {"claim": "Safari's address bar is cited as revealing itself on pointer hover.", "ios": null, "why": "Safari chrome may have changed in iOS 26.", "risk": "medium", "pages": [909]}
+]
+}

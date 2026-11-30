@@ -1,0 +1,27 @@
+{
+"id": "a11y-epilogue",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Accessibility is never done", "gist": "Accessibility is an ongoing practice with no completion point, so work on it continuously instead of aiming for a finish line.", "weight": "major", "pages": [385, 386]},
+  {"name": "Accessibility as empathy for users", "gist": "Accessibility programming serves people with disabilities (blind, limited hands, unable to speak) who cannot use apps lacking support.", "weight": "minor", "pages": [385, 386]},
+  {"name": "Deferring accessibility", "gist": "Promises to fix accessibility in a later sprint or release tend to turn into abandonment.", "weight": "minor", "pages": [385]}
+],
+"apis": [],
+"mentions": ["accessibility inspector", "accessibility APIs", "audit"],
+"rules": [
+  {"rule": "Do not postpone accessibility to a later sprint or release; ship it with the feature.", "kind": "dont", "pages": [385]},
+  {"rule": "Do not treat a clean accessibility inspector report or a passed audit as proof that accessibility is finished.", "kind": "dont", "pages": [386]},
+  {"rule": "Invest in accessibility testing as a standing part of the job, not a one-off pass.", "kind": "do", "pages": [386]},
+  {"rule": "Ask people with real disabilities for feedback on how to improve the app.", "kind": "do", "pages": [386]},
+  {"rule": "Improve accessibility a little each day rather than waiting for a dedicated project.", "kind": "do", "pages": [386]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "a11y-mindset", "why": "Opening of the book, which argues big apps often handle accessibility APIs poorly.", "pages": [385]}
+],
+"synonyms": [
+  {"term": "accessibility inspector", "also": ["Accessibility Inspector", "a11y audit"]}
+],
+"version_sensitive": []
+}

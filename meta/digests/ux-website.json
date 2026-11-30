@@ -1,0 +1,56 @@
+{
+"id": "ux-website",
+"shape": "feature-guide",
+"frameworks": [],
+"concepts": [
+  {"name": "Website voice matching the app", "gist": "The site's tone, color and interaction style should match the app's voice.", "weight": "major", "pages": [1000, 1002]},
+  {"name": "Press kit", "gist": "A factual page that gives journalists context and unedited media assets.", "weight": "major", "pages": [1002, 1004]},
+  {"name": "App site association file", "gist": "A JSON file on the web server that ties the site to the app, via Associated Domains, so site links open in the app.", "weight": "major", "pages": [1004, 1006]},
+  {"name": "Open Graph tags", "gist": "Meta tags in the page head that shape rich link previews.", "weight": "major", "pages": [1006, 1008]},
+  {"name": "Apple marketing tools", "gist": "Apple's free web tools for QR codes and app icon assets.", "weight": "minor", "pages": [1008]},
+  {"name": "Smart Banner", "gist": "One meta tag shows a banner on the site that links to the App Store listing.", "weight": "minor", "pages": [1009]}
+],
+"apis": [
+  {"name": "applinks", "framework": "Associated Domains", "kind": "other", "weight": "major", "note": "Key of the site association JSON that routes site links into the app.", "pages": [1004, 1005]},
+  {"name": "details", "framework": "Associated Domains", "kind": "other", "weight": "major", "note": "One dictionary per app: appID (team ID, period, bundle ID) and paths (can exclude paths); order matters.", "pages": [1005]},
+  {"name": "webcredentials", "framework": "Associated Domains", "kind": "other", "weight": "minor", "note": "Key with an apps array that enables shared credentials such as password autofill.", "pages": [1006]},
+  {"name": "og:title", "framework": "Open Graph", "kind": "other", "weight": "major", "note": "Link preview title; must be literal in the HTML source.", "pages": [1007]},
+  {"name": "og:image", "framework": "Open Graph", "kind": "other", "weight": "major", "note": "Preview image; replaces the icon, but supply both.", "pages": [1007]},
+  {"name": "og:video", "framework": "Open Graph", "kind": "other", "weight": "minor", "note": "Preview video: a natively playable file, else a YouTube URL.", "pages": [1007]},
+  {"name": "apple-itunes-app", "framework": "Safari", "kind": "other", "weight": "major", "note": "Meta tag name for the Smart Banner; content is app-id=<your app's ID>.", "pages": [1009]}
+],
+"mentions": ["og:url", "og:description", "og:locale", "og:audio", "og:site_name", "favicon", "Handoff", "App Clips", "universal links"],
+"rules": [
+  {"rule": "Match the website's tone, colors and playfulness to the app's voice, so expectations match the experience.", "kind": "do", "pages": [1000, 1001]},
+  {"rule": "If you are an indie developer, publish a press kit; if you are a larger company, give journalists an easy route to comms or PR.", "kind": "if-then", "pages": [1002]},
+  {"rule": "Keep the press kit factual: description, audience, problem solved, novel features, media files, trailers, price, release date, availability, brief about.", "kind": "do", "pages": [1003]},
+  {"rule": "Offer plain, unedited screenshots for each supported platform; a framed hero image is optional.", "kind": "do", "pages": [1003]},
+  {"rule": "If the app has a web counterpart, host the association JSON so site links and QR codes open the app, not the website.", "kind": "if-then", "pages": [1004, 1005]},
+  {"rule": "Enable Associated Domains under Signing & Capabilities; the signed entitlement tells iOS which sites the app is tied to.", "kind": "do", "pages": [1005, 1006]},
+  {"rule": "Add webcredentials with the app ID to get password autofill and shared credentials with the site.", "kind": "do", "pages": [1006]},
+  {"rule": "Write Open Graph tags literally into the HTML head; link preview generation may not run JavaScript, so never create them dynamically.", "kind": "dont", "pages": [1007]},
+  {"rule": "Provide both an icon and og:image (Messages sometimes shows only the icon); for og:video use a natively playable file or a YouTube URL.", "kind": "do", "pages": [1007]},
+  {"rule": "Add the apple-itunes-app meta tag with the app's ID to show a banner linking to the App Store listing.", "kind": "do", "pages": [1009]},
+  {"rule": "Use Apple's marketing tools site for QR codes and app icon assets.", "kind": "do", "pages": [1008]}
+],
+"code_patterns": [
+  {"shows": "Association JSON: applinks.details with appID and paths, then a variant with path patterns and webcredentials.", "framework": "other", "pages": [1004, 1006]},
+  {"shows": "Head tags for og:title, a link rel icon, og:image and og:video; and the Smart Banner meta tag.", "framework": "other", "pages": [1007, 1009]}
+],
+"references": [
+  {"to": "design-voice", "why": "App voice that the website should match", "pages": [1000]},
+  {"to": "ux-handoff", "why": "Handoff from the app to the website", "pages": [1005]}
+],
+"synonyms": [
+  {"term": "App site association file", "also": ["AASA", "apple-app-site-association"]},
+  {"term": "Associated domains", "also": ["deep links", "web credentials"]},
+  {"term": "Open Graph tags", "also": ["og tags", "rich link preview"]}
+],
+"version_sensitive": [
+  {"claim": "Site association JSON uses applinks with a details array of appID and paths entries, plus webcredentials.", "ios": null, "why": "Apple may have revised the file format or path matching.", "risk": "medium", "pages": [1004, 1006]},
+  {"claim": "Associated Domains is enabled under Signing & Capabilities in Xcode.", "ios": null, "why": "Xcode pane and menu names change between releases.", "risk": "low", "pages": [1005, 1006]},
+  {"claim": "Messages may prefer the icon over og:image on poor networks; YouTube is the only video network accepted for og:video.", "ios": null, "why": "Apple controls link preview behavior and can change it.", "risk": "medium", "pages": [1007]},
+  {"claim": "Apple's marketing tools live at tools.applemediaservices.com and offer QR codes and icon assets.", "ios": null, "why": "The URL and feature set may have changed.", "risk": "medium", "pages": [1008]},
+  {"claim": "The Smart Banner is a toaster banner at the top of the page in Safari on iPhone, with a GET or View button.", "ios": null, "why": "Safari's chrome and banner look may have changed in iOS 26.", "risk": "medium", "pages": [1009]}
+]
+}

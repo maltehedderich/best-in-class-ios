@@ -1,0 +1,37 @@
+{
+"id": "intro-how-to-use",
+"shape": "overview",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Book series structure", "gist": "Five parts: accessibility, design, user experience, iOS technologies and frameworks, and general tips (the journal).", "weight": "major", "pages": [8, 10]},
+  {"name": "Non-linear reading", "gist": "The books are meant to be browsed by task or API of interest; any single book or chapter stands alone.", "weight": "major", "pages": [8, 14]},
+  {"name": "Standard chapter layout", "gist": "Short intro, a 'How it Works' refresher, then a bullet breakdown of APIs, properties and techniques; design chapters are long-form.", "weight": "major", "pages": [12]},
+  {"name": "SwiftUI and UIKit coverage", "gist": "Both frameworks appear throughout; SwiftUI is newer and lacks features that UIKit provides.", "weight": "major", "pages": [11]},
+  {"name": "Cross-cutting topics", "gist": "A topic can sit in a related section (Dynamic Type touches text controls and accessibility), so search neighbouring sections.", "weight": "minor", "pages": [11, 12]},
+  {"name": "Best-in-class app ingredients", "gist": "Accessibility, design, UX, APIs and debugging skills all contribute to a great app.", "weight": "minor", "pages": [9, 10]},
+  {"name": "Assumed reader background", "gist": "Programming knowledge only; the book teaches how to use Apple APIs well, not how to program.", "weight": "minor", "pages": [13]}
+],
+"apis": [
+  {"name": "UILabel", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Example of a text control affected by Dynamic Type.", "pages": [11]},
+  {"name": "Text", "framework": "SwiftUI", "kind": "view", "weight": "minor", "note": "SwiftUI counterpart used as the text-control example for Dynamic Type.", "pages": [11]}
+],
+"mentions": ["AppKit", "Dynamic Type", "Swift", "human interface guidelines"],
+"rules": [
+  {"rule": "Look up a topic by the task or API at hand instead of reading the series in order.", "kind": "do", "pages": [8]},
+  {"rule": "If a topic is not in the section where you expect it, check related sections, since cross-cutting topics are filed in one place only.", "kind": "if-then", "pages": [11, 12]},
+  {"rule": "Expect examples in both SwiftUI and UIKit and be ready to drop to UIKit where SwiftUI cannot do the job.", "kind": "do", "pages": [11]},
+  {"rule": "Use the 'How it Works' part of a chapter as a refresher and the Tips list for advanced usage of the API.", "kind": "do", "pages": [12]},
+  {"rule": "Weigh accessibility, design and UX alongside API choice when building an app.", "kind": "do", "pages": [9, 10]},
+  {"rule": "Nearly 40% of the series is design and user experience content.", "kind": "fact", "pages": [13]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "General Tips", "also": ["tips journal", "The Journal", "Toolbelt Know-How"]},
+  {"term": "User Experience", "also": ["UX", "U.X."]},
+  {"term": "iOS Technologies and Frameworks", "also": ["APIs & Tech"]}
+],
+"version_sensitive": [
+  {"claim": "SwiftUI is described as young and lacking in areas, with UIKit needed for things SwiftUI cannot do.", "ios": null, "why": "SwiftUI gains features every release; the gap may have narrowed.", "risk": "medium", "pages": [11]}
+]
+}

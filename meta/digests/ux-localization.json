@@ -1,0 +1,78 @@
+{
+"id": "ux-localization",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Internationalization vs localization", "gist": "Designing for a global audience versus translating the UI, its highest-impact part.", "weight": "minor", "pages": [774, 776]},
+  {"name": "Right-to-left text alignment", "gist": "Alignment must follow the language direction, not be fixed to left.", "weight": "major", "pages": [777, 788]},
+  {"name": "Text length and truncation", "gist": "String length varies widely by language; let text grow instead of cutting it off.", "weight": "major", "pages": [775, 788]},
+  {"name": "Cultural color meaning", "gist": "Colors mean different things by territory; check each use and pick semantic colors by locale.", "weight": "major", "pages": [775, 790]},
+  {"name": "Copy tone and iconography", "gist": "Slang, slogans and spelling need localizing; icons can need changes for other scripts.", "weight": "minor", "pages": [778, 779]},
+  {"name": "Testing territories in Xcode", "gist": "Test early with layout-direction previews, launch arguments and region-specific schemes.", "weight": "major", "pages": [779, 783]},
+  {"name": "Locale-aware measurements", "gist": "Format and convert units with Measurement so values and unit names match the locale.", "weight": "major", "pages": [784, 787]},
+  {"name": "Per-language speech", "gist": "Tag text so Siri speaks it in its own language whatever the device localization.", "weight": "major", "pages": [787]},
+  {"name": "Incremental localization", "gist": "In a mature app, localize one consolidated area first, then scale the approach.", "weight": "major", "pages": [790]}
+],
+"apis": [
+  {"name": "Measurement", "framework": "Foundation", "kind": "struct", "weight": "major", "note": "Value plus unit; format it instead of interpolating a hardcoded unit name.", "pages": [784, 786]},
+  {"name": "MeasurementFormatter", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Follows the device locale by default; set locale only to force one.", "pages": [784, 786]},
+  {"name": "converted(to:)", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "Converts a Measurement to another unit when only the number is needed.", "pages": [786]},
+  {"name": "NumberFormatter", "framework": "Foundation", "kind": "class", "weight": "minor", "note": "Set as a MeasurementFormatter's numberFormatter to control digits.", "pages": [786]},
+  {"name": "Locale", "framework": "Foundation", "kind": "struct", "weight": "minor", "note": "Locale(identifier:) forces a locale; Locale.current is the one to branch on.", "pages": [785, 790]},
+  {"name": "layoutDirection", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Environment value: inject in previews for LTR and RTL; read to flip directional UI.", "pages": [779, 780]},
+  {"name": "textAlignment", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Use .natural: it maps to .left for LTR and .right for RTL.", "pages": [777, 788]},
+  {"name": "readableContentGuide", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Constrain a label's widthAnchor to it for a comfortable reading width.", "pages": [788, 789]},
+  {"name": "accessibilitySpeechLanguage", "framework": "UIKit", "kind": "constant", "weight": "major", "note": "Attributed-string key set to a code such as fr-FR so speech uses that language.", "pages": [787]},
+  {"name": "-AppleLocale", "framework": "Xcode", "kind": "flag", "weight": "major", "note": "Launch argument that runs the app in another locale; pass the language code.", "pages": [781]},
+  {"name": "-AppleLanguages", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Launch argument that forces only the language.", "pages": [781, 782]},
+  {"name": "-NSForceRightToLeftWritingDirection", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Launch argument that forces right-to-left text.", "pages": [782]},
+  {"name": "-NSShowNonLocalizedStrings", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Launch argument that exposes strings not yet localized.", "pages": [782]},
+  {"name": "-NSDoubleLocalizedString", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Launch argument that doubles each localized string to simulate long text.", "pages": [782]},
+  {"name": "Application Region", "framework": "Xcode", "kind": "other", "weight": "major", "note": "Scheme Run > Options setting; use it in a dedicated scheme per tested region.", "pages": [783]}
+],
+"mentions": ["NSAttributedString", "UIColor", "trait collection", "ViewThatFits", "Dynamic Type", "SF Symbols", "Siri"],
+"rules": [
+  {"rule": "Avoid US-centric assumptions about color meaning, units and string length.", "kind": "dont", "pages": [774, 775]},
+  {"rule": "Cover alignment, length, color, tone, units and icons, not only translation.", "kind": "do", "pages": [776]},
+  {"rule": "Set UIKit textAlignment to .natural, never a fixed .left.", "kind": "do", "pages": [777, 788]},
+  {"rule": "SwiftUI aligns text for the language direction automatically.", "kind": "fact", "pages": [787]},
+  {"rule": "Check each color's meaning in every supported territory.", "kind": "do", "pages": [778]},
+  {"rule": "Localize slang, slogans and spelling (color vs colour) with the copy.", "kind": "do", "pages": [778]},
+  {"rule": "Use alignment APIs and SF Symbols so icons adapt across scripts; review icons whose meaning depends on context.", "kind": "do", "pages": [778, 779]},
+  {"rule": "Preview .leftToRight and .rightToLeft with .environment(\\.layoutDirection, ...) and read @Environment(\\.layoutDirection) to flip directional symbols.", "kind": "test", "pages": [779, 780]},
+  {"rule": "Pass -AppleLocale with a language code, not a language name, as a launch argument to test a territory.", "kind": "test", "pages": [781]},
+  {"rule": "Use -AppleLanguages (language only), -NSForceRightToLeftWritingDirection (RTL), -NSShowNonLocalizedStrings (missing translations) and -NSDoubleLocalizedString (long text).", "kind": "test", "pages": [781, 782]},
+  {"rule": "If one region is tested often, make a dedicated scheme and set Application Region under Run > Options.", "kind": "if-then", "pages": [783]},
+  {"rule": "Format distances and units with Measurement and MeasurementFormatter, never a number plus a hardcoded unit name.", "kind": "do", "pages": [784, 785]},
+  {"rule": "Formatters follow the device locale by default; set locale only to force one.", "kind": "fact", "pages": [785]},
+  {"rule": "Use converted(to:) for the bare number and a NumberFormatter to control digits.", "kind": "do", "pages": [786]},
+  {"rule": "Tag foreign-language text with accessibilitySpeechLanguage so speech uses that language.", "kind": "do", "pages": [787]},
+  {"rule": "Let text grow instead of truncating: scroll views, Auto Layout, trait collection, ViewThatFits or HStack-to-VStack.", "kind": "do", "pages": [788]},
+  {"rule": "Constrain long UIKit text to readableContentGuide; in SwiftUI use about 70% of the container width.", "kind": "do", "pages": [788, 789]},
+  {"rule": "Express territory-dependent colors as locale-branching semantic computed properties.", "kind": "do", "pages": [789, 790]},
+  {"rule": "Localize piecemeal: one self-contained area first, then scale the approach.", "kind": "do", "pages": [790]}
+],
+"code_patterns": [
+  {"shows": "SwiftUI view that reads layoutDirection to pick a backward or forward symbol, previewed in both directions.", "framework": "swiftui", "pages": [779, 780]},
+  {"shows": "Measurement in miles formatted by MeasurementFormatter, locale override, converted(to:), NumberFormatter.", "framework": "other", "pages": [784, 787]},
+  {"shows": "UILabel with natural alignment sized to readableContentGuide width.", "framework": "uikit", "pages": [787, 789]},
+  {"shows": "UIColor extension returning red for zh_CN and green otherwise as a success color.", "framework": "uikit", "pages": [790]}
+],
+"references": [
+  {"to": "a11y-dynamic-type", "why": "Dynamic Type growth is why text must not truncate", "pages": [788]}
+],
+"synonyms": [
+  {"term": "Internationalization", "also": ["i18n", "localization", "l10n", "territories"]},
+  {"term": "Right-to-left", "also": ["RTL", "Arabic layout", "layout direction"]},
+  {"term": "Measurement", "also": ["units", "unit conversion", "metric vs imperial"]}
+],
+"version_sensitive": [
+  {"claim": "The App Store is available in over 175 countries and supports 40 languages.", "ios": null, "why": "Apple may have changed these counts.", "risk": "medium", "pages": [775]},
+  {"claim": "Locale testing uses the scheme editor: Arguments Passed On Launch and Run > Options > Application Region (screenshot says App Region).", "ios": null, "why": "Xcode option names change.", "risk": "medium", "pages": [781, 783]},
+  {"claim": "Launch arguments -AppleLocale, -AppleLanguages, -NSForceRightToLeftWritingDirection, -NSShowNonLocalizedStrings, -NSDoubleLocalizedString work as testing aids.", "ios": null, "why": "Verify they still behave as described.", "risk": "low", "pages": [781, 782]},
+  {"claim": "Changing region in the simulator's Settings app requires a reboot.", "ios": null, "why": "Simulator behavior may have changed.", "risk": "low", "pages": [783]},
+  {"claim": "accessibilitySpeechLanguage guarantees that Siri speaks a phrase in the right language.", "ios": null, "why": "Book attributes speech to Siri; Siri behavior may have changed.", "risk": "medium", "pages": [787]},
+  {"claim": "SwiftUI has no readable content guide equivalent; use about 70% of container width.", "ios": null, "why": "SwiftUI may have gained such an API.", "risk": "medium", "pages": [789]},
+  {"claim": "Previews use PreviewProvider with a Group of views.", "ios": null, "why": "Newer preview syntax may replace it.", "risk": "low", "pages": [780]}
+]
+}

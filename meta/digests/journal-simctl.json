@@ -1,0 +1,39 @@
+{
+"id": "journal-simctl",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "simctl", "gist": "Command-line tool, run via xcrun, that controls Simulator devices from Terminal.", "weight": "major", "pages": [1435, 1436]},
+  {"name": "Simulator video and screenshots", "gist": "Record the display to a video file or save a screenshot.", "weight": "major", "pages": [1436, 1437]},
+  {"name": "Device selection", "gist": "Target a simulator by UDID or with booted.", "weight": "major", "pages": [1437, 1438]},
+  {"name": "Deep link testing", "gist": "Open a web or custom scheme URL on the booted device.", "weight": "major", "pages": [1439]}
+],
+"apis": [
+  {"name": "simctl", "framework": "simctl", "kind": "tool", "weight": "major", "note": "Run as xcrun simctl <subcommand> <device>", "pages": [1435, 1436]},
+  {"name": "simctl io", "framework": "simctl", "kind": "tool", "weight": "major", "note": "recordVideo and screenshot capture the display", "pages": [1436, 1437]},
+  {"name": "simctl diagnose", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Writes a detailed session log", "pages": [1438]},
+  {"name": "simctl openurl", "framework": "simctl", "kind": "tool", "weight": "major", "note": "Opens a URL or scheme such as sms:", "pages": [1439]},
+  {"name": "booted", "framework": "simctl", "kind": "keyword", "weight": "major", "note": "Device argument for a running device", "pages": [1437, 1438]},
+  {"name": "simctl addmedia", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Adds photos or videos to the booted device.", "pages": [1439]},
+  {"name": "simctl getenv", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Prints an environment variable of the device.", "pages": [1439]},
+  {"name": "simctl icloudsync", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Forces an iCloud sync on the device.", "pages": [1440]},
+  {"name": "simctl erase", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Resets the device's content and settings.", "pages": [1440]},
+  {"name": "simctl install", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Installs an app from a path onto the device.", "pages": [1440]},
+  {"name": "simctl launch", "framework": "simctl", "kind": "tool", "weight": "minor", "note": "Launches an installed app by bundle ID.", "pages": [1440]}
+],
+"mentions": [],
+"rules": [
+  {"rule": "Prefix simulator commands with xcrun, as in xcrun simctl list.", "kind": "do", "pages": [1435, 1436]},
+  {"rule": "Check the active Xcode with xcode-select --print-path; a beta may show Xcode-Beta in the path.", "kind": "test", "pages": [1436]},
+  {"rule": "Record video with xcrun simctl io booted recordVideo <file>.<ext> (.mov, .h264, .mp4 or .fmp4); stop with CTRL+C.", "kind": "do", "pages": [1436, 1437]},
+  {"rule": "Take a screenshot with xcrun simctl io booted screenshot <file> (.png, .tiff, .bmp, .gif, .jpeg); CMD+S in the simulator saves .png.", "kind": "do", "pages": [1437]},
+  {"rule": "If several devices run, pass a UDID from simctl list instead of booted, which picks one of them.", "kind": "if-then", "pages": [1437, 1438]},
+  {"rule": "Run xcrun simctl diagnose for a detailed session log; keep the output local, it holds personal data.", "kind": "do", "pages": [1438, 1439]},
+  {"rule": "Test deep links with xcrun simctl openurl booted <url>; web URLs open Safari, custom schemes open their app, parameters work.", "kind": "do", "pages": [1439]},
+  {"rule": "Use simctl erase to reset a device, install (path) and launch (bundle ID) for apps, addmedia for files, getenv for variables, icloudsync to force a sync.", "kind": "do", "pages": [1439, 1440]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [],
+"version_sensitive": []
+}

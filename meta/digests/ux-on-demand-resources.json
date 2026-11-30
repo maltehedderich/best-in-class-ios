@@ -1,0 +1,61 @@
+{
+"id": "ux-on-demand-resources",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "On-demand resources (ODR)", "gist": "Tag non-code assets so they download after install, keeping the app download small; they are transient and can be purged.", "weight": "major", "pages": [641, 643]},
+  {"name": "Resource tags and tag types", "gist": "A tag is a string set on an asset; its type decides when it downloads: Initial Install, Prefetch Tag Order or Only On Demand.", "weight": "major", "pages": [643, 646]},
+  {"name": "Fetching ODR assets", "gist": "Use NSBundleResourceRequest to check, request and release tagged assets, then load them as if bundled.", "weight": "major", "pages": [646, 649]},
+  {"name": "ODR limits", "gist": "iOS caps the size of each tag and of total ODR storage.", "weight": "minor", "pages": [650, 650]},
+  {"name": "Loading and preservation priority", "gist": "Priorities set how soon an asset downloads and which tags are purged last; progress feeds a download indicator.", "weight": "minor", "pages": [650, 651]},
+  {"name": "Debugging ODR errors", "gist": "Three named errors cover size, bad tag and low space; Xcode's Disk Report shows tag state.", "weight": "minor", "pages": [651, 652]}
+],
+"apis": [
+  {"name": "NSBundleResourceRequest", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Create with tags to fetch ODR assets; it only reports availability, you load assets normally.", "pages": [643, 651]},
+  {"name": "conditionallyBeginAccessingResources", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Returns whether the tagged resources are already on the device.", "pages": [647, 648]},
+  {"name": "beginAccessingResources", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Downloads the tagged resources when they are not local.", "pages": [647, 648]},
+  {"name": "endAccessingResources", "framework": "Foundation", "kind": "method", "weight": "major", "note": "Releases the request; call after a network fetch.", "pages": [646, 648]},
+  {"name": "loadingPriority", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Double from 0.0 to 1.0, default 0.5; raise it for assets needed sooner.", "pages": [650, 650]},
+  {"name": "NSBundleResourceRequestLoadingPriorityUrgent", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "Maps to 1.0; the highest loadingPriority.", "pages": [647, 650]},
+  {"name": "progress", "framework": "Foundation", "kind": "property", "weight": "minor", "note": "Observe fractionCompleted to drive a progress bar.", "pages": [650, 651]},
+  {"name": "setPreservationPriority", "framework": "Foundation", "kind": "method", "weight": "minor", "note": "On Bundle.main with a 0 to 1 value and tags; higher is purged later.", "pages": [651, 651]},
+  {"name": "NSBundleOnDemandResourceExceededMaximumSizeError", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "App is at or over the ODR size limits.", "pages": [652, 652]},
+  {"name": "NSBundleOnDemandResourceInvalidTagError", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "Tag does not exist, usually a misspelling.", "pages": [652, 652]},
+  {"name": "NSBundleOnDemandResourceOutOfSpaceError", "framework": "Foundation", "kind": "constant", "weight": "minor", "note": "Device lacks space for the asset.", "pages": [652, 652]},
+  {"name": "Resource Tags", "framework": "Xcode", "kind": "tool", "weight": "minor", "note": "Project settings tab to create tags and add assets.", "pages": [643, 645]}
+],
+"mentions": ["App Slicing", "Combine", "UIImage", "Tips app"],
+"rules": [
+  {"rule": "Move assets not needed at first launch (how-to videos, tips content, later game levels) to ODR to shrink the download.", "kind": "do", "pages": [641, 643]},
+  {"rule": "Tag any non-executable file or whole asset catalog; code files cannot be ODR assets.", "kind": "fact", "pages": [642, 642]},
+  {"rule": "Treat ODR assets as transient; save them yourself if they must persist after retrieval.", "kind": "dont", "pages": [643, 643]},
+  {"rule": "If an asset must arrive with the app, use Initial Install; to download automatically after install in a set order, Prefetch Tag Order; otherwise Only On Demand.", "kind": "if-then", "pages": [643, 644]},
+  {"rule": "Tag one asset catalog instead of many files, then request them all at once.", "kind": "do", "pages": [649, 649]},
+  {"rule": "If assets serve a one-time use such as onboarding, tag them Initial Install so they can be purged later.", "kind": "if-then", "pages": [649, 650]},
+  {"rule": "Stay under 512 MB per tag after app slicing and 20 GB total ODR storage.", "kind": "fact", "pages": [650, 650]},
+  {"rule": "Create the request with tags, try conditionallyBeginAccessingResources, call beginAccessingResources if absent, then endAccessingResources after a network fetch.", "kind": "do", "pages": [647, 648]},
+  {"rule": "After the request succeeds, load the asset normally (for example UIImage(named:)); the request does not return it.", "kind": "do", "pages": [648, 648]},
+  {"rule": "Raise loadingPriority for assets the user is waiting on, and show progress from fractionCompleted.", "kind": "do", "pages": [650, 651]},
+  {"rule": "Give tags that must outlive others a higher preservation priority; it does nothing when everything shares one tag.", "kind": "if-then", "pages": [651, 651]},
+  {"rule": "Handle request errors: no network, exceeded size, invalid tag and out of space.", "kind": "do", "pages": [651, 652]},
+  {"rule": "Add error handling before reusing the book's sample, which has none.", "kind": "dont", "pages": [649, 649]},
+  {"rule": "Check tag, size and status in Xcode's Disk Report while debugging ODR.", "kind": "test", "pages": [652, 652]}
+],
+"code_patterns": [
+  {"shows": "Async helper: request for a tag, local check, urgent priority, begin and end access, then load UIImage(named:).", "framework": "both", "pages": [647, 647]},
+  {"shows": "SwiftUI view calling the helper in onAppear within a Task, swapping a loading Text for the image.", "framework": "swiftui", "pages": [648, 649]}
+],
+"references": [
+  {"to": "ux-launch-time", "why": "Previous chapter: launch is the first experience of the app.", "pages": [641, 641]}
+],
+"synonyms": [
+  {"term": "On-demand resources", "also": ["ODR", "on demand resources", "ODR assets"]},
+  {"term": "App size", "also": ["download size", "binary size", "install size"]}
+],
+"version_sensitive": [
+  {"claim": "Each tag is limited to 512 MB after app slicing and total ODR storage to 20 GB.", "ios": null, "why": "Numeric limits that Apple may change.", "risk": "medium", "pages": [650, 650]},
+  {"claim": "Tags are made in the Resource Tags tab and set under On Demand Resource Tags in the asset inspector; types are Initial Install, Prefetch Tag Order, Only On Demand.", "ios": null, "why": "Xcode tab and label names can change.", "risk": "low", "pages": [643, 646]},
+  {"claim": "Xcode's Disk Report in the debug navigator lists ODR tags with size and status.", "ios": null, "why": "Xcode tooling may have changed.", "risk": "low", "pages": [652, 652]},
+  {"claim": "loadingPriority runs from 0.0 to 1.0 with a default of 0.5.", "ios": null, "why": "Default and range may have changed.", "risk": "low", "pages": [650, 650]}
+]
+}

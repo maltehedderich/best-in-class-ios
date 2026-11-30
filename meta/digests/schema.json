@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "meta/digests/schema.json",
+  "title": "Chapter digest",
+  "description": "Structured extraction of one book chapter (Phase 2). Phase 3 reads all digests to design the wiki. Rubric: meta/templates/digest.md. Validated by `uv run tools/ingest.py check`, which also checks page ranges, API names against the chapter text, chapter ids and verbatim copying.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "shape", "frameworks", "concepts", "apis", "mentions", "rules", "code_patterns", "references", "synonyms", "version_sensitive"],
+  "$defs": {
+    "pages": {
+      "description": "[page] or [first, last]; inside the chapter's range in raw/toc.yaml.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {"type": "integer", "minimum": 1, "maximum": 1461}
+    },
+    "chapterId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"}
+  },
+  "properties": {
+    "id": {"$ref": "#/$defs/chapterId"},
+    "shape": {
+      "description": "What kind of chapter this is. api-guide: teaches one API or protocol family in depth. feature-guide: a system feature and how to support it. design-guidance: principles about look and behavior. workflow: a process (shipping, testing, launch). tips: independent short recipes (Journal). overview: maps what follows. narrative: motivation or opinion with little to act on.",
+      "enum": ["api-guide", "feature-guide", "design-guidance", "workflow", "tips", "overview", "narrative"]
+    },
+    "frameworks": {
+      "description": "UI frameworks whose code or API names the chapter shows or discusses. Both -> [\"swiftui\", \"uikit\"]. Equal to `frameworks` in the source card.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["swiftui", "uikit"]}
+    },
+    "concepts": {
+      "description": "Candidate wiki concepts the chapter teaches: features, techniques, design ideas, tasks.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "gist", "weight", "pages"],
+        "properties": {
+          "name": {"type": "string", "minLength": 2, "maxLength": 60},
+          "gist": {"type": "string", "minLength": 10, "maxLength": 180},
+          "weight": {"description": "major: its own section or most of the chapter. minor: a paragraph or a subsection.", "enum": ["major", "minor"]},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    },
+    "apis": {
+      "description": "Types, modifiers, methods, notifications, tools, launch arguments and files the chapter really teaches, with what to do with them. Passing mentions go in `mentions`.",
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "framework", "kind", "weight", "note", "pages"],
+        "properties": {
+          "name": {"description": "As the chapter writes it, without arguments: `accessibilityLabel`, `UIAccessibilityCustomRotor`. Must occur in the chapter text.", "type": "string", "minLength": 2, "maxLength": 80},
+          "framework": {"description": "Apple framework or tool that owns it: UIKit, SwiftUI, Foundation, CloudKit, WidgetKit, Xcode, simctl, ...", "type": "string", "minLength": 2, "maxLength": 40},
+          "kind": {"enum": ["class", "struct", "enum", "protocol", "property", "method", "function", "modifier", "view", "notification", "constant", "keyword", "file", "tool", "flag", "framework", "other"]},
+          "weight": {"description": "major: the chapter centers on it. minor: shown in code or explained in a paragraph.", "enum": ["major", "minor"]},
+          "note": {"description": "What the chapter says to do with it.", "type": "string", "minLength": 5, "maxLength": 140},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    },
+    "mentions": {
+      "description": "APIs, tools, features and products named only in passing (no teaching). As written in the chapter.",
+      "type": "array",
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 2, "maxLength": 80}
+    },
+    "rules": {
+      "description": "Actionable guidance in the chapter, paraphrased, one rule each.",
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "kind", "pages"],
+        "properties": {
+          "rule": {"description": "Starts with a verb, or `If X, do Y.` One sentence.", "type": "string", "minLength": 10, "maxLength": 220},
+          "kind": {"description": "do, dont, if-then (condition and action), fact (a number, limit or constraint that guides code), test (how to verify).", "enum": ["do", "dont", "if-then", "fact", "test"]},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    },
+    "code_patterns": {
+      "description": "Code samples worth reusing: what each one shows. Not the code itself.",
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shows", "framework", "pages"],
+        "properties": {
+          "shows": {"type": "string", "minLength": 10, "maxLength": 160},
+          "framework": {"description": "swiftui, uikit, both (side by side), other (CloudKit, shell, plist, ...)", "enum": ["swiftui", "uikit", "both", "other"]},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    },
+    "references": {
+      "description": "Other chapters this one points to, explicitly (\"see the chapter on ...\") or because the topic clearly continues there.",
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["to", "why", "pages"],
+        "properties": {
+          "to": {"$ref": "#/$defs/chapterId"},
+          "why": {"type": "string", "minLength": 5, "maxLength": 120},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    },
+    "synonyms": {
+      "description": "Other names an agent might search for: informal names, older names, abbreviations. Searchable terms for the wiki's `aliases`.",
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "also"],
+        "properties": {
+          "term": {"type": "string", "minLength": 2, "maxLength": 60},
+          "also": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string", "minLength": 2, "maxLength": 60}}
+        }
+      }
+    },
+    "version_sensitive": {
+      "description": "Claims tied to an iOS version, or likely to have changed since the book (May 2025, iOS 18). Phase 7 verifies them. Record what the book says, not whether it is still true.",
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "ios", "why", "risk", "pages"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 10, "maxLength": 200},
+          "ios": {"description": "The iOS version the book ties it to (\"iOS 17\", \"iOS 16+\"), or null.", "type": ["string", "null"], "maxLength": 20},
+          "why": {"description": "Why it may be stale: deprecated API, Liquid Glass changes to bars and materials, Siri and App Intents changes, new SwiftUI API, a limit Apple may have lifted.", "type": "string", "minLength": 5, "maxLength": 140},
+          "risk": {"description": "high: likely changed by iOS 26. medium: tied to an old iOS version, may have changed. low: version-specific but stable.", "enum": ["high", "medium", "low"]},
+          "pages": {"$ref": "#/$defs/pages"}
+        }
+      }
+    }
+  }
+}

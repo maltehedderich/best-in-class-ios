@@ -1,0 +1,92 @@
+{
+"id": "tech-drag-and-drop",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Drag and drop flows", "gist": "Drag and drop gives move, copy and reorder flows from a drag source and a drop destination.", "weight": "major", "pages": [1115, 1116]},
+  {"name": "Item providers and type identifiers", "gist": "An NSItemProvider with UTIs promises data in several formats; data moves only at drop time.", "weight": "major", "pages": [1117, 1117]},
+  {"name": "UIKit drag interaction", "gist": "A UIDragInteraction whose delegate returns UIDragItems makes a view a drag source.", "weight": "major", "pages": [1118, 1120]},
+  {"name": "UIKit drop interaction", "gist": "A UIDropInteraction and delegate decide what a view accepts, the operation, and how data loads.", "weight": "major", "pages": [1120, 1122]},
+  {"name": "SwiftUI drag with Transferable", "gist": "A modifier makes a view draggable; Transferable is preferred, with an optional custom preview.", "weight": "major", "pages": [1122, 1125]},
+  {"name": "SwiftUI drop destinations", "gist": "Three ways to accept drops: onDrop with UTType, onDrop with DropDelegate, dropDestination.", "weight": "major", "pages": [1125, 1128]},
+  {"name": "Table and collection view drag and drop", "gist": "Delegates in index-path terms; reordering needs a diffable data source subclass.", "weight": "major", "pages": [1128, 1132]},
+  {"name": "Multiple item drags", "gist": "Flocking: one extra drag delegate method lets taps add items to a running drag.", "weight": "minor", "pages": [1133, 1134]},
+  {"name": "Spring loading", "gist": "Holding a drag over a control activates it like a tap, so navigation works mid-drag.", "weight": "minor", "pages": [1134, 1135]},
+  {"name": "Drop zone clarity", "gist": "Show feedback when a drag enters or leaves a drop zone and animate the drop itself.", "weight": "minor", "pages": [1135, 1137]},
+  {"name": "Drag preview customization", "gist": "Preview parameters and targets reshape or replace the view shown while dragging.", "weight": "minor", "pages": [1137, 1139]},
+  {"name": "Undo for drops", "gist": "Offer a visible undo after a drop and keep system undo and redo working.", "weight": "minor", "pages": [1139, 1139]}
+],
+"apis": [
+  {"name": "NSItemProvider", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Promises the dragged data and its type identifiers; shared by UIKit and SwiftUI.", "pages": [1117, 1118]},
+  {"name": "NSItemProviderWriting", "framework": "Foundation", "kind": "protocol", "weight": "minor", "note": "Adopt on custom models to make them draggable.", "pages": [1118, 1118]},
+  {"name": "UIDragInteraction", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with a delegate and add via addInteraction to make a view draggable.", "pages": [1118, 1119]},
+  {"name": "UIDragInteractionDelegate", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Return UIDragItems from itemsForBeginning; itemsForAddingTo adds items mid-drag.", "pages": [1118, 1133]},
+  {"name": "UIDragItem", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Wraps an item provider; localObject and previewProvider carry app data and a custom preview.", "pages": [1118, 1137]},
+  {"name": "UIDropInteraction", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Create with a delegate and add to the view to accept drops.", "pages": [1120, 1121]},
+  {"name": "UIDropInteractionDelegate", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Implement canHandle, sessionDidUpdate (returns UIDropProposal) and performDrop; enter, exit and animate callbacks add feedback.", "pages": [1120, 1136]},
+  {"name": "UIDropSession", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "canLoadObjects(ofClass:) vets a drop; loadObjects(ofClass:) reads it asynchronously.", "pages": [1121, 1122]},
+  {"name": "Transferable", "framework": "SwiftUI", "kind": "protocol", "weight": "major", "note": "Preferred way to promise data in SwiftUI; String, links and images already conform.", "pages": [1122, 1124]},
+  {"name": "draggable", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Makes a view draggable with a Transferable value; trailing closure gives a custom preview.", "pages": [1123, 1125]},
+  {"name": "onDrag", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Closure returns an NSItemProvider, so it can run logic first.", "pages": [1124, 1124]},
+  {"name": "onDrop", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Accepts UTTypes with a providers closure and isTargeted binding, or a DropDelegate.", "pages": [1125, 1126]},
+  {"name": "DropDelegate", "framework": "SwiftUI", "kind": "protocol", "weight": "major", "note": "validateDrop, performDrop, dropEntered, dropUpdated, dropExited; most flexible.", "pages": [1126, 1128]},
+  {"name": "dropDestination", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Accepts Transferable types and returns items plus drop location; no item providers.", "pages": [1128, 1128]},
+  {"name": "UITableViewDiffableDataSource", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Subclass and override canMoveRowAt and moveRowAt to reorder.", "pages": [1129, 1132]},
+  {"name": "UITableViewDragDelegate", "framework": "UIKit", "kind": "protocol", "weight": "minor", "note": "Return drag items per index path; also set dragDelegate and dragInteractionEnabled.", "pages": [1131, 1132]},
+  {"name": "UISpringLoadedInteraction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Add to custom views so a hovering drag triggers an action.", "pages": [1134, 1134]},
+  {"name": "UIDragPreviewParameters", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "visiblePath with a UIBezierPath rounds preview corners; wrap in UIDragPreview from previewProvider.", "pages": [1137, 1138]}
+],
+"mentions": ["UTI", "UTType", "UIDragSession", "UIDragAnimating", "UIDropProposal", "UITargetedDragPreview", "UIDragPreviewTarget", "UISpringLoadedInteractionSupporting", "Photos", "Messages", "UITableViewDropDelegate"],
+"rules": [
+  {"rule": "Support drag and drop wherever the app has a move, copy or reorder flow; more coverage is better.", "kind": "do", "pages": [1140, 1140]},
+  {"rule": "Make drop outcomes obvious; a drop must not surprise.", "kind": "do", "pages": [1140, 1140]},
+  {"rule": "Make drag sources reliable, informative and smooth, and drop destinations obvious, responsive and lenient.", "kind": "do", "pages": [1116, 1116]},
+  {"rule": "Offer several type identifiers in an item provider so each receiver picks the format it wants.", "kind": "do", "pages": [1117, 1117]},
+  {"rule": "Do not produce the data at drag start; the provider only promises it until the drop.", "kind": "dont", "pages": [1117, 1117]},
+  {"rule": "If dragging a custom UIKit model, implement NSItemProviderWriting, and NSItemProviderReading to accept it too.", "kind": "if-then", "pages": [1118, 1118]},
+  {"rule": "Strings, URLs, colors, images and attributed strings need no extra work to be item providers.", "kind": "fact", "pages": [1118, 1118]},
+  {"rule": "Install UIDragInteraction in init through addInteraction and return UIDragItems from itemsForBeginning.", "kind": "do", "pages": [1118, 1119]},
+  {"rule": "In UIKit drops, implement canHandle, sessionDidUpdate and performDrop; vet with canLoadObjects, read with loadObjects.", "kind": "do", "pages": [1120, 1122]},
+  {"rule": "In SwiftUI, prefer Transferable over NSItemProvider.", "kind": "do", "pages": [1122, 1123]},
+  {"rule": "If the provider needs logic to build, use onDrag; otherwise use draggable.", "kind": "if-then", "pages": [1124, 1124]},
+  {"rule": "If the drag image should differ from the view, pass a preview view in the trailing closure of draggable or onDrag.", "kind": "if-then", "pages": [1124, 1125]},
+  {"rule": "For simple type checks use onDrop with isTargeted; for enter and exit callbacks use a DropDelegate; for Transferable and drop location use dropDestination.", "kind": "if-then", "pages": [1125, 1128]},
+  {"rule": "For table or collection reordering, set dragDelegate, dropDelegate and dragInteractionEnabled to true.", "kind": "do", "pages": [1131, 1132]},
+  {"rule": "Subclass the diffable data source and override canMoveRowAt and moveRowAt, editing a snapshot.", "kind": "do", "pages": [1129, 1132]},
+  {"rule": "Without a diffable data source, reconcile the local data store in performDropWith.", "kind": "if-then", "pages": [1132, 1132]},
+  {"rule": "For multi-item drags, also implement itemsForAddingTo returning more UIDragItems; the drop side gets an array.", "kind": "do", "pages": [1133, 1134]},
+  {"rule": "Add UISpringLoadedInteraction to custom views that should react to a hovering drag.", "kind": "if-then", "pages": [1134, 1134]},
+  {"rule": "Animate drop zones on sessionDidEnter, revert on sessionDidExit, and reset in willAnimateDropWith when the drop lands.", "kind": "do", "pages": [1135, 1137]},
+  {"rule": "Round the sharp-edged list drag preview with UIDragPreviewParameters and a rounded visiblePath.", "kind": "do", "pages": [1137, 1138]},
+  {"rule": "After a drop, show a banner with an undo button, and keep system undo and redo working.", "kind": "do", "pages": [1139, 1139]},
+  {"rule": "Test spring loading by holding a drag over the back button; it should blink and pop.", "kind": "test", "pages": [1135, 1135]}
+],
+"code_patterns": [
+  {"shows": "Draggable UIView: item provider from a string, UIDragInteraction installed in init, delegate returns one UIDragItem.", "framework": "uikit", "pages": [1118, 1119]},
+  {"shows": "Drop UIView: UIDropInteraction with canHandle, sessionDidUpdate returning .copy, and performDrop loading strings.", "framework": "uikit", "pages": [1120, 1122]},
+  {"shows": "SwiftUI draggable with a String, an onDrag NSItemProvider variant, and a trailing-closure custom preview.", "framework": "swiftui", "pages": [1123, 1125]},
+  {"shows": "Three SwiftUI drop zones: onDrop with isTargeted, DropDelegate with enter/exit animation, and dropDestination.", "framework": "swiftui", "pages": [1125, 1128]},
+  {"shows": "UITableView reordering: diffable subclass moving items by snapshot, drag and drop delegates, flags, rounded previews.", "framework": "uikit", "pages": [1129, 1132]},
+  {"shows": "Drop zone feedback: scale and border on enter, reset on exit, reset inside willAnimateDropWith animator.", "framework": "uikit", "pages": [1136, 1137]},
+  {"shows": "Rounded drag preview from a previewProvider using UIDragPreviewParameters and UIBezierPath.", "framework": "uikit", "pages": [1137, 1138]}
+],
+"references": [
+  {"to": "tech-airdrop", "why": "Making custom types Transferable", "pages": [1122, 1124]},
+  {"to": "ux-undo", "why": "System undo and redo support", "pages": [1139, 1139]}
+],
+"synonyms": [
+  {"term": "Drag and drop", "also": ["DnD", "drag source", "drop target", "drop zone"]},
+  {"term": "Multiple item drag", "also": ["flocking", "multi-item drag"]},
+  {"term": "Spring loading", "also": ["hover to activate", "drag hover tap"]},
+  {"term": "Item provider", "also": ["drag promise", "NSItemProvider", "UTI", "uniform type identifier"]},
+  {"term": "Reorder", "also": ["rearrange rows", "move rows"]}
+],
+"version_sensitive": [
+  {"claim": "SwiftUI drag and drop offers less than UIKit as of iOS 16 but is simpler to implement.", "ios": "iOS 16", "why": "SwiftUI drag and drop APIs have likely grown since.", "risk": "medium", "pages": [1117, 1117]},
+  {"claim": "Transferable is preferred over NSItemProvider in SwiftUI drag and drop, per Apple documentation quoted in the book.", "ios": null, "why": "Apple's guidance and modifier set may have changed.", "risk": "low", "pages": [1122, 1123]},
+  {"claim": "Reordering a diffable table or collection view needs a data source subclass overriding move methods.", "ios": null, "why": "Newer diffable APIs may offer reorder hooks without subclassing.", "risk": "medium", "pages": [1129, 1132]},
+  {"claim": "A drag has no limit on the number of items.", "ios": null, "why": "A limit Apple may have set or changed.", "risk": "low", "pages": [1133, 1133]},
+  {"claim": "Holding a drag over the navigation back button for about a second spring-loads it and pops the view.", "ios": null, "why": "Liquid Glass changed navigation bar buttons; delay and look may differ.", "risk": "medium", "pages": [1135, 1135]},
+  {"claim": "Default drag previews in lists are sharp-edged boxes; the copy operation shows a green plus badge.", "ios": null, "why": "System drag visuals may have changed in iOS 26.", "risk": "low", "pages": [1122, 1137]}
+]
+}

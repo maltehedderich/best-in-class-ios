@@ -82,3 +82,28 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - `tools/verify_extract.py` now ignores `> Transcription:` blocks in its PDF-text checks (descriptions are not in the PDF's text layer); without that it printed 614 warnings. Result after the rebuild: 0 errors, the same 3 benign warnings as in 1.3.
 - Open (also in `backlog.md`): whether `raw/image-alt.yaml` goes into git. It holds 196 KB of the book's slide text, which conflicts with AGENTS.md rule 4. Nothing is committed.
 - Files: `tools/describe_images.py` (new), `tools/verify_extract.py`, `meta/templates/image-description.md` and `image-verification.md` (new), `raw/image-alt.yaml` (new), `.gitignore` (`meta/work/`), `AGENTS.md`, `plan.md` (1.4 ticked), `backlog.md`. `raw/` rebuilt (gitignored). Not committed.
+
+## [2026-11-30] ingest | Phase 2: source cards and digests
+- Added `tools/ingest.py` (`ids`, `prep`, `check`, `status`, `format`, `stats`; PEP 723, PyYAML and jsonschema), `meta/digests/schema.json` and the rubric `meta/templates/digest.md`. `AGENTS.md` gained a Digests section and a five-step ingest operation; `meta/templates/source.md` now describes the list form of `frameworks` and the no-takeaways variant.
+- Method: `prep` writes the card skeleton (frontmatter, links, section map and generated block come from `raw/toc.yaml`), and one fresh Sonnet agent per chapter reads only that chapter, fills the card and writes the digest. A pilot of four chapters (`a11y-rotor`, `design-copy`, `journal-simctl`, `ux-context-menus`) came first, then the other 102, up to 20 agents at a time (the harness cap).
+- Result: 106 cards and digests, `check --all` ends with 0 errors and 69 warnings, all of them "digest over target size". Totals: 758 concepts, 816 APIs, 1,458 rules, 299 code patterns, 94 references, 400 version-sensitive claims (56 high, 212 medium, 132 low). 86 of 106 cards have a Notes section.
+- What the check enforces: schema, `id` equals filename, every page inside the chapter, API names that occur in the chapter text, valid chapter ids in `references`, no run of 12 or more words copied from the chapter, card sections and takeaway count, and a size limit that scales with the chapter (error above 1.3 times the target). It does not check that a rule says what the book says; that is the faithfulness pass in Phase 6.2.
+- Pilot findings that changed the rubric:
+  - Agents guessed `references` from chapter titles, which they had not read. The rubric now allows only pointers the chapter's own text contains, and the four pilot digests were cleaned.
+  - Command-dense Journal chapters hit the size limit and crammed subcommands into one rule. The rubric now makes every command, flag and key an `apis` entry, and the size floor went up.
+  - One agent dropped a `version_sensitive` item to fit the size limit. The rubric now says never to.
+- Review after the fan-out:
+  - All 100 references were read against the cited pages. Six that only named a topic or drew an analogy were removed (`a11y-rotor` to `a11y-voiceover` and `a11y-basics`, `a11y-custom-content` to `a11y-rotor`, `ux-localization` to `ux-sf-symbols`, `ux-website` to `tech-app-clips`, `ux-pointer` to `tech-drag-and-drop`).
+  - `journal-vmmap` and `journal-plist-keys` had been cut to fit the old limit. The Journal book now gets a rate of 0.5 per raw byte instead of 0.25 in `digest_cap`, and `-interleaved` and `-submaps` went back into the `journal-vmmap` digest. `journal-plist-keys` still lists all 13 keys but has no synonyms, mentions or code patterns, which I accepted.
+  - `design-bars` left out three minor rules to fit its limit (drop a redundant title, a segmented control in the toolbar, the search bar placeholder).
+  - One agent (`ux-sf-symbols`) edited its card with an inline `python3` call and two scratch scripts in `/tmp`, against the uv rule. Its card passes `check`.
+  - `ingest.py format` rewrote all digests into the canonical layout.
+- Book quirks found:
+  - `a11y-assistive-access` has no text about Assistive Access. p. 355 holds the previous chapter's takeaways and a bare heading, and p. 356 has SwiftUI and UIKit takeaways before the next chapter starts. I checked this against the PDF: the book is that way, the extraction is fine. Its card says so.
+  - `a11y-scenarios` calls the same property `accessibilityDragPointDescriptors` on p. 314 and `accessibilityDragSourceDescriptors` on pp. 308 and 310, and its multi-drop sample on p. 316 does not compile as printed.
+  - Other text/code/image clashes are in the Notes sections of the cards; they are not copied to `backlog.md`.
+- Judgment calls:
+  - A digest above its target is a warning, not an error, up to 1.3 times the target. 69 of 106 digests are over. The largest are `ux-transitions` (12.7 KB), `tech-widgetkit` (12.8 KB), `tech-drag-and-drop` (12.8 KB), `a11y-swiftui` (12.3 KB) and `a11y-dynamic-type` (12.2 KB).
+  - The cap on a digest stays at 10,000 bytes for normal chapters. Raising it would make the inventory larger still.
+- Open (also in `backlog.md`): cards plus digests come to about 258k tokens, not the 150k the plan assumed; Phase 3 should read the digests first. Not committed.
+- Files: `tools/ingest.py`, `meta/digests/schema.json`, `meta/digests/*.json` (106), `sources/*.md` (106), `meta/templates/digest.md`, `meta/templates/source.md`, `AGENTS.md`, `plan.md` (Phase 2 ticked and described).

@@ -1,0 +1,30 @@
+{
+"id": "journal-focus",
+"shape": "narrative",
+"frameworks": [],
+"concepts": [
+  {"name": "Focus for side projects", "gist": "Three habits, in priority order, for finishing personal projects alongside a job and family.", "weight": "major", "pages": [1456, 1461]},
+  {"name": "Mindset", "gist": "Believing that slow, steady progress will finish the project makes focusing easier; start by framing the work this way.", "weight": "major", "pages": [1459, 1460]},
+  {"name": "Self-imposed constraints", "gist": "Internal deadlines or a fixed update cadence keep a long project moving.", "weight": "major", "pages": [1460]},
+  {"name": "Worst comes first", "gist": "Do the least enjoyable required task first so it stops hanging over the fun work.", "weight": "major", "pages": [1461]},
+  {"name": "Context behind the advice", "gist": "The author's output rests on a four-day week, a sabbatical, a slow pace and a spouse at home, not on hustle.", "weight": "minor", "pages": [1457]}
+],
+"apis": [],
+"mentions": ["App Store assets"],
+"rules": [
+  {"rule": "Accept that some days focus will not come, and do not try to force it.", "kind": "do", "pages": [1458]},
+  {"rule": "Frame the project as achievable at a slow, healthy pace before thinking about obstacles such as a job or other duties.", "kind": "do", "pages": [1459, 1460]},
+  {"rule": "Look for small slots in the schedule, such as starting an hour earlier or later each workday.", "kind": "do", "pages": [1459]},
+  {"rule": "Pace the work to respect burnout and mental capacity, and keep job and family ahead of the side project.", "kind": "do", "pages": [1460]},
+  {"rule": "Set a date or a regular release cadence for yourself, with exceptions only for illness or vacation.", "kind": "do", "pages": [1460]},
+  {"rule": "Do the worst task first, for example App Store assets before the enjoyable work when shipping an app.", "kind": "do", "pages": [1461]},
+  {"rule": "Do not compare yourself with what others can do; set realistic expectations.", "kind": "dont", "pages": [1461]}
+],
+"code_patterns": [],
+"references": [],
+"synonyms": [
+  {"term": "Worst comes first", "also": ["eat your frog", "do the worst task first"]},
+  {"term": "Constraints", "also": ["time boxing", "internal deadlines"]}
+],
+"version_sensitive": []
+}

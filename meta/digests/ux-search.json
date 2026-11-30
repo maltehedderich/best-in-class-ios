@@ -1,0 +1,68 @@
+{
+"id": "ux-search",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Search placement", "gist": "Where search lives: navigation bar (default choice), a dedicated tab bar item, or a bottom sheet in immersive apps.", "weight": "major", "pages": [708, 711]},
+  {"name": "Search components", "gist": "Standard search UI parts: search input, trailing buttons such as clear, and a scope bar (segmented control) for categories.", "weight": "major", "pages": [712, 714]},
+  {"name": "Search controller and results view", "gist": "Search either filters the data on screen or swaps in a separate view, which can show common searches on focus.", "weight": "major", "pages": [714, 716]},
+  {"name": "Search tokens", "gist": "UIKit feature that combines several criteria (such as year plus place) as tokens inside the search field.", "weight": "minor", "pages": [716, 717]},
+  {"name": "Empty data views in search", "gist": "When nothing was searched or nothing matched, use the middle of the view for a hint; no system support.", "weight": "minor", "pages": [718]},
+  {"name": "Search feedback", "gist": "Show progress for slow or remote searches and use descriptive placeholder text.", "weight": "minor", "pages": [719]},
+  {"name": "Search filtering patterns", "gist": "Beyond the scope bar: a filter button opening a context menu for a few options or a sheet for many.", "weight": "minor", "pages": [719, 720]},
+  {"name": "Customized search", "gist": "Custom search UI is risky and should still keep standard search conventions.", "weight": "minor", "pages": [720, 721]}
+],
+"apis": [
+  {"name": "UISearchBar", "framework": "UIKit", "kind": "class", "weight": "major", "note": "UIKit search field; pair it with UISearchController.", "pages": [712]},
+  {"name": "UISearchController", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Coordinates results and interface updates; optional if you only filter visible data.", "pages": [712, 715]},
+  {"name": "searchable", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "SwiftUI search field bound to text; placement follows its position in body and the environment.", "pages": [712, 716]},
+  {"name": "searchCompletion", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Mark each suggestion view inside the searchable closure with its completion text.", "pages": [716]},
+  {"name": "hidesSearchBarWhenScrolling", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set to false on navigationItem to show the search bar by default.", "pages": [708]},
+  {"name": "showsSearchResultsController", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set to true to show your own results view when search starts.", "pages": [715]},
+  {"name": "UISegmentedControl", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Typical control behind the scope bar.", "pages": [713]},
+  {"name": "UIAccessibility.isVoiceOverRunning", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Check it to show a hidden search bar when VoiceOver is on.", "pages": [708]}
+],
+"mentions": ["navigationItem", "Maps", "Mail", "Photos"],
+"rules": [
+  {"rule": "Put search in the navigation bar unless there is a reason not to; it has the most system support.", "kind": "do", "pages": [709]},
+  {"rule": "If the app uses a tab bar, consider a dedicated search tab item, then follow normal search patterns after tapping it.", "kind": "if-then", "pages": [709]},
+  {"rule": "If the interface is immersive with no top navigation or tab bar, put search in a bottom sheet.", "kind": "if-then", "pages": [710, 711]},
+  {"rule": "Make search obvious with familiar patterns, copy and iconography, and show the search UI right away even while data loads.", "kind": "do", "pages": [711]},
+  {"rule": "Keep search visible; do not bury it in a menu or settings view unless it only searches that content.", "kind": "dont", "pages": [711, 712]},
+  {"rule": "Set hidesSearchBarWhenScrolling to false to show the search bar by default.", "kind": "do", "pages": [708]},
+  {"rule": "Test with VoiceOver, which may not find a hidden search bar; show the bar when it is running if needed.", "kind": "test", "pages": [708]},
+  {"rule": "Always include the clear button in the search field's trailing area; system buttons such as clear or bookmark are available.", "kind": "do", "pages": [712, 713]},
+  {"rule": "Add a scope bar for a few known result categories; with more than three options, use another filtering approach.", "kind": "if-then", "pages": [713, 714]},
+  {"rule": "In SwiftUI, drive results and suggestions explicitly: searchable with a suggestions closure, each marked with searchCompletion.", "kind": "do", "pages": [715, 716]},
+  {"rule": "When the field is focused, show a view of common things people search for, such as recents.", "kind": "do", "pages": [714, 717]},
+  {"rule": "Use search tokens in UIKit so people can combine criteria instead of writing long queries.", "kind": "do", "pages": [716, 717]},
+  {"rule": "Show an empty data view in the middle of the screen when nothing was searched or nothing matched; build it yourself.", "kind": "do", "pages": [718]},
+  {"rule": "Show a progress view while results load from an API, and update the feedback if it takes over about four or five seconds.", "kind": "do", "pages": [719]},
+  {"rule": "Write specific placeholder text that names the content, not a bare \"Search...\".", "kind": "do", "pages": [719]},
+  {"rule": "If the scope bar is too limiting, add a filter button; use a context menu for four or five options and a sheet or modal for more.", "kind": "if-then", "pages": [719, 720]},
+  {"rule": "Keep custom search UI aligned with conventions: a search button opens search and a text field narrows results.", "kind": "do", "pages": [720]},
+  {"rule": "In UIKit, customize search bar fonts, colors and padding through its public text label.", "kind": "do", "pages": [721]}
+],
+"code_patterns": [
+  {"shows": "Show the search bar by default and branch on VoiceOver running to force it visible.", "framework": "uikit", "pages": [708]},
+  {"shows": "SwiftUI List with searchable bound to a search term and suggestion rows using searchCompletion.", "framework": "swiftui", "pages": [715, 716]}
+],
+"references": [
+  {"to": "design-bars", "why": "Vocabulary for iOS bars, which search bars sit in.", "pages": [707]},
+  {"to": "ux-reloading-data", "why": "Using stock UIKit or SwiftUI views for empty data states.", "pages": [718]}
+],
+"synonyms": [
+  {"term": "search bar", "also": ["search field", "search input"]},
+  {"term": "empty data view", "also": ["empty state", "no results view"]}
+],
+"version_sensitive": [
+  {"claim": "Search bar sits in the navigation bar below the title, hidden at first and revealed by a swipe down.", "ios": null, "why": "Navigation chrome and search placement were redesigned in iOS 26.", "risk": "high", "pages": [706, 709]},
+  {"claim": "A dedicated search item in the tab bar, as the App Store uses, is a standard pattern.", "ios": null, "why": "Tab bar design changed with Liquid Glass in iOS 26.", "risk": "high", "pages": [709, 710]},
+  {"claim": "Bottom-sheet search (as in Maps) suits immersive interfaces without top bars.", "ios": null, "why": "Sheets and bar materials changed in iOS 26.", "risk": "high", "pages": [710, 711]},
+  {"claim": "The scope bar is a segmented control under the search bar.", "ios": null, "why": "Search bar chrome may look and behave differently in iOS 26.", "risk": "high", "pages": [713, 714]},
+  {"claim": "searchable picks its placement from its position in body and the environment.", "ios": null, "why": "Automatic placement may differ in iOS 26.", "risk": "medium", "pages": [712]},
+  {"claim": "Search tokens are described as a UIKit feature.", "ios": null, "why": "SwiftUI may offer an equivalent now.", "risk": "medium", "pages": [716]},
+  {"claim": "No system support exists for empty data views in search.", "ios": null, "why": "Newer system API may now cover this.", "risk": "medium", "pages": [718]},
+  {"claim": "The UIKit search bar's text label is a public property for customization.", "ios": null, "why": "Search bar internals and styling may have changed.", "risk": "low", "pages": [721]}
+]
+}

@@ -1,0 +1,52 @@
+{
+"id": "journal-environment",
+"shape": "tips",
+"frameworks": [],
+"concepts": [
+  {"name": "Launch arguments", "gist": "Dash-prefixed name/value pairs set per scheme; they add or override UserDefaults values for one run.", "weight": "major", "pages": [1423, 1427]},
+  {"name": "Environment variables (Xcode scheme)", "gist": "String name/value pairs set per scheme, read at any time through ProcessInfo.", "weight": "major", "pages": [1427, 1429]},
+  {"name": "Developer feature flags", "gist": "Scheme-only flags that force Pro, add demo data or open a screen.", "weight": "minor", "pages": [1426, 1429]}
+],
+"apis": [
+  {"name": "UserDefaults", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Launch arguments appear here by name, no dash.", "pages": [1423, 1425]},
+  {"name": "ProcessInfo", "framework": "Foundation", "kind": "class", "weight": "major", "note": "Its environment dictionary holds scheme environment variables.", "pages": [1427]},
+  {"name": "-NSDoubleLocalizedString", "framework": "Foundation", "kind": "flag", "weight": "major", "note": "YES repeats every localized string; tests long-text layouts.", "pages": [1423, 1426]},
+  {"name": "-NSShowNonLocalizedStrings", "framework": "Foundation", "kind": "flag", "weight": "minor", "note": "YES capitalizes strings that are not localized.", "pages": [1426]},
+  {"name": "-AppleLanguages", "framework": "Foundation", "kind": "flag", "weight": "minor", "note": "Value such as (es) switches the app language for the run.", "pages": [1426]},
+  {"name": "-UIFocusLoopDebuggerEnabled", "framework": "UIKit", "kind": "flag", "weight": "minor", "note": "YES shows an overlay revealing which view has focus.", "pages": [1426]},
+  {"name": "-UITraitCollectionChangeLoggingEnabled", "framework": "UIKit", "kind": "flag", "weight": "minor", "note": "YES logs when and how a trait collection changes.", "pages": [1426]},
+  {"name": "NSZombieEnabled", "framework": "Foundation", "kind": "flag", "weight": "minor", "note": "Env var, YES; finds objects used after release.", "pages": [1429]},
+  {"name": "LIBDISPATCH_COOPERATIVE_POOL_STRICT", "framework": "Dispatch", "kind": "flag", "weight": "minor", "note": "Env var, 1; detects unsafe blocking primitives.", "pages": [1429]},
+  {"name": "_XCAppClipURL", "framework": "Xcode", "kind": "flag", "weight": "minor", "note": "Env var holding the URL passed to an App Clip.", "pages": [1429]},
+  {"name": "CI_PRINT_TREE", "framework": "Core Image", "kind": "flag", "weight": "minor", "note": "Env var that visualizes Core Image graphs.", "pages": [1429]}
+],
+"mentions": ["@Environment"],
+"rules": [
+  {"rule": "Add launch arguments and environment variables per scheme via Edit Scheme, Run, Arguments.", "kind": "do", "pages": [1422, 1423]},
+  {"rule": "Write a launch argument as dash, name, space, value; a few take no value.", "kind": "fact", "pages": [1423, 1424]},
+  {"rule": "Read a custom launch argument from UserDefaults.standard by its name without the dash.", "kind": "do", "pages": [1424]},
+  {"rule": "Read environment variables from ProcessInfo.processInfo.environment, a [String:String] dictionary.", "kind": "do", "pages": [1427]},
+  {"rule": "To test long strings, unlocalized strings or another language, add -NSDoubleLocalizedString YES, -NSShowNonLocalizedStrings YES or -AppleLanguages (es).", "kind": "test", "pages": [1425, 1426]},
+  {"rule": "Use custom launch arguments for debug flags, profiling toggles and shortcuts that preset data and open a screen.", "kind": "do", "pages": [1426, 1427]},
+  {"rule": "Use environment variables for values checked at any point; use launch arguments for launch-time checks.", "kind": "if-then", "pages": [1427]},
+  {"rule": "Force Pro in development with an environment flag checked before the entitlement check.", "kind": "do", "pages": [1427, 1428]},
+  {"rule": "Wrap environment lookups in a struct of static Bool properties comparing the value to 1.", "kind": "do", "pages": [1428, 1429]},
+  {"rule": "Print the keys of UserDefaults.standard.dictionaryRepresentation() to see active launch arguments.", "kind": "test", "pages": [1425]},
+  {"rule": "Do not confuse scheme environment variables with the SwiftUI @Environment property wrapper.", "kind": "dont", "pages": [1424]},
+  {"rule": "Scheme-only settings do not slip into production builds.", "kind": "fact", "pages": [1427]}
+],
+"code_patterns": [
+  {"shows": "Pro check that returns true on a ForcePro environment flag, else uses entitlements.", "framework": "other", "pages": [1428]},
+  {"shows": "EnvironmentConfig struct of static Bool properties over environment lookups.", "framework": "other", "pages": [1428, 1429]}
+],
+"references": [],
+"synonyms": [
+  {"term": "launch arguments", "also": ["scheme arguments", "command-line arguments"]},
+  {"term": "environment variables", "also": ["env vars"]}
+],
+"version_sensitive": [
+  {"claim": "Arguments are added via Xcode, Edit Scheme, Run, Arguments.", "ios": null, "why": "Xcode menu paths and scheme editor layout can change.", "risk": "low", "pages": [1422, 1423]},
+  {"claim": "The UIKit and Foundation launch arguments shown are partly undocumented.", "ios": null, "why": "Undocumented keys may be renamed or removed.", "risk": "medium", "pages": [1425, 1426]},
+  {"claim": "NSZombieEnabled, LIBDISPATCH_COOPERATIVE_POOL_STRICT, _XCAppClipURL and CI_PRINT_TREE work with the values listed.", "ios": null, "why": "Variables are undocumented in places and may change.", "risk": "medium", "pages": [1429]}
+]
+}

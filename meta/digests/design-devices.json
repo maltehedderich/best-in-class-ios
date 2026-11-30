@@ -1,0 +1,49 @@
+{
+"id": "design-devices",
+"shape": "design-guidance",
+"frameworks": [],
+"concepts": [
+  {"name": "Safe area layout", "gist": "Keep content clear of the notch and home indicator by designing within the safe area, whose margins differ per iPhone.", "weight": "major", "pages": [573, 575]},
+  {"name": "Status bar handling", "gist": "The status bar can be hidden or restyled light or dark, but should be left alone in design.", "weight": "major", "pages": [575, 578]},
+  {"name": "Content scrolling under the status bar", "gist": "A small blur material beneath the status bar keeps it readable when content scrolls behind it.", "weight": "minor", "pages": [577, 578]},
+  {"name": "iPhone versus iPad design", "gist": "iPad needs its own intentional design; a universal app is the baseline but an enlarged iPhone layout is not enough.", "weight": "major", "pages": [578, 580]},
+  {"name": "Reducing modality on iPad", "gist": "Prefer inline editing and persistent placement of information over modal views.", "weight": "major", "pages": [579, 580]},
+  {"name": "iPad multitasking", "gist": "Apps appear in Slide Over, side-by-side resizable layouts and multiple windows, so iPhone-sized layouts show up on iPad.", "weight": "major", "pages": [581, 583]},
+  {"name": "Flattening navigation with sidebars", "gist": "Use sidebars to cut taps and surface high-impact flows on iPad.", "weight": "major", "pages": [583, 584]}
+],
+"apis": [],
+"mentions": ["safe area layout guide", "home indicator", "notch", "size classes", "material system", "Slide Over", "Split View", "Apple Pencil"],
+"rules": [
+  {"rule": "Design within the safe area and account for differing safe area margins across iPhones; then the home indicator needs no special handling.", "kind": "do", "pages": [573, 574]},
+  {"rule": "On iPhones with a physical home button, the safe area covers practically the whole display apart from any bars inside it.", "kind": "fact", "pages": [575]},
+  {"rule": "Place content above or below the safe area only for immersive media or games.", "kind": "if-then", "pages": [575]},
+  {"rule": "Do not hide the status bar to substitute your own replacement; it makes the app feel fractured and off.", "kind": "dont", "pages": [577]},
+  {"rule": "If scrolling content collides with the status bar and hurts legibility, place a blur material view directly under the status bar.", "kind": "if-then", "pages": [577, 578]},
+  {"rule": "Do not release a universal app on iPad without deliberate iPad design; do not just scale up the iPhone experience.", "kind": "dont", "pages": [578]},
+  {"rule": "Reduce modality, since it covers existing context, can confuse navigation and is meant for focused tasks.", "kind": "do", "pages": [579]},
+  {"rule": "Edit names, quantities and similar data inline instead of presenting another view; this applies to iPhone too.", "kind": "do", "pages": [579]},
+  {"rule": "If iPad offers spare space, move information to a persistent place such as a sidebar instead of a popover.", "kind": "if-then", "pages": [579, 580]},
+  {"rule": "Expect keyboard, mouse or Apple Pencil input on iPad, and design for people doing more there with more time than on iPhone.", "kind": "do", "pages": [580]},
+  {"rule": "Design for the multitasking forms: Slide Over, resizable side-by-side windows, and several windows of one app.", "kind": "do", "pages": [581, 582]},
+  {"rule": "Specify layouts as lots of space and limited space, not iPhone and iPad, since iPhone layouts also appear on iPad.", "kind": "do", "pages": [583]},
+  {"rule": "Use sidebars to flatten the hierarchy and make the highest-impact flows reachable without extra work.", "kind": "do", "pages": [583, 584]},
+  {"rule": "Define easier navigation by fewer taps to reach a destination.", "kind": "do", "pages": [584]}
+],
+"code_patterns": [],
+"references": [
+  {"to": "design-gestures", "why": "Preceding chapter; same principle of not interfering with system behavior.", "pages": [572]},
+  {"to": "design-modality", "why": "Chapter on modality gives the reasons to reduce it.", "pages": [579]},
+  {"to": "design-navigation", "why": "Navigation chapter has deeper navigation tips.", "pages": [584]}
+],
+"synonyms": [
+  {"term": "safe area", "also": ["notch", "home indicator", "safe area margins", "safe area layout guide"]},
+  {"term": "iPad multitasking", "also": ["Slide Over", "Split View", "multiple windows"]},
+  {"term": "inline editing", "also": ["reduce modality", "edit in place"]},
+  {"term": "sidebar", "also": ["flatten navigation", "flat hierarchy"]}
+],
+"version_sensitive": [
+  {"claim": "Status bar can be hidden and set to light or dark content; scrolling content under it is fixed with a blur material view.", "ios": null, "why": "Liquid Glass changed system chrome, materials and blur behavior in iOS 26.", "risk": "high", "pages": [575, 578]},
+  {"claim": "Apple Calendar on iPad moved from a popover to a persistent sidebar; Apple apps use sidebars extensively on iPadOS.", "ios": null, "why": "Apple app navigation and sidebar styling may have been redesigned since the screenshots.", "risk": "medium", "pages": [579, 584]},
+  {"claim": "iPad multitasking is described as Slide Over, resizable side-by-side apps, and multiple windows of one app.", "ios": null, "why": "iPadOS multitasking modes and windowing may have been reworked.", "risk": "medium", "pages": [581, 582]}
+]
+}

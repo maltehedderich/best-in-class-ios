@@ -1,0 +1,46 @@
+{
+"id": "a11y-textual-context",
+"shape": "api-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Textual context", "gist": "Labels text as source code, file path, console, chat and so on so VoiceOver reads it the way a person would.", "weight": "major", "pages": [162, 163]},
+  {"name": "Textual context values", "gist": "Seven predefined contexts in UIKit; SwiftUI adds a plain value.", "weight": "major", "pages": [164, 166]},
+  {"name": "Setting textual context on an element", "gist": "Assign a property in UIKit or apply a modifier in SwiftUI; works on any element, not only text controls.", "weight": "major", "pages": [166, 167]},
+  {"name": "Textual context via attributed strings", "gist": "Put the context in the attributes of attributed text for controls that take attributed strings.", "weight": "major", "pages": [167, 168]},
+  {"name": "Textual context for substrings", "gist": "Mark only a range of one string, such as a code sample inside prose, instead of using several controls.", "weight": "minor", "pages": [168, 170]},
+  {"name": "Resetting textual context", "gist": "Set nil in UIKit, or .plain in SwiftUI, when the text no longer fits any context.", "weight": "minor", "pages": [170]},
+  {"name": "Textual context on containers", "gist": "Set the context on a container or custom control that houses the text as well.", "weight": "minor", "pages": [170, 171]}
+],
+"apis": [
+  {"name": "accessibilityTextualContext", "framework": "UIKit", "kind": "property", "weight": "major", "note": "NSObject extension; assign a context to any element. Defaults to nil; also an AttributedString property in SwiftUI.", "pages": [163, 168]},
+  {"name": "UIAccessibilityTextualContext", "framework": "UIKit", "kind": "other", "weight": "major", "note": "Type holding the seven static context values: console, fileSystem, messaging, narrative, sourceCode, spreadsheet, wordProcessing.", "pages": [164, 165]},
+  {"name": "accessibilityTextContentType", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Apply to any view to set its textual context.", "pages": [166, 167]},
+  {"name": "AccessibilityTextContentType", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Provides the same seven values plus plain.", "pages": [163, 165]},
+  {"name": "UIAccessibilityTextAttributeContext", "framework": "UIKit", "kind": "constant", "weight": "minor", "note": "Attribute key; use it in attributed text to set a context for the whole string or a range.", "pages": [167, 169]},
+  {"name": "AttributedString", "framework": "SwiftUI", "kind": "struct", "weight": "minor", "note": "Set accessibilityTextualContext on it or on a subrange, then show it in a Text view.", "pages": [168, 170]}
+],
+"mentions": ["UIAccessibility", "NSObject", "UILabel", "UITextView", "UITextField", "NSAttributedString"],
+"rules": [
+  {"rule": "Set a textual context on text that is not ordinary prose, such as source code, paths or console commands, so VoiceOver does not read it literally.", "kind": "do", "pages": [162, 163]},
+  {"rule": "Choose from console, fileSystem, messaging, narrative, sourceCode, spreadsheet and wordProcessing; SwiftUI adds plain.", "kind": "fact", "pages": [164, 166]},
+  {"rule": "In UIKit assign accessibilityTextualContext on any element, text control or not; in SwiftUI apply the accessibilityTextContentType modifier.", "kind": "do", "pages": [163, 167]},
+  {"rule": "For attributed text, use the UIAccessibilityTextAttributeContext key (UIKit) or set accessibilityTextualContext on the AttributedString (SwiftUI).", "kind": "do", "pages": [167, 168]},
+  {"rule": "Use the attributed-string route only on controls that take attributed text, such as UILabel, UITextView and UITextField.", "kind": "fact", "pages": [168]},
+  {"rule": "If one string mixes prose and code, mark only that range through an attribute instead of splitting the text across controls.", "kind": "if-then", "pages": [168, 170]},
+  {"rule": "If displayed text changes and the context no longer fits, or fits none of the seven types, set accessibilityTextualContext to nil in UIKit or .plain in SwiftUI.", "kind": "if-then", "pages": [170]},
+  {"rule": "Set the context on a container or custom control that houses such text too.", "kind": "do", "pages": [170, 171]},
+  {"rule": "Compare VoiceOver output with and without the context in the demo project to hear the difference.", "kind": "test", "pages": [164]}
+],
+"code_patterns": [
+  {"shows": "Setting a context on UIKit views and SwiftUI views (messaging, file system, console) with the property or modifier.", "framework": "both", "pages": [166, 167]},
+  {"shows": "Whole-string context through the attributes of an NSAttributedString (UIKit) or an AttributedString (SwiftUI).", "framework": "both", "pages": [167, 168]},
+  {"shows": "Marking a code substring in an NSMutableAttributedString via a range and addAttributes.", "framework": "uikit", "pages": [168, 169]},
+  {"shows": "Marking a code substring of an AttributedString via range(of:) and subscript, shown in a Text view.", "framework": "swiftui", "pages": [169, 170]},
+  {"shows": "Clearing the context with nil, and setting a context on a container.", "framework": "both", "pages": [170, 171]}
+],
+"references": [],
+"synonyms": [
+  {"term": "textual context", "also": ["text content type", "accessibilityTextContentType", "UIAccessibilityTextualContext"]}
+],
+"version_sensitive": []
+}

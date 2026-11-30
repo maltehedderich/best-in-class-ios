@@ -1,0 +1,46 @@
+{
+"id": "a11y-images",
+"shape": "api-guide",
+"frameworks": ["uikit"],
+"concepts": [
+  {"name": "Image adjusting for accessibility sizes", "gist": "Images in system controls grow with accessibility content size categories, like Dynamic Type text.", "weight": "major", "pages": [152, 157]},
+  {"name": "Vector assets for scalable images", "gist": "Smooth image scaling needs scalable artwork, a PDF in the asset catalog with vector data preserved.", "weight": "minor", "pages": [156, 157]},
+  {"name": "Scaled bar buttons", "gist": "At accessibility sizes, pressing and holding a bar button item shows a large modal of its glyph and title.", "weight": "minor", "pages": [155]},
+  {"name": "Deciding which images to scale", "gist": "Scale glyphs and icons that guide navigation or show what a tap does; skip the rest.", "weight": "minor", "pages": [160, 161]}
+],
+"apis": [
+  {"name": "UIAccessibilityContentSizeCategoryImageAdjusting", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "One-property protocol already adopted by UIImageView, UIButton and NSTextAttachment; do not adopt it.", "pages": [153, 159]},
+  {"name": "adjustsImageSizeForAccessibilityContentSizeCategory", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Set to true to let the control resize its image at accessibility content sizes.", "pages": [153, 157]},
+  {"name": "largeContentSizeImage", "framework": "UIKit", "kind": "property", "weight": "minor", "note": "Set on a bar button item so press and hold shows its glyph large at accessibility sizes.", "pages": [155]},
+  {"name": "setBackgroundImage", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Button background images do not scale, unlike images set with setImage.", "pages": [158, 159]},
+  {"name": "greaterThanOrEqualToConstant", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Use for image view width and height constraints so the view can grow.", "pages": [160]},
+  {"name": "Preserve Vector Data", "framework": "Xcode", "kind": "other", "weight": "minor", "note": "Asset catalog checkbox to enable on the vector image, with a single scale.", "pages": [156, 157]}
+],
+"mentions": ["UIFontMetrics", "UIBarButtonItem"],
+"rules": [
+  {"rule": "Set adjustsImageSizeForAccessibilityContentSizeCategory to true on image views and buttons whose images should scale, with vector artwork; nothing more is needed.", "kind": "do", "pages": [157]},
+  {"rule": "Export the artwork as a vector format such as PDF, add it to the asset catalog, check Preserve Vector Data and use a single scale.", "kind": "do", "pages": [156, 157]},
+  {"rule": "Do not adopt the image-adjusting protocol on custom controls; use UIFontMetrics and other APIs to scale anything else.", "kind": "dont", "pages": [159]},
+  {"rule": "Use greaterThanOrEqualToConstant for image view width and height; fixed constraints keep the image at its size at every content size.", "kind": "do", "pages": [160]},
+  {"rule": "Images resize only for accessibility size categories, as traitCollection.preferredContentSizeCategory.isAccessibilityCategory reports.", "kind": "fact", "pages": [154]},
+  {"rule": "A button's setImage image scales, its setBackgroundImage image does not, and image insets stay in effect.", "kind": "fact", "pages": [158, 159]},
+  {"rule": "Scale glyphs and icons that help navigation or orientation, not imagery in general.", "kind": "do", "pages": [160]},
+  {"rule": "If Apple scales a similar glyph in its own apps, scale yours too.", "kind": "if-then", "pages": [161]},
+  {"rule": "If an icon would be hard to see unscaled and shows how to do something or where a tap leads, adopt image adjusting for it.", "kind": "if-then", "pages": [161]},
+  {"rule": "Set largeContentSizeImage on bar button items so the large press-and-hold modal shows at accessibility sizes.", "kind": "do", "pages": [155]}
+],
+"code_patterns": [
+  {"shows": "Button image via setImage scales, background image via setBackgroundImage does not, and imageEdgeInsets persists.", "framework": "uikit", "pages": [158, 159]},
+  {"shows": "Fixed 64-point width and height constraints versus greaterThanOrEqualToConstant constraints on an image view.", "framework": "uikit", "pages": [160]}
+],
+"references": [
+  {"to": "a11y-dynamic-type", "why": "Text scaling with Dynamic Type and UIFontMetrics for non-image elements.", "pages": [152, 159]}
+],
+"synonyms": [
+  {"term": "image adjusting", "also": ["scaling images with Dynamic Type", "icon scaling"]}
+],
+"version_sensitive": [
+  {"claim": "Asset catalog uses a Preserve Vector Data checkbox and a Single Scale setting for the vector image.", "ios": null, "why": "Xcode inspector labels and options change between releases.", "risk": "low", "pages": [156, 157]},
+  {"claim": "Press and hold on a bar button item shows a large modal of its glyph and title at accessibility sizes.", "ios": null, "why": "Bar buttons and toolbars were restyled in iOS 26; behavior may differ.", "risk": "medium", "pages": [155]}
+]
+}

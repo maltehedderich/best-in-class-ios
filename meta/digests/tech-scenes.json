@@ -1,0 +1,75 @@
+{
+"id": "tech-scenes",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "Multiple windows on iPadOS", "gist": "Apps spawn independent windows; modes are Stage Manager, Slide Over, Split View, Picture in Picture.", "weight": "major", "pages": [1205, 1210]},
+  {"name": "Window roles and presentation styles", "gist": "A primary window plus optional auxiliary ones; styles are prominent, standard or automatic.", "weight": "minor", "pages": [1209, 1210]},
+  {"name": "UIKit scene sessions", "gist": "Scene configuration, scene delegate and activation requests replace app-delegate window duties.", "weight": "major", "pages": [1210, 1214]},
+  {"name": "SwiftUI scene types", "gist": "An App composes Scenes (WindowGroup, Window, DocumentGroup, Settings) that hold Views.", "weight": "major", "pages": [1214, 1216]},
+  {"name": "Opening windows from SwiftUI", "gist": "Call openWindow with an identifier matching a WindowGroup value type, e.g. from a context menu.", "weight": "major", "pages": [1219, 1220]},
+  {"name": "Adaptive layout instead of idiom checks", "gist": "iPad windows can be small, so size views adaptively instead of testing the idiom.", "weight": "minor", "pages": [1216, 1217]},
+  {"name": "Cross-window data changes", "gist": "Handle a model changed or deleted in one window while another shows it.", "weight": "minor", "pages": [1217, 1218]},
+  {"name": "Singletons and windows", "gist": "Per-window state, such as the signed-in profile, does not belong on a singleton.", "weight": "minor", "pages": [1218]},
+  {"name": "Drag and drop across windows", "gist": "Controls holding user-editable data should accept drops and offer drags.", "weight": "minor", "pages": [1220]},
+  {"name": "Pinch to open a window", "gist": "A pinch-out gesture opens a window in the prominent style.", "weight": "minor", "pages": [1221]}
+],
+"apis": [
+  {"name": "UIApplicationSceneManifest", "framework": "UIKit", "kind": "constant", "weight": "major", "note": "Info.plist key; set UIApplicationSupportsMultipleScenes to true inside.", "pages": [1211]},
+  {"name": "UISceneConfiguration", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Return from the app delegate; set its delegateClass.", "pages": [1211, 1212]},
+  {"name": "UIWindowSceneDelegate", "framework": "UIKit", "kind": "protocol", "weight": "major", "note": "Scene delegate protocol; gives the window property.", "pages": [1212]},
+  {"name": "scene(_:willConnectTo:options:)", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Create the UIWindow and root controller; restore state.", "pages": [1212]},
+  {"name": "UISceneSessionActivationRequest", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Wraps role, user activity and options to open a window.", "pages": [1213, 1214]},
+  {"name": "activateSceneSession", "framework": "UIKit", "kind": "method", "weight": "major", "note": "Call on UIApplication.shared with the request.", "pages": [1214]},
+  {"name": "WindowGroup", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Default multi-window scene; init takes a value type for openWindow.", "pages": [1215, 1220]},
+  {"name": "Window", "framework": "SwiftUI", "kind": "struct", "weight": "major", "note": "Single-instance scene for one-off windows.", "pages": [1215, 1216]},
+  {"name": "supportsMultipleWindows", "framework": "SwiftUI", "kind": "property", "weight": "minor", "note": "Environment value reporting multi-window support.", "pages": [1216]},
+  {"name": "openWindow", "framework": "SwiftUI", "kind": "property", "weight": "major", "note": "Environment action; open a window by value.", "pages": [1219]},
+  {"name": "collectionView(_:sceneActivationConfigurationForItemAt:point:)", "framework": "UIKit", "kind": "method", "weight": "minor", "note": "Return an activation configuration for pinch-out opening.", "pages": [1221]},
+  {"name": "UIWindowScene.ActivationInteraction", "framework": "UIKit", "kind": "class", "weight": "minor", "note": "Install on a UIView for pinch-out opening.", "pages": [1221]}
+],
+"mentions": ["Stage Manager", "visionOS", "Combine", "Auto Layout"],
+"rules": [
+  {"rule": "Support multiple windows in every iPadOS app, unless it is very specialized and has a real reason not to.", "kind": "do", "pages": [1205, 1210]},
+  {"rule": "Test resizing in Stage Manager and combined modes such as Split View with Slide Over, and that data and state show in every window.", "kind": "test", "pages": [1206, 1209]},
+  {"rule": "If a flow is short and focused, use the prominent style; for side-by-side windows use standard; otherwise automatic.", "kind": "if-then", "pages": [1209, 1210]},
+  {"rule": "In UIKit, add the scene manifest with UIApplicationSupportsMultipleScenes true to Info.plist if absent.", "kind": "do", "pages": [1211]},
+  {"rule": "Set delegateClass on the UISceneConfiguration your app delegate returns; scenes now handle things like opening URLs.", "kind": "do", "pages": [1211, 1212]},
+  {"rule": "In willConnectTo, require a UIWindowScene, build the window and root controller, and restore from connection options or the session's restoration activity.", "kind": "do", "pages": [1212, 1213]},
+  {"rule": "Open a UIKit window by passing a user activity to activateSceneSession, with model IDs in userInfo; list the activity type under NSUserActivityTypes in Info.plist.", "kind": "do", "pages": [1213, 1214]},
+  {"rule": "In SwiftUI, start with WindowGroup; use Window where only one instance makes sense, such as a game.", "kind": "if-then", "pages": [1215, 1216]},
+  {"rule": "Do not branch layout on userInterfaceIdiom; use Auto Layout, ViewThatFits or size classes.", "kind": "dont", "pages": [1216, 1217]},
+  {"rule": "If a model shown in one window changes or is deleted in another, observe it and offer restore or close the view.", "kind": "if-then", "pages": [1217, 1218]},
+  {"rule": "Keep per-window state off singletons; reserve them for settings every window honors, like accessibility settings.", "kind": "dont", "pages": [1218]},
+  {"rule": "Open windows from context menus with openWindow, passing an identifier rather than the whole model.", "kind": "do", "pages": [1219]},
+  {"rule": "Make the identifier Hashable and Codable; its type must match the WindowGroup's value type, and each unique value gets a window.", "kind": "fact", "pages": [1219, 1220]},
+  {"rule": "Accept drops, and offer drags, on controls that edit user data such as photos, text and URLs.", "kind": "do", "pages": [1220]}
+],
+"code_patterns": [
+  {"shows": "Info.plist scene manifest and NSUserActivityTypes entries.", "framework": "other", "pages": [1211, 1214]},
+  {"shows": "App delegate returning a UISceneConfiguration; SceneDelegate building the window and restoring state.", "framework": "uikit", "pages": [1211, 1212]},
+  {"shows": "UIAction building an NSUserActivity and UISceneSessionActivationRequest to open a window.", "framework": "uikit", "pages": [1213, 1214]},
+  {"shows": "SwiftUI App with a WindowGroup and a single Window.", "framework": "swiftui", "pages": [1215]},
+  {"shows": "Button calling openWindow(value:) paired with WindowGroup(for:).", "framework": "swiftui", "pages": [1219, 1220]}
+],
+"references": [
+  {"to": "ux-quick-look", "why": "Quick Look opens a prominent window via QLPreviewSceneActivationConfiguration.", "pages": [1210]},
+  {"to": "tech-drag-and-drop", "why": "Implementation details for drag and drop.", "pages": [1220]}
+],
+"synonyms": [
+  {"term": "multiple windows", "also": ["multi-window", "multiple scenes", "multitasking"]},
+  {"term": "scene delegate", "also": ["SceneDelegate", "UIWindowScene"]},
+  {"term": "open a new window", "also": ["openWindow", "activateSceneSession"]}
+],
+"version_sensitive": [
+  {"claim": "Multiple windows debuted on the platform in iOS 13.", "ios": "iOS 13", "why": "Historical claim; windowing may have changed.", "risk": "low", "pages": [1205]},
+  {"claim": "Stage Manager, Slide Over, Split View and Picture in Picture are the multitasking modes; Stage Manager is macOS-like.", "ios": null, "why": "iPadOS windowing may have been redesigned.", "risk": "high", "pages": [1205, 1209]},
+  {"claim": "Windows exist on macOS, iPadOS and visionOS but not iOS, tvOS or watchOS; iOS may get them.", "ios": null, "why": "Platform support may have changed.", "risk": "medium", "pages": [1205, 1206]},
+  {"claim": "Window presentation styles are prominent, standard and automatic.", "ios": null, "why": "Window presentation APIs may have changed.", "risk": "medium", "pages": [1209, 1210]},
+  {"claim": "The app delegate manages scenes, scene delegates take over duties like URL opening, and modern apps already have the scene manifest.", "ios": null, "why": "UIKit lifecycle requirements may have changed.", "risk": "medium", "pages": [1210, 1211]},
+  {"claim": "A new SwiftUI app in Xcode supports multiple windows out of the box.", "ios": null, "why": "Xcode templates change.", "risk": "low", "pages": [1214]},
+  {"claim": "supportsMultipleWindows is true for iPad SwiftUI apps with the plist keys and for macOS; visionOS unverified.", "ios": null, "why": "Platform behavior may have changed.", "risk": "low", "pages": [1216]},
+  {"claim": "The newDocument and openDocument environment actions are macOS only.", "ios": null, "why": "SwiftUI availability may have expanded.", "risk": "medium", "pages": [1220]},
+  {"claim": "UIWindowScene.ActivationInteraction and the collection view delegate give pinch-to-open in the prominent style.", "ios": null, "why": "Gesture and API behavior may have changed.", "risk": "low", "pages": [1221]}
+]
+}

@@ -1,0 +1,78 @@
+{
+"id": "ux-sf-symbols",
+"shape": "feature-guide",
+"frameworks": ["swiftui", "uikit"],
+"concepts": [
+  {"name": "SF Symbols", "gist": "Vector icons bundled with iOS that behave like text: sized by font, aligned to San Francisco, adapting to Dynamic Type and Bold Text.", "weight": "major", "pages": [945, 947]},
+  {"name": "Weights, variants and localization", "gist": "Weight comes from font weight, variants add circle, fill, slash and more, and many symbols flip for right-to-left.", "weight": "minor", "pages": [947, 949]},
+  {"name": "Symbol rendering modes", "gist": "Monochrome, hierarchical, palette, multicolor and automatic map colors and opacity onto up to three symbol layers.", "weight": "major", "pages": [946, 951]},
+  {"name": "Variable fills", "gist": "A 0 to 1 value fills part of a symbol and dims the rest, for volume, strength, progress or loading.", "weight": "major", "pages": [951, 953]},
+  {"name": "Symbol recipes in SwiftUI and UIKit", "gist": "Paired code for each rendering mode, combined configurations, image scale, variable fill and variants.", "weight": "major", "pages": [955, 959]},
+  {"name": "Finding and previewing symbols", "gist": "Browse names in Xcode or the SF Symbols app, which previews modes and availability.", "weight": "minor", "pages": [953, 960]},
+  {"name": "Sizing symbols with fonts", "gist": "Size symbols with font styles or point sizes, not frames, so they track text and Dynamic Type.", "weight": "minor", "pages": [960, 961]},
+  {"name": "Loading states with symbols", "gist": "Drive a symbol's variable value from 0 to 1 progress, then swap to a completion symbol.", "weight": "minor", "pages": [961, 962]},
+  {"name": "Reserved symbols", "gist": "Some symbols (such as iCloud ones) may only refer to the Apple service they name.", "weight": "minor", "pages": [963]},
+  {"name": "SwiftUI symbol conveniences", "gist": "Material foreground styles, Label, inline symbols in Text, symbolVariant on a container.", "weight": "minor", "pages": [963, 964]},
+  {"name": "Symbol animations", "gist": "symbolEffect offers transition, discrete and variable color effects, toggled with isActive or triggered by a value.", "weight": "major", "pages": [964, 966]},
+  {"name": "Magic replace", "gist": "Swapping structurally related symbols animates only the changed parts instead of a plain replace.", "weight": "minor", "pages": [966, 967]}
+],
+"apis": [
+  {"name": "systemName", "framework": "SwiftUI, UIKit", "kind": "other", "weight": "major", "note": "Image and UIImage initializer argument; an unknown name gives a nil image, not a crash.", "pages": [953]},
+  {"name": "UIImage.SymbolConfiguration", "framework": "UIKit", "kind": "class", "weight": "major", "note": "Holds colors, size, weight, scale; initializers hierarchicalColor, paletteColors, preferringMulticolor, textStyle.", "pages": [956, 958]},
+  {"name": "preferredSymbolConfiguration", "framework": "UIKit", "kind": "property", "weight": "major", "note": "Assign a configuration to an image view; merge two with applying.", "pages": [956, 958]},
+  {"name": "symbolRenderingMode", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Choose .hierarchical, .palette or .multicolor; monochrome is the default.", "pages": [956, 958]},
+  {"name": "foregroundStyle", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Several arguments imply palette mode; also accepts a material.", "pages": [956, 963]},
+  {"name": "variableValue", "framework": "SwiftUI, UIKit", "kind": "other", "weight": "major", "note": "Image/UIImage initializer argument, 0 to 1, for partial fills; ignored if unsupported.", "pages": [958, 962]},
+  {"name": "symbolVariant", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Applies a variant such as .circle; an environment value, so it cascades to children.", "pages": [959, 964]},
+  {"name": "symbolEffect", "framework": "SwiftUI", "kind": "modifier", "weight": "major", "note": "Animates a symbol; isActive for one-shot effects, value and options for repeatable ones.", "pages": [964, 966]},
+  {"name": ".replace.magic", "framework": "SwiftUI", "kind": "other", "weight": "minor", "note": "Animates only the changed parts when two symbols are structurally similar.", "pages": [965]},
+  {"name": "contentTransition", "framework": "SwiftUI", "kind": "modifier", "weight": "minor", "note": "Pass .symbolEffect to get magic replace when the symbol name changes.", "pages": [966]},
+  {"name": "SF Symbols app", "framework": "SF Symbols", "kind": "tool", "weight": "major", "note": "Apple's app to browse symbols, preview modes, check availability and reserved status, copy names.", "pages": [954, 960]}
+],
+"mentions": ["Combine", "Progress", "UIImageView", "tintColor", "foregroundColor", "chevron.backward", "thickMaterial", ".appear", ".disappear", ".replace", ".automatic", ".bounce", ".pulse", ".rotate", ".scale", ".wiggle", ".breathe", "imageScale", "Label", ".variableColor"],
+"rules": [
+  {"rule": "Treat a symbol as text: set weight, size and scale with font APIs, not image geometry.", "kind": "do", "pages": [945, 947]},
+  {"rule": "Size symbols with a font style or point size (such as headline), never a frame height, so they match text and Dynamic Type.", "kind": "do", "pages": [960, 961]},
+  {"rule": "If a symbol has a direction, use a direction-aware name such as chevron.backward so it flips for right-to-left languages.", "kind": "if-then", "pages": [947]},
+  {"rule": "Expect the system to prefer filled variants in tab bars and swipe actions, and outlined ones in navigation bars.", "kind": "fact", "pages": [948]},
+  {"rule": "Request a variant by name (heart.circle) in UIKit; in SwiftUI use the name or symbolVariant, and apply it on a container to cover all children.", "kind": "do", "pages": [959, 964]},
+  {"rule": "If a symbol lacks the requested rendering mode, expect a silent fallback to the default, typically monochrome.", "kind": "fact", "pages": [949]},
+  {"rule": "For monochrome use tintColor in UIKit and foregroundColor in SwiftUI; hierarchical needs one color via hierarchicalColor or .hierarchical.", "kind": "do", "pages": [955, 956]},
+  {"rule": "Palette colors up to three layers; with two colors the tertiary reuses the secondary. In SwiftUI, several foregroundStyle arguments imply palette.", "kind": "fact", "pages": [950, 957]},
+  {"rule": "Do not expect full color control in multicolor; the system may force parts (such as red on a delete symbol).", "kind": "dont", "pages": [950]},
+  {"rule": "To set color and size together in UIKit, build two configurations and merge them with applying.", "kind": "do", "pages": [957, 958]},
+  {"rule": "Pass variableValue from 0 to 1 for partial fills; symbols without variable fill ignore it without error.", "kind": "fact", "pages": [951, 959]},
+  {"rule": "For progress, track a 0 to 1 value like Progress, feed it to variableValue, and swap to a completion symbol when done.", "kind": "do", "pages": [962]},
+  {"rule": "Verify symbols in the SF Symbols app: copy names, and check the inspector for mode previews, localization and OS availability.", "kind": "test", "pages": [953, 960]},
+  {"rule": "If a symbol shows the information button in the SF Symbols app, use it only for the named Apple service or risk app review rejection.", "kind": "if-then", "pages": [963]},
+  {"rule": "Pass isActive to toggling effects (such as .disappear); pass value and options (such as .repeat(.continuous)) to repeatable ones.", "kind": "do", "pages": [966]},
+  {"rule": "To swap related symbols (pencil and pencil.slash) smoothly, apply contentTransition(.symbolEffect); unrelated symbols get the classic replace.", "kind": "if-then", "pages": [966, 967]}
+],
+"code_patterns": [
+  {"shows": "Monochrome, hierarchical, palette and multicolor symbols: UIKit via tintColor or SymbolConfiguration, SwiftUI via modifiers.", "framework": "both", "pages": [955, 957]},
+  {"shows": "Combining color and font configurations with applying; image scale; variableValue; variant by name or symbolVariant.", "framework": "both", "pages": [957, 959]},
+  {"shows": "Frame-height sizing (avoid) versus font-based sizing of a symbol.", "framework": "swiftui", "pages": [960, 961]},
+  {"shows": "Export progress indicator: a Combine Timer drives variableValue, then a completion symbol replaces it.", "framework": "swiftui", "pages": [962]},
+  {"shows": "symbolEffect with isActive, with value and options; magic replace via contentTransition; Label and symbol inside Text.", "framework": "swiftui", "pages": [964, 966]}
+],
+"references": [],
+"synonyms": [
+  {"term": "SF Symbols", "also": ["SFSymbols", "system images", "system icons"]},
+  {"term": "Rendering modes", "also": ["rendering styles"]},
+  {"term": "Variable fill", "also": ["variable value", "partial fill"]},
+  {"term": "Magic replace", "also": ["smart replace", "replace.magic"]},
+  {"term": "Symbol effect", "also": ["symbol animation"]}
+],
+"version_sensitive": [
+  {"claim": "System prefers filled variants in tab bars and swipe actions, outlined in navigation bars.", "ios": null, "why": "Bar appearance was redesigned in iOS 26 (Liquid Glass).", "risk": "high", "pages": [948]},
+  {"claim": "A symbol can take a material style, shown with foregroundStyle(.thickMaterial).", "ios": null, "why": "Materials were redesigned in iOS 26.", "risk": "high", "pages": [963]},
+  {"claim": "Monochrome is the usual default mode and has existed since SF Symbols began in iOS 13.", "ios": "iOS 13", "why": "Default and automatic mode behavior may have changed.", "risk": "low", "pages": [949]},
+  {"claim": "The set has over 4,000 symbols (4,014 in the app screenshot) and keeps growing.", "ios": null, "why": "The count changes with each release.", "risk": "medium", "pages": [945, 955]},
+  {"claim": "SF Symbols app comes from Apple's design site, not the App Store; Cmd+Shift+V copies a name; Prefer Magic Replace previews magic replace.", "ios": null, "why": "App distribution, shortcuts and menu items may differ.", "risk": "medium", "pages": [954, 966]},
+  {"claim": "Xcode's symbol browser opens with Cmd+Shift+L, and most Xcode versions log a console message for a missing symbol.", "ios": null, "why": "Xcode shortcuts and logging may differ.", "risk": "low", "pages": [953]},
+  {"claim": "Animation effects (appear, disappear, replace, replace.magic, bounce, pulse, rotate, scale, wiggle, breathe, variableColor) are listed 'as of now'.", "ios": null, "why": "Effects may have been added and behavior changed.", "risk": "medium", "pages": [964, 965]},
+  {"claim": "Magic replace interpolates between related symbols such as slash variants, replacing the older transition-in-and-out approach.", "ios": null, "why": "Described as new; API and behavior may have evolved.", "risk": "medium", "pages": [966, 967]},
+  {"claim": "Reserved symbols such as iCloud ones may only denote the Apple service they name, or app review will likely reject the app.", "ios": null, "why": "Review rules and the reserved set can change.", "risk": "medium", "pages": [963]},
+  {"claim": "HIG typography table gives iOS point sizes per text style at default Large Dynamic Type (Large Title 34 to Caption 2 11).", "ios": null, "why": "Apple may adjust text style sizes.", "risk": "medium", "pages": [961]}
+]
+}
