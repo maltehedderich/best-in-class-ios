@@ -1,8 +1,8 @@
-# Plan: *A Best-in-Class iOS App* → LLM wiki → agent skill
+# Plan: _A Best-in-Class iOS App_ → LLM wiki → agent skill
 
 ## Goal
 
-Turn `best-in-class-ios-58.pdf` (Jordan Morgan's five-book series *A Best-in-Class iOS App*, May 2025 edition, a [free download](https://www.bestinclassiosapp.com/#downloads)) into two things:
+Turn `best-in-class-ios-58.pdf` (Jordan Morgan's five-book series _A Best-in-Class iOS App_, May 2025 edition, a [free download](https://www.bestinclassiosapp.com/#downloads)) into two things:
 
 1. **An LLM wiki** following [Karpathy's pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It has three layers: immutable raw sources, a wiki of interlinked markdown pages that the LLM owns, and a schema file (`AGENTS.md`) that defines conventions and the ingest, query and lint workflows.
 2. **An installable agent skill.** Coding agents use it to reach the right guidance in a few reads while they build, design or review iOS apps.
@@ -12,65 +12,65 @@ Turn `best-in-class-ios-58.pdf` (Jordan Morgan's five-book series *A Best-in-Cla
 Tick a step when its "Done when" holds, and tick the phase once all its steps are ticked. [log.md](log.md) has the details. Phase 10 is ongoing maintenance, so it has no box.
 
 - [x] **Phase 0: Set up**
-  - [x] Create the layout and move the PDF to `raw/`
-  - [x] `AGENTS.md`, `CLAUDE.md`, source-card template
-  - [x] Settle the decisions and log them
-  - [x] Commit
-- [ ] **Phase 1: Extract the book into the raw layer**
-  - [x] 1.1 Repair the outline → `raw/toc.yaml`
-  - [x] 1.2 Write `tools/extract.py`
-  - [x] 1.3 Verify extraction (automatic checks + visual comparison)
-  - [x] 1.4 Describe images
-  - [ ] 1.5 Freeze `raw/`, human skim of three chapters
+    - [x] Create the layout and move the PDF to `raw/`
+    - [x] `AGENTS.md`, `CLAUDE.md`, source-card template
+    - [x] Settle the decisions and log them
+    - [x] Commit
+- [x] **Phase 1: Extract the book into the raw layer**
+    - [x] 1.1 Repair the outline → `raw/toc.yaml`
+    - [x] 1.2 Write `tools/extract.py`
+    - [x] 1.3 Verify extraction (automatic checks + visual comparison)
+    - [x] 1.4 Describe images
+    - [x] 1.5 Freeze `raw/`, human skim of three chapters
 - [ ] **Phase 2: Source cards and digests for every chapter**
 - [ ] **Phase 3: Design the wiki**
-  - [ ] Page types, templates, frontmatter schema
-  - [ ] `meta/manifest.yaml`
-  - [ ] `AGENTS.md` v1
-  - [ ] Checkpoint: human review of manifest and templates
+    - [ ] Page types, templates, frontmatter schema
+    - [ ] `meta/manifest.yaml`
+    - [ ] `AGENTS.md` v1
+    - [ ] Checkpoint: human review of manifest and templates
 - [ ] **Phase 4: Build and lint tooling**
 - [ ] **Phase 5: Compile the wiki**
-  - [ ] 5.1 Pilot cluster, critique, templates locked
-  - [ ] 5.2 Fan out over all manifest clusters
-  - [ ] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
+    - [ ] 5.1 Pilot cluster, critique, templates locked
+    - [ ] 5.2 Fan out over all manifest clusters
+    - [ ] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
 - [ ] **Phase 6: Integrate and verify**
-  - [ ] 6.1 Integration and `overview.md`
-  - [ ] 6.2 Faithfulness check
-  - [ ] 6.3 Adjudicate and fix
-  - [ ] 6.4 Coverage check
+    - [ ] 6.1 Integration and `overview.md`
+    - [ ] 6.2 Faithfulness check
+    - [ ] 6.3 Adjudicate and fix
+    - [ ] 6.4 Coverage check
 - [ ] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
-  - [ ] 8.1 `SKILL.md`
-  - [ ] 8.2 `tools/build_skill.py`
-  - [ ] 8.3 Install and test from another project
+    - [ ] 8.1 `SKILL.md`
+    - [ ] 8.2 `tools/build_skill.py`
+    - [ ] 8.3 Install and test from another project
 - [ ] **Phase 9: Evaluate and iterate**
-  - [ ] 9.1 Eval set
-  - [ ] 9.2 Runs (with skill, raw + grep, no skill)
-  - [ ] 9.3 Grade and analyze failures
-  - [ ] 9.4 Fix and rerun until the targets are met
+    - [ ] 9.1 Eval set
+    - [ ] 9.2 Runs (with skill, raw + grep, no skill)
+    - [ ] 9.3 Grade and analyze failures
+    - [ ] 9.4 Fix and rerun until the targets are met
 
 ## What we're working with
 
 Findings from probing the PDF with PyMuPDF:
 
-| Fact | Consequence |
-|---|---|
-| 1,461 pages. The PDF page index equals the printed page number. | Citations can use PDF page numbers directly. |
-| Parts: Introduction (pp. 1–15), Book One: Accessibility (16–386), Book Two: Design (387–605), Book Three: User Experience (606–1011), Book Four: iOS Technologies and Frameworks (1012–1420), The Journal: quick tips (1421–1461). About 100 chapters. | The four books make a natural first-level domain split. |
-| Real text layer, about 1.65M characters (≈400k tokens). | No OCR needed. The whole book fits in a 1M context, but no single step should need to read all of it. |
-| Consistent fonts: body `AvenirNext-Regular` 12, headings `AvenirNext-Bold` 18/12, code `CourierNewPSMT` 11–12. | Headings and code blocks can be detected from the font, so extraction can be a script. |
-| Body text is full of soft hyphens (U+00AD), has line-end hyphenation, and each page starts with its page number. | Cleanup rules are needed. Naive extraction turns "accessibility" into "ac­ces­si­bil­ity". |
-| The PDF outline has 939 entries with nesting errors. For example, every chapter from "In-App Purchases" (p. 688) and from "Share and Action Extensions" (p. 1308) onward sits at level 1, and some "How it Works" and "Tips" sections hang off the wrong parent. The printed TOC is on pp. 1–5. | The outline has to be repaired before chapters can be split. |
-| 492 images on 480 pages (485 exported; 13 tiny inline glyphs are dropped), mostly UI screenshots and diagrams. 17 pages have almost no text. | Agents won't see the images, so informative ones need text descriptions. |
-| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters open with a TL;DR blurb instead. | Summaries and rule lists come almost free. |
-| Chapters start mid-page: a chapter's heading follows the previous chapter's takeaways on the same page (p. 34 ends Basics and starts VoiceOver). | Neighbouring chapters share a boundary page. Extraction splits at headings, not page breaks. |
-| Published May 2025, before iOS 26 (Liquid Glass) and later releases. | Some advice is stale, especially on bars, materials and newer APIs. That needs explicit handling. |
+| Fact                                                                                                                                                                                                                                                                                            | Consequence                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 1,461 pages. The PDF page index equals the printed page number.                                                                                                                                                                                                                                 | Citations can use PDF page numbers directly.                                                          |
+| Parts: Introduction (pp. 1–15), Book One: Accessibility (16–386), Book Two: Design (387–605), Book Three: User Experience (606–1011), Book Four: iOS Technologies and Frameworks (1012–1420), The Journal: quick tips (1421–1461). About 100 chapters.                                          | The four books make a natural first-level domain split.                                               |
+| Real text layer, about 1.65M characters (≈400k tokens).                                                                                                                                                                                                                                         | No OCR needed. The whole book fits in a 1M context, but no single step should need to read all of it. |
+| Consistent fonts: body `AvenirNext-Regular` 12, headings `AvenirNext-Bold` 18/12, code `CourierNewPSMT` 11–12.                                                                                                                                                                                  | Headings and code blocks can be detected from the font, so extraction can be a script.                |
+| Body text is full of soft hyphens (U+00AD), has line-end hyphenation, and each page starts with its page number.                                                                                                                                                                                | Cleanup rules are needed. Naive extraction turns "accessibility" into "ac­ces­si­bil­ity".            |
+| The PDF outline has 939 entries with nesting errors. For example, every chapter from "In-App Purchases" (p. 688) and from "Share and Action Extensions" (p. 1308) onward sits at level 1, and some "How it Works" and "Tips" sections hang off the wrong parent. The printed TOC is on pp. 1–5. | The outline has to be repaired before chapters can be split.                                          |
+| 492 images on 480 pages (485 exported; 13 tiny inline glyphs are dropped), mostly UI screenshots and diagrams. 17 pages have almost no text.                                                                                                                                                    | Agents won't see the images, so informative ones need text descriptions.                              |
+| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters open with a TL;DR blurb instead.                                                            | Summaries and rule lists come almost free.                                                            |
+| Chapters start mid-page: a chapter's heading follows the previous chapter's takeaways on the same page (p. 34 ends Basics and starts VoiceOver).                                                                                                                                                | Neighbouring chapters share a boundary page. Extraction splits at headings, not page breaks.          |
+| Published May 2025, before iOS 26 (Liquid Glass) and later releases.                                                                                                                                                                                                                            | Some advice is stale, especially on bars, materials and newer APIs. That needs explicit handling.     |
 
 ## Principles
 
 1. **Three layers.** `raw/` (PDF, faithful markdown, images) is frozen after Phase 1 and only read from then on. `sources/` and `wiki/` belong to the LLM. `AGENTS.md` is the schema, and `CLAUDE.md` points to it.
 2. **Reuse the founder-playbook conventions** (`~/Projects/founder-playbook`): flat `wiki/` with categories in frontmatter, one template per page type, ≤150 lines per page, one concept per page, relative links plus `## Related`, a generated `index.md`, `log.md`, `backlog.md`, `tools/wiki.py build|lint`, and `stub → draft → reviewed` status.
-   - Difference: there is only one source, so evidence tiers and confidence badges don't apply. They are replaced by page-level citations (`[@a11y-dynamic-type p.208]`) and a `currency` field for staleness (see Phase 7).
+    - Difference: there is only one source, so evidence tiers and confidence badges don't apply. They are replaced by page-level citations (`[@a11y-dynamic-type p.208]`) and a `currency` field for staleness (see Phase 7).
 3. **Write for an agent that is coding.** Lead with rules and decisions ("If X → do Y"). Include Do/Don't lists, SwiftUI and UIKit code side by side, pitfalls, and how to test. The wiki is not a book summary.
 4. **Scripts for deterministic work, models for judgment.** Extraction, index building, link checks and skill packaging are all scripts.
 5. **One owner per page.** A manifest fixed before writing starts says which agent writes which page, so parallel writers can't create near-duplicates.
@@ -109,12 +109,12 @@ best-in-class-ios/
 
 ## Model assignment rules
 
-| Class | Use it for | Why |
-|---|---|---|
-| **Script** (no model) | Extraction, cleanup, index build, link and schema lint, skill build | Deterministic, repeatable, free |
-| **Sonnet 5.5** ($2/$10 per MTok) | High-volume work with a clear spec and checkable output: outline repair, extraction QA, image descriptions, source cards and digests, API cards, faithfulness checks, tooling code, eval runs | It handles well-specified tasks fine, and these phases read the most tokens |
-| **Opus 5.5** ($4/$20) | Synthesis and writing that needs judgment at moderate volume: topic, playbook, checklist and hub pages, integration, the currency pass, SKILL.md, eval authoring and grading | Best writing quality per dollar |
-| **Fable 5.2** ($8/$40) | A few small-input, high-impact decisions: the wiki's structure (ontology and manifest), the pilot critique, and the eval failure analysis | Most capable model. A better decision here saves rework across hundreds of pages, and its inputs are digests rather than the full book |
+| Class                            | Use it for                                                                                                                                                                                    | Why                                                                                                                                    |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Script** (no model)            | Extraction, cleanup, index build, link and schema lint, skill build                                                                                                                           | Deterministic, repeatable, free                                                                                                        |
+| **Sonnet 5.5** ($2/$10 per MTok) | High-volume work with a clear spec and checkable output: outline repair, extraction QA, image descriptions, source cards and digests, API cards, faithfulness checks, tooling code, eval runs | It handles well-specified tasks fine, and these phases read the most tokens                                                            |
+| **Opus 5.5** ($4/$20)            | Synthesis and writing that needs judgment at moderate volume: topic, playbook, checklist and hub pages, integration, the currency pass, SKILL.md, eval authoring and grading                  | Best writing quality per dollar                                                                                                        |
+| **Fable 5.2** ($8/$40)           | A few small-input, high-impact decisions: the wiki's structure (ontology and manifest), the pilot critique, and the eval failure analysis                                                     | Most capable model. A better decision here saves rework across hundreds of pages, and its inputs are digests rather than the full book |
 
 **Execution:** each step runs as a Claude Code subagent with a `model` override. The fan-out steps (1.4, 2, 5.2, 6.2, 9.2) also suit a Workflow run if you ask for one.
 
@@ -135,6 +135,7 @@ Dump the 939 outline entries and the printed TOC (pp. 1–5). Sonnet produces `r
 
 **1.2 Write `tools/extract.py`** · Sonnet writes it; the script does the work
 PyMuPDF with font-aware rules:
+
 - strip U+00AD, join line-end hyphenation (never inside code), drop running page numbers;
 - turn `CourierNewPSMT` spans into fenced ` ```swift ` blocks, keep indentation (tab indents are separate whitespace-only PDF lines), and split a fence at a page break so that each part sits under its own page anchor, but re-join a line the PDF wrapped across the break;
 - turn `AvenirNext-Bold` 18/12 lines into headings, with levels taken from `toc.yaml`;
@@ -146,6 +147,7 @@ PyMuPDF with font-aware rules:
 First run `pymupdf4llm` on 20 sample pages as a baseline. Use it only if it handles code blocks and soft hyphens at least as well as the custom path.
 
 **1.3 Verify** · script + Sonnet (vision)
+
 - Automatic checks: ≥99% of the PDF's normalized characters appear in the output, no U+00AD remains, code fences are balanced, every `toc.yaml` entry appears as a heading, and no chapter is empty. `uv run tools/verify_extract.py check` runs them (plus per-page code coverage and an indentation check against the PDF's character positions); `sample` renders the pages and markdown slices for the visual part.
 - Visual check: Sonnet compares about 40 rendered pages (weighted toward code-heavy and list-heavy pages) with their markdown and reports defects. Fix the script, rerun, and repeat until the report is clean.
 
@@ -160,6 +162,7 @@ Commit `toc.yaml` and log `## [date] ingest | raw extraction`. `raw/chapters/` a
 ## Phase 2: Ingest one chapter at a time (source cards + digests) · Sonnet, parallel
 
 A fresh agent per chapter reads only that chapter and writes two files:
+
 - `sources/<chapter-id>.md`: page range, a 3–5 sentence summary, the chapter's "Three Key Takeaways" (paraphrased, with page refs), and a section map with page anchors.
 - `meta/digests/<chapter-id>.json`: candidate concepts; APIs and types the chapter really teaches (with pages); rules (do/don't, if→then); code patterns (what each shows, with pages); references to other chapters; synonyms; **version-sensitive claims** (anything tied to an iOS version or likely changed since May 2025); and whether the chapter covers SwiftUI, UIKit or both.
 
@@ -175,14 +178,14 @@ Inputs: `toc.yaml`, all digests and source cards, `AGENTS.md` v0, and founder-pl
 
 **Page types and templates.** Starting proposal:
 
-| Type | One per | Sections |
-|---|---|---|
-| `hub` | Domain (accessibility, design, ux, frameworks, dev-tooling) | Map, reading order, "start here for task X" |
-| `topic` | Feature or concept (Dynamic Type, VoiceOver, modality, loading states, context menus…) | When it matters · Rules · How it works · Implementation (SwiftUI / UIKit) · Pitfalls · How to test · Related |
-| `api` | Type or API the book teaches in depth (`UIAccessibilityCustomRotor`, `UndoManager`, `UISearchController`, `CKSyncEngine`…). Only APIs with real coverage, not every mention | What, when, minimal snippet, gotchas, linked topics |
-| `playbook` | Task that spans topics ("make a custom control accessible", "add a paywall", "polish for iPad") | Goal, steps, decision points, linked pages |
-| `checklist` | Review agents can run against code or UI (accessibility audit, launch readiness, iPad keyboard and pointer, localization) | Checkable items, each linked to its page |
-| `tip` | Journal items (simctl, plutil, launch arguments, schemes), grouped where it makes sense | Command or recipe, when to use it |
+| Type        | One per                                                                                                                                                                     | Sections                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `hub`       | Domain (accessibility, design, ux, frameworks, dev-tooling)                                                                                                                 | Map, reading order, "start here for task X"                                                                  |
+| `topic`     | Feature or concept (Dynamic Type, VoiceOver, modality, loading states, context menus…)                                                                                      | When it matters · Rules · How it works · Implementation (SwiftUI / UIKit) · Pitfalls · How to test · Related |
+| `api`       | Type or API the book teaches in depth (`UIAccessibilityCustomRotor`, `UndoManager`, `UISearchController`, `CKSyncEngine`…). Only APIs with real coverage, not every mention | What, when, minimal snippet, gotchas, linked topics                                                          |
+| `playbook`  | Task that spans topics ("make a custom control accessible", "add a paywall", "polish for iPad")                                                                             | Goal, steps, decision points, linked pages                                                                   |
+| `checklist` | Review agents can run against code or UI (accessibility audit, launch readiness, iPad keyboard and pointer, localization)                                                   | Checkable items, each linked to its page                                                                     |
+| `tip`       | Journal items (simctl, plutil, launch arguments, schemes), grouped where it makes sense                                                                                     | Command or recipe, when to use it                                                                            |
 
 **Frontmatter schema:** `type, title, summary` (one line, shown in the index), `aliases` (API names and synonyms for grep), `domains`, `frameworks` (swiftui/uikit), `platforms` (iphone/ipad), `sources` (chapter ids + pages), `currency`, `related`, `status`, `last_reviewed`.
 
@@ -197,6 +200,7 @@ Expect roughly 250–400 pages.
 ## Phase 4: Tooling · Sonnet
 
 Adapt founder-playbook's `tools/wiki.py`:
+
 - `build`: generate `index.md` (grouped by domain and type, one line per page from `summary`), backlinks, and the generated block in `backlog.md`.
 - `lint`: frontmatter schema; broken links and anchors; orphans with no inbound links; manifest pages missing from the wiki and wiki pages missing from the manifest; citations that don't resolve to a source card or fall outside its page range; duplicate aliases; pages over 150 lines; missing `## Related`; unbalanced code fences.
 
@@ -208,6 +212,7 @@ Adapt founder-playbook's `tools/wiki.py`:
 Build one cluster end to end, for example accessibility basics plus VoiceOver: the hub, about 5 topics, 4 API pages, 1 playbook and 1 checklist. Run lint. Fable then reads the pilot as an agent that has to implement a feature from it and reports what is missing, unclear or wrongly shaped. You review too. Adjust the templates and `AGENTS.md`, then lock them.
 
 **5.2 Fan out** · Opus and Sonnet in parallel, batched by manifest cluster (5–10 related pages per agent, so wording and links stay consistent)
+
 - `topic`, `playbook`, `checklist` and `hub` pages: **Opus**.
 - `api` and `tip` pages: **Sonnet**.
 
@@ -236,6 +241,7 @@ Every chapter's takeaways and Tips map to at least one wiki page. Anything left 
 ## Phase 7: Currency pass · Opus, with documentation lookups (recommended for v1)
 
 The book predates iOS 26. Agents building apps today need to know where it is out of date.
+
 - Start from the version-sensitive claims collected in Phase 2, then sweep the topics most likely affected: bars, navigation and materials under Liquid Glass; App Intents versus older Siri Shortcuts APIs; SwiftUI APIs added since iOS 18; deprecations.
 - Check each claim against current Apple documentation (ctx7, developer.apple.com, WWDC session pages).
 - **Never rewrite the book's claims.** Add a dated, sourced `## Since the book` section, and set `currency: current | updated | superseded`. Pages with superseded advice get a warning callout at the top.
@@ -246,14 +252,15 @@ The book predates iOS 26. Agents building apps today need to know where it is ou
 ## Phase 8: Build the skill
 
 **8.1 Design `SKILL.md`** · Opus, using the `skill-creator` skill
+
 - Name `best-in-class-ios`. The description should trigger when an agent builds, designs or reviews iOS/iPadOS apps (accessibility, design, UX polish, frameworks such as CloudKit, WidgetKit, App Clips, Handoff) and should not trigger for general Swift or debugging questions.
 - Body of about 150 lines or fewer:
-  - domain map linking to the hubs;
-  - routing table from common tasks to pages;
-  - lookup protocol: hub or index → page → source card → raw chapter, the last only when exact wording or full code is needed;
-  - `rg` recipes over `aliases`;
-  - how to apply the guidance: cite pages, respect `currency` warnings, and say when advice comes from outside the wiki;
-  - read-only rule for use from other projects.
+    - domain map linking to the hubs;
+    - routing table from common tasks to pages;
+    - lookup protocol: hub or index → page → source card → raw chapter, the last only when exact wording or full code is needed;
+    - `rg` recipes over `aliases`;
+    - how to apply the guidance: cite pages, respect `currency` warnings, and say when advice comes from outside the wiki;
+    - read-only rule for use from other projects.
 
 **8.2 Build script** · Sonnet
 `tools/build_skill.py` copies `wiki/`, `sources/`, `index.md`, `overview.md` and, depending on Decision 2, `raw/chapters/` into `dist/best-in-class-ios/references/`. It rewrites links to be relative inside the bundle, leaves out `log.md`, `backlog.md` and `meta/`, checks that every link resolves inside the bundle, and reports the size.
@@ -270,6 +277,7 @@ About 50 realistic agent tasks across the four books, each with expected key poi
 
 **9.2 Runs** · Sonnet and Opus as consumers
 Three conditions:
+
 - with the skill;
 - raw chapters plus grep only, which tests whether the compiled wiki beats plain retrieval;
 - no skill at all.
@@ -286,6 +294,7 @@ Fable turns the failures into structural fixes: missing pages, weak aliases, rou
 ## Phase 10: Maintenance (ongoing)
 
 These are Karpathy's three operations, defined in `AGENTS.md`:
+
 - **Ingest:** a new source (a WWDC session, an Apple doc change, a new edition of the book) goes into `raw/`, gets a source card, and updates the affected pages. Each ingest gets a log entry. A new edition is diffed chapter by chapter.
 - **Query:** good answers worked out inside the repo are filed back as `playbook` pages.
 - **Lint:** run `tools/wiki.py lint` regularly, plus an LLM pass for stale claims, orphans and concepts that lack a page.
@@ -296,30 +305,30 @@ Rebuild the skill after every change.
 
 ## Step → model summary
 
-| # | Step | Model |
-|---|---|---|
-| 0 | Set up, AGENTS.md v0 | Opus |
-| 1.1 | Repair outline → `toc.yaml` | Sonnet + script |
-| 1.2 | Extraction script | Sonnet (writes) → script (runs) |
-| 1.3 | Extraction QA | Script + Sonnet (vision) |
-| 1.4 | Image descriptions | Sonnet (vision) |
-| 2 | Source cards + digests | Sonnet (parallel) |
-| 3 | Ontology, manifest, templates, AGENTS.md v1 | **Fable** |
-| 4 | Build and lint tooling | Sonnet |
-| 5.1 | Pilot cluster | Opus writes, **Fable** critiques |
-| 5.2 | Topic, playbook, checklist, hub pages | Opus (parallel) |
-| 5.2 | API and tip pages | Sonnet (parallel) |
-| 6.1 | Integration, overview, hubs | Opus |
-| 6.2 | Faithfulness check | Sonnet (parallel) |
-| 6.3 | Adjudicate and fix | Opus |
-| 6.4 | Coverage check | Script + Sonnet |
-| 7 | Currency pass | Opus |
-| 8.1 | SKILL.md and description | Opus |
-| 8.2 | Skill build script | Sonnet |
-| 9.1 | Eval set | Opus |
-| 9.2 | Eval runs | Sonnet + Opus (as consumers) |
-| 9.3 | Grading / failure analysis | Opus / **Fable** |
-| 10 | Maintenance | Sonnet for lint passes, Opus for ingests |
+| #   | Step                                        | Model                                    |
+| --- | ------------------------------------------- | ---------------------------------------- |
+| 0   | Set up, AGENTS.md v0                        | Opus                                     |
+| 1.1 | Repair outline → `toc.yaml`                 | Sonnet + script                          |
+| 1.2 | Extraction script                           | Sonnet (writes) → script (runs)          |
+| 1.3 | Extraction QA                               | Script + Sonnet (vision)                 |
+| 1.4 | Image descriptions                          | Sonnet (vision)                          |
+| 2   | Source cards + digests                      | Sonnet (parallel)                        |
+| 3   | Ontology, manifest, templates, AGENTS.md v1 | **Fable**                                |
+| 4   | Build and lint tooling                      | Sonnet                                   |
+| 5.1 | Pilot cluster                               | Opus writes, **Fable** critiques         |
+| 5.2 | Topic, playbook, checklist, hub pages       | Opus (parallel)                          |
+| 5.2 | API and tip pages                           | Sonnet (parallel)                        |
+| 6.1 | Integration, overview, hubs                 | Opus                                     |
+| 6.2 | Faithfulness check                          | Sonnet (parallel)                        |
+| 6.3 | Adjudicate and fix                          | Opus                                     |
+| 6.4 | Coverage check                              | Script + Sonnet                          |
+| 7   | Currency pass                               | Opus                                     |
+| 8.1 | SKILL.md and description                    | Opus                                     |
+| 8.2 | Skill build script                          | Sonnet                                   |
+| 9.1 | Eval set                                    | Opus                                     |
+| 9.2 | Eval runs                                   | Sonnet + Opus (as consumers)             |
+| 9.3 | Grading / failure analysis                  | Opus / **Fable**                         |
+| 10  | Maintenance                                 | Sonnet for lint passes, Opus for ingests |
 
 **Where the tokens go:** Sonnet does most of the reading. The ≈400k-token book is read about three times in total, across source cards, the faithfulness check and QA samples. Opus writes the bulk of the pages but reads only the excerpts each page cites. Fable sees about 250k tokens across its three steps.
 
@@ -327,17 +336,17 @@ Rebuild the skill after every change.
 
 All four were settled on 2026-11-30 with the recommended option (see [log.md](log.md)).
 
-1. **Skill packaging.** *Recommended:* a self-contained snapshot built into `dist/` and symlinked into `~/.claude/skills/`. You asked for something installable, and this source rarely changes. *Alternative:* a pointer skill that reads the live repo, as founder-playbook does.
-2. **Ship the raw chapter text inside the skill?** *Recommended for private use:* yes. Agents can then pull full code samples and exact wording behind a citation. The book is free, but its text is still Jordan Morgan's copyright, so keep that build local and share only a variant without `raw/`.
-3. **Currency pass in v1?** *Recommended:* yes, because the Design book predates Liquid Glass. Skipping it saves one Opus phase but leaves stale design advice unmarked.
-4. **Git.** *Settled:* `.gitignore` keeps the PDF, `raw/chapters/`, `raw/assets/` and `dist/` out of git. Anyone can rebuild them from the free PDF, and the README sends readers to the author's site for it.
+1. **Skill packaging.** _Recommended:_ a self-contained snapshot built into `dist/` and symlinked into `~/.claude/skills/`. You asked for something installable, and this source rarely changes. _Alternative:_ a pointer skill that reads the live repo, as founder-playbook does.
+2. **Ship the raw chapter text inside the skill?** _Recommended for private use:_ yes. Agents can then pull full code samples and exact wording behind a citation. The book is free, but its text is still Jordan Morgan's copyright, so keep that build local and share only a variant without `raw/`.
+3. **Currency pass in v1?** _Recommended:_ yes, because the Design book predates Liquid Glass. Skipping it saves one Opus phase but leaves stale design advice unmarked.
+4. **Git.** _Settled:_ `.gitignore` keeps the PDF, `raw/chapters/`, `raw/assets/` and `dist/` out of git. Anyone can rebuild them from the free PDF, and the README sends readers to the author's site for it.
 
 ## Risks and mitigations
 
-| Risk | Mitigation |
-|---|---|
-| Extraction defects spread into every later layer | Phase 1 has the strictest gate: automatic checks plus visual comparison before `raw/` is frozen |
-| Invented APIs or code in wiki pages | Page-level citations, writer ≠ checker, lint that checks citations resolve to real page ranges |
-| Near-duplicates or too many tiny pages | Manifest fixed in Phase 3 with one owner per page; writers send gaps to the backlog instead of adding pages |
-| Stale advice presented as current | `currency` field, `## Since the book` sections, warning callouts |
-| Navigation too expensive for agents | Hubs, aliases and routing table, with reads and tokens per answer measured in Phase 9 |
+| Risk                                             | Mitigation                                                                                                  |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Extraction defects spread into every later layer | Phase 1 has the strictest gate: automatic checks plus visual comparison before `raw/` is frozen             |
+| Invented APIs or code in wiki pages              | Page-level citations, writer ≠ checker, lint that checks citations resolve to real page ranges              |
+| Near-duplicates or too many tiny pages           | Manifest fixed in Phase 3 with one owner per page; writers send gaps to the backlog instead of adding pages |
+| Stale advice presented as current                | `currency` field, `## Since the book` sections, warning callouts                                            |
+| Navigation too expensive for agents              | Hubs, aliases and routing table, with reads and tokens per answer measured in Phase 9                       |
