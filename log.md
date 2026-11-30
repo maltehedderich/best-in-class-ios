@@ -19,3 +19,14 @@ Append-only record of operations, newest at the bottom. Format and operation nam
 - Raw text in the skill: included in the local build, so agents can read full code samples and exact wording behind a citation. `dist/` stays gitignored. A build meant for sharing must leave `raw/` out, because the text is Jordan Morgan's copyright.
 - Currency pass: in v1 (Phase 7). The Design book predates iOS 26 and Liquid Glass.
 - Git: as settled in the plan. The PDF, `raw/chapters/`, `raw/assets/` and `dist/` stay out of git; `tools/extract.py` rebuilds `raw/` from the free PDF.
+
+## [2026-11-30] restructure | Phase 1.1: repaired outline → raw/toc.yaml
+- Added `tools/build_toc.py`. It takes chapters from the printed contents (pp. 1–5, which match the PDF outline entry for entry), takes sections from the outline and re-levels them relative to their chapter, then checks the invariants from AGENTS.md. `uv run tools/build_toc.py` rewrites `raw/toc.yaml`; `--check` only validates. No model was needed: the outline's errors were few and rule-based.
+- Result: 107 chapters, 828 sections, 0 check errors. Ids are the fixed table in the script (e.g. `a11y-actions`, `design-home`, `ux-purchases`, `tech-heart`).
+- Outline repairs: chapters from `ux-purchases` and `tech-extensions` onward, plus `a11y-assistive-access`, `a11y-inspector`, `a11y-shortcuts` and the epilogues, sat one level too high; "Three Key Takeaways" often hung off the preceding section (forced to level 1); in `ux-quick-look` "Tips" and "Three Key Takeaways" were chapter-level entries and the tip headings were un-nested (now level 2 under Tips); `a11y-settings` "Live Checks" was at chapter level.
+- Judgment calls:
+  - `intro-contents` is pp. 1–5, because Welcome starts mid-p. 5 below the end of the contents. The Phase 0 note said pp. 1–4.
+  - A chapter whose heading is the first text on its page does not share it with the previous chapter (3 of 106 boundaries), so ranges stay tight; every other boundary page is shared.
+  - Book headings ("Book Two: Design") sit above the first chapter on the same page and are not chapters. `journal-intro` is the untitled Journal preface (pp. 1421–1422), titled "Preface".
+- Found: Design chapters have no "Three Key Takeaways" (they open with a "TL;DR"), unlike what Phase 0 assumed. Only 73 of 107 chapters have takeaways. AGENTS.md and plan.md corrected; source cards for Design must use the TL;DR instead.
+- Open: sections in `a11y-dynamic-type` (Tips children at pp. 223–225 only) are sparse in the PDF outline; extraction in 1.2 detects headings from fonts and can fill the gap.

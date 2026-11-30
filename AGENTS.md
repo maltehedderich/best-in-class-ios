@@ -42,7 +42,7 @@ The PDF has 1,461 pages, and the PDF page index equals the printed page number, 
 
 | Key | Part | Pages |
 |---|---|---|
-| `intro` | Introduction (includes the printed contents, pp. 1–4) | 1–15 |
+| `intro` | Introduction (the printed contents `intro-contents` is pp. 1–5) | 1–15 |
 | `a11y` | Book One: Accessibility | 16–386 |
 | `design` | Book Two: Design | 387–605 |
 | `ux` | Book Three: User Experience | 606–1011 |
@@ -51,7 +51,7 @@ The PDF has 1,461 pages, and the PDF page index equals the printed page number, 
 
 What to know when you read it:
 
-- Most chapters run intro → "How it Works" → "Tips" → "Three Key Takeaways". Journal chapters and epilogues have no takeaways.
+- Most chapters run intro → "How it Works" → "Tips" → "Three Key Takeaways". Book Two (Design), the Journal, the epilogues and the introduction chapters have no takeaways; Design chapters open with a "The TL;DR" blurb instead.
 - Chapters start mid-page. A chapter's heading usually follows the previous chapter's takeaways on the same page (p. 34 ends `a11y-basics` and starts `a11y-voiceover`), so neighbouring chapters share a boundary page. Split chapters at the heading, never at a page break.
 - The PDF outline is wrong in places. Trust `raw/toc.yaml`, not the PDF bookmarks.
 - The book predates iOS 26. Advice on bars, materials, navigation chrome and Siri/App Intents may be stale. Treat anything tied to an iOS version as version-sensitive.

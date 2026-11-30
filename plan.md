@@ -17,7 +17,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
   - [x] Settle the decisions and log them
   - [x] Commit
 - [ ] **Phase 1: Extract the book into the raw layer**
-  - [ ] 1.1 Repair the outline → `raw/toc.yaml`
+  - [x] 1.1 Repair the outline → `raw/toc.yaml`
   - [ ] 1.2 Write `tools/extract.py`
   - [ ] 1.3 Verify extraction (automatic checks + visual comparison)
   - [ ] 1.4 Describe images
@@ -62,7 +62,7 @@ Findings from probing the PDF with PyMuPDF:
 | Body text is full of soft hyphens (U+00AD), has line-end hyphenation, and each page starts with its page number. | Cleanup rules are needed. Naive extraction turns "accessibility" into "ac­ces­si­bil­ity". |
 | The PDF outline has 939 entries with nesting errors. For example, every chapter from "In-App Purchases" (p. 688) and from "Share and Action Extensions" (p. 1308) onward sits at level 1, and some "How it Works" and "Tips" sections hang off the wrong parent. The printed TOC is on pp. 1–5. | The outline has to be repaired before chapters can be split. |
 | 492 images on 480 pages, mostly UI screenshots and diagrams. 17 pages have almost no text. | Agents won't see the images, so informative ones need text descriptions. |
-| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Journal chapters and epilogues have no takeaways. | Summaries and rule lists come almost free. |
+| Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters open with a TL;DR blurb instead. | Summaries and rule lists come almost free. |
 | Chapters start mid-page: a chapter's heading follows the previous chapter's takeaways on the same page (p. 34 ends Basics and starts VoiceOver). | Neighbouring chapters share a boundary page. Extraction splits at headings, not page breaks. |
 | Published May 2025, before iOS 26 (Liquid Glass) and later releases. | Some advice is stale, especially on bars, materials and newer APIs. That needs explicit handling. |
 
