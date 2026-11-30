@@ -45,4 +45,5 @@ WidgetKit puts glanceable, timely app content on the Home Screen, Lock Screen, S
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

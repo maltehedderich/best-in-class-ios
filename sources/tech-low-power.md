@@ -39,4 +39,5 @@ Low Power Mode and how an app should adapt to it, built almost entirely on `Proc
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

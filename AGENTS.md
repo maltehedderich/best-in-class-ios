@@ -20,7 +20,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `raw/chapters/<chapter-id>.md` | Faithful markdown of one chapter, with page anchors. Gitignored | `tools/extract.py` |
 | `raw/assets/pNNNN-k.png` | Images extracted from the PDF. Gitignored | `tools/extract.py` |
 | `raw/image-alt.yaml` | Class, alt text and transcription of every image, injected into the chapter files by `extract.py`. See the git question in [backlog.md](backlog.md) | `tools/describe_images.py merge` |
-| `sources/<chapter-id>.md` | One source card per chapter | agent |
+| `sources/<chapter-id>.md` | One source card per chapter. Its `## Derived pages` block is **generated** | agent, `build` |
 | `meta/digests/<chapter-id>.json` | Structured extraction per chapter | agent |
 | `meta/manifest.yaml` | Every wiki page, planned before it is written: type, sources, links, writing batch | agent, human approves |
 | `meta/templates/` | Starting point for every card and page, one per page type | human + agent |
@@ -31,6 +31,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `backlog.md` | Gaps, open questions, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `build_skill.py` | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -147,6 +148,7 @@ There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. The fo
 - Paraphrase the chapter's "Three Key Takeaways", each with its page. A chapter without a takeaways section (Design, Journal, epilogues, introduction) says so and lists 1–5 main points instead; for Design chapters they come from the closing "The TL;DR".
 - The section map lists every section in `raw/toc.yaml` with its page, linked to the raw anchor.
 - The card holds no rules or code. Those go in the digest and then in wiki pages.
+- `## Derived pages` holds only the generated block. `build` fills it with the wiki pages whose `sources` cite the chapter, with the type and the cited pages, so a changed chapter leads to the pages to update.
 
 ## Digests
 
@@ -269,7 +271,7 @@ One writer takes one cluster of the manifest and writes all of its pages.
 2. Read the template of each page type, the source cards and digests of the cited chapters, and the cited pages of the raw chapters. Read the cards' Notes: they list the book's typos and contradictions. Read nothing else from the book.
 3. Write each page from its template, following [Writing a page](#writing-a-page). Start from the digest's rules for the cited pages, then check each one against the raw text before it goes on the page. The digest is a selection, and nobody has verified its wording.
 4. Write only the pages of your cluster. Link to pages of other clusters by slug, whether or not they exist yet.
-5. Run `build` and `lint`, and fix every error in your pages.
+5. Run `build`, then `uv run tools/wiki.py lint <cluster-id>`, and fix every error in your pages. With a name, lint reports only those pages (a slug or a cluster id). A link to a planned page that does not exist yet is a warning.
 6. Append a log entry: `## [YYYY-MM-DD] compile | <cluster-id>`. Gaps you noticed go to `backlog.md`.
 
 ### Query: answer a question from the wiki
@@ -286,15 +288,30 @@ When the installed skill consults this wiki from another project, the wiki is re
 
 ### Lint: health check
 
-1. Run `uv run tools/manifest.py check` and `uv run tools/wiki.py lint`, and fix every error. Lint checks:
-   - frontmatter against the schema above, and against the manifest entry (`type`, `title`, `aliases`, `domains`, `frameworks`, `platforms`, `sources`);
-   - the `##` headings allowed for the page's type, and their order;
-   - at most 150 lines, balanced code fences, `## Related` at the end;
-   - citations: syntax, known chapter id, pages inside the chapter and inside the page's `sources`;
-   - links: target exists in the manifest (an unwritten page is a warning), anchors resolve, every link planned in the manifest is present;
-   - manifest pages missing from `wiki/`, and files in `wiki/` that the manifest does not list;
-   - a hub links every page of its domain, and every page has an inbound link;
-   - `currency`: `updated` and `superseded` pages have `## Since the book` and `currency_checked`, `superseded` pages have the callout.
+1. Run `uv run tools/wiki.py build`, then `uv run tools/wiki.py lint`, and fix every error. Lint includes `tools/manifest.py check`. `lint <slug-or-cluster-id> …` reports only those pages. `lint --complete` also makes every unwritten manifest page an error; it is the gate for the end of Phase 5. Pages with `status: stub` skip the required sections, the citation, planned-link and hub checks. What lint checks:
+
+   | Check | Severity |
+   |---|---|
+   | Frontmatter: every field present and valid, no unknown field, and `type`, `title`, `aliases`, `domains`, `frameworks`, `platforms`, `sources` equal to the manifest entry | error |
+   | Headings: one `# Title` that repeats `title`; only the `##` sections of the page's type, in template order, the required ones present, `## Related` last | error |
+   | An empty `##` section | warning |
+   | At most 150 lines, balanced code fences, no `<!-- -->` template comment left in | error |
+   | Citations: syntax, known chapter id, pages inside the chapter and inside the page's `sources`, at least one per page | error |
+   | A `sources` range that no citation touches | warning |
+   | A list item under Rules, Pitfalls, Gotchas, Tips, Principles, When to use, Checks or Steps, or a table row under Symbols or Usage, with no citation. A `> Source:` line under a heading covers the items below it | warning |
+   | Prose copied word for word from a cited chapter, outside quotation marks and code: 12 words in a row, or 25 | warning, error |
+   | Links: the file exists, the anchor resolves (`raw/chapters/<id>.md#pN` must be a page of the chapter), and every link planned in the manifest is present | error |
+   | A link to a planned page that is not written yet | warning |
+   | An external link outside `## Since the book`; a `## Since the book` bullet without an Apple link and `checked YYYY-MM-DD` | warning; error |
+   | `currency`: `updated` and `superseded` need `## Since the book`, anything but `unchecked` needs `currency_checked`, `superseded` needs the callout | error |
+   | A hub that misses a page of its domain (the `ipad` hub: an iPad-only page) | error |
+   | A file in `wiki/` that the manifest does not list | error |
+   | A manifest page that is not written yet | warning; error with `--complete` |
+   | A page without an inbound link (hubs are exempt) | warning |
+   | A broken link in `index.md`, `overview.md` or `backlog.md` | error |
+   | A generated block that `build` would change | warning |
+
+   Checks that read the book (copy detection, raw anchors) are skipped where `raw/chapters/` has not been built. `uv run --with pytest --with pyyaml pytest tests/` runs the tests of these rules.
 2. Make a semantic pass over the pages changed since the last lint (see `log.md`). Look for pages that contradict each other, a rule that says more than its cited page, the same concept on two pages, links that should exist, and pages whose `currency` is older than the newest iOS release.
 3. Fix what you can, put the rest in `backlog.md`, and log the pass: `## [YYYY-MM-DD] lint | <scope>`.
 
@@ -349,8 +366,9 @@ uv run tools/describe_images.py status # image descriptions: batches, checks, me
 uv run tools/ingest.py status  # source cards and digests: done / invalid / started / missing (also: ids, prep, check, format, stats)
 uv run tools/manifest.py check # the page manifest: structure, page ranges, links, aliases; exit 1 on errors
 uv run tools/manifest.py coverage  # what the digests teach that no planned page covers (also: risk, stats, show)
-uv run tools/wiki.py build     # regenerate index.md, backlinks, backlog gaps
-uv run tools/wiki.py lint      # structure and citation rules; exit 1 on errors
+uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, backlog gaps
+uv run tools/wiki.py lint      # structure, citation and link rules; exit 1 on errors (also: lint <slug|cluster>, lint --complete)
+uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
 grep "^## \[" log.md | tail    # recent operations
 ```

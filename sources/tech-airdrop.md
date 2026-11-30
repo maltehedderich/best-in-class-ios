@@ -42,4 +42,5 @@ AirDrop has no framework of its own; apps reach it through the share sheet. Text
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

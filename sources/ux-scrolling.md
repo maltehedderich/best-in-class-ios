@@ -49,4 +49,5 @@ Smooth scrolling depends on finishing each frame inside the render loop's deadli
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

@@ -49,4 +49,5 @@ Text handling in iOS apps: respect accessibility settings, wrap instead of clip,
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

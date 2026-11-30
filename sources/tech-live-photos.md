@@ -44,4 +44,5 @@ Live Photos pair a still image with a short video and audio captured just before
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

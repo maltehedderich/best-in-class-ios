@@ -32,4 +32,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

@@ -315,8 +315,9 @@ def check_card(ch: Chapter, chapters: dict[str, Chapter]) -> Report:
     if secs.get("Section map", "").strip() != gsecs["Section map"].strip():
         rep.err("section map differs from raw/toc.yaml; rerun `prep --force` to see the expected text")
     derived = secs.get("Derived pages", "").strip()
-    if derived != f"{DERIVED_OPEN}\n{DERIVED_CLOSE}":
-        rep.err("'Derived pages' must contain only the empty generated block until Phase 4")
+    if not (derived.startswith(DERIVED_OPEN) and derived.endswith(DERIVED_CLOSE)
+            and derived.count(DERIVED_OPEN) == derived.count(DERIVED_CLOSE) == 1):
+        rep.err("'Derived pages' must contain only the generated block (`uv run tools/wiki.py build` fills it)")
 
     copy = Copy(ch)
     summary = secs.get("Summary", "").strip()

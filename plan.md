@@ -28,7 +28,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] `meta/manifest.yaml`
     - [x] `AGENTS.md` v1
     - [x] Checkpoint: human review of manifest and templates
-- [ ] **Phase 4: Build and lint tooling**
+- [x] **Phase 4: Build and lint tooling**
 - [ ] **Phase 5: Compile the wiki**
     - [ ] 5.1 Pilot cluster, critique, templates locked
     - [ ] 5.2 Fan out over all manifest clusters
@@ -213,6 +213,14 @@ Adapt founder-playbook's `tools/wiki.py`:
 
 **Done when:** lint runs on the Phase 2 output and on an empty `wiki/` without crashing.
 
+**Result:** `tools/wiki.py` has `build` and `lint`; `tests/test_wiki.py` has 69 tests, one or more per rule, run on a two-chapter fixture repository.
+
+- `build` writes only between `<!-- generated:… -->` markers: the catalog in `index.md` (by domain, then page type, then title, plus the 106 source cards by book), the `## Derived pages` block of every card (the pages that cite the chapter: that is the backlinks, since wiki pages have no room for a generated section), and the gaps block of `backlog.md` (progress per cluster, stubs, currency counts). It is idempotent and writes atomically. `ingest.py check` now accepts a filled block.
+- `lint` runs `manifest.py check` and then the rules in `AGENTS.md` (a table of checks with their severity). `lint <slug|cluster>` limits the report to those pages, and `lint --complete` makes every unwritten manifest page an error. Unwritten pages are a warning until then, so a batch can link to pages that other batches write.
+- Added to the planned list, because they enforce the non-negotiables: a warning for a claim bullet without a citation, a warning or error for prose copied from a cited chapter (12 or 25 words in a row outside quotation marks), an error for a template comment left in a page, and the `## Since the book` bullet format.
+- Checked on the real data: the frontmatter of all 295 manifest entries, written the way a writer copies it, matches the manifest (no YAML quirks among the 1,718 aliases), and a full lint of 295 pages takes 2 s. A hand-written `screen-curtain` page cited from the real raw text lints clean, and a copy-pasted variant is caught (41 words).
+- Hub sizes under the "a hub lists every page of its domain" rule: accessibility 75, design 52, ux 86, technologies 93, tooling 16, ipad 17. The `technologies` hub is the one to watch against the 150-line limit.
+
 ## Phase 5: Compile the wiki
 
 **5.1 Pilot** · Opus writes, **Fable** critiques
@@ -225,9 +233,9 @@ Build the 14 pages the manifest lists under `pilot`, around accessibility basics
 
 Each agent receives `AGENTS.md`, the templates, the manifest (the list of valid link targets), its source cards, and the raw chapter excerpts for the cited page ranges, never the whole book. It writes only its assigned pages, appends to `log.md`, and puts gaps it notices into `backlog.md` instead of creating unplanned pages.
 
-**5.3** Run `build` and `lint` after every batch, and fix errors before the next one.
+**5.3** Run `build` and `lint <cluster-id>` after every batch, and fix errors before the next one.
 
-**Done when:** every manifest page exists with `status: draft` and lint reports 0 errors.
+**Done when:** every manifest page exists with `status: draft` and `lint --complete` reports 0 errors.
 
 ## Phase 6: Integrate and verify
 

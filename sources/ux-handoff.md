@@ -46,4 +46,5 @@ Handoff lets a person start an activity on one Apple device and resume it on ano
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

@@ -43,4 +43,5 @@ Voice Control lets users operate iOS by speech alone, which matters most to peop
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

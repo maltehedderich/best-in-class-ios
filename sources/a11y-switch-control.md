@@ -46,4 +46,5 @@ Switch Control lets people with limited mobility operate iOS through external sw
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

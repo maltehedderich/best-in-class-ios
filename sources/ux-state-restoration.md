@@ -47,4 +47,5 @@ State restoration lets an app reopen at the last task the user was in, using a s
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

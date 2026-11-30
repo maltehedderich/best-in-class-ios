@@ -38,4 +38,5 @@ SwiftUI exposes the user's accessibility settings as read-only `EnvironmentValue
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

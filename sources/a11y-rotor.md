@@ -49,4 +49,5 @@ The Rotor Control is VoiceOver's two-finger dial for restricting swipe navigatio
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

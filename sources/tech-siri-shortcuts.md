@@ -49,4 +49,5 @@ App Shortcuts are small actions an app vends to Siri, the Shortcuts app, Spotlig
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

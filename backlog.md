@@ -5,6 +5,57 @@ What the wiki is missing, open questions, and claims nobody has verified yet. `u
 ## Gaps
 
 <!-- generated:backlog -->
+_0 of 295 planned pages written: 0 draft, 0 stub, 0 reviewed._
+
+### Pages not written yet
+
+| Cluster | Written | Planned |
+|---|---|---|
+| `a11y-foundations` | 0 | 8 |
+| `a11y-voiceover-navigation` | 0 | 8 |
+| `a11y-rotor-actions` | 0 | 8 |
+| `a11y-assistive-tech` | 0 | 7 |
+| `a11y-content` | 0 | 10 |
+| `a11y-dynamic-type` | 0 | 9 |
+| `a11y-settings-core` | 0 | 8 |
+| `a11y-settings-apis` | 0 | 6 |
+| `a11y-tools` | 0 | 4 |
+| `a11y-playbooks` | 0 | 7 |
+| `design-process` | 0 | 9 |
+| `design-voice` | 0 | 7 |
+| `design-navigation` | 0 | 12 |
+| `presentation` | 0 | 10 |
+| `design-color` | 0 | 9 |
+| `design-platform` | 0 | 11 |
+| `ux-first-run` | 0 | 10 |
+| `ux-business` | 0 | 6 |
+| `ux-performance` | 0 | 5 |
+| `ux-content-states` | 0 | 9 |
+| `ux-feedback` | 0 | 5 |
+| `ux-menus-text` | 0 | 8 |
+| `ux-ipad-input` | 0 | 7 |
+| `ux-continuity` | 0 | 7 |
+| `ux-i18n` | 0 | 7 |
+| `ux-symbols` | 0 | 4 |
+| `ux-data` | 0 | 6 |
+| `tech-sharing` | 0 | 9 |
+| `tech-drag-drop` | 0 | 6 |
+| `tech-cloudkit` | 0 | 10 |
+| `tech-entry-points` | 0 | 8 |
+| `tech-system-surfaces` | 0 | 6 |
+| `tech-widgets-notifications` | 0 | 10 |
+| `tech-device` | 0 | 11 |
+| `tech-media` | 0 | 8 |
+| `tech-ml` | 0 | 9 |
+| `tooling-journal` | 0 | 11 |
+
+### Stub pages
+
+_None._
+
+### Currency
+
+_No pages yet._
 <!-- /generated:backlog -->
 
 ## Open questions
@@ -23,8 +74,8 @@ What the wiki is missing, open questions, and claims nobody has verified yet. `u
 The human approved the manifest and templates on 2026-11-30 without changes (see `log.md`). These points go to later phases.
 
 - **Granularity, for the pilot (5.1).** 295 pages for 1,457 book pages, about five book pages per wiki page. Candidates to split if the pilot shows 150 lines are not enough: `playfulness` (16 rules), `micro-animations` (14), `textual-context`, `gesture-design`, `feedback-and-reinforcement`. Candidates to merge if they turn out thin: `band-selection`, `custom-tab-bar-accessibility`, `axnamefromcolor`, `viewthatfits`, `app-themes`, `tint-and-accent-color`, `row-selection-on-pop`.
-- **Page ranges are from the digests, for Phase 4.** Nobody compared them with the raw chapters. Writers may widen a range inside their chapters; lint should report pages whose `sources` no citation uses.
-- **Alias lookup, for Phase 4 or 8.** 1,718 aliases live in page frontmatter and are found with `rg -i '^aliases:.*<term>' wiki/`. Decide whether `build` should also write one lookup table (alias → page) for the skill bundle, so that a search costs one read.
+- **Page ranges are from the digests.** Nobody compared them with the raw chapters. Writers may widen a range inside their chapters. Lint (Phase 4) now warns about a `sources` range that no citation touches; narrow the manifest entry when it does.
+- **Alias lookup, for Phase 8.** 1,718 aliases live in page frontmatter and are found with `rg -i '^aliases:.*<term>' wiki/`. Phase 4 did not add a lookup table to `build`: nothing reads one before the skill exists. `build_skill.py` can write one (alias → page) into the bundle, so that a search costs one read; decide there.
 - **Playbooks and checklists.** The 18 and 14 planned ones are the agent's choice of tasks and reviews, not the book's. Later ones arrive through the query operation.
 
 ## Where the book's images contradict its text

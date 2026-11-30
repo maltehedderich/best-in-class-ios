@@ -33,6 +33,7 @@ raw/            book as markdown + images (local only, built from the PDF)
 sources/        one card per chapter
 wiki/           topic, API, playbook, checklist, tool and hub pages
 meta/           page manifest, templates, evals
+tests/          tests of the lint rules
 index.md        generated catalog of all pages
 AGENTS.md       schema for agents maintaining the wiki
 tools/          extraction, build/lint and skill packaging scripts

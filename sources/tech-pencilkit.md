@@ -50,4 +50,5 @@ PencilKit provides the drawing canvas and the Apple Pencil integration points on
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->

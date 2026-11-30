@@ -49,4 +49,5 @@ Hardware keyboard support on iPad rests on two things: keyboard shortcuts that p
 ## Derived pages
 
 <!-- generated:derived -->
+_No wiki page cites this chapter yet._
 <!-- /generated:derived -->
