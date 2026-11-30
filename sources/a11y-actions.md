@@ -45,5 +45,8 @@ Custom actions and system actions expose shortcuts and gesture-only functionalit
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Flattening the accessibility hierarchy](../wiki/flattening-accessibility-hierarchy.md) · topic · pp.83-84
+- [UIAccessibilityAction](../wiki/uiaccessibilityaction.md) · api · pp.77-78, pp.81-82, pp.85-87
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.77-78
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.83-87
 <!-- /generated:derived -->

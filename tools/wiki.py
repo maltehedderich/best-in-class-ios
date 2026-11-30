@@ -17,8 +17,10 @@
 `lint` checks the pages in wiki/ against the manifest and the schema in AGENTS.md ("Lint: health
 check"), and runs `tools/manifest.py check` too. Wiki pages are not required to exist yet: a manifest
 page that is not written is one warning, and a link to it is fine. `--complete` makes every missing page
-an error. Rules and severities: AGENTS.md. Everything that reads the book (copy detection, anchors in
-raw/chapters/) is skipped where raw/ has not been built.
+an error. Rules and severities: AGENTS.md. Everything that reads the book (copy detection, the check that
+snippets use only API the cited chapters print, anchors in raw/chapters/) is skipped where raw/ has not
+been built. Code is also compared across pages (one snippet lives on one page): `lint NAME` compares the
+named pages with every page but reports only theirs.
 """
 from __future__ import annotations
 
@@ -62,11 +64,20 @@ SECTIONS: dict[str, list[tuple[str, bool]]] = {
 }
 CLAIM_SECTIONS = {"Rules", "Pitfalls", "Gotchas", "Tips", "Principles", "When to use", "Checks", "Steps"}
 NAVIGATION_FILES = ("index.md", "overview.md", "backlog.md")    # their links must resolve too
-TABLE_SECTIONS = {"Symbols", "Usage"}       # table rows here need a citation too
+TABLE_SECTIONS = {"Symbols", "Usage", "How it works", "Reading the result"}   # table rows here need a citation too
 
 COPY_N = 8              # n-gram size of the verbatim check
 COPY_WARN = 12          # words in a row that match a cited chapter, outside quotation marks
 COPY_ERR = 25
+
+DUP_BLOCK = 3           # a whole code block of this many normalized lines may not stand on two pages
+DUP_RUN = 4             # nor may a run of this many lines (closing-bracket lines do not count)
+MAX_CODE_LINES = 20     # lines inside one fence, blank ones included; a snippet is about 15, longer ones link the listing
+SHOWN_TOKENS = 8        # tokens listed in one snippet warning
+SWIFT_LANGS = {"swift"}
+SHELL_LANGS = {"bash", "sh", "shell", "zsh", "console"}
+LINKED_ITEMS = {"checklist": "Checks", "playbook": "Steps"}     # items there link the page that explains them
+EXPLAINING_TYPES = {"topic", "api", "tool"}     # the pages that can explain one; a playbook, checklist or hub cannot
 
 TYPE_HEADINGS = {"hub": "Hubs", "topic": "Topics", "api": "API pages", "playbook": "Playbooks",
                  "checklist": "Checklists", "tool": "Tools"}
@@ -86,6 +97,15 @@ SCOPE = re.compile(r"^\s*>\s*Source:")
 SINCE_ITEM_DATE = re.compile(r"checked \d{4}-\d{2}-\d{2}")
 QUOTED = re.compile(r'"[^"\n]{12,}"|“[^”\n]{12,}”')
 SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+
+# The snippet check: API-like tokens of a code block, and the words of a raw chapter they are looked up in.
+CALL_TOKEN = re.compile(r"\.([a-z_]\w*)[ \t]*([({])")         # `.name(` or `.name {`: a member call or modifier
+TYPE_TOKEN = re.compile(r"(?<!\w)[A-Z]\w{2,}")                # `UIView`, `Text`: a type-like identifier
+SHELL_TOKEN = re.compile(r"-{0,2}[A-Za-z][\w-]*")              # a command, subcommand or flag
+RAW_WORD = re.compile(r"[A-Za-z_]\w*")
+RAW_CALLED = re.compile(r"([A-Za-z_]\w*)[ \t]*[({]")           # a name the chapter prints as a call
+RAW_SHELL_WORD = re.compile(r"(?<![\w-])-{0,2}[A-Za-z][\w-]*")
+CLOSING_ONLY = re.compile(r"[)\]}]+[,;]?")                      # `}`, `})`, `],`: not counted in a shared run
 
 
 def use_root(root: Path) -> None:
@@ -268,20 +288,39 @@ def words(text: str) -> list[str]:
 
 
 class RawText:
-    """Hashes of every run of COPY_N words in a raw chapter, loaded when a page cites the chapter."""
+    """The raw chapters, each read once when a page cites it: hashes of every run of COPY_N words (the copy
+    check) and the words it prints (the snippet check). None where the chapter has not been built."""
 
     def __init__(self) -> None:
+        self.texts: dict[str, str | None] = {}
         self.cache: dict[str, set[int] | None] = {}
+        self.vocabs: dict[str, dict[str, set[str]] | None] = {}
+
+    def text(self, chapter: str) -> str | None:
+        if chapter not in self.texts:
+            path = mf.CHAPTERS / f"{chapter}.md"
+            self.texts[chapter] = path.read_text(encoding="utf-8") if path.exists() else None
+        return self.texts[chapter]
 
     def grams(self, chapter: str) -> set[int] | None:
         if chapter not in self.cache:
-            path = mf.CHAPTERS / f"{chapter}.md"
-            if not path.exists():
+            text = self.text(chapter)
+            if text is None:
                 self.cache[chapter] = None
             else:
-                w = words(re.sub(r"^<a id=.*$", "", path.read_text(encoding="utf-8"), flags=re.MULTILINE))
+                w = words(re.sub(r"^<a id=.*$", "", text, flags=re.MULTILINE))
                 self.cache[chapter] = {hash(" ".join(w[i:i + COPY_N])) for i in range(len(w) - COPY_N + 1)}
         return self.cache[chapter]
+
+    def vocab(self, chapter: str) -> dict[str, set[str]] | None:
+        """Every word of the chapter (`word`), every name it prints followed by `(` or `{` (`call`), and
+        every command-line word, hyphens included (`shell`). Prose and code alike."""
+        if chapter not in self.vocabs:
+            text = self.text(chapter)
+            self.vocabs[chapter] = None if text is None else {
+                "word": set(RAW_WORD.findall(text)), "call": set(RAW_CALLED.findall(text)),
+                "shell": set(RAW_SHELL_WORD.findall(text))}
+        return self.vocabs[chapter]
 
 
 # ---------------------------------------------------------------- the repository
@@ -361,7 +400,10 @@ class Repo:
         self.check_claims(d, stub)
         self.check_since(d)
         self.check_copy(d, used)
+        self.check_snippets(d, used, stub)
+        self.check_code_length(d, stub)
         self.check_links(d, e, stub)
+        self.check_item_links(d, stub)
 
     def check_meta(self, d: Doc, e: dict | None) -> None:
         rel, f, m = d.rel, self.f, d.meta
@@ -447,6 +489,9 @@ class Repo:
         for key in ("type", "title"):
             if key in m and m[key] != e[key]:
                 f.err(rel, 1, f"`{key}` is `{m[key]}`, the manifest says `{e[key]}`")
+        want = e.get("summary")
+        if isinstance(summary, str) and summary.strip() and isinstance(want, str) and summary.split() != want.split():
+            f.err(rel, 1, "`summary` differs from the manifest; when you sharpen it, change the manifest entry to the same text")
         for key, vals in lists.items():
             if vals is None:
                 continue
@@ -550,8 +595,8 @@ class Repo:
         return cited
 
     def check_claims(self, d: Doc, stub: bool) -> None:
-        """Items of the claim sections and rows of the Symbols and Usage tables need a citation, or a
-        `> Source:` scope line under their heading."""
+        """Items of the claim sections and table rows of the TABLE_SECTIONS need a citation, or a `> Source:`
+        scope line under their heading. A table row may also rest on the cited sentence that introduces the table."""
         if stub or not d.has_frontmatter:
             return
         items = claim_items(d)
@@ -569,11 +614,16 @@ class Repo:
                 self.f.err(d.rel, it["no"], f"`## {SINCE}` bullets need an Apple source link and `checked YYYY-MM-DD`: "
                                             f"`- **iOS 26:** … ([Apple: page](https://…), checked 2026-01-31)`")
 
-    def check_copy(self, d: Doc, cited: set[tuple[str, int, int]]) -> None:
-        """Rule 4: paraphrase. Flags long runs of words that also stand in a cited chapter."""
+    def page_chapters(self, d: Doc, cited: set[tuple[str, int, int]]) -> set[str]:
+        """The chapters a page cites or lists in `sources`."""
         declared = d.meta.get("sources")
         chapters = {c for c, _, _ in cited}
         chapters |= {parsed[0] for s in (declared if isinstance(declared, list) else []) if (parsed := mf.parse_source(s))}
+        return chapters
+
+    def check_copy(self, d: Doc, cited: set[tuple[str, int, int]]) -> None:
+        """Rule 4: paraphrase. Flags long runs of words that also stand in a cited chapter."""
+        chapters = self.page_chapters(d, cited)
         grams = [g for c in sorted(chapters) if (g := self.raw_text.grams(c)) is not None]
         if not grams:
             return
@@ -605,6 +655,104 @@ class Repo:
                 (self.f.err if n >= COPY_ERR else self.f.warn)(d.rel, at[i], msg)
             i = j
 
+    def check_snippets(self, d: Doc, cited: set[tuple[str, int, int]], stub: bool) -> None:
+        """A snippet uses no API the cited chapters do not print. Every member call (`.name(`, `.name {`) and
+        type-like name of a swift block, and every command, subcommand and flag of a shell block, has to
+        occur as a whole word somewhere in one of the page's chapters. Skipped unless all of them are built."""
+        if stub:
+            return
+        chapters = self.page_chapters(d, cited)
+        vocabs = [self.raw_text.vocab(c) for c in sorted(chapters)]
+        if not vocabs or any(v is None for v in vocabs):
+            return
+        missing: dict[str, int] = {}
+        for lang, lines in code_blocks(d):
+            for no, kind, name, shown in snippet_tokens(lang, lines):
+                if shown not in missing and not any(name in v[kind] for v in vocabs):
+                    missing[shown] = no
+        if missing:
+            shown = ", ".join(f"`{t}`" for t in list(missing)[:SHOWN_TOKENS])
+            more = f" (+{len(missing) - SHOWN_TOKENS} more)" if len(missing) > SHOWN_TOKENS else ""
+            self.f.warn(d.rel, min(missing.values()),
+                        f"code uses {shown}{more} that the cited chapters do not print; "
+                        f"write the snippet with the book's API and spelling")
+
+    def check_code_length(self, d: Doc, stub: bool) -> None:
+        """A snippet is short: a code block of more than MAX_CODE_LINES lines (blank ones included, fences not)
+        belongs in the raw chapter, linked as the full listing. A fence that is never closed is an error already."""
+        if stub:
+            return
+        for _, lines in code_blocks(d):
+            start = lines[0].no - 1 if lines else 0
+            if len(lines) > MAX_CODE_LINES and not (d.open_fence and start >= d.open_fence):
+                self.f.warn(d.rel, start, f"code block has {len(lines)} lines; keep a snippet to about 15 "
+                                          f"and link the full listing")
+
+    def check_item_links(self, d: Doc, stub: bool) -> None:
+        """A checklist item or playbook step links the page that explains it: a linked topic, api or tool page
+        whose manifest `sources` overlap a page the item cites. A linked playbook, checklist or hub does not
+        count. Items without a citation are left to the citation check."""
+        typ = d.meta.get("type")
+        sec = LINKED_ITEMS.get(typ) if isinstance(typ, str) else None
+        if stub or sec is None:
+            return
+        for it in claim_items(d, sections={sec}):
+            if it["kind"] != "item":
+                continue
+            text = CODE_SPAN.sub("", COMMENT.sub("", it["text"]))
+            tokens = [t for t in CITE_LIKE.findall(text) if parse_cite(t)]
+            cites = [(ch, a, b) for t in tokens for ch, a, b, _ in parse_cite(t)]
+            if not cites:
+                continue
+            linked = [s for target in LINK.findall(text) if (s := self.wiki_slug(d, target)) in self.entries
+                      and self.entries[s]["type"] in EXPLAINING_TYPES]
+            if any(self.holds(s, cites) for s in linked):
+                continue
+            # suggest the topic, api or tool pages that hold the most cited pages, the narrowest first
+            owners = sorted((-self.holds(s, cites), self.breadth(s, cites), s) for s, e in self.entries.items()
+                            if e["type"] in EXPLAINING_TYPES and self.holds(s, cites))
+            hint = f" (such as {', '.join(f'`{s}`' for _, _, s in owners[:3])})" if owners else ""
+            if not linked:
+                what = "step" if typ == "playbook" else "item"
+                self.f.warn(d.rel, it["no"], f"the {what} links no topic, api or tool page; "
+                                             f"link the page that explains it{hint}")
+            else:
+                self.f.warn(d.rel, it["no"], f"the linked page(s) do not cite {'; '.join(tokens)}; "
+                                             f"link the page whose sources hold it{hint}")
+
+    def holds(self, slug: str, cites: list[tuple[str, int, int]]) -> int:
+        """How many of the cited (chapter, first, last) pages the manifest `sources` of a page include."""
+        pages = pages_by_chapter(self.entries[slug]["sources"])
+        return sum(len(pages.get(ch, set()) & set(range(a, b + 1))) for ch, a, b in cites)
+
+    def breadth(self, slug: str, cites: list[tuple[str, int, int]]) -> int:
+        """How many pages of the cited chapters a page's manifest `sources` span."""
+        pages = pages_by_chapter(self.entries[slug]["sources"])
+        return sum(len(pages.get(ch, set())) for ch in {c for c, _, _ in cites})
+
+    def check_duplicate_code(self) -> None:
+        """One snippet lives on one page. Flags a code block of DUP_BLOCK or more normalized lines that
+        stands on two pages, and a run of DUP_RUN lines that two pages share. Every page is compared with
+        every other, so `lint NAME` still finds the copy on a page it does not report."""
+        places: dict[tuple, list[tuple[str, int]]] = defaultdict(list)     # normalized lines -> (slug, line)
+        for slug, d in self.docs.items():
+            for lang, lines in code_blocks(d):
+                sig = code_signature(lang, lines)
+                if len(sig) >= DUP_BLOCK:
+                    places[("block", *(t for _, t in sig))].append((slug, sig[0][0]))
+                counted = [(no, t) for no, t in sig if not CLOSING_ONLY.fullmatch(t)]
+                for i in range(len(counted) - DUP_RUN + 1):
+                    places[("run", *(t for _, t in counted[i:i + DUP_RUN]))].append((slug, counted[i][0]))
+        first: dict[tuple[str, str], tuple[int, int]] = {}
+        for found in places.values():
+            for a, la in found:
+                for b, lb in found:
+                    if a != b and ((a, b) not in first or (la, lb) < first[(a, b)]):
+                        first[(a, b)] = (la, lb)
+        for (a, b), (la, lb) in sorted(first.items()):
+            self.f.warn(self.docs[a].rel, la, f"code at line {la} repeats `{b}` line {lb}; one snippet lives on "
+                                              f"one page: keep it where the concept lives and link there")
+
     # ------------------------------------------------------------ links
 
     def check_links(self, d: Doc, e: dict | None, stub: bool, page: bool = True) -> None:
@@ -630,6 +778,18 @@ class Repo:
             for slug in e["links"]:
                 if slug not in d.linked:
                     f.err(rel, 1, f"the manifest plans a link to `{slug}`; add `[…]({slug}.md)`, usually under ## Related")
+
+    def wiki_slug(self, d: Doc, target: str) -> str | None:
+        """The wiki page a link of `d` points to (`voiceover.md#rules` -> `voiceover`), else None."""
+        path_part = target.partition("#")[0]
+        if not path_part or SCHEME.match(target):
+            return None
+        dest = (d.path.parent / unquote(path_part)).resolve()
+        try:
+            parts = dest.relative_to(self.root).parts
+        except ValueError:
+            return None
+        return dest.stem if len(parts) == 2 and parts[0] == "wiki" and dest.suffix == ".md" else None
 
     def check_target(self, d: Doc, no: int, target: str, unwritten: dict[str, int]) -> None:
         f = self.f
@@ -697,6 +857,7 @@ class Repo:
             f.warn(path.relative_to(self.root).as_posix(), 0, "not a markdown page; wiki/ holds pages only")
         for slug, d in self.docs.items():
             self.lint_page(d)
+        self.check_duplicate_code()
         for name in NAVIGATION_FILES:
             if (self.root / name).exists():
                 nav = read_doc(self.root / name, self.root, f, frontmatter=False)
@@ -866,13 +1027,18 @@ class Repo:
 
 
 def claim_items(d: Doc, sections: set[str] | None = None) -> list[dict]:
-    """Top-level list items (and Symbols/Usage table rows) with their text, whether a `> Source:` scope
-    line covers them, and their section. `sections` limits the result to those sections."""
+    """Top-level list items (and the table rows of TABLE_SECTIONS) with their text, whether a citation outside
+    them covers them, and their section. `sections` limits the result to those sections. A `> Source:` scope
+    line covers everything under its heading; the lead of a table covers its rows. The lead is the paragraph
+    line right above the header row: the nearest non-blank line, with no heading, code block or table in
+    between, that is not part of a list item."""
     out: list[dict] = []
     scopes: set[int] = set()
     level = 1
     cur: dict | None = None
     table = 0
+    lead: str | None = None         # the paragraph line a table starting here would rest on
+    led = False                     # the current table's lead carries a citation
 
     def flush() -> None:
         nonlocal cur
@@ -884,6 +1050,7 @@ def claim_items(d: Doc, sections: set[str] | None = None) -> list[dict]:
         if ln.kind == "comment":
             continue
         if ln.kind in ("code", "fence"):
+            lead = None
             if cur is not None:
                 cur["text"] += "\n" + ln.text
             continue
@@ -891,20 +1058,24 @@ def claim_items(d: Doc, sections: set[str] | None = None) -> list[dict]:
         h = HEADING.match(s)
         if h:
             flush()
-            table = 0
+            table, lead = 0, None
             level = len(h.group(1))
             scopes = {x for x in scopes if x < level}
             continue
         if SCOPE.match(s):
             flush()
+            lead = s
             if CITE_LIKE.search(s):
                 scopes.add(level)
             continue
         if ln.sec in TABLE_SECTIONS and s.lstrip().startswith("|"):
+            if table == 0:
+                led = bool(lead and CITE_LIKE.search(lead))
             flush()
             table += 1
+            lead = None
             if table > 2:
-                out.append({"kind": "row", "sec": ln.sec, "no": ln.no, "text": s, "scoped": bool(scopes)})
+                out.append({"kind": "row", "sec": ln.sec, "no": ln.no, "text": s, "scoped": bool(scopes) or led})
             continue
         table = 0
         expanded = s.expandtabs(4)
@@ -917,8 +1088,144 @@ def claim_items(d: Doc, sections: set[str] | None = None) -> list[dict]:
             cur["text"] += "\n" + s
         else:
             flush()
+        if s.strip():
+            lead = None if cur is not None else s
     flush()
     return [it for it in out if sections is None or it["sec"] in sections]
+
+
+# ---------------------------------------------------------------- code blocks
+
+def code_blocks(d: Doc) -> list[tuple[str, list[Line]]]:
+    """Fenced code blocks as (language, code lines); the language is the info string's first word, lowercased."""
+    out: list[tuple[str, list[Line]]] = []
+    cur: tuple[str, list[Line]] | None = None
+    for ln in d.scan:
+        if ln.kind == "fence":
+            if cur is None:
+                m = FENCE.match(ln.text)
+                info = m.group(2).split() if m else []
+                cur = (info[0].lower() if info else "", [])
+            else:
+                out.append(cur)
+                cur = None
+        elif ln.kind == "code" and cur is not None:
+            cur[1].append(ln)
+    if cur is not None:
+        out.append(cur)
+    return out
+
+
+def skip_string(s: str, i: int) -> int:
+    """End of the Swift string literal that starts at `s[i]`, interpolations and nested literals included."""
+    if s.startswith('"""', i):
+        j = s.find('"""', i + 3)
+        return len(s) if j < 0 else j + 3
+    j = i + 1
+    while j < len(s) and s[j] != "\n":
+        if s[j] == "\\" and s.startswith("(", j + 1):
+            depth, j = 1, j + 2
+            while j < len(s) and depth:
+                if s[j] == '"':
+                    j = skip_string(s, j)
+                    continue
+                depth += {"(": 1, ")": -1}.get(s[j], 0)
+                j += 1
+            continue
+        if s[j] == "\\":
+            j += 2
+            continue
+        if s[j] == '"':
+            return j + 1
+        j += 1
+    return j
+
+
+def mask_code(code: str, shell: bool) -> tuple[str, str]:
+    """(`code` with comments and the insides of string literals blanked, `code` with comments blanked). Both
+    keep the length and the line breaks of `code`. Swift: `//` and `/* */`; shell: `#` and quotes."""
+    masked, stripped = list(code), list(code)
+
+    def blank(a: int, b: int, comment: bool) -> None:
+        for k in range(a, b):
+            if code[k] != "\n":
+                masked[k] = " "
+                if comment:
+                    stripped[k] = " "
+
+    i = 0
+    while i < len(code):
+        c = code[i]
+        if (shell and c == "#" and (i == 0 or code[i - 1].isspace())) or (not shell and code.startswith("//", i)):
+            j = code.find("\n", i)
+            j = len(code) if j < 0 else j
+            blank(i, j, True)
+        elif not shell and code.startswith("/*", i):
+            j = code.find("*/", i + 2)
+            j = len(code) if j < 0 else j + 2
+            blank(i, j, True)
+        elif c == '"' or (shell and c == "'"):
+            if shell:
+                j = code.find(c, i + 1)
+                j = len(code) if j < 0 else j + 1
+            else:
+                j = skip_string(code, i)
+            blank(i + 1, j - 1 if j - 1 > i and code[j - 1] == c else j, False)   # keep the quotes
+        else:
+            j = i + 1
+        i = j
+    return "".join(masked), "".join(stripped)
+
+
+def snippet_tokens(lang: str, lines: list[Line]) -> list[tuple[int, str, str, str]]:
+    """API-like tokens of a code block as (line, vocabulary kind, name, how to show it), outside comments and
+    string literals. Swift: member calls and modifiers (`.name(`, `.name {`) and type-like names (`UIView`).
+    Shell: commands, subcommands and flags. Other languages: none."""
+    shell = lang in SHELL_LANGS
+    if not shell and lang not in SWIFT_LANGS:
+        return []
+    masked, _ = mask_code("\n".join(ln.text for ln in lines), shell)
+    out: list[tuple[int, int, str, str, str]] = []
+    for ln, text in zip(lines, masked.split("\n")):
+        if shell:
+            for m in re.finditer(r"[^\s|;&()<>]+", re.sub(r"^\s*\$\s", "", text)):
+                word = m.group().split("=")[0] if m.group().startswith("-") else m.group()
+                if SHELL_TOKEN.fullmatch(word):
+                    out.append((ln.no, m.start(), "shell", word, word))
+            continue
+        for m in CALL_TOKEN.finditer(text):
+            out.append((ln.no, m.start(), "call", m.group(1), f".{m.group(1)}{' {' if m.group(2) == '{' else '('}"))
+        for m in TYPE_TOKEN.finditer(text):
+            out.append((ln.no, m.start(), "word", m.group(), m.group()))
+    return [(no, kind, name, shown) for no, _, kind, name, shown in sorted(out)]
+
+
+def code_signature(lang: str, lines: list[Line]) -> list[tuple[int, str]]:
+    """A code block as (line, normalized line) pairs, to compare blocks across pages: comments and blank lines
+    dropped, whitespace removed, and a modifier chained onto a closing bracket put on a line of its own
+    (`Text("a").font(.title)` reads like `Text("a")` + `.font(.title)`)."""
+    shell = lang in SHELL_LANGS
+    masked, stripped = mask_code("\n".join(ln.text for ln in lines), shell)
+    out: list[tuple[int, str]] = []
+    for ln, m, s in zip(lines, masked.split("\n"), stripped.split("\n")):
+        cuts = [0]
+        depth, prev = 0, ""
+        for i, c in enumerate(m):
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            elif (c == "." and not shell and depth <= 0 and prev in (")", "]", "}")
+                  and re.match(r"[a-z_]", m[i + 1:i + 2])):
+                cuts.append(i)
+            if not c.isspace():
+                prev = c
+        cuts.append(len(s))
+        for a, b in zip(cuts, cuts[1:]):
+            piece = re.sub(r"\s+", "", s[a:b])
+            if piece:
+                out.append((ln.no, piece))
+    return out
 
 
 def upsert_block(text: str, name: str, content: str, heading: str) -> str:

@@ -40,7 +40,7 @@ clusters:
     summary: "Map of the accessibility pages: VoiceOver, Switch Control, Voice Control, Dynamic Type, accessibility settings and the tools that test them."
     aliases: [a11y, Book One, assistive technologies, accessibility behaviors]
     frameworks: [swiftui, uikit]
-    sources: [a11y-behaviors pp.124-125, a11y-swiftui pp.318-321, a11y-assistive-access p.356]
+    sources: [a11y-behaviors pp.124-125, a11y-swiftui pp.318-323, a11y-assistive-access p.356]
     links: [book-scope]
   - slug: accessibility-mindset
     type: topic
@@ -55,15 +55,15 @@ clusters:
     summary: "Standard controls are accessible by default. Mark custom views as elements, and use UIAccessibilityElement to group views or to expose drawn content."
     aliases: [UIAccessibility, isAccessibilityElement, UIAccessibilityElement, accessibilityElements, accessibilityFrame, accessibilityFrameInContainerSpace, accessibility element, informal protocol]
     frameworks: [swiftui, uikit]
-    sources: [a11y-basics pp.21-28, a11y-swiftui pp.321-324]
+    sources: [a11y-basics pp.21-30, a11y-swiftui pp.321-324]
     links: [accessibility-labels-hints-values, accessibility-traits, flattening-accessibility-hierarchy, accessibilityelement-children]
   - slug: accessibility-labels-hints-values
     type: topic
     title: Labels, hints and values
-    summary: "The label names an element, the value gives its current state, the hint says what activating it does. Set all three on custom controls and on image-only buttons."
+    summary: "The label names an element, the value gives its current state, the hint says what using it does. Image-only buttons need a label; add a hint or value only where it helps."
     aliases: [accessibilityLabel, accessibilityHint, accessibilityValue, The Big Three, UIAccessibilityLabel, UIAccessibilityHint, UIAccessibilityValue, conditional accessibility label, unlabeled button]
     frameworks: [swiftui, uikit]
-    sources: [a11y-basics pp.28-34, a11y-voiceover pp.42-43, a11y-swiftui pp.342-343, a11y-inspector pp.361-363]
+    sources: [a11y-basics pp.23-34, a11y-voiceover pp.42-43, a11y-swiftui pp.342-343, a11y-inspector pp.361-363]
     links: [accessibility-elements, accessibility-traits, accessibility-input-labels, accessibility-custom-content]
   - slug: accessibility-traits
     type: topic
@@ -79,7 +79,7 @@ clusters:
     summary: "VoiceOver moves a cursor over accessibility elements and speaks them. The app has to supply accurate elements, keep every screen navigable and avoid flooding the user."
     aliases: [screen reader, Voice Over, VO, information overload]
     frameworks: [swiftui, uikit]
-    sources: [a11y-voiceover pp.34-36, a11y-voiceover pp.47-50]
+    sources: [a11y-voiceover pp.34-39, a11y-voiceover pp.45-50]
     links: [voiceover-gestures, accessibility-labels-hints-values, accessibility-traits, flattening-accessibility-hierarchy, accessible-modal-dismissal, screen-curtain]
   - slug: voiceover-gestures
     type: topic
@@ -176,7 +176,7 @@ clusters:
     summary: "System rotors only list elements with the matching trait. Add a custom rotor when users would jump between a category that no system rotor covers."
     aliases: [Rotor Control, rotor, SystemRotorType, Headings rotor, dead rotor, isAccessibilityItem, system rotors]
     frameworks: [swiftui, uikit]
-    sources: [a11y-rotor pp.50-53, a11y-rotor pp.68-70, a11y-rotor pp.73-74]
+    sources: [a11y-rotor pp.50-56, a11y-rotor pp.59-60, a11y-rotor pp.68-70, a11y-rotor pp.73-74]
     links: [uiaccessibilitycustomrotor, accessibilityrotor, accessibility-traits, voiceover-gestures]
   - slug: uiaccessibilitycustomrotor
     type: api
@@ -184,7 +184,7 @@ clusters:
     summary: "UIKit custom rotors: assign rotor objects to the view that owns the content and return the next item, or nil at the ends, for the search direction."
     aliases: [UIAccessibilityCustomRotor, accessibilityCustomRotors, UIAccessibilityCustomRotorItemResult, UIAccessibilityCustomRotorSearchPredicate, searchDirection, NSAttributedString.Key, custom rotor in UIKit, text range rotor]
     frameworks: [uikit]
-    sources: [a11y-rotor pp.53-58, a11y-rotor p.68, a11y-rotor pp.71-73]
+    sources: [a11y-rotor pp.53-58, a11y-rotor pp.68-73]
     links: [voiceover-rotor, accessibilityrotor, accessibility-traits]
   - slug: accessibilityrotor
     type: api
@@ -205,10 +205,10 @@ clusters:
   - slug: uiaccessibilityaction
     type: api
     title: UIAccessibilityAction
-    summary: "The overrides that tell assistive technologies how an element activates, steps, scrolls and dismisses. Each returns a Bool and should call your existing logic."
+    summary: "UIKit overrides that tell assistive technologies how an element activates, steps its value, scrolls and dismisses. Call your existing logic from them; most return a Bool."
     aliases: [UIAccessibilityAction, accessibilityActivate, accessibilityIncrement, accessibilityDecrement, system accessibility actions, adjustable control]
     frameworks: [uikit]
-    sources: [a11y-actions pp.77-78, a11y-actions pp.85-87, a11y-voiceover pp.48-49]
+    sources: [a11y-actions pp.77-78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-voiceover p.36, a11y-voiceover p.41, a11y-voiceover pp.48-49]
     links: [custom-accessibility-actions, magic-tap, accessible-gesture-controls, accessibility-scrolling, accessible-modal-dismissal]
   - slug: magic-tap
     type: topic
@@ -628,13 +628,15 @@ clusters:
     type: playbook
     title: Make a custom control accessible
     summary: "Steps for a hand-built control: make it an element, give it a label, value, hint and traits, make it activate and adjust, then check Voice Control and Switch Control."
+    aliases: [custom control accessibility, accessible custom view, custom button VoiceOver]
     frameworks: [swiftui, uikit]
-    sources: [a11y-basics pp.24-33, a11y-voiceover pp.47-49, a11y-actions pp.77-78, a11y-swiftui pp.329-332, a11y-switch-control pp.94-95, a11y-scenarios pp.303-306, a11y-voice-control pp.104-106]
+    sources: [a11y-basics pp.24-33, a11y-voiceover p.40, a11y-voiceover pp.47-49, a11y-actions pp.77-78, a11y-swiftui pp.329-332, a11y-switch-control pp.94-95, a11y-scenarios pp.303-306, a11y-voice-control pp.104-106]
     links: [accessibility-elements, accessibility-labels-hints-values, accessibility-traits, uiaccessibilityaction, accessibilityrepresentation, accessibility-input-labels, accessibilitypath, switch-control]
   - slug: make-a-list-cell-accessible
     type: playbook
     title: Make a list cell accessible
     summary: "Steps for a dense cell: flatten it into one element, add custom actions for its buttons and swipes, add short input labels, and move details into custom content."
+    aliases: [accessible table view cell, accessible list row, list cell VoiceOver]
     frameworks: [swiftui, uikit]
     sources: [a11y-voiceover pp.43-45, a11y-actions pp.78-84, a11y-voice-control pp.106-110, a11y-custom-content pp.119-121]
     links: [flattening-accessibility-hierarchy, custom-accessibility-actions, accessibility-input-labels, accessibility-custom-content, voiceover-reading-order]
@@ -642,6 +644,7 @@ clusters:
     type: playbook
     title: Adapt a screen to accessibility settings
     summary: "Walk a screen element by element: every blur, animation, fixed font and color-only cue maps to a setting it has to respect."
+    aliases: [respect accessibility settings, support system accessibility settings, Reduce Motion and Reduce Transparency support]
     frameworks: [swiftui, uikit]
     sources: [a11y-adaptable pp.227-246, a11y-preferences pp.272-285]
     links: [accessibility-preferences, reduce-transparency, reduce-motion, dynamic-type, accessibility-color-settings, bold-text-and-button-shapes, accessibility-inspector-settings]
@@ -649,6 +652,7 @@ clusters:
     type: playbook
     title: Support Dynamic Type on a screen
     summary: "Steps from fixed fonts to a screen that works at every size: text styles, scaled custom fonts and values, wrapping, axis flips, scrolling, then test the extremes."
+    aliases: [adopt Dynamic Type, scalable text, large text support]
     frameworks: [swiftui, uikit]
     sources: [a11y-dynamic-type pp.191-227, ux-text pp.927-935]
     links: [dynamic-type, dynamic-type-uikit, uifontmetrics, dynamic-type-custom-fonts, dynamic-type-layout, dynamic-type-size-limits, image-scaling-for-accessibility-sizes, dynamic-type-testing, dynamic-type-checklist]
@@ -656,12 +660,14 @@ clusters:
     type: playbook
     title: Test a screen with assistive technologies
     summary: "A test pass in order: VoiceOver with Screen Curtain, the Voice Control overlays, an Inspector audit, the settings toggles and the extreme text sizes."
+    aliases: [accessibility testing, test with VoiceOver, accessibility QA pass]
     sources: [a11y-mindset pp.19-20, a11y-voiceover pp.36-42, a11y-voice-control pp.110-111, a11y-navigation p.189, a11y-inspector pp.365-372, a11y-inspector pp.376-377, a11y-shortcuts pp.378-383]
     links: [accessibility-mindset, voiceover-gestures, screen-curtain, voice-control, accessibility-inspector, accessibility-inspector-audit, accessibility-inspector-settings, accessibility-shortcuts, dynamic-type-testing, accessibility-audit-checklist]
   - slug: accessibility-audit-checklist
     type: checklist
     title: Accessibility audit checklist
     summary: "Checks to run against a screen or its code: elements, labels, traits, order, modals, gestures, actions, settings and text size."
+    aliases: [accessibility review, accessibility code review, a11y audit]
     frameworks: [swiftui, uikit]
     sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
     links: [accessibility-labels-hints-values, accessibility-traits, voiceover-reading-order, accessible-modal-dismissal, accessible-gesture-controls, custom-accessibility-actions, accessibility-preferences, dynamic-type-checklist, test-accessibility]
@@ -669,6 +675,7 @@ clusters:
     type: checklist
     title: Dynamic Type and text checklist
     summary: "Checks for text: styles instead of point sizes, no truncation, layouts that flip and scroll at accessibility sizes, scaled images, both extremes tested."
+    aliases: [Dynamic Type review, text size review, large text audit]
     frameworks: [swiftui, uikit]
     sources: [a11y-dynamic-type pp.191-227, ux-text pp.924-945, a11y-images pp.160-161]
     links: [dynamic-type, dynamic-type-layout, text-truncation-and-wrapping, dynamic-type-size-limits, image-scaling-for-accessibility-sizes, dynamic-type-testing, support-dynamic-type]
@@ -739,6 +746,7 @@ clusters:
     type: playbook
     title: Start an app design from nothing
     summary: "The order the book works in: mission statement, audience, version-one scope, flow sketches, a fidelity decision, then a voice."
+    aliases: [design an app from scratch, app design process, design kickoff]
     sources: [design-your-app pp.398-416, design-scattering pp.416-428, design-fidelity pp.428-438, design-voice pp.447-450]
     links: [app-mission-statement, target-audience, version-one-scope, flow-sketching, high-or-low-fidelity, app-voice, navigation-structure]
 
@@ -792,6 +800,7 @@ clusters:
     type: checklist
     title: Copy review checklist
     summary: "Checks for interface text: audience fit, one voice, no developer-speak, verbs on controls, short explanations, correct dates, numbers and plurals."
+    aliases: [UX copy review, interface text review, UI strings review]
     sources: [design-copy pp.541-551, design-voice pp.447-449]
     links: [interface-copy, formatting-dates-numbers-plurals, app-voice, localization-checklist]
 
@@ -891,6 +900,7 @@ clusters:
     type: playbook
     title: Choose navigation and bars for an app
     summary: "From the shape of the content to a structure: navigation type, the bar for each job, the item limits, then the iPad layout."
+    aliases: [plan app navigation, app information architecture, tab bar or sidebar]
     frameworks: [swiftui, uikit]
     sources: [design-navigation pp.450-469, design-bars pp.469-492, design-devices pp.583-585]
     links: [navigation-structure, choosing-a-bar, navigation-bars, tab-bars, sidebars, toolbars, search, navigation-on-ipad, modality]
@@ -1060,6 +1070,7 @@ clusters:
     type: checklist
     title: Dark Mode checklist
     summary: "Checks for both appearances: semantic colors, asset variants for custom colors and images, contrast, elevation, materials and live switching."
+    aliases: [Dark Mode review, Dark Mode QA, light and dark appearance check]
     domains: [design, technologies]
     frameworks: [swiftui, uikit]
     sources: [design-color pp.530-534, tech-dark-mode pp.1102-1115]
@@ -1120,6 +1131,7 @@ clusters:
     type: checklist
     title: Design review checklist
     summary: "Checks for a screen or a flow: the three iOS themes, the right bar for each job, justified modals, no gesture-only actions, restrained color, one voice."
+    aliases: [design review, UI review, HIG compliance review]
     sources: [design-home pp.585-597, design-bars pp.485-486, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-feedback pp.518-520]
     links: [ios-design-themes, choosing-a-bar, modality, gesture-design, color-hierarchy, feedback-and-reinforcement, design-robustness-checklist, copy-review-checklist]
   - slug: design-robustness-checklist
@@ -1142,6 +1154,7 @@ clusters:
     type: playbook
     title: Polish an app for iPad
     summary: "From a scaled-up iPhone app to a real iPad app: adaptive layout, sidebar navigation, inline editing, keyboard shortcuts, pointer effects, windows, drag and drop."
+    aliases: [optimize for iPad, iPad port, scaled-up iPhone app]
     domains: [design, ux, technologies]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
@@ -1151,6 +1164,7 @@ clusters:
     type: checklist
     title: iPad readiness checklist
     summary: "Checks for iPad: no idiom checks, layouts that survive narrow windows, discoverable shortcuts, focus and pointer behavior, multi-window state, drops accepted."
+    aliases: [iPad review, iPad QA, iPad release check]
     domains: [design, ux, technologies]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
@@ -1234,6 +1248,7 @@ clusters:
     type: playbook
     title: Build the first-run experience
     summary: "From icon tap to first value: a fast launch, onboarding that can be skipped, no forced login, no blocking downloads, and a paywall only after the app has shown its worth."
+    aliases: [first launch flow, new user experience, FTUE, time to first value]
     frameworks: [swiftui, uikit]
     sources: [ux-easy-flying pp.608-610, ux-launch-time pp.627-629, ux-onboarding pp.612-627, ux-purchases pp.693-700]
     links: [launch-time, onboarding, onboarding-state, deferred-login, on-demand-resources, paywall-timing, state-restoration]
@@ -1268,12 +1283,14 @@ clusters:
     type: playbook
     title: Add a paywall
     summary: "Decide where the paywall appears, build the screen that sells the value, state the trial timeline, then add refunds and subscription status."
+    aliases: [build a paywall, sell a subscription, monetize the app]
     sources: [ux-purchases pp.688-706]
     links: [paywall-timing, paywall-design, subscription-management, onboarding, paywall-checklist]
   - slug: paywall-checklist
     type: checklist
     title: Paywall checklist
     summary: "Checks for a purchase flow: value before price, a visible close button, an honest trial timeline, copy that matches the purchase state, refunds inside the app."
+    aliases: [paywall review, purchase flow review, subscription flow audit]
     sources: [ux-purchases pp.688-706]
     links: [paywall-design, paywall-timing, subscription-management, add-a-paywall]
   - slug: app-website
@@ -1324,6 +1341,7 @@ clusters:
     type: checklist
     title: Launch and scrolling performance checklist
     summary: "Checks for launch and lists: minimal delegate work, no load-time initializers, fair measurement, nothing heavy on the main thread, prefetching, downsampled images."
+    aliases: [performance review, app performance audit, launch and scroll audit]
     frameworks: [swiftui, uikit]
     sources: [ux-launch-time pp.627-641, ux-scrolling pp.653-675]
     links: [launch-time, measuring-launch-time, scrolling-performance, list-prefetching-and-lazy-stacks, cell-layout-and-blending, image-downsampling]
@@ -1399,6 +1417,7 @@ clusters:
     type: playbook
     title: Polish a list screen
     summary: "Take a list from working to finished: loading feedback, an empty state, animated reloads, search, context menus and smooth scrolling."
+    aliases: [list screen UX, table view polish, collection view polish]
     frameworks: [swiftui, uikit]
     sources: [ux-loading-states pp.722-733, ux-reloading-data pp.856-877, ux-search pp.706-722, ux-context-menus pp.840-849, ux-scrolling pp.660-664]
     links: [loading-states, empty-states, reloading-data, animated-list-updates, search, context-menus, list-prefetching-and-lazy-stacks, make-a-list-cell-accessible]
@@ -1645,6 +1664,7 @@ clusters:
     type: playbook
     title: Route every entry point through one function
     summary: "State restoration, Handoff, Spotlight, URLs and quick actions all end at the same screens. Validate the input once and navigate from one routing function."
+    aliases: [app router, entry point routing, central navigation router]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
     sources: [ux-state-restoration pp.741-743, ux-handoff pp.919-922, tech-spotlight pp.1328-1329, tech-url-schemes pp.1412-1415, tech-quick-actions pp.1346-1350]
@@ -1698,6 +1718,7 @@ clusters:
     type: playbook
     title: Localize an app
     summary: "Order of work: make layout direction and text length safe, format dates, numbers and units by locale, review color and copy, test per territory, start with one area."
+    aliases: [translate the app, add a new language, localization workflow]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791, design-copy pp.547-551]
     links: [internationalization, text-direction-and-length, measurement, formatting-dates-numbers-plurals, cultural-color-meaning, testing-localization, localization-checklist]
@@ -1705,6 +1726,7 @@ clusters:
     type: checklist
     title: Localization checklist
     summary: "Checks before shipping a language: natural alignment, no truncation, mirrored symbols, locale-aware units and dates, no slang, colors reviewed, pseudo-languages run."
+    aliases: [localization review, l10n QA, translation review]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791]
     links: [text-direction-and-length, measurement, cultural-color-meaning, testing-localization, launch-arguments, copy-review-checklist]
@@ -1878,6 +1900,7 @@ clusters:
     type: playbook
     title: Let people share and export content
     summary: "Pick the route for each case: share sheet, AirDrop of a custom model, drag and drop, printing, a share extension. Make the model Transferable first."
+    aliases: [add sharing, share from the app, sharing strategy]
     domains: [technologies, ux]
     frameworks: [swiftui, uikit]
     sources: [ux-data-io pp.968-987, tech-airdrop pp.1042-1053, tech-extensions pp.1308-1312, tech-airprint pp.1031-1034, tech-drag-and-drop pp.1115-1117]
@@ -2005,12 +2028,14 @@ clusters:
     type: playbook
     title: Sync data with CloudKit
     summary: "The steps for a sync layer, with CKSyncEngine or by hand: container and zone, a model mapped to records, sending and fetching changes, account handling."
+    aliases: [add iCloud sync, sync across devices, implement CloudKit sync]
     sources: [tech-cloudkit pp.1055-1068, tech-cksyncengine pp.1078-1102]
     links: [cloudkit, cksyncengine-rules, cksyncengine, cksyncengine-sync-layer, cloudkit-data-model, cloudkit-account-status, cloudkit-sharing, cloudkit-sync-checklist]
   - slug: cloudkit-sync-checklist
     type: checklist
     title: CloudKit sync checklist
     summary: "Checks for a sync layer: schema deployed to production, account states handled, tokens saved, zones created, deletions explicit, a local export available."
+    aliases: [CloudKit review, iCloud sync review, CloudKit production readiness]
     sources: [tech-cloudkit pp.1072-1078, tech-cksyncengine pp.1097-1102]
     links: [cloudkit, cksyncengine-rules, cloudkit-account-status, sync-data-with-cloudkit, data-import-and-export]
 
@@ -2078,6 +2103,7 @@ clusters:
     type: playbook
     title: Choose and build a deep-link strategy
     summary: "Decide between Universal Links and a custom scheme, put one validating router behind both, and test the links with simctl."
+    aliases: [Universal Links versus URL scheme, open the app from a link, link into a screen]
     domains: [technologies, ux]
     frameworks: [swiftui, uikit]
     sources: [tech-url-schemes pp.1406-1419, ux-website pp.1004-1006, journal-simctl p.1439]
@@ -2132,6 +2158,7 @@ clusters:
     type: playbook
     title: Surface app content across the system
     summary: "Match each kind of content to a surface: Spotlight for things to find, App Shortcuts for actions, widgets for glanceable state, quick actions for frequent tasks."
+    aliases: [system integration, make app content discoverable, app content outside the app]
     frameworks: [swiftui, uikit]
     sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016]
     links: [spotlight, app-shortcuts, widgets, quick-actions, handoff, notifications, route-user-activities]
@@ -2176,6 +2203,7 @@ clusters:
     type: playbook
     title: Add a widget
     summary: "From an empty extension to a shipped widget: entry model, provider and reload policy, a view per family, shared data, interactivity, then a callout so users find it."
+    aliases: [build a widget, create a widget extension, WidgetKit setup]
     frameworks: [swiftui]
     sources: [tech-widgetkit pp.1378-1406]
     links: [widgets, timelineprovider, interactive-widgets, app-groups, smart-stack-relevance, widget-checklist]
@@ -2183,6 +2211,7 @@ clusters:
     type: checklist
     title: Widget checklist
     summary: "Checks for a widget: content is glanceable, reloads respect the budget, every supported family has a layout, signed-out and empty states exist, users are told it exists."
+    aliases: [widget review, widget QA, widget release check]
     frameworks: [swiftui]
     sources: [tech-widgetkit pp.1378-1406]
     links: [widgets, timelineprovider, interactive-widgets, add-a-widget]
@@ -2214,6 +2243,7 @@ clusters:
     type: checklist
     title: Notification checklist
     summary: "Checks for notifications: permission asked in context, taps routed from the payload, foreground behavior chosen, correct interruption level, a settings link, payloads tested."
+    aliases: [notification review, push notification QA, notification audit]
     frameworks: [swiftui, uikit]
     sources: [tech-notifications pp.1222-1239]
     links: [notifications, unusernotificationcenter, local-notifications, simctl]
@@ -2309,6 +2339,7 @@ clusters:
     type: checklist
     title: Privacy and security checklist
     summary: "Checks: permissions re-checked on use, tracking explained and switchable, content types on inputs, secrets in the keychain, sensitive screens gated, URLs validated."
+    aliases: [privacy review, security review, privacy audit]
     frameworks: [swiftui, uikit]
     sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415]
     links: [privacy-principles, keychain, lacontext, text-content-types, custom-url-schemes, safari-view-controller]

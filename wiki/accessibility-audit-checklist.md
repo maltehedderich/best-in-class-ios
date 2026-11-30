@@ -1,0 +1,94 @@
+---
+type: checklist
+title: Accessibility audit checklist
+summary: "Checks to run against a screen or its code: elements, labels, traits, order, modals, gestures, actions, settings and text size."
+aliases: [accessibility review, accessibility code review, a11y audit]
+domains: [accessibility]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Accessibility audit checklist
+
+Run this against one screen, in code review or in the running app, before it ships. Text size gets its own review in the [Dynamic Type and text checklist](dynamic-type-checklist.md).
+
+## How to use
+
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+
+## Checks
+
+### Elements and labels
+
+- [ ] Every icon-only or image-only control has an accessibility label that names it. [@a11y-basics pp.30-31] → [Labels, hints and values](accessibility-labels-hints-values.md)
+- [ ] Image views and custom views that should be read are accessibility elements; image views are not elements by default. [@a11y-basics pp.29-30] → [Accessibility elements](accessibility-elements.md)
+- [ ] Purely decorative images and icons are hidden: `isAccessibilityElement = false` in UIKit, `.accessibility(hidden: true)` in SwiftUI. [@a11y-navigation pp.176-177] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
+- [ ] Every control whose current state matters (a field's text, a slider's level) reports it as its value, and the value updates with the UI. [@a11y-basics pp.32-33] → [Labels, hints and values](accessibility-labels-hints-values.md)
+- [ ] Labels hold no value or hint text; hints exist only where the result of an action isn't obvious. [@a11y-basics pp.30-33] → [Labels, hints and values](accessibility-labels-hints-values.md)
+- [ ] Rows and cards that show several labels about one item are read as one element. [@a11y-voiceover pp.43-45] → [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md)
+
+### Traits
+
+- [ ] Everything that acts like a button but isn't a stock button has the button trait. [@a11y-voiceover p.40] → [Accessibility traits](accessibility-traits.md)
+- [ ] Every visual section heading has the header trait. [@a11y-inspector p.365] → [Accessibility traits](accessibility-traits.md)
+- [ ] Traits are added, not assigned over, wherever the existing ones must stay: `insert` or `formUnion` in UIKit, `.accessibility(addTraits:)` in SwiftUI. [@a11y-voiceover pp.40-41] → [Accessibility traits](accessibility-traits.md)
+
+### Reading order and focus
+
+- [ ] Controls that belong together but sit apart in left-to-right, top-to-bottom order are grouped: in a container view with `shouldGroupAccessibilityChildren` in UIKit, in a stack or with `.accessibilityElement(children: .contain)` in SwiftUI. [@a11y-navigation pp.184-186] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
+- [ ] **Run:** With VoiceOver, elements are read in an order that matches how they relate. [@a11y-navigation pp.184-185] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
+- [ ] If the first element in reading order (such as the back button) does not orient the user, the screen posts `.screenChanged` with a better element when it appears. [@a11y-navigation pp.186-187] → [Screen and layout change notifications](screen-change-notifications.md)
+- [ ] No SwiftUI view is passed as the argument of a `.screenChanged` notification; it can crash the app. [@a11y-navigation pp.187-188] → [Screen and layout change notifications](screen-change-notifications.md)
+- [ ] **Run:** Voice Control's numbers overlay shows elements in a sensible order and grouping. [@a11y-voice-control p.111] → [Voice Control](voice-control.md)
+
+### Modals and navigation
+
+- [ ] Every custom popup, alert, bottom sheet or dimmed overlay implements `accessibilityPerformEscape`, so the VoiceOver escape gesture closes it. [@a11y-navigation pp.177-179] → [Dismissing modals with VoiceOver](accessible-modal-dismissal.md)
+- [ ] `accessibilityPerformEscape` returns `false` when the dismissal fails. [@a11y-navigation p.179] → [Dismissing modals with VoiceOver](accessible-modal-dismissal.md)
+- [ ] A custom view presented like a modal sets `accessibilityViewIsModal`. [@a11y-voiceover p.47] → [Dismissing modals with VoiceOver](accessible-modal-dismissal.md)
+- [ ] Custom paging views implement `accessibilityScroll`, carry `.causesPageTurn` and post `.pageScrolled` after a successful page. [@a11y-navigation pp.181-183] → [Accessibility scrolling and page turns](accessibility-scrolling.md)
+- [ ] **Run:** With Screen Curtain on, a set goal can be completed from a cold start. [@a11y-navigation p.189; @a11y-voiceover pp.41-42] → [Screen Curtain](screen-curtain.md)
+
+### Gestures and actions
+
+- [ ] Every task done by a gesture alone also works through an accessibility action, such as `accessibilityActivate` or Magic Tap. [@a11y-actions pp.84-85; @a11y-voiceover pp.48-49] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
+- [ ] If a gesture is the only way to navigate, a button for the same move appears while VoiceOver runs. [@a11y-navigation p.189] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
+- [ ] Gesture-based layouts such as a cover flow explain how to move around in their labels or hints. [@a11y-navigation p.190] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
+- [ ] Everything the children of a flattened row could do is available as a custom action. [@a11y-actions pp.83-84] → [Custom accessibility actions](custom-accessibility-actions.md)
+- [ ] Accessibility overrides call the same method the UI calls; the logic is not duplicated. [@a11y-actions pp.85-87] → [UIAccessibilityAction](uiaccessibilityaction.md)
+- [ ] Magic Tap, if implemented, runs the screen's single most important action. [@a11y-actions p.87] → [Magic Tap](magic-tap.md)
+
+### Switch Control and Voice Control
+
+- [ ] Destructive actions ask for confirmation, at least while Switch Control is running. [@a11y-switch-control p.90] → [Switch Control](switch-control.md)
+- [ ] Flattened rows with long labels have short accessibility input labels for Voice Control. [@a11y-voice-control pp.106-109] → [Accessibility input labels](accessibility-input-labels.md)
+- [ ] Input labels that don't come from user content are localized. [@a11y-voice-control p.110] → [Accessibility input labels](accessibility-input-labels.md)
+- [ ] **Run:** Voice Control's item names overlay shows a name for every interactive element. [@a11y-voice-control pp.110-111] → [Voice Control](voice-control.md)
+
+### Settings and text
+
+- [ ] Blurs become opaque or disappear when Reduce Transparency (`isReduceTransparencyEnabled`) is on. [@a11y-adaptable pp.229-230] → [Reacting to accessibility settings](accessibility-preferences.md) · [Reduce Transparency](reduce-transparency.md)
+- [ ] Animations are reduced when Reduce Motion (`isReduceMotionEnabled`) is on. [@a11y-adaptable p.230] → [Reacting to accessibility settings](accessibility-preferences.md) · [Reduce Motion](reduce-motion.md)
+- [ ] The screen observes these settings, so a change made while it is open takes effect without a relaunch. [@a11y-adaptable p.230] → [Reacting to accessibility settings](accessibility-preferences.md)
+- [ ] All text follows Dynamic Type: UIKit labels set `adjustsFontForContentSizeCategory`, and SwiftUI text uses a text style such as `.title` instead of a fixed `.system(size:)`. [@a11y-inspector pp.365-369] → [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) · [Dynamic Type](dynamic-type.md)
+- [ ] **Run:** Accessibility Inspector's audit reports no contrast or Dynamic Type issue. Warnings that begin with "Potentially" may be false positives; read each one. [@a11y-inspector pp.365-368] → [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md)
+
+## Related
+
+- [Test a screen with assistive technologies](test-accessibility.md): how to run VoiceOver, Voice Control and the Inspector for the **Run:** items
+- [Dynamic Type and text checklist](dynamic-type-checklist.md): the text size review that goes with this one
+- [Make a custom control accessible](make-a-custom-control-accessible.md): fixing a failing custom control step by step
+- [Labels, hints and values](accessibility-labels-hints-values.md): the most common failures
+- [Accessibility traits](accessibility-traits.md): roles and headings
+- [VoiceOver reading order and grouping](voiceover-reading-order.md): order, grouping and decorative elements
+- [Screen and layout change notifications](screen-change-notifications.md): where VoiceOver focus lands when a screen appears
+- [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): the escape gesture
+- [Gesture-driven controls and navigation](accessible-gesture-controls.md): gesture-only features
+- [Custom accessibility actions](custom-accessibility-actions.md): functions lost to flattening
+- [Voice Control](voice-control.md): the overlays used as a quick check
+- [Reacting to accessibility settings](accessibility-preferences.md): Reduce Transparency, Reduce Motion and the other settings
+- [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): opting UIKit text into Dynamic Type

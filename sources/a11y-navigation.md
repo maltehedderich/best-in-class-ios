@@ -43,5 +43,6 @@ Accessible navigation means that VoiceOver users can reach every part of an app 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.172-191
+- [Screen Curtain](../wiki/screen-curtain.md) · tool · p.189
 <!-- /generated:derived -->

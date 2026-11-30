@@ -19,7 +19,8 @@ the book pages it draws on and the pages it links to. Pages are grouped into clu
 that Phase 5 hands to one writer each. Format and rules: AGENTS.md, "The manifest".
 
 `check` compares the manifest with raw/toc.yaml and, when raw/chapters/ has been built, looks for
-every identifier-like alias in the text of the cited chapters. `coverage` compares it with the
+every identifier-like alias in the text of the cited chapters. A playbook or checklist needs at least
+two aliases: the task or the review as an agent would phrase it. `coverage` compares it with the
 digests: a concept or API counts as covered when a hub, topic, api or tool page cites pages that
 overlap it, and an API counts as findable when it is some page's alias, title or slug.
 """
@@ -53,6 +54,7 @@ ANCHOR = re.compile(r'<a id="p(\d+)"></a>')
 
 SUMMARY_MAX = 200
 CLUSTER_MAX = 12                                 # pages per cluster; more than one writer can keep consistent
+SYNTHESIS_MIN_ALIASES = 2                        # a playbook or checklist is found by the task, not by an API name
 PAGE_KEYS = {"slug", "type", "title", "summary", "aliases", "domains", "frameworks", "platforms",
              "sources", "links", "notes"}
 CLUSTER_KEYS = {"id", "title", "domains", "pages"}
@@ -260,6 +262,9 @@ def check(m: dict, toc: dict[str, dict]) -> Report:
             rep.warn(f"{where}: no planned links")
 
         # aliases
+        if p.get("type") in SYNTHESIS_TYPES and len(p["aliases"]) < SYNTHESIS_MIN_ALIASES:
+            rep.err(f"{where}: a {p['type']} needs at least {SYNTHESIS_MIN_ALIASES} aliases: "
+                    f"the task or the review as an agent would phrase it")
         for alias in p["aliases"]:
             if not isinstance(alias, str) or not alias.strip():
                 rep.err(f"{where}: empty alias")

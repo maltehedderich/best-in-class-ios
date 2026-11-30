@@ -46,5 +46,6 @@ Switch Control lets people with limited mobility operate iOS through external sw
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.94-95
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.89-90
 <!-- /generated:derived -->

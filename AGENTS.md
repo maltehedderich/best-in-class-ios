@@ -7,9 +7,10 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 1. **`raw/` is read-only.** Never edit `raw/chapters/` or `raw/assets/` by hand. If extraction is wrong, fix `tools/extract.py` and rebuild.
 2. **Every claim cites the book page it comes from.** That covers rules, API names, code and numbers. If you can't point to a page, the claim stays out of `sources/` and `wiki/` and goes to `backlog.md`.
 3. **Never rewrite the book to make it current.** Newer information goes in a dated `## Since the book` section with its own sources. The book's claims stay as written.
-4. **Keep the book's text out of git.** Paraphrase. Quote at most a sentence where the exact wording matters. Code snippets stay short (about 15 lines) and carry a citation. Mark a snippet you changed with `// Adapted from [@<chapter-id> p.N]`. For a full listing, link to the raw chapter instead of copying it.
-5. **Write for an agent that is coding.** Lead with rules and decisions ("If X → do Y"). One rule per bullet. Tables over prose.
-6. **Run `uv run tools/wiki.py build` and then `uv run tools/wiki.py lint` after every change.** Lint must end with 0 errors. After a change to `meta/manifest.yaml`, so must `uv run tools/manifest.py check`.
+4. **Keep the book's text out of git.** Paraphrase. Quote at most a sentence where the exact wording matters. Code snippets stay short (about 15 lines) and carry a citation. For a full listing, link to the raw chapter instead of copying it.
+5. **Code comes from the book.** A snippet shows what the cited pages print, shortened if need be. Never fix its logic, translate it to the other framework or add an API the pages do not print. Nobody compiles the code here, so a writer's fix goes unverified. Rules: [Code](#code).
+6. **Write for an agent that is coding.** Lead with rules and decisions ("If X → do Y"). One rule per bullet. Tables over prose.
+7. **Run `uv run tools/wiki.py build` and then `uv run tools/wiki.py lint` after every change.** Lint must end with 0 errors. After a change to `meta/manifest.yaml`, so must `uv run tools/manifest.py check`.
 
 ## Layers and layout
 
@@ -28,7 +29,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `wiki/<slug>.md` | Knowledge pages | agent |
 | `index.md` | Catalog of all pages. **Generated** | `build` |
 | `overview.md` | Map of the whole wiki | agent |
-| `backlog.md` | Gaps, open questions, unverified currency checks | `build` + agent |
+| `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `build_skill.py` | agent |
 | `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository | agent |
@@ -163,15 +164,19 @@ A page holds one concept and is written for an agent that is about to write or r
 | Type | One per | Question it answers | What it holds |
 |---|---|---|---|
 | `hub` | domain, plus `ipad` | Where do I start? | Routes common tasks to pages and lists every page of the domain |
-| `topic` | feature, concept or design principle | What should I do, and why? | Rules first, then the mechanism, minimal code for both frameworks, pitfalls, how to test |
+| `topic` | feature, concept or design principle | What should I do, and why? | Rules first, then the mechanism, minimal code for each framework the book shows, pitfalls, how to test |
 | `api` | type, protocol or modifier family, or one framework's implementation of a feature | How do I call it? | Symbol table, the smallest working example, gotchas |
 | `playbook` | task that spans pages | In what order? | Numbered steps, each linked to the page with the detail |
 | `checklist` | kind of review | Is it right? | Items a reviewer can verify, each cited and linked |
 | `tool` | developer tool, command or Xcode workflow | How do I test or debug it? | Commands as the book prints them, and how to read the result |
 
 - **Topic or api?** Rules, decisions and the two frameworks side by side belong on the topic page. An api page exists only when the book's API detail would not fit there, or when several topics share the API (`NSUserActivity`, `Transferable`). Most features have no api page.
-- Playbooks and checklists hold no knowledge of their own. Every step and every item cites the book and links to the page that explains it.
+- Playbooks and checklists hold no knowledge of their own. Every step and every item cites the book and links to the page that explains it: a topic, api or tool page whose `sources` include the book pages the step or item cites. The manifest's `sources` tell you which page that is. If the cited pages are split across the `sources` of two pages, link both. If that page only gives an overview and the fix is on another page, link both: the reader needs the page with the fix. If no planned page cites them, keep the step or item, link the closest page, and list the gap under "Missing pages" in `backlog.md`. Another playbook or checklist is never the explaining link; it goes under Done when or Related.
+- **Playbooks.** The decision that changes the route comes first, under Before you start. It is often the framework, sometimes the approach: a SwiftUI control can get a stock control as a stand-in, or modifiers on the view itself. Each of its bullets names the steps it adds, replaces or skips: "If the control is SwiftUI → do step 1, then go to step 6."
+- A playbook step holds the rule in a sentence or two, then the API for each framework; detail stays on the linked page. A step that applies to one framework says so in its bold action: `1. **Make it an element (UIKit).** …`. Where both frameworks have an API for the step, name both, each with its citation. Where one book page prints both, one citation covers both.
+- **Checklists.** An item that can only be verified in the running app (with VoiceOver, a device setting or a tool) starts with `**Run:**`. Every other item can be verified from the code. Split an item that is part code, part running app into two items. A reviewer who has only the code reports `**Run:**` items as "not verified", never as passed.
 - Each type has a template in `meta/templates/` with a fixed set of `##` headings in a fixed order. Drop an optional section that would be empty. Add no others, except `## Since the book`, which goes right before `## Related`.
+- The templates are locked since the pilot (Phase 5.1). Changing one is a `design` operation: log it, bring every page of that type in line, and run a full `lint`.
 
 ### Frontmatter
 
@@ -179,10 +184,10 @@ A page holds one concept and is written for an agent that is about to write or r
 |---|---|---|
 | `type` | `hub`, `topic`, `api`, `playbook`, `checklist`, `tool` | |
 | `title` | text | An api page's title is the symbol as the book spells it |
-| `summary` | one line, at most 200 characters | Shown in `index.md`. State the rule or the answer, never "this page covers" |
+| `summary` | one line, at most 200 characters | Shown in `index.md`. State the rule or the answer, never "this page covers". Equal to the manifest entry |
 | `aliases` | list | Every term that should lead here: API names as the book spells them, synonyms, older names |
 | `domains` | `accessibility`, `design`, `ux`, `technologies`, `tooling`, `general` | One or more. `general` is for pages about the book itself |
-| `frameworks` | `swiftui`, `uikit` | `[]` when the page shows no framework code |
+| `frameworks` | `swiftui`, `uikit` | The frameworks the page's advice applies to. `[]` when the page is not about framework code (design principles, tools). A page may apply to both and show code for one only: see [What the book leaves out](#what-the-book-leaves-out) |
 | `platforms` | `iphone`, `ipad` | Both by default. `[ipad]` for advice that applies to iPad only |
 | `sources` | `<chapter-id> p.N` or `<chapter-id> pp.N-M` | The book pages the page may cite. Equal to the manifest entry |
 | `currency` | `unchecked`, `current`, `updated`, `superseded` | See [Currency](#currency) |
@@ -190,24 +195,56 @@ A page holds one concept and is written for an agent that is about to write or r
 | `status` | `stub`, `draft`, `reviewed` | Only the human sets `reviewed` |
 | `last_reviewed` | date | The day the page was last written or checked against the book |
 
-Copy `type`, `title`, `aliases`, `domains`, `frameworks`, `platforms` and `sources` from the manifest entry. The writer may sharpen `summary`. There is no `related` field: links live in the body, under `## Related`.
+Copy `type`, `title`, `summary`, `aliases`, `domains`, `frameworks`, `platforms` and `sources` from the manifest entry; lint compares them. The writer may sharpen `summary`, and then writes the same text into the manifest entry in the same change. There is no `related` field: links live in the body, under `## Related`.
 
 ### Writing a page
 
-- A page has at most 150 lines, frontmatter included. If the content does not fit, the page holds more than one concept: move depth to its api page, or propose a split in `backlog.md`.
-- Every rule, number, API name and snippet carries a citation that lies inside the page's `sources`. If the page needs another page of the same chapter, widen the range in the manifest and the frontmatter in the same change. A claim from a chapter the page was not given goes to `backlog.md`.
-- Spell API names as the book does. Where the book prints a typo or a truncated name (the source card's Notes list them), use the correct name and mention the printed form once.
-- Where the book contradicts itself, or its code does not match its prose, say so under Pitfalls or Gotchas with both page references. Text beats images (see [backlog.md](backlog.md)).
-- When the book shows both frameworks, show SwiftUI first, then UIKit. The sentence that introduces a snippet carries its citation.
+- A page has at most 150 lines, frontmatter included. If the content does not fit, the page holds more than one concept: move depth to its api page, or list the page as a split candidate instead of cutting rules (see [Compile a cluster](#compile-a-cluster), step 6).
+- Every rule, number, API name and snippet carries a citation that lies inside the page's `sources`. If the page needs another page of the same chapter, widen the range, or add a second range of that chapter, in the manifest and the frontmatter in the same change. A claim from a chapter the page was not given goes to `backlog.md`.
+- Navigation is not a claim. A sentence that only sends the reader to another page (``"`.isTabBar` is on [Accessible custom tab bars](custom-tab-bar-accessibility.md)."``) needs no citation, and may name an API or a page title outside the page's `sources`. It says nothing about the API except where to find it.
+- A table carries its citations in a Page column, or in the sentence that introduces it when every row rests on the same pages. A table row is a claim: a route with no citable page goes in a sentence under the table.
+- Spell API names as the book does. Where the book prints a typo or a truncated name (the source card's Notes list them), use the correct name and mention the printed form once. A name that looks like a slip but is not in the Notes (the footnote on a11y-voiceover p.35 prints `UIAccessibilityPath`) keeps its printed form and goes under "Suspected book errors" in `backlog.md`.
+- Where the book contradicts itself, give both versions under Pitfalls or Gotchas, each with its page, and do not pick one unless the book does. Text beats images (see [backlog.md](backlog.md)). Code that does not match its prose follows [Code](#code).
 - Link to a concept instead of repeating it. Links are relative: `[Dynamic Type](dynamic-type.md)` inside `wiki/`, `../sources/<chapter-id>.md` to a card.
 - A page links to every page its manifest entry lists under `links`, and ends with `## Related`, where each entry says what the reader finds there. Linking to a planned page that does not exist yet is fine.
 - A hub lists every page of its domain.
+
+### Code
+
+Nobody compiles the wiki's code: Swift is not installed on this host. A writer's fix would be a guess, so a snippet shows what the book prints.
+
+- Take a snippet from the cited pages of the raw chapter, never from the digest or from memory. Keep it to about 15 lines; lint warns above 20.
+- The sentence that introduces a snippet carries its citation. A sample that crosses a page break is cited with both pages; widen the range if the second page lies outside it. When the book shows both frameworks, show SwiftUI first, then UIKit.
+- Start a snippet you changed with `// Adapted from [@<chapter-id> p.N]`. Adapted means lines cut, samples from the cited pages joined, the layout changed (line breaks, indentation, `let result = …` and `return result` folded into one `return`), or a name fixed as the next bullet allows. It never covers a change of behavior, a translation to the other framework, or an API, argument label or spelling that the cited pages do not print.
+- Keep the sample's names. Where the book's samples print two names for one thing (`textview` and `textView`; `customRotorNames` for the declared `customRotorNamespace`), use the declared one. A typo or truncated name that the source card's Notes list gets the correct name, as [Writing a page](#writing-a-page) says.
+- Mark every place where you cut code lines with `// …`, and link the full listing: `[full listing](../raw/chapters/<id>.md#pN)`. Dropping the book's comments (its `// Xcode -> File.swift` line too), blank lines or the enclosing declaration (`struct … : View`, `var body`, `viewDidLoad()`) needs no marker. Keep the lines in the book's order, and do not invent a name for what you cut.
+- Where the book prints two spellings of an API (`.accessibility(label:)` in early chapters, `.accessibilityLabel(_:)` later), use the spelling of the page you cite. Name the other spelling once under Pitfalls or Gotchas, with its page. Where a page's snippets use both spellings, one bullet names both, each with its page. Do not say which one is newer or deprecated: that is a currency question, and it goes to `backlog.md`.
+- If the book's code looks wrong, keep its logic. "Looks wrong" needs evidence in the book: the code against its prose, or two samples against each other. Say under Pitfalls or Gotchas what does not match, cite both, and do not pick a side unless the book does. A doubt that only a compiler or a device could settle is written as a doubt ("probably", "not compiled"), or as a `**Not in the book:**` bullet that says what the page prints and what it leaves out. Add every such case under "Suspected book errors" in `backlog.md`. A correction appears on the page only under `## Since the book`, once someone has verified it.
+- One snippet lives on one page. Where an api page exists for the symbol, the full example (the smallest sample that works) is there; a topic page shows at most the few lines that make a rule concrete, and links to the api page. Without an api page, the page that owns the symbol's alias has the snippet. Lint warns when two pages share four consecutive lines of code.
+- An api page's Example does not repeat the topic's snippet. It shows the next form: the builder, the closure, the text-range variant.
+
+### What the book leaves out
+
+A page that is silent about a gap reads as complete, and the agent fills the gap from memory without noticing. Say where the book stops.
+
+- When the cited pages leave out something an implementer needs (a helper whose body is not printed, the trait or setting an API depends on, the step between two samples), write a bullet under Pitfalls or Gotchas (Tips on a tool page) that starts with `**Not in the book:**`. Say what is missing and cite the pages where it would belong.
+- Playbooks and checklists have no Pitfalls section. A step or item that runs into a gap says so itself, with `**Not in the book:**` and what is missing, and links the page that carries the bullet.
+- Do not supply the answer. Add the question under "Open questions" in `backlog.md`; the currency pass answers it under `## Since the book`.
+- When the cited pages show code for one framework only, keep only that framework's `###` heading, and put one line above it that says what is missing: "The cited pages show no SwiftUI code for grouping." If another wiki page has the other framework's route, link it in that line.
+- When the only sample lives on the api page, the topic has no Implementation section; the rule that needs the code links the api page.
+- Leave no table cell blank. Write "not shown" where the cited pages give no value; a blank cell reads as "does not exist".
+
+```markdown
+- **Not in the book:** pp.77-78 list `accessibilityIncrement()` and `accessibilityDecrement()`, but print no sample and do not say what else an element needs before VoiceOver offers them. [@a11y-actions pp.77-78]
+- **Not in the book:** the text rotor calls a helper, `versionTextPosition(in:)`, whose body is not printed. [@a11y-rotor p.58]
+```
 
 ### Slugs and aliases
 
 - A slug is lowercase kebab-case and never equals a chapter id. Topics, tools and hubs get the name an agent would search for (`voiceover-rotor`, `simctl`). A playbook starts with a verb (`make-a-list-cell-accessible`). A checklist ends in `-checklist`.
 - An api page's slug is its central symbol in lowercase, written as one word like a chapter id: `undomanager`, `uiaccessibilitycustomrotor`, `accessibilityrotor`. An agent that knows the symbol can open `wiki/<symbol>.md` without searching. A page about a family of symbols, or about one framework's side of a feature, gets a descriptive slug instead (`haptic-feedback-generators`, `state-restoration-uikit`).
 - An alias belongs to exactly one page, compared without case. That page is where a search for the term should land; other pages link to it. Find the owner with `rg -i '^aliases:.*<term>' wiki/`.
+- A playbook or checklist has 2 to 5 aliases: the task or the review as an agent would phrase it ("make a slider accessible", "VoiceOver review"). Without them, that search never lands on one.
 
 ### Currency
 
@@ -250,7 +287,7 @@ clusters:
 - A page inherits `domains` from its cluster and `platforms: [iphone, ipad]` unless it sets its own.
 - Change the manifest first, then the wiki. That holds for adding, renaming, splitting, merging and dropping a page. A rename, split or merge is a `restructure`: rewrite the links and aliases that point to the page, and log it.
 - A writer never adds a page. A page that seems to be missing goes under "Missing pages" in `backlog.md`, with the chapter and pages it would cite.
-- `uv run tools/manifest.py check` validates slugs, types, domains, page ranges against `raw/toc.yaml`, links, alias ownership, one hub per domain, and that every chapter is cited. Where `raw/chapters/` is built, it also looks for every API-like alias in the cited chapters.
+- `uv run tools/manifest.py check` validates slugs, types, domains, page ranges against `raw/toc.yaml`, links, alias ownership, at least two aliases on every playbook and checklist, one hub per domain, and that every chapter is cited. Where `raw/chapters/` is built, it also looks for every API-like alias in the cited chapters.
 - `uv run tools/manifest.py coverage` compares the manifest with the digests: concepts and APIs that no hub, topic, api or tool page covers, APIs that are no page's alias, and book pages that nothing cites. Playbooks and checklists do not count as coverage.
 
 ## Operations
@@ -268,11 +305,11 @@ clusters:
 One writer takes one cluster of the manifest and writes all of its pages.
 
 1. `uv run tools/manifest.py show <cluster-id>` prints the entries and the files to read.
-2. Read the template of each page type, the source cards and digests of the cited chapters, and the cited pages of the raw chapters. Read the cards' Notes: they list the book's typos and contradictions. Read nothing else from the book.
-3. Write each page from its template, following [Writing a page](#writing-a-page). Start from the digest's rules for the cited pages, then check each one against the raw text before it goes on the page. The digest is a selection, and nobody has verified its wording.
+2. Read the template of each page type, the source cards and digests of the cited chapters, and the cited pages of the raw chapters. Read the cards' Notes: they list the book's typos and contradictions, including those between two pages of a chapter. A contradiction about an API in your page's `aliases` goes on your page even when one of the two pages lies outside your `sources`: widen the range, as [Writing a page](#writing-a-page) describes. Read nothing else from the book.
+3. Write each page from its template, following [Writing a page](#writing-a-page), [Code](#code) and [What the book leaves out](#what-the-book-leaves-out). Start from the digest's rules for the cited pages, then check each one against the raw text before it goes on the page. The digest is a selection, and nobody has verified its wording. Take code from the raw chapter, never from the digest or from memory.
 4. Write only the pages of your cluster. Link to pages of other clusters by slug, whether or not they exist yet.
 5. Run `build`, then `uv run tools/wiki.py lint <cluster-id>`, and fix every error in your pages. With a name, lint reports only those pages (a slug or a cluster id). A link to a planned page that does not exist yet is a warning.
-6. Append a log entry: `## [YYYY-MM-DD] compile | <cluster-id>`. Gaps you noticed go to `backlog.md`.
+6. Append a log entry: `## [YYYY-MM-DD] compile | <cluster-id>`. Gaps you noticed go to `backlog.md`. So does a page that ends under 40 lines although it holds everything its sources have, or that cannot fit in 150: list it under "Split and merge candidates". Do not pad a page, and do not cut rules to fit.
 
 ### Query: answer a question from the wiki
 
@@ -280,7 +317,7 @@ One writer takes one cluster of the manifest and writes all of its pages.
 2. Read the page, then the pages it links to if the answer needs them. Open the source card or the raw chapter only for exact wording or a full code listing.
 3. Answer in this order: the rule or decision, the steps or code, the pitfalls. Cite the wiki pages and keep their book citations.
 4. Respect `currency`. Pass on a `superseded` callout and the `## Since the book` notes. For an `unchecked` page, say that the advice is the book's, as of May 2025 (iOS 18).
-5. If the wiki does not cover part of the question, say so. You may add what you know, labelled **"Outside the wiki (unverified)"** and kept apart from cited claims. The page `book-scope` lists the frameworks the book leaves out.
+5. If the wiki does not cover part of the question, say so. The same holds when the answer hits a `**Not in the book:**` bullet: the wiki has no answer for that part. You may add what you know, labelled **"Outside the wiki (unverified)"** and kept apart from cited claims. The page `book-scope` lists the frameworks the book leaves out.
 6. Append a log entry: `## [YYYY-MM-DD] query | <question in a few words>`. Put uncovered parts under "Missing pages" or "Open questions" in `backlog.md`.
 7. File a good answer back. If the answer joined several pages into steps that no playbook has, add it as a `playbook`: put an entry in the manifest (cluster, `sources`, `links`), write the page from the template with a citation on every step, run `check`, `build` and `lint`. An answer that only repeats one page is not filed.
 
@@ -292,14 +329,19 @@ When the installed skill consults this wiki from another project, the wiki is re
 
    | Check | Severity |
    |---|---|
-   | Frontmatter: every field present and valid, no unknown field, and `type`, `title`, `aliases`, `domains`, `frameworks`, `platforms`, `sources` equal to the manifest entry | error |
+   | Frontmatter: every field present and valid, no unknown field, and `type`, `title`, `summary`, `aliases`, `domains`, `frameworks`, `platforms`, `sources` equal to the manifest entry | error |
    | Headings: one `# Title` that repeats `title`; only the `##` sections of the page's type, in template order, the required ones present, `## Related` last | error |
    | An empty `##` section | warning |
    | At most 150 lines, balanced code fences, no `<!-- -->` template comment left in | error |
    | Citations: syntax, known chapter id, pages inside the chapter and inside the page's `sources`, at least one per page | error |
    | A `sources` range that no citation touches | warning |
-   | A list item under Rules, Pitfalls, Gotchas, Tips, Principles, When to use, Checks or Steps, or a table row under Symbols or Usage, with no citation. A `> Source:` line under a heading covers the items below it | warning |
+   | A list item under Rules, Pitfalls, Gotchas, Tips, Principles, When to use, Checks or Steps, or a table row under Symbols, Usage, How it works or Reading the result, with no citation. A `> Source:` line under a heading covers the items below it; a citation in the sentence right above a table covers its rows | warning |
    | Prose copied word for word from a cited chapter, outside quotation marks and code: 12 words in a row, or 25 | warning, error |
+   | Code that uses an API-like name (a member call such as `.accessibilityHint(`, or a type name) that no chapter in the page's `sources` prints | warning |
+   | The same code block, or four or more consecutive lines of one, on two wiki pages | warning |
+   | A code block longer than 20 lines | warning |
+   | A checklist item or playbook step that links no topic, api or tool page whose `sources` have the cited book pages | warning |
+   | A playbook or checklist with fewer than two aliases (`manifest.py check`) | error |
    | Links: the file exists, the anchor resolves (`raw/chapters/<id>.md#pN` must be a page of the chapter), and every link planned in the manifest is present | error |
    | A link to a planned page that is not written yet | warning |
    | An external link outside `## Since the book`; a `## Since the book` bullet without an Apple link and `checked YYYY-MM-DD` | warning; error |
@@ -311,7 +353,7 @@ When the installed skill consults this wiki from another project, the wiki is re
    | A broken link in `index.md`, `overview.md` or `backlog.md` | error |
    | A generated block that `build` would change | warning |
 
-   Checks that read the book (copy detection, raw anchors) are skipped where `raw/chapters/` has not been built. `uv run --with pytest --with pyyaml pytest tests/` runs the tests of these rules.
+   Checks that read the book (copy detection, API names in code, raw anchors) are skipped where `raw/chapters/` has not been built. `uv run --with pytest --with pyyaml pytest tests/` runs the tests of these rules.
 2. Make a semantic pass over the pages changed since the last lint (see `log.md`). Look for pages that contradict each other, a rule that says more than its cited page, the same concept on two pages, links that should exist, and pages whose `currency` is older than the newest iOS release.
 3. Fix what you can, put the rest in `backlog.md`, and log the pass: `## [YYYY-MM-DD] lint | <scope>`.
 

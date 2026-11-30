@@ -4,7 +4,7 @@ title: ""                      # the tool's name, or the task it is used for
 summary: ""                    # one line, at most 200 characters: what it does for you
 aliases: []                    # commands, subcommands, flags, menu names, as the book prints them
 domains: []                    # tooling, plus the domain the tool serves (accessibility, ux, …)
-frameworks: []                 # usually []
+frameworks: []                 # usually []: a tool page's advice is not about framework code
 platforms: [iphone, ipad]
 sources: []                    # from the manifest
 currency: unchecked            # unchecked | current | updated | superseded (set by a currency check, with currency_checked: YYYY-MM-DD)
@@ -28,11 +28,15 @@ last_reviewed: YYYY-MM-DD
      For GUI tools: numbered steps. A long option list goes in a table: Command or option | What it does | Page. -->
 
 ## Reading the result
-<!-- What the output or the display means and what to do about it. Delete if it is obvious. -->
+<!-- What the output or the display means and what to do about it. A table works best, with the citations in a Page
+     column: What you see | What it means | What to do | Page. Name the first column to fit the tool ("What you
+     see", "What happened"). No blank cells: write "not shown".
+     Delete if it is obvious. -->
 
 ## Tips
 <!-- The book's extra advice, one per bullet, cited. Menu paths and option names age quickly: copy them as the
-     book has them and leave corrections to the currency check. -->
+     book has them and leave corrections to the currency check. A gap the reader needs filled starts with
+     **Not in the book:** (AGENTS.md, "What the book leaves out"). -->
 
 ## Related
 - [Page title](slug.md): what you find there

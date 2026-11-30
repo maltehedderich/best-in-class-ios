@@ -45,9 +45,15 @@ The Rotor Control is VoiceOver's two-finger dial for restricting swipe navigatio
 - The `versionTextPosition(in:)` helper in the text rotor sample is not shown; the book points to its sample code. [@a11y-rotor pp.58-59]
 - The Tips section says the heading trait point was made in "How it Works", but the point is made in the chapter introduction. [@a11y-rotor pp.52-68]
 - The footnote about `UIAccessibilityCustomRotorItemResult` is worded loosely: earlier samples pass nil for the range, while the element must be an object. [@a11y-rotor p.58]
+- "Avoiding Dead Rotors" says to check `isAccessibilityItem`; the property is `isAccessibilityElement`. [@a11y-rotor p.73]
+- The aggregation one-liner calls `flatMap { $0 }` on an array of optional rotor arrays. That drops the nils without flattening, so as printed it should not type-check against `[UIAccessibilityCustomRotor]?` (not compiled here). [@a11y-rotor p.68]
 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility traits](../wiki/accessibility-traits.md) · topic · pp.52-53
+- [The VoiceOver rotor](../wiki/voiceover-rotor.md) · topic · pp.50-56, pp.59-60, pp.68-70, pp.73-74
+- [accessibilityElement(children:)](../wiki/accessibilityelement-children.md) · api · p.74
+- [accessibilityRotor](../wiki/accessibilityrotor.md) · api · pp.59-67, pp.74-76
+- [UIAccessibilityCustomRotor](../wiki/uiaccessibilitycustomrotor.md) · api · pp.53-58, pp.68-73
 <!-- /generated:derived -->

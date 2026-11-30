@@ -45,5 +45,5 @@ Accessibility for two UIKit scenarios that need specialized handling: custom foc
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.303-306
 <!-- /generated:derived -->

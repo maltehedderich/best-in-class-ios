@@ -34,5 +34,5 @@ Accessibility work starts as a habit of thought before it is a set of APIs. The 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Screen Curtain](../wiki/screen-curtain.md) · tool · pp.19-20
 <!-- /generated:derived -->

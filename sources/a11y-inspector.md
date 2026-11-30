@@ -48,5 +48,7 @@ Accessibility Inspector is the stand-alone macOS developer tool that checks a ru
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility traits](../wiki/accessibility-traits.md) · topic · pp.363-365
+- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.361-363
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.365-369
 <!-- /generated:derived -->

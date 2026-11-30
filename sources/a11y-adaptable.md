@@ -44,5 +44,5 @@ Adaptable interfaces respond to accessibility settings instead of only matching 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.228-230
 <!-- /generated:derived -->

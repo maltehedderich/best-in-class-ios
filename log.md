@@ -154,3 +154,60 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - Backlinks live on the source cards only. Wiki pages allow no sections beyond the template's, so a generated "linked from" block would break the schema; `lint` reports orphans instead.
 - Not done: the alias lookup table moved to Phase 8 (`build_skill.py`); recorded in `backlog.md`.
 - Files: `tools/wiki.py`, `tests/test_wiki.py` (new); `tools/ingest.py`, `AGENTS.md` (layout, source cards, compile step 5, lint section as a table, commands), `plan.md` (Phase 4 ticked with its result; 5.3 uses `lint --complete`), `backlog.md`, `README.md`, `index.md`, `backlog.md` and `sources/*.md` (generated blocks). Not committed.
+
+## [2026-11-30] compile | pilot
+- Wrote the 14 pilot pages of Phase 5.1, all `status: draft`, `currency: unchecked`:
+  - hub: `accessibility`
+  - topics: `accessibility-elements`, `accessibility-labels-hints-values`, `accessibility-traits`, `voiceover`, `flattening-accessibility-hierarchy`, `voiceover-rotor`
+  - api pages: `accessibilityelement-children`, `uiaccessibilitycustomrotor`, `accessibilityrotor`, `uiaccessibilityaction`
+  - tool: `screen-curtain`
+  - playbook: `make-a-custom-control-accessible`
+  - checklist: `accessibility-audit-checklist` (33 items)
+- Lint on the pilot pages: 0 errors and 11 warnings, every one a link to a planned page not written yet. Full lint: 0 errors. `manifest.py check`: 0 errors, 0 warnings. Pages run 57–96 lines; the hub lists all 76 accessibility pages in 125.
+- Manifest widenings, each made in the manifest and the frontmatter together:
+  - `accessibility`: a11y-swiftui pp.318-321 → pp.318-323
+  - `accessibility-elements`: a11y-basics pp.21-28 → pp.21-30
+  - `accessibility-labels-hints-values`: a11y-basics pp.28-34 → pp.23-34
+  - `voiceover-rotor`: a11y-rotor pp.50-53 → pp.50-56, plus p.60
+  - `uiaccessibilitycustomrotor`: a11y-rotor p.68 and pp.71-73 → pp.68-73
+- Judgment calls:
+  - After writing, I checked each page's claims against the raw pages and fixed eight. Examples: "most elements need no hint or value" became "many" (p.33). Magic Tap is a two-finger tap on p.87, not a double tap. `accessibilityRepresentation` brings a button's label and trait, not "steps 2 to 4".
+  - A claim that sat outside a page's `sources` was dropped instead of widening again. Example: Control Center (a11y-shortcuts p.381) on `screen-curtain`.
+  - Each book erratum is named once, on the page that owns the API:
+    - `isAccessibilityItem` on `voiceover-rotor`
+    - the namespace names on `accessibilityrotor`
+    - the `.next` mapping on `uiaccessibilitycustomrotor`
+    - `UIAccessibilitySCrollDirection`, `accessibilityMagicTap` and the two-finger tap wording on `uiaccessibilityaction`
+    - the SwiftUI play icon without a button trait, and the `UIAccessibilityLabel` headings, on `accessibility-labels-hints-values`
+  - The UIKit rotor example is adapted so that `.next` moves forward and a row is entered at its first or last item. Gotchas says so, and the question is in `backlog.md`.
+  - Citations also appear where lint does not require them: How it works tables, Before you start, Done when, Reading the result. Phase 6.2 can then check those claims too.
+- Notes for the rest of 5.1 (critique and review):
+  - The topic "How it works" table and the tool "Reading the result" table needed a citation column, and the templates do not show one.
+  - No page came near 150 lines, so the pilot gives no reason to split pages.
+  - The hub's one line per topic held 76 pages in 125 lines.
+- Also changed: the a11y-rotor card's Notes (two errata: `isAccessibilityItem`, and a `flatMap` one-liner that probably does not type-check), and three Open questions in `backlog.md`: `.adjustable`, the adapted rotor samples, uncompiled code.
+- Open: the Fable critique and the human review of the pilot, and locking the templates. 5.1 stays unticked in `plan.md`. Not committed.
+
+## [2026-11-30] design | Phase 5.1: pilot critique, rules and templates locked
+- Fable 5.2 read the 14 pilot pages as an agent that has to implement from them, and compared every snippet with the raw pages. Opus subagents made the fixes in two rounds; Fable reviewed each result against the raw chapters.
+- What held up: rules first, summaries that state the rule, citation density, errata named on the owning page, the UIKit/SwiftUI trait table, the hub, the checklist's "→ page" form. Pages run 58–126 lines; none needs a split or a merge.
+- Six defects, each traced to a missing rule:
+  - Code drift on 5 pages. Snippets fixed the book's logic (`uiaccessibilitycustomrotor` flipped `.next` and `.previous`), translated a sample to the other framework, dropped structure (`accessibilityrotor` lost the `HStack` wrappers), or used a spelling the book never prints (`.accessibilityHint(`).
+  - The same snippet on two pages (3 pairs).
+  - Silent gaps: nothing said that the book never ties `.adjustable` to increment and decrement, pages showed one framework without saying so, tables had blank cells.
+  - The playbook did not mark its steps by framework, and its SwiftUI shortcut was step 7 of 10.
+  - The checklist did not mark the items that need the running app, and three items linked a page that does not hold the cited book pages.
+  - 31 of 32 playbooks and checklists had no aliases.
+- `AGENTS.md`: new non-negotiable 5 (code comes from the book) and two new sections, "Code" and "What the book leaves out" (`**Not in the book:**` bullets, "not shown" cells). New rules for playbook routes and framework tags, `**Run:**` items, explaining links, navigation sentences, table citations, `summary` equal to the manifest, 2–5 aliases on playbooks and checklists. 374 → 416 lines.
+- Templates: topic, api, playbook, checklist and tool follow the new rules; hub is unchanged. All six are locked from here, and a change is a `design` operation.
+- Lint (`tools/wiki.py`): code that uses an API-like name the cited chapters do not print; the same code on two pages; a code block over 20 lines; a step or item that links no topic, api or tool page holding its citation; uncited table rows under How it works and Reading the result; `summary` differs from the manifest (error). `manifest.py check`: a playbook or checklist with fewer than two aliases (error). Tests 69 → 106.
+- Manifest: aliases for the 31 playbooks and checklists. `sources` widened for `voiceover` (pp.34-39, pp.45-50), `voiceover-rotor` (pp.59-60), `uiaccessibilityaction` (a11y-actions pp.81-82, a11y-voiceover p.36 and p.41) and `make-a-custom-control-accessible` (a11y-voiceover p.40). Summaries of `accessibility-labels-hints-values` and `uiaccessibilityaction` corrected.
+- Pages: 13 of 14 changed; the hub needed nothing. Every snippet now matches its raw page. `uiaccessibilitycustomrotor` shows the book's direction mapping and flags it under Gotchas. `voiceover` lost its Implementation section, because `uiaccessibilityaction` owns the `SlideControl` sample. The playbook starts with the route decision. The checklist has 5 `**Run:**` items.
+- Judgment calls:
+  - A snippet keeps book code that looks wrong, and the page flags it. Nobody compiles here, so a writer's fix would be a guess.
+  - The permission to rename a sample's variables is gone. The pilot's renames added nothing, and the API-name lint would flag them.
+  - `summary` must equal the manifest. Two of 14 pages had drifted, and one manifest summary was wrong ("Each returns a Bool").
+  - A page does not pick a side between two book versions (the Magic Tap and activate gestures) unless the book does.
+- `backlog.md`: new "Suspected book errors" table (6 rows) and "Split and merge candidates"; 7 open questions, one images row (the scoreboard, pp.26-27), one missing-page entry (the SwiftUI Dynamic Type fix, a11y-inspector pp.365-368).
+- State: `manifest.py check` 0 errors, lint 0 errors and 12 warnings (11 links to planned pages, 1 count of unwritten pages), 106 tests pass. Not committed.
+- Open: the human review of the pilot, so 5.1 stays unticked in `plan.md`. The pilot only had accessibility pages. It did not exercise a design topic (`## Examples`, no code), an api page with `## Setup`, or a command-line tool page: treat the first design cluster and the first tooling cluster of 5.2 as a second pilot before fanning out.

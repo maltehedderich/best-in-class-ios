@@ -65,14 +65,14 @@ clusters:
     type: playbook
     title: Make a thing accessible
     summary: "Label it, then test it with VoiceOver."
-    aliases: [accessible thing]
+    aliases: [accessible thing, thing accessibility]
     sources: [a11y-one pp.16-30]
     links: [voiceover]
   - slug: accessibility-audit-checklist
     type: checklist
     title: Accessibility audit checklist
     summary: "Checks for labels and traits."
-    aliases: [audit]
+    aliases: [audit, accessibility review]
     sources: [a11y-one pp.16-30]
     links: [voiceover]
   - slug: screen-curtain
@@ -187,7 +187,7 @@ let action = UIAccessibilityCustomAction(name: "Archive") { _ in true }
 - [VoiceOver](voiceover.md): when to add one
 """,
     "make-a-thing-accessible": fm("make-a-thing-accessible", "playbook", "Make a thing accessible",
-                                  "Label it, then test it with VoiceOver.", "accessible thing",
+                                  "Label it, then test it with VoiceOver.", "accessible thing, thing accessibility",
                                   "a11y-one pp.16-30") + """
 # Make a thing accessible
 
@@ -196,7 +196,7 @@ Label it, then test it. [@a11y-one p.16]
 ## Steps
 
 1. **Add a label.** Every control needs one. [@a11y-one p.18] See [VoiceOver](voiceover.md).
-2. **Test it.** Swipe through the screen. [@a11y-one p.19]
+2. **Test it.** Swipe through the screen. [@a11y-one p.19] See [VoiceOver](voiceover.md).
 
 ## Done when
 
@@ -207,7 +207,8 @@ Label it, then test it. [@a11y-one p.16]
 - [VoiceOver](voiceover.md): the screen reader
 """,
     "accessibility-audit-checklist": fm("accessibility-audit-checklist", "checklist", "Accessibility audit checklist",
-                                        "Checks for labels and traits.", "audit", "a11y-one pp.16-30") + """
+                                        "Checks for labels and traits.", "audit, accessibility review",
+                                        "a11y-one pp.16-30") + """
 # Accessibility audit checklist
 
 Run it against a screen. [@a11y-one p.16]
@@ -256,12 +257,24 @@ xcrun simctl ui booted appearance dark
 COPIED = ("when voiceover is running every swipe moves to the next element and the screen reader announces its "
           "label then its value then its traits and finally its hint before the user lifts a finger again")
 
+# what chapter two prints: the API and the command the pages' snippets use
+TWO_CODE = """\
+```swift
+Image("star").accessibilityLabel("Favorite")
+let action = UIAccessibilityCustomAction(name: "Archive") { _ in true }
+```
 
-def raw_chapter(cid: str, lo: int, hi: int, extra: str = "") -> str:
+```bash
+xcrun simctl ui booted appearance dark
+```
+"""
+
+
+def raw_chapter(cid: str, lo: int, hi: int, extra: str = "", at: int = 20) -> str:
     out = [f"---\nid: {cid}\n---\n"]
     for n in range(lo, hi + 1):
         out.append(f'<a id="p{n}"></a>\nFiller text for page {n} about UIAccessibilityAction.\n')
-        if n == 20:
+        if n == at:
             out.append(extra)
     return "\n".join(out)
 
@@ -275,7 +288,7 @@ def root(tmp_path: Path) -> Path:
     (tmp_path / "raw/toc.yaml").write_text(TOC)
     (tmp_path / "meta/manifest.yaml").write_text(MANIFEST)
     (tmp_path / "raw/chapters/a11y-one.md").write_text(raw_chapter("a11y-one", 1, 30, COPIED + ".\n"))
-    (tmp_path / "raw/chapters/a11y-two.md").write_text(raw_chapter("a11y-two", 30, 50))
+    (tmp_path / "raw/chapters/a11y-two.md").write_text(raw_chapter("a11y-two", 30, 50, TWO_CODE, at=35))
     for cid, title in (("a11y-one", "One"), ("a11y-two", "Two")):
         (tmp_path / "sources" / f"{cid}.md").write_text(
             f"# {title}\n\n## Derived pages\n\n<!-- generated:derived -->\n<!-- /generated:derived -->\n")
@@ -343,10 +356,18 @@ def test_complete_makes_missing_pages_errors(root):
     ("currency: unchecked", "currency: fresh", "`currency` is `fresh`"),
     ("domains: [accessibility]", "domains: [accessibility, cooking]", "unknown value `cooking`"),
     ("currency: unchecked", "currency: current", "`currency: current` needs `currency_checked"),
+    ("summary: Turn on VoiceOver to test every screen.", "summary: Turn on VoiceOver to test each screen.",
+     "`summary` differs from the manifest; when you sharpen it, change the manifest entry to the same text"),
 ])
 def test_frontmatter_errors(root, old, new, needle):
     edit(root, "voiceover", old, new)
     assert hits(run(root), "error", needle, "wiki/voiceover.md"), errors(run(root))
+
+
+def test_summary_is_compared_after_collapsing_whitespace(root):
+    edit(root, "voiceover", "summary: Turn on VoiceOver to test every screen.",
+         'summary: "Turn on  VoiceOver to\\ttest every screen. "')
+    assert errors(run(root)) == []
 
 
 def test_long_summary_and_describing_summary(root):
@@ -491,6 +512,57 @@ def test_uncited_table_row_warns(root):
     assert hits(run(root), "warning", "without a citation", "wiki/uiaccessibilityaction.md")
 
 
+TABLE = "| Setting | Effect |\n|---|---|\n| Speaking rate | Slower speech |\n| Pitch | Lower voice{cite} |\n"
+
+
+def add_how_it_works(root: Path, body: str) -> None:
+    edit(root, "voiceover", "## Implementation", f"## How it works\n\n{body}\n## Implementation")
+
+
+def test_uncited_row_under_how_it_works_warns(root):
+    add_how_it_works(root, "VoiceOver has settings.\n\n" + TABLE.format(cite=" [@a11y-one p.17]"))
+    found = hits(run(root), "warning", "1 item(s) without a citation, at line", "wiki/voiceover.md")
+    assert found and found[0][2] == line_of(root, "voiceover", "| Speaking rate")
+
+
+def test_rows_with_their_own_citation_pass(root):
+    add_how_it_works(root, TABLE.format(cite=" [@a11y-one p.17]").replace("Slower speech", "Slower speech [@a11y-one p.17]"))
+    assert not hits(run(root), "warning", "without a citation")
+
+
+@pytest.mark.parametrize("intro", [
+    "The settings, as the book lists them [@a11y-one p.17]:\n\n",
+    "The settings, as the book lists them [@a11y-one p.17]:\n",                 # no blank line before the table
+    "The settings [@a11y-one p.17]:\n<!-- note -->\n\n",                         # a comment is not a line of text
+])
+def test_rows_rest_on_the_cited_sentence_that_introduces_the_table(root, intro):
+    add_how_it_works(root, intro + TABLE.format(cite=""))
+    assert not hits(run(root), "warning", "without a citation")
+
+
+@pytest.mark.parametrize("intro", [
+    "The settings [@a11y-one p.17]:\n\nThey change speech.\n\n",                 # the nearest line has no citation
+    "The settings [@a11y-one p.17]:\n\n### Speech\n\n",                          # a heading in between
+    "The settings [@a11y-one p.17]:\n\n```text\nrate\n```\n\n",                  # a code block in between
+    "- Settings change speech. [@a11y-one p.17]\n\n",                            # a list item is no lead
+    "Two tables [@a11y-one p.17]:\n\n| A |\n|---|\n| a [@a11y-one p.17] |\n\n",   # the lead of the first table only
+])
+def test_rows_do_not_rest_on_other_lines(root, intro):
+    add_how_it_works(root, intro + TABLE.format(cite=""))
+    assert hits(run(root), "warning", "2 item(s) without a citation", "wiki/voiceover.md")
+
+
+def test_lead_sentence_covers_symbols_and_reading_the_result(root):
+    edit(root, "uiaccessibilityaction", "## Symbols\n\n", "## Symbols\n\nThe class, as printed [@a11y-two p.36]:\n\n")
+    edit(root, "uiaccessibilityaction", " [@a11y-two p.36] |\n\n## Example", " nothing |\n\n## Example")
+    edit(root, "screen-curtain", "## Related", "## Reading the result\n\n| You see | Meaning |\n|---|---|\n| Black | On |\n\n## Related")
+    items = run(root)
+    assert not hits(items, "warning", "without a citation", "wiki/uiaccessibilityaction.md")
+    assert hits(items, "warning", "1 item(s) without a citation", "wiki/screen-curtain.md")
+    edit(root, "screen-curtain", "## Reading the result\n\n", "## Reading the result\n\nWhat the screen shows [@a11y-two p.37]:\n\n")
+    assert not hits(run(root), "warning", "without a citation")
+
+
 # ---------------------------------------------------------------- links
 
 def test_broken_links(root):
@@ -571,6 +643,18 @@ def test_manifest_errors_show_up_in_lint(root):
     assert hits(run(root), "error", "link `nope` is not a page in the manifest", "meta/manifest.yaml")
 
 
+@pytest.mark.parametrize("old,new,needle", [
+    ("aliases: [accessible thing, thing accessibility]", "aliases: [accessible thing]",
+     "make-a-thing-accessible: a playbook needs at least 2 aliases"),
+    ("    aliases: [audit, accessibility review]\n", "", "accessibility-audit-checklist: a checklist needs at least 2 aliases"),
+])
+def test_playbooks_and_checklists_need_two_aliases(root, old, new, needle):
+    (root / "meta/manifest.yaml").write_text(MANIFEST.replace(old, new))
+    items = run(root)
+    assert hits(items, "error", needle, "meta/manifest.yaml")
+    assert not hits(items, "error", "voiceover: a ")        # a topic with one alias is fine
+
+
 # ---------------------------------------------------------------- the book's text
 
 def test_copied_text_is_an_error(root):
@@ -594,6 +678,185 @@ def test_copy_in_code_is_allowed(root):
     # code fences are not prose: a snippet may match the book
     edit(root, "voiceover", 'Image("star")', f'Image("{COPIED}")')
     assert errors(run(root)) == []
+
+
+def line_of(root: Path, slug: str, needle: str) -> int:
+    lines = (root / "wiki" / f"{slug}.md").read_text().split("\n")
+    return next(i + 1 for i, text in enumerate(lines) if needle in text)
+
+
+def test_snippet_uses_api_the_book_does_not_print(root):
+    edit(root, "voiceover", 'Image("star").accessibilityLabel("Favorite")', 'Picture("star").accessibilityHint("Favorite")')
+    found = hits(run(root), "warning", "code uses `Picture`, `.accessibilityHint(` that the cited chapters do not print",
+                 "wiki/voiceover.md")
+    assert found and found[0][2] == line_of(root, "voiceover", "Picture(")
+    assert errors(run(root)) == []
+
+
+def test_snippet_tokens_are_whole_words_of_any_cited_chapter(root):
+    # `UIAccessibilityAction` stands in chapter one, which the page cites too; `UIAccessibility` is only part of it
+    edit(root, "voiceover", 'Image("star")', 'UIAccessibilityAction.self\nImage("star")')
+    assert not hits(run(root), "warning", "code uses")
+    edit(root, "voiceover", "UIAccessibilityAction.self", "UIAccessibility.self")
+    assert hits(run(root), "warning", "code uses `UIAccessibility` that", "wiki/voiceover.md")
+
+
+def test_snippet_check_ignores_comments_strings_and_other_languages(root):
+    edit(root, "voiceover", 'Image("star").accessibilityLabel("Favorite")',
+         'Image("star").accessibilityLabel("Favorite \\(Made.up()) .fake( Fake")  // .madeUp( Invented\n/* Ghost */')
+    edit(root, "voiceover", "## Related", "```text\nInvented.output(Fake)\n```\n\n## Related")
+    assert not hits(run(root), "warning", "code uses")
+
+
+def test_snippet_check_reads_shell_commands(root):
+    edit(root, "screen-curtain", "appearance dark", 'appearance dark --fake-flag "Quoted Words" # comment words')
+    assert hits(run(root), "warning", "code uses `--fake-flag` that the cited chapters do not print", "wiki/screen-curtain.md")
+
+
+def test_snippet_check_skips_stubs_and_unbuilt_raw(root):
+    edit(root, "voiceover", "accessibilityLabel(", "accessibilityHint(")
+    assert hits(run(root), "warning", "code uses")
+    edit(root, "voiceover", "status: draft", "status: stub")
+    assert not hits(run(root), "warning", "code uses")
+    edit(root, "voiceover", "status: stub", "status: draft")
+    for p in (root / "raw/chapters").glob("*.md"):
+        p.unlink()
+    assert not hits(run(root), "warning", "code uses")
+
+
+# ---------------------------------------------------------------- long code blocks
+
+def long_block(n: int, blank: int = 0) -> str:
+    """A text block of `n` lines inside its fences, the last `blank` of them empty."""
+    return "```text\n" + "".join(f"line {i}\n" for i in range(n - blank)) + "\n" * blank + "```\n"
+
+
+def test_long_code_block_warns(root):
+    edit(root, "voiceover", "## Related", long_block(21, blank=2) + "\n## Related")     # blank lines count
+    found = hits(run(root), "warning", "code block has 21 lines; keep a snippet to about 15 and link the full listing",
+                 "wiki/voiceover.md")
+    assert found and found[0][2] == line_of(root, "voiceover", "```text")
+    assert errors(run(root)) == []
+
+
+def test_code_block_of_twenty_lines_is_fine(root):
+    edit(root, "voiceover", "## Related", long_block(20, blank=2) + "\n## Related")
+    assert not hits(run(root), "warning", "code block has")
+
+
+def test_long_code_block_on_a_stub_is_skipped(root):
+    edit(root, "voiceover", "## Related", long_block(30) + "\n## Related")
+    edit(root, "voiceover", "status: draft", "status: stub")
+    assert not hits(run(root), "warning", "code block has")
+
+
+def test_unclosed_long_fence_is_only_the_fence_error(root):
+    edit(root, "voiceover", "## Related", "```text\n" + "x\n" * 25 + "## Related")
+    items = run(root)
+    assert hits(items, "error", "code fence is never closed")
+    assert not hits(items, "warning", "code block has")
+
+
+# ---------------------------------------------------------------- the same code on two pages
+
+BLOCK = "let a = 1\nlet b = 2\nlet c = 3\n"
+
+
+def add_code(root: Path, slug: str, code: str) -> None:
+    edit(root, slug, "## Related", f"```swift\n{code}```\n\n## Related")
+
+
+def test_same_code_block_on_two_pages(root):
+    add_code(root, "voiceover", BLOCK)
+    add_code(root, "uiaccessibilityaction", "// Adapted\n" + BLOCK.replace("let b = 2", "let  b = 2   // two"))
+    items = run(root)
+    lv, lu = line_of(root, "voiceover", "let a = 1"), line_of(root, "uiaccessibilityaction", "let a = 1")
+    assert hits(items, "warning", f"code at line {lv} repeats `uiaccessibilityaction` line {lu}", "wiki/voiceover.md")
+    assert hits(items, "warning", f"code at line {lu} repeats `voiceover` line {lv}", "wiki/uiaccessibilityaction.md")
+    assert errors(items) == []
+
+
+def test_short_shared_block_is_fine(root):
+    add_code(root, "voiceover", "let a = 1\nlet b = 2\n")
+    add_code(root, "uiaccessibilityaction", "let a = 1\nlet b = 2\n")
+    assert not hits(run(root), "warning", "repeats")
+
+
+def test_shared_run_of_four_lines(root):
+    # one modifier per line or chained: the same code; the blocks around the run differ
+    add_code(root, "voiceover", 'let x = 1\nVStack {\nText("a").font(.title)\nText("b")\n}\n.padding()\n')
+    add_code(root, "uiaccessibilityaction", 'VStack {\n    Text("a")\n        .font(.title)\n    Text("b")\n}\n.bold()\n')
+    assert hits(run(root), "warning", "repeats `uiaccessibilityaction`", "wiki/voiceover.md")
+
+
+def test_closing_brackets_do_not_count_toward_a_run(root):
+    add_code(root, "voiceover", 'let x = 1\nVStack {\nText("a")\n}\n.padding()\n')
+    add_code(root, "uiaccessibilityaction", 'let y = 2\nVStack {\nText("a")\n}\n.padding()\nlet z = 3\n')
+    assert not hits(run(root), "warning", "repeats")
+
+
+def test_duplicate_code_scoped_lint_compares_all_pages(root, capsys):
+    add_code(root, "voiceover", BLOCK)
+    add_code(root, "uiaccessibilityaction", BLOCK)
+    wiki.Repo(root).lint(False, {"voiceover"})
+    out = capsys.readouterr().out
+    assert "wiki/voiceover.md" in out and "repeats `uiaccessibilityaction`" in out
+    assert "wiki/uiaccessibilityaction.md" not in out
+
+
+# ---------------------------------------------------------------- checklist items and playbook steps link the right page
+
+def test_checklist_item_links_a_page_that_does_not_cite_it(root):
+    edit(root, "accessibility-audit-checklist", "[@a11y-one p.18] → [VoiceOver]", "[@a11y-one p.25] → [VoiceOver]")
+    found = hits(run(root), "warning", "the linked page(s) do not cite [@a11y-one p.25]; link the page whose sources hold it",
+                 "wiki/accessibility-audit-checklist.md")
+    assert found and found[0][2] == line_of(root, "accessibility-audit-checklist", "p.25")
+
+
+def test_playbook_step_suggests_the_page_that_holds_the_citation(root):
+    # the hub also holds p.18, but a step links the page that explains it
+    edit(root, "make-a-thing-accessible", "[@a11y-one p.18] See [VoiceOver](voiceover.md)",
+         "[@a11y-one p.18] See [Screen Curtain](screen-curtain.md)")
+    assert hits(run(root), "warning", "do not cite [@a11y-one p.18]; link the page whose sources hold it (such as `voiceover`)",
+                "wiki/make-a-thing-accessible.md")
+
+
+def test_item_links_pass_on_overlap_and_skip_items_without_a_citation(root):
+    edit(root, "accessibility-audit-checklist", "[@a11y-one p.18] → [VoiceOver]", "[@a11y-one pp.20-25] → [VoiceOver]")
+    edit(root, "accessibility-audit-checklist", "## Related\n",
+         "- [ ] Nothing cited → [VoiceOver](voiceover.md)\n- [ ] Nothing cited, nothing linked.\n\n## Related\n")
+    edit(root, "accessibility-audit-checklist", "the screen reader", "the screen reader [@a11y-one p.25]")
+    items = run(root)
+    assert not hits(items, "warning", "linked page(s)")
+    assert not hits(items, "warning", "links no topic, api or tool page")
+
+
+def test_item_with_a_citation_and_no_page_link_warns(root):
+    edit(root, "accessibility-audit-checklist", "## Related\n", "- [ ] Nothing linked. [@a11y-one p.18]\n\n## Related\n")
+    found = hits(run(root), "warning", "the item links no topic, api or tool page; link the page that explains it "
+                                       "(such as `voiceover`)", "wiki/accessibility-audit-checklist.md")
+    assert found and found[0][2] == line_of(root, "accessibility-audit-checklist", "Nothing linked")
+
+
+@pytest.mark.parametrize("slug,target,what", [
+    ("accessibility-audit-checklist", "make-a-thing-accessible", "item"),
+    ("make-a-thing-accessible", "accessibility-audit-checklist", "step"),
+    ("make-a-thing-accessible", "accessibility", "step"),
+])
+def test_linked_playbook_checklist_or_hub_does_not_explain(root, slug, target, what):
+    # the playbook, the checklist and the hub all hold p.18 in their sources, but none of them explains it
+    edit(root, slug, "[VoiceOver](voiceover.md)", f"[Other]({target}.md)")
+    found = hits(run(root), "warning", f"the {what} links no topic, api or tool page", f"wiki/{slug}.md")
+    assert found and found[0][2] == line_of(root, slug, "[@a11y-one p.18]") and "(such as `voiceover`)" in found[0][3]
+    edit(root, slug, f"[Other]({target}.md)", f"[Other]({target}.md) and [VoiceOver](voiceover.md)")
+    assert not hits(run(root), "warning", "links no topic, api or tool page")
+
+
+def test_item_links_use_the_manifest_for_unwritten_pages(root):
+    (root / "wiki/voiceover.md").unlink()
+    assert not hits(run(root), "warning", "linked page(s)")
+    edit(root, "accessibility-audit-checklist", "[@a11y-one p.18] → [VoiceOver]", "[@a11y-one p.25] → [VoiceOver]")
+    assert hits(run(root), "warning", "the linked page(s) do not cite [@a11y-one p.25]")
 
 
 # ---------------------------------------------------------------- build

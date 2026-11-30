@@ -43,5 +43,6 @@ Voice Control lets users operate iOS by speech alone, which matters most to peop
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.104-106
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.106-111
 <!-- /generated:derived -->
