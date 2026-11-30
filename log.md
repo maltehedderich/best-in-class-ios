@@ -30,3 +30,21 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - Book headings ("Book Two: Design") sit above the first chapter on the same page and are not chapters. `journal-intro` is the untitled Journal preface (pp. 1421–1422), titled "Preface".
 - Found: Design chapters have no "Three Key Takeaways" (they open with a "TL;DR"), unlike what Phase 0 assumed. Only 73 of 107 chapters have takeaways. AGENTS.md and plan.md corrected; source cards for Design must use the TL;DR instead.
 - Open: sections in `a11y-dynamic-type` (Tips children at pp. 223–225 only) are sparse in the PDF outline; extraction in 1.2 detects headings from fonts and can fill the gap.
+
+## [2026-11-30] ingest | Phase 1.2: tools/extract.py
+- Added `tools/extract.py` (PyMuPDF + font rules, no model). `uv run tools/extract.py` rebuilds all 107 chapters and 485 images in about 36 s; output is deterministic. Flags: `--chapter ID`, `--out DIR`, `--no-images`. It also reads an optional committed `raw/image-alt.yaml` (`pNNNN-k: {class, alt, transcription}`), so alt text from Phase 1.4 survives a rebuild.
+- Rules found by probing the PDF:
+  - Fonts: code block = Courier 11, inline code = Courier 12, footnote = Avenir 9 plus a superscript marker; headings are Avenir Bold 32 (book, dropped), 24 (chapter), 18 and 15 (sections).
+  - Level-2 headings come in several styles: bold 12, italic 12, code-font 12, and bold mixed with code font. A line becomes a heading only if its text matches a `toc.yaml` section on that page (±1); that matched all 828 sections.
+  - 224 short whole-line bold 12 pt lines are not in `toc.yaml` (e.g. "Truncation and Clipping" in `a11y-dynamic-type`). They become `###` headings; labels ending in `:`, `.`, `…` etc. stay bold paragraphs. The toc is not changed.
+  - Soft hyphens are dropped. A line-end `-` is kept only if the hyphenated word occurs mid-line elsewhere in the book, else the word is joined ("Objective-C", "out-of-the-box" survive).
+  - Footnotes become `[^PAGE-N]` with the definition after the block they appeared in. A page anchor that falls inside a paragraph, list or code block is kept: in a paragraph it sits on its own line between the halves (a split word stays whole); in a code block it goes before the fence. A code block that spans pages is one fence.
+  - Tables (15) become markdown tables. Emoji and CJK fragments inside code lines are folded back into the line; 13 tiny inline glyph images are dropped (485 of 498 image blocks exported).
+  - Code lines the PDF wrapped at the right margin (x≈526) are joined again when the line before ends on an operator, comma or keyword, or is full-width and the next line does not look like a new statement (1,125 joins). Never inside `"""` strings. This is a heuristic; check it in 1.3.
+- Baseline: I did not run `pymupdf4llm`. The custom path already handles code, soft hyphens, footnotes and tables, and none of that needs a baseline to justify it.
+- Check run: 8-gram coverage of the PDF's text in the output is ≥98.9% for every chapter except `intro-contents` (dot leaders and page numbers); the rest is footnote digits and the ```swift label. 0 soft hyphens, 0 ligatures, 0 unbalanced fences.
+- Known issues for 1.3:
+  - `journal-plist-keys` repeats the heading `UIViewControllerBasedStatusBarAppearance` on pp. 1431 and 1432; that is in the book.
+  - Code fences are labelled `swift` unless a small heuristic says `bash`, `xml`, `objc` or `json`; console output and plain text are labelled `swift` too.
+  - Paragraph breaks come from the first-line indent and line gaps; centred captions and list continuations are the likely failures.
+  - `intro-contents` is a bullet list of titles with page numbers.

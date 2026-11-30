@@ -18,7 +18,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
   - [x] Commit
 - [ ] **Phase 1: Extract the book into the raw layer**
   - [x] 1.1 Repair the outline → `raw/toc.yaml`
-  - [ ] 1.2 Write `tools/extract.py`
+  - [x] 1.2 Write `tools/extract.py`
   - [ ] 1.3 Verify extraction (automatic checks + visual comparison)
   - [ ] 1.4 Describe images
   - [ ] 1.5 Freeze `raw/`, human skim of three chapters
