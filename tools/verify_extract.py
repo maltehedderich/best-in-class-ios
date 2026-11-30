@@ -132,6 +132,21 @@ class Chapter:
     code_pages: set[int]
 
 
+def transcription_lines(body: list[str]) -> set[int]:
+    """Indices of the `> Transcription:` blockquotes that raw/image-alt.yaml adds below an image. They describe
+    pictures and are not in the PDF's text layer, so the text oracles and smell checks leave them out."""
+    skip: set[int] = set()
+    inside = False
+    for i, ln in enumerate(body):
+        if ln == "> Transcription:":
+            inside = True
+        elif inside and not ln.startswith(">"):
+            inside = False
+        if inside:
+            skip.add(i)
+    return skip
+
+
 def load_chapter(cid: str) -> Chapter:
     text = (CH_DIR / f"{cid}.md").read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -144,7 +159,10 @@ def load_chapter(cid: str) -> Chapter:
     in_fence = False
     fence_ok = True
     code_pages = set()
+    skip = transcription_lines(body)
     for i, ln in enumerate(body):
+        if i in skip:
+            continue
         if not in_fence and (a := ANCHOR.match(ln)):
             cur = int(a.group(1))
             anchors.append(cur)
@@ -473,7 +491,10 @@ def check_smells(ch: dict, c: Chapter, rep: Report, stats: dict, doc: pymupdf.Do
     ex = {}
     inside = False
     suspects: list[str] = []
-    for ln in c.body:
+    skip = transcription_lines(c.body)
+    for i, ln in enumerate(c.body):
+        if i in skip:
+            continue
         if FENCE.match(ln):
             inside = not inside
             continue
@@ -502,8 +523,8 @@ def check_smells(ch: dict, c: Chapter, rep: Report, stats: dict, doc: pymupdf.Do
             pdf_flat.append(re.sub(r"\s+", " ", "".join(doc[pn - 1].get_text() + " " for pn in range(lo, hi + 1)).replace(SHY, "")))
         return re.sub(r"\s+", " ", snippet) in pdf_flat[0]
 
-    for _, ln in strip_fences(c.body, keep_idx=True):
-        if ANCHOR.match(ln) or ln.startswith("|") or IMAGE.search(ln):
+    for i, ln in strip_fences(c.body, keep_idx=True):
+        if i in skip or ANCHOR.match(ln) or ln.startswith("|") or IMAGE.search(ln):
             continue
         plain = re.sub(r"`[^`]*`", "X", ln)
         for name, pat in SMELLS:

@@ -20,7 +20,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
   - [x] 1.1 Repair the outline → `raw/toc.yaml`
   - [x] 1.2 Write `tools/extract.py`
   - [x] 1.3 Verify extraction (automatic checks + visual comparison)
-  - [ ] 1.4 Describe images
+  - [x] 1.4 Describe images
   - [ ] 1.5 Freeze `raw/`, human skim of three chapters
 - [ ] **Phase 2: Source cards and digests for every chapter**
 - [ ] **Phase 3: Design the wiki**
@@ -61,7 +61,7 @@ Findings from probing the PDF with PyMuPDF:
 | Consistent fonts: body `AvenirNext-Regular` 12, headings `AvenirNext-Bold` 18/12, code `CourierNewPSMT` 11–12. | Headings and code blocks can be detected from the font, so extraction can be a script. |
 | Body text is full of soft hyphens (U+00AD), has line-end hyphenation, and each page starts with its page number. | Cleanup rules are needed. Naive extraction turns "accessibility" into "ac­ces­si­bil­ity". |
 | The PDF outline has 939 entries with nesting errors. For example, every chapter from "In-App Purchases" (p. 688) and from "Share and Action Extensions" (p. 1308) onward sits at level 1, and some "How it Works" and "Tips" sections hang off the wrong parent. The printed TOC is on pp. 1–5. | The outline has to be repaired before chapters can be split. |
-| 492 images on 480 pages, mostly UI screenshots and diagrams. 17 pages have almost no text. | Agents won't see the images, so informative ones need text descriptions. |
+| 492 images on 480 pages (485 exported; 13 tiny inline glyphs are dropped), mostly UI screenshots and diagrams. 17 pages have almost no text. | Agents won't see the images, so informative ones need text descriptions. |
 | Chapters repeat one pattern: intro → "How it Works" → "Tips" → "Three Key Takeaways". Design chapters, Journal chapters, epilogues and the introduction chapters have no takeaways; Design chapters open with a TL;DR blurb instead. | Summaries and rule lists come almost free. |
 | Chapters start mid-page: a chapter's heading follows the previous chapter's takeaways on the same page (p. 34 ends Basics and starts VoiceOver). | Neighbouring chapters share a boundary page. Extraction splits at headings, not page breaks. |
 | Published May 2025, before iOS 26 (Liquid Glass) and later releases. | Some advice is stale, especially on bars, materials and newer APIs. That needs explicit handling. |
@@ -150,7 +150,7 @@ First run `pymupdf4llm` on 20 sample pages as a baseline. Use it only if it hand
 - Visual check: Sonnet compares about 40 rendered pages (weighted toward code-heavy and list-heavy pages) with their markdown and reports defects. Fix the script, rerun, and repeat until the report is clean.
 
 **1.4 Describe images** · Sonnet (vision), batched
-For each of the 492 images, write 1–2 sentences of alt text and a class: `ui-screenshot`, `diagram`, `code-screenshot` or `decorative`. Diagrams and code screenshots get a full transcription, because agents can't look at the image later. The alt text goes into the chapter markdown.
+For each of the 485 exported images, write 1–2 sentences of alt text and a class: `ui-screenshot`, `diagram`, `code-screenshot` or `decorative`. Diagrams and code screenshots get a full transcription, because agents can't look at the image later. `tools/describe_images.py` builds 24 batches (about 20 images each, with the text around every image), validates the agents' YAML and merges it into `raw/image-alt.yaml`; `extract.py` writes it into the chapter markdown. The rubric is `meta/templates/image-description.md`. A fresh set of agents then re-reads all diagrams and code screenshots plus a 15% sample of the rest (`meta/templates/image-verification.md`).
 
 **1.5 Freeze `raw/`**
 Commit `toc.yaml` and log `## [date] ingest | raw extraction`. `raw/chapters/` and `raw/assets/` stay out of git (see `.gitignore`), and `tools/extract.py` rebuilds them from the PDF. From here on, `raw/` is read-only.

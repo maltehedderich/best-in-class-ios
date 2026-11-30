@@ -19,6 +19,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `raw/toc.yaml` | Repaired outline: books, chapters, sections, ids and page ranges. Committed | frozen; changes are a `restructure` |
 | `raw/chapters/<chapter-id>.md` | Faithful markdown of one chapter, with page anchors. Gitignored | `tools/extract.py` |
 | `raw/assets/pNNNN-k.png` | Images extracted from the PDF. Gitignored | `tools/extract.py` |
+| `raw/image-alt.yaml` | Class, alt text and transcription of every image, injected into the chapter files by `extract.py`. See the git question in [backlog.md](backlog.md) | `tools/describe_images.py merge` |
 | `sources/<chapter-id>.md` | One source card per chapter | agent |
 | `meta/digests/<chapter-id>.json` | Structured extraction per chapter | agent |
 | `meta/manifest.yaml` | Every planned wiki page and its owner | agent, human approves |
@@ -117,7 +118,7 @@ pages: [34, 50]
 ## How it Works
 ```
 
-Chapter title is `#`, level-1 sections are `##`, level-2 sections are `###`. Every page the chapter touches gets an anchor `<a id="pNNN"></a>` (no zero padding) where its text begins. Code is fenced as ` ```swift `. Image links point to `../assets/pNNNN-k.png` (zero-padded to four digits, `k` counts images on the page) and carry alt text; diagrams and code screenshots also get a full transcription.
+Chapter title is `#`, level-1 sections are `##`, level-2 sections are `###`. Every page the chapter touches gets an anchor `<a id="pNNN"></a>` (no zero padding) where its text begins. Code is fenced as ` ```swift `. Image links point to `../assets/pNNNN-k.png` (zero-padded to four digits, `k` counts images on the page) and carry alt text. A `> Transcription:` blockquote right under the link holds the text of the image (all of it for diagrams and code screenshots; most slides and screenshots have one too). Descriptions keep the book's typos. Where an image contradicts the book's text, the text wins and the clash is listed in [backlog.md](backlog.md).
 
 ## Citations
 
@@ -193,6 +194,7 @@ There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. Copy [
 ```bash
 uv run tools/extract.py        # PDF → raw/chapters, raw/assets
 uv run tools/verify_extract.py check   # coverage, structure, code and indentation checks on raw/chapters; exit 1 on errors
+uv run tools/describe_images.py status # image descriptions: batches, checks, merge into raw/image-alt.yaml (see the module docstring)
 uv run tools/wiki.py build     # regenerate index.md, backlinks, backlog gaps
 uv run tools/wiki.py lint      # structure and citation rules; exit 1 on errors
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios

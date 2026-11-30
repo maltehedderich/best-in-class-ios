@@ -31,3 +31,6 @@ __pycache__/
 .idea/
 .vscode/
 *.swp
+
+# Working files (batches, agent output, verification) for the image descriptions
+meta/work/
