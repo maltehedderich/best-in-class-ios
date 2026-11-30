@@ -1,0 +1,33 @@
+# Book source material
+# The book is Jordan Morgan's work and a free download at
+# https://www.bestinclassiosapp.com/. Point people there instead of
+# redistributing it. tools/extract.py rebuilds raw/ from the PDF.
+*.pdf
+*.epub
+raw/chapters/
+raw/assets/
+
+# Generated output
+# The skill bundle may include raw/ text, so it stays local too.
+dist/
+meta/evals/runs/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
