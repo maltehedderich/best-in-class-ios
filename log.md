@@ -48,3 +48,25 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - Code fences are labelled `swift` unless a small heuristic says `bash`, `xml`, `objc` or `json`; console output and plain text are labelled `swift` too.
   - Paragraph breaks come from the first-line indent and line gaps; centred captions and list continuations are the likely failures.
   - `intro-contents` is a bullet list of titles with page numbers.
+
+## [2026-11-30] verify | Phase 1.3: extraction QA
+- Added `tools/verify_extract.py` (`check` and `sample`). Result on the 107 chapters: 0 errors, 3 warnings (a space before punctuation in `a11y-notifications`, `ux-launch-time` and `ux-website`, judged benign). Coverage is 99.980% of the PDF's normalized text (8-gram) and 100.000% of its code (whitespace-stripped, per page). No U+00AD, balanced fences, every `toc.yaml` entry matched to a heading, no empty chapter.
+- Two oracles beyond the plan's list: per-page code coverage as an error, and an indentation check of every code line against the PDF's character positions.
+- Visual QA: 7 rounds with Sonnet (vision), 439 page reviews, about 400 distinct pages, a quarter of the book (the plan said about 40). Each round took the pages the last fixes changed plus a fresh sample weighted toward code, lists, headings, boundary pages and footnotes. Round 5 found one new defect class (p. 786) in 60 pages, round 6 two small prose defects (p. 11, p. 959) in 45, and round 7 none in 36, so I stopped. Reviewer reports are model output; I checked every finding against the raw chapter and the page image, and two were wrong (p. 312, p. 91).
+- Defect classes found and fixed in `tools/extract.py`:
+  - Fences and anchors: a fence is split at a page break so each part sits under its own `pNNN` anchor, but a line the PDF wrapped across the break stays whole.
+  - Code layout: tab indents (separate whitespace-only PDF lines) restored; double blank lines from two fragments on one baseline; a missing blank line between two code statements (p. 1182); emoji or CJK fragments that are code lines themselves (p. 786) folded into the line before them; a language guess that made `open var` bash.
+  - Wrapped code lines (the largest class, 1,144 joins now): ternary, open string literal, `guard … else`, wraps starting with `{`, `(`, `==` or `.x`, closure `in`, comment prose, console output, and the `-->` and `--> L` exceptions. Two regressions from my own rules (`viewTwo` joined to a chain; `--> L` joined) were caught by reading the diff and the pages.
+  - Hyphens: `WYSI-WYG`, `mac-OS’s`, `Voice-Over`, `Cloud-Kit`, `com.…-codesamples`; the vocabulary check now ignores a possessive and `GLUED` holds the one word it cannot recover.
+  - Prose: italic mission-statement quotes split at line wraps (Design chapters, 8 pages); nested `4.1` lists lost; nested list items now indent four spaces so CommonMark nests them; an inline code span wrapped across a line (`⌘ + ⇧ + v`) is one span.
+  - Headings: the repeated heading in `journal-plist-keys` is matched twice.
+- Judgment calls:
+  - The printed typos and truncated tokens stay as printed (`SNClassifySoundReques`, `AccessibilityNotificatio`, `trailingTex`, `timeRange.star`, `SHOLD_CREATE_DEMO_DATA`, the `Reques (` space on p. 1185, the stray backtick on p. 786).
+  - The p. 999 chapter title keeps a straight apostrophe because it comes from the frozen `toc.yaml`; inline code inside a heading is rendered as plain text (p. 47).
+- Known leftovers, accepted:
+  - Hard line break or wrap: the PDF cannot tell them apart, and about 50 of the 181 wraps that follow a short PDF line are verified wraps (p. 1412). So `myView.focusEffect = …bounds,` / `cornerRadius: 20,` / `curve: .continuous)` on p. 893 is one line in the output. The meaning is the same.
+  - The Arabic digits and letters in the p. 786 comment are in the PDF text layer's character order (visual order), with presentation forms; the verifier compares against that layer.
+  - Console output and plain text in fences are labelled `swift`.
+  - Alt text for the 485 images is empty until 1.4.
+- Open (also in `backlog.md`): the PDF's 11 hyperlink targets are dropped, only the link text is kept.
+- Files: `tools/extract.py`, `tools/verify_extract.py` (new), `AGENTS.md` (Commands), `plan.md` (1.2 and 1.3 text, 1.3 ticked), `backlog.md`. `raw/` rebuilt (gitignored). Not committed.

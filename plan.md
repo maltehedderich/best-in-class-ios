@@ -19,7 +19,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
 - [ ] **Phase 1: Extract the book into the raw layer**
   - [x] 1.1 Repair the outline → `raw/toc.yaml`
   - [x] 1.2 Write `tools/extract.py`
-  - [ ] 1.3 Verify extraction (automatic checks + visual comparison)
+  - [x] 1.3 Verify extraction (automatic checks + visual comparison)
   - [ ] 1.4 Describe images
   - [ ] 1.5 Freeze `raw/`, human skim of three chapters
 - [ ] **Phase 2: Source cards and digests for every chapter**
@@ -136,7 +136,7 @@ Dump the 939 outline entries and the printed TOC (pp. 1–5). Sonnet produces `r
 **1.2 Write `tools/extract.py`** · Sonnet writes it; the script does the work
 PyMuPDF with font-aware rules:
 - strip U+00AD, join line-end hyphenation (never inside code), drop running page numbers;
-- turn `CourierNewPSMT` spans into fenced ` ```swift ` blocks, keep indentation, and merge blocks split across pages;
+- turn `CourierNewPSMT` spans into fenced ` ```swift ` blocks, keep indentation (tab indents are separate whitespace-only PDF lines), and split a fence at a page break so that each part sits under its own page anchor, but re-join a line the PDF wrapped across the break;
 - turn `AvenirNext-Bold` 18/12 lines into headings, with levels taken from `toc.yaml`;
 - convert `-\t` and `1.\t` items to markdown lists, and keep bold and italic spans;
 - export images to `raw/assets/pNNNN-k.png` with a placeholder link at their position;
@@ -146,7 +146,7 @@ PyMuPDF with font-aware rules:
 First run `pymupdf4llm` on 20 sample pages as a baseline. Use it only if it handles code blocks and soft hyphens at least as well as the custom path.
 
 **1.3 Verify** · script + Sonnet (vision)
-- Automatic checks: ≥99% of the PDF's normalized characters appear in the output, no U+00AD remains, code fences are balanced, every `toc.yaml` entry appears as a heading, and no chapter is empty.
+- Automatic checks: ≥99% of the PDF's normalized characters appear in the output, no U+00AD remains, code fences are balanced, every `toc.yaml` entry appears as a heading, and no chapter is empty. `uv run tools/verify_extract.py check` runs them (plus per-page code coverage and an indentation check against the PDF's character positions); `sample` renders the pages and markdown slices for the visual part.
 - Visual check: Sonnet compares about 40 rendered pages (weighted toward code-heavy and list-heavy pages) with their markdown and reports defects. Fix the script, rerun, and repeat until the report is clean.
 
 **1.4 Describe images** · Sonnet (vision), batched

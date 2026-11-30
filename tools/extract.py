@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import dataclasses
 import json
 import re
 import sys
@@ -54,6 +55,9 @@ class Span:
     font: str
     size: float
     flags: int
+    x0: float = 0.0     # left edge on the page; only set for spans read from the PDF
+    x1: float = 0.0
+    xs: list = field(default_factory=list)     # left edge of every character of `text` (empty if unknown)
 
     @property
     def code(self) -> bool:
@@ -106,13 +110,23 @@ def key(s: str) -> str:
 def parse_page(page: pymupdf.Page, pn: int) -> list[Line]:
     out: list[Line] = []
     k = 0
-    for b in page.get_text("dict")["blocks"]:
+    blocks = page.get_text("dict")["blocks"]
+    raw_blocks = page.get_text("rawdict")["blocks"]     # same structure plus per-character boxes
+    for b, rb in zip(blocks, raw_blocks):
         if b["type"] == 1:
             k += 1
             out.append(Line(pn, b["bbox"][0], b["bbox"][1], b["bbox"][3], [], "image", k=k, bbox=tuple(b["bbox"])))
             continue
-        for l in b["lines"]:
-            spans = [Span(clean(s["text"]), s["font"], s["size"], s["flags"]) for s in l["spans"]]
+        for l, rl in zip(b["lines"], rb["lines"]):
+            spans = []
+            for s, rs in zip(l["spans"], rl["spans"]):
+                text = clean(s["text"])
+                xs: list[float] = []
+                for ch in rs.get("chars", []):
+                    xs.extend([ch["bbox"][0]] * len(clean(ch["c"])))
+                if len(xs) != len(text):
+                    xs = []
+                spans.append(Span(text, s["font"], s["size"], s["flags"], s["bbox"][0], s["bbox"][2], xs))
             spans = [s for s in spans if s.text != ""]
             if not spans:
                 continue
@@ -120,6 +134,7 @@ def parse_page(page: pymupdf.Page, pn: int) -> list[Line]:
             classify(ln)
             out.append(ln)
     out = fold_into_code(out)
+    out = apply_tab_indent(out)
     out = [l for l in out if not (l.kind == "image" and l.bbox[2] - l.bbox[0] < 24 and l.bbox[3] - l.bbox[1] < 24)]
     if pn > 5:
         out = find_tables(out)
@@ -132,23 +147,61 @@ def parse_page(page: pymupdf.Page, pn: int) -> list[Line]:
 
 
 def fold_into_code(lines: list[Line]) -> list[Line]:
-    """Emoji and CJK fragments inside a code line arrive as their own PDF lines on the same baseline."""
+    """Emoji and CJK fragments inside a code line arrive as their own PDF lines on the same baseline. Some of them are code
+    lines themselves (a `//` followed by a flag emoji): those fold into the fragment they directly follow."""
     keep: list[Line] = []
+    folded: dict[int, Line] = {}
     for n in lines:
         host = None
-        if n.kind in ("para", "skip") and n.spans and not any(s.font.startswith("AvenirNext") for s in n.spans):
+        as_para = n.kind in ("para", "skip") and n.spans and not any(s.font.startswith("AvenirNext") for s in n.spans)
+        as_code = n.kind == "code" and n.text.strip() and n.spans
+        if as_para or as_code:
             for c in lines:
-                if c.kind == "code" and c.spans and abs(c.y0 - n.y0) < 5 and n.x0 >= c.x1 - 2 and c.x1 > 0:
-                    host = c
+                if c is n or c.kind != "code" or not c.spans or c.x1 <= 0 or abs(c.y0 - n.y0) >= 5 or n.x0 < c.x1 - 2:
+                    continue
+                if as_code and (not c.text.strip() or n.x0 - c.x1 > CODE_CHAR * 1.5):
+                    continue
+                host = c
+        while host is not None and id(host) in folded:
+            host = folded[id(host)]
         if host is None:
             keep.append(n)
             continue
+        folded[id(n)] = host
         gap = round((n.x0 - host.x1) / CODE_CHAR)
         if gap > 0:
             host.spans.append(Span(" " * gap, "CourierNewPSMT", 11, 12))
         host.spans += n.spans
-        host.x1 = n.x1
+        host.x1 = max(host.x1, n.x1)
     return keep
+
+
+def apply_tab_indent(lines: list[Line]) -> list[Line]:
+    """A tab in code is a whitespace-only PDF line on the baseline of the code that follows it. Turn the tabs into spaces,
+    so that the code line keeps its indentation (and the tabs do not become blank lines)."""
+    drop: set[int] = set()
+    for ln in lines:
+        if ln.kind != "code" or not ln.text.strip() or id(ln) in drop:
+            continue
+        frags = [f for f in lines if f is not ln and f.kind == "code" and f.page == ln.page and not f.text.strip()
+                 and abs(f.y0 - ln.y0) < 3 and f.x0 < ln.x0 - 1 and f.x0 >= 60]
+        if not frags:
+            continue
+        base = min(f.x0 for f in frags)
+        n = round((ln.x0 - base) / CODE_CHAR)
+        drop.update(id(f) for f in frags)
+        if n > 0:
+            ln.spans.insert(0, Span(" " * n, "CourierNewPSMT", 11, 12))
+            ln.x0 = base
+    out = []
+    for l in lines:
+        if id(l) in drop:
+            continue
+        if (l.kind == "code" and not l.text.strip() and out and out[-1].kind == "code" and not out[-1].text.strip()
+                and out[-1].page == l.page and abs(out[-1].y0 - l.y0) < 3):
+            continue                # two whitespace-only fragments on one baseline are one blank line
+        out.append(l)
+    return out
 
 
 def find_tables(lines: list[Line]) -> list[Line]:
@@ -165,9 +218,14 @@ def find_tables(lines: list[Line]) -> list[Line]:
     tables: list[list[list[Line]]] = []
     cur: list[list[Line]] | None = None
     for r in rows:
-        multi = len(r) >= 2 and all(b.x0 > a.x1 + 6 for a, b in zip(r, r[1:]))
+        multi = len(r) >= 2 and all(b.x0 > a.x1 + 2 for a, b in zip(r, r[1:]))
         if multi:
-            if cur is not None and r[0].y0 - cur[-1][-1].y1 < 40:
+            last_y = max(c.y0 for c in cur[-1]) if cur is not None else 0
+            cols = [c.x0 for c in cur[0]] if cur is not None else []
+            if (cur is not None and r[0].y0 - last_y <= 18 and all(any(abs(c.x0 - x) < 4 for x in cols) for c in r)
+                    and r[0].y0 > cur[0][0].y0 + 4):
+                cur[-1].extend(r)           # cells of the row above that wrap onto a second line in several columns
+            elif cur is not None and r[0].y0 - cur[-1][-1].y1 < 40:
                 cur.append(r)
             else:
                 cur = [r]
@@ -177,6 +235,9 @@ def find_tables(lines: list[Line]) -> list[Line]:
             last_y = max(c.y0 for c in cur[-1])
             if any(abs(r[0].x0 - x) < 4 for x in cols) and r[0].y0 - last_y <= 20 and r[0].x1 < 541:
                 cur[-1].append(r[0])        # wrapped cell
+            elif (r[0].y0 - last_y <= 36 and abs(r[0].x0 - cols[0]) < 4 and r[0].x1 < 541
+                    and len(split_at_columns(r[0], cols)) >= 2):
+                cur.append(r)               # a row whose first cell fills its column: the PDF holds both cells in one line
             else:
                 cur = None
         else:
@@ -184,7 +245,11 @@ def find_tables(lines: list[Line]) -> list[Line]:
     tables = [t for t in tables if len(t) >= 2]
     if not tables:
         return lines
-    member = {id(c): t for t in tables for r in t for c in r}
+    member = {id(c): t for t in tables for r in t for c in r}     # before splitting: keyed by the PDF's own lines
+    for t in tables:                        # a PDF line can fuse two cells when the first nearly reaches the next column
+        colxs = [c.x0 for c in t[0]]
+        for r in t:
+            r[:] = [part for c in r for part in split_at_columns(c, colxs)]
     out: list[Line] = []
     done: set[int] = set()
     for l in lines:
@@ -200,6 +265,38 @@ def find_tables(lines: list[Line]) -> list[Line]:
         tl.rows = t  # type: ignore[attr-defined]
         out.append(tl)
     return out
+
+
+def split_at_columns(c: Line, colxs: list[float]) -> list[Line]:
+    """A PDF line can fuse two table cells when the first nearly reaches the next column. Cut where a word
+    starts at a column's x."""
+    cuts = []
+    for si, s in enumerate(c.spans):
+        if not s.xs:
+            continue
+        for ci, x in enumerate(s.xs):
+            if (si, ci) == (0, 0) or x <= c.x0 + 20 or not any(abs(x - cx) < 3 for cx in colxs) or s.text[ci] == " ":
+                continue
+            before = s.text[ci - 1] if ci else (c.spans[si - 1].text[-1] if si else "")
+            if before == " ":
+                cuts.append((si, ci))
+    if not cuts:
+        return [c]
+    parts: list[Line] = []
+    start = (0, 0)
+    for end in cuts + [(len(c.spans), 0)]:
+        seg: list[Span] = []
+        for si in range(start[0], min(end[0] + 1, len(c.spans))):
+            s = c.spans[si]
+            a = start[1] if si == start[0] else 0
+            b = end[1] if si == end[0] else len(s.text)
+            if b > a:
+                xs = s.xs[a:b]
+                seg.append(Span(s.text[a:b], s.font, s.size, s.flags, xs[0] if xs else s.x0, s.x1, xs))
+        if seg:
+            parts.append(dataclasses.replace(c, x0=seg[0].x0, x1=seg[-1].x1, spans=seg))
+        start = end
+    return parts
 
 
 def classify(ln: Line) -> None:
@@ -235,7 +332,7 @@ def classify(ln: Line) -> None:
     if ln.size <= 9 and all(s.font.startswith(("AvenirNext", "Helvetica")) or s.sup for s in real):
         ln.kind = "fn"
         return
-    if re.match(r"^(\d+\.|[-•–])\t", text):
+    if re.match(r"^(\d+\.(?:\d+\.?)*|[-•–])\t", text):
         ln.kind = "list"
         return
     ln.kind = "para"
@@ -258,12 +355,23 @@ def merge_headings(lines: list[Line]) -> list[Line]:
 # ---------------------------------------------------------------- hyphenation
 
 HYPHEN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9’']*(?:-[A-Za-z0-9’']+)+")
+PLAIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9’']*")
+
+
+# Pieces that a typesetter breaks off a word but that are not words to hyphenate between. `in`, `non`, `per` are not here:
+# `in-memory`, `non-destructive`, `per-scene` are compounds.
+SUFFIXES = {"ing", "ed", "er", "ers", "es", "ly", "fully", "ful", "less", "ness", "ment", "ments", "able", "ible", "ings", "est",
+            "ity", "tion", "tions", "ation", "ize", "ized", "izes", "ise", "al", "ous", "ive", "ish", "ure"}
+PREFIXES = {"re", "con", "counter", "un", "dis", "pre", "mis", "sub", "over", "under", "inter", "trans", "de", "out", "pro", "ex",
+            "com", "co", "en", "em", "be", "ab", "ad"}
 
 
 def build_vocab(pages: list[list[Line]]) -> collections.Counter:
-    """Hyphenated words that occur in mid-line, so line-end hyphens in them are kept."""
+    """Hyphenated words and plain words that occur in mid-line. A line-end hyphen is kept if the hyphenated word is in
+    there (`x-callback-url`), and a word that only has its pieces in there (`drop`, `in`) is not one the typesetter split."""
     v: collections.Counter = collections.Counter()
     for lines in pages:
+        prev_hyphen = False
         for ln in lines:
             if ln.kind not in ("para", "list", "fn", "head"):
                 continue
@@ -272,7 +380,18 @@ def build_vocab(pages: list[list[Line]]) -> collections.Counter:
                 if m.end() == len(t) and t.endswith("-"):
                     continue
                 v[m.group(0).lower()] += 1
+            toks = list(PLAIN_WORD.finditer(t))
+            if t.endswith("-") and toks and toks[-1].end() == len(t) - 1:
+                toks.pop()                  # the first half of a word the line broke
+            if prev_hyphen and toks and toks[0].start() == 0:
+                toks.pop(0)                 # and its second half
+            for m in toks:
+                v["w:" + m.group(0).lower()] += 1
+            prev_hyphen = t.endswith("-")
     return v
+
+
+GLUED = {"wysiwyg"}      # all-capital words the typesetter splits and the vocabulary cannot recover (they occur once in the book)
 
 
 def keep_hyphen(prev: str, nxt: str, vocab: collections.Counter) -> bool:
@@ -280,9 +399,32 @@ def keep_hyphen(prev: str, nxt: str, vocab: collections.Counter) -> bool:
     m = re.search(r"([A-Za-z][A-Za-z0-9’'\-]*)-$", prev)
     n = re.match(r"([A-Za-z0-9’']+)", nxt)
     if not m or not n:
+        return not nxt.startswith("_")      # `COOPERATIVE-` + `_POOL`: the typesetter's hyphen at an underscore
+    head, tail = m.group(1), n.group(1)
+    if vocab.get((head + "-" + tail).lower(), 0) > 0:
         return True
-    if not n.group(1)[0].islower():
-        return True
+    if not tail[0].islower():
+        joined = (head.split("-")[-1] + re.sub(r"[’']s$", "", tail)).lower()      # `mac-` + `OS’s`: look the word up without its possessive
+        if joined in GLUED:
+            return False                                # `WYSI-` + `WYG`
+        if vocab.get("w:" + joined, 0) > 0:
+            return False                                # `mac-` + `OS`, `WYSI-` + `WYG`: the book writes the joined word elsewhere
+        return not re.search(r"[a-z][A-Z]", head)       # `MallocStack-` + `Logging`: an identifier split at a capital
+    last = head.split("-")[-1].lower()
+    if vocab.get("w:" + last + tail.lower(), 0) > 0 or tail.lower() in SUFFIXES or last in PREFIXES:
+        return False                                    # `fill-` + `ing`, `counter-` + `parts`
+    return len(last) >= 2 and vocab.get("w:" + last, 0) > 0 and vocab.get("w:" + tail.lower(), 0) > 0     # `drop-` + `in`
+
+
+def keep_code_hyphen(prev: str, nxt: str, vocab: collections.Counter) -> bool:
+    """Inline code: the typesetter hyphenates camelCase identifiers at line ends (`UIAccessibility-` / `ActionX`).
+    Keep the hyphen only if the hyphenated token occurs mid-line somewhere in the book (`x-callback-url`)."""
+    if prev.endswith(".-"):
+        return False                                    # `com.bestinclassiosapp.-` + `codesamples`: nobody writes `.-`
+    m = re.search(r"([A-Za-z][A-Za-z0-9’'\-]*)-$", prev)
+    n = re.match(r"([A-Za-z0-9’']+)", nxt)
+    if not m or not n:
+        return not nxt.startswith("_")
     return vocab.get((m.group(1) + "-" + n.group(1)).lower(), 0) > 0
 
 
@@ -313,7 +455,8 @@ def runs_of(ln: Line) -> list[Run]:
         if st not in ("plain", "raw") and not t.strip():
             a = runs[i - 1][0] if i else None
             b = runs[i + 1][0] if i + 1 < len(runs) else None
-            runs[i] = (st if a == b == st else "plain", t)
+            # a Courier space at the end of a line keeps a code span open: `⌘ ` + `+ ⇧ + v` on the next line is one span
+            runs[i] = (st if a == st and (b == st or (b is None and st == "code")) else "plain", t)
     return runs
 
 
@@ -379,9 +522,10 @@ def add_line(runs: list[Run], new: list[Run], vocab, anchor: int | None = None) 
         st, t = runs[li]
         t = t.rstrip()
         first = next((r for r in new if r[1].strip()), None)
-        if st != "raw" and t.endswith("-") and len(t) > 1 and t[-2].isalnum() and first and first[0] != "raw":
+        if st != "raw" and t.endswith("-") and len(t) > 1 and (t[-2].isalnum() or (st == "code" and t[-2] == ".")) and first and first[0] != "raw":
             full_prev = "".join(x[1] for x in runs if x[0] != "anchor")
-            if not keep_hyphen(full_prev.rstrip(), first[1].lstrip(), vocab):
+            keep = keep_code_hyphen if st == "code" and first[0] == "code" else keep_hyphen
+            if not keep(full_prev.rstrip(), first[1].lstrip(), vocab):
                 t = t[:-1]
             runs[li] = (st, t)
             if anchor is not None:
@@ -412,6 +556,9 @@ class Block:
     anchors: list = field(default_factory=list)
     last: Line | None = None
     after_image: bool = False
+    quote: bool = False             # para: an italic block indented as a whole (design chapters quote mission statements this way)
+    nosp: bool = False              # code: the previous PDF line has no trailing space, i.e. the typesetter broke inside a token
+    mls: int = 0                    # code: odd if the fence before a page break ended inside a triple-quoted string
 
 
 STMT_START = re.compile(
@@ -419,7 +566,25 @@ STMT_START = re.compile(
     r"protocol|import|private|public|fileprivate|internal|override|static|final|init|deinit|typealias|try|await|defer|do|"
     r"catch|throw|where|some|any|break|continue|fallthrough|repeat|lazy|weak|unowned|mutating|nonisolated)\b)"
 )
-CALL_START = re.compile(r"([\w$.\[\]]+\(|[\w$.\[\]]+\s*[-+*/]?=[^=]|\.\w|#\w+\s*$)")
+CALL_START = re.compile(r"([\w$.\[\]?!]+\s?\(|[\w$.\[\]]+\s*[-+*/]?=[^=]|\.\w|#\w+\s*$)")
+# the tail of a wrapped comment is prose; these say the next line is code instead
+COMMENT_TAIL_CODE = re.compile(
+    r"\{\s*$|^\s*\}"
+    r"|^\s*(let|var|func|if|guard|for|while|return|try|await|import|switch|case|class|struct|enum)\b"
+    r"|^[\w$\[\]?!.,\s]*[\]\w)?!]\.\w+[\w?!.]*\s*[({=]"
+    r"|^[\w$?!.]+\s?\("
+)
+
+
+def has_line_comment(code: str) -> bool:
+    """A `//` outside string literals."""
+    in_s = False
+    for i, c in enumerate(code):
+        if c == '"' and (i == 0 or code[i - 1] != "\\"):
+            in_s = not in_s
+        elif not in_s and code.startswith("//", i) and (i == 0 or code[i - 1] != ":"):      # `bic://open` is a URL
+            return True
+    return False
 
 
 def trailing_open(prev: str) -> bool:
@@ -427,8 +592,19 @@ def trailing_open(prev: str) -> bool:
     t = prev.strip()
     if not t or t.startswith(("//", "/*", "*")) or re.match(r"(case |default\b|@unknown)", t):
         return False
-    return t.endswith(("(", "[", ",", ":", "=", "+", "*", "/", "&&", "||", "->", "&", "|")) or bool(
-        re.search(r"\b(try|await|as[?!]?|in|is|where)$", t))
+    if t.endswith("-->"):                       # the end of an XML comment, not a return arrow
+        return False
+    return t.endswith(("(", "[", ",", ":", "=", "+", "*", "/", "&&", "||", "->", "&", "|", " ?")) or (t.endswith("-") and not t.endswith("--")) or bool(
+        re.search(r"\b(try[?!]?|await|as[?!]?|in|is|where|guard|if|while|let|var)$", t))
+
+
+def open_string(prev: str) -> bool:
+    """The line ends inside a string literal, so the next PDF line has to be its tail."""
+    t = prev.strip()
+    if not t or t.startswith(("//", "/*", "*")) or '"""' in t or has_line_comment(t):
+        return False
+    t = re.sub(r'"(\\.|[^"\\])*"', '""', t)
+    return t.count('"') % 2 == 1
 
 
 def unbalanced(prev: str) -> bool:
@@ -447,15 +623,33 @@ def is_wrap_tail(prev: str, text: str, full: bool) -> bool:
     t = text.strip()
     if re.fullmatch(r"[})\]]+[,;]?", t):
         return False
+    if open_string(prev):
+        return True
+    if re.match(r"else\b", t) and not prev.rstrip().endswith("}") and not prev.strip().startswith(("//", "/*", "*")) and not has_line_comment(prev):
+        return True                 # `guard let x = y.first` + `else { continue }`; a real `else` follows a closing brace
+    if t.startswith("<") and prev.rstrip().endswith(":"):
+        return full                 # console output: `Printing description of x:` + `<Obj ...>` is two lines, `options:` + `<Opts ...>` at the margin is one
+    if has_line_comment(prev):    # a comment's tail is prose; code after it is a new line
+        prose = bool(re.fullmatch(r"[a-z][a-z’' ,.\-]* [a-z’' ,.\-]*", t))      # `to dismiss`: lowercase words only, so not a statement
+        return (full or prose) and not (COMMENT_TAIL_CODE.search(t) or STMT_START.match(t) or CALL_START.match(t.split()[0]) or CALL_START.match(t))
     if trailing_open(prev) or (full and unbalanced(prev)):
         return True
-    return full and not (STMT_START.match(t) or CALL_START.match(t.split()[0]) or CALL_START.match(t))
+    # A flush-left line after an indented one that begins with punctuation, `as`/`is`/`in`, or closes an open bracket is the tail of a wrapped
+    # line: `.onDrop(...)` + `{ providers in`. The typesetter does not wrap greedily, so `full` alone misses these. (A bare identifier is
+    # a new statement: `viewTwo`.)
+    if prev[:1] == " " and (unbalanced(prev) or re.match(r"\.\w", t)) and not t.startswith("--"):
+        return True                 # `timestamps.append(result.timeRange.star` + `.seconds)`; a chain continuation is never flush left after an indented line
+    if re.fullmatch(r"[\w$_, ]+ in", t) and prev.rfind("{") > prev.rfind("}"):
+        return True                 # `{ result` + `error in`
+    soft = (prev[:1] == " " and not t.startswith("--") and bool(not re.match(r"[\w$@#\"'.<]", t) or re.match(r"(as[?!]?|is|in)\b", t) or unbalanced(prev))
+            or (bool(re.match(r"[{(]", t)) and not prev.lstrip().startswith("$")))      # an opening brace or paren never starts a line in this book
+    return (full or soft) and not (STMT_START.match(t) or CALL_START.match(t.split()[0]) or CALL_START.match(t))
 
 
 def guess_lang(code: list[str]) -> str:
     first = next((l for l in code if l.strip()), "")
     body = "\n".join(code)
-    if re.match(r"\s*(\$ |xcrun |xcodebuild |defaults |plutil |open |git |cd |brew |curl |sudo |swift |lldb)", first):
+    if re.match(r"\s*(\$ |xcrun |xcodebuild |defaults |plutil |open (?:-|/|~|\.|\S+://)|git |cd |brew |curl |sudo |swift |lldb)", first):
         return "bash"
     if first.lstrip().startswith("<?xml") or re.match(r"\s*<(key|dict|array|plist)\b", first):
         return "xml"
@@ -500,7 +694,7 @@ class Chapter:
                         lines.append(f'<a id="p{it[1]}"></a>')
                     else:
                         marker, runs, lvl = it
-                        lines.append("  " * lvl + f"{marker} " + render(runs))
+                        lines.append("    " * lvl + f"{marker} " + render(runs))      # 4 spaces nest under `4.` and `10.` in CommonMark
                 self.out.append("\n".join(lines))
             elif b.kind == "code":
                 while b.code and not b.code[-1].strip():
@@ -576,9 +770,12 @@ class Chapter:
             grid.append(cells)
         def cell(runs):
             return render(runs).replace("|", "\\|").replace("\n", " ") or " "
-        head = grid[0]
+        if all(c.kind == "head" for c in rows[0]):
+            head, body = grid[0], grid[1:]
+        else:                       # no header row (e.g. a table continued on the next page): markdown still needs one
+            head, body = [[] for _ in cols], grid
         lines = ["| " + " | ".join(cell(c) for c in head) + " |", "|" + "---|" * len(cols)]
-        lines += ["| " + " | ".join(cell(c) for c in row) + " |" for row in grid[1:]]
+        lines += ["| " + " | ".join(cell(c) for c in row) + " |" for row in body]
         self.out.append("\n".join(lines))
         self.cur = None
         self.stats["table"] += 1
@@ -600,7 +797,9 @@ class Chapter:
             b = None
         if b and b.kind == "para":
             same_page = ln.page == b.last.page
-            indent = 88 <= ln.x0 <= 97 and not (b.after_image and ln.spans[0].italic)
+            split_word = bool(re.search(r"[A-Za-z]-$", b.last.text.rstrip()))     # `his-` + `torical`: the next line continues the word
+            in_quote = b.quote and ln.spans[0].italic and b.last.x1 > 440     # every line of the quote is indented; the last one is short
+            indent = 88 <= ln.x0 <= 97 and not in_quote and not split_word
             if indent or (same_page and ln.y0 - b.last.y1 > 14):
                 self.close()
                 b = None
@@ -609,7 +808,7 @@ class Chapter:
             b = None
         if b is None:
             self.anchor_block()
-            b = self.cur = Block("para", last=ln, after_image=after_image)
+            b = self.cur = Block("para", last=ln, after_image=after_image, quote=ln.spans[0].italic and 88 <= ln.x0 <= 97)
             add_line(b.runs, runs, self.vocab)
         else:
             add_line(b.runs, runs, self.vocab, self.take_anchor())
@@ -617,8 +816,9 @@ class Chapter:
 
     def list_line(self, ln: Line) -> None:
         text = ln.text
-        m = re.match(r"^(\d+\.|[-•–])\t", text)
-        marker = m.group(1) if m[1] != "•" and m[1] != "–" else "-"
+        m = re.match(r"^(\d+\.(?:\d+\.?)*|[-•–])\t", text)
+        label = m[1].rstrip(".") if re.match(r"\d+\.\d", m[1]) else ""      # `4.1`: markdown has no such marker, so a bullet keeps the label
+        marker = m.group(1) if m[1] != "•" and m[1] != "–" and not label else "-"
         # drop the marker from the first spans
         n = m.end()
         spans = []
@@ -634,6 +834,8 @@ class Chapter:
             runs = runs[1:]
         if runs:
             runs[0] = (runs[0][0], runs[0][1].lstrip())
+        if label:
+            runs.insert(0, ("plain", label + " "))
         lvl = 1 if ln.x0 > 110 else 0
         if not (self.cur and self.cur.kind == "list"):
             self.close()
@@ -646,33 +848,62 @@ class Chapter:
         b.items.append((marker, runs, lvl))
         b.last = ln
 
+    def join_code(self, ln: Line, text: str) -> bool:
+        """text continues the block's last code line: the PDF broke inside a token, or wrapped a long line."""
+        b = self.cur
+        prev = b.last
+        in_multiline_string = (b.mls + "\n".join(b.code).count('"""')) % 2 == 1
+        if b.code and b.nosp and text.strip() and b.code[-1].strip():
+            b.code[-1] += text.lstrip()      # the PDF broke inside a token: `isAccessibilityCa` + `tegory)`
+            self.stats["code_token_break"] += 1
+            return True
+        if (b.code and prev is not None and prev.kind == "code" and text.strip() and text == text.lstrip()
+                and b.code[-1].strip() and not in_multiline_string):
+            full = prev.x1 + CODE_CHAR * (1 + len(text.split()[0])) > CODE_RIGHT
+            if is_wrap_tail(b.code[-1], text, full):
+                member = re.match(r"\.\w", text) and re.search(r"[\w)\]!]$|[\w)\]]\?$", b.code[-1])      # `star` + `.seconds)`: member access, no space
+                glue = "" if re.search(r"[\w/]-$|/$", b.code[-1]) or member else " "
+                b.code[-1] += glue + text   # the PDF wrapped a long line
+                self.stats["code_wrap"] += 1
+                self.joins.append(f"p{ln.page}: {'FULL' if full else 'OPEN'} c{round((prev.x1 - prev.x0) / CODE_CHAR)} {b.code[-1][-110:]!r}")
+                return True
+            if full:
+                self.nojoins.append(f"p{ln.page}: {b.code[-1][-60:]!r} // {text[:50]!r}")
+        return False
+
     def code_line(self, ln: Line) -> None:
-        text = "".join(s.text for s in ln.spans).rstrip()
-        if not (self.cur and self.cur.kind == "code"):
-            self.close()
-            self.cur = Block("code")
-            a = self.take_anchor()
+        raw = "".join(s.text for s in ln.spans)
+        text = raw.rstrip().replace("\t", " ")      # the PDF draws a tab character one column wide
+        nosp = bool(text) and ln.spans[-1].code and not raw.endswith((" ", "\t"))
+        a = self.take_anchor()
+        b = self.cur
+        if b and b.kind == "code":
+            if a is not None and b.code:
+                # A page break inside a listing. A line the PDF wrapped across it stays in one piece (under the page it begins on);
+                # otherwise the fence ends here, so that each part sits under the anchor of the page it is printed on.
+                if self.join_code(ln, text):
+                    b.nosp = nosp
+                    b.last = ln
+                    self.pending_anchor = a
+                    return
+                carry = (b.mls + "\n".join(b.code).count('"""')) % 2
+                self.close()
+                self.cur = Block("code", mls=carry)
+                self.stats["code_split_at_page"] += 1
             if a is not None:
                 self.cur.anchors.append(a)
         else:
-            a = self.take_anchor()
+            self.close()
+            self.cur = Block("code")
             if a is not None:
                 self.cur.anchors.append(a)
-        prev = self.cur.last
-        joined = False
-        in_multiline_string = "\n".join(self.cur.code).count('"""') % 2 == 1
-        if (self.cur.code and prev is not None and prev.kind == "code" and text.strip() and text == text.lstrip()
-                and self.cur.code[-1].strip() and not in_multiline_string):
-            full = prev.x1 + CODE_CHAR * (1 + len(text.split()[0])) > CODE_RIGHT
-            if is_wrap_tail(self.cur.code[-1], text, full):
-                self.cur.code[-1] += ("" if re.search(r"[\w/]-$|/$", self.cur.code[-1]) else " ") + text   # the PDF wrapped a long line
-                self.stats["code_wrap"] += 1
-                self.joins.append(f"p{ln.page}: {'FULL' if full else 'OPEN'} {self.cur.code[-1][-110:]!r}")
-                joined = True
-            elif full:
-                self.nojoins.append(f"p{ln.page}: {self.cur.code[-1][-60:]!r} // {text[:50]!r}")
-        if not joined:
+        last = self.cur.last
+        if text.strip() and self.cur.code and last is not None and last.page == ln.page and ln.y0 - last.y1 > 12:
+            self.cur.code.append("")        # the PDF leaves a spacer between two code runs without prose in between (p1182)
+            self.cur.nosp = False
+        if not self.join_code(ln, text):
             self.cur.code.append(text)
+        self.cur.nosp = nosp
         self.cur.last = ln
 
     def fn_line(self, ln: Line) -> None:
@@ -699,10 +930,11 @@ class Chapter:
     # -- headings
     def lookup(self, ln: Line, text: str) -> int | None:
         k = key(text)
-        for lvl, pg in self.sec.get(k, []):
-            if abs(pg - ln.page) <= 1:
-                self.sec_seen.add((k, pg))
-                return lvl
+        near = [(lvl, pg) for lvl, pg in self.sec.get(k, []) if abs(pg - ln.page) <= 1]
+        # a title the book repeats on neighbouring pages (journal-plist-keys) must consume its own toc entry: unseen entries on this page first
+        for lvl, pg in sorted(near, key=lambda e: ((k, e[1]) in self.sec_seen, abs(e[1] - ln.page))):
+            self.sec_seen.add((k, pg))
+            return lvl
         return None
 
 
@@ -785,7 +1017,7 @@ def build_chapter(ch: dict, secs: list[dict], lines: list[Line], vocab, alt: dic
             if lvl is None and ln.level in (18, 15):
                 c.warn.append(f"p{ln.page}: heading not in toc.yaml: {text!r} (size {ln.level})")
                 lvl = 1
-            if lvl is None and ln.level == 12 and len(text) <= 70 and not re.search(r"[.:…,?!;]$", text):
+            if lvl is None and ln.level == 12 and len(text) <= 70 and not re.search(r"[.:…,;]$", text):
                 lvl = 2         # a short bold line on its own is a sub-heading the PDF outline does not list
                 c.stats["bold12_heading"] += 1
                 c.bold12.append(f"p{ln.page}: {text[:70]!r}")
@@ -809,8 +1041,9 @@ def build_chapter(ch: dict, secs: list[dict], lines: list[Line], vocab, alt: dic
                     continue
             c.para_line(ln)
     c.close()
+    if c.pending_anchor is not None and c.pending_anchor > ch["pages"][1]:
+        c.pending_anchor = None     # only a page number of the next chapter's first page lies here
     c.anchor_block()
-    # the chapter title heading goes right after the first anchor
     return "\n\n".join(c.out), c
 
 
@@ -916,9 +1149,9 @@ def main() -> int:
     import os, random
     if os.environ.get("SHOW_JOINS"):
         random.seed(1)
-        for j in random.sample([j for j in joins if 'OPEN' in j], 30): print("  JOIN:", j)
+        for j in random.sample([j for j in joins if 'OPEN' in j], min(int(os.environ.get('N_JOINS', 30)), len([j for j in joins if 'OPEN' in j]))): print("  JOIN:", j)
         print(f"  not joined despite a full line: {len(nojoins)}")
-        for j in random.sample(nojoins, min(25, len(nojoins))): print("  NOJOIN:", j)
+        for j in (nojoins if os.environ.get("SHOW_JOINS") == "all" else random.sample(nojoins, min(25, len(nojoins)))): print("  NOJOIN:", j)
     print(f"warnings: {len(warn)}")
     for w in warn[:60]:
         print("  warn:", w)

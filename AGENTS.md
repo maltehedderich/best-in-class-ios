@@ -192,6 +192,7 @@ There is one card per chapter in `raw/toc.yaml`, except `intro-contents`. Copy [
 
 ```bash
 uv run tools/extract.py        # PDF → raw/chapters, raw/assets
+uv run tools/verify_extract.py check   # coverage, structure, code and indentation checks on raw/chapters; exit 1 on errors
 uv run tools/wiki.py build     # regenerate index.md, backlinks, backlog gaps
 uv run tools/wiki.py lint      # structure and citation rules; exit 1 on errors
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
