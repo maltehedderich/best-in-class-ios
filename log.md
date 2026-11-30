@@ -107,3 +107,36 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - The cap on a digest stays at 10,000 bytes for normal chapters. Raising it would make the inventory larger still.
 - Open (also in `backlog.md`): cards plus digests come to about 258k tokens, not the 150k the plan assumed; Phase 3 should read the digests first. Not committed.
 - Files: `tools/ingest.py`, `meta/digests/schema.json`, `meta/digests/*.json` (106), `sources/*.md` (106), `meta/templates/digest.md`, `meta/templates/source.md`, `AGENTS.md`, `plan.md` (Phase 2 ticked and described).
+
+## [2026-11-30] design | Phase 3: page types, manifest, AGENTS.md v1
+- Wrote `meta/manifest.yaml` (295 pages in 37 clusters), six page templates, `tools/manifest.py` (`check`, `coverage`, `risk`, `stats`, `show`, `inventory`) and the wiki sections of `AGENTS.md`: page types, frontmatter, writing rules, slugs and aliases, currency, the manifest, and the operations compile, query, lint, check currency and ingest a new edition.
+- Method: one Fable session. It did not read the 258k tokens of cards and digests. It read a condensed inventory of about 75k tokens (`uv run tools/manifest.py inventory`): per chapter the card summary, sections, concepts with gists, API names with pages, code patterns, references and synonyms. The 1,458 rules were not read. founder-playbook is not on this host (`~/Projects/` does not exist), so its `AGENTS.md` and templates came from a shallow clone of the private GitHub repo into `/tmp`.
+- Result: 6 hubs, 152 topics, 89 api pages, 18 playbooks, 14 checklists, 16 tool pages; 1,718 aliases and 1,192 planned links. By domain: accessibility 76, design 54, ux 88, technologies 95, tooling 17 (a page can sit in two).
+- Checks:
+  - `check`: 0 errors, 0 warnings. It verifies page ranges against `raw/toc.yaml`, link targets, that an alias has one owner, one hub per domain, that every chapter is cited, and that every API-like alias occurs in the text of a cited chapter.
+  - `coverage`: every one of the digests' 758 concepts and 816 APIs lies inside the cited pages of a hub, topic, api or tool page, and so does every book page from 5 to 1461. Playbooks and checklists cite whole chapters, so they are not counted. 15 API names are no page's alias, title or slug; all are generic (`Text`, `Image`, `ScrollView`, `UIButton`, `present`, `font`, `-r`).
+  - `risk`: all 400 version-sensitive claims fall inside some page's cited pages; 76 pages hold a high-risk one. `app-shortcuts`, `appintent`, `appshortcutsprovider`, `search` and `modal-presentation-styles` lead the list.
+  - I re-read all 295 summaries against the inventory and reworded 26 that said more than the digest supports (for example "never in user defaults" on `keychain`, "choose CKSyncEngine unless…" on the sync playbook).
+- Design decisions:
+  - Page type `tip` became `tool`: every page of that type is a tool, a command or an Xcode workflow, and test tools from the other books (Accessibility Inspector, Screen Curtain, launch measurement) belong with the Journal's. `journal-focus` is a topic.
+  - `api` is narrow. A topic page carries the rules and minimal code for both frameworks; an api page exists only where the API detail would not fit, or where topics share the API (`nsuseractivity`, `transferable`, `uttype`, `nsitemprovider`, `uiviewcontrollerrepresentable`, `app-groups`, `scene-entry-points`). An api slug is the symbol in lowercase as one word, so `wiki/undomanager.md` can be guessed.
+  - Domains: `accessibility`, `design`, `ux`, `technologies`, `tooling`, `general`. Book Four's domain is not called "frameworks", because `frameworks` is already the swiftui/uikit field. Each domain has one hub; `ipad` is a sixth, cross-cutting hub (18 iPad-only pages).
+  - Frontmatter: no `related` field (links live in the body, the manifest plans them); `currency` starts as `unchecked`, with `currency_checked` once Phase 7 has looked; `sources` uses the citation syntax (`a11y-rotor pp.50-53`).
+  - An alias belongs to exactly one page, compared without case. That forced an owner for every shared symbol.
+  - Merged across chapters: Dynamic Type (`a11y-dynamic-type`, `ux-text`, `a11y-adaptable`), Dark Mode, semantic colors and materials (`design-color`, `tech-dark-mode`), search (`design-bars`, `ux-search`), modal styles and sheets (`design-modality`, `ux-transitions`), status bar (`design-bars`, `design-devices`, `ux-controllers`), reduce motion and transparency (`a11y-adaptable`, `a11y-preferences`, `a11y-notifications`), Universal Links (`ux-website`, `tech-url-schemes`, `tech-app-clips`), spring loading, text content types, launch arguments.
+  - Chapters without their own page: the three introduction chapters share `book-scope`; epilogues and book openers feed the hubs, `accessibility-mindset` and `learning-design`. `a11y-assistive-access` has no body, so `assistive-access` rests on `a11y-settings` pp.351-353.
+  - Playbooks and checklists own no content: each step and item cites the book and links to the page with the detail.
+  - `plan.md`, Phase 10: a WWDC session or an Apple documentation change gets no source card. It becomes a dated `## Since the book` entry, as the citation rules from Phase 0 already said. Only a new edition of the book is ingested into `raw/`.
+- Limits, to keep in mind at the checkpoint and in the pilot:
+  - Page ranges come from the digests' locators. I did not read the raw chapters. A writer may widen a range inside a chapter it was given, in the manifest and the page together.
+  - Summaries are written from digests whose wording nobody has verified. The pilot and Phase 6.2 test them.
+  - `design-playfulness`, `ux-micro-animations` and `a11y-textual-context` each map to a single page of up to 16 rules. The pilot will show whether 150 lines hold that.
+  - The `technologies` hub has to list 95 pages in 150 lines; the hub template puts a topic and its api pages on one line for that reason.
+- Open (also in `backlog.md`): the human checkpoint; whether `build` should write an alias lookup table.
+- Files: `meta/manifest.yaml`, `meta/templates/{hub,topic,api,playbook,checklist,tool}.md`, `tools/manifest.py` (new); `AGENTS.md`, `plan.md` (three Phase 3 steps ticked, Phase 3 rewritten with the result, type name and lint list updated in Phases 4, 5, 7 and 10), `README.md`, `backlog.md`. Not committed.
+
+## [2026-11-30] decision | Phase 3 checkpoint approved
+- The human reviewed the manifest and templates and approved them without changes.
+- Settled: the page type is `tool`, not `tip`. External sources (a WWDC session, an Apple documentation change) get no source card and become dated `## Since the book` entries. The 18 playbooks and 14 checklists stand as planned. The `general` domain keeps one page and no hub.
+- Still open, moved to "Left open by the Phase 3 manifest" in `backlog.md`: the split and merge candidates (for the pilot), page ranges taken from the digests (lint should report unused `sources`), and the alias lookup table (Phase 4 or 8).
+- Files: `plan.md` (Phase 3 and its checkpoint ticked), `backlog.md`.

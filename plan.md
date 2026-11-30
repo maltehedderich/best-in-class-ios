@@ -23,11 +23,11 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 1.4 Describe images
     - [x] 1.5 Freeze `raw/`, human skim of three chapters
 - [x] **Phase 2: Source cards and digests for every chapter**
-- [ ] **Phase 3: Design the wiki**
-    - [ ] Page types, templates, frontmatter schema
-    - [ ] `meta/manifest.yaml`
-    - [ ] `AGENTS.md` v1
-    - [ ] Checkpoint: human review of manifest and templates
+- [x] **Phase 3: Design the wiki**
+    - [x] Page types, templates, frontmatter schema
+    - [x] `meta/manifest.yaml`
+    - [x] `AGENTS.md` v1
+    - [x] Checkpoint: human review of manifest and templates
 - [ ] **Phase 4: Build and lint tooling**
 - [ ] **Phase 5: Compile the wiki**
     - [ ] 5.1 Pilot cluster, critique, templates locked
@@ -90,7 +90,7 @@ best-in-class-ios/
 │   ├── chapters/<chapter-id>.md      # faithful markdown with page anchors <a id="p208"></a>
 │   └── assets/p0208-1.png     # extracted images (alt text lives in the chapter files)
 ├── sources/<chapter-id>.md    # one card per chapter: pages, summary, takeaways, derived pages
-├── wiki/<slug>.md             # flat; type in frontmatter: hub | topic | api | playbook | checklist | tip
+├── wiki/<slug>.md             # flat; type in frontmatter: hub | topic | api | playbook | checklist | tool
 ├── meta/
 │   ├── digests/<chapter-id>.json     # structured extraction per chapter (Phase 2)
 │   ├── manifest.yaml          # every planned page (Phase 3); drives compilation
@@ -102,6 +102,7 @@ best-in-class-ios/
 ├── log.md                     # append-only: "## [YYYY-MM-DD] op | subject"
 ├── tools/
 │   ├── extract.py             # PDF → raw/
+│   ├── manifest.py            # check the manifest, compare it with the digests
 │   ├── wiki.py                # build (index, backlinks) + lint
 │   └── build_skill.py         # wiki → dist/
 └── dist/best-in-class-ios/    # generated skill (Phase 8)
@@ -178,45 +179,49 @@ This step comes before the structure design for a reason: Fable can then see the
 
 Inputs: `toc.yaml`, all digests and source cards, `AGENTS.md` v0, and founder-playbook's `AGENTS.md` and templates as a reference. Fable decides and writes the following.
 
-**Page types and templates.** Starting proposal:
+**Page types and templates.** One template per type in `meta/templates/`, each with a fixed set of sections:
 
-| Type        | One per                                                                                                                                                                     | Sections                                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `hub`       | Domain (accessibility, design, ux, frameworks, dev-tooling)                                                                                                                 | Map, reading order, "start here for task X"                                                                  |
-| `topic`     | Feature or concept (Dynamic Type, VoiceOver, modality, loading states, context menus…)                                                                                      | When it matters · Rules · How it works · Implementation (SwiftUI / UIKit) · Pitfalls · How to test · Related |
-| `api`       | Type or API the book teaches in depth (`UIAccessibilityCustomRotor`, `UndoManager`, `UISearchController`, `CKSyncEngine`…). Only APIs with real coverage, not every mention | What, when, minimal snippet, gotchas, linked topics                                                          |
-| `playbook`  | Task that spans topics ("make a custom control accessible", "add a paywall", "polish for iPad")                                                                             | Goal, steps, decision points, linked pages                                                                   |
-| `checklist` | Review agents can run against code or UI (accessibility audit, launch readiness, iPad keyboard and pointer, localization)                                                   | Checkable items, each linked to its page                                                                     |
-| `tip`       | Journal items (simctl, plutil, launch arguments, schemes), grouped where it makes sense                                                                                     | Command or recipe, when to use it                                                                            |
+| Type        | One per                                                                                                                                                              | Sections                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `hub`       | Domain (accessibility, design, ux, technologies, tooling), plus a cross-cutting `ipad` hub                                                                           | Start here (task → page) · Pages (every page of the domain) · Principles · Related              |
+| `topic`     | Feature, concept or design principle (Dynamic Type, VoiceOver, modality, loading states, context menus…)                                                             | Rules · How it works · Examples · Implementation (SwiftUI / UIKit) · Pitfalls · How to test · Related |
+| `api`       | Type, protocol or modifier family the book teaches in depth, or one framework's side of a feature (`UIAccessibilityCustomRotor`, `UndoManager`, `CKSyncEngine`…). Only where the detail does not fit the topic page, or several topics share the API | When to use · Setup · Symbols · Example · Gotchas · Related                                     |
+| `playbook`  | Task that spans topics ("make a custom control accessible", "add a paywall", "polish an app for iPad")                                                               | Before you start · Steps · Done when · Related                                                  |
+| `checklist` | Review agents can run against code or UI (accessibility audit, iPad readiness, localization, privacy)                                                                | How to use · Checks · Related                                                                   |
+| `tool`      | Developer tool, command or Xcode workflow: the Journal's entries (simctl, plutil, launch arguments, schemes) and the test tools of the other books (Accessibility Inspector, Screen Curtain) | When to use · Setup · Usage · Reading the result · Tips · Related                               |
 
-**Frontmatter schema:** `type, title, summary` (one line, shown in the index), `aliases` (API names and synonyms for grep), `domains`, `frameworks` (swiftui/uikit), `platforms` (iphone/ipad), `sources` (chapter ids + pages), `currency`, `related`, `status`, `last_reviewed`.
+The starting proposal called the last type `tip`. It became `tool` because every page of that type describes a tool, a command or an Xcode workflow.
 
-**`meta/manifest.yaml`:** every page with its slug, type, title, summary, aliases, cited chapters and page ranges, planned outgoing links, and a cluster for batching. Topics the book covers in more than one place are merged here into one page: Dark Mode (Design › Color and Book Four), Drag and Drop (Accessibility › Contextual Scenarios and Book Four), Siri Shortcuts (two books), Assistive Access (twice).
+**Frontmatter schema:** `type, title, summary` (one line, shown in the index), `aliases` (API names and synonyms for grep; each alias belongs to one page), `domains`, `frameworks` (swiftui/uikit), `platforms` (iphone/ipad), `sources` (chapter ids + pages), `currency` (starts as `unchecked`), `status`, `last_reviewed`. There is no `related` field: links live in the body under `## Related`, and the manifest lists the planned ones.
 
-**`AGENTS.md` v1:** the final conventions plus Karpathy's three operations (ingest, query, lint), including how a good query answer is filed back as a page.
+**`meta/manifest.yaml`:** every page with its slug, type, title, summary, aliases, cited chapters and page ranges, and planned outgoing links, grouped into clusters for batching. Topics the book covers in more than one place are merged here into one page: Dynamic Type (Book One and "Text that Works"), Dark Mode and semantic colors (Design › Color and Book Four), search bars (Design › Bars and UX › Search), `NSUserActivity` (state restoration, Handoff, Spotlight, windows), `Transferable` (data I/O, AirDrop, drag and drop). `uv run tools/manifest.py check` validates it, and `coverage` compares it with the digests.
 
-Expect roughly 250–400 pages.
+**`AGENTS.md` v1:** the final conventions plus the operations: compile a cluster, query (including how a good answer is filed back as a playbook), lint, check currency, and ingest a new edition.
 
-**Checkpoint (you):** review the manifest and templates. This is the cheapest point to change the structure.
+**Result:** 295 pages in 37 clusters: 6 hubs, 152 topics, 89 api pages, 18 playbooks, 14 checklists and 16 tool pages. `check` reports 0 errors. `coverage` finds a hub, topic, api or tool page for every one of the digests' 758 concepts and 816 APIs, and for every book page from 5 to 1461. 76 pages cite book pages with a high-risk version-sensitive claim (`uv run tools/manifest.py risk`). Fable read a condensed inventory of the digests (about 75k tokens: concepts, API names, code patterns, references, synonyms and card summaries), not the 258k of cards and digests, and did not read the rules.
+
+**Checkpoint (you):** review the manifest and templates. This is the cheapest point to change the structure. `uv run tools/manifest.py stats` gives the overview, `show <cluster-id>` one batch.
+
+**Approved on 2026-11-30, with no changes.** The page type stays `tool`, external sources get no source card, and the 18 playbooks and 14 checklists stand as planned. The pilot decides which pages to split or merge; the candidates are in `backlog.md`.
 
 ## Phase 4: Tooling · Sonnet
 
 Adapt founder-playbook's `tools/wiki.py`:
 
 - `build`: generate `index.md` (grouped by domain and type, one line per page from `summary`), backlinks, and the generated block in `backlog.md`.
-- `lint`: frontmatter schema; broken links and anchors; orphans with no inbound links; manifest pages missing from the wiki and wiki pages missing from the manifest; citations that don't resolve to a source card or fall outside its page range; duplicate aliases; pages over 150 lines; missing `## Related`; unbalanced code fences.
+- `lint`: the checks listed in `AGENTS.md` under "Lint: health check": frontmatter against the schema and the manifest entry; the section headings allowed for each page type; broken links and anchors; planned links that are missing; orphans; manifest pages missing from the wiki and wiki pages missing from the manifest; citations that fall outside the chapter or outside the page's `sources`; hubs that miss a page of their domain; pages over 150 lines; missing `## Related`; unbalanced code fences. Reuse `tools/manifest.py` for everything about the manifest itself (it already checks alias ownership).
 
 **Done when:** lint runs on the Phase 2 output and on an empty `wiki/` without crashing.
 
 ## Phase 5: Compile the wiki
 
 **5.1 Pilot** · Opus writes, **Fable** critiques
-Build one cluster end to end, for example accessibility basics plus VoiceOver: the hub, about 5 topics, 4 API pages, 1 playbook and 1 checklist. Run lint. Fable then reads the pilot as an agent that has to implement a feature from it and reports what is missing, unclear or wrongly shaped. You review too. Adjust the templates and `AGENTS.md`, then lock them.
+Build the 14 pages the manifest lists under `pilot`, around accessibility basics and VoiceOver: the hub, 6 topics, 4 api pages, 1 tool page, 1 playbook and 1 checklist. Run lint. Fable then reads the pilot as an agent that has to implement a feature from it and reports what is missing, unclear or wrongly shaped. You review too. Adjust the templates and `AGENTS.md`, then lock them.
 
 **5.2 Fan out** · Opus and Sonnet in parallel, batched by manifest cluster (5–10 related pages per agent, so wording and links stay consistent)
 
 - `topic`, `playbook`, `checklist` and `hub` pages: **Opus**.
-- `api` and `tip` pages: **Sonnet**.
+- `api` and `tool` pages: **Sonnet**.
 
 Each agent receives `AGENTS.md`, the templates, the manifest (the list of valid link targets), its source cards, and the raw chapter excerpts for the cited page ranges, never the whole book. It writes only its assigned pages, appends to `log.md`, and puts gaps it notices into `backlog.md` instead of creating unplanned pages.
 
@@ -244,9 +249,9 @@ Every chapter's takeaways and Tips map to at least one wiki page. Anything left 
 
 The book predates iOS 26. Agents building apps today need to know where it is out of date.
 
-- Start from the version-sensitive claims collected in Phase 2, then sweep the topics most likely affected: bars, navigation and materials under Liquid Glass; App Intents versus older Siri Shortcuts APIs; SwiftUI APIs added since iOS 18; deprecations.
+- Start from the version-sensitive claims collected in Phase 2 (`uv run tools/manifest.py risk` lists the pages that hold high-risk ones), then sweep the topics most likely affected: bars, navigation and materials under Liquid Glass; App Intents versus older Siri Shortcuts APIs; SwiftUI APIs added since iOS 18; deprecations.
 - Check each claim against current Apple documentation (ctx7, developer.apple.com, WWDC session pages).
-- **Never rewrite the book's claims.** Add a dated, sourced `## Since the book` section, and set `currency: current | updated | superseded`. Pages with superseded advice get a warning callout at the top.
+- **Never rewrite the book's claims.** Add a dated, sourced `## Since the book` section, and set `currency` (every page starts as `unchecked`) to `current`, `updated` or `superseded`. Pages with superseded advice get a warning callout at the top.
 - Put claims that couldn't be verified into `backlog.md`.
 
 **Done when:** every page with a version-sensitive claim has been checked and tagged.
@@ -297,7 +302,7 @@ Fable turns the failures into structural fixes: missing pages, weak aliases, rou
 
 These are Karpathy's three operations, defined in `AGENTS.md`:
 
-- **Ingest:** a new source (a WWDC session, an Apple doc change, a new edition of the book) goes into `raw/`, gets a source card, and updates the affected pages. Each ingest gets a log entry. A new edition is diffed chapter by chapter.
+- **Ingest:** a new edition of the book goes into `raw/`, is diffed chapter by chapter, and the changed chapters get new cards and digests before the affected pages are updated. A WWDC session or an Apple documentation change gets no source card: it becomes a dated, linked `## Since the book` entry on the pages it affects. Each ingest gets a log entry.
 - **Query:** good answers worked out inside the repo are filed back as `playbook` pages.
 - **Lint:** run `tools/wiki.py lint` regularly, plus an LLM pass for stale claims, orphans and concepts that lack a page.
 
@@ -319,7 +324,7 @@ Rebuild the skill after every change.
 | 4   | Build and lint tooling                      | Sonnet                                   |
 | 5.1 | Pilot cluster                               | Opus writes, **Fable** critiques         |
 | 5.2 | Topic, playbook, checklist, hub pages       | Opus (parallel)                          |
-| 5.2 | API and tip pages                           | Sonnet (parallel)                        |
+| 5.2 | API and tool pages                          | Sonnet (parallel)                        |
 | 6.1 | Integration, overview, hubs                 | Opus                                     |
 | 6.2 | Faithfulness check                          | Sonnet (parallel)                        |
 | 6.3 | Adjudicate and fix                          | Opus                                     |

@@ -31,7 +31,7 @@ The book was published in May 2025, before iOS 26. Where Apple has changed thing
 ```
 raw/            book as markdown + images (local only, built from the PDF)
 sources/        one card per chapter
-wiki/           topic, API, playbook, checklist and hub pages
+wiki/           topic, API, playbook, checklist, tool and hub pages
 meta/           page manifest, templates, evals
 index.md        generated catalog of all pages
 AGENTS.md       schema for agents maintaining the wiki
