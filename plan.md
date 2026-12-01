@@ -39,10 +39,10 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 6.3 Adjudicate and fix
     - [x] 6.4 Coverage check
 - [x] **Phase 7: Currency pass**
-- [ ] **Phase 8: Build the skill**
+- [x] **Phase 8: Build the skill**
     - [x] 8.1 `SKILL.md`
     - [x] 8.2 `tools/build_skill.py`
-    - [ ] 8.3 Install and test from another project
+    - [x] 8.3 Install and test from another project
 - [ ] **Phase 9: Evaluate and iterate**
     - [ ] 9.1 Eval set
     - [ ] 9.2 Runs (with skill, raw + grep, no skill)
@@ -346,6 +346,8 @@ The book predates iOS 26. Agents building apps today need to know where it is ou
 Symlink `dist/best-in-class-ios` into `~/.claude/skills/`, the same way your other skills are installed. Rebuilding updates the installed skill.
 
 **Done when:** the skill loads in a fresh session in another project and answers a sample question from the right wiki page (its read log shows which).
+
+**8.3 result:** `~/.claude/skills/best-in-class-ios` links to `dist/best-in-class-ios`. A fresh `claude -p` session in an empty directory loaded the skill from its description and answered the paywall question from `paywall-timing.md`, read first after `SKILL.md`; five page reads in all, no raw chapter, 8 turns, 23 s. Headless runs need read access to the skill directory (`--add-dir`, `--allowedTools Read Grep Glob`), or the reads are denied; the Phase 9 runs must set that. Details are in `log.md` (`skill | Phase 8.3`).
 
 ## Phase 9: Evaluate and iterate
 
