@@ -44,5 +44,6 @@ View controllers can change system chrome such as the status bar, the home indic
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [The status bar and home indicator in design](../wiki/status-bar.md) · topic · pp.994-996
+- [Status bar and home indicator preferences](../wiki/system-chrome-preferences.md) · api · pp.987-999
 <!-- /generated:derived -->

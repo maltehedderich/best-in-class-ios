@@ -86,7 +86,7 @@ clusters:
     title: VoiceOver gestures
     summary: "The gestures you need to test with VoiceOver: select, activate, move between elements, scroll, escape, Magic Tap and the rotor twist."
     aliases: [VoiceOver gesture list, double tap to activate, swipe to next element, VoiceOver cheat sheet]
-    sources: [a11y-voiceover pp.36-37, a11y-rotor pp.50-52, a11y-actions p.78, a11y-navigation pp.177-178, a11y-navigation pp.180-181]
+    sources: [a11y-voiceover pp.36-37, a11y-voiceover p.48, a11y-rotor pp.50-52, a11y-actions p.78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-navigation pp.177-178, a11y-navigation pp.180-184]
     links: [voiceover, screen-curtain, accessible-modal-dismissal, accessibility-scrolling, magic-tap, voiceover-rotor]
   - slug: screen-curtain
     type: tool
@@ -213,10 +213,10 @@ clusters:
   - slug: magic-tap
     type: topic
     title: Magic Tap
-    summary: "A two-finger double tap runs the single most important action of the current screen. Implement it only where one action clearly is that."
+    summary: "A two-finger VoiceOver gesture that works anywhere and runs the current screen's single most important action. Implement it only where one action clearly is that."
     aliases: [accessibilityPerformMagicTap, ".magicTap", two-finger double tap]
     frameworks: [swiftui, uikit]
-    sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.86-88]
+    sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88]
     links: [uiaccessibilityaction, custom-accessibility-actions, voiceover-gestures]
   - slug: accessibility-custom-content
     type: topic
@@ -245,7 +245,7 @@ clusters:
     summary: "Good VoiceOver support carries most of Switch Control. Add confirmation for consequential actions, mark custom views as interactive and relax timeouts."
     aliases: [UIAccessibility.isSwitchControlRunning, switchControlStatusDidChangeNotification, accessibilityRespondsToUserInteraction, accessibilitySwitchControlEnabled, error-tolerant interface, auto scanning, step scanning, switch hardware]
     frameworks: [swiftui, uikit]
-    sources: [a11y-switch-control pp.88-91, a11y-switch-control pp.94-96, a11y-switch-control pp.98-99, a11y-preferences pp.274-275]
+    sources: [a11y-switch-control pp.88-91, a11y-switch-control pp.94-96, a11y-switch-control pp.98-99, a11y-preferences pp.274-275, a11y-voice-control p.111]
     links: [accessibilitynavigationstyle, actions-on-accessibility-focus, custom-accessibility-actions, voice-control, assistive-technology-status]
   - slug: accessibilitynavigationstyle
     type: api
@@ -362,7 +362,7 @@ clusters:
     summary: "Name drag sources and drop points with location descriptors so VoiceOver offers them in the Actions rotor. Table and collection views supply them already."
     aliases: [UIAccessibilityDragging, accessibilityDragSourceDescriptors, accessibilityDropPointDescriptors, UIAccessibilityLocationDescriptor, VoiceOver drag and drop, Drag Item action]
     frameworks: [uikit]
-    sources: [a11y-scenarios pp.307-311, a11y-scenarios pp.314-318]
+    sources: [a11y-scenarios p.303, a11y-scenarios pp.307-311, a11y-scenarios pp.314-318]
     links: [drag-and-drop, custom-accessibility-actions, flattening-accessibility-hierarchy]
     notes: "The book names the drag property two ways (pp.308-314); the source card has the note. Use the spelling of pp.308 and 310 and mention the other."
   - slug: accessibilityrepresentation
@@ -392,7 +392,7 @@ clusters:
     summary: "Choose fonts by text style, never by fixed point size, so all text follows the user's size setting. SwiftUI does this by default and UIKit needs an opt-in."
     aliases: [text size, larger text, content size category, UIFont.TextStyle, Font.TextStyle, text styles, semantic font, hardcoded font size]
     frameworks: [swiftui, uikit]
-    sources: [a11y-dynamic-type pp.191-197, a11y-dynamic-type pp.207-210, ux-text pp.927-929, a11y-adaptable pp.242-244]
+    sources: [a11y-dynamic-type pp.191-197, a11y-dynamic-type pp.207-210, ux-text pp.927-929, a11y-adaptable pp.242-244, a11y-inspector pp.365-368]
     links: [dynamic-type-uikit, uifontmetrics, dynamic-type-layout, dynamic-type-custom-fonts, dynamic-type-size-limits, dynamic-type-testing, support-dynamic-type]
   - slug: dynamic-type-uikit
     type: api
@@ -439,6 +439,7 @@ clusters:
     title: Testing Dynamic Type
     summary: "Check the smallest and largest sizes with Xcode's Environment Overrides, the Control Center text size control and previews of every size category."
     aliases: [Environment Overrides, Simulator Overrides, Control Center text size, size category previews, preview all Dynamic Type sizes]
+    domains: [accessibility, tooling]
     frameworks: [swiftui, uikit]
     sources: [a11y-dynamic-type pp.222-227, ux-text pp.943-945, a11y-shortcuts pp.380-382]
     links: [dynamic-type, accessibility-inspector-settings, dynamic-type-checklist, accessibility-shortcuts]
@@ -456,7 +457,7 @@ clusters:
     summary: "Give labels flexible height so they wrap, or a minimum scale factor, so text that confirms an action is never cut off."
     aliases: [minimumScaleFactor, truncation, clipping, ellipsis, wrapping text]
     frameworks: [swiftui, uikit]
-    sources: [ux-text pp.932-934, a11y-dynamic-type pp.192-193]
+    sources: [ux-text p.928, ux-text pp.932-934, a11y-dynamic-type pp.192-193]
     links: [dynamic-type-layout, text-direction-and-length, viewthatfits, text-principles]
 
 - id: a11y-settings-core
@@ -469,7 +470,7 @@ clusters:
     summary: "Read each setting when the view is set up and subscribe to its change notification, so the interface updates live. SwiftUI environment values do both for you."
     aliases: [accessibility settings, AXPublisher, NotificationCenter, observe an accessibility setting, accessibility user preferences, live accessibility checks]
     frameworks: [swiftui, uikit]
-    sources: [a11y-adaptable pp.227-232, a11y-adaptable pp.244-246, a11y-notifications pp.246-250, a11y-preferences pp.270-272, a11y-settings pp.353-355]
+    sources: [a11y-adaptable pp.227-236, a11y-adaptable pp.244-246, a11y-notifications pp.246-250, a11y-preferences pp.270-272, a11y-settings pp.353-355]
     links: [reduce-motion, reduce-transparency, accessibility-color-settings, bold-text-and-button-shapes, accessibility-environment-values, uiaccessibility-notifications, adapt-to-accessibility-settings]
   - slug: reduce-motion
     type: topic
@@ -514,7 +515,7 @@ clusters:
   - slug: accessibility-environment-values
     type: api
     title: Accessibility environment values in SwiftUI
-    summary: "Every accessibility setting SwiftUI exposes through @Environment, what each one means and the page that says how to respond."
+    summary: "The nine accessibility settings the book reads through SwiftUI's @Environment, what each one reports and the page that says how to respond."
     aliases: [EnvironmentValues, "@Environment", accessibilityEnabled, accessibilityVoiceOverEnabled, SwiftUI accessibility environment]
     frameworks: [swiftui]
     sources: [a11y-preferences pp.270-285]
@@ -548,7 +549,7 @@ clusters:
     summary: "Post an announcement for a change the user cannot see, and observe the finished notification when you need to know it was spoken."
     aliases: [announcement, announcementDidFinishNotification, AccessibilityNotification, spoken announcement, announce a change]
     frameworks: [swiftui, uikit]
-    sources: [a11y-notifications pp.255-257, a11y-swiftui pp.339-340]
+    sources: [a11y-notifications pp.254-257, a11y-swiftui pp.339-340]
     links: [uiaccessibility-notifications, screen-change-notifications, accessibility-speech-attributes]
   - slug: assistive-technology-status
     type: topic
@@ -564,7 +565,7 @@ clusters:
     summary: "A struct of read-only system preferences plus openSettings, which deep links to one of two accessibility screens in Settings."
     aliases: [AccessibilitySettings, AccessibilitySettings.Feature, openSettings, allowAppsToAddAudioToCalls, prefersHorizontalTextLayout, prefersNonBlinkingTextInsertionIndicator, prefersNonBlinkingTextInsertionIndicatorDidChangeNotification, deep link to accessibility settings]
     frameworks: [swiftui, uikit]
-    sources: [a11y-settings pp.344-345, a11y-settings pp.347-351, a11y-notifications pp.258-259]
+    sources: [a11y-settings pp.344-345, a11y-settings pp.347-353, a11y-notifications pp.258-259]
     links: [animated-images-preference, assistive-access, accessibility-preferences]
   - slug: animated-images-preference
     type: topic
@@ -594,7 +595,7 @@ clusters:
     summary: "The macOS tool that inspects a running app on the Simulator or a device: read an element's accessibility values, hear what VoiceOver would say, perform its actions."
     aliases: [AX Inspector, Inspection mode, accessibility debugger, GUI Inspector, inspect other apps]
     frameworks: [swiftui, uikit]
-    sources: [a11y-inspector pp.356-365, a11y-inspector pp.373-374, a11y-inspector pp.376-378, a11y-swiftui pp.335-336]
+    sources: [a11y-inspector pp.356-365, a11y-inspector pp.372-374, a11y-inspector pp.376-378, a11y-swiftui pp.335-336]
     links: [accessibility-inspector-audit, accessibility-inspector-settings, test-accessibility, accessibility-labels-hints-values]
   - slug: accessibility-inspector-audit
     type: tool
@@ -630,7 +631,7 @@ clusters:
     summary: "Steps for a hand-built control: make it an element, give it a label, value, hint and traits, make it activate and adjust, then check Voice Control and Switch Control."
     aliases: [custom control accessibility, accessible custom view, custom button VoiceOver]
     frameworks: [swiftui, uikit]
-    sources: [a11y-basics pp.24-33, a11y-voiceover p.40, a11y-voiceover pp.47-49, a11y-actions pp.77-78, a11y-swiftui pp.329-332, a11y-switch-control pp.94-95, a11y-scenarios pp.303-306, a11y-voice-control pp.104-106]
+    sources: [a11y-basics pp.24-33, a11y-voiceover p.40, a11y-voiceover pp.47-49, a11y-actions pp.77-78, a11y-actions p.85, a11y-swiftui pp.329-332, a11y-switch-control pp.94-95, a11y-scenarios pp.303-306, a11y-voice-control pp.104-106]
     links: [accessibility-elements, accessibility-labels-hints-values, accessibility-traits, uiaccessibilityaction, accessibilityrepresentation, accessibility-input-labels, accessibilitypath, switch-control]
   - slug: make-a-list-cell-accessible
     type: playbook
@@ -661,7 +662,7 @@ clusters:
     title: Test a screen with assistive technologies
     summary: "A test pass in order: VoiceOver with Screen Curtain, the Voice Control overlays, an Inspector audit, the settings toggles and the extreme text sizes."
     aliases: [accessibility testing, test with VoiceOver, accessibility QA pass]
-    sources: [a11y-mindset pp.19-20, a11y-voiceover pp.36-42, a11y-voice-control pp.110-111, a11y-navigation p.189, a11y-inspector pp.365-372, a11y-inspector pp.376-377, a11y-shortcuts pp.378-383]
+    sources: [a11y-mindset pp.19-20, a11y-voiceover pp.36-42, a11y-voice-control pp.100-103, a11y-voice-control pp.110-111, a11y-navigation p.189, a11y-inspector pp.365-372, a11y-inspector pp.376-377, a11y-shortcuts pp.378-383]
     links: [accessibility-mindset, voiceover-gestures, screen-curtain, voice-control, accessibility-inspector, accessibility-inspector-audit, accessibility-inspector-settings, accessibility-shortcuts, dynamic-type-testing, accessibility-audit-checklist]
   - slug: accessibility-audit-checklist
     type: checklist
@@ -725,7 +726,7 @@ clusters:
     type: topic
     title: Sketching flows at low fidelity
     summary: "Sketch every screen of version one on paper, quickly, to find the app's flow. Compare navigation options, start at the first screen and add no features."
-    aliases: [wireframing, low-fidelity sketch, sketching flows, splash screen sketch, Rule of 3, annotated wireframes]
+    aliases: [wireframing, low-fidelity sketch, sketching flows, splash screen sketch, annotated wireframes]
     sources: [design-scattering pp.416-426]
     links: [version-one-scope, high-or-low-fidelity, navigation-structure, deferred-login, paywall-timing]
   - slug: high-or-low-fidelity
@@ -747,7 +748,7 @@ clusters:
     title: Start an app design from nothing
     summary: "The order the book works in: mission statement, audience, version-one scope, flow sketches, a fidelity decision, then a voice."
     aliases: [design an app from scratch, app design process, design kickoff]
-    sources: [design-your-app pp.398-416, design-scattering pp.416-428, design-fidelity pp.428-438, design-voice pp.447-450]
+    sources: [design-your-app pp.398-416, design-scattering pp.416-428, design-fidelity pp.428-438, design-voice pp.440-450]
     links: [app-mission-statement, target-audience, version-one-scope, flow-sketching, high-or-low-fidelity, app-voice, navigation-structure]
 
 - id: design-voice
@@ -838,7 +839,7 @@ clusters:
     title: Choosing the right bar
     summary: "Navigation goes in a navigation bar, tab bar or sidebar, actions on the current screen in a toolbar, filtering in a search bar. Keep each bar sparse and consistent."
     aliases: [bars, which bar, bar item count, bar crowding, toolbar versus tab bar]
-    sources: [design-bars pp.469-470, design-bars pp.485-486, design-bars p.488]
+    sources: [design-bars pp.469-470, design-bars p.475, design-bars p.477, design-bars pp.480-481, design-bars p.483, design-bars pp.485-486, design-bars p.488]
     links: [navigation-bars, tab-bars, sidebars, toolbars, search, status-bar, choose-navigation-and-bars]
   - slug: navigation-bars
     type: topic
@@ -853,7 +854,7 @@ clusters:
     title: Tab bars
     summary: "Each tab is one mode of the app, with an image and a title. Use tabs for peer categories, and do not add a toolbar unless it is an input accessory."
     aliases: [tab bar, tab bar items, bottom tabs, tab badge]
-    sources: [design-bars pp.475-477, design-navigation pp.454-455]
+    sources: [design-bars pp.475-477, design-bars p.488, design-navigation pp.454-455]
     links: [choosing-a-bar, navigation-structure, sf-symbols, custom-tab-bar-accessibility, bar-material-appearance]
   - slug: sidebars
     type: topic
@@ -869,7 +870,7 @@ clusters:
     summary: "A toolbar holds the high-impact actions for what is on screen, not navigation. Above the keyboard it can carry Done or next-step buttons."
     aliases: [".toolbar", toolbar, input accessory toolbar, keyboard toolbar, accessory input view]
     frameworks: [swiftui, uikit]
-    sources: [design-bars pp.480-481, design-bars pp.487-488]
+    sources: [design-bars pp.470-471, design-bars pp.480-481, design-bars pp.487-488]
     links: [choosing-a-bar, tab-bars, navigation-bars]
   - slug: status-bar
     type: topic
@@ -890,10 +891,9 @@ clusters:
   - slug: spring-loading
     type: topic
     title: Spring loading
-    summary: "Let a drag held over a bar item, button or cell activate it, so people can navigate while they carry something."
+    summary: "Let a drag held over a bar item, button or custom view activate it, so people can navigate while they carry something."
     aliases: [UISpringLoadedInteractionSupporting, UISpringLoadedInteraction, spring-loaded, hover to activate, drag hover tap]
     frameworks: [uikit]
-    platforms: [ipad]
     sources: [design-bars pp.486-487, tech-drag-and-drop pp.1134-1135]
     links: [drag-and-drop, navigation-bars, polish-for-ipad]
   - slug: choose-navigation-and-bars
@@ -915,12 +915,12 @@ clusters:
     summary: "Present modally only for a short, self-contained task that differs from the current context. You gain focus and lose context, and every modal needs an exit."
     aliases: [modal, modal view, when to present modally, focus versus context, exit control]
     domains: [design]
-    sources: [design-modality pp.492-495, design-modality pp.498-501]
+    sources: [design-modality pp.492-495, design-modality pp.498-501, design-modality p.505]
     links: [system-modals, modal-presentation-styles, sheets-and-detents, reducing-modality-on-ipad, accessible-modal-dismissal]
   - slug: system-modals
     type: topic
     title: System modals
-    summary: "Alerts, action sheets and the share sheet are the built-in modals for here-and-now tasks. Use them before building your own."
+    summary: "Alerts, action sheets and the share sheet are iOS's built-in modals for what must be handled now: urgent news, confirming a high-impact action, sharing."
     aliases: [alert, action sheet, activity view, system modal]
     domains: [design]
     sources: [design-modality pp.495-498]
@@ -931,7 +931,7 @@ clusters:
     summary: "Sheet styles, full screen and popover differ in how much they cover and how they are dismissed. A full-screen presentation has no built-in way out."
     aliases: [modalPresentationStyle, overFullScreen, formSheet, Form Sheets, Fullscreen, Popover, page sheet, cross dissolve, modal transition style]
     frameworks: [uikit]
-    sources: [design-modality pp.501-503, ux-transitions pp.756-758, ux-transitions p.772]
+    sources: [design-modality pp.501-503, ux-transitions pp.756-758, ux-transitions p.761, ux-transitions p.768, ux-transitions p.772]
     links: [modality, sheets-and-detents, custom-view-controller-transitions, reducing-modality-on-ipad]
   - slug: sheets-and-detents
     type: topic
@@ -957,7 +957,7 @@ clusters:
     aliases: [custom transition, view controller transition, matchedGeometryEffect, transitioning context]
     domains: [ux]
     frameworks: [swiftui, uikit]
-    sources: [ux-transitions pp.752-756, ux-transitions pp.758-760, ux-transitions pp.767-774]
+    sources: [ux-transitions pp.752-756, ux-transitions pp.758-761, ux-transitions pp.767-774]
     links: [uiviewcontrolleranimatedtransitioning, uipresentationcontroller, uiviewcontrollertransitioncoordinator, modal-presentation-styles, sheets-and-detents, micro-animations]
   - slug: uiviewcontrolleranimatedtransitioning
     type: api
@@ -966,7 +966,7 @@ clusters:
     aliases: [UIViewControllerTransitioningDelegate, transitioningDelegate, UIViewControllerAnimatedTransitioning, animateTransition, transitionDuration, completeTransition, UIPercentDrivenInteractiveTransition, interactionControllerForDismissal, UIViewControllerContextTransitioning, animator, interactive dismissal]
     domains: [ux]
     frameworks: [uikit]
-    sources: [ux-transitions pp.760-764, ux-transitions pp.768-769]
+    sources: [ux-transitions pp.759-764, ux-transitions pp.768-771]
     links: [custom-view-controller-transitions, uipresentationcontroller, uiviewcontrollertransitioncoordinator]
   - slug: uipresentationcontroller
     type: api
@@ -975,7 +975,7 @@ clusters:
     aliases: [UIPresentationController, frameOfPresentedViewInContainerView, presentationTransitionWillBegin, presentationTransitionDidEnd, dimming view, scrim]
     domains: [ux]
     frameworks: [uikit]
-    sources: [ux-transitions pp.764-767]
+    sources: [ux-transitions pp.764-768]
     links: [custom-view-controller-transitions, uiviewcontrolleranimatedtransitioning, uiviewcontrollertransitioncoordinator]
   - slug: uiviewcontrollertransitioncoordinator
     type: api
@@ -984,7 +984,7 @@ clusters:
     aliases: [transitionCoordinator, UIViewControllerTransitionCoordinator, "animate(alongsideTransition:completion:)", alongside animation]
     domains: [ux]
     frameworks: [uikit]
-    sources: [ux-transitions pp.767-768, ux-transitions p.770, design-navigation pp.465-466]
+    sources: [ux-transitions pp.767-771, design-navigation pp.465-466]
     links: [custom-view-controller-transitions, row-selection-on-pop, uipresentationcontroller]
   - slug: system-chrome-preferences
     type: api
@@ -993,7 +993,7 @@ clusters:
     aliases: [prefersStatusBarHidden, setNeedsStatusBarAppearanceUpdate, childForStatusBarStyle, childForStatusBarHidden, prefersHomeIndicatorAutoHidden, setNeedsUpdateOfHomeIndicatorAutoHidden, preferredStatusBarUpdateAnimation, modalPresentationCapturesStatusBarAppearance, persistentSystemOverlays, View controller-based status bar appearance, UIViewControllerBasedStatusBarAppearance, system chrome]
     domains: [ux]
     frameworks: [swiftui, uikit]
-    sources: [ux-controllers pp.987-994, ux-controllers pp.996-999, journal-plist-keys pp.1431-1432]
+    sources: [ux-controllers pp.987-999, journal-plist-keys pp.1431-1432]
     links: [status-bar, info-plist-keys, safe-area]
 
 - id: design-color
@@ -1014,7 +1014,7 @@ clusters:
     aliases: [labelColor, systemBackgroundColor, dynamicProvider, asset catalogs, color set, dynamic colors, system colors, named colors, custom colors for Dark Mode]
     domains: [design, technologies]
     frameworks: [swiftui, uikit]
-    sources: [design-color pp.530-532, tech-dark-mode pp.1106-1109]
+    sources: [design-color pp.530-532, tech-dark-mode p.1104, tech-dark-mode pp.1106-1109]
     links: [dark-mode, color-hierarchy, interface-style, cultural-color-meaning, accessibility-color-settings]
   - slug: dark-mode
     type: topic
@@ -1023,7 +1023,7 @@ clusters:
     aliases: [dark appearance, UIUserInterfaceLevel, elevation, dark mode images, elevated surfaces]
     domains: [design, technologies]
     frameworks: [swiftui, uikit]
-    sources: [design-color pp.532-534, tech-dark-mode pp.1102-1104, tech-dark-mode pp.1113-1115]
+    sources: [design-color pp.532-534, tech-dark-mode pp.1102-1104, tech-dark-mode p.1106, tech-dark-mode pp.1113-1115]
     links: [semantic-colors, interface-style, materials-and-vibrancy, app-themes, dark-mode-checklist, color-contrast]
   - slug: interface-style
     type: api
@@ -1054,7 +1054,7 @@ clusters:
   - slug: tint-and-accent-color
     type: topic
     title: Tint and accent color
-    summary: "The tint colors the system's interactive elements. Set it to the brand color and reuse it for the fill or text of primary buttons."
+    summary: "iOS applies the app's tint in several places, such as the back button. Make it the brand color and reuse it for the fill or text of primary buttons."
     aliases: [tint color, accent color, brand color, primary button color]
     sources: [design-color pp.536-537]
     links: [color-hierarchy, semantic-colors, sfsafariviewcontroller]
@@ -1064,7 +1064,7 @@ clusters:
     summary: "Check the contrast of every text and background pair, in both appearances, with the Color Contrast Calculator, and fix failures with system label colors."
     aliases: [contrast ratio, Color Contrast Calculator, Contrast Calculator, low contrast text]
     domains: [design, accessibility]
-    sources: [design-color pp.537-538, a11y-inspector pp.367-369, a11y-inspector pp.375-376]
+    sources: [design-color p.533, design-color pp.537-538, a11y-inspector pp.367-369, a11y-inspector pp.375-376, tech-dark-mode p.1109]
     links: [accessibility-inspector-audit, accessibility-color-settings, semantic-colors, dark-mode]
   - slug: dark-mode-checklist
     type: checklist
@@ -1092,6 +1092,7 @@ clusters:
     title: Safe areas
     summary: "Keep content and text inside the safe area so the notch, Dynamic Island and home indicator never cover it. The margins differ per device."
     aliases: [safe area layout guide, notch, Dynamic Island, home indicator, safe area margins]
+    frameworks: [swiftui, uikit]
     sources: [design-devices pp.572-575, ux-text pp.942-943]
     links: [status-bar, ipad-design, text-principles]
   - slug: ipad-design
@@ -1100,7 +1101,7 @@ clusters:
     summary: "iPad needs its own design, not an enlarged iPhone layout. Expect narrow windows from Slide Over and Split View, and ship iPad support early."
     aliases: [iPhone versus iPad, universal app, Slide Over, Split View, iPad multitasking, iPad support]
     platforms: [ipad]
-    sources: [design-devices pp.578-579, design-devices pp.581-583, design-your-app pp.414-415]
+    sources: [design-devices p.572, design-devices pp.578-583, design-your-app pp.414-415]
     links: [reducing-modality-on-ipad, sidebars, navigation-on-ipad, size-classes, multiple-windows, polish-for-ipad]
   - slug: size-classes
     type: topic
@@ -1130,14 +1131,14 @@ clusters:
   - slug: design-review-checklist
     type: checklist
     title: Design review checklist
-    summary: "Checks for a screen or a flow: the three iOS themes, the right bar for each job, justified modals, no gesture-only actions, restrained color, one voice."
+    summary: "Checks for a screen or a flow: the three iOS themes, tactful departures, the right bar for each job, justified modals, no gesture-only actions, restrained color and feedback."
     aliases: [design review, UI review, HIG compliance review]
-    sources: [design-home pp.585-597, design-bars pp.485-486, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-feedback pp.518-520]
+    sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-feedback pp.518-520]
     links: [ios-design-themes, choosing-a-bar, modality, gesture-design, color-hierarchy, feedback-and-reinforcement, design-robustness-checklist, copy-review-checklist]
   - slug: design-robustness-checklist
     type: checklist
     title: Stress-test a design against real data
-    summary: "Mockups assume ideal data. Check each screen with long and short text, the largest text size, right-to-left layout, Dark Mode, rotation and no data."
+    summary: "Mockups assume ideal data. Check each screen with long and short text, the largest text size, right-to-left layout, Dark Mode and rotation."
     aliases: [golden path check, happy path mockup, ideal data design]
     sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194]
     links: [high-or-low-fidelity, dynamic-type-layout, text-direction-and-length, dark-mode, empty-states, dynamic-type-checklist]
@@ -1148,7 +1149,7 @@ clusters:
     aliases: [iPadOS, iPad app, tablet]
     domains: [design, ux, technologies]
     platforms: [ipad]
-    sources: [design-devices pp.578-579, design-your-app pp.414-415]
+    sources: [design-devices pp.578-583, design-your-app pp.414-415]
     links: [ipad-design, navigation-on-ipad, sidebars, reducing-modality-on-ipad, size-classes, hardware-keyboard-support, pointer-support, multiple-windows, drag-and-drop, spring-loading, pencilkit, polish-for-ipad, ipad-readiness-checklist]
   - slug: polish-for-ipad
     type: playbook
@@ -1158,7 +1159,7 @@ clusters:
     domains: [design, ux, technologies]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
-    sources: [design-devices pp.578-585, design-navigation pp.461-464, ux-keyboards pp.877-880, ux-pointer pp.900-902, tech-scenes pp.1205-1210, tech-drag-and-drop pp.1115-1116]
+    sources: [design-devices pp.578-585, design-navigation pp.461-464, ux-keyboards pp.877-887, ux-pointer pp.900-908, tech-scenes pp.1205-1221, tech-drag-and-drop pp.1115-1123]
     links: [ipad-design, size-classes, navigation-on-ipad, sidebars, reducing-modality-on-ipad, hardware-keyboard-support, pointer-support, multiple-windows, drag-and-drop, ipad-readiness-checklist]
   - slug: ipad-readiness-checklist
     type: checklist
@@ -1168,7 +1169,7 @@ clusters:
     domains: [design, ux, technologies]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
-    sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-913, tech-scenes pp.1216-1222]
+    sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-913, tech-scenes pp.1205-1222]
     links: [size-classes, ipad-design, hardware-keyboard-support, keyboard-focus-navigation, pointer-support, multiple-windows, drag-and-drop, polish-for-ipad]
 
 # ============================================================ Book Three: User Experience
@@ -1188,7 +1189,7 @@ clusters:
     type: topic
     title: Onboarding
     summary: "Show just enough, keep it quick and let people skip it and find it again. Pick the style that fits: three features, demo content or a guided walkthrough."
-    aliases: [first-run experience, welcome screen, walkthrough, rule of three, What's New screen, skip onboarding, onboarding legal text]
+    aliases: [first-run experience, welcome screen, walkthrough, rule of three, Rule of 3, What's New screen, skip onboarding, onboarding legal text]
     sources: [ux-onboarding pp.612-620, ux-onboarding pp.624-625]
     links: [onboarding-state, deferred-login, paywall-timing, first-run-experience, design-robustness-checklist]
   - slug: onboarding-state
@@ -1250,7 +1251,7 @@ clusters:
     summary: "From icon tap to first value: a fast launch, onboarding that can be skipped, no forced login, no blocking downloads, and a paywall only after the app has shown its worth."
     aliases: [first launch flow, new user experience, FTUE, time to first value]
     frameworks: [swiftui, uikit]
-    sources: [ux-easy-flying pp.608-610, ux-launch-time pp.627-629, ux-onboarding pp.612-627, ux-purchases pp.693-700]
+    sources: [ux-easy-flying pp.608-610, ux-launch-time pp.627-637, ux-onboarding pp.612-627, ux-purchases pp.693-704]
     links: [launch-time, onboarding, onboarding-state, deferred-login, on-demand-resources, paywall-timing, state-restoration]
 
 - id: ux-business
@@ -1276,7 +1277,7 @@ clusters:
     title: Refunds, subscription status and trial timelines
     summary: "Keep purchase information inside the app: the system refund sheet, renewal date and tier, offer codes, and a three-step timeline of what a free trial will do."
     aliases: [Transaction.beginRefundRequest, subscriptionInfo, Transaction.RefundRequestStatus, StoreKit, refund request, free trial timeline, offer codes]
-    frameworks: [swiftui]
+    frameworks: []
     sources: [ux-purchases pp.701-704]
     links: [paywall-design, add-a-paywall]
   - slug: add-a-paywall
@@ -1368,7 +1369,7 @@ clusters:
   - slug: progress
     type: api
     title: Progress, ProgressView and UIProgressView
-    summary: "Model work with a Foundation Progress object and bind it to ProgressView in SwiftUI or to UIProgressView through observedProgress."
+    summary: "Model work with a Progress object and bind it to ProgressView in SwiftUI or to UIProgressView through observedProgress."
     aliases: [Progress, ProgressView, UIProgressView, observedProgress, completedUnitCount, totalUnitCount, "publisher(for:)"]
     frameworks: [swiftui, uikit]
     sources: [ux-loading-states pp.733-736]
@@ -1473,7 +1474,7 @@ clusters:
   - slug: context-menus
     type: topic
     title: Context menus
-    summary: "Put a few high-value actions in a context menu, never the only route to an action. Keep one submenu level, about three groups, and the same order everywhere."
+    summary: "Put a few high-value actions in a context menu, never the only route to an action. Offer it wherever the item appears, with one submenu level and about three groups."
     aliases: [".contextMenu", long press menu, Haptic Touch menu, right-click menu, menu contents, submenus, menu titles]
     frameworks: [swiftui, uikit]
     sources: [ux-context-menus pp.831-836, ux-context-menus pp.840-841, ux-context-menus pp.843-850]
@@ -1547,7 +1548,7 @@ clusters:
     aliases: [keyboard shortcuts, hardware keyboard, external keyboard, discoverability overlay, hold Command, hotkeys, keyboard navigation]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
-    sources: [ux-keyboards pp.877-880, ux-keyboards pp.890-893]
+    sources: [ux-keyboards pp.877-885, ux-keyboards pp.890-893]
     links: [uikeycommand, keyboardshortcut, keyboard-focus-navigation, pointer-support, polish-for-ipad]
   - slug: uikeycommand
     type: api
@@ -1583,7 +1584,7 @@ clusters:
     aliases: [hoverEffect, onHover, pointer, cursor, trackpad, mouse, pointer effects, highlight effect, lift effect, test the pointer in Simulator]
     frameworks: [swiftui, uikit]
     platforms: [ipad]
-    sources: [ux-pointer pp.897-904, ux-pointer pp.907-908, ux-pointer pp.911-913]
+    sources: [ux-pointer pp.897-904, ux-pointer pp.907-913]
     links: [uipointerinteraction, band-selection, hardware-keyboard-support, polish-for-ipad]
   - slug: uipointerinteraction
     type: api
@@ -1614,7 +1615,7 @@ clusters:
     summary: "Record a small user activity that says where the user is, and reopen there on the next launch. One activity type per scene is usually enough."
     aliases: [scene restoration, restore state, reopen where the user left off, testing state restoration]
     frameworks: [swiftui, uikit]
-    sources: [ux-state-restoration pp.736-738, ux-state-restoration pp.747-749, ux-launch-time p.637]
+    sources: [ux-state-restoration pp.736-745, ux-state-restoration pp.747-752, ux-launch-time p.637]
     links: [state-restoration-uikit, state-restoration-swiftui, nsuseractivity, handoff, launch-time, route-user-activities]
   - slug: state-restoration-uikit
     type: api
@@ -1622,7 +1623,7 @@ clusters:
     summary: "Register the activity type, set the scene's activity as the user navigates, return it from stateRestorationActivity(for:) and rebuild the screen in willConnectTo."
     aliases: ["stateRestorationActivity(for:)", stateRestorationActivity, "scene(_:restoreInteractionStateWith:)", extendStateRestoration, restoration extension]
     frameworks: [uikit]
-    sources: [ux-state-restoration pp.738-743, ux-state-restoration pp.749-750]
+    sources: [ux-state-restoration pp.737-743, ux-state-restoration pp.747-750]
     links: [state-restoration, nsuseractivity, scene-entry-points, multiple-windows-uikit]
   - slug: state-restoration-swiftui
     type: api
@@ -1639,7 +1640,7 @@ clusters:
     aliases: [NSUserActivity, NSUserActivityTypes, userActivity, addUserInfoEntries, becomeCurrent, user activity, activity type, userInfo payload, payload versioning]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
-    sources: [ux-state-restoration pp.737-740, ux-handoff pp.916-918, ux-handoff pp.922-923, tech-spotlight pp.1329-1331, tech-scenes pp.1213-1214]
+    sources: [ux-state-restoration pp.737-740, ux-state-restoration p.748, ux-handoff pp.916-918, ux-handoff pp.922-923, tech-spotlight pp.1329-1331, tech-scenes pp.1213-1214]
     links: [state-restoration, handoff, spotlight, scene-entry-points, multiple-windows-uikit, app-clips, route-user-activities]
   - slug: handoff
     type: topic
@@ -1663,11 +1664,11 @@ clusters:
   - slug: route-user-activities
     type: playbook
     title: Route every entry point through one function
-    summary: "State restoration, Handoff, Spotlight, URLs and quick actions all end at the same screens. Validate the input once and navigate from one routing function."
+    summary: "State restoration, Handoff, Spotlight, URLs and quick actions all end at the same screens. Validate each input, then navigate through shared routing code at scene connect and continue time."
     aliases: [app router, entry point routing, central navigation router]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
-    sources: [ux-state-restoration pp.741-743, ux-handoff pp.919-922, tech-spotlight pp.1328-1329, tech-url-schemes pp.1412-1415, tech-quick-actions pp.1346-1350]
+    sources: [ux-state-restoration pp.741-745, ux-state-restoration pp.747-748, ux-handoff pp.919-923, tech-spotlight pp.1328-1329, tech-url-schemes pp.1412-1416, tech-quick-actions pp.1346-1352]
     links: [scene-entry-points, nsuseractivity, state-restoration, handoff, url-scheme-handling, uiapplicationshortcutitem, spotlight, deep-linking]
 
 - id: ux-i18n
@@ -1709,7 +1710,7 @@ clusters:
   - slug: cultural-color-meaning
     type: topic
     title: Color meaning across cultures
-    summary: "A color does not mean the same thing everywhere. Check each use of color per territory and choose success and warning colors by locale where they differ."
+    summary: "A color does not mean the same thing everywhere. Check each meaningful color per territory, pair color with an icon, and pick a color such as success by locale where meanings differ."
     aliases: [color meaning by region, locale-dependent color, success color, regional color]
     frameworks: [uikit]
     sources: [ux-localization p.778, ux-localization pp.789-790, design-color pp.537-538]
@@ -1717,7 +1718,7 @@ clusters:
   - slug: localize-an-app
     type: playbook
     title: Localize an app
-    summary: "Order of work: make layout direction and text length safe, format dates, numbers and units by locale, review color and copy, test per territory, start with one area."
+    summary: "Start with one area and set up territory testing, then localize strings, fix text direction and length, format units, dates and numbers, check colors and copy per territory, ship deliberately."
     aliases: [translate the app, add a new language, localization workflow]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791, design-copy pp.547-551]
@@ -1725,7 +1726,7 @@ clusters:
   - slug: localization-checklist
     type: checklist
     title: Localization checklist
-    summary: "Checks before shipping a language: natural alignment, no truncation, mirrored symbols, locale-aware units and dates, no slang, colors reviewed, pseudo-languages run."
+    summary: "Checks before shipping a language: strings localized, natural alignment, text that grows, readable width, locale-aware units, colors and copy checked per territory, launch-argument tests run."
     aliases: [localization review, l10n QA, translation review]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791]
@@ -1815,7 +1816,7 @@ clusters:
     aliases: [UTType, Uniform Type Identifiers, UTI, custom file type, Exported Type Identifiers, Document Types, content type]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
-    sources: [ux-data-io p.970, tech-airdrop pp.1046-1048, tech-spotlight pp.1333-1334]
+    sources: [ux-data-io pp.970-975, tech-airdrop pp.1046-1049, tech-spotlight pp.1333-1334]
     links: [transferable, airdrop, nsitemprovider, cssearchableindex]
   - slug: share-sheet
     type: topic
@@ -1824,7 +1825,7 @@ clusters:
     aliases: [UIActivityViewController, ShareLink, SharePreview, excludedActivityTypes, UIPasteBoard, "square.and.arrow.up", activity view controller, share button, custom share sheet]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
-    sources: [ux-data-io pp.982-986, tech-airdrop pp.1042-1045, design-modality pp.496-497]
+    sources: [ux-data-io pp.982-986, tech-airdrop pp.1042-1045, tech-airdrop p.1049, design-modality pp.496-497]
     links: [transferable, airdrop, share-and-action-extensions, system-modals, uiviewcontrollerrepresentable, share-content]
 
 # ============================================================ Book Four: iOS Technologies and Frameworks
@@ -1878,7 +1879,7 @@ clusters:
     summary: "A share extension sends data to your app or service, an action extension transforms it in place. Both run in a tight, separate process, and an app gets one share extension."
     aliases: [share extension, action extension, ShareViewController, ActionViewController, SLComposeServiceViewController, NSExtensionPrincipalClass, UIHostingController, extension memory limit, SwiftUI in extensions]
     frameworks: [swiftui, uikit]
-    sources: [tech-extensions pp.1308-1312, tech-extensions pp.1317-1320, tech-extensions pp.1321-1325]
+    sources: [tech-extensions pp.1308-1312, tech-extensions pp.1316-1320, tech-extensions pp.1321-1325]
     links: [nsextensioncontext, app-groups, share-sheet, image-downsampling, share-content]
   - slug: nsextensioncontext
     type: api
@@ -1891,7 +1892,7 @@ clusters:
   - slug: app-groups
     type: api
     title: App Groups
-    summary: "Enable the same app group on the app and its extensions or widgets so they can share user defaults and files."
+    summary: "Enable the same app group on the app and its extensions or widgets so they can share user defaults and other stores."
     aliases: [App Groups, shared UserDefaults, app group container, shared defaults]
     frameworks: [swiftui, uikit]
     sources: [tech-extensions pp.1320-1321, tech-widgetkit pp.1393-1396]
@@ -1903,7 +1904,7 @@ clusters:
     aliases: [add sharing, share from the app, sharing strategy]
     domains: [technologies, ux]
     frameworks: [swiftui, uikit]
-    sources: [ux-data-io pp.968-987, tech-airdrop pp.1042-1053, tech-extensions pp.1308-1312, tech-airprint pp.1031-1034, tech-drag-and-drop pp.1115-1117]
+    sources: [ux-data-io pp.968-987, tech-airdrop pp.1042-1053, tech-extensions pp.1308-1324, tech-airprint pp.1031-1034, tech-drag-and-drop pp.1115-1117]
     links: [data-import-and-export, transferable, uttype, share-sheet, airdrop, drag-and-drop, airprint, share-and-action-extensions]
 
 - id: tech-drag-drop
@@ -1916,7 +1917,7 @@ clusters:
     summary: "Support move, copy and reorder. Show clearly where a drop will land, allow several items in one drag, and offer undo after a drop."
     aliases: [drag source, drop target, drop zone, flocking, multi-item drag, move copy reorder]
     frameworks: [swiftui, uikit]
-    sources: [tech-drag-and-drop pp.1115-1118, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1135-1137, tech-scenes pp.1220-1221]
+    sources: [tech-drag-and-drop pp.1115-1118, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1135-1137, tech-drag-and-drop pp.1139-1140, tech-scenes pp.1220-1221]
     links: [uidraginteraction, drag-and-drop-swiftui, table-view-drag-and-drop, nsitemprovider, transferable, spring-loading, accessible-drag-and-drop, undo-and-redo]
   - slug: uidraginteraction
     type: api
@@ -1948,7 +1949,7 @@ clusters:
     summary: "An item provider promises data in one or more type identifiers and delivers it only when asked. Drag and drop, extensions and pickers all hand you one."
     aliases: [NSItemProvider, NSItemProviderWriting, item provider, drag promise]
     frameworks: [swiftui, uikit]
-    sources: [tech-drag-and-drop pp.1117-1118, tech-extensions pp.1315-1316, tech-live-photos pp.1153-1156]
+    sources: [tech-drag-and-drop pp.1117-1119, tech-extensions pp.1315-1316, tech-live-photos pp.1153-1156]
     links: [uidraginteraction, nsextensioncontext, phlivephotoview, uttype, transferable]
   - slug: uiviewcontrollerrepresentable
     type: api
@@ -1970,7 +1971,7 @@ clusters:
     summary: "CloudKit is the default choice for syncing across a user's Apple devices. A sync layer caches locally, checks the account, sets up zones and subscriptions, then pushes and fetches."
     aliases: [iCloud sync, CKContainer, sync layer, CloudKit dashboard, development versus production schema, userRecordID, quality of service, Core Data and CloudKit]
     frameworks: [swiftui, uikit]
-    sources: [tech-cloudkit pp.1055-1060, tech-cloudkit pp.1066-1068, tech-cloudkit pp.1072-1073, tech-cloudkit pp.1075-1078]
+    sources: [tech-cloudkit pp.1055-1060, tech-cloudkit pp.1066-1068, tech-cloudkit pp.1072-1073, tech-cloudkit pp.1075-1078, tech-cksyncengine p.1078]
     links: [cloudkit-data-model, cloudkit-subscriptions, cloudkit-sharing, cloudkit-account-status, cksyncengine-rules, sync-data-with-cloudkit, data-import-and-export]
   - slug: cloudkit-data-model
     type: api
@@ -2000,21 +2001,21 @@ clusters:
     title: iCloud account status and changes
     summary: "Check the account status at startup before any sync, handle the case of no iCloud account, and observe account changes."
     aliases: [CKAccountStatus, CKAccountChanged, iCloud account change, signed out of iCloud, no iCloud account]
-    sources: [tech-cloudkit p.1059, tech-cloudkit pp.1074-1075, tech-cksyncengine pp.1099-1100]
+    sources: [tech-cloudkit p.1059, tech-cloudkit pp.1074-1075, tech-cksyncengine p.1086, tech-cksyncengine p.1096, tech-cksyncengine pp.1099-1100]
     links: [cloudkit, cksyncengine, cksyncengine-rules]
   - slug: cksyncengine-rules
     type: topic
     title: Syncing with CKSyncEngine
     summary: "CKSyncEngine schedules sync for you. You still create the zone, save every state token, delete explicitly, match record IDs to model ids and encrypt personal fields."
     aliases: [encryptedValues, recordName, fetchChanges, sendChanges, encodeSystemFields, delta sync, sync timing, source of truth, unsupported zones]
-    sources: [tech-cksyncengine pp.1078-1080, tech-cksyncengine pp.1097-1102]
+    sources: [tech-cksyncengine pp.1078-1080, tech-cksyncengine pp.1085-1086, tech-cksyncengine pp.1097-1102]
     links: [cksyncengine, cksyncengine-sync-layer, cloudkit, cloudkit-account-status, cloudkit-sync-checklist]
   - slug: cksyncengine
     type: api
     title: CKSyncEngine
     summary: "Build the engine early from a configuration, queue local changes as pending record zone changes, supply record batches on request and handle its events."
     aliases: [CKSyncEngine, CKSyncEngine.Configuration, CKSyncEngineDelegate, stateSerialization, pendingRecordZoneChanges, pendingDatabaseChanges, nextRecordZoneChangeBatch, CKSyncEngine.RecordZoneChangeBatch, handleEvent, CKSyncEngine.Event, sync engine]
-    sources: [tech-cksyncengine pp.1080-1087]
+    sources: [tech-cksyncengine pp.1080-1087, tech-cksyncengine pp.1093-1094, tech-cksyncengine p.1098]
     links: [cksyncengine-rules, cksyncengine-sync-layer, cloudkit-data-model, cloudkit-account-status]
   - slug: cksyncengine-sync-layer
     type: api
@@ -2029,14 +2030,14 @@ clusters:
     title: Sync data with CloudKit
     summary: "The steps for a sync layer, with CKSyncEngine or by hand: container and zone, a model mapped to records, sending and fetching changes, account handling."
     aliases: [add iCloud sync, sync across devices, implement CloudKit sync]
-    sources: [tech-cloudkit pp.1055-1068, tech-cksyncengine pp.1078-1102]
+    sources: [tech-cloudkit pp.1055-1078, tech-cksyncengine pp.1078-1102]
     links: [cloudkit, cksyncengine-rules, cksyncengine, cksyncengine-sync-layer, cloudkit-data-model, cloudkit-account-status, cloudkit-sharing, cloudkit-sync-checklist]
   - slug: cloudkit-sync-checklist
     type: checklist
     title: CloudKit sync checklist
     summary: "Checks for a sync layer: schema deployed to production, account states handled, tokens saved, zones created, deletions explicit, a local export available."
     aliases: [CloudKit review, iCloud sync review, CloudKit production readiness]
-    sources: [tech-cloudkit pp.1072-1078, tech-cksyncengine pp.1097-1102]
+    sources: [tech-cloudkit pp.1059-1078, tech-cksyncengine pp.1097-1102]
     links: [cloudkit, cksyncengine-rules, cloudkit-account-status, sync-data-with-cloudkit, data-import-and-export]
 
 - id: tech-entry-points
@@ -2073,7 +2074,7 @@ clusters:
     summary: "Parse the URL with URLComponents in the scene delegate or in an onOpenURL handler, validate it, then navigate. Markdown links in Text can use the same scheme."
     aliases: [UIOpenURLContext, openURL, URLComponents, AttributedString, Markdown deep link, parse a deep link]
     frameworks: [swiftui, uikit]
-    sources: [tech-url-schemes pp.1411-1417]
+    sources: [tech-url-schemes p.1408, tech-url-schemes pp.1411-1418]
     links: [custom-url-schemes, scene-entry-points, route-user-activities, simctl]
   - slug: universal-links
     type: topic
@@ -2102,7 +2103,7 @@ clusters:
   - slug: deep-linking
     type: playbook
     title: Choose and build a deep-link strategy
-    summary: "Decide between Universal Links and a custom scheme, put one validating router behind both, and test the links with simctl."
+    summary: "Use a custom scheme for deep links only and Universal Links when the link must also work on the web. Validate every URL before you navigate, and test with simctl."
     aliases: [Universal Links versus URL scheme, open the app from a link, link into a screen]
     domains: [technologies, ux]
     frameworks: [swiftui, uikit]
@@ -2128,7 +2129,7 @@ clusters:
     summary: "An intent is a struct with a title, parameters and perform(). The return type decides whether it yields a value, speaks a dialog or does both."
     aliases: [AppIntent, perform, "@Parameter", IntentResult, ReturnsValue, ProvidesDialog, needsValueError, AppDependencyManager, "@Dependency", parameter resolution]
     frameworks: [swiftui]
-    sources: [tech-siri-shortcuts pp.1293-1295, tech-siri-shortcuts pp.1298-1301, tech-siri-shortcuts p.1306]
+    sources: [tech-siri-shortcuts pp.1293-1295, tech-siri-shortcuts pp.1298-1301, tech-siri-shortcuts p.1304, tech-siri-shortcuts p.1306]
     links: [app-shortcuts, appshortcutsprovider, interactive-widgets]
   - slug: appshortcutsprovider
     type: api
@@ -2173,7 +2174,7 @@ clusters:
     summary: "A widget shows glanceable, timely content from a timeline the system refreshes on a budget. Start with one small widget and handle the signed-out and empty states."
     aliases: [WidgetKit, Home Screen widget, Lock Screen widget, StandBy, widget families, widgetFamily, supportedFamilies, widget update budget, reload budget, widget gallery]
     frameworks: [swiftui]
-    sources: [tech-widgetkit pp.1378-1382, tech-widgetkit pp.1385-1387, tech-widgetkit pp.1396-1398, tech-widgetkit pp.1400-1402, ux-loading-states p.731]
+    sources: [tech-widgetkit pp.1378-1387, tech-widgetkit p.1391, tech-widgetkit pp.1396-1398, tech-widgetkit pp.1400-1402, ux-loading-states p.731]
     links: [timelineprovider, interactive-widgets, smart-stack-relevance, add-a-widget, widget-checklist, app-shortcuts]
   - slug: timelineprovider
     type: api
@@ -2181,7 +2182,7 @@ clusters:
     summary: "A widget is a configuration, a SwiftUI view, an entry model and a provider that returns dated entries with a reload policy. Reload only the kind that changed."
     aliases: [TimelineProvider, TimelineEntry, Timeline, getTimeline, Widget, StaticConfiguration, containerBackground, WidgetCenter, reloadTimelines, reloadAllTimelines, getCurrentConfigurations, reload policy, Objective-C shim]
     frameworks: [swiftui]
-    sources: [tech-widgetkit pp.1382-1384, tech-widgetkit pp.1387-1392, tech-widgetkit pp.1398-1400]
+    sources: [tech-widgetkit pp.1382-1384, tech-widgetkit pp.1387-1392, tech-widgetkit p.1396, tech-widgetkit pp.1398-1400]
     links: [widgets, interactive-widgets, app-groups, smart-stack-relevance]
   - slug: interactive-widgets
     type: api
@@ -2189,7 +2190,7 @@ clusters:
     summary: "A Button or Toggle in a widget runs an App Intent, which changes shared state in an app group, and the widget then reloads its timeline."
     aliases: ["Button(intent:)", interactive widget, widget button, widget toggle, intent in a widget]
     frameworks: [swiftui]
-    sources: [tech-widgetkit pp.1384-1385, tech-widgetkit pp.1393-1396, tech-siri-shortcuts pp.1303-1305]
+    sources: [tech-widgetkit pp.1382-1385, tech-widgetkit pp.1393-1396, tech-widgetkit p.1406, tech-siri-shortcuts pp.1303-1305]
     links: [widgets, appintent, app-groups, timelineprovider]
   - slug: smart-stack-relevance
     type: api
@@ -2394,7 +2395,7 @@ clusters:
     summary: "PencilKit gives you the canvas and the tool picker. You still handle left-handed layouts, Dark Mode, obscured content and what to do with the strokes."
     aliases: [Apple Pencil, drawing canvas, PKCanvasViewDelegate, overrideUserInterfaceStyle, interpolatedPoints, left-handed layout, stroke data]
     frameworks: [swiftui, uikit]
-    sources: [tech-pencilkit pp.1239-1243, tech-pencilkit pp.1249-1252, tech-pencilkit p.1254, tech-pencilkit pp.1255-1257]
+    sources: [tech-pencilkit pp.1239-1243, tech-pencilkit pp.1248-1253, tech-pencilkit p.1254, tech-pencilkit pp.1255-1257]
     links: [pkcanvasview, apple-pencil-interactions, dark-mode, ipad]
   - slug: pkcanvasview
     type: api
@@ -2420,9 +2421,9 @@ clusters:
   - slug: machine-learning-frameworks
     type: topic
     title: Apple's machine learning frameworks
-    summary: "There is no single ML import. Core ML runs models, Create ML trains them, and Vision, Natural Language, Speech and Sound Analysis cover the common tasks on the device."
+    summary: "There is no single ML import. Core ML runs models, Create ML trains them, and Vision, Natural Language, Speech and Sound Analysis cover common tasks, mostly on the device."
     aliases: [Core ML, Create ML, Vision, Natural Language, Speech, Sound Analysis, on-device ML, ML]
-    sources: [tech-machine-learning pp.1163-1172]
+    sources: [tech-machine-learning pp.1163-1172, tech-machine-learning p.1176, tech-machine-learning p.1179, tech-machine-learning p.1188]
     links: [vnimagerequesthandler, nllanguagerecognizer, sfspeechrecognizer, snclassifysoundrequest, visionkit, privacy-principles]
   - slug: vnimagerequesthandler
     type: api
@@ -2463,7 +2464,7 @@ clusters:
     summary: "VisionKit wraps ready-made camera and image interfaces around common Vision tasks. Reach for it before Vision when you need scanning, Live Text or document capture."
     aliases: [NSCameraUsageDescription, scanner controls, VisionKit versus Vision, camera permission]
     frameworks: [uikit]
-    sources: [tech-visionkit pp.1356-1359, tech-visionkit pp.1376-1378]
+    sources: [tech-visionkit pp.1356-1359, tech-visionkit pp.1362-1363, tech-visionkit p.1370, tech-visionkit pp.1376-1378]
     links: [datascannerviewcontroller, imageanalysisinteraction, vndocumentcameraviewcontroller, machine-learning-frameworks]
   - slug: datascannerviewcontroller
     type: api
@@ -2471,7 +2472,7 @@ clusters:
     summary: "Scans text and barcodes in the live camera feed. Check support and availability, pick data types and quality, and stop scanning before you dismiss."
     aliases: [DataScannerViewController, RecognizedDataType, VNBarcodeSymbology, qualityLevel, recognizesMultipleItems, isHighFrameRateTrackingEnabled, stopScanning, DataScannerViewControllerDelegate, barcode scanner, QR scanner]
     frameworks: [uikit]
-    sources: [tech-visionkit pp.1358-1366]
+    sources: [tech-visionkit pp.1358-1366, tech-visionkit pp.1376-1377]
     links: [visionkit, imageanalysisinteraction]
   - slug: imageanalysisinteraction
     type: api
@@ -2516,7 +2517,7 @@ clusters:
     title: Environment variables
     summary: "Name and value pairs in a scheme, read through ProcessInfo. Use Apple's diagnostic variables and your own flags to force paid features or demo data."
     aliases: [NSZombieEnabled, LIBDISPATCH_COOPERATIVE_POOL_STRICT, CI_PRINT_TREE, EnvironmentConfig, env vars, developer feature flags, ForcePro]
-    sources: [journal-environment pp.1427-1430, ux-launch-time pp.639-641]
+    sources: [journal-environment pp.1422-1430, ux-launch-time pp.639-641]
     links: [launch-arguments, xcode-schemes, processinfo, app-clip-testing-and-size, measuring-launch-time]
   - slug: info-plist-keys
     type: api

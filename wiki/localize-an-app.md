@@ -1,0 +1,58 @@
+---
+type: playbook
+title: Localize an app
+summary: "Start with one area and set up territory testing, then localize strings, fix text direction and length, format units, dates and numbers, check colors and copy per territory, ship deliberately."
+aliases: [translate the app, add a new language, localization workflow]
+domains: [ux]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [ux-localization pp.774-791, design-copy pp.547-551]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Localize an app
+
+When this playbook is done, the app reads right in another territory: its strings are translated, text runs in the language's direction and has room to grow, units and numbers follow the locale, and its colors and copy mean what you intended there. The book treats translation as the highest-impact part of internationalization, but not the whole of it [@ux-localization p.776]. Use it when you add a language or a territory, or before an app goes global.
+
+## Before you start
+
+- If the project is mature → localize piecemeal: pick one self-contained experience, or one spot in the code, and do steps 2 to 9 there first. Once that architecture works, scale it to the rest of the app in step 10. [@ux-localization p.790]
+- If the app is new → plan for other territories from the start, as with accessibility; the book says the process then stays fairly smooth. [@ux-localization p.791]
+- If the UI is SwiftUI → step 3 has no alignment to set, and step 1 can preview both reading directions. If it is UIKit → step 3 sets the alignment on each label, and the book prints no preview route for both directions. [@ux-localization pp.779-780; @ux-localization pp.787-788]
+- The book's reasons, territory by territory, are on [Internationalization](internationalization.md).
+
+## Steps
+
+1. **Set up testing for other territories first.** Test early and often, all through the work. [@ux-localization p.779] SwiftUI previews take a layout direction from the environment, so preview each view in both. [@ux-localization pp.779-780] In either framework, add `-AppleLocale` or `-AppleLanguages` to the scheme's launch arguments, and give a region you test often its own scheme with Application Region set. [@ux-localization pp.780-783] See [Testing other languages and regions](testing-localization.md) and [Launch arguments](launch-arguments.md).
+2. **Localize the strings.** It is the biggest single step toward users in other territories. [@ux-localization p.777] Run with `-NSShowNonLocalizedStrings` to find the strings you missed; see [Launch arguments](launch-arguments.md). [@ux-localization p.782] **Not in the book:** how to localize them; the chapter shows no strings file and no localization API. See [Internationalization](internationalization.md). [@ux-localization p.777]
+3. **Make text follow the reading direction.** UIKit sets `textAlignment = .natural`, never `.left`; SwiftUI text follows the language direction on its own. [@ux-localization p.777; @ux-localization pp.787-788] If a SwiftUI view picks a directional glyph itself → read `layoutDirection` from the environment and choose the symbol from it. [@ux-localization pp.779-780] Place icons next to text with the system's alignment APIs and SF Symbols, which handle most script differences but not what an icon means. [@ux-localization pp.778-779] Check with `-NSForceRightToLeftWritingDirection`. [@ux-localization p.782] **Not in the book:** a UIKit way to read the layout direction or flip a glyph; see [Text direction and length across languages](text-direction-and-length.md). [@ux-localization pp.779-780]
+4. **Let text grow, and keep lines readable.** Give text room to grow so it doesn't truncate: "Tap here to complete your purchase" could lose its last word in Indonesian, and the largest accessibility text size can make a label's point size four times larger. Use scroll views, Auto Layout and the trait collection, or `ViewThatFits` and an `HStack` that becomes a `VStack` in SwiftUI. [@ux-localization p.788] Cap the line width with `readableContentGuide` in UIKit; in SwiftUI, the book suggests about 70% of the container's width. [@ux-localization pp.788-789] Check with `-NSDoubleLocalizedString`. [@ux-localization p.782] **Not in the book:** SwiftUI code for the 70% width; see [Text direction and length across languages](text-direction-and-length.md). [@ux-localization p.789]
+5. **Format units with `Measurement`.** Don't put a number in front of a fixed unit name ("miles remain."); the book marks that wrong everywhere but the US. [@ux-localization p.775] Keep the value as a `Measurement` and format it with `MeasurementFormatter`, which uses the device's locale unless you set `locale` to force one. [@ux-localization pp.784-785] For the number alone in another unit, use `converted(to:)`. [@ux-localization p.786] **Not in the book:** any unit but length; every sample uses `UnitLength`. See [Measurement and MeasurementFormatter](measurement.md). [@ux-localization p.785]
+6. **Format dates, numbers and counts for their context.** Pick the date format by context: "Today" or "Tomorrow" where people select a date, the time for an event, the weekday over a long span. [@design-copy pp.547-548] Start numbers and money from the styles iOS has built in; the currency style is localized. Decide how to round and how much detail money needs, since $1.2 and $1.2k are far apart. [@design-copy pp.548-549] Make the wording agree with the count. [@design-copy pp.549-550] **Not in the book:** the API behind each style, how to handle time zones, and plural forms in languages other than English; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy pp.548-550]
+7. **Check every color that carries a meaning.** Work out why you use it (green for success, red for deletion) and check that it means the same in each territory you support. [@ux-localization p.778] If a meaning needs another color somewhere → name the meaning in code and pick the color by locale; the book's UIKit sample returns red for `zh_CN` and green elsewhere. [@ux-localization pp.789-790] The cited pages show no SwiftUI code for this. **Not in the book:** a list of color meanings by territory; see [Color meaning across cultures](cultural-color-meaning.md). [@ux-localization p.778]
+8. **Review the copy for each territory.** Slang can stay if it is tactful, but a clever slogan can turn into nonsense when it isn't localized. Spell words the territory's way ("colour" or "color"). [@ux-localization p.778] See [Internationalization](internationalization.md).
+9. **Have phrases in another language spoken in that language.** Optional: give the attributed string the `.accessibilitySpeechLanguage` key, so Siri reads a French phrase in French whatever the device's localization. [@ux-localization p.787] See [Speech attributes for attributed strings](accessibility-speech-attributes.md).
+10. **Scale it, then ship deliberately.** Once the approach works in one area, carry it to the rest of the app. [@ux-localization p.790] Release in a territory because you did the work, not because the App Store lets you. [@ux-localization p.791] See [Internationalization](internationalization.md).
+
+## Done when
+
+- Run with `-NSShowNonLocalizedStrings`: no string stands out as unlocalized. [@ux-localization p.782]
+- Run with `-NSDoubleLocalizedString`: no title, label or button is cut off. [@ux-localization p.782]
+- In a right-to-left language, text aligns to the right and directional glyphs point the other way. [@ux-localization pp.779-780; @ux-localization p.788]
+- With the region set to a metric territory, distances show in kilometers. [@ux-localization pp.784-785]
+- The [Localization checklist](localization-checklist.md) passes for each language you ship.
+
+## Related
+
+- [Internationalization](internationalization.md): what changes from one territory to the next, and why
+- [Testing other languages and regions](testing-localization.md): previews in both directions, launch arguments and a scheme per region
+- [Launch arguments](launch-arguments.md): every localization argument and what it shows
+- [Text direction and length across languages](text-direction-and-length.md): natural alignment, text that grows, a readable width
+- [Measurement and MeasurementFormatter](measurement.md): units, conversion and unit names by locale
+- [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md): dates by context, number styles and plurals
+- [Color meaning across cultures](cultural-color-meaning.md): a color chosen by locale
+- [Speech attributes for attributed strings](accessibility-speech-attributes.md): speaking a phrase in its own language
+- [Localization checklist](localization-checklist.md): the review before you ship a language
+- [Copy review checklist](copy-review-checklist.md): the review of the strings themselves

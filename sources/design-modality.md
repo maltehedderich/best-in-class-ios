@@ -47,5 +47,11 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Half-height sheets and detents](../wiki/sheets-and-detents.md) · topic · pp.503-505
+- [Modal presentation styles](../wiki/modal-presentation-styles.md) · topic · pp.501-503
+- [Modality](../wiki/modality.md) · topic · pp.492-495, pp.498-501, p.505
+- [Reducing modality on iPad](../wiki/reducing-modality-on-ipad.md) · topic · pp.501-502
+- [System modals](../wiki/system-modals.md) · topic · pp.495-498
+- [The share sheet](../wiki/share-sheet.md) · topic · pp.496-497
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.498-501
 <!-- /generated:derived -->

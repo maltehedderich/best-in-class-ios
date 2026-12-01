@@ -40,5 +40,5 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [What the book covers and what it leaves out](../wiki/book-scope.md) · topic · pp.8-14
 <!-- /generated:derived -->

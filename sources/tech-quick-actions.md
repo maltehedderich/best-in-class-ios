@@ -47,5 +47,10 @@ Home Screen Quick Actions are the shortcuts that appear when a user touches and 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Home Screen quick actions](../wiki/quick-actions.md) · topic · pp.1338-1346, pp.1352-1356
+- [UIApplicationShortcutItem](../wiki/uiapplicationshortcutitem.md) · api · pp.1343-1352
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1348-1352
+- [Route every entry point through one function](../wiki/route-user-activities.md) · playbook · pp.1346-1352
+- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.1338-1340
+- [Xcode schemes](../wiki/xcode-schemes.md) · tool · pp.1354-1355
 <!-- /generated:derived -->

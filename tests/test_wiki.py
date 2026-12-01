@@ -507,6 +507,13 @@ def test_uncited_items_warn(root):
     assert not hits(run(root), "warning", "without a citation")
 
 
+def test_uncited_items_under_how_to_test_and_examples_warn(root):
+    edit(root, "voiceover", "## Related", "## How to test\n\n- Turn the screen off and use the app.\n\n## Related")
+    assert hits(run(root), "warning", "1 item(s) without a citation", "wiki/voiceover.md")
+    edit(root, "voiceover", "- Turn the screen off and use the app.", "- Turn the screen off and use the app. [@a11y-one p.17]")
+    assert not hits(run(root), "warning", "without a citation")
+
+
 def test_uncited_table_row_warns(root):
     edit(root, "uiaccessibilityaction", " [@a11y-two p.36] |\n\n## Example", " nothing |\n\n## Example")
     assert hits(run(root), "warning", "without a citation", "wiki/uiaccessibilityaction.md")

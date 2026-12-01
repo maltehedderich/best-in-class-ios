@@ -47,5 +47,9 @@ The iPadOS pointer is a fingertip-sized circle that morphs into the elements it 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Pointer support](../wiki/pointer-support.md) · topic · pp.897-904, pp.907-913
+- [Band selection](../wiki/band-selection.md) · api · pp.908-909
+- [UIPointerInteraction](../wiki/uipointerinteraction.md) · api · pp.904-907, pp.909-911
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.900-908
+- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) · checklist · pp.897-913
 <!-- /generated:derived -->

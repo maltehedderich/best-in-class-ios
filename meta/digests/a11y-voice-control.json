@@ -44,7 +44,7 @@
   {"shows": "Input labels built from localized strings via NSLocalizedString (UIKit) or LocalizedStringKey wrapped in Text (SwiftUI).", "framework": "both", "pages": [110]}
 ],
 "references": [
-  {"to": "a11y-basics", "why": "The Big Three properties (label, value, traits) that Voice Control relies on.", "pages": [104]},
+  {"to": "a11y-basics", "why": "The Big Three properties (labels, hints, values) that Voice Control relies on.", "pages": [104]},
   {"to": "a11y-switch-control", "why": "Error tolerance and confirmation prompts; Switch Control parity with Voice Control.", "pages": [101, 111]}
 ],
 "synonyms": [

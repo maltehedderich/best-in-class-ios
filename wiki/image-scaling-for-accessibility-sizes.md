@@ -1,0 +1,92 @@
+---
+type: topic
+title: Scaling images at accessibility sizes
+summary: "Let glyphs that guide navigation or explain an action grow with accessibility text sizes: turn on image adjusting, ship vector artwork and avoid fixed size constraints."
+aliases: [UIAccessibilityContentSizeCategoryImageAdjusting, adjustsImageSizeForAccessibilityContentSizeCategory, largeContentSizeImage, Preserve Vector Data, setBackgroundImage, greaterThanOrEqualToConstant, icon scaling, large content viewer]
+domains: [accessibility]
+frameworks: [uikit]
+platforms: [iphone, ipad]
+sources: [a11y-images pp.152-162, a11y-dynamic-type p.203]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Scaling images at accessibility sizes
+
+Text is not the only thing that should grow with the user's size setting: glyphs that show direction or what a control does should grow for people with visual impairments too [@a11y-images pp.153-155]. UIKit's `UIAccessibilityContentSizeCategoryImageAdjusting` protocol has a single property, `adjustsImageSizeForAccessibilityContentSizeCategory`. `UIImageView`, `UIButton` and `NSTextAttachment` already adopt it, so the work is switching it on and supplying vector artwork [@a11y-images pp.153-154; @a11y-images p.157].
+
+## Rules
+
+- Scale glyphs and icons that help users navigate or orient themselves, not imagery in general. [@a11y-images p.155; @a11y-images p.160]
+- If users could not see an icon well unscaled and it shows how something is done or where a tap leads → scale it. [@a11y-images p.161]
+- If Apple scales a similar glyph in its own apps → follow its example. [@a11y-images p.161]
+- Set `adjustsImageSizeForAccessibilityContentSizeCategory` to true on the image view or button. With scalable artwork, that is all the API needs. [@a11y-images p.157]
+- Ship the image as a vector asset: export it with vector data (a PDF, for example), add it to the asset catalog, check Preserve Vector Data and pick a single scale. [@a11y-images pp.156-157]
+- Constrain the image view with `greaterThanOrEqualToConstant`; `equalToConstant` keeps it at that size at every setting. [@a11y-images p.160]
+- Keep a content mode that allows scaling; the default does. If nothing grows, check it first. [@a11y-images p.158]
+- On a button, set the glyph with `setImage(_:for:)`: a background image does not scale. [@a11y-images pp.158-159]
+- Don't adopt the protocol on a custom control. To scale anything else, use `UIFontMetrics` ([UIFontMetrics](uifontmetrics.md)). [@a11y-images p.159; @a11y-dynamic-type p.203]
+- For bar button items, set `largeContentSizeImage`. At accessibility sizes, touching and holding the item then shows the glyph large with its title. [@a11y-images p.155]
+
+## How it works
+
+- Despite its name, the protocol does not follow every step of the size setting. Images change when the content size category moves into or out of the accessibility sizes, which `isAccessibilityCategory` on the trait collection's `preferredContentSizeCategory` reports. [@a11y-images p.154]
+- The book uses image adjusting for vector images and `UIFontMetrics` for the size of arbitrary custom controls. [@a11y-dynamic-type p.203]
+
+What scales, per control [@a11y-images pp.153-159]:
+
+| Control | What scales | Page |
+|---|---|---|
+| `UIImageView` | Its image; the view's intrinsic content size grows with it | [@a11y-images pp.157-158] |
+| `UIButton` | The image set with `setImage(_:for:)`; not the background image. Image insets stay applied | [@a11y-images pp.158-159] |
+| `NSTextAttachment` | Adopts the protocol; nothing more shown | [@a11y-images pp.153-154] |
+| `UIBarButtonItem` | `largeContentSizeImage`, shown in a large modal on touch and hold | [@a11y-images p.155] |
+
+## Implementation
+
+The cited pages show no SwiftUI code for scaling images.
+
+### UIKit
+
+Which button image scales [@a11y-images pp.158-159]:
+
+```swift
+// Adapted from [@a11y-images pp.158-159]
+// This would scale
+demoButton.setImage(UIImage(systemName:"square.and.arrow.up.fill"), for: .normal)
+
+// This wouldn't
+demoButton.setBackgroundImage(UIImage(imageNamed:"btnBackground"), for: .normal)
+```
+
+Constraints that let the image view grow, in place of `equalToConstant: 64` [@a11y-images p.160]:
+
+```swift
+imgView.widthAnchor.constraint(greaterThanOrEqualToConstant: 64).isActive = true
+imgView.heightAnchor.constraint(greaterThanOrEqualToConstant: 64).isActive = true
+```
+
+## Pitfalls
+
+- Fixed width and height constraints win: with `equalToConstant: 64` the image view stays 64 by 64 points at an accessibility size. [@a11y-images p.160]
+- Image edge insets on a button stay in place when the image grows. [@a11y-images p.159]
+- Below the accessibility sizes nothing changes, so testing at the larger standard sizes shows no effect. [@a11y-images p.154]
+- A footnote on p.153 calls `NSTextAttachment` a macOS control, while the header on p.154 lists it among the classes that adopt this UIKit protocol. [@a11y-images pp.153-154]
+- p.159 prints the background image as `UIImage(imageNamed:)`, where the line above uses `UIImage(systemName:)`. Not compiled. [@a11y-images pp.158-159]
+- **Not in the book:** no listing sets `adjustsImageSizeForAccessibilityContentSizeCategory` to true. The demo file `ImageAdjustingFig1ViewController.swift` is not printed beyond its constraints. [@a11y-images pp.157-160]
+- **Not in the book:** `largeContentSizeImage` appears in prose and a screenshot only, with no code and no word on controls other than bar button items. [@a11y-images p.155]
+
+## How to test
+
+- Raise the text size into the accessibility range and check that the glyph grows with the text; the book's demo switches between AC Large and AC XLXLXL. [@a11y-images pp.156-158]
+- At an accessibility size, touch and hold a bar button item: the modal should show its glyph and title. [@a11y-images p.155]
+
+The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Related
+
+- [Dynamic Type](dynamic-type.md): the text scaling these images follow
+- [UIFontMetrics](uifontmetrics.md): scaling custom controls, borders and sizes that are not images
+- [SF Symbols](sf-symbols.md): system glyphs, sized like text
+- [Testing Dynamic Type](dynamic-type-testing.md): switching to accessibility sizes while the app runs

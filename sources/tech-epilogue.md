@@ -32,5 +32,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [iOS technologies and frameworks](../wiki/technologies.md) · hub · pp.1419-1420
 <!-- /generated:derived -->

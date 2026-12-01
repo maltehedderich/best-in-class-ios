@@ -18,13 +18,14 @@ last_reviewed: YYYY-MM-DD
 
 ## How to use
 <!-- Fixed text, adjust the nouns: Go through the items in order. Mark each one pass, fail, not applicable or not
-     verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified,
-     never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with
-     their citation. -->
+     verified. Items that start with **Run:** need the running app (and items that start with **Mockup:** need the
+     design file or a mockup); if you have only the code, mark them not verified, never pass. For a fail, follow the
+     link to the page with the fix. Report failed and not verified items with their citation. -->
 
 ## Checks
 <!-- Group items under ### headings. Each item is one statement, phrased so that "yes" passes. An item that can only
-     be verified in the running app (with VoiceOver, a device setting or a tool) starts with **Run:**; every other
+     be verified in the running app (with VoiceOver, a device setting or a tool) starts with **Run:**; on a design
+     review, an item that can only be verified in the design file or a mockup starts with **Mockup:**; every other
      item can be verified from the code. Split an item that is part code, part running app into two.
      Each item ends with the citation and a link to the page with the fix: a topic, api or tool page whose `sources`
      include the cited pages, never another checklist or playbook (those go under Related). If that page only gives

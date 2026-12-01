@@ -1,0 +1,98 @@
+---
+type: topic
+title: Adapt with size classes, not device checks
+summary: "Branch layout and navigation on the horizontal size class. An iPad window can be as narrow as an iPhone, so an idiom check picks the wrong layout."
+aliases: [horizontalSizeClass, userInterfaceIdiom, compact width, regular width, idiom check, adaptive layout]
+domains: [design, technologies]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [design-navigation pp.463-464, tech-scenes pp.1216-1217]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Adapt with size classes, not device checks
+
+Running on an iPad does not promise a large screen: in multitasking, or in a window of its own, an iPad app can get very little room [@tech-scenes pp.1216-1217]. A check for the device idiom then picks the layout meant for a big screen. The horizontal size class reports the room the app actually has, so branch on that [@design-navigation pp.463-464]. Use this page whenever code asks "is this an iPad?" to decide on a layout or a navigation structure.
+
+## Rules
+
+- Don't branch layout or navigation on `UIDevice.current.userInterfaceIdiom == .pad`. The book says that is almost never what you want. [@design-navigation p.463; @tech-scenes p.1216]
+- Branch on the horizontal size class instead: `traitCollection.horizontalSizeClass` in UIKit, the `horizontalSizeClass` environment value in SwiftUI. [@design-navigation p.463]
+- If the horizontal size class is compact → show the tab-based navigation; otherwise show the split view, as the book's sample does. [@design-navigation pp.463-464]
+- Build views that adapt and resize with the space they get. In UIKit, use Auto Layout rather than hard-coded frame calculations; in SwiftUI, use `ViewThatFits` and size class information. [@tech-scenes p.1217]
+- Treat a layout that only stretches to fill the iPad as baseline effort. Think about iPadOS the way websites think about responsive design. [@design-navigation p.464]
+- Expect some fine-tuning; the book says the size class API isn't perfect. [@design-navigation p.464]
+
+## How it works
+
+An idiom check answers which device the app runs on; it promises nothing about the room the app gets [@tech-scenes pp.1216-1217]. When the app is the small Slide Over app on an iPad, an idiom check still selects navigation built for much larger screens [@design-navigation p.464]. The book's figure shows the same on two iPads: two Reminders windows side by side, and Safari in a narrow window next to another app [@tech-scenes p.1217].
+
+The pieces the cited pages print [@design-navigation pp.463-464; @tech-scenes pp.1216-1217]:
+
+| What | UIKit | SwiftUI | Page |
+|---|---|---|---|
+| Read the horizontal size class | `traitCollection.horizontalSizeClass` | `@Environment(\.horizontalSizeClass)` | [@design-navigation p.463] |
+| Value the sample tests | `.regular` | `.compact` | [@design-navigation pp.463-464] |
+| Adapt a layout to its space | Auto Layout | `ViewThatFits`, size classes | [@tech-scenes p.1217] |
+| The device check to avoid | `UIDevice.current.userInterfaceIdiom == .pad` | not shown | [@design-navigation p.463; @tech-scenes p.1216] |
+
+`ViewThatFits` has its own page: [ViewThatFits](viewthatfits.md).
+
+## Implementation
+
+### SwiftUI
+
+A root view that reads the size class from the environment and picks its navigation [@design-navigation pp.463-464]:
+
+```swift
+struct RootView: View {
+    @Environment(\.horizontalSizeClass) var hSizeClass
+
+    var body: some View {
+        if hSizeClass == .compact {
+            TabView()
+        } else {
+            SplitView()
+        }
+    }
+}
+```
+
+### UIKit
+
+The device check the book warns against [@design-navigation p.463; @tech-scenes p.1216]:
+
+```swift
+if UIDevice.current.userInterfaceIdiom == .pad {
+    // Do different nav
+}
+```
+
+The size class check to use instead [@design-navigation p.463]:
+
+```swift
+if traitCollection.horizontalSizeClass == .regular {
+    // Do different nav
+}
+```
+
+## Pitfalls
+
+- `SplitView()` in the SwiftUI sample is never introduced; the chapter does not say how that view is built. Split view navigation is on [Navigation on iPad](navigation-on-ipad.md). [@design-navigation pp.463-464]
+- **Not in the book:** where the UIKit check runs, and how the screen updates when the size class changes while the app is open (for example when it moves into Slide Over). The pages print only the condition. [@design-navigation pp.463-464]
+- **Not in the book:** which size class each multitasking window (Slide Over, a split, a narrow window) reports. [@design-navigation pp.463-464; @tech-scenes pp.1216-1217]
+
+## How to test
+
+- Run the iPad app as the small Slide Over app: it must not show the navigation meant for large screens. [@design-navigation p.464]
+- Open the app in a narrow window next to another app: the layout should fit the window, not the iPad. [@tech-scenes p.1217]
+
+## Related
+
+- [Navigation on iPad](navigation-on-ipad.md): the split view at regular width and the tab bar at compact width
+- [Multiple windows](multiple-windows.md): why iPad windows can be small, and the other multi-window tips
+- [Designing for iPad](ipad-design.md): thinking in "lots of space" and "limited space" instead of devices
+- [Layouts that survive large text](dynamic-type-layout.md): adapting a layout to the text size, the other axis of adaptive layout
+- [ViewThatFits](viewthatfits.md): letting SwiftUI pick the first layout that fits

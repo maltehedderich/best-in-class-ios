@@ -44,5 +44,6 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Choose and build a deep-link strategy](../wiki/deep-linking.md) · playbook · p.1439
+- [simctl](../wiki/simctl.md) · tool · pp.1435-1440
 <!-- /generated:derived -->

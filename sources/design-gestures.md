@@ -50,5 +50,6 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Gesture design](../wiki/gesture-design.md) · topic · pp.563-572
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.563-565
 <!-- /generated:derived -->

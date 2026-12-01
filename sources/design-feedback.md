@@ -47,5 +47,8 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Feedback and reinforcement](../wiki/feedback-and-reinforcement.md) · topic · pp.505-520
+- [Haptics](../wiki/haptics.md) · topic · pp.517-518
+- [Undo and redo](../wiki/undo-and-redo.md) · topic · pp.515-517
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.518-520
 <!-- /generated:derived -->

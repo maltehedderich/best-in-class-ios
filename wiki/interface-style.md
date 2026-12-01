@@ -1,0 +1,97 @@
+---
+type: api
+title: Reading the interface style
+summary: "Read light or dark from the trait collection in UIKit and from colorScheme in SwiftUI, and expect the style to flip when the app goes to the background."
+aliases: [UIUserInterfaceStyle, UITraitCollection, traitCollectionDidChange, colorScheme, preferredColorScheme, user interface style]
+domains: [technologies]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [tech-dark-mode pp.1104-1106, tech-dark-mode p.1113]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Reading the interface style
+
+Whether Dark Mode is on is a *user interface style*. UIKit exposes it as `UIUserInterfaceStyle` on the trait collection; SwiftUI puts the same information in the environment as the color scheme [@tech-dark-mode pp.1104-1105]. Read it only for what semantic colors cannot do: with semantic colors in place, Dark Mode support is practically done [@tech-dark-mode p.1104].
+
+## When to use
+
+- If only colors need to change with the style → use [semantic colors](semantic-colors.md) and skip this API. [@tech-dark-mode p.1104]
+- If UIKit code depends on the style → read `traitCollection.userInterfaceStyle`, and override `traitCollectionDidChange(_:)` to refresh when it changes. [@tech-dark-mode pp.1104-1105]
+- If a SwiftUI view depends on the style → read `@Environment(\.colorScheme)`. [@tech-dark-mode pp.1105-1106]
+- If SwiftUI code must force light or dark → use `preferredColorScheme(_:)`; don't set `colorScheme` yourself. [@tech-dark-mode p.1106]
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| `UIUserInterfaceStyle` | enum | Whether Dark Mode is on; the samples compare it with `.light` | [@tech-dark-mode pp.1104-1105] |
+| `self.traitCollection.userInterfaceStyle` | property | The current style, read from a view controller | [@tech-dark-mode p.1104] |
+| `UITraitCollection` | class | The state of the display: screen scale factors, size classes, the interface style. Elevation can be queried here too | [@tech-dark-mode p.1104; @tech-dark-mode p.1113] |
+| `traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?)` | method to override | Called when the traits change; refresh style-dependent UI here | [@tech-dark-mode pp.1104-1105] |
+| `@Environment(\.colorScheme)` | SwiftUI environment value | The SwiftUI counterpart of `UIUserInterfaceStyle`; compare with `.light` | [@tech-dark-mode pp.1105-1106] |
+| `preferredColorScheme(_:)` | SwiftUI modifier | Sets the scheme and passes it up the view tree | [@tech-dark-mode p.1106] |
+| `colorSchemeContrast` | SwiftUI environment value | `.increased` asks you to keep colors easy to read; see [Semantic colors](semantic-colors.md) | [@tech-dark-mode p.1106] |
+
+## Example
+
+### SwiftUI
+
+A view that names the active style [@tech-dark-mode pp.1105-1106]; [full listing](../raw/chapters/tech-dark-mode.md#p1106).
+
+```swift
+struct DarkModeFig1View: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ZStack {
+            if scheme == .light {
+                Text("Light Mode Enabled")
+            } else {
+                Text("Dark Mode Enabled")
+            }
+        }
+    }
+}
+```
+
+### UIKit
+
+The same in a view controller: set the label once in `viewDidLoad()`, then again whenever the traits change. The label text is the book's; see Gotchas [@tech-dark-mode pp.1104-1105]; [full listing](../raw/chapters/tech-dark-mode.md#p1104).
+
+```swift
+// Adapted from [@tech-dark-mode pp.1104-1105]
+class DarkModeFig1ViewController: BaseSampleViewController {
+    // … styleLbl, a UILabel with textColor .label
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.addSubview(styleLbl)
+        // …
+        updateLbl()
+    }
+
+    private func updateLbl() {
+        styleLbl.text = traitCollection.userInterfaceStyle == .light ? "Regular" : "Light"
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        updateLbl()
+    }
+}
+```
+
+## Gotchas
+
+- Setting `colorScheme` in the environment changes only that view and its children; views higher in the tree keep the old scheme, with unexpected results. `preferredColorScheme(_:)` passes the value up the tree instead. [@tech-dark-mode p.1106]
+- The style flips between light and dark when the user leaves your app. iOS redraws your hierarchy in the other style to take the snapshot that multitasking shows, so code that reacts to the style runs although the user changed nothing. [@tech-dark-mode p.1113]
+- The UIKit sample sets the text "Light" for every style but `.light`, while the prose says the label reads "regular" (light mode) or dark mode. The Example keeps the book's code. [@tech-dark-mode pp.1104-1105]
+- **Not in the book:** how to tell a snapshot flip from a real change of style; the page explains only why it happens. [@tech-dark-mode p.1113]
+- **Not in the book:** the body of `BaseSampleViewController`, the sample project's base class. [@tech-dark-mode p.1104]
+
+## Related
+
+- [Dark Mode](dark-mode.md): when the style matters, elevation, and how to switch it while testing
+- [Semantic colors](semantic-colors.md): colors that follow the style without reading it, and the dynamic provider
+- [App themes](app-themes.md): why a light, dark or system picker is cheap and an app-wide theme is not

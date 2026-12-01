@@ -43,5 +43,7 @@ MapKit powers maps on every Apple platform, and the chapter centers on the Swift
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Maps in SwiftUI](../wiki/maps.md) · topic · pp.1188-1193, pp.1200-1205
+- [Look Around previews](../wiki/lookaroundpreview.md) · api · pp.1197-1200
+- [Map search and marker selection](../wiki/mklocalsearch.md) · api · pp.1193-1197
 <!-- /generated:derived -->

@@ -1,0 +1,71 @@
+---
+type: topic
+title: Safe areas
+summary: "Keep content and text inside the safe area so the notch, Dynamic Island and home indicator never cover it. The margins differ per device."
+aliases: [safe area layout guide, notch, Dynamic Island, home indicator, safe area margins]
+domains: [design]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [design-devices pp.572-575, ux-text pp.942-943]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Safe areas
+
+The safe area is the part of the screen where content can go without being clipped [@design-devices p.573]. Apple added the safe area layout guide and margins when the notch arrived, so that nobody puts content under it [@design-devices p.573]. Hardware keeps changing (the notch then, the Dynamic Island as the book was written), and the safe area spares you from guessing where text would be hidden [@ux-text p.942]. The chapter's wider aim: don't interfere with the parts of the device and the system that iOS users already know [@design-devices p.572].
+
+## Rules
+
+- Design inside the safe area; within it you can lay content out as you like without clipping. [@design-devices p.573]
+- Expect the safe area margins to differ between iPhones. A design that follows them mostly stops caring whether a device has a home indicator or a home button. [@design-devices pp.573-575]
+- Place content outside the safe area only for immersion, which almost always means media or games. [@design-devices p.575]
+- Respect the safe area layout guides and margins wherever you show text, so that no hardware feature covers it. [@ux-text p.942]
+- In SwiftUI, keep the default: the layout system honors the safe area for you, and you would have to opt out by hand. [@ux-text p.943]
+- In UIKit, constrain views to the safe area layout guide, in container views too. [@ux-text p.943]
+
+## How it works
+
+What the safe area keeps clear, per device, as the book's figures show it [@design-devices pp.573-575]:
+
+| Device | The safe area | Page |
+|---|---|---|
+| iPhone with a notch | Starts below the notch and the status bar, ends above the home indicator | [@design-devices p.573] |
+| iPhone with a home indicator | Ends above the strip that holds the indicator | [@design-devices p.574] |
+| iPhone with a home button (SE) | Effectively the whole screen | [@design-devices p.575] |
+| Any device with a navigation bar | Also starts below the bar | [@design-devices p.575] |
+
+The status bar at the top is nearly always present [@design-devices p.575]; hiding or restyling it is a decision of its own, on [The status bar and home indicator in design](status-bar.md).
+
+Hardware is only one reason. The safe area guides also help with multitasking, external displays, Display Zoom, internationalization, and differing resolutions or color spaces [@ux-text pp.942-943].
+
+## Implementation
+
+The cited pages show no SwiftUI code, because SwiftUI applies the safe area without any [@ux-text p.943].
+
+### UIKit
+
+A text view pinned to the safe area layout guide in width, height and center [@ux-text p.943]:
+
+```swift
+NSLayoutConstraint.activate([
+    textView.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor),
+    textView.heightAnchor.constraint(equalTo: view.safeAreaLayoutGuide.heightAnchor),
+    textView.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+    textView.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)
+])
+```
+
+## Pitfalls
+
+- **Not in the book:** the SwiftUI opt-out is mentioned, but the page does not name the API for it or say when to use it. [@ux-text p.943]
+- **Not in the book:** the margin values of each device; the figures show the safe area only as a colored fill. [@design-devices pp.573-575]
+- **Not in the book:** the pages name "safe area margins" next to the layout guide, but print no API for the margins. [@design-devices p.573; @ux-text p.942]
+
+## Related
+
+- [The status bar and home indicator in design](status-bar.md): leaving the status bar alone, and a blur where content scrolls under it
+- [Designing for iPad](ipad-design.md): multitasking windows, the other reason layouts must follow their space
+- [Text that works](text-principles.md): the other rules for text that holds up on every display
+- [Layouts that survive large text](dynamic-type-layout.md): scroll views and stacks for text that outgrows the screen

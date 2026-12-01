@@ -48,5 +48,15 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [App themes](../wiki/app-themes.md) · topic · pp.534-536
+- [Color contrast](../wiki/color-contrast.md) · topic · p.533, pp.537-538
+- [Color meaning across cultures](../wiki/cultural-color-meaning.md) · topic · pp.537-538
+- [Color starts with typography](../wiki/color-hierarchy.md) · topic · pp.520-530
+- [Dark Mode](../wiki/dark-mode.md) · topic · pp.532-534
+- [Differentiate Without Color, Invert Colors and Increase Contrast](../wiki/accessibility-color-settings.md) · topic · pp.537-538
+- [Semantic colors](../wiki/semantic-colors.md) · topic · pp.530-532
+- [SF Symbols rendering modes](../wiki/sf-symbols-rendering-modes.md) · topic · pp.538-541
+- [Tint and accent color](../wiki/tint-and-accent-color.md) · topic · pp.536-537
+- [Dark Mode checklist](../wiki/dark-mode-checklist.md) · checklist · pp.530-534
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.520-530
 <!-- /generated:derived -->

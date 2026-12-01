@@ -1,0 +1,104 @@
+---
+type: api
+title: UIFontMetrics
+summary: Scales custom fonts and plain numbers, such as a border width or a control height, in step with a text style.
+aliases: [UIFontMetrics, scaledFont, scaledValue, scale a custom font, scaled control size]
+domains: [accessibility]
+frameworks: [uikit]
+platforms: [iphone, ipad]
+sources: [a11y-dynamic-type pp.201-207, ux-text pp.934-935]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# UIFontMetrics
+
+`UIFontMetrics` is the UIKit type that vends a size, or a custom font, scaled for the user's content size preference relative to a text style [@a11y-dynamic-type p.201]. It covers what `preferredFont(forTextStyle:)` cannot: custom fonts, and icons, borders or controls that should grow with the text [@a11y-dynamic-type pp.201-203].
+
+## When to use
+
+- If you need a custom font to follow Dynamic Type → pass it to `scaledFont(for:)`. The book still recommends the system font for most apps. [@a11y-dynamic-type p.201; @ux-text p.934]
+- If a control's border, corner radius, width or height should grow with the text → call `scaledValue(for:)` on a number. [@a11y-dynamic-type pp.203-205]
+- If a plain system-font label is all you have → use [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) instead; the system font scales without it. [@a11y-dynamic-type p.201]
+- If the glyph is vector artwork → the `adjustsImageSizeForAccessibilityContentSizeCategory` route does it; see [Scaling images at accessibility sizes](image-scaling-for-accessibility-sizes.md). [@a11y-dynamic-type p.203]
+- If the screen is SwiftUI → SwiftUI handles text styles itself and this type is not the route; custom fonts are on [Custom fonts and weights with Dynamic Type](dynamic-type-custom-fonts.md). [@a11y-dynamic-type p.207]
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| `UIFontMetrics.default` | class property | Metrics for the `body` text style | [@a11y-dynamic-type p.203] |
+| `UIFontMetrics(forTextStyle:)` | initializer | Metrics for the text style you pass, such as `.headline` for something larger than `body` | [@a11y-dynamic-type pp.202-203; @ux-text p.935] |
+| `scaledFont(for:)` | method, `(UIFont) -> UIFont` | Returns the custom font scaled for the user's setting | [@a11y-dynamic-type p.202] |
+| `scaledValue(for:)` | method | Returns the number scaled for the user's setting; the sample passes `2`, `8`, `120` and `52` and returns the results as `CGFloat` | [@a11y-dynamic-type p.204] |
+| `UIFont.labelFontSize` | class property, `CGFloat` | A base size for a label, which the sample scales from | [@a11y-dynamic-type pp.201-202] |
+| `UIFont.buttonFontSize`, `smallSystemFontSize`, `systemFontSize` | class properties, `CGFloat` | The other base sizes UIKit supplies | [@a11y-dynamic-type pp.201-202] |
+| `adjustsFontForContentSizeCategory` | property of the text control | Must be true on the label, or the scaled font stays at the size it had when assigned | [@a11y-dynamic-type pp.202-203] |
+
+## Example
+
+The common form: a text style, a custom font, then the scaled font [@a11y-dynamic-type p.203]; [full listing](../raw/chapters/a11y-dynamic-type.md#p203). The same call on a single line, with `Futuro-Bold`, is on [@ux-text pp.934-935].
+
+```swift
+// Adapted from [@a11y-dynamic-type pp.202-203]
+guard let customFont = UIFont(name: "alarmclock", size: UIFont.labelFontSize) else {
+    fatalError("Couldn't find custom font alarmclock")
+}
+let customFontTextStyleLabel = UILabel(frame: .zero)
+let metrics = UIFontMetrics(forTextStyle: .body)
+customFontTextStyleLabel.font = metrics.scaledFont(for: customFont)
+customFontTextStyleLabel.adjustsFontForContentSizeCategory = true
+customFontTextStyleLabel.text = "Custom font from text style."
+```
+
+For a control that is not text, the book keeps the numbers in an `enum` and scales each with `scaledValue(for:)` [@a11y-dynamic-type pp.204-205]; [full listing](../raw/chapters/a11y-dynamic-type.md#p204).
+
+```swift
+// Adapted from [@a11y-dynamic-type pp.204-205]
+enum ScaleElement {
+    case borderWidth, cornerRadius, controlWidth, controlHeight
+
+    func scaledElementSize() -> CGFloat {
+        switch self {
+        case .borderWidth:
+            return UIFontMetrics.default.scaledValue(for: 2)
+        case .cornerRadius:
+            return UIFontMetrics.default.scaledValue(for: 8)
+        // …
+        }
+    }
+}
+```
+
+Use it in the initializer, then repeat the same assignments when the size changes. The book does that with the Combine pipeline from [Dynamic Type in UIKit text controls](dynamic-type-uikit.md), because a control that sizes itself once keeps the first size [@a11y-dynamic-type pp.205-207]:
+
+```swift
+// Adapted from [@a11y-dynamic-type pp.205-207]
+// In the initializer
+layer.cornerRadius = ScaleElement.cornerRadius.scaledElementSize()
+layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
+widthConstraint = widthAnchor.constraint(equalToConstant: ScaleElement.controlWidth.scaledElementSize())
+// …
+// In the notification's sink closure
+self.widthConstraint.constant = ScaleElement.controlWidth.scaledElementSize()
+self.layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
+// …
+```
+
+## Gotchas
+
+- Scaling the font does not make the control dynamic. Without `adjustsFontForContentSizeCategory` the size is right at load and stale after a change. [@a11y-dynamic-type pp.202-203]
+- The same is true of scaled numbers: `scaledValue(for:)` runs once, so repeat it in a size-change handler. [@a11y-dynamic-type pp.206-207]
+- The two font samples are equivalent; the first scales with the `body` style through `UIFontMetrics.default`, the second names the style. [@a11y-dynamic-type p.203]
+- p.203 says the metrics can "return a scaled font from any `CGFloat` value", but `scaledValue(for:)` as printed on p.204 returns a `CGFloat`, not a font. [@a11y-dynamic-type pp.203-204]
+- The book says the control's font adapts too, but the printed `ScaledControl` code sets no font. [@a11y-dynamic-type pp.205-207]
+- **Not in the book:** the control's declarations (`widthConstraint`, `heightConstraint`, `textLabel`, `subs`) are not printed. [@a11y-dynamic-type pp.205-207]
+- **Not in the book:** how the font file `alarmclock` or `Futuro-Bold` gets into the app. [@a11y-dynamic-type p.202; @ux-text p.934]
+- **Not in the book:** which text style suits a border width or a corner radius; every `scaledValue` sample uses `UIFontMetrics.default`. [@a11y-dynamic-type pp.204-205]
+
+## Related
+
+- [Custom fonts and weights with Dynamic Type](dynamic-type-custom-fonts.md): when a custom font is worth it, and the SwiftUI route
+- [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): the opt-in and the size-change notification
+- [Scaling images at accessibility sizes](image-scaling-for-accessibility-sizes.md): glyphs that grow with text, and arbitrary custom controls

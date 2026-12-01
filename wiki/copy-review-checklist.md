@@ -1,0 +1,76 @@
+---
+type: checklist
+title: Copy review checklist
+summary: "Checks for interface text: audience fit, one voice, no developer-speak, verbs on controls, short explanations, correct dates, numbers and plurals."
+aliases: [UX copy review, interface text review, UI strings review]
+domains: [design]
+frameworks: []
+platforms: [iphone, ipad]
+sources: [design-copy pp.541-551, design-voice pp.447-449]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Copy review checklist
+
+Run this against the strings of a screen or a flow (labels, buttons, alerts, error messages, explanations, formatted dates and amounts) before it ships, in code, in the string files or in the design file. The book treats copy as a design discipline whose mistakes people notice [@design-copy p.541].
+
+## How to use
+
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the strings, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+
+## Checks
+
+### Audience and voice
+
+- [ ] The wording fits the people the app is built for. [@design-copy pp.541-542] → [Interface copy](interface-copy.md)
+- [ ] Where the audience is not clear, the text addresses a general audience: very direct, polite and simple. [@design-copy p.542] → [Interface copy](interface-copy.md)
+- [ ] A failure or bug is reported in words for this app's audience; a grocery list app does not word it like a developer tool. [@design-copy pp.542-543] → [Interface copy](interface-copy.md)
+- [ ] Every string speaks in the one voice the app chose, or the one a team decided on. [@design-voice p.448] → [App voice](app-voice.md)
+- [ ] **Run:** No alert or message brings a second tone onto the screen it appears over, such as a silly error over a formal screen. [@design-voice p.448] → [App voice](app-voice.md)
+
+### Developer-speak
+
+- [ ] No label or control reads like a programmer wrote it ("Initiate Avatar Upload Request" on an avatar placeholder). [@design-copy pp.543-544] → [Interface copy](interface-copy.md)
+- [ ] No alert lets the error do the talking: no raw error or exception text. [@design-copy p.544] → [Interface copy](interface-copy.md)
+- [ ] The text holds no jargon, unless the audience is developers, and even then very little. [@design-copy p.544] → [Interface copy](interface-copy.md)
+
+### Controls and length
+
+- [ ] Every interactive element is labelled with a verb. [@design-copy p.545] → [Interface copy](interface-copy.md)
+- [ ] Where the context is not crystal clear, the label pairs a verb with a noun: "Delete Message", not "Delete". [@design-copy p.545] → [Interface copy](interface-copy.md)
+- [ ] Labels say what the control does and are still short enough to skim. [@design-copy p.545] → [Interface copy](interface-copy.md)
+- [ ] An option that needs explaining, such as clearing a cache, gets one sentence, two at most, on why someone would use it. [@design-copy pp.545-546] → [Interface copy](interface-copy.md)
+- [ ] Where a button has important consequences, the text says what they are in words the audience understands. [@design-copy p.546] → [Interface copy](interface-copy.md)
+
+### Dates
+
+- [ ] Each date is formatted for the context it appears in. [@design-copy p.547] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] Where people pick a date, "Today", "Tomorrow" or "Yesterday" were considered in place of the date. [@design-copy p.547] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] A date that belongs to creating an event shows the time too. [@design-copy pp.547-548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] A view that spans a long stretch of time shows the weekday and the day of the month and leaves the time out. [@design-copy p.548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] Time zones were considered for every date. **Not in the book:** how to handle them; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy p.548]
+- [ ] **Run:** Read each screen with dates as a user would: the dates are understandable and show neither too little nor too much. [@design-copy p.548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+
+### Numbers and currency
+
+- [ ] Numbers and amounts use one of the styles iOS has built in (decimal, currency, percent, spell out and others) rather than a format of their own. **Not in the book:** which API produces each style; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy pp.548-549]
+- [ ] For each amount, rounding, the currency symbol and the granularity were decided for its context. [@design-copy p.549] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] No amount can be misread by an order of magnitude, as $1.2 and $1.2k can. [@design-copy p.549] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+
+### Plurals
+
+- [ ] Every string that depends on a count has a singular and a plural form. [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Run:** With one, two and three items, the text adapts each time, as a browser's tab menu reads "Close This Tab", "Close Both Tabs" and "Close All 3 Tabs". [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Run:** Every countdown or timer, run down to its last unit, never reads "One Minutes Remaining". [@design-copy p.550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] Plural forms in languages other than English were checked. **Not in the book:** how; the chapter shows English forms only. See [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy p.550]
+
+## Related
+
+- [Interface copy](interface-copy.md): writing for the audience, verbs on controls and short explanations
+- [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md): date, number, currency and plural formats
+- [App voice](app-voice.md): choosing the one tone all copy speaks in
+- [Voice types](voice-types.md): example voices and the apps that use them
+- [Localization checklist](localization-checklist.md): translated strings, text length and formats per locale
+- [Design review checklist](design-review-checklist.md): the visual review of the same screens

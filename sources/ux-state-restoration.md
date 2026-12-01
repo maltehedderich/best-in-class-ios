@@ -47,5 +47,10 @@ State restoration lets an app reopen at the last task the user was in, using a s
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [State restoration](../wiki/state-restoration.md) · topic · pp.736-745, pp.747-752
+- [NSUserActivity](../wiki/nsuseractivity.md) · api · pp.737-740, p.748
+- [State restoration in SwiftUI](../wiki/state-restoration-swiftui.md) · api · pp.743-747, pp.750-752
+- [State restoration in UIKit](../wiki/state-restoration-uikit.md) · api · pp.737-743, pp.747-750
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.741-745
+- [Route every entry point through one function](../wiki/route-user-activities.md) · playbook · pp.741-745, pp.747-748
 <!-- /generated:derived -->

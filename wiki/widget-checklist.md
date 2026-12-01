@@ -1,0 +1,78 @@
+---
+type: checklist
+title: Widget checklist
+summary: "Checks for a widget: content is glanceable, reloads respect the budget, every supported family has a layout, signed-out and empty states exist, users are told it exists."
+aliases: [widget review, widget QA, widget release check]
+domains: [technologies]
+frameworks: [swiftui]
+platforms: [iphone, ipad]
+sources: [tech-widgetkit pp.1378-1406]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Widget checklist
+
+Run this against a widget extension and the app code that feeds it, in code review or on a device, before the widget ships. Building one step by step is [Add a widget](add-a-widget.md).
+
+## How to use
+
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the widget running on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+
+## Checks
+
+### Purpose and scope
+
+- [ ] The widget shows information that is useful and timely enough to act on. [@tech-widgetkit p.1381] → [Widgets](widgets.md)
+- [ ] The first version is one widget in the sizes its content needs, not every size in every place at once. [@tech-widgetkit p.1400; @tech-widgetkit p.1406] → [Widgets](widgets.md)
+- [ ] `.supportedFamilies` lists the sizes the widget is designed for; without it, every size is on offer. [@tech-widgetkit p.1391] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] The configuration sets `.configurationDisplayName` and `.description` for the widget gallery. [@tech-widgetkit p.1391] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] If users choose what the widget shows, it uses a dynamic configuration, not `StaticConfiguration`. **Not in the book:** the code for a dynamic configuration; see [TimelineProvider and the widget building blocks](timelineprovider.md). [@tech-widgetkit p.1391] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+
+### Timeline and reloads
+
+- [ ] The entry type adopts `TimelineEntry` and carries the `date` on which to show it. [@tech-widgetkit p.1388] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] The provider supplies a placeholder, a snapshot and a timeline. [@tech-widgetkit p.1388] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] The reload policy fits how the data changes: `atEnd` or `.after(Date)` for data on a schedule, `.never` when only the app or an intent changes it. [@tech-widgetkit pp.1382-1383; @tech-widgetkit p.1396] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] The timeline asks for the fewest updates that keep the widget useful, whether that is once a day or once a minute. [@tech-widgetkit pp.1381-1382] → [Widgets](widgets.md)
+- [ ] The app reloads one widget by its kind with `reloadTimelines(ofKind:)`, not every widget with `reloadAllTimelines()`. [@tech-widgetkit p.1399] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] An Objective-C app reaches `WidgetCenter` through a Swift shim. [@tech-widgetkit p.1398] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+
+### Shared data
+
+- [ ] The app target and the widget extension both have App Groups enabled and read the same `UserDefaults(suiteName:)` suite. [@tech-widgetkit pp.1393-1394] → [App Groups](app-groups.md)
+- [ ] Models and data code live in a framework or Swift package that the app and the extension share. [@tech-widgetkit p.1381] → [Widgets](widgets.md)
+
+### Layout and states
+
+- [ ] Before it lays out content, the view checks for a signed-out user and shows a sign-in view instead. [@tech-widgetkit p.1397] → [Widgets](widgets.md)
+- [ ] Empty data shows its own view. [@tech-widgetkit p.1397] → [Widgets](widgets.md)
+- [ ] The view reads `widgetFamily` from the environment and gives each supported size a layout that fits it. [@tech-widgetkit p.1385; @tech-widgetkit pp.1397-1398] → [Widgets](widgets.md)
+- [ ] The only interactive views are `Button` and `Toggle`, and the widget uses no list. [@tech-widgetkit pp.1383-1384] → [Widgets](widgets.md)
+- [ ] **Run:** No supported size shows the giant red X that marks an unsupported view. [@tech-widgetkit p.1384] → [Widgets](widgets.md)
+- [ ] **Run:** Tapping the widget opens the app. **Not in the book:** how a tap leads to a particular screen; see [Widgets](widgets.md). [@tech-widgetkit p.1384] → [Widgets](widgets.md)
+
+### Interactivity
+
+- [ ] Every button or toggle in the widget runs an App Intent; this interactivity needs iOS 17 or later. [@tech-widgetkit pp.1384-1385] → [Interactive widgets](interactive-widgets.md)
+- [ ] The state an intent changes lives in the app group's shared defaults, where both the app and the widget read it. [@tech-widgetkit pp.1393-1394] → [Interactive widgets](interactive-widgets.md)
+- [ ] The tasks the widget offers are useful and self-contained. [@tech-widgetkit p.1406] → [Interactive widgets](interactive-widgets.md)
+- [ ] **Run:** Tapping the widget's button changes the data, and the widget reloads with the new value. [@tech-widgetkit p.1384; @tech-widgetkit p.1396] → [Interactive widgets](interactive-widgets.md)
+
+### Discovery and Smart Stacks
+
+- [ ] The app tells people it has widgets and how to add them, with a callout, a tip or a guide screen. [@tech-widgetkit pp.1400-1402] → [Widgets](widgets.md)
+- [ ] **Run:** The widget can be added the way a user would: press and hold the Home Screen, tap +, find the app, choose the widget. [@tech-widgetkit p.1402] → [Widgets](widgets.md)
+- [ ] An intent that people run over and over and that powers the widget is donated, through `IntentDonationManager` or `donate()` on the intent. [@tech-widgetkit pp.1402-1403] → [Smart Stack relevance](smart-stack-relevance.md)
+- [ ] An intent that will matter at a known later time is declared as a `RelevantIntent` with that date range. [@tech-widgetkit pp.1403-1404] → [Smart Stack relevance](smart-stack-relevance.md)
+- [ ] Entries whose importance changes over time carry a `TimelineEntryRelevance` score. [@tech-widgetkit p.1405] → [Smart Stack relevance](smart-stack-relevance.md)
+
+## Related
+
+- [Add a widget](add-a-widget.md): building the widget step by step, and fixing a failed item in context
+- [Widgets](widgets.md): purpose, sizes, signed-out and empty states, the red X, telling users
+- [TimelineProvider and the widget building blocks](timelineprovider.md): entries, reload policies, the configuration, reloading by kind
+- [Interactive widgets](interactive-widgets.md): buttons and toggles backed by App Intents
+- [App Groups](app-groups.md): the shared defaults suite
+- [Smart Stack relevance](smart-stack-relevance.md): donations, relevant intents and scores

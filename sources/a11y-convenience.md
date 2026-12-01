@@ -37,5 +37,7 @@ Small accessibility utility APIs that fit no single earlier chapter. `AXNameFrom
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Supporting Zoom](../wiki/zoom-support.md) · topic · pp.295-302
+- [AXMFiHearingDevice](../wiki/axmfihearingdevice.md) · api · pp.292-295
+- [AXNameFromColor](../wiki/axnamefromcolor.md) · api · pp.289-292
 <!-- /generated:derived -->

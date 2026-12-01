@@ -35,5 +35,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [What the book covers and what it leaves out](../wiki/book-scope.md) · topic · pp.14-15
 <!-- /generated:derived -->

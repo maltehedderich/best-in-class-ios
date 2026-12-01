@@ -33,5 +33,6 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [User experience](../wiki/user-experience.md) · hub · pp.1010-1011
+- [Breaking conventions tactfully](../wiki/breaking-conventions.md) · topic · pp.1010-1011
 <!-- /generated:derived -->

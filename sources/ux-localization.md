@@ -43,10 +43,18 @@ Internationalization means designing an app for a global audience; localization,
 
 - The text gives `-AppleLocale (en-AU)` as the locale launch argument, but the screenshot of the scheme editor shows `-AppleLanguages (es)`. [@ux-localization p.781]
 - The text tells the reader to edit "Application Region" under Run > Options; the screenshot labels that setting "App Region". [@ux-localization p.783]
-- The printed output comments for the `Measurement` examples are inconsistent: 100 miles is shown as "160,934 km", the Arabic result for 10 miles reads 390.61 km, and the `NumberFormatter` example switches from "0,322 km" to "0.321868 km". Treat them as illustrative. [@ux-localization pp.784-786]
+- The `NumberFormatter` example's output comments switch from the French "0,322 km" to "0.321868 km", with a decimal point and six digits after setting four minimum significant digits; treat that output as illustrative. Two other outputs only look wrong: "160,934 km" for 100 miles is French decimal notation for 160.934 km, and the Arabic result for 10 miles, which reads ٣٩٠٫٦١ (390.61) in the extracted text, is 16.093 with its digits reversed, probably by right-to-left extraction. [@ux-localization pp.784-786]
 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Color meaning across cultures](../wiki/cultural-color-meaning.md) · topic · p.778, pp.789-790
+- [Internationalization](../wiki/internationalization.md) · topic · pp.774-779, pp.790-791
+- [Text direction and length across languages](../wiki/text-direction-and-length.md) · topic · pp.776-778, pp.779-780, pp.787-789
+- [Measurement and MeasurementFormatter](../wiki/measurement.md) · api · pp.784-787
+- [Speech attributes for attributed strings](../wiki/accessibility-speech-attributes.md) · api · p.787
+- [Localize an app](../wiki/localize-an-app.md) · playbook · pp.774-791
+- [Localization checklist](../wiki/localization-checklist.md) · checklist · pp.774-791
+- [Launch arguments](../wiki/launch-arguments.md) · tool · pp.780-783
+- [Testing other languages and regions](../wiki/testing-localization.md) · tool · pp.779-784
 <!-- /generated:derived -->

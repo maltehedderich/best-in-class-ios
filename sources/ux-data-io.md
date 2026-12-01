@@ -48,5 +48,10 @@ Data import and export, framed as giving people ownership of what they put into 
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Data import and export](../wiki/data-import-and-export.md) · topic · pp.968-970, pp.976-983, pp.986-987
+- [The share sheet](../wiki/share-sheet.md) · topic · pp.982-986
+- [Content types and custom UTTypes](../wiki/uttype.md) · api · pp.970-975
+- [Transferable](../wiki/transferable.md) · api · pp.970-976
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.984-985
+- [Let people share and export content](../wiki/share-content.md) · playbook · pp.968-987
 <!-- /generated:derived -->

@@ -1,0 +1,68 @@
+---
+type: api
+title: ViewThatFits
+summary: Give ViewThatFits several alternatives, such as a long and a short string, and it shows the first one that fits the available space.
+aliases: [ViewThatFits, long and short string variants, adaptive text]
+domains: [ux]
+frameworks: [swiftui]
+platforms: [iphone, ipad]
+sources: [ux-text pp.940-941]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# ViewThatFits
+
+`ViewThatFits` is a SwiftUI container. You pass it a closure of views, and it displays the one that fits the available space [@ux-text p.940]. The book recommends it for text, since devices come in many sizes and forms and text should adapt to them [@ux-text p.940].
+
+## When to use
+
+- If a string has a shorter version ("Try it out for free today!" and "Try today!") → offer both inside `ViewThatFits`. [@ux-text p.940]
+- Order the views from largest to smallest. It goes down the list and picks the first that fits. [@ux-text p.940]
+- If the fit should be tested on the vertical axis → specify the axis; horizontal is the default. [@ux-text p.940]
+
+If the text could simply wrap, see [Wrap text instead of truncating it](text-truncation-and-wrapping.md) first.
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| `ViewThatFits { … }` | SwiftUI view | Shows the first child that fits the given axis | [@ux-text p.940] |
+| Axis | argument | Horizontal by default; the book names no label or type for it | [@ux-text p.940] |
+
+## Example
+
+The sample toggles the font size on tap. A larger font makes `ViewThatFits` evaluate again, and when the long string no longer fits horizontally, the short one appears [@ux-text pp.940-941] ([full listing](../raw/chapters/ux-text.md#p940)):
+
+```swift
+// Adapted from [@ux-text pp.940-941]
+@State private var fontSize: CGFloat = 20.0
+
+VStack {
+    // …
+    ViewThatFits {
+        Text("Try it out for free today!")
+        Text("Try today!")
+    }
+    .font(.system(size: fontSize,
+                  weight: .black,
+                  design: .default))
+}
+.padding()
+.onTapGesture {
+    fontSize = (fontSize == 20.0) ? 40.0 : 20.0
+}
+```
+
+## Gotchas
+
+- The sample sets a fixed point size with `.system(size:)`, although the chapter says to avoid hard-coded sizes. The chapter's notes treat it as a demo. [@ux-text pp.940-941]
+- **Not in the book:** how `ViewThatFits` behaves with Dynamic Type text styles, or when no alternative fits. The sample shows only two strings. [@ux-text pp.940-941]
+- **Not in the book:** the argument that selects the axis; the text says only that it is horizontal by default. [@ux-text p.940]
+
+## Related
+
+- [Wrap text instead of truncating it](text-truncation-and-wrapping.md): the first choice when text is too long
+- [Layouts that survive large text](dynamic-type-layout.md): layouts that adapt to larger text
+- [Text that works](text-principles.md): the principles that make text hold up

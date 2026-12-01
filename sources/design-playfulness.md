@@ -39,5 +39,5 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Playfulness](../wiki/playfulness.md) · topic · pp.551-563
 <!-- /generated:derived -->

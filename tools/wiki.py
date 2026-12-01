@@ -62,9 +62,10 @@ SECTIONS: dict[str, list[tuple[str, bool]]] = {
     "tool": [("When to use", True), ("Setup", False), ("Usage", True), ("Reading the result", False),
              ("Tips", False), ("Related", True)],
 }
-CLAIM_SECTIONS = {"Rules", "Pitfalls", "Gotchas", "Tips", "Principles", "When to use", "Checks", "Steps"}
+CLAIM_SECTIONS = {"Rules", "Pitfalls", "Gotchas", "Tips", "Principles", "When to use", "Checks", "Steps",
+                  "How to test", "Examples"}
 NAVIGATION_FILES = ("index.md", "overview.md", "backlog.md")    # their links must resolve too
-TABLE_SECTIONS = {"Symbols", "Usage", "How it works", "Reading the result"}   # table rows here need a citation too
+TABLE_SECTIONS = {"Symbols", "Usage", "How it works", "Reading the result", "Examples"}   # table rows here need a citation too
 
 COPY_N = 8              # n-gram size of the verbatim check
 COPY_WARN = 12          # words in a row that match a cited chapter, outside quotation marks

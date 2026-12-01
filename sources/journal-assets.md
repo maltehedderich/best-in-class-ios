@@ -32,5 +32,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Development assets](../wiki/development-assets.md) · tool · pp.1453-1456
 <!-- /generated:derived -->

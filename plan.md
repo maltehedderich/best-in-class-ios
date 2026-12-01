@@ -29,10 +29,10 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] `AGENTS.md` v1
     - [x] Checkpoint: human review of manifest and templates
 - [x] **Phase 4: Build and lint tooling**
-- [ ] **Phase 5: Compile the wiki**
+- [x] **Phase 5: Compile the wiki**
     - [x] 5.1 Pilot cluster, critique, templates locked
-    - [ ] 5.2 Fan out over all manifest clusters
-    - [ ] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
+    - [x] 5.2 Fan out over all manifest clusters
+    - [x] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
 - [ ] **Phase 6: Integrate and verify**
     - [ ] 6.1 Integration and `overview.md`
     - [ ] 6.2 Faithfulness check
@@ -238,6 +238,20 @@ Each agent receives `AGENTS.md`, the templates, the manifest (the list of valid 
 **5.3** Run `build` and `lint <cluster-id>` after every batch, and fix errors before the next one.
 
 **Done when:** every manifest page exists with `status: draft` and `lint --complete` reports 0 errors.
+
+**Result (5.2 and 5.3 done):** All 295 manifest pages exist as `draft`: 152 topics, 89 api pages, 16 tools, 18 playbooks, 14 checklists and 6 hubs, about 27,400 lines in all. `lint --complete` reports 0 errors and 0 warnings, `manifest.py check` is clean, and the 107 tests pass.
+
+How the work ran:
+- **Writers:** 49 agents, each with a notes file. They wrote in three stages, so that later pages could link what earlier ones say:
+  - Opus wrote topics first.
+  - Sonnet wrote each cluster's api and tool pages next, showing the next form of a sample instead of repeating the topic's.
+  - Opus wrote playbooks, checklists and hubs last, so they could link the pages that carry each `**Not in the book:**` bullet.
+- **Second pilot:** the first design and tooling clusters served as one. It led to rules for framework-neutral code, syntax slips in book code, commands and plists, cross-chapter citations for contradictions about an owned API, the strength of claims, and grepping the whole book before declaring a gap. Lint now also requires citations under How to test and Examples.
+- **New checklist item kind:** the design checklists added `**Mockup:**` for items that can only be checked in the design file.
+- **Manifest changes:** writers widened `sources` ranges inside their chapters and sharpened summaries the book did not support. That came to 80 changed manifest lines.
+- **Central edits by the orchestrator:** platform, framework and domain fixes, a contrast rule moved to its owning page, one duplicated sample removed, a digest and a source card corrected, and an extraction artifact (reversed right-to-left digits on ux-localization p.786) named as such.
+
+The pages carry 652 `**Not in the book:**` bullets. Writers' open questions, suspected book errors, split candidates, cross-page changes for 6.1 and rule friction are merged into `backlog.md`; the log has one `compile` entry per cluster.
 
 ## Phase 6: Integrate and verify
 

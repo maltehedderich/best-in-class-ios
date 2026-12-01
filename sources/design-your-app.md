@@ -46,5 +46,10 @@ The chapter has no takeaways section; the points below come from its TL;DR and m
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [iPad](../wiki/ipad.md) · hub · pp.414-415
+- [App mission statement](../wiki/app-mission-statement.md) · topic · pp.398-407
+- [Designing for iPad](../wiki/ipad-design.md) · topic · pp.414-415
+- [Scoping version one](../wiki/version-one-scope.md) · topic · pp.409-413
+- [Target audience and positioning](../wiki/target-audience.md) · topic · pp.407-409, pp.413-416
+- [Start an app design from nothing](../wiki/start-an-app-design.md) · playbook · pp.398-416
 <!-- /generated:derived -->

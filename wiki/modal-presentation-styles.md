@@ -1,0 +1,76 @@
+---
+type: topic
+title: Modal presentation styles
+summary: "Sheet styles, full screen and popover differ in how much they cover and how they are dismissed. A full-screen presentation has no built-in way out."
+aliases: [modalPresentationStyle, overFullScreen, formSheet, Form Sheets, Fullscreen, Popover, page sheet, cross dissolve, modal transition style]
+domains: [design, ux]
+frameworks: [uikit]
+platforms: [iphone, ipad]
+sources: [design-modality pp.501-503, ux-transitions pp.756-758, ux-transitions p.761, ux-transitions p.768, ux-transitions p.772]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Modal presentation styles
+
+Once a screen should be modal, its style decides how much of the screen it covers and how the user gets out of it [@design-modality p.502]. In UIKit you pick a style by assigning it to the presented view controller's `modalPresentationStyle`; the stock styles need no further customization [@ux-transitions pp.756-757]. A separate transition style changes how the controller animates on the way [@ux-transitions p.758]. Whether to present modally at all is on [Modality](modality.md).
+
+## Rules
+
+- If the style takes the whole screen (full screen) → add a close button; the presentation has no exit of its own. [@design-modality pp.501-502]
+- If the content under the presented controller must stay visible (a blur, a see-through view) → use `overFullScreen`. The other full-screen style removes the views beneath, and you need no custom transition for this. [@ux-transitions p.757; @ux-transitions p.772]
+- If you want the content centered at a size you choose → use `formSheet` and override `preferredContentSize`. It only differs from a page sheet in a regular horizontal and vertical size class. [@ux-transitions p.757]
+- Use `currentContext` only over a view controller whose `definesPresentationContext` is `true`; the new controller covers that one's content. [@ux-transitions p.757]
+- Use a popover for small modal content, mostly on iPad; the book calls it the "tool tip" of iOS. [@design-modality p.502]
+- Combine a transition style with a presentation style where it helps; many of them work together (a page sheet with a cross dissolve, for example). The partial page curl needs a full-screen presentation. [@ux-transitions p.758]
+- Try each stock style before you write a custom transition; build one only when you need full control over where the controller starts, where it ends and how it moves. [@ux-transitions p.758]
+- If you write a custom transition → set `.custom`; the setup is on [Custom view controller transitions](custom-view-controller-transitions.md). [@ux-transitions p.757; @ux-transitions p.768]
+
+## How it works
+
+How the kinds of modal look to the user [@design-modality p.502]:
+
+| Kind | Covers | Way out | Page |
+|---|---|---|---|
+| Automatic, page and form sheets | Not the whole view: a sheet with rounded edges | Slide it down to dismiss; recent iOS versions add a little padding at its top | [@design-modality p.502] |
+| Full screen | The whole view | None built in: add a close button | [@design-modality p.502] |
+| Popover | Usually a small part of the screen | not shown | [@design-modality p.502] |
+
+The UIKit values the book lists [@ux-transitions p.757]:
+
+| `modalPresentationStyle` | What it does | Page |
+|---|---|---|
+| `automatic` | The system picks the most fitting style | [@ux-transitions p.757] |
+| `currentContext` | Presents over the content of the controller whose `definesPresentationContext` is `true` | [@ux-transitions p.757] |
+| `none` | No further adaptation happens | [@ux-transitions p.757] |
+| `fullScreen` | Covers the entire screen and removes the views underneath | [@ux-transitions p.757; @ux-transitions p.772] |
+| `pageSheet` | The classic card: covers most of the screen, not all, with rounded top edges | [@ux-transitions p.757] |
+| `formSheet` | Centers the content; looks like `pageSheet` unless both size classes are regular (an iPad not sharing its screen); size it with `preferredContentSize` | [@ux-transitions p.757] |
+| `overFullScreen` | Like `fullScreen`, but the views underneath stay | [@ux-transitions p.757] |
+| `custom` | Your own transition objects run the presentation | [@ux-transitions p.757] |
+
+The presentation style tells the system where the controller begins and where it ends up; the transition style tells it how to animate on the way, such as a cross dissolve or the page curl that suits reading apps [@ux-transitions p.758]. The design chapter counts the remaining styles, such as showing content over a given context or a custom transition, as mostly programming details [@design-modality p.503].
+
+## Pitfalls
+
+- Stock full-screen presentation removes the views beneath the presented controller. A blur or a transparent view then has nothing to hint at, which gives odd results. [@ux-transitions p.772]
+- p.756 prints `myViewController.modalPresentationStyle == .fullScreen`, a comparison where the text means an assignment. [@ux-transitions p.756]
+- p.772 names the style by its Objective-C name, `UIModalPresentationOverFullScreen`; p.757 prints `overFullScreen`. [@ux-transitions p.757; @ux-transitions p.772]
+- The book disagrees with itself on custom transitions: p.768 says to start one with `.custom`, while the sample on p.761 sets `.overFullScreen` together with a custom `transitioningDelegate`. [@ux-transitions p.761; @ux-transitions p.768]
+- Page and form sheets can adapt and present a little differently, but neither covers the whole view. [@design-modality p.502]
+- **Not in the book:** p.758 describes cross dissolve and the partial page curl, but prints neither the property that sets a transition style nor its values. [@ux-transitions p.758]
+- **Not in the book:** the cited pages print no code for presenting a popover or anchoring it. [@design-modality p.502]
+- **Not in the book:** the cited pages show these styles in UIKit only; they name no SwiftUI way to present a sheet, a full-screen modal or a popover. [@ux-transitions pp.756-758]
+
+## How to test
+
+- The book's sample project shows every presentation style in `CVCTFig1View.swift` and every transition style in `CVCTFig2View.swift`; try them all to get a feel for them. [@ux-transitions pp.757-758]
+- Present a blurred or translucent controller full screen: with `fullScreen` the content underneath goes away, with `overFullScreen` it shows through. [@ux-transitions p.772]
+
+## Related
+
+- [Modality](modality.md): whether to present modally, and the exit every modal needs
+- [Half-height sheets and detents](sheets-and-detents.md): a sheet that stops partway up the screen
+- [Custom view controller transitions](custom-view-controller-transitions.md): the objects behind `.custom`, and when a stock style is enough
+- [Reducing modality on iPad](reducing-modality-on-ipad.md): why the popover and the modal often give way to inline content on iPad

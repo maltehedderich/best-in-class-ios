@@ -37,4 +37,5 @@ The chapter has no body text: p. 355 holds only the title, and the only content 
 
 <!-- generated:derived -->
 - [Accessibility](../wiki/accessibility.md) · hub · p.356
+- [Assistive Access](../wiki/assistive-access.md) · topic · pp.355-356
 <!-- /generated:derived -->

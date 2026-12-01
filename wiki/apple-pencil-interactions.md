@@ -1,0 +1,102 @@
+---
+type: api
+title: Apple Pencil interactions
+summary: "Limit drawing to the Pencil with the drawing policy, honor the user's double-tap preference, return custom data for the screenshot gesture, and accept Scribble."
+aliases: [drawingPolicy, UIPencilInteraction, preferredTapAction, UIScreenshotServiceDelegate, UIIndirectScribbleInteraction, Pencil double tap, Scribble, pencil-only drawing]
+domains: [technologies]
+frameworks: [uikit]
+platforms: [iphone, ipad]
+sources: [tech-pencilkit pp.1252-1255]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Apple Pencil interactions
+
+The Pencil's own features, beyond drawing, are UIKit interactions and delegates: a drawing policy on the canvas, the double tap, the screenshot gesture and Scribble in empty space [@tech-pencilkit pp.1252-1255]. When they matter is on [PencilKit](pencilkit.md); the canvas is on [PKCanvasView and PKToolPicker](pkcanvasview.md).
+
+## When to use
+
+- If only the Pencil should draw → set the canvas's `drawingPolicy`. The `UIPencilInteraction.prefersPencilOnlyDrawing` boolean is the global setting. [@tech-pencilkit p.1252]
+- If the app reacts to the Pencil's double tap → follow the user's preferred action from Settings; if you can't, switch modes non-destructively. [@tech-pencilkit p.1253]
+- If a screenshot made with the Pencil should produce something else (a PDF) → adopt `UIScreenshotServiceDelegate`. [@tech-pencilkit p.1254]
+- If empty space should accept handwriting, as Reminders does → install `UIIndirectScribbleInteraction` on a view and adopt its protocol. [@tech-pencilkit p.1255]
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| `drawingPolicy` | property of the canvas | Sets which input draws | [@tech-pencilkit p.1252] |
+| `UIPencilInteraction.prefersPencilOnlyDrawing` | global setting | When on, the canvas takes input from the Pencil only | [@tech-pencilkit p.1252] |
+| `UIPencilInteraction`, `UIPencilInteractionDelegate` | interaction and protocol | Report a double tap through `pencilInteractionDidTap(_:)` | [@tech-pencilkit p.1253] |
+| `UIPencilInteraction.preferredTapAction` | class property | The user's choice: `.ignore`, `.switchEraser`, `.switchPrevious`, `.showColorPalette`, `.showInkAttributes` | [@tech-pencilkit p.1253] |
+| `UIScreenshotServiceDelegate` | protocol | Provides your data when a screenshot is taken with the Pencil | [@tech-pencilkit p.1254] |
+| `screenshotService.delegate` | property of `UIWindowScene` | Where you set that delegate | [@tech-pencilkit p.1254] |
+| `UIIndirectScribbleInteraction` | interaction | Lets any empty area accept Scribble input | [@tech-pencilkit p.1255] |
+
+| Drawing policy | Behavior | Page |
+|---|---|---|
+| Any | Finger, stylus or Apple Pencil all draw | [@tech-pencilkit p.1252] |
+| Pencil | The Pencil draws; fingers scroll or make smart selections | [@tech-pencilkit p.1252] |
+| Default | Follows the global setting while the tool picker shows; with it hidden, only the Pencil draws | [@tech-pencilkit p.1252] |
+
+## Example
+
+React to the double tap by following the user's setting [@tech-pencilkit pp.1253-1254]; [full listing](../raw/chapters/tech-pencilkit.md#p1253).
+
+```swift
+// Adapted from [@tech-pencilkit pp.1253-1254]
+let interaction = UIPencilInteraction()
+interaction.delegate = self
+view.addInteraction (interaction)
+
+extension MyViewController: UIPencilInteractionDelegate {
+    func pencilInteractionDidTap(_ interaction: UIPencilInteraction) {
+        switch UIPencilInteraction.preferredTapAction {
+        case .ignore:
+            print("doNothing()")
+        case .switchEraser:
+            switchEraser()
+        // …
+        @unknown default:
+            print("Unknown interaction.")
+        }
+    }
+}
+```
+
+Hand back your own PDF for the Pencil screenshot [@tech-pencilkit pp.1254-1255]; [full listing](../raw/chapters/tech-pencilkit.md#p1254). The book prints it with typos; see Gotchas.
+
+```swift
+// Adapted from [@tech-pencilkit pp.1254-1255]
+class DrawingViewController: UIScreenshotServiceDelegate {
+    override func viewwillAppear() {
+        super.viewWillAppear()
+        let scene = view.window.windowScene
+        scene.screenshotService.delegate = self
+    }
+}
+
+func screenshotService( UIScreenshotService, generatePDFRepresentationWithCompletion: (Data?, Int, CGRect) -> Void) {
+    // Generate .pdf data
+    // Handle indexOfPage
+    // handle rectIncurrentPage in .pdf coordinates, which is bottom left, not top right like view.
+}
+```
+
+## Gotchas
+
+- Prefer the user's configured double-tap action; Apple has default uses for the tap and the user can change them in Settings. [@tech-pencilkit p.1253]
+- If you cannot follow the preference, switch modes non-destructively. [@tech-pencilkit p.1253]
+- `.prefersPencilOnlyDrawing` is global; `drawingPolicy` sets the choice on one canvas. [@tech-pencilkit p.1252]
+- The screenshot sample's `.pdf` page rectangle uses PDF coordinates, whose origin is the bottom left, not the top as in a view. [@tech-pencilkit pp.1254-1255]
+- The screenshot sample is printed with typos: `viewwillAppear()` in lowercase, `class DrawingViewController: UIScreenshotServiceDelegate` without a superclass, a method signature with an unnamed first parameter, and `view.window.windowScene` without optional chaining. Kept as printed, not compiled here. [@tech-pencilkit p.1254]
+- If you target iOS 16 or later, older PencilKit samples toggle a blurred navigation bar for latency (`updateNavigationBarBackground()`); PencilKit now does this internally, so the code is no longer needed. [@tech-pencilkit pp.1252-1253]
+- **Not in the book:** `UIIndirectScribbleInteraction` has no sample and the book does not name its delegate methods. [@tech-pencilkit p.1255]
+- **Not in the book:** the helper calls `switchEraser()`, `enablePreviousTool()`, `toggleColorPallete()` and `presentInkingMetadata()` are not printed, and neither is how to read or set `drawingPolicy`. [@tech-pencilkit pp.1252-1253]
+
+## Related
+
+- [PencilKit](pencilkit.md): when to use these features in a drawing app
+- [PKCanvasView and PKToolPicker](pkcanvasview.md): the canvas that `drawingPolicy` belongs to

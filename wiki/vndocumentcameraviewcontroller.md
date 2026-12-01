@@ -1,0 +1,106 @@
+---
+type: api
+title: Document scanning and text recognition
+summary: "The document camera returns page images only. Run a Vision text request on each page, off the main thread, and choose accuracy or speed."
+aliases: [VNDocumentCameraViewController, VNDocumentCameraScan, VNRecognizeTextRequest, recognitionLevel, document scanner, OCR, scan documents]
+domains: [technologies]
+frameworks: [uikit]
+platforms: [iphone, ipad]
+sources: [tech-visionkit pp.1370-1376]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Document scanning and text recognition
+
+`VNDocumentCameraViewController` is the ready-made scanner from Files, Messages, Notes and Mail. It needs no interface setup, evens out the lighting, fixes the perspective and lets users crop [@tech-visionkit p.1370]. It hands you a `VNDocumentCameraScan` of images and no text, so you process it with Vision [@tech-visionkit pp.1370-1371]. For bridging it into a SwiftUI app, see [UIViewControllerRepresentable](uiviewcontrollerrepresentable.md).
+
+## When to use
+
+- If you scan paper documents and need no live capture → use the document camera; it is faster and simpler than the data scanner. [@tech-visionkit p.1370]
+- If you need the text → run a `VNRecognizeTextRequest` on each page image; the scan has no text of its own. [@tech-visionkit pp.1370-1371]
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| `VNDocumentCameraViewController.isSupported` | type property | Check before presenting | [@tech-visionkit p.1371] |
+| `delegate` | property | Receives the result | [@tech-visionkit p.1371] |
+| `documentCameraViewController(_:didFinishWith:)` | delegate method | Delivers a `VNDocumentCameraScan` | [@tech-visionkit p.1373] |
+| `pageCount`, `imageOfPage(at:)` | properties of the scan | Number of pages and a page's image | [@tech-visionkit pp.1373-1374] |
+| `VNRecognizeTextRequest(completionHandler:)` | initializer | The Vision request that reads the text | [@tech-visionkit p.1372] |
+| `recognitionLevel` | property | `.accurate` in the sample | [@tech-visionkit pp.1372-1373] |
+| `usesLanguageCorrection` | property | `true` in the sample, for better results | [@tech-visionkit pp.1372-1373] |
+| `VNImageRequestHandler(cgImage:)` | initializer | Runs the request on a page image; see [Vision requests](vnimagerequesthandler.md) | [@tech-visionkit p.1374] |
+
+## Example
+
+Present the scanner when it is supported and assign the delegate [@tech-visionkit p.1371]; [full listing](../raw/chapters/tech-visionkit.md#p1371).
+
+```swift
+if VNDocumentCameraViewController.isSupported {
+    let docScanner = VNDocumentCameraViewController()
+    docScanner.delegate = self
+    present(docScanner, animated: true)
+} else {
+    print("Scanning is not supported.")
+}
+```
+
+Process the first page when the user finishes. You dismiss the controller yourself [@tech-visionkit pp.1370-1374]; [full listing](../raw/chapters/tech-visionkit.md#p1373).
+
+```swift
+// Adapted from [@tech-visionkit pp.1373-1374]
+func documentCameraViewController(_ controller: VNDocumentCameraViewController,
+                                  didFinishWith scan: VNDocumentCameraScan) {
+    controller.dismiss(animated: true) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            guard scan.pageCount > 0 else { return }
+            guard let cgImage = scan.imageOfPage(at: 0).cgImage else { return }
+            let request = VNImageRequestHandler(cgImage: cgImage)
+            do {
+                try request.perform([self.textRequest])
+            } catch {
+                print(error)
+            }
+        }
+    }
+}
+```
+
+The text request collects the results into one string and returns to the main queue [@tech-visionkit pp.1372-1373]; [full listing](../raw/chapters/tech-visionkit.md#p1372).
+
+```swift
+// Adapted from [@tech-visionkit p.1372]
+textRequest = VNRecognizeTextRequest(completionHandler: { (request, error) in
+    // … error and empty-result checks
+    var allResults = ""
+    for scannedText in results {
+        guard let foundText = scannedText.topCandidates(1).first else { continue }
+        allResults += foundText + "\n"
+    }
+    DispatchQueue.main.async {
+        self.textView.text = allResults
+    }
+})
+textRequest.recognitionLevel = .accurate
+textRequest.usesLanguageCorrection = true
+```
+
+## Gotchas
+
+- You are responsible for dismissing the controller when finished. [@tech-visionkit p.1370]
+- The sample appends `foundText` from `topCandidates(1).first` straight to a `String`, which as printed probably does not type-check. The book defers to the sample project's full code. Kept as printed, not compiled. [@tech-visionkit p.1372]
+- The document scanner knows nothing about the text request; they are independent. Accurate results suit it because no live video is involved; for live video use less accurate values. [@tech-visionkit p.1373]
+- The sample's delegate dispatches off the main queue before Vision runs, and the request's closure returns to main for the text view. [@tech-visionkit pp.1373-1374]
+- The sample uses only page 0 of a scan, which can hold several pages. [@tech-visionkit p.1374]
+- On a pamphlet with text at many positions, Vision read it in a sensible order and made only a few misreads. [@tech-visionkit pp.1375-1376]
+- The accuracy tip names `.balanced`, `.fast` and `.accurate` for the "document scanner", but the sample sets `recognitionLevel` on the text request, and the document camera has no quality argument in the sample. See [VisionKit](visionkit.md). [@tech-visionkit pp.1371-1374; @tech-visionkit p.1376]
+- **Not in the book:** the delegate's error callbacks are left to the sample project, and the pages say nothing on a camera usage key for the document scanner. [@tech-visionkit pp.1370-1374]
+
+## Related
+
+- [VisionKit](visionkit.md): choosing between the three controls
+- [Vision requests and bounding boxes](vnimagerequesthandler.md): the handler and the main-queue rule
+- [UIViewControllerRepresentable](uiviewcontrollerrepresentable.md): wrapping the controller for SwiftUI

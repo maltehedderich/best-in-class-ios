@@ -49,5 +49,9 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [App voice](../wiki/app-voice.md) · topic · pp.438-443, pp.447-450
+- [Interface copy](../wiki/interface-copy.md) · topic · p.439
+- [Voice types](../wiki/voice-types.md) · topic · pp.443-447
+- [Start an app design from nothing](../wiki/start-an-app-design.md) · playbook · pp.440-450
+- [Copy review checklist](../wiki/copy-review-checklist.md) · checklist · pp.447-449
 <!-- /generated:derived -->

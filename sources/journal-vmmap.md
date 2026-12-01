@@ -41,5 +41,6 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Image decoding and downsampling](../wiki/image-downsampling.md) · topic · pp.1442-1444
+- [vmmap](../wiki/vmmap.md) · tool · pp.1440-1444
 <!-- /generated:derived -->

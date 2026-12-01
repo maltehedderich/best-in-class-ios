@@ -41,5 +41,5 @@ Textual context tells VoiceOver and other assistive technologies what kind of te
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Textual context](../wiki/textual-context.md) · topic · pp.162-172
 <!-- /generated:derived -->

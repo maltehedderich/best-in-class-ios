@@ -40,5 +40,14 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [iPad](../wiki/ipad.md) · hub · pp.578-583
+- [Designing for iPad](../wiki/ipad-design.md) · topic · p.572, pp.578-583
+- [Materials and vibrancy](../wiki/materials-and-vibrancy.md) · topic · pp.577-578
+- [Reducing modality on iPad](../wiki/reducing-modality-on-ipad.md) · topic · pp.579-581
+- [Safe areas](../wiki/safe-area.md) · topic · pp.572-575
+- [Sidebars](../wiki/sidebars.md) · topic · pp.583-585
+- [The status bar and home indicator in design](../wiki/status-bar.md) · topic · pp.575-578
+- [Choose navigation and bars for an app](../wiki/choose-navigation-and-bars.md) · playbook · pp.583-585
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.578-585
+- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) · checklist · pp.578-585
 <!-- /generated:derived -->

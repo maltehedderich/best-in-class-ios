@@ -49,5 +49,16 @@ UIAccessibility notifications let an app react to accessibility settings and ass
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility scrolling and page turns](../wiki/accessibility-scrolling.md) · topic · pp.252-253
+- [Bold Text and Button Shapes](../wiki/bold-text-and-button-shapes.md) · topic · pp.257-258
+- [Detecting assistive technologies](../wiki/assistive-technology-status.md) · topic · pp.253-255, pp.261-264
+- [Differentiate Without Color, Invert Colors and Increase Contrast](../wiki/accessibility-color-settings.md) · topic · pp.259-261
+- [Reacting to accessibility settings](../wiki/accessibility-preferences.md) · topic · pp.246-250
+- [Reduce Motion](../wiki/reduce-motion.md) · topic · pp.267-268
+- [Reduce Transparency](../wiki/reduce-transparency.md) · topic · pp.254-255
+- [Screen and layout change notifications](../wiki/screen-change-notifications.md) · topic · pp.251-252
+- [VoiceOver announcements](../wiki/voiceover-announcements.md) · topic · pp.254-257
+- [AccessibilitySettings](../wiki/accessibilitysettings.md) · api · pp.258-259
+- [AXMFiHearingDevice](../wiki/axmfihearingdevice.md) · api · p.267
+- [UIAccessibility notifications](../wiki/uiaccessibility-notifications.md) · api · pp.246-270
 <!-- /generated:derived -->

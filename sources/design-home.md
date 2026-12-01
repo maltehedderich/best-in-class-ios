@@ -44,5 +44,8 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Design](../wiki/design.md) · hub · pp.585-586
+- [Breaking conventions tactfully](../wiki/breaking-conventions.md) · topic · pp.594-597
+- [Clarity, deference and depth](../wiki/ios-design-themes.md) · topic · pp.585-594
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.585-597
 <!-- /generated:derived -->

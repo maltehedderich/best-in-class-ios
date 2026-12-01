@@ -1,0 +1,119 @@
+---
+type: topic
+title: Materials and vibrancy
+summary: "Blur materials add depth and suit Dark Mode. Put text on them with vibrancy so it stays legible."
+aliases: [UIVisualEffectView, UIVibrancyEffect, blur, material, thin material, blur under the status bar]
+domains: [design, technologies]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [tech-dark-mode pp.1109-1113, design-devices pp.577-578]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# Materials and vibrancy
+
+The system materials are the views that blur whatever lies behind them. They work with Dark Mode without extra work, and they express depth, a core idea of Apple's design language [@tech-dark-mode p.1109]. Vibrancy is the partner effect for content on top: it keeps text on a material or an image legible [@tech-dark-mode p.1110]. Use this page for sheets, overlays and any text that sits on a blur.
+
+## Rules
+
+- Use a system material where a surface should read as a layer above the content. Sheets that come up from the bottom of the screen look especially good with one; Maps uses this pattern. [@tech-dark-mode pp.1109-1110]
+- In SwiftUI, give the container a material as its background style, such as `.thinMaterial`. In UIKit, add a `UIVisualEffectView` built with a `UIBlurEffect`. [@tech-dark-mode p.1110]
+- Put text that sits on a material or an image under a vibrancy effect so it stays legible. In UIKit, create a `UIVibrancyEffect` from a blur effect and a style, wrap it in a `UIVisualEffectView`, and add the label to that view's `contentView`. [@tech-dark-mode pp.1110-1111]
+- In SwiftUI, use the `.secondary` foreground style; SwiftUI turns it into vibrancy, even without a material background. [@tech-dark-mode p.1112]
+- If color should pass through the effect → use the vibrancy style `.label`. Every other style adapts to the alpha of the content instead. [@tech-dark-mode p.1112]
+- If content scrolling under the status bar makes it hard to read → put a small blur material view right under the status bar. [@design-devices pp.577-578]
+
+What to do when the user turns on Reduce Transparency is on [Reduce Transparency](reduce-transparency.md).
+
+## How it works
+
+A vibrancy effect amplifies and adjusts the colors of the content layered behind the visual effect, which makes that content more vivid. The label on top takes its look from three things: the material, the content behind it, and the vibrancy effect you pass in [@tech-dark-mode p.1111].
+
+The vibrancy styles of `UIVibrancyEffectStyle`, in the book's listing [@tech-dark-mode p.1112]:
+
+| Style | Raw value | Color handling |
+|---|---|---|
+| `.label` | 0 | Passes color through |
+| `.secondaryLabel`, `.tertiaryLabel`, `.quaternaryLabel` | 1, 2, 3 | Adapts to the alpha of the content |
+| `.fill`, `.secondaryFill`, `.tertiaryFill` | 4, 5, 6 | Adapts to the alpha of the content |
+| `.separator` | 7 | Adapts to the alpha of the content |
+
+## Implementation
+
+### SwiftUI
+
+A material behind a stack, the look of a Maps-style bottom sheet [@tech-dark-mode p.1110]:
+
+```swift
+VStack {
+    content
+}
+.backgroundStyle(.thinMaterial)
+```
+
+Vibrant text over an image: the `.secondary` foreground style is all it takes [@tech-dark-mode p.1112]; [full listing](../raw/chapters/tech-dark-mode.md#p1112).
+
+```swift
+// Adapted from [@tech-dark-mode p.1112]
+ZStack {
+    Image("Healthy Food")
+    Text("Healthy Food")
+        .font(.system(size: 46, weight: .black))
+        .fontWidth(.expanded)
+        .foregroundStyle(.secondary)
+}
+```
+
+### UIKit
+
+A blur view [@tech-dark-mode p.1110]:
+
+```swift
+let blur = UIBlurEffect(style: .light)
+let fxView = UIVisualEffectView(effect: blur)
+view.addSubview(fxView)
+```
+
+The same vibrant label over an image, in `viewDidLoad()` [@tech-dark-mode pp.1110-1111]; [full listing](../raw/chapters/tech-dark-mode.md#p1110).
+
+```swift
+// Adapted from [@tech-dark-mode pp.1110-1111]
+let img = UIImage(named: "Healthy Food")
+let imgView = UIImageView(frame: view.bounds)
+imgView.image = img
+// …
+view.addSubview(imgView)
+
+let blur = UIBlurEffect(style: .prominent)
+let vibrancyFX = UIVibrancyEffect(blurEffect: blur, style: .label)
+let fxView = UIVisualEffectView(effect: vibrancyFX)
+fxView.frame = view.bounds
+
+let label = UILabel()
+label.text = "Healthy Food"
+// …
+fxView.contentView.addSubview(label)
+label.frame = fxView.bounds
+
+view.addSubview(fxView)
+```
+
+## Pitfalls
+
+- The SwiftUI material sample sets `.backgroundStyle(.thinMaterial)` on a `VStack`. That modifier probably only sets the style other views use for their background, so the stack may draw no material on its own. Not compiled here. [@tech-dark-mode p.1110]
+- **Not in the book:** how to size and place the blur view; the three-line UIKit sample adds it with no frame and no constraints. [@tech-dark-mode p.1110]
+- **Not in the book:** a blur view behind the vibrant label. The sample builds the vibrancy effect from a blur effect but adds only the vibrancy view, straight over the image view; the screenshot shows the result. [@tech-dark-mode pp.1110-1111]
+- **Not in the book:** which material sits under the status bar, and how to pin it there; the pages show only before and after screenshots. [@design-devices pp.577-578]
+
+## How to test
+
+Turn on Reduce Transparency and check the fallback: see [Reduce Transparency](reduce-transparency.md#how-to-test). To toggle it from the Mac, use [Accessibility Inspector's Settings mode](accessibility-inspector-settings.md).
+
+## Related
+
+- [Dark Mode](dark-mode.md): the appearance materials adapt to, and elevation, the other way iOS shows depth
+- [Reduce Transparency](reduce-transparency.md): replacing the blur when the user asks for opaque backgrounds
+- [Bar materials and appearance](bar-material-appearance.md): when navigation and tab bars show their material
+- [The status bar and home indicator in design](status-bar.md): the rest of the status bar advice, including why not to hide it

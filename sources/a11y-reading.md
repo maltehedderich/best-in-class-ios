@@ -43,5 +43,7 @@ Raw text: [raw/chapters/a11y-reading.md](../raw/chapters/a11y-reading.md) · Dig
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Accessibility scrolling and page turns](../wiki/accessibility-scrolling.md) · topic · p.147
+- [Speech attributes for attributed strings](../wiki/accessibility-speech-attributes.md) · api · pp.147-149
+- [UIAccessibilityReadingContent](../wiki/uiaccessibilityreadingcontent.md) · api · pp.136-147, pp.149-152
 <!-- /generated:derived -->

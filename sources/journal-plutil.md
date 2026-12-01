@@ -38,5 +38,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [plutil](../wiki/plutil.md) · tool · pp.1445-1448
 <!-- /generated:derived -->

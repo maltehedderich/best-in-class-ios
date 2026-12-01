@@ -49,5 +49,12 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Adapt with size classes, not device checks](../wiki/size-classes.md) · topic · pp.463-464
+- [Keeping the selected row highlighted](../wiki/row-selection-on-pop.md) · topic · pp.464-466
+- [Navigation on iPad](../wiki/navigation-on-ipad.md) · topic · pp.461-464
+- [Navigation structure](../wiki/navigation-structure.md) · topic · pp.450-461, pp.466-469
+- [Tab bars](../wiki/tab-bars.md) · topic · pp.454-455
+- [Transition coordinator](../wiki/uiviewcontrollertransitioncoordinator.md) · api · pp.465-466
+- [Choose navigation and bars for an app](../wiki/choose-navigation-and-bars.md) · playbook · pp.450-469
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.461-464
 <!-- /generated:derived -->

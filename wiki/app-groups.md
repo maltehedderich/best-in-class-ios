@@ -1,0 +1,64 @@
+---
+type: api
+title: App Groups
+summary: "Enable the same app group on the app and its extensions or widgets so they can share user defaults and other stores."
+aliases: [App Groups, shared UserDefaults, app group container, shared defaults]
+domains: [technologies]
+frameworks: [swiftui, uikit]
+platforms: [iphone, ipad]
+sources: [tech-extensions pp.1320-1321, tech-widgetkit pp.1393-1396]
+currency: unchecked
+status: draft
+last_reviewed: 2026-11-30
+---
+
+# App Groups
+
+A capability that gives an app and its other targets access to shared group containers, such as shared user defaults [@tech-extensions pp.1320-1321]. It applies to share and action extensions and to every other target you add, including widget extensions [@tech-extensions p.1321]. Why extensions need it, and what else to share, is on [Share and action extensions](share-and-action-extensions.md).
+
+## When to use
+
+- If an extension or widget needs data the main app owns → enable App Groups on both targets and read shared user defaults. [@tech-extensions p.1320; @tech-widgetkit p.1393]
+- If you only cache lightweight identifiers or app-specific data → shared defaults are enough. [@tech-extensions p.1321]
+- If the extension needs the app's model layer → put the models in a Swift package or framework, and share the data. [@tech-extensions p.1321]
+- If a widget button changes state → store it in shared defaults; see [Interactive widgets](interactive-widgets.md). [@tech-widgetkit p.1393]
+
+## Setup
+
+- In the project's Signing & Capabilities tab, select the extension target, add the App Groups capability and enable it. Do the same on the main app target. [@tech-extensions p.1321; @tech-widgetkit p.1393]
+- The sample project does not ship with App Groups enabled, because it needs team identifiers; to run the widget sample, enable it on the app and the widget extension first. [@tech-widgetkit p.1393]
+
+## Symbols
+
+| Symbol | Kind | What it does | Page |
+|---|---|---|---|
+| App Groups | capability | Allows access to group containers shared among related apps, and some interprocess communication | [@tech-extensions p.1321] |
+| `UserDefaults(suiteName:)` | initializer | Opens the shared defaults for the group's name | [@tech-widgetkit p.1394] |
+| `integer(forKey:)` | method | Reads a stored number | [@tech-widgetkit p.1394] |
+| `set(_:forKey:)` | method | Writes a value | [@tech-widgetkit p.1394] |
+
+## Example
+
+The widget sample keeps a count in the shared defaults, so the app and the widget read the same number [@tech-widgetkit p.1394] ([full listing](../raw/chapters/tech-widgetkit.md#p1394)). The sample is not tied to one UI framework:
+
+```swift
+// Adapted from [@tech-widgetkit p.1394]
+private static let sharedDefaults: UserDefaults = UserDefaults(suiteName: "CHANGE_TO_YOUR_APP_GROUP_NAME")!
+// …
+var count = sharedDefaults.integer(forKey: "count")
+// …
+sharedDefaults.set(count, forKey: "count")
+```
+
+## Gotchas
+
+- The sample passes a placeholder as the group name and force-unwraps the defaults. Replace the name with your group's. [@tech-widgetkit p.1394]
+- The book enables the capability on both the app and the extension target "so you'll have access" to the shared defaults. [@tech-widgetkit p.1393]
+- **Not in the book:** how to create or name the group identifier, and how to reach the group's file container. The book names "other stores" and group containers but prints no sample. [@tech-extensions p.1321]
+- **Not in the book:** how a widget or extension learns that the app changed the defaults. The widget sample reloads through a timeline policy and the app reads the count when the scene phase changes. [@tech-widgetkit pp.1394-1396]
+
+## Related
+
+- [Share and action extensions](share-and-action-extensions.md): the extensions that rely on shared defaults
+- [Interactive widgets](interactive-widgets.md): the full counter sample that reads and writes the shared count
+- [TimelineProvider](timelineprovider.md): the widget side that vends the count

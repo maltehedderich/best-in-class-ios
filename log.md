@@ -211,3 +211,378 @@ Append-only record of operations, newest at the bottom. Format and operation nam
 - `backlog.md`: new "Suspected book errors" table (6 rows) and "Split and merge candidates"; 7 open questions, one images row (the scoreboard, pp.26-27), one missing-page entry (the SwiftUI Dynamic Type fix, a11y-inspector pp.365-368).
 - State: `manifest.py check` 0 errors, lint 0 errors and 12 warnings (11 links to planned pages, 1 count of unwritten pages), 106 tests pass. Not committed.
 - Open: the human review of the pilot, so 5.1 stays unticked in `plan.md`. The pilot only had accessibility pages. It did not exercise a design topic (`## Examples`, no code), an api page with `## Setup`, or a command-line tool page: treat the first design cluster and the first tooling cluster of 5.2 as a second pilot before fanning out.
+
+## [2026-11-30] compile | a11y-foundations
+- Wrote 2 pages: `accessibility-mindset`, `voiceover-gestures`. The other 6 (`accessibility`, `accessibility-elements`, `accessibility-labels-hints-values`, `accessibility-traits`, `voiceover`, `screen-curtain`) are pilot pages from 5.1.
+- Manifest: `voiceover-gestures` widened by a11y-voiceover p.48, a11y-actions pp.81-82 and pp.85-87, and a11y-navigation pp.180-184. The reason: cite both of the book's versions of the activate and Magic Tap gestures, and the read-all page turn.
+- `voiceover-gestures` has a gesture table, then a second table that maps gestures to the overrides they call. `accessibility-mindset` has no code and no Examples.
+- Open: the two-finger swipe down reads "from the bottom" on a11y-voiceover p.37 but reads to the end on a11y-navigation pp.183-184. See backlog.
+
+## [2026-11-30] compile | a11y-voiceover-navigation
+- Wrote 6 pages: `screen-change-notifications`, `accessible-modal-dismissal`, `accessible-gesture-controls`, `accessible-navigation`, `voiceover-reading-order`, `accessibility-scrolling`. `flattening-accessibility-hierarchy` and `accessibilityelement-children` came from the 5.1 pilot. No manifest changes.
+- `screen-change-notifications` puts the SwiftUI sample that crashes on purpose under Pitfalls, and keeps Implementation for working UIKit code.
+- `accessible-modal-dismissal` shows the p.46 escape override as printed, without `override`, and flags it. `accessible-navigation` has no code; its Examples hold the chapter's three screenshots.
+- `voiceover-reading-order` owns the alias `accessibility(hidden:)` but could not name the second spelling on a11y-custom-content p.118, which lay outside its sources. AGENTS.md now allows it; listed for 6.1.
+- Open: `.layoutChanged` with `nil`, `accessibilityViewIsModal` code, the VoiceOver-only navigation button, a UIKit sort priority, three-finger scroll directions; four suspected book errors. See backlog.
+
+## [2026-11-30] compile | a11y-rotor-actions
+- Wrote 4 pages: `custom-accessibility-actions`, `magic-tap`, `accessibility-custom-content`, `axcustomcontent` (144 lines). `voiceover-rotor`, `uiaccessibilitycustomrotor`, `accessibilityrotor` and `uiaccessibilityaction` came from the 5.1 pilot.
+- Manifest: `magic-tap` sources a11y-actions pp.86-88 → pp.85-88. Its summary now describes the gesture without choosing between the book's two versions.
+- `custom-accessibility-actions` shows Toggle Favorite (p.80) and the image variant (p.83). The game-list sample (a11y-preferences pp.273-274) lives on `assistive-technology-status`. The p.81 snippet cuts the broken string label and flags the cut. The "Pizza Receipe" title is corrected.
+- Open: the unnamed SwiftUI action (a11y-preferences p.274), where Magic Tap is dispatched, custom content on a composite SwiftUI view; one image clash (a11y-actions pp.76-77). See backlog.
+
+## [2026-11-30] compile | a11y-assistive-tech
+- Wrote 7 pages: `switch-control`, `accessibilitynavigationstyle`, `actions-on-accessibility-focus`, `voice-control`, `accessibility-input-labels` (136), `accessibility-focus`, `accessibilityfocusstate`.
+- No manifest changes by the writer. Later the orchestrator added a11y-voice-control p.111 and a How to test section to `switch-control`, and fixed the "Big Three" in the a11y-voice-control digest.
+- All SwiftUI focus code is on `accessibilityfocusstate`; `accessibility-focus` is UIKit only and says so.
+- The run-together line on a11y-switch-control p.90 is split, as layout. `trailingTex` becomes `trailingText:`, as the card's Notes list it.
+- Open: the relaxed timeout, Switch Control order in SwiftUI, the 0.35 s focus delay, `BasicTableViewCell`; eight suspected book errors and one image clash (a11y-switch-control pp.92-93). See backlog.
+
+## [2026-11-30] compile | a11y-content
+- Wrote 10 pages. Topics: `textual-context` (134), `zoom-support`, `accessible-drag-and-drop`, `custom-tab-bar-accessibility` (69). Api pages: `uiaccessibilityreadingcontent`, `accessibility-speech-attributes`, `axnamefromcolor`, `axmfihearingdevice`, `accessibilitypath`, `accessibilityrepresentation`.
+- Manifest: `accessible-drag-and-drop` + a11y-scenarios p.303, for the statement that drag descriptors are UIKit only as of iOS 15.
+- Syntax slips:
+  - The unbalanced sample on a11y-textual-context pp.168-169 is kept and flagged.
+  - The broken line on a11y-scenarios p.316 is cut, and the cut is flagged.
+  - `accessibilitypath` shows the `set { }` of p.305, not the p.313 form, where the brace sits inside a comment.
+- `AccessibilityNotificatio` and `.accessibilityZoonAction` get the names the card's Notes give.
+- `custom-tab-bar-accessibility` stays a page at 69 lines. The Phase 3 merge question is settled.
+- Open: what each textual context changes, Zoom's coordinate space and Zoom in SwiftUI, drop points, speech attribute values, the hearing-device API; nine suspected book errors. See backlog.
+
+## [2026-11-30] compile | a11y-dynamic-type
+- Wrote 9 pages:
+  - topics: `dynamic-type`, `dynamic-type-custom-fonts`, `dynamic-type-layout` (141), `dynamic-type-size-limits`, `image-scaling-for-accessibility-sizes`, `text-truncation-and-wrapping`
+  - api pages: `dynamic-type-uikit`, `uifontmetrics`
+  - tool: `dynamic-type-testing`
+- Manifest:
+  - `dynamic-type` + a11y-inspector pp.365-368. This closes the Missing pages item on the Inspector's SwiftUI fix.
+  - `text-truncation-and-wrapping` + ux-text p.928.
+  - The orchestrator added `tooling` to the domains of `dynamic-type-testing`.
+- One text-style table on `dynamic-type` merges three chapters. `UIImage(imageNamed:)` stays as printed and is flagged.
+- Open: bundling a custom font, a SwiftUI point cap, image scaling in SwiftUI, `#Preview`; seven suspected book errors, and the shortcut menu image (a11y-shortcuts p.380). See backlog.
+
+## [2026-11-30] compile | a11y-settings-core
+- Wrote 8 pages: `accessibility-preferences`, `reduce-motion`, `reduce-transparency`, `swiftui-conditional-modifiers`, `accessibility-color-settings`, `bold-text-and-button-shapes`, `accessibility-environment-values`, `environmentkey`.
+- Manifest:
+  - `accessibility-preferences` sources a11y-adaptable pp.227-232 → pp.227-236.
+  - The `accessibility-environment-values` summary now speaks of "the nine accessibility settings the book reads through SwiftUI's `@Environment`".
+- The ternary and `nil` forms appear inline, so the page does not repeat the sample with the unterminated `Text("Test)`. The inverted default value in the `environmentkey` sample (a11y-preferences pp.286-287) is kept and flagged.
+- Open: Increase Contrast and Grayscale responses, Differentiate Without Color and Button Shapes in UIKit, `VisualEffectView(visualFX:)`, live changes of a custom key; five suspected book errors. See backlog.
+
+## [2026-11-30] compile | a11y-settings-apis
+- Wrote 6 pages: `uiaccessibility-notifications`, `voiceover-announcements`, `assistive-technology-status`, `accessibilitysettings` (134), `animated-images-preference`, `assistive-access`.
+- Manifest: `voiceover-announcements` a11y-notifications pp.255-257 → pp.254-257; `accessibilitysettings` a11y-settings pp.347-351 → pp.347-353.
+- `accessibilitysettings` keeps the book's grouping in a five-column Symbols table with a Group column. The p.352 block splits into its SwiftUI and UIKit halves.
+- `UISupportsFullScreenInAssisstiveAccess` keeps its printed spelling, as the manifest note asks, because the book never prints the correct key.
+- Open: announcement queueing, SwiftUI announcement completion, AXPublisher's publishers, `AccessibilitySettings` availability (iOS 17 or 18); nine suspected book errors. See backlog.
+
+## [2026-11-30] compile | a11y-tools
+- Wrote 4 pages: `accessibility-inspector` (80), `accessibility-inspector-audit`, `accessibility-inspector-settings`, `accessibility-shortcuts`.
+- Manifest: `accessibility-inspector` sources pp.373-374 → pp.372-374.
+- The audit page covers the SwiftUI Fix 3; the Fix 4 snippet is on the settings page.
+- Open: the Inspector's settings toggles (a11y-inspector p.369), the audit categories, Guided Access missing from the shortcut menu; the Fix 3 file heading (p.368). See backlog.
+
+## [2026-11-30] compile | a11y-playbooks
+- Wrote 5 pages: `make-a-list-cell-accessible`, `adapt-to-accessibility-settings`, `support-dynamic-type`, `test-accessibility`, `dynamic-type-checklist`.
+- `make-a-custom-control-accessible` and `accessibility-audit-checklist` came from the 5.1 pilot. The orchestrator later added a11y-actions p.85 and a link to `voiceover-gestures` to the first.
+- Manifest: `test-accessibility` + a11y-voice-control pp.100-103.
+- Two links the manifest requires share no book pages with the playbook's sources: `voiceover-reading-order` on `make-a-list-cell-accessible`, and `accessibility-inspector-settings` on `adapt-to-accessibility-settings`. Both are written as uncited navigation.
+- Each step that runs into a gap repeats the `**Not in the book:**` bullet of the page it links. `test-accessibility` starts with a Voice Control scan when work has barely started. `dynamic-type-checklist` adds an "Other text features" group.
+- Open: no new gaps; rule friction in backlog.
+
+## [2026-11-30] compile | design-process
+- Wrote 9 pages:
+  - topics: `learning-design`, `app-mission-statement`, `target-audience`, `version-one-scope`, `flow-sketching`, `high-or-low-fidelity`, `keep-or-cut`
+  - hub: `design`
+  - playbook: `start-an-app-design`
+- Manifest: `start-an-app-design` design-voice pp.447-450 → pp.440-450.
+- Every topic uses Examples and has no Implementation. The book's hedges stay. A book page shared by two topics gives each rule one home.
+- "Rule of 3" ended up an alias of `onboarding`; `flow-sketching` shows it as an Example and links there. The hub owns the design-versus-UX distinction and the book's "opinionated" stance.
+- `target-audience` keeps the printed "AutoLayout", the spelling of design-your-app p.414. The later product-name rule makes this a 6.1 fix, not a book error.
+- Open: HIG content, audience research, North Star apps, time-box length, a loose design system. See backlog.
+
+## [2026-11-30] compile | design-voice
+- Wrote 7 pages: `app-voice`, `voice-types`, `interface-copy`, `formatting-dates-numbers-plurals`, `playfulness`, `feedback-and-reinforcement`, and the checklist `copy-review-checklist`. No manifest changes. No page has code.
+- `playfulness` (85) and `feedback-and-reinforcement` (82) did not need the split that Phase 3 considered.
+- "Procreate" and "Gauthier" are spelled correctly. "UIKitDynamics" stays as printed.
+- Open: how a voice maps to concrete values, number and date style APIs, plurals in other languages, playfulness code; two suspected book errors and one image clash (design-voice p.442). The printed "UIKitDynamics" is a 6.1 question under the product-name rule. See backlog.
+
+## [2026-11-30] compile | design-navigation
+- Wrote 12 pages:
+  - topics: `navigation-structure`, `navigation-on-ipad`, `row-selection-on-pop`, `choosing-a-bar`, `navigation-bars`, `tab-bars`, `sidebars`, `toolbars`, `status-bar`, `bar-material-appearance` (51), `spring-loading`
+  - playbook: `choose-navigation-and-bars`
+- Manifest:
+  - `choosing-a-bar` + design-bars p.475, p.477, pp.480-481, p.483
+  - `tab-bars` + p.488
+  - `toolbars` + pp.470-471
+  - `spring-loading` summary: "cell" → "custom view"
+  - The orchestrator set `spring-loading` to both platforms.
+- The Bars chapter prints no code, so its pages name the missing APIs instead. Each rule has one home. The tab limit follows the text ("fewer than five"), not the screenshot.
+- Open: the segmented-control contradiction (design-bars pp.472-473 against design-navigation p.467), SwiftUI containers, the undefined `SplitView()`, bar APIs. See backlog and the 6.1 list.
+
+## [2026-11-30] compile | presentation
+- Wrote 10 pages. Topics: `modality`, `system-modals`, `modal-presentation-styles`, `sheets-and-detents`, `reducing-modality-on-ipad`, `custom-view-controller-transitions`. Api pages: `uiviewcontrolleranimatedtransitioning`, `uipresentationcontroller`, `uiviewcontrollertransitioncoordinator`, `system-chrome-preferences` (147).
+- Manifest, with the new ranges:
+
+  | Page | Change |
+  |---|---|
+  | `modality` | + design-modality p.505 |
+  | `system-modals` | summary sharpened |
+  | `modal-presentation-styles` | + ux-transitions p.761, p.768 |
+  | `custom-view-controller-transitions` | → pp.758-761 |
+  | `uiviewcontrolleranimatedtransitioning` | → pp.759-764, pp.768-771 |
+  | `uipresentationcontroller` | → pp.764-768 |
+  | `uiviewcontrollertransitioncoordinator` | → pp.767-771 |
+  | `system-chrome-preferences` | → ux-controllers pp.987-999 |
+
+  Two of these edits were made with a one-line `sed`.
+- The contradiction between `.overFullScreen` (ux-transitions p.761) and `.custom` (p.768) appears on both topics that use it, with no side taken. The `==` one-liner (p.756) gets no snippet.
+- Open:
+  - SwiftUI presentation modifiers have no owner (Missing pages).
+  - Detent values, interactive progress, `matchedGeometryEffect`.
+  - Eight suspected book errors.
+  - `reducing-modality-on-ipad` could narrow to design-devices pp.579-580.
+
+## [2026-11-30] compile | design-color
+- Wrote 9 pages: `color-hierarchy`, `semantic-colors`, `dark-mode`, `interface-style`, `materials-and-vibrancy`, `app-themes` (48), `tint-and-accent-color` (42), `color-contrast`, and the checklist `dark-mode-checklist`.
+- Manifest:
+  - `semantic-colors` + tech-dark-mode p.1104
+  - `dark-mode` + p.1106
+  - `color-contrast` + design-color p.533; the orchestrator later added tech-dark-mode p.1109
+  - `tint-and-accent-color` summary sharpened
+- `Text("Hey there!)` stays as printed and is flagged. `materials-and-vibrancy` keeps `.backgroundStyle(.thinMaterial)` on a `VStack` and states the doubt, not compiled. `dark-mode` gives both places where the book toggles Dark Mode, Notification Center and Control Center.
+- Open: no page owns the alias `colorSchemeContrast`. `app-themes` and `tint-and-accent-color` are merge candidates. See backlog.
+
+## [2026-11-30] compile | design-platform
+- Wrote 11 pages:
+  - topics: `gesture-design`, `safe-area`, `ipad-design`, `size-classes`, `ios-design-themes`, `breaking-conventions`
+  - checklists: `design-review-checklist`, `design-robustness-checklist`
+  - iPad pages: the hub `ipad`, the playbook `polish-for-ipad`, the checklist `ipad-readiness-checklist`
+- Manifest:
+
+  | Page | Change |
+  |---|---|
+  | `ipad-design` | → design-devices p.572, pp.578-583 |
+  | `ipad` | → pp.578-583 |
+  | `design-review-checklist` | → design-bars pp.480-488; summary drops "one voice" |
+  | `design-robustness-checklist` | summary drops "and no data" |
+  | `polish-for-ipad` | widened to ux-keyboards pp.877-887, ux-pointer pp.900-908, tech-scenes pp.1205-1221, tech-drag-and-drop pp.1115-1123 |
+  | `ipad-readiness-checklist` | → tech-scenes pp.1205-1222 |
+  | `safe-area` | frameworks set to both, by the orchestrator |
+- The design checklists use `**Mockup:**` items, which the orchestrator then added to AGENTS.md. Mail's bulk-select gesture follows the text (three fingers), and Pitfalls names the figure's two. Rotation items rest on ux-onboarding p.618.
+- Open: tap-and-hold duration, safe-area margins, multitasking window sizes. Ten iPad pages do not link `polish-for-ipad`, and the readiness checklist has no Apple Pencil group. See backlog and the 6.1 list.
+
+## [2026-11-30] compile | ux-first-run
+- Wrote 10 pages:
+  - topics and api pages: `onboarding`, `onboarding-state` (130), `deferred-login`, `launch-time`, `cold-launch-phases`, `measuring-launch-time`, `on-demand-resources`, `nsbundleresourcerequest` (134)
+  - hub: `user-experience` (136)
+  - playbook: `first-run-experience`
+- Manifest: `first-run-experience` ux-launch-time pp.627-629 → pp.627-637, and ux-purchases pp.693-700 → pp.693-704.
+- Judgment calls:
+  - `ORDAssetFetch` becomes `ODRAssetFetch`, as the card's Notes list it.
+  - The `@main` sample (ux-onboarding p.622) is kept and flagged.
+  - `measuring-launch-time` lists 19 `DYLD_` variables.
+  - The hub lists all 86 pages with `ux` in `domains`.
+  - `first-run-experience` routes by business model first.
+- Open: onboarding screen code, the viewed flag, SwiftUI launch work, MetricKit, ODR hosting and failures; seven suspected book errors. The hub is near the limit, and `deferred-login` could narrow to p.625. See backlog.
+
+## [2026-11-30] compile | ux-business
+- Wrote 6 pages: `paywall-design`, `paywall-timing`, `subscription-management`, `app-website`, the playbook `add-a-paywall` and the checklist `paywall-checklist`. No manifest changes by the writers; the orchestrator set `subscription-management` to `frameworks: []`.
+- The paywall pages group their rules under bold labels. The website's HTML sits in an `html` fence under How it works. No rule rests on an image alone: the checklist asks for free and paid "side by side", not for a table.
+- Checklist items from "consider" advice read "has been considered". The pricing gap sits under Before you start of `add-a-paywall`.
+- Open: purchase state from StoreKit, pricing, paywall thresholds, refund status, offer codes, Open Graph image sizes. See backlog.
+
+## [2026-11-30] compile | ux-performance
+- Wrote 5 pages: `scrolling-performance`, `list-prefetching-and-lazy-stacks`, `cell-layout-and-blending`, `image-downsampling`, `performance-checklist`. No manifest changes.
+- `DispatchQueue.global.main.async` (ux-scrolling p.658) stays as printed and is flagged. `prefetchDatasource` gets the corrected name.
+- The checklist points every item at the topic pages, never at the book's samples. It also links `cold-launch-phases`, which the manifest did not plan, because that page holds pp.630-632.
+- Open: prefetch helpers and cancelling, cached-height helpers, the thread and cache for downsampling; five suspected book errors. See backlog.
+
+## [2026-11-30] compile | ux-content-states
+- Wrote 9 pages: `loading-states`, `loading-controls`, `progress`, `reloading-data`, `animated-list-updates`, `empty-states` (145), `search`, `search-refinements`, and the playbook `polish-a-list-screen`.
+- Manifest: no changes by the writers. The orchestrator dropped "Foundation" from the `progress` summary.
+- `empty-states` owns every `ContentUnavailableView` sample, and the contradiction between the search chapter (ux-search p.718) and Reloading Data (pp.868-869). The playbook names that contradiction in step 6.
+- `polish-a-list-screen` runs eight steps in build order. It routes by framework, cached data, filter-only search and rows with nothing to act on.
+- Open: refresh control API, failed loads, `Progress` from real work, `UISearchController` setup, tokens; six suspected book errors and one image clash. `empty-states` is a split candidate. See backlog.
+
+## [2026-11-30] compile | ux-feedback
+- Wrote 5 pages: `micro-animations`, `haptics`, `haptic-feedback-generators`, `undo-and-redo`, `undomanager` (133). No manifest changes.
+- `micro-animations` (69) needed no split. It flags the missing Reduce Motion advice with a `**Not in the book:**` bullet, a judgment call, since the chapter is not about accessibility.
+- The truncated subreddit link sits in a code span. Book errors are kept and flagged.
+- Open: the animation API, the haptics opt-out helper, Core Haptics, SwiftUI haptics, `prepare()`, the SwiftUI shake wrapper; five suspected book errors and one image clash (ux-undo p.828). See backlog.
+
+## [2026-11-30] compile | ux-menus-text
+- Wrote 8 pages. Topics: `context-menus`, `pull-down-buttons` (48), `text-principles`, `text-content-types`. Api pages: `context-menu-previews`, `uimenu`, `edit-menu-custom-actions`, `viewthatfits`.
+- Manifest: `context-menus` summary sharpened ("one submenu level and about three groups").
+- "Make as Favorite" (a string label) and `TextEntry` stay as printed. The clipping sample is kept.
+- Open: pull-down button code, menus on blank space, targeted previews, the edit menu in SwiftUI, the `ViewThatFits` axis; seven suspected book errors. `pull-down-buttons` is a merge candidate. See backlog.
+
+## [2026-11-30] compile | ux-ipad-input
+- Wrote 7 pages. Topics: `hardware-keyboard-support`, `keyboard-focus-navigation`, `pointer-support`. Api pages: `uikeycommand`, `keyboardshortcut`, `uipointerinteraction`, `band-selection` (74).
+- Manifest: `hardware-keyboard-support` ux-keyboards pp.877-880 → pp.877-885; `pointer-support` → pp.907-913. Topic and api ranges now overlap, so the topics' framework tables can cite the walkthroughs.
+- `band-selection` stays a page at 74 lines. The Phase 3 merge question is settled.
+- Open: SwiftUI shortcut categories, `UIKeyCommand` modifier flags, a custom focus style, pointer shapes in SwiftUI; eight suspected book errors. See backlog.
+
+## [2026-11-30] compile | ux-continuity
+- Wrote 7 pages:
+  - topics: `state-restoration`, `handoff` (127)
+  - api pages: `nsuseractivity`, `state-restoration-uikit`, `state-restoration-swiftui`, `scene-entry-points`
+  - playbook: `route-user-activities`
+- Manifest:
+  - `state-restoration` → pp.736-745, pp.747-752
+  - `nsuseractivity` + ux-state-restoration p.748
+  - `state-restoration-uikit` → pp.737-743, pp.747-750
+  - `route-user-activities`: summary sharpened, since the book validates in each handler and has no single routing function. Sources widened to ux-state-restoration pp.741-745 and pp.747-748, ux-handoff pp.919-923, tech-url-schemes pp.1412-1416, tech-quick-actions pp.1346-1352.
+- The playbook gives the order only and sends "which callback gets what" to `scene-entry-points`. It names two contradictions in its steps: the root-controller casts (step 3) and `completionHandler(true)` (step 10).
+- Open: where a URL or a Handoff that cold-launches the app arrives (`urlContexts` is nowhere in the book), migrating off `UIStateRestoration`, payloads over 3 KB; six suspected book errors. See backlog and the 6.1 list.
+
+## [2026-11-30] compile | ux-i18n
+- Wrote 7 pages: `internationalization`, `text-direction-and-length`, `cultural-color-meaning`, `testing-localization`, `measurement`, the playbook `localize-an-app` and the checklist `localization-checklist`.
+- Manifest: summaries sharpened for `cultural-color-meaning`, `localize-an-app` and `localization-checklist`. The checklist dropped "no slang", dates and pseudo-languages: p.778 allows tactful slang, and ux-localization covers neither dates nor pseudo-languages.
+- "160,934 km" is not an error. The Arabic output on `measurement` (ux-localization p.786) turned out to be an extraction artifact, and the orchestrator reworded the card's note. The checklist cites only ux-localization; dates and plurals go to `copy-review-checklist`.
+- Open: localizing strings, icons by territory, `arrow.uturn` mirroring, UIKit layout direction; two image clashes (pp.781, 783). See backlog.
+
+## [2026-11-30] compile | ux-symbols
+- Wrote 4 pages: `sf-symbols`, `sf-symbols-rendering-modes` (140), `sf-symbols-variable-value`, `symboleffect`. No manifest changes.
+- Open: weight and variant code, the automatic rendering mode, the loading recipe, effect state and layers; four suspected book errors. `sf-symbols-rendering-modes` is near the limit. See backlog.
+
+## [2026-11-30] compile | ux-data
+- Wrote 6 pages. Topics: `quick-look`, `data-import-and-export`, `share-sheet`. Api pages: `qlpreviewcontroller` (149), `transferable`, `uttype`.
+- Manifest: `share-sheet` + tech-airdrop p.1049; `uttype` → ux-data-io pp.970-975, tech-airdrop pp.1046-1049.
+- Quick Look's smallest sample is two lines (ux-quick-look p.678): the topic keeps it, and the api page shows the next form. `UIPasteBoard` keeps its printed spelling.
+- Open: Quick Look for custom formats, PDF and CSV export, the import flow, custom share activities, manual `Codable` representations; seven suspected book errors. `qlpreviewcontroller` sits at the limit. See backlog.
+
+## [2026-11-30] compile | tech-sharing
+- Wrote 9 pages:
+  - topics: `airprint`, `airdrop`, `share-and-action-extensions`
+  - api pages: `uiprintinteractioncontroller`, `uiactivityitemsource`, `nsextensioncontext`, `app-groups`
+  - hub: `technologies` (130)
+  - playbook: `share-content`
+- Manifest:
+  - `share-and-action-extensions` tech-extensions pp.1317-1320 → pp.1316-1320
+  - `app-groups` summary: "files" → "other stores"
+  - `share-content` tech-extensions pp.1308-1312 → pp.1308-1324, for the one-extension limit, App Groups and telling people the extension exists
+- The hub lists all 94 non-hub pages with `technologies` in `domains`, in 12 groups, with shortened summaries. Its Principles come from tech-heart and tech-epilogue.
+- `share-content` routes by the content (simple types or a custom model) and by the route (print, drag and drop, extension). The framework changes only step 3.
+- Open: AirPrint helpers, ending security-scoped access, the extension context in SwiftUI, activation rule keys; six suspected book errors. See backlog.
+
+## [2026-11-30] compile | tech-drag-drop
+- Wrote 6 pages. Topic: `drag-and-drop`. Api pages: `uidraginteraction` (150), `drag-and-drop-swiftui` (142), `table-view-drag-and-drop`, `nsitemprovider`, `uiviewcontrollerrepresentable`.
+- Manifest: `drag-and-drop` + tech-drag-and-drop pp.1139-1140; `nsitemprovider` pp.1117-1118 → pp.1117-1119.
+- Other pages own every sample of `uiviewcontrollerrepresentable`, a pattern page, so it links them instead of showing the manifest's "one minimal wrapper".
+- Open: undo after a drop, flocking, loading in `onDrop`, collection view protocols; four suspected book errors. `uidraginteraction` and `drag-and-drop-swiftui` are split candidates. See backlog.
+
+## [2026-11-30] compile | tech-cloudkit
+- Wrote 10 pages:
+  - topics: `cloudkit`, `cloudkit-sharing` (150), `cksyncengine-rules`
+  - api pages: `cloudkit-data-model`, `cloudkit-subscriptions`, `cloudkit-account-status`, `cksyncengine` (140), `cksyncengine-sync-layer` (137)
+  - playbook: `sync-data-with-cloudkit`
+  - checklist: `cloudkit-sync-checklist`
+- Manifest:
+  - `cksyncengine-rules` + tech-cksyncengine pp.1085-1086
+  - `cloudkit-account-status` + p.1086, p.1096
+  - `cksyncengine` + pp.1093-1094, p.1098
+  - `sync-data-with-cloudkit` → tech-cloudkit pp.1055-1078
+  - `cloudkit-sync-checklist` → pp.1059-1078
+  - The orchestrator added tech-cksyncengine p.1078 to `cloudkit`.
+- The playbook and checklist mark route steps "(CKSyncEngine)" and "(by hand)". Steps 4, 7 and 10 rest on the p.1067 data-flow diagram, which the prose on p.1066 adopts as the procedure.
+- The source-of-truth contradiction (p.1100 against p.1078 and p.1101) appears in both versions on `cksyncengine-rules`.
+- Open: project setup, `NSPersistentCloudKitContainer`, accepting a share, resetting the engine, undefined helpers; twelve suspected book errors. `cloudkit-sharing` is a split candidate. See backlog.
+
+## [2026-11-30] compile | tech-entry-points
+- Wrote 8 pages:
+  - topics: `app-clips`, `custom-url-schemes`, `universal-links`, `quick-actions`
+  - api pages: `app-clip-testing-and-size`, `url-scheme-handling`, `uiapplicationshortcutitem` (131)
+  - playbook: `deep-linking`
+- Manifest:
+  - `url-scheme-handling` → p.1408, pp.1411-1418.
+  - The `deep-linking` summary is sharpened. The book never says how a full app receives a Universal Link, so "one router behind both" claimed more than the book.
+- The orchestrator replaced the SwiftUI adaptor sample on `uiapplicationshortcutitem` with a link to `scene-entry-points`, which brought the page from 150 to 131 lines.
+- `deep-linking` decides the kind of link first:
+  - a custom scheme for deep links only
+  - Universal Links when the link must work on the web
+  - nothing to register when the app only opens other apps
+- Open: how a full app receives a Universal Link, App Clip setup, the association file, quick action subtitles; eight suspected book errors and one image clash. See backlog.
+
+## [2026-11-30] compile | tech-system-surfaces
+- Wrote 6 pages. Topics: `app-shortcuts`, `spotlight`. Api pages: `appintent`, `appshortcutsprovider`, `cssearchableindex` (137). Playbook: `surface-app-content`.
+- Manifest: `appintent` + tech-siri-shortcuts p.1304.
+- `spotlight` states what `isEligibleForPrediction` does as a gap: the digest claimed more than the pages say.
+- `surface-app-content` routes by the kind of content and flags Live Activities with a `**Not in the book:**` bullet. Its required link to `notifications` shares no chapter with its sources, so it is uncited navigation.
+- Open: SiriKit intents, `AppEnum` and `AppEntity`, bulk indexing, `becomeCurrent()` in SwiftUI, Live Activities; six suspected book errors. See backlog.
+
+## [2026-11-30] compile | tech-widgets-notifications
+- Wrote 10 pages:
+  - topics: `widgets`, `notifications`
+  - api pages: `timelineprovider` (139), `interactive-widgets`, `smart-stack-relevance`, `unusernotificationcenter` (142), `local-notifications`
+  - playbook: `add-a-widget`
+  - checklists: `widget-checklist`, `notification-checklist`
+- Manifest:
+  - `widgets` → tech-widgetkit pp.1378-1387 and p.1391
+  - `timelineprovider` + p.1396
+  - `interactive-widgets` pp.1384-1385 → pp.1382-1385 and p.1406
+- The checklists leave out checks that rest only on what a sample happens to do, such as re-reading the count on a scene-phase change, or `.containerBackground` on every widget.
+- The Focus `**Run:**` item points at the interruption-level table. Which levels break through comes only from an image (tech-notifications p.1235), and an image cannot carry a rule.
+- Open: dynamic configuration, `WidgetBundle`, `Toggle(intent:)`, spellings of the interruption levels, APNS setup, calendar and location triggers; six suspected book errors. See backlog.
+
+## [2026-11-30] compile | tech-device
+- Wrote 11 pages:
+  - topics: `low-power-mode`, `multiple-windows`, `privacy-principles`, `safari-view-controller`
+  - api pages: `processinfo`, `multiple-windows-uikit`, `multiple-windows-swiftui`, `keychain`, `lacontext`, `sfsafariviewcontroller` (146)
+  - checklist: `privacy-and-security-checklist`
+- No manifest changes. The checklist's required link to `safari-view-controller` shares no chapter with its sources and is uncited navigation.
+- `sfsafariviewcontroller` prints some samples as prose plus a link to the raw page, to stay under 150 lines.
+- Open: `pauseNetworkCalls()`, window presentation styles, HealthKit helpers, the ATT request, keychain read, update and delete, `LAContext` gaps; eight suspected book errors. `sfsafariviewcontroller` is a split candidate. See backlog.
+
+## [2026-11-30] compile | tech-media
+- Wrote 8 pages. Topics: `live-photos`, `maps` (146), `pencilkit`. Api pages: `phlivephotoview` (146), `mklocalsearch`, `lookaroundpreview`, `pkcanvasview` (138), `apple-pencil-interactions`.
+- Manifest: `pencilkit` pp.1249-1252 → pp.1248-1253.
+- The orchestrator moved the framework-neutral code on `live-photos` under Implementation, without a framework heading.
+- Open: the LIVE badge, creating Live Photos, `.applePark`, location permission, Pencil hover, the tool picker; ten suspected book errors. `maps`, `phlivephotoview` and `pkcanvasview` are near the limit. See backlog.
+
+## [2026-11-30] compile | tech-ml
+- Wrote 9 pages:
+  - topics: `machine-learning-frameworks`, `visionkit`
+  - api pages: `vnimagerequesthandler`, `nllanguagerecognizer`, `sfspeechrecognizer`, `snclassifysoundrequest`, `datascannerviewcontroller`, `imageanalysisinteraction`, `vndocumentcameraviewcontroller`
+- Manifest:
+  - `machine-learning-frameworks` + p.1176, p.1179, p.1188, with the summary sharpened to "mostly on the device"
+  - `visionkit` + pp.1362-1363, p.1370
+  - `datascannerviewcontroller` + tech-visionkit pp.1376-1377
+- The tech-machine-learning card's note about saliency cites p.1170, but the Vision list is on p.1169. Listed for 6.1.
+- Open: Core ML code, Vision request types, bridging VisionKit to SwiftUI, Speech permission, `SNAudioStreamAnalyzer`; seven suspected book errors. See backlog.
+
+## [2026-11-30] compile | tooling-journal
+- Wrote 11 pages:
+  - hub: `developer-tooling`
+  - tools: `launch-arguments`, `environment-variables`, `simctl`, `vmmap`, `plutil`, `xcode-schemes`, `development-assets`
+  - api page: `info-plist-keys`
+  - topics: `focus-for-side-projects`, `book-scope`
+- Manifest: `environment-variables` journal-environment pp.1427-1430 → pp.1422-1430.
+- Commands appear as printed. The book's contradictions go under Tips, since the tool template has no Gotchas.
+- `book-scope` checks its aliases against the whole book. Its sentence on the edition (May 2025) is uncited, because the book never prints it.
+- Open: the `simctl` version and outputs, `plutil -r` and `-insert`, memgraph export, valueless launch arguments, iOS versions of the plist keys; four suspected book errors. `book-scope` could cite the chapter closers (6.1 list). See backlog.
+
+## [2026-11-30] design | Phase 5.2: second pilot and rules added during the fan-out
+- The second pilot was the first design cluster (`design-process`) and the first tooling cluster (`tooling-journal`). Their pages held, and the friction their writers reported became rules:
+  - `AGENTS.md`, Writing a page: keep the book's strength of claim, and write a worked-example choice as one. A figure never carries a Rule alone. A rule shared by two pages lives on the page that owns it. A contradiction about, or a second spelling of, an owned API may cite another chapter. Product names in prose are spelled the usual way.
+  - `AGENTS.md`, Code: a syntax slip is kept or cut and then flagged, never repaired. Commands, plists and JSON follow the Swift rules with their own `Adapted` comment. Tool pages may use Usage tables.
+  - `AGENTS.md`, What the book leaves out: grep the whole book before a `**Not in the book:**` bullet. On pages without code, flag only gaps that a rule depends on. Code that belongs to neither framework goes without `###` headings.
+- Templates: `topic` covers design and UX pages under How it works, Examples and How to test. `tool` puts contradictions in Tips. `api` takes neutral code directly under Example. `checklist` gains `**Mockup:**` items, which the design checklists introduced; `AGENTS.md` names the new kind too.
+- Lint: items under How to test and Examples, and table rows under Examples, need a citation, and one test was added. A line that only navigates is a paragraph, not a list item.
+- Alias `Rule of 3` moved from `flow-sketching` to `onboarding`.
+
+## [2026-11-30] compile | Phase 5.2: fan-out finished
+- 49 writer agents in three stages:
+  - A: Opus wrote the topics.
+  - B: Sonnet wrote each cluster's api and tool pages after its topics, so they show the next form of a sample.
+  - C: Opus wrote the playbooks, checklists and hubs last, so they link the pages that carry each gap.
+- Writers kept notes files in `meta/work/compile/` (gitignored); one agent merged them into the per-cluster entries above and into `backlog.md`.
+- Central edits by the orchestrator:
+  - Platforms, frameworks and domains: `spring-loading` → `[iphone, ipad]` (design-bars p.486; the demo on tech-drag-and-drop p.1135 runs on an iPhone); `safe-area` → `[swiftui, uikit]`; `subscription-management` → `[]`; `dynamic-type-testing` joins `tooling`.
+  - Sources and rules: `color-contrast` takes the 4.5:1 rule (tech-dark-mode p.1109), and `semantic-colors` links to it. `cloudkit` cites tech-cksyncengine p.1078 for CKSyncEngine on iOS 17+. `switch-control` gets a How to test from a11y-voice-control p.111. `make-a-custom-control-accessible` names the activate-gesture contradiction (a11y-actions p.85).
+  - Samples: `uiapplicationshortcutitem` drops its copy of the delegate-adaptor sample and links `scene-entry-points`. `live-photos` moves its framework-neutral code under Implementation.
+  - Text fixes: the `a11y-voice-control` digest names the Big Three correctly, and the `ux-localization` card no longer calls "160,934 km" an error.
+- Judgment call: the Arabic result on ux-localization p.786 reads as 16.093 km with the digits reversed, probably by right-to-left extraction. `measurement` now says so, and `extract.py` is in the backlog.
+- Kept: the `.backgroundStyle` doubt on `materials-and-vibrancy`. It is a doubt that only a compiler can settle, which `AGENTS.md` allows; it is listed under Suspected book errors.
+- Result: 295 of 295 pages are `draft`; `lint --complete` reports 0 errors and 0 warnings, `manifest.py check` is clean, and 107 tests pass. Nine pages sit at 145–150 lines (split candidates).
+- Open: 31 cross-page changes and 42 rule-friction items for 6.1. Among them are markers for "consider"-strength checklist items and route tags other than the framework in playbook steps. See `backlog.md`.

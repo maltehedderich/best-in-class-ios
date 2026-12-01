@@ -52,5 +52,14 @@ CloudKit is Apple's framework for syncing and sharing app data across a user's A
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [CloudKit](../wiki/cloudkit.md) · topic · pp.1055-1060, pp.1066-1068, pp.1072-1073, pp.1075-1078
+- [Data import and export](../wiki/data-import-and-export.md) · topic · p.1076
+- [Sharing CloudKit data](../wiki/cloudkit-sharing.md) · topic · pp.1068-1072, pp.1073-1074
+- [CloudKit databases, zones, records and change tokens](../wiki/cloudkit-data-model.md) · api · pp.1060-1064
+- [CloudKit subscriptions and silent pushes](../wiki/cloudkit-subscriptions.md) · api · pp.1064-1066, pp.1076-1078
+- [iCloud account status and changes](../wiki/cloudkit-account-status.md) · api · p.1059, pp.1074-1075
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1071-1072
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.1070-1071
+- [Sync data with CloudKit](../wiki/sync-data-with-cloudkit.md) · playbook · pp.1055-1078
+- [CloudKit sync checklist](../wiki/cloudkit-sync-checklist.md) · checklist · pp.1059-1078
 <!-- /generated:derived -->

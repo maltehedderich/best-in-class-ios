@@ -48,5 +48,11 @@ Spotlight integration makes an app's content searchable on the device without op
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Spotlight search](../wiki/spotlight.md) · topic · pp.1325-1327, pp.1329-1334, pp.1336-1338
+- [Content types and custom UTTypes](../wiki/uttype.md) · api · pp.1333-1334
+- [Core Spotlight indexing](../wiki/cssearchableindex.md) · api · pp.1327-1329, pp.1333-1336
+- [NSUserActivity](../wiki/nsuseractivity.md) · api · pp.1329-1331
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1328-1329
+- [Route every entry point through one function](../wiki/route-user-activities.md) · playbook · pp.1328-1329
+- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.1325-1333
 <!-- /generated:derived -->

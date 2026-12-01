@@ -38,7 +38,7 @@ last_reviewed: YYYY-MM-DD
      not print. A snippet with lines cut, samples joined or the layout changed starts with
      `// Adapted from [@chapter-id p.0]` and keeps the book's names; mark each cut with `// …`. A page for both
      frameworks uses ### SwiftUI and ### UIKit; when the cited pages show one only, keep that heading and put a line
-     above it that says what is missing. -->
+     above it that says what is missing. Code that belongs to neither UI framework goes straight under ## Example. -->
 
 ## Gotchas
 <!-- Order of calls, threading, return values, crashes, limits, behavior that differs between frameworks, book errata.

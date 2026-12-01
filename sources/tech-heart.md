@@ -34,5 +34,6 @@ Opening chapter of Book Four. It argues that iOS system frameworks drive the pla
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [iOS technologies and frameworks](../wiki/technologies.md) · hub · pp.1012-1018
+- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.1014-1016
 <!-- /generated:derived -->

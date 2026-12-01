@@ -41,5 +41,6 @@ Image adjusting lets glyphs and icons grow with the user's accessibility content
 ## Derived pages
 
 <!-- generated:derived -->
-_No wiki page cites this chapter yet._
+- [Scaling images at accessibility sizes](../wiki/image-scaling-for-accessibility-sizes.md) · topic · pp.152-162
+- [Dynamic Type and text checklist](../wiki/dynamic-type-checklist.md) · checklist · pp.160-161
 <!-- /generated:derived -->
