@@ -36,7 +36,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `log.md` | Append-only operations log | agent |
 | `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -445,6 +445,6 @@ uv run tools/faithfulness.py check     # validate the checkers' reports and the 
 uv run tools/coverage.py check         # validate the coverage reports (also: units, batches, prep, check --resolved, merge)
 uv run tools/currency.py apple <path>  # an Apple documentation page as text: availability, deprecation, body (also: prep, check, links, rollup, status, merge)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
-uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
+uv run tools/build_skill.py    # wiki → dist/best-in-class-ios (--no-raw: without the book's text, for sharing)
 grep "^## \[" log.md | tail    # recent operations
 ```

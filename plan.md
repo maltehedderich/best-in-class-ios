@@ -41,7 +41,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
 - [x] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
     - [x] 8.1 `SKILL.md`
-    - [ ] 8.2 `tools/build_skill.py`
+    - [x] 8.2 `tools/build_skill.py`
     - [ ] 8.3 Install and test from another project
 - [ ] **Phase 9: Evaluate and iterate**
     - [ ] 9.1 Eval set
@@ -335,6 +335,12 @@ The book predates iOS 26. Agents building apps today need to know where it is ou
 
 **8.2 Build script** · Sonnet
 `tools/build_skill.py` copies `skill/SKILL.md` to the bundle's root and `wiki/`, `sources/`, `index.md`, `overview.md` and, depending on Decision 2, `raw/chapters/` into `dist/best-in-class-ios/references/`. It rewrites links to be relative inside the bundle, leaves out `log.md`, `backlog.md` and `meta/`, checks that every link resolves inside the bundle, and reports the size.
+
+**8.2 result:** `tools/build_skill.py` builds `dist/best-in-class-ios/` in 1 s: `SKILL.md` at the root and `references/` with `index.md`, `overview.md`, `wiki/` (295), `sources/` (106) and `raw/chapters/` (107): 511 files, 4.8 MB (2.9 MB with `--no-raw`, 404 files, the variant to share). `references/` mirrors the repository, so links between pages, cards, index and raw chapters keep working without rewriting; links to what the bundle leaves out (`log.md`, `backlog.md`, `meta/`, and `raw/` with `--no-raw`) become plain text, images become `*[Image: alt]*` (the transcription stays), and repo-only passages go (the digest link of each card, `overview.md`'s "Maintain the wiki", the generator sentence of `index.md`). Code spans and fences are never touched.
+
+- **Checks on the finished bundle:** SKILL.md has the right name and a description of at most 1,024 characters; every `references/…` path, every `` `page.md` `` and every page in the Hubs and Tasks tables exists; every relative link, image and anchor in every file resolves inside the bundle. A link to a file the repository lacks is an error.
+- **Install is atomic:** it builds beside the target and swaps on success, so a failed build keeps the previous bundle and a symlink to `dist/best-in-class-ios` stays valid.
+- **Tests:** `tests/test_build_skill.py`, 18 tests (189 in all).
 
 **8.3 Install**
 Symlink `dist/best-in-class-ios` into `~/.claude/skills/`, the same way your other skills are installed. Rebuilding updates the installed skill.
