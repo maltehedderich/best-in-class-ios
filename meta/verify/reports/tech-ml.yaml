@@ -1,0 +1,176 @@
+cluster: tech-ml
+pages_checked: [machine-learning-frameworks, vnimagerequesthandler, nllanguagerecognizer, sfspeechrecognizer, snclassifysoundrequest, visionkit, datascannerviewcontroller, imageanalysisinteraction, vndocumentcameraviewcontroller]
+checked:
+  machine-learning-frameworks: {claims: 34, snippets: 0}
+  vnimagerequesthandler: {claims: 30, snippets: 1}
+  nllanguagerecognizer: {claims: 24, snippets: 2}
+  sfspeechrecognizer: {claims: 26, snippets: 1}
+  snclassifysoundrequest: {claims: 36, snippets: 3}
+  visionkit: {claims: 32, snippets: 1}
+  datascannerviewcontroller: {claims: 36, snippets: 3}
+  imageanalysisinteraction: {claims: 26, snippets: 2}
+  vndocumentcameraviewcontroller: {claims: 32, snippets: 3}
+verdicts:
+  machine-learning-frameworks: minor
+  vnimagerequesthandler: minor
+  nllanguagerecognizer: minor
+  sfspeechrecognizer: minor
+  snclassifysoundrequest: clean
+  visionkit: minor
+  datascannerviewcontroller: minor
+  imageanalysisinteraction: minor
+  vndocumentcameraviewcontroller: minor
+findings:
+  - id: machine-learning-frameworks-1
+    page: machine-learning-frameworks
+    kind: unsupported
+    severity: low
+    where: "wiki/machine-learning-frameworks.md:31, Rules, second bullet"
+    page_says: "Start with the task framework. It usually hides the model from you, so you rarely deal with Core ML directly."
+    book_says: "p.1167 says only that you usually do not have to worry about the model, because it is often abstracted away from the API. It does not tell the reader to start with a task framework, and it speaks of the model, not of Core ML. Searched the excerpt for 'start with' and 'directly': no such advice. [@tech-machine-learning p.1167]"
+    fix: "Reword as what the book says (the model is usually abstracted away by the task APIs) and drop the imperative 'Start with the task framework' and 'rarely deal with Core ML directly'."
+  - id: vnimagerequesthandler-1
+    page: vnimagerequesthandler
+    kind: code-differs
+    severity: low
+    where: "wiki/vnimagerequesthandler.md:44-65, Example snippet, first line"
+    page_says: "The snippet starts with VNImageRequestHandler(cgImage: liftAssetCGImage) and has no marker for anything cut before it."
+    book_says: "The listing first runs guard let img = imageView.image, let liftAssetCGImage = img.cgImage else { return }, which is where liftAssetCGImage comes from. The page drops that guard with no // … marker or sentence, so the snippet uses a name it never declares. [@tech-machine-learning p.1173]"
+    fix: "Add the guard line, or put a // … marker above the first line and say the image is unwrapped to a CGImage first."
+  - id: vnimagerequesthandler-2
+    page: vnimagerequesthandler
+    kind: citation
+    severity: low
+    where: "wiki/vnimagerequesthandler.md:22, When to use, second bullet"
+    page_says: "If you only need text or barcodes from a live camera, Live Text on an image, or a scanned document, start with VisionKit. Cited to tech-visionkit p.1378."
+    book_says: "p.1378 holds the three takeaways (work with media in new ways, add its features where they fit, look into Vision for advanced use). It does not say to start with VisionKit for those tasks. The point that common Vision tasks are faster with the pre-made VisionKit interfaces is on p.1357, outside this page's sources. [@tech-visionkit p.1378]"
+    fix: "Cite p.1357 (add it to sources) for the 'common tasks are faster with VisionKit' point, or reword the bullet to what p.1378 says."
+  - id: vnimagerequesthandler-3
+    page: vnimagerequesthandler
+    kind: gap-claim
+    severity: low
+    where: "wiki/vnimagerequesthandler.md:76, Gotchas, last bullet (Not in the book)"
+    page_says: "The face sample ... prints no code for the Vision requests listed on pp.1169-1171, only this one."
+    book_says: "Text Recognition is on that list, and the VisionKit chapter prints a VNRecognizeTextRequest sample with recognitionLevel and usesLanguageCorrection. Searched raw/chapters for VNRecognizeTextRequest: only tech-visionkit prints it, from p.1372 on. The page's own Related list links the page that cites it. [@tech-visionkit p.1372]"
+    fix: "Say the gap holds for the other requests and name the exception in one line: a text recognition request is printed on tech-visionkit p.1372, see vndocumentcameraviewcontroller."
+  - id: nllanguagerecognizer-1
+    page: nllanguagerecognizer
+    kind: citation
+    severity: low
+    where: "wiki/nllanguagerecognizer.md:69, Gotchas, third bullet"
+    page_says: "The book calls Natural Language small ... while its overview lists seven capabilities. Cited to p.1176 only."
+    book_says: "p.1176 holds the 'small' sentence. The list of seven capabilities (tokenization, language identification, named entities, parts of speech, word embedding, sentence embedding, sentiment) is on pp.1171-1172, outside this page's sources. [@tech-machine-learning pp.1171-1172]"
+    fix: "Cite pp.1171-1172 for the seven capabilities (widen sources, as the contradiction concerns the page's own API), or point to the frameworks page for them without a citation."
+  - id: sfspeechrecognizer-1
+    page: sfspeechrecognizer
+    kind: code-differs
+    severity: low
+    where: "wiki/sfspeechrecognizer.md:47-67, Example snippet, lines 49-56"
+    page_says: "The snippet declares recognizer and request, then assigns task = recognizer.recognitionTask(...)."
+    book_says: "The listing declares private var task: SFSpeechRecognitionTask! = nil between the recognizer and the request. The page drops this property with no // … marker or sentence, so task is assigned but never declared. The Not in the book bullet lists other unprinted names but not this one, which is printed. [@tech-machine-learning p.1180]"
+    fix: "Restore the task declaration line, or mark the cut with // …."
+  - id: sfspeechrecognizer-2
+    page: sfspeechrecognizer
+    kind: citation
+    severity: low
+    where: "wiki/sfspeechrecognizer.md:22, When to use, second bullet"
+    page_says: "If you transcribe live audio, use SFSpeechAudioBufferRecognitionRequest and test on a device. Cited to p.1179."
+    book_says: "p.1179 says to run the live example on a device, but it does not name SFSpeechAudioBufferRecognitionRequest. The book names it, and calls it the request suited to live feeds, on p.1180. [@tech-machine-learning p.1180]"
+    fix: "Cite pp.1179-1180."
+  - id: visionkit-1
+    page: visionkit
+    kind: strength
+    severity: low
+    where: "wiki/visionkit.md:21, Rules, first bullet"
+    page_says: "For advanced or custom work → move to Vision."
+    book_says: "The third takeaway says that to go further for advanced use cases, consider looking into the Vision framework. [@tech-visionkit p.1378]"
+    fix: "Write 'consider Vision for advanced use cases', and keep 'use VisionKit' tied to p.1357."
+  - id: datascannerviewcontroller-1
+    page: datascannerviewcontroller
+    kind: unsupported
+    severity: low
+    where: "wiki/datascannerviewcontroller.md:104, Gotchas, first bullet"
+    page_says: "The sample's else branch for an unavailable scanner only says a delegate callback will fire, which is becameUnavailableWithError."
+    book_says: "The else branch holds only the comment 'Delegate callback will fire'. The book does not say which callback; becameUnavailableWithError is printed on p.1366 but is never linked to that branch. Searched the excerpt for 'unavailable': only the callback's own code and print. [@tech-visionkit p.1363]"
+    fix: "Say the comment names no callback, and that the delegate printed on p.1366 has becameUnavailableWithError (presented as a guess), or cut 'which is …'."
+  - id: datascannerviewcontroller-2
+    page: datascannerviewcontroller
+    kind: code-differs
+    severity: low
+    where: "wiki/datascannerviewcontroller.md:86-100, Example, third snippet"
+    page_says: "The delegate snippet shows didTapOn and becameUnavailableWithError, with no marker between or before them."
+    book_says: "The listing's first method is dataScanner(_:didAdd:allItems:), whose body is the comment 'Items discovered'. The page drops it with no // … marker. The Not in the book bullet mentions that the didAdd body is a comment, but does not say the snippet leaves it out. [@tech-visionkit pp.1365-1366]"
+    fix: "Add the didAdd method (it is two lines) or a // … marker before didTapOn."
+  - id: datascannerviewcontroller-3
+    page: datascannerviewcontroller
+    kind: other
+    severity: low
+    where: "wiki/datascannerviewcontroller.md:106, Gotchas, third bullet"
+    page_says: "Treat the tip as data scanner advice, and test on a device."
+    book_says: "The tip names the 'document scanner' and the three quality levels, while qualityLevel belongs to the data scanner initializer. The book does not resolve this, and the source card only says the digest filed the advice under the data scanner. AGENTS.md says to give both versions and not pick a side. [@tech-visionkit p.1376]"
+    fix: "Give both versions (the tip's wording, and where qualityLevel lives) and drop 'Treat the tip as data scanner advice', or mark it as the wiki's reading."
+  - id: datascannerviewcontroller-4
+    page: datascannerviewcontroller
+    kind: omitted-rule
+    severity: low
+    where: "wiki/datascannerviewcontroller.md:41, Symbols, isHighlightingEnabled row"
+    page_says: "isHighlightingEnabled: the yellow, target-like highlight over matches."
+    book_says: "The book adds a recommendation: if you give no custom feedback for matches, leave highlighting on. Searched wiki/ for isHighlightingEnabled: only this row. [@tech-visionkit p.1364]"
+    fix: "Add 'leave on unless you give your own feedback for matches' (the book's opinion, 'I think it's a good call') to the row or the Gotchas."
+  - id: imageanalysisinteraction-1
+    page: imageanalysisinteraction
+    kind: code-differs
+    severity: low
+    where: "wiki/imageanalysisinteraction.md:40-60, Example snippet, lines 43 and 55"
+    page_says: "guard let img = imageView.image else { return }, and the do block ends after preferredInteractionTypes = .automatic."
+    book_says: "The guard's else branch prints 'Image isn't present within image view.' before returning, and the do block prints 'Text detected.' after .automatic. Both lines are dropped with no // … marker. Behavior is the same apart from the console output. [@tech-visionkit p.1368]"
+    fix: "Keep the two print lines, or mark the cuts with // …."
+  - id: imageanalysisinteraction-2
+    page: imageanalysisinteraction
+    kind: strength
+    severity: low
+    where: "wiki/imageanalysisinteraction.md:77, Gotchas, third bullet"
+    page_says: "It is async, so call it from a Task."
+    book_says: "The sample calls scanImage() inside Task { await ... } from viewDidAppear, and the text says the analysis runs concurrently with the display. The book gives no rule about a Task. [@tech-visionkit pp.1368-1369]"
+    fix: "Write it as what the sample does ('the sample calls it from a Task in viewDidAppear')."
+  - id: imageanalysisinteraction-3
+    page: imageanalysisinteraction
+    kind: citation
+    severity: low
+    where: "wiki/imageanalysisinteraction.md:17, intro, first sentence"
+    page_says: "ImageAnalysisInteraction is an interaction you attach to a view to surface detected content on top of an existing image. Cited to p.1367."
+    book_says: "p.1367 lists the four things the interaction offers and the five steps. The 'surface any detected content types on top of existing images' sentence is on p.1358, outside this page's sources. [@tech-visionkit p.1358]"
+    fix: "Cite p.1366-1367 for 'attach to a view' and 'four kinds of functionality', or add p.1358 to sources."
+  - id: vndocumentcameraviewcontroller-1
+    page: vndocumentcameraviewcontroller
+    kind: code-differs
+    severity: low
+    where: "wiki/vndocumentcameraviewcontroller.md:53-70, Example, second snippet, lines 59-60"
+    page_says: "guard scan.pageCount > 0 else { return } and guard let cgImage = scan.imageOfPage(at: 0).cgImage else { return }"
+    book_says: "Both guards print a message before returning ('There were no pages returned.' and 'Couldn't create Core Graphics image from result.'). The page drops the prints with no // … marker. Behavior is the same apart from console output. [@tech-visionkit pp.1373-1374]"
+    fix: "Keep the print lines, or mark the cuts."
+  - id: vndocumentcameraviewcontroller-2
+    page: vndocumentcameraviewcontroller
+    kind: code-differs
+    severity: low
+    where: "wiki/vndocumentcameraviewcontroller.md:74-89, Example, third snippet, lines 76-77"
+    page_says: "The snippet starts at textRequest = VNRecognizeTextRequest(completionHandler: ...), then // … error and empty-result checks, then the loop over results."
+    book_says: "The listing declares private var textRequest = VNRecognizeTextRequest() first (dropped with no marker). The cut after the error check also holds guard let results = request.results as? [VNRecognizedTextObservation], !results.isEmpty, which binds results for the loop. The marker names only 'error and empty-result checks', so the loop uses results with no hint where it comes from. [@tech-visionkit p.1372]"
+    fix: "Add the textRequest declaration, and word the marker as 'error check, cast of request.results to [VNRecognizedTextObservation], empty check'."
+  - id: vndocumentcameraviewcontroller-3
+    page: vndocumentcameraviewcontroller
+    kind: unsupported
+    severity: low
+    where: "wiki/vndocumentcameraviewcontroller.md:94, Gotchas, second bullet"
+    page_says: "The book defers to the sample project's full code (for the topCandidates(1).first line)."
+    book_says: "The listing on p.1372 has no pointer to the sample project. The only deferral in the chapter is the comment 'See full code sample for error callbacks...' at the end of the delegate on p.1374, about error callbacks. Searched the excerpt and raw chapter for 'full code' and 'sample project'. The source card's Notes make the same claim, so the error may start there. [@tech-visionkit p.1374]"
+    fix: "Keep 'probably does not type-check, not compiled' and cut the sentence about the book deferring to the sample project."
+  - id: vndocumentcameraviewcontroller-4
+    page: vndocumentcameraviewcontroller
+    kind: other
+    severity: low
+    where: "wiki/vndocumentcameraviewcontroller.md:98, Gotchas, pamphlet bullet"
+    page_says: "Vision read it in a sensible order and made only a few misreads."
+    book_says: "The author says there is no natural way to read that pamphlet, and that Vision processes it as best it can, top to bottom and left to right. 'Very accurate, and only a few misfires' is his verdict on his first scan. 'Sensible order' is not his claim. [@tech-visionkit p.1375]"
+    fix: "Write 'Vision returned the text top to bottom and left to right; the author's first scan had only a few misreads', and mark it as his result on one pamphlet."
+notes: "Every other claim, table row and gap bullet of the nine pages traced to the cited pages. The Not in the book bullets hold across the whole book (searched raw/chapters for MLModel, requestAuthorization, NSMicrophoneUsageDescription, audioEngine, getVideoURL, SNAudioStreamAnalyzer, .barcode(, visualLookup, NLTagger, orientation:). The source card of tech-visionkit says the book defers the full text-recognition listing to its sample project; the excerpt shows no such pointer on p.1372 (see vndocumentcameraviewcontroller-3). snclassifysoundrequest is clean: its typo corrections, the lastestTimeStamp versus timestamps clash and the confidence clash all follow the book and its Notes."

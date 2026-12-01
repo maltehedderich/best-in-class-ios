@@ -1,0 +1,126 @@
+cluster: a11y-foundations
+pages_checked: [accessibility, accessibility-mindset, accessibility-elements, accessibility-labels-hints-values, accessibility-traits, voiceover, voiceover-gestures, screen-curtain]
+checked:
+  accessibility: {claims: 16, snippets: 0}
+  accessibility-mindset: {claims: 36, snippets: 0}
+  accessibility-elements: {claims: 34, snippets: 1}
+  accessibility-labels-hints-values: {claims: 40, snippets: 4}
+  accessibility-traits: {claims: 36, snippets: 4}
+  voiceover: {claims: 34, snippets: 0}
+  voiceover-gestures: {claims: 52, snippets: 0}
+  screen-curtain: {claims: 28, snippets: 0}
+verdicts:
+  accessibility: minor
+  accessibility-mindset: minor
+  accessibility-elements: minor
+  accessibility-labels-hints-values: minor
+  accessibility-traits: minor
+  voiceover: minor
+  voiceover-gestures: minor
+  screen-curtain: minor
+findings:
+  - id: accessibility-1
+    page: accessibility
+    kind: citation
+    severity: low
+    where: "wiki/accessibility.md:17, intro paragraph"
+    page_says: "Book One covers the assistive technologies of iOS (VoiceOver, Switch Control, Voice Control), Dynamic Type, the accessibility settings an app should react to, and the tools that test all of them. [@a11y-swiftui p.319; @a11y-swiftui p.323; @a11y-assistive-access p.356]"
+    book_says: "The cited pages do not describe what Book One covers. Switch Control is printed nowhere in them: the p.320 chapter list names VoiceOver, Rotor, Custom Actions, Voice Control, Dynamic Type and others, and the p.319 figure shows Voice Control for iOS. [@a11y-swiftui pp.319-320] The scope claim rests on the book's table of contents, not on these pages."
+    fix: "Drop Switch Control from the cited claim, cite the p.320 list for the topics it names, or mark the scope sentence as navigation rather than a book claim."
+  - id: accessibility-mindset-1
+    page: accessibility-mindset
+    kind: unsupported
+    severity: medium
+    where: "wiki/accessibility-mindset.md:21, Rules, first bullet"
+    page_says: "If the check finds a problem → propose changes first, then begin the work. [@a11y-mindset p.18]"
+    book_says: "Only the flow chart shows the path, and it ends differently: All good? No leads to Propose Changes, which leads to Ship, with no Begin work step after it. The text says only that a person with the mindset asks more of themselves before diving into code, design or specification. The page's own How it works table gives the chart's path (No: propose changes → ship). [@a11y-mindset p.18]"
+    fix: "State the rule as the text has it (check the impact before code, design and specification; propose changes where the check fails) and drop 'then begin the work', or move the chart-based detail out of Rules."
+  - id: accessibility-mindset-2
+    page: accessibility-mindset
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-mindset.md:27, Rules, seventh bullet"
+    page_says: "Use your own app with VoiceOver, Voice Control and Screen Curtain turned on; it is how you learn what to support."
+    book_says: "Using the app with technologies such as Screen Curtain, VoiceOver or Voice Control is 'one of the best methodologies' for understanding what to support; the three are examples, not a required set. [@a11y-mindset p.19]"
+    fix: "Write 'one of the best ways' and 'such as' instead of the fixed list and 'it is how'."
+  - id: accessibility-mindset-3
+    page: accessibility-mindset
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-mindset.md:30, Rules, tenth bullet"
+    page_says: "Ask people with real disabilities how the app could work better for them. [@a11y-epilogue p.386]"
+    book_says: "The epilogue lists reaching out to people with real disabilities as one of four milestones that the reader might mistake for being done; the answer is 'never'. It is not given as an instruction. [@a11y-epilogue p.386]"
+    fix: "Present it as one of the steps the book lists (as the next bullet does) rather than as a separate command."
+  - id: accessibility-elements-1
+    page: accessibility-elements
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-elements.md:28, Rules, last bullet"
+    page_says: "Don't worry much about the size of the SwiftUI view tree. Fewer views do make accessibility simpler, but testing on a device decides."
+    book_says: "Fewer views in the tree make accessibility simpler, 'and that's true, but also something I personally don't worry too much about'; the author adds that nothing replaces trying it on a device. It is the author's own stance, not a rule. [@a11y-swiftui p.324]"
+    fix: "Mark it as the author's view ('the author does not worry much about it')."
+  - id: accessibility-labels-hints-values-1
+    page: accessibility-labels-hints-values
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibility-labels-hints-values.md:47-59, SwiftUI snippet (first block), last two lines"
+    page_says: "TextField(\"Tap to enter a message\", text: $chatMessage) with .accessibility(value: Text(chatMessage)), under 'Adapted from [@a11y-basics pp.31-32]'. No cut marker, and chatMessage is not declared."
+    book_says: "The book's sample declares @State private var chatMessage: String = \"Let's chat accessibility!\" before the body. The page drops that property with no // … marker and no sentence saying so. [@a11y-basics p.32]"
+    fix: "Add a // … marker where the @State declaration was cut, or include the line."
+  - id: accessibility-labels-hints-values-2
+    page: accessibility-labels-hints-values
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibility-labels-hints-values.md:79-87, third SwiftUI snippet"
+    page_says: "Button { playSelectedDemo() } label: { Image(systemName: \"play.fill\") } followed by .accessibilityLabel(Text(\"Play demo.\"), isEnabled: isDemoEnabled), labeled 'Adapted from [@a11y-swiftui p.343]'."
+    book_says: "The book's sample is a VStack that holds DemoPickerView() and then the Button. The page keeps only the button and drops the DemoPickerView() line with no // … marker. The VStack itself is an enclosing declaration and may go. [@a11y-swiftui p.343]"
+    fix: "Add a // … marker where DemoPickerView() was cut."
+  - id: accessibility-traits-1
+    page: accessibility-traits
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibility-traits.md:70-75, UIKit snippet"
+    page_says: "Three lines: myTappableLabel.isUserInteractionEnabled = true, myTappableLabel.addGestureRecognizer(tapGesture), myTappableLabel.accessibilityTraits = [.button, .header]. The introducing sentence says only 'The same folder title as a UILabel with a tap gesture'."
+    book_says: "The sample first creates myTappableLabel (UILabel(frame: .zero)), sets its text and builds tapGesture with UITapGestureRecognizer(target:action:). The page drops those declarations with no // … marker, so myTappableLabel and tapGesture appear undeclared. [@a11y-voiceover p.40]"
+    fix: "Add // … markers where the label and tapGesture declarations were cut."
+  - id: voiceover-1
+    page: voiceover
+    kind: strength
+    severity: low
+    where: "wiki/voiceover.md:21, Rules, first bullet"
+    page_says: "Start an accessibility pass with VoiceOver."
+    book_says: "Takeaway 1 says VoiceOver is 'usually' the first stop when thinking about accessibility, and p.34 says the journey 'usually starts here'. It is a tendency, not an instruction. [@a11y-voiceover p.50; @a11y-voiceover p.34]"
+    fix: "Write 'VoiceOver is usually the first place to look' or keep the imperative but add 'usually'."
+  - id: voiceover-gestures-1
+    page: voiceover-gestures
+    kind: strength
+    severity: low
+    where: "wiki/voiceover-gestures.md:24, Rules, third bullet"
+    page_says: "If a custom view scrolls or pages its content → a three-finger swipe must page it."
+    book_says: "Table and collection views handle scrolling internally; for a custom control the book says you 'may need to implement it yourself' with the three steps. [@a11y-navigation p.181]"
+    fix: "Replace 'must page it' with 'you may need to implement accessibilityScroll(_:)'."
+  - id: voiceover-gestures-2
+    page: voiceover-gestures
+    kind: citation
+    severity: low
+    where: "wiki/voiceover-gestures.md:59, second table, Escape row; also line 17 (intro: escape maps to an override)"
+    page_says: "Escape, the two-finger Z → accessibilityPerformEscape(), cited [@a11y-actions p.78; @a11y-navigation p.177]."
+    book_says: "p.78 lists accessibilityPerformEscape() as dismissing the modal view and p.177 names the two-finger Z gesture, but neither cited page ties the gesture to the method. The link is made on a11y-voiceover p.46 ('which the two-finger escape gesture will invoke') and a11y-navigation p.179 (the override sample), both outside this page's sources. [@a11y-voiceover p.46; @a11y-navigation p.179]"
+    fix: "Widen sources to a11y-voiceover p.46 (or a11y-navigation p.179) and cite it, or reword the row so it does not state the gesture-to-method link."
+  - id: screen-curtain-1
+    page: screen-curtain
+    kind: strength
+    severity: low
+    where: "wiki/screen-curtain.md:24, When to use, fourth bullet"
+    page_says: "If you are new to accessibility → using your own app with assistive technologies on, Screen Curtain among them, is the way to learn what to support."
+    book_says: "It is 'one of the best methodologies' for understanding what to support, with Screen Curtain, VoiceOver or Voice Control as examples. [@a11y-mindset p.19]"
+    fix: "Write 'one of the best ways' instead of 'the way'."
+  - id: screen-curtain-2
+    page: screen-curtain
+    kind: unsupported
+    severity: low
+    where: "wiki/screen-curtain.md:43, Reading the result, second row"
+    page_says: "You got stuck in a sheet or popup | It has no accessible way out | Support the escape gesture. [@a11y-navigation p.189]"
+    book_says: "p.189 gives the escape-gesture tip under 'Look for Custom Gesture Based Navigation', for customized alerts, modal views and screens with no obvious 'out'. It is not linked to Screen Curtain findings; the Screen Curtain section on that page only says to look for holes and shows a goal-based test. The row is the page's inference. [@a11y-navigation p.189]"
+    fix: "Cite the escape tip as a general rule beside the table, or mark the row as derived; it is not what the book says a Screen Curtain failure means."
+notes: "No high findings. Every API name, number and gesture row traced to the excerpts; the pointers into uiaccessibilityaction (#example, #gotchas), magic-tap (#pitfalls), accessible-gesture-controls and screen-change-notifications state the rules they point to. The three Not in the book bullets checked (accessibilityFrameInContainerSpace coordinate space, value-sync sample, .adjustable) hold: rg over raw/chapters found no other print of them. The p.35 footnote spelling UIAccessibilityPath is kept as printed on voiceover.md, as AGENTS.md asks. The code-differs findings are all dropped declarations without a // … marker; no snippet changes behavior."

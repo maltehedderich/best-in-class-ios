@@ -1,0 +1,142 @@
+cluster: ux-menus-text
+pages_checked: [context-menus, context-menu-previews, uimenu, pull-down-buttons, text-principles, edit-menu-custom-actions, text-content-types, viewthatfits]
+checked:
+  context-menus: {claims: 38, snippets: 1}
+  context-menu-previews: {claims: 36, snippets: 3}
+  uimenu: {claims: 40, snippets: 3}
+  pull-down-buttons: {claims: 18, snippets: 0}
+  text-principles: {claims: 30, snippets: 2}
+  edit-menu-custom-actions: {claims: 26, snippets: 2}
+  text-content-types: {claims: 46, snippets: 2}
+  viewthatfits: {claims: 14, snippets: 1}
+verdicts:
+  context-menus: minor
+  context-menu-previews: minor
+  uimenu: minor
+  pull-down-buttons: minor
+  text-principles: minor
+  edit-menu-custom-actions: minor
+  text-content-types: minor
+  viewthatfits: minor
+findings:
+  - id: context-menu-previews-1
+    page: context-menu-previews
+    kind: gap-claim
+    severity: medium
+    where: "wiki/context-menu-previews.md:107, Gotchas, Not in the book bullet 'how to delay'; the delay sample is also missing from Example"
+    page_says: "Not in the book: how to delay. The pages give the duration but no code (dispatch, animation completion) and no way to detect the dismissal."
+    book_says: "The cited pages print the delay code in both frameworks: UIKit `DispatchQueue.main.asyncAfter(deadline: .now() + 0.33)` around `present(...)`, SwiftUI the same call around `self.selectedFood = food`, and the book says to use Grand Central Dispatch. A fixed delay is used; no dismissal detection is printed, so that half of the bullet holds. [@ux-context-menus pp.842-843]"
+    fix: "Replace the bullet: the book delays with GCD `asyncAfter` by 0.33 s (cite pp.842-843), prints no dismissal callback. Add a short sample of it (rg shows no other wiki page carries it) or link the full listing."
+  - id: context-menu-previews-2
+    page: context-menu-previews
+    kind: strength
+    severity: medium
+    where: "wiki/context-menu-previews.md:4 (summary, also in the manifest entry), :25, When to use, fifth bullet, and :106, Gotchas, fourth bullet"
+    page_says: "Without a preview provider, 'wait about a third of a second for the menu to dismiss, then present'; the summary says 'wait for the menu to dismiss before you push or present'; Gotchas: 'Delay the navigation until the menu is gone'."
+    book_says: "The delay is the author's preference: he recommends 'considering a delay', says it looks better to him, and says to try it and decide whether you want it; his own demo offers an 'Open Delay' and an 'Open No Delay' action. [@ux-context-menus pp.841-843]"
+    fix: "Write it as the author's recommendation ('consider a delay of about 0.33 s; the book prefers it, try both') in the summary and the When to use bullet; keep 'a mix the author finds odd'."
+  - id: context-menus-1
+    page: context-menus
+    kind: strength
+    severity: low
+    where: "wiki/context-menus.md:4 (summary, also in the manifest entry), :24, Rules, fourth bullet, and :81, How to test"
+    page_says: "'Make every action reachable another way too; a menu is a shortcut, never the only route.' In Mail 'the actions of a message's menu are also in the toolbar.' How to test: 'For every action in a menu, find the other route'."
+    book_says: "Exclusive actions are easy, but you 'shouldn't default to thinking that way'; menus 'should be shortcuts to actions that could be achieved by other means, too'; 'try not to hide things away'. In Mail the toolbar has 'most of those actions'. [@ux-context-menus pp.844-845]"
+    fix: "Soften 'every' and 'never' to the book's 'don't default to menu-only actions; try not to hide things away'. Say 'most of' for Mail's toolbar."
+  - id: context-menus-2
+    page: context-menus
+    kind: strength
+    severity: low
+    where: "wiki/context-menus.md:29, Rules, ninth bullet"
+    page_says: "If the menu acts on several selected items, or is a submenu whose parent row it now covers → add a title."
+    book_says: "Do not default to titles; there are two situations where a title 'can help' (several items selected, and way finding in a submenu). [@ux-context-menus p.849]"
+    fix: "Write 'a title can help in two cases' or 'consider adding a title' instead of an imperative."
+  - id: uimenu-1
+    page: uimenu
+    kind: summary
+    severity: medium
+    where: "wiki/uimenu.md:4 (summary, also in the manifest entry)"
+    page_says: "The menu building blocks behind context menus, pull-down buttons and keyboard shortcut menus."
+    book_says: "The cited pages (and all of ux-context-menus) say nothing about keyboard shortcut menus. The inline `UIMenu` in `buildMenu` is on another chapter and page. [@ux-keyboards p.880]"
+    fix: "Drop 'keyboard shortcut menus' from the summary and the manifest entry, or leave it to the uikeycommand page."
+  - id: uimenu-2
+    page: uimenu
+    kind: citation
+    severity: low
+    where: "wiki/uimenu.md:17, intro paragraph"
+    page_says: "Context menus and pull-down buttons are built from the same API. [@ux-context-menus p.838; @ux-context-menus pp.853-854]"
+    book_says: "The same-API statement is on p.833 ('Apple uses the same API'), outside the page's sources. p.838 is the context menu code, and pp.853-854 discuss deferred items in a context menu and start the pull-down section without that claim. [@ux-context-menus p.833]"
+    fix: "Add p.833 to the page's sources (manifest and frontmatter) and cite it, or drop the same-API clause."
+  - id: pull-down-buttons-1
+    page: pull-down-buttons
+    kind: strength
+    severity: low
+    where: "wiki/pull-down-buttons.md:4 (summary, also in the manifest entry), :24, Rules, fourth bullet"
+    page_says: "Summary: 'Use one from a more button for light choices that do not deserve a view of their own.' Rule: 'Consider showing the menu from a more button (three dots)'."
+    book_says: "The book invites you to look at a pull-down button for lightweight choices that relate to the showing view, and notes in a parenthesis that the more button 'is a common pattern to present pull-down menus'. It does not recommend the more button. [@ux-context-menus p.854]"
+    fix: "Say the more button is the common pattern (an observation) and keep the recommendation on lightweight choices tied to the current view."
+  - id: pull-down-buttons-2
+    page: pull-down-buttons
+    kind: gap-claim
+    severity: low
+    where: "wiki/pull-down-buttons.md:42, Pitfalls, Not in the book bullet"
+    page_says: "Not in the book: any code for a pull-down button. The chapter prints neither a UIKit button that shows a menu nor a SwiftUI control for it."
+    book_says: "True for ux-context-menus. Searched raw/chapters for `Menu(` and `menu:`. tech-pencilkit prints a SwiftUI `Menu(\"Hand Mode\") { ... }` in a `.toolbar`, which the book calls 'the top menu in the navigation bar'. It does not call it a pull-down button, and no UIKit button-with-menu sample was found. [@tech-pencilkit p.1251]"
+    fix: "Limit the first sentence to the chapter, and add one line that tech-pencilkit p.1251 shows a SwiftUI `Menu` in a toolbar, linked to the page that cites it (the rule asks for this when another chapter covers the gap)."
+  - id: text-principles-1
+    page: text-principles
+    kind: strength
+    severity: low
+    where: "wiki/text-principles.md:4 (summary, also in the manifest entry) and :22, Rules, second bullet"
+    page_says: "'Wrapping beats clipping' / 'Let text wrap rather than clip its contents.'"
+    book_says: "Belief 2: 'Text should typically opt to wrap, not clip, its contents.' [@ux-text p.926]"
+    fix: "Keep the book's 'typically' in the rule (and the summary if it fits)."
+  - id: text-principles-2
+    page: text-principles
+    kind: strength
+    severity: low
+    where: "wiki/text-principles.md:23, Rules, third bullet"
+    page_says: "A header must never be smaller than the text below it."
+    book_says: "The book only criticizes the bad example, where there is 'no visual hierarchy at all', because the header is smaller than the rest of the text. It states no never-rule. Belief 3 says text should convey hierarchy through size, weight and color. [@ux-text pp.925-926]"
+    fix: "Move the header-size point to the example (How it works) or write 'the bad example's header is smaller than its body text, which the book calls out'."
+  - id: text-principles-3
+    page: text-principles
+    kind: summary
+    severity: low
+    where: "wiki/text-principles.md:4 (summary, also in the manifest entry)"
+    page_says: "Platform text features come before custom ones."
+    book_says: "Belief 4: text should leverage platform features 'to help people use that text how they want to, not how you think they should'. The book sets no order between platform and custom features. [@ux-text p.926]"
+    fix: "Say 'use platform text features so people can handle text the way they want'."
+  - id: edit-menu-custom-actions-1
+    page: edit-menu-custom-actions
+    kind: summary
+    severity: low
+    where: "wiki/edit-menu-custom-actions.md:4 (summary, also in the manifest entry)"
+    page_says: "Show yours only for a selection."
+    book_says: "Add or remove actions according to whether text is selected; the book's example for an action that should show 'all the time, no matter if text is selected or not' is 'Add Divider'. The body of the page has this right. [@ux-text p.937]"
+    fix: "Write 'show selection-only actions only for a selection'."
+  - id: edit-menu-custom-actions-2
+    page: edit-menu-custom-actions
+    kind: citation
+    severity: low
+    where: "wiki/edit-menu-custom-actions.md:72, Gotchas, third bullet"
+    page_says: "The body sets a fixed 24 pt bold font, although the chapter says to avoid hard-coded sizes. Treat it as a demo. [@ux-text p.936]"
+    book_says: "p.936 prints the 24 pt font. The advice to use a text style over a hardcoded size is on p.927, outside the page's sources (pp.935-937), and the book never calls the sample a demo; that is the source card's reading. [@ux-text p.927]"
+    fix: "Cite p.927 (widen the sources) or drop the 'chapter says' clause, and word 'treat it as a demo' as this page's advice."
+  - id: viewthatfits-1
+    page: viewthatfits
+    kind: citation
+    severity: low
+    where: "wiki/viewthatfits.md:60, Gotchas, first bullet"
+    page_says: "The sample sets a fixed point size with `.system(size:)`, although the chapter says to avoid hard-coded sizes. The chapter's notes treat it as a demo. [@ux-text pp.940-941]"
+    book_says: "pp.940-941 print only the sample. The advice for text styles over hardcoded sizes is on p.927, outside the page's sources (pp.940-941), and the book does not call the sample a demo. [@ux-text p.927]"
+    fix: "Cite p.927 (widen the sources) or drop the 'chapter says' clause; do not cite the source card's notes as if the book said it."
+  - id: text-content-types-1
+    page: text-content-types
+    kind: gap-claim
+    severity: low
+    where: "wiki/text-content-types.md:84, Pitfalls, second Not in the book bullet"
+    page_says: "Not in the book: what Password AutoFill, Hide My Email or one-time code filling need beyond the content type; the pages only name the features."
+    book_says: "True of the cited pages. Searched raw/chapters for 'autofill': ux-website says associated domains can enable 'easy password autofill and credentials' and prints a `webcredentials` key with an `apps` array. [@ux-website p.1006]"
+    fix: "Add one line that ux-website p.1006 covers `webcredentials` for password autofill, linked to universal-links.md, which cites it."
+notes: "All eight pages read in full against their excerpts. Snippets match the book line by line: every cut is marked with `// …` or is a dropped comment or blank line, and the Adapted from labels are correct. The Not in the book bullets were checked with rg against raw/chapters/; three gap-claim findings above hold (the delay sample, pull-down code, password autofill). No other omitted rules found: the unlisted rules of the chapters (safe areas, Dynamic Type) live on other pages."

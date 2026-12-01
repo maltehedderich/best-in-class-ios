@@ -1,0 +1,112 @@
+cluster: design-color
+pages_checked: [color-hierarchy, semantic-colors, dark-mode, interface-style, materials-and-vibrancy, app-themes, tint-and-accent-color, color-contrast, dark-mode-checklist]
+checked:
+  color-hierarchy: {claims: 32, snippets: 0}
+  semantic-colors: {claims: 42, snippets: 2}
+  dark-mode: {claims: 32, snippets: 0}
+  interface-style: {claims: 28, snippets: 2}
+  materials-and-vibrancy: {claims: 34, snippets: 4}
+  app-themes: {claims: 15, snippets: 0}
+  tint-and-accent-color: {claims: 17, snippets: 0}
+  color-contrast: {claims: 30, snippets: 0}
+  dark-mode-checklist: {claims: 30, snippets: 0}
+verdicts:
+  color-hierarchy: minor
+  semantic-colors: minor
+  dark-mode: clean
+  interface-style: minor
+  materials-and-vibrancy: minor
+  app-themes: minor
+  tint-and-accent-color: minor
+  color-contrast: minor
+  dark-mode-checklist: minor
+findings:
+  - id: color-hierarchy-1
+    page: color-hierarchy
+    kind: unsupported
+    severity: low
+    where: "wiki/color-hierarchy.md:29, Rules item 9; :55, Examples, third bullet; :59, Pitfalls, first bullet"
+    page_says: "Don't bring a web-sized palette to iOS; a web habit of large palettes carries over badly; the large web palettes are something iOS does not need; managing only a few colors is a sign you are on the right path."
+    book_says: "Rules from other platforms may not apply as much; on iOS you will typically have fewer colors to deal with, and finding yourself with fewer options means you are probably on the right path. The book never tells the reader not to use a large palette or says that it carries over badly. [@design-color pp.522-523]"
+    fix: "Soften to the book's wording: expect fewer colors than on the web; fewer is probably a good sign. Drop the 'don't bring', 'carries over badly' and 'does not need' phrasing."
+  - id: color-hierarchy-2
+    page: color-hierarchy
+    kind: strength
+    severity: low
+    where: "wiki/color-hierarchy.md:25, :26, :28, Rules items 5, 6 and 8"
+    page_says: "Make subheadings a few shades lighter; give actionable rows the app's tint; if the screen needs a white background, put the rows on a soft gray."
+    book_says: "The author's own choices, worded as preferences or options: 'I like to make it a few shades lighter', 'we could leverage our app's primary color as the tint', 'I still typically lean towards a soft gray variant'. [@design-color pp.524-527]"
+    fix: "Mark items 5, 6 and 8 as the author's preference or option (as item 5 already half does), not as imperatives."
+  - id: semantic-colors-1
+    page: semantic-colors
+    kind: strength
+    severity: low
+    where: "wiki/semantic-colors.md:21, Rules first bullet; :25, Rules fifth bullet"
+    page_says: "Name every color by its role, never by its value; pick a text color as the best color for text in either mode, not as 'black'."
+    book_says: "Advice is softer: when designing, 'opt to keep things in terms of semantic colors' [@design-color p.531]; thinking in roles is 'less about' saying use a black color for text and more about the best color for typography in either mode [@tech-dark-mode p.1107]."
+    fix: "Replace 'never' with 'opt to' wording, and say the book frames role-based naming as the better mindset rather than a ban on a fixed value."
+  - id: interface-style-1
+    page: interface-style
+    kind: unsupported
+    severity: low
+    where: "wiki/interface-style.md:17, intro, second sentence; :21, When to use, first bullet"
+    page_says: "Read it only for what semantic colors cannot do; if only colors need to change with the style, use semantic colors and skip this API."
+    book_says: "The book says that if you know semantic colors you are practically done with Dark Mode, and then covers reading the style as 'a bit deeper' material. It does not say to read the style only when semantic colors fall short. [@tech-dark-mode p.1104]"
+    fix: "Say semantic colors give most of Dark Mode for free (p.1104) and drop the 'only' restriction, or label it as the page's inference."
+  - id: interface-style-2
+    page: interface-style
+    kind: strength
+    severity: low
+    where: "wiki/interface-style.md:24, When to use, fourth bullet"
+    page_says: "Use preferredColorScheme(_:); don't set colorScheme yourself."
+    book_says: "It is possible to set colorScheme yourself, but 'typically' that is not the route you want, because it affects only that view and its children; if you do need to change it, preferredColorScheme(_:) is what you want. [@tech-dark-mode p.1106]"
+    fix: "Write 'typically don't set colorScheme yourself' and keep the reason from the Gotchas bullet."
+  - id: materials-and-vibrancy-1
+    page: materials-and-vibrancy
+    kind: gap-claim
+    severity: low
+    where: "wiki/materials-and-vibrancy.md:106, Pitfalls, second bullet (Not in the book)"
+    page_says: "Not in the book: how to size and place the blur view; the three-line UIKit sample adds it with no frame and no constraints."
+    book_says: "Searched raw/chapters for UIVisualEffectView: a11y-adaptable prints a blur view sized with frame = view.bounds and autoresizingMask = [.flexibleWidth, .flexibleHeight], and the page's own vibrancy sample sets fxView.frame = view.bounds. [@a11y-adaptable p.233]"
+    fix: "Narrow the gap to the three-line sample, or say that sizing code appears in the Reduce Transparency chapter (a11y-adaptable p.233) and link the page that cites it."
+  - id: app-themes-1
+    page: app-themes
+    kind: summary
+    severity: low
+    where: "wiki/app-themes.md:4, summary"
+    page_says: "Real app-wide themes are costly to build, so decide early and tell the developers."
+    book_says: "If a theme toggle is critical to the app, make sure the developers know early. It says nothing about the design decision being made early. [@design-color p.534]"
+    fix: "Change the summary to 'tell the developers early'."
+  - id: tint-and-accent-color-1
+    page: tint-and-accent-color
+    kind: summary
+    severity: low
+    where: "wiki/tint-and-accent-color.md:4, summary"
+    page_says: "Make it the brand color and reuse it for the fill or text of primary buttons."
+    book_says: "The brand's primary color is 'likely a good fit' for the tint, and reusing it as the primary button fill or text color is something the author likes to do if the brand color is used. The page body keeps both hedges. [@design-color pp.536-537]"
+    fix: "Write the summary as 'the brand's primary color is likely a good tint; consider reusing it for primary buttons'."
+  - id: color-contrast-1
+    page: color-contrast
+    kind: unsupported
+    severity: low
+    where: "wiki/color-contrast.md:49, Pitfalls, first bullet"
+    page_says: "A cleared audit warning does not mean 7:1."
+    book_says: "Searched the cited pages and a11y-inspector in raw/chapters: the book never states the audit's pass threshold. Only the fix-suggestion popover in the screenshot says the ratio should end up above 3.0. [@a11y-inspector p.367]"
+    fix: "Drop the first sentence or state only what the screenshot shows: the fix suggestion aims for a ratio above 3.0, while the book names 7:1 as the standard."
+  - id: dark-mode-checklist-1
+    page: dark-mode-checklist
+    kind: unsupported
+    severity: medium
+    where: "wiki/dark-mode-checklist.md:46, Reading the style, first item"
+    page_says: "Code reads the interface style only for what colors cannot do; color changes come from semantic colors."
+    book_says: "The book says that if you know semantic colors you are practically done with Dark Mode and then shows how to read the style, with a sample that uses it for a label's text. It sets no check that code must not read the style. [@tech-dark-mode p.1104]"
+    fix: "Reword to a book-backed item (semantic colors carry the color changes) or drop it; do not fail code that reads the style for other reasons."
+  - id: dark-mode-checklist-2
+    page: dark-mode-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dark-mode-checklist.md:35, :36, :49, Colors in code items 3 and 4, Reading the style item 4"
+    page_says: "Only system controls adapt without help; text colors are never plain black; SwiftUI forcing a style uses preferredColorScheme(_:), not a colorScheme set in the environment."
+    book_says: "The book says system controls always adapt and you 'likely have to ensure' semantic colors on custom ones [@tech-dark-mode p.1107]; thinking in roles is 'less about' using black for text [@tech-dark-mode p.1107]; setting colorScheme yourself is 'typically' not the route [@tech-dark-mode p.1106]."
+    fix: "Soften to 'typically' and 'less about' wording, or mark these items as the book's advice rather than hard pass/fail checks."
+notes: "No high findings. dark-mode is clean. Gaps checked with rg over raw/chapters: no printed UIColor(named:)/Color(name) call, no printed elevation property (userInterfaceLevel appears only on design-color p.533), no app-wide tint code, no dark-variant image set screenshot: those Not in the book bullets hold. The materials page's first Pitfall (probably, .backgroundStyle(.thinMaterial) on a VStack) rests on the writer's own knowledge, not on the book; it is worded as a doubt, as AGENTS.md allows, so it is not a finding. All pointers checked (color-contrast#rules, interface-style#gotchas, dark-mode#how-to-test, reduce-transparency#how-to-test, accessibility-inspector-audit Fix 3, dynamic-type-testing Environment Overrides, accessibility-inspector-settings): targets state the rules. Several lines are citation-correct only because the p.1103 and p.1107 text sits before the next page anchor; I checked those by anchor."

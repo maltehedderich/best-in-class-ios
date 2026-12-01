@@ -1,0 +1,146 @@
+cluster: a11y-voiceover-navigation
+pages_checked:
+  - screen-change-notifications
+  - flattening-accessibility-hierarchy
+  - accessibilityelement-children
+  - accessible-modal-dismissal
+  - accessible-gesture-controls
+  - accessible-navigation
+  - voiceover-reading-order
+  - accessibility-scrolling
+checked:
+  screen-change-notifications: {claims: 28, snippets: 4}
+  flattening-accessibility-hierarchy: {claims: 26, snippets: 2}
+  accessibilityelement-children: {claims: 30, snippets: 2}
+  accessible-modal-dismissal: {claims: 30, snippets: 2}
+  accessible-gesture-controls: {claims: 30, snippets: 1}
+  accessible-navigation: {claims: 24, snippets: 0}
+  voiceover-reading-order: {claims: 28, snippets: 3}
+  accessibility-scrolling: {claims: 30, snippets: 3}
+verdicts:
+  screen-change-notifications: minor
+  flattening-accessibility-hierarchy: minor
+  accessibilityelement-children: minor
+  accessible-modal-dismissal: minor
+  accessible-gesture-controls: minor
+  accessible-navigation: minor
+  voiceover-reading-order: minor
+  accessibility-scrolling: clean
+findings:
+  - id: screen-change-notifications-1
+    page: screen-change-notifications
+    kind: strength
+    severity: low
+    where: "wiki/screen-change-notifications.md:25, Rules, fifth bullet"
+    page_says: "Move focus to a particular element only when nearly every user would go there next."
+    book_says: "Pass a focus element only if it is nearly certain that this is a path most users would naturally take given the context; use it sparingly. [@a11y-voiceover p.38]"
+    fix: "Use the book's threshold: only when it is nearly certain that most users would go there next, and sparingly."
+
+  - id: screen-change-notifications-2
+    page: screen-change-notifications
+    kind: strength
+    severity: low
+    where: "wiki/screen-change-notifications.md:26, Rules, sixth bullet"
+    page_says: "The element VoiceOver focuses first is 'often the back button'."
+    book_says: "By default VoiceOver may focus on the back button in the navigation controller, depending on how DocView is implemented. [@a11y-navigation p.187]"
+    fix: "Write 'may be the back button, depending on the screen' instead of 'often'."
+
+  - id: flattening-accessibility-hierarchy-1
+    page: flattening-accessibility-hierarchy
+    kind: unsupported
+    severity: low
+    where: "wiki/flattening-accessibility-hierarchy.md:24, Rules, fourth bullet"
+    page_says: "After flattening, expose what the hidden children could do through custom actions, `accessibilityActivate` or another accessibility API."
+    book_says: "The p.84 text names custom actions 'or any other applicable accessibility API'. Only the figure transcription on p.84 also lists 'accessibility activate'. [@a11y-actions p.84]"
+    fix: "Say 'custom actions or another applicable accessibility API' in the Rule; keep accessibilityActivate only as a figure-backed example, or drop it."
+
+  - id: flattening-accessibility-hierarchy-2
+    page: flattening-accessibility-hierarchy
+    kind: unsupported
+    severity: low
+    where: "wiki/flattening-accessibility-hierarchy.md:23, Rules, third bullet"
+    page_says: "The book's label runs title, platform, rating, then favorite state: \"Mass Effect, on Xbox. Rated 4.5/5 - favorited.\""
+    book_says: "The book prints only the label template with interpolated properties. The figure on p.43 shows the row Mass Effect / Xbox / 4.5/5 / filled star, but the string is never printed as a label, and the rating text is not shown to be '4.5/5'. [@a11y-voiceover pp.43-44]"
+    fix: "Present the string as an illustration built from the template and the figure (for example 'the first row would read ...'), not as the book's label."
+
+  - id: accessibilityelement-children-1
+    page: accessibilityelement-children
+    kind: omitted-rule
+    severity: low
+    where: "wiki/accessibilityelement-children.md:21-23, When to use, combine and contain bullets"
+    page_says: "Combine is for children that describe one thing; contain is for a list of data. Neither bullet says that depth of the view tree matters."
+    book_says: "Combine is 'great for navigational purposes', and with a depth-heavy view tree it is typically the correct choice to consider. [@a11y-swiftui p.325] Contain is useful for depth-heavy controls like lists. [@a11y-swiftui p.329]"
+    fix: "Add to the combine bullet that a depth-heavy view tree is the typical case for it, and to the contain bullet the 'depth-heavy controls like lists' wording."
+
+  - id: accessible-modal-dismissal-1
+    page: accessible-modal-dismissal
+    kind: strength
+    severity: low
+    where: "wiki/accessible-modal-dismissal.md:4, frontmatter summary"
+    page_says: "A view that only imitates a modal must set accessibilityViewIsModal."
+    book_says: "Setting accessibilityViewIsModal 'will help VoiceOver see what's going on', and it 'would make sense' to override it and set it to true for a plain UIView presented like a modal. [@a11y-voiceover p.47]"
+    fix: "Soften the summary to 'should set' or 'needs to consider setting'; the Rule bullet is fine as written."
+
+  - id: accessible-gesture-controls-1
+    page: accessible-gesture-controls
+    kind: strength
+    severity: low
+    where: "wiki/accessible-gesture-controls.md:27, Rules, seventh bullet"
+    page_says: "If the navigation relies on visual cues or grouping → write fuller labels and hints that tell VoiceOver users how to move around."
+    book_says: "The text says to 'consider' more verbose labels or hints when navigation leans on visual cues; only the slide on p.190 says VoiceOver users 'need to have robust' labels and hints. [@a11y-navigation p.190]"
+    fix: "Write 'consider fuller labels and hints' and keep the slide's firmer wording out of the Rule (text beats figures)."
+
+  - id: accessible-gesture-controls-2
+    page: accessible-gesture-controls
+    kind: summary
+    severity: low
+    where: "wiki/accessible-gesture-controls.md:4, frontmatter summary"
+    page_says: "Anything that needs a drag, slide or custom gesture also needs accessibilityActivate, a custom action or a visible control that does the same thing."
+    book_says: "A gesture-only feature means you are 'almost guaranteed' to need work for assistive technologies, and 'several options' exist; accessibilityActivate is 'a great choice' for the slide control. [@a11y-actions p.85]"
+    fix: "Match the body's 'almost certainly needs work' and 'several options': e.g. 'A drag, slide or custom gesture almost always needs an accessible route: accessibilityActivate, a system action or a visible control.'"
+
+  - id: accessible-navigation-1
+    page: accessible-navigation
+    kind: citation
+    severity: low
+    where: "wiki/accessible-navigation.md:27, Rules, seventh bullet"
+    page_says: "Set label, value and hint on every element first; much of good VoiceOver navigation follows from them."
+    book_says: "p.176 only says that with the correct values for 'The Big Three' you will be off and running; it does not name them, and does not say 'every element' or 'first'. The three are named on a11y-basics p.28 and a11y-voiceover p.42, outside this page's sources. [@a11y-navigation p.176]"
+    fix: "Say 'set the correct values for The Big Three' for p.176; add the a11y-basics or a11y-voiceover range to sources to name label, value and hint, or drop the names."
+
+  - id: accessible-navigation-2
+    page: accessible-navigation
+    kind: unsupported
+    severity: low
+    where: "wiki/accessible-navigation.md:22, Rules, second bullet"
+    page_says: "Give every screen a way back that works without sight; a user without one may have to force quit the app."
+    book_says: "p.175 only states the consequence: poor navigation can leave users who rely on accessibility APIs no choice but to force quit. The instruction to find places where VoiceOver users have no way to back out is on p.179, outside this page's sources. [@a11y-navigation p.175]"
+    fix: "Reword as the consequence the book states, or move the rule to the modal page and cite pp.178-179 there; the pointer to accessible-modal-dismissal can stay."
+
+  - id: accessible-navigation-3
+    page: accessible-navigation
+    kind: strength
+    severity: low
+    where: "wiki/accessible-navigation.md:24-26, Rules, fourth to sixth bullets"
+    page_says: "Don't put extra confirmation steps in front of simple navigation; don't hide a destination behind an obscure gesture; don't place navigation controls where iOS doesn't normally put them."
+    book_says: "The three examples are screenshots with hypothetical captions ('Imagine if ... too many needless steps'; 'Obscure gestures are rarely a good choice'; unusual placement makes an app stand out, but not in a good way). The text sets only the aim that navigation be clear, concise and out of the way. [@a11y-navigation pp.173-175]"
+    fix: "Phrase these as the book's cautions ('rarely a good choice') and lead with the p.175 aim; mark them as drawn from the examples."
+
+  - id: voiceover-reading-order-1
+    page: voiceover-reading-order
+    kind: unsupported
+    severity: low
+    where: "wiki/voiceover-reading-order.md:23, Rules, third bullet"
+    page_says: "In SwiftUI, a VStack already reads them in order. Where you need the same effect without one, use .accessibilityElement(children: .contain)."
+    book_says: "The book says 'if you do need the same effect in SwiftUI, look to the .accessibilityElement(children: .contain) modifier'. It never says 'without a VStack'; the page's own Pitfalls bullet says the book does not reconcile the two. [@a11y-navigation p.186]"
+    fix: "Drop 'without one' and write 'if you need the same effect in SwiftUI, look to .accessibilityElement(children: .contain)'."
+
+  - id: voiceover-reading-order-2
+    page: voiceover-reading-order
+    kind: citation
+    severity: low
+    where: "wiki/voiceover-reading-order.md:96, How to test, second bullet"
+    page_says: "In a SwiftUI preview, open the accessibility tab of Xcode's inspector: it lists each element's label, value, traits and sort priority, and updates as you edit the code. [@a11y-swiftui p.336]"
+    book_says: "The preview condition ('If you've got a preview running, Xcode's inspector also has an Accessibility Inspector') is the last sentence before the p.336 anchor, so it sits on p.335. p.336 holds the slide and the 'fastest way to check ... real time' text. [@a11y-swiftui p.336]"
+    fix: "Widen the a11y-swiftui source range to include p.335 and cite it for the preview condition, or drop 'In a SwiftUI preview'."
+notes: "No high or medium findings. Every snippet matches the cited pages apart from labeled layout changes and marked cuts; codediff's one hit (flattening line 62) is a '// …' cut marker and is fine. All pointer lines checked against their targets (uiaccessibilityaction#example and #gotchas, accessibility-traits#pitfalls, flattening#pitfalls, accessibilityelement-children#gotchas) state what is pointed to. All **Not in the book:** bullets were confirmed with rg over raw/chapters (accessibilityViewIsModal prints once, in a11y-voiceover p.47; layoutChanged with nil is never explained). Minor, not filed: screen-change-notifications.md:43 says the cited pages' 'only SwiftUI sample' crashes, but a11y-navigation p.186 also prints a working SwiftUI ordering sample (unrelated to notifications); accessible-modal-dismissal.md:94 has an uncited sentence about Screen Curtain."

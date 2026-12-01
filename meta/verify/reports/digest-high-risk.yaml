@@ -1,0 +1,225 @@
+items:
+  - id: a11y-adaptable#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: a11y-inspector#1
+    verdict: ok
+    note: "The book says 'if you're running Monterey or later' (a macOS release) and shows the shortcut with Do Not Disturb, Play Coding, Open Xcode and Run Shell Script. [@a11y-inspector pp.376-377]"
+    ios_in_book: null
+  - id: a11y-notifications#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: a11y-preferences#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: a11y-preferences#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: a11y-shortcuts#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: a11y-swiftui#1
+    verdict: pages
+    note: "Capsule on ultraThinMaterial and .isTabBar are on p.342, but 'floating' and 'doesn't use any of SwiftUI's built-in tab bar APIs' are on p.341 (figure and caption), which the pages list omits. [@a11y-swiftui pp.341-342]"
+    ios_in_book: null
+  - id: a11y-voice-control#1
+    verdict: ok
+    note: "The book makes the Siri step conditional on the one-time configuration file being downloaded first; the verb-noun pattern is 'so long as' the command follows it. [@a11y-voice-control p.101]"
+    ios_in_book: null
+  - id: design-bars#1
+    verdict: pages
+    note: "The claim is right, but 'large title' is on p.472 and the trailing slot is on p.471, outside the named pages 470 and 475. p.470 has top position below the status bar and leading/title; p.475 has the bottom tab bar with icon above title. [@design-bars pp.470-472; @design-bars p.475]"
+    ios_in_book: null
+  - id: design-bars#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-bars#3
+    verdict: pages
+    note: "Toolbars suit compact size classes on p.481, and 'search bars are most often right below a navigation bar' is also on p.481. Pinned or collapsed is on p.482. p.480 only introduces toolbars (actions, not navigation). [@design-bars pp.480-482]"
+    ios_in_book: null
+  - id: design-color#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-color#2
+    verdict: ok
+    note: "The text on p.533 says only that the elevated sheet's color 'changes ever so slightly'; 'lighter' comes from the p.534 figure. [@design-color pp.533-534]"
+    ios_in_book: null
+  - id: design-devices#1
+    verdict: pages
+    note: "True, but the pages are off. Hiding the status bar is on pp.575-576, light or dark style is on p.576, and the advice to use the material system under the status bar is on p.577; p.578 only shows the blur figure. The book also says not to hide it as a design choice (p.577). [@design-devices pp.575-578]"
+    ios_in_book: null
+  - id: design-feedback#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-home#1
+    verdict: ok
+    note: "The wording is the book's quotation of Apple's deference description ('translucency and blurring often hint at more'). [@design-home pp.589-590]"
+    ios_in_book: null
+  - id: design-home#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-modality#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-modality#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-navigation#1
+    verdict: partial
+    note: "p.450 supports 'navigation has barely changed since iOS 1'. p.469 is only a one-sentence TL;DR. Neither page describes or pictures bars or names iOS 15; iOS 15 is named on p.451 (home screen figure) and p.454 (News on iOS 15.3), and the bars are in design-bars (pp.470-482). [@design-navigation p.450; @design-navigation p.469]"
+    ios_in_book: null
+  - id: design-navigation#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: design-scattering#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: journal-plist-keys#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-dark-mode#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-dark-mode#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-extensions#1
+    verdict: ok
+    note: "'App icons' for share extensions comes from the p.1309 figure (third-party apps row); the text says only that Apple shows share extensions higher. [@tech-extensions p.1311]"
+    ios_in_book: null
+  - id: tech-safari#1
+    verdict: ok
+    note: "The bar contents are from the p.1278 figure and its transcription; 'collapse on scroll' rests on the barCollapsingEnabled code on p.1283, not on prose."
+    ios_in_book: null
+  - id: tech-scenes#1
+    verdict: pages
+    note: "The four modes are sections on pp.1207-1209 (Stage Manager, Slide Over, Split View, Picture in Picture), and 'macOS-like windowing experience' is on p.1207. p.1205 only mentions Stage Manager in passing; p.1209 has the PiP figure. [@tech-scenes pp.1207-1209]"
+    ios_in_book: null
+  - id: tech-security#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-siri-shortcuts#1
+    verdict: ok
+    note: "The 'future of automation' line is a quotation the book attributes to Apple. [@tech-siri-shortcuts p.1291]"
+    ios_in_book: null
+  - id: tech-siri-shortcuts#2
+    verdict: partial
+    note: "Overstated. The book says SiriKit provides predefined templates and that 'for some instances' it is the only way; for the listed domains it says to use SiriKit. It does not say all of these are required, and it has no 'still'. [@tech-siri-shortcuts p.1293]"
+    ios_in_book: null
+  - id: tech-siri-shortcuts#3
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-siri-shortcuts#4
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-siri-shortcuts#5
+    verdict: partial
+    note: "AppDependencyManager and @Dependency are right. For widgets the book hedges: 'if you're using your intents across widgets and your app target, you'll likely need to register these dependencies in your WidgetBundle too'. [@tech-siri-shortcuts p.1306]"
+    ios_in_book: null
+  - id: tech-siri-shortcuts#6
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-siri-shortcuts#7
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: tech-spotlight#1
+    verdict: partial
+    note: "p.1330 only prints isEligibleForPrediction = true in the sample and never explains it. p.1331 says Siri Suggestions use the user activity, not that this property feeds them. [@tech-spotlight pp.1330-1331]"
+    ios_in_book: null
+  - id: tech-widgetkit#1
+    verdict: ok
+    note: ""
+    ios_in_book: iOS 17
+  - id: tech-widgetkit#2
+    verdict: partial
+    note: "Spotlight, Lock Screen shortcut and Siri watch face are stated for the IntentDonationManager donation only, on p.1403, not for all three APIs. RelevantIntentManager is on p.1404, outside the named pages 1402 and 1405. [@tech-widgetkit pp.1402-1405]"
+    ios_in_book: null
+  - id: tech-widgetkit#3
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-context-menus#1
+    verdict: pages
+    note: "Resting only on figures. The lifted preview over a menu is the p.834 figure, which is not named; p.832 shows menus over a blurred item and p.835 the three-dot pull-down button. [@ux-context-menus pp.832-835]"
+    ios_in_book: null
+  - id: ux-controllers#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-controllers#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-data-io#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-data-io#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-pointer#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-quick-look#1
+    verdict: partial
+    note: "No single bar shows all four. On the iPhone viewer (p.677) the top bar has Done, file name and markup, and the share button is in the bottom bar. On the iPad prominent sheet (p.686) the top bar has Done, file name and share, with no markup. Both rest on figures. [@ux-quick-look p.677; @ux-quick-look p.686]"
+    ios_in_book: null
+  - id: ux-search#1
+    verdict: pages
+    note: "Search bar in the navigation bar is on p.706 and p.709. 'Hidden at first, revealed by scrolling down' is on p.707 and the swipe-down figure showing the bar under the title is on p.708, both outside the named pages. [@ux-search pp.706-709]"
+    ios_in_book: null
+  - id: ux-search#2
+    verdict: ok
+    note: "The book says a dedicated search tab item is 'sometimes' helpful and the App Store follows it; the claim's 'standard pattern' is a bit stronger. [@ux-search pp.709-710]"
+    ios_in_book: null
+  - id: ux-search#3
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-search#4
+    verdict: ok
+    note: "The book says the scope bar is 'typically' a UISegmentedControl. [@ux-search p.713]"
+    ios_in_book: null
+  - id: ux-sf-symbols#1
+    verdict: ok
+    note: "The book says the system prefers the filled variant in tab bars and swipe actions, and that for navigation bars an outlined variant is 'a better option' (advice, not system behavior). [@ux-sf-symbols p.948]"
+    ios_in_book: null
+  - id: ux-sf-symbols#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-transitions#1
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-transitions#2
+    verdict: ok
+    note: ""
+    ios_in_book: null
+  - id: ux-undo#1
+    verdict: ok
+    note: ""
+    ios_in_book: null

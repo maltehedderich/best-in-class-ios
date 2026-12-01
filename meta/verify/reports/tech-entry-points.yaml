@@ -1,0 +1,183 @@
+cluster: tech-entry-points
+pages_checked: [app-clips, app-clip-testing-and-size, custom-url-schemes, url-scheme-handling, universal-links, quick-actions, uiapplicationshortcutitem, deep-linking]
+checked:
+  app-clips: {claims: 48, snippets: 2}
+  app-clip-testing-and-size: {claims: 40, snippets: 2}
+  custom-url-schemes: {claims: 44, snippets: 2}
+  url-scheme-handling: {claims: 42, snippets: 2}
+  universal-links: {claims: 40, snippets: 1}
+  quick-actions: {claims: 52, snippets: 1}
+  uiapplicationshortcutitem: {claims: 40, snippets: 3}
+  deep-linking: {claims: 44, snippets: 0}
+verdicts:
+  app-clips: minor
+  app-clip-testing-and-size: clean
+  custom-url-schemes: minor
+  url-scheme-handling: minor
+  universal-links: minor
+  quick-actions: clean
+  uiapplicationshortcutitem: clean
+  deep-linking: minor
+findings:
+  - id: app-clips-1
+    page: app-clips
+    kind: unsupported
+    severity: low
+    where: "wiki/app-clips.md:26, Rules, sixth bullet"
+    page_says: "Rule: 'Don't rely on anything the clip stores' because iOS deletes an unused clip with its keychain data and shared container."
+    book_says: "The book only states the fact: people need not manage clips, and iOS eventually deletes an unused clip, including its keychain data and shared container. It gives no rule about storage. [@tech-app-clips p.1023]"
+    fix: "Write it as the book's fact (iOS deletes an unused clip with its keychain data and container), or label the 'don't rely' advice as an inference."
+
+  - id: custom-url-schemes-1
+    page: custom-url-schemes
+    kind: unsupported
+    severity: low
+    where: "wiki/custom-url-schemes.md:27, Rules, seventh bullet"
+    page_says: "Rule: 'Don't rely on owning a scheme.' When several apps register the same scheme the result can be undefined and no API ranks your app."
+    book_says: "The book says the outcome with duplicate schemes can be undefined and that there is no ranking mechanism, then adds that hijacking is rare and 'generally' not an issue. It never tells the reader not to rely on owning a scheme. [@tech-url-schemes pp.1408-1409]"
+    fix: "State the two facts as the book does, and mark 'don't rely on owning a scheme' as the page's inference or drop it."
+
+  - id: custom-url-schemes-2
+    page: custom-url-schemes
+    kind: citation
+    severity: low
+    where: "wiki/custom-url-schemes.md:17, intro paragraph, first sentence"
+    page_says: "'An app-specific URL, such as twitter:// or the demo's bic://' [@tech-url-schemes p.1406]"
+    book_says: "p.1406 introduces twitter:// only. The demo's bic scheme first appears in the registration screenshot and sample on pp.1410-1411. [@tech-url-schemes p.1410]"
+    fix: "Add p.1410 to the citation (pp.1406; 1410)."
+
+  - id: custom-url-schemes-3
+    page: custom-url-schemes
+    kind: code-differs
+    severity: low
+    where: "wiki/custom-url-schemes.md:81-97, SwiftUI snippet (Adapted from pp.1410-1411)"
+    page_says: "The snippet opens with '@State private var chapter ...' followed by a '// …' marker, as if nothing precedes it in the struct."
+    book_says: "The struct declares 'private let bicAnnounceTweet = URL(string:...)!' on the line before the @State property. The snippet drops it with no marker or sentence saying so. The '// …' after @State covers the external-URL section only. [@tech-url-schemes p.1411]"
+    fix: "Put a '// …' marker before the @State line, or state in the lead-in that the struct's first property is cut."
+
+  - id: url-scheme-handling-1
+    page: url-scheme-handling
+    kind: gap-claim
+    severity: medium
+    where: "wiki/url-scheme-handling.md:102, Gotchas, first Not in the book bullet; also Symbols row for the openURL modifier (line 38)"
+    page_says: "Not in the book: the SwiftUI modifier that calls handle(_:); p.1416 says 'the openURL modifier' but no call site is printed. The Symbols table lists an 'openURL modifier' whose signature is not printed."
+    book_says: "I searched raw/chapters/. The AirDrop chapter prints the SwiftUI modifier as '.onOpenURL { url in ... }', with the URL passed in and a decode body, on p.1050 (sentence starts p.1049). It is not a call to handle(_:), but the modifier's real name and form are printed in the book. [@tech-airdrop p.1050]"
+    fix: "Say the cited pages print no call site, but tech-airdrop p.1050 prints '.onOpenURL { url in … }'; link the page that cites tech-airdrop (scene-entry-points aliases onOpenURL) and name the modifier."
+
+  - id: url-scheme-handling-2
+    page: url-scheme-handling
+    kind: api-name
+    severity: low
+    where: "wiki/url-scheme-handling.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "Summary: 'Parse the URL with URLComponents in the scene delegate or in an onOpenURL handler'."
+    book_says: "The cited pages (p.1408, pp.1411-1418) never print onOpenURL. They say 'the openURL modifier' (p.1416) and 'the URL open modifiers' (p.1408). The page body uses openURL everywhere, so summary and body name different modifiers. [@tech-url-schemes p.1416]"
+    fix: "Use the book's spelling in the summary, or widen sources to tech-airdrop p.1050 and explain both spellings in the body."
+
+  - id: url-scheme-handling-3
+    page: url-scheme-handling
+    kind: citation
+    severity: low
+    where: "wiki/url-scheme-handling.md:98, Gotchas, first bullet"
+    page_says: "'Treat every URL as untrusted: check that it is well formed and validate each parameter before you act.' [@tech-url-schemes p.1412; @tech-url-schemes p.1416]"
+    book_says: "The untrusted-URL rule (every URL well formed, always validate parameters) is in the 'Consider Attack Vectors' tip. pp.1412 and 1416 only print the samples. [@tech-url-schemes p.1414]"
+    fix: "Cite p.1414 for the rule and keep pp.1412 and 1416 for the sentence about what the samples do."
+
+  - id: url-scheme-handling-4
+    page: url-scheme-handling
+    kind: code-differs
+    severity: low
+    where: "wiki/url-scheme-handling.md:47-65 (SwiftUI handle(_:)) and 73-94 (UIKit), Example snippets"
+    page_says: "handle(_:) ends 'Logs... warning ... return } deepLinker.linkedView = destination'. openURLContextIfPossible begins 'let url = context.url'. Neither shows a '// …' marker where lines were dropped."
+    book_says: "handle(_:) also has 'let stringURL = url.absoluteString' and 'Logs.deepLinks.info(\"Handling ...\")' before the assignment (p.1417); the lead-in even says handle(_:) 'logs'. openURLContextIfPossible starts with 'let requestingApp = context.options.sourceApplication ?? \"N/A\"', which the Symbols table describes but the snippet omits (p.1412). [@tech-url-schemes p.1417; @tech-url-schemes p.1412]"
+    fix: "Add '// …' where these lines were cut, or keep them."
+
+  - id: url-scheme-handling-5
+    page: url-scheme-handling
+    kind: code-differs
+    severity: low
+    where: "wiki/url-scheme-handling.md:73-94, UIKit snippet"
+    page_says: "The snippet prints scene(_:openURLContexts:) first, then openURLContextIfPossible, labeled 'Adapted from pp.1412-1413'."
+    book_says: "The book prints openURLContextIfPossible first (pp.1412-1413) and the scene(_:openURLContexts:) method after it (p.1413). The order is swapped. This changes no behavior, but AGENTS.md says to keep the book's order. [@tech-url-schemes p.1413]"
+    fix: "Reorder to match the book, or say in the lead-in that the two functions are shown in reverse order."
+
+  - id: url-scheme-handling-6
+    page: url-scheme-handling
+    kind: strength
+    severity: low
+    where: "wiki/url-scheme-handling.md:22, When to use, second bullet"
+    page_says: "'If the app is SwiftUI → parse in a handle(_:) function that the openURL modifier calls, at the App level.'"
+    book_says: "This is the author's own setup ('I use this at the App level ... I call this function from the openURL modifier') in his DeepLinker example. It is not given as the way every SwiftUI app should receive URLs. [@tech-url-schemes p.1416]"
+    fix: "Write it as the book's example ('the book's app does ...')."
+
+  - id: universal-links-1
+    page: universal-links
+    kind: api-name
+    severity: low
+    where: "wiki/universal-links.md:4, frontmatter summary (also line 5 aliases and the manifest entry)"
+    page_says: "Summary: 'Host an apple-app-site-association file'."
+    book_says: "The page's sources print that file name nowhere. The ux-website pages call it a simple .json file (and the page's own Not in the book bullet says so), and tech-app-clips p.1027 says 'AASA'. The literal 'apple-app-site-association' is printed only on tech-app-clips p.1025, outside this page's sources. [@tech-app-clips p.1025]"
+    fix: "Add tech-app-clips p.1025 to sources and cite it where the name is used, or reword the summary to 'a site association file'."
+
+  - id: universal-links-2
+    page: universal-links
+    kind: other
+    severity: low
+    where: "wiki/universal-links.md:24, Rules, fourth bullet"
+    page_says: "'Write appID as the team ID, a period, then the app's bundle ID.'"
+    book_says: "The book says the value is 'the team ID or app ID' with a period and the bundle ID tacked on. The How it works table on the same page keeps 'Team ID or app ID'; the Rule drops the alternative. [@ux-website p.1005]"
+    fix: "Keep the book's 'team ID or app ID' in the rule, as in the table."
+
+  - id: universal-links-3
+    page: universal-links
+    kind: gap-claim
+    severity: low
+    where: "wiki/universal-links.md:78, Pitfalls, last Not in the book bullet"
+    page_says: "Not in the book: none of the cited pages shows how the app receives a Universal Link; the book does not say whether a full app gets Universal Links the same way as a clip (through a user activity)."
+    book_says: "I searched raw/chapters/ for universal link, continueUserActivity and NSUserActivityTypeBrowsingWeb. The Handoff chapter lists Universal Links among the features that are powered by user activities. It prints no Universal Link handler. [@ux-handoff p.916]"
+    fix: "Add one line that ux-handoff p.916 says Universal Links run on user activities (no code), and link the handoff page; keep the missing callback as the gap."
+
+  - id: deep-linking-1
+    page: deep-linking
+    kind: gap-claim
+    severity: low
+    where: "wiki/deep-linking.md:30, Steps, step 3, Not in the book clause"
+    page_says: "Not in the book: the file's name and where it goes on the server."
+    book_says: "The file's name is printed once, as the apple-app-site-association file, in the App Clips chapter (p.1025), and as the AASA file on p.1027. A location on the server is printed nowhere (searched .well-known). [@tech-app-clips p.1025; @tech-app-clips p.1027]"
+    fix: "Limit the gap to 'where it goes on the server', or say that the App Clips chapter names the file (p.1025) and link universal-links."
+
+  - id: deep-linking-2
+    page: deep-linking
+    kind: gap-claim
+    severity: low
+    where: "wiki/deep-linking.md:32, Steps, step 5, Not in the book clause"
+    page_says: "Not in the book: the names of the app delegate functions and the SwiftUI modifier's call site."
+    book_says: "The AirDrop chapter prints the SwiftUI modifier as .onOpenURL on p.1050, so the modifier is named in the book, only without a call to handle(_:). See url-scheme-handling-1. [@tech-airdrop p.1050]"
+    fix: "Follow the fix of url-scheme-handling-1: the gap is the call to handle(_:), not the modifier's name."
+
+  - id: deep-linking-3
+    page: deep-linking
+    kind: strength
+    severity: low
+    where: "wiki/deep-linking.md:30, Steps, step 3, second sentence"
+    page_says: "'Add webcredentials only if the app should share logins with the site.'"
+    book_says: "The book shows a sample with a webcredentials key after saying associated domains reach beyond deep links, to things like password autofill and credentials. It never says to add the key only in that case. [@ux-website p.1006]"
+    fix: "Write 'Add webcredentials to share logins (the book's second sample does)'; drop 'only'."
+
+  - id: deep-linking-4
+    page: deep-linking
+    kind: citation
+    severity: low
+    where: "wiki/deep-linking.md:33 (step 6, SwiftUI clause) and 34 (step 7, UIKit clause)"
+    page_says: "Step 6: 'log a URL you could not parse' [@tech-url-schemes p.1416]. Step 7: the UIKit handler 'then pushes the screen' [@tech-url-schemes p.1412]."
+    book_says: "The Logs.deepLinks.warning line is on p.1417, and the pushBookChapter call is on p.1413. Both sit just after the page break of the cited page. [@tech-url-schemes p.1417; @tech-url-schemes p.1413]"
+    fix: "Widen the two citations to pp.1416-1417 and pp.1412-1413."
+
+  - id: deep-linking-5
+    page: deep-linking
+    kind: unsupported
+    severity: low
+    where: "wiki/deep-linking.md:38, Steps, step 11, first sentence"
+    page_says: "'xcrun simctl openurl booted' opens a web URL in Safari, another app's scheme with its parameters, 'or your own'."
+    book_says: "The Journal shows a web URL (Safari) and another app's custom scheme, plain and with parameters (sms:). It does not mention testing your own scheme. [@journal-simctl p.1439]"
+    fix: "Drop 'or your own', or mark it as an inference (the book's tip is about other apps' schemes)."
+notes: "All eight pages follow the cited pages closely. Every Not in the book bullet was checked against the excerpts and rg over raw/chapters; only the ones above fail. Pointers to app-clip-testing-and-size, url-scheme-handling, universal-links, simctl, xcode-schemes and scene-entry-points land on pages that state the rule. Not findings: the book's own slips are all followed as printed and flagged (UIAppDelegateDelegate, #end, the mailto template, the home action returning false, the broken willConnectTo signature on p.1351). For 6.3: (1) tech-app-clips p.1025 names scene(_:willContinueUserActivityWithType:) as the UIKit launch callback, but the Handoff chapter prints that as the optional about-to-receive notice and puts the real handler in scene(_:continue:) (ux-handoff p.919, tech-spotlight pp.1328 and 1337). The page follows the book, so no finding; a hint for the currency or backlog pass. (2) The book's p.1347 tip that type strings are 'always a good idea' as constants appears on quick-actions and uiapplicationshortcutitem only as a description of the demo; route-user-activities states it as a rule, so I did not count it as an omission. (3) The playbook's step 5 and 7 UIKit/SwiftUI split mirrors the author's own app (DeepLinker, CustomNavController); I flagged only the url-scheme-handling bullet."

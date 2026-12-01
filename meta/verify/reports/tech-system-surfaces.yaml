@@ -1,0 +1,114 @@
+cluster: tech-system-surfaces
+pages_checked: [app-shortcuts, appintent, appshortcutsprovider, spotlight, cssearchableindex, surface-app-content]
+checked:
+  app-shortcuts: {claims: 34, snippets: 2}
+  appintent: {claims: 42, snippets: 4}
+  appshortcutsprovider: {claims: 38, snippets: 3}
+  spotlight: {claims: 40, snippets: 2}
+  cssearchableindex: {claims: 46, snippets: 5}
+  surface-app-content: {claims: 44, snippets: 0}
+verdicts:
+  app-shortcuts: minor
+  appintent: minor
+  appshortcutsprovider: minor
+  spotlight: minor
+  cssearchableindex: minor
+  surface-app-content: minor
+findings:
+  - id: app-shortcuts-1
+    page: app-shortcuts
+    kind: pointer
+    severity: medium
+    where: "wiki/app-shortcuts.md:66, Implementation > SwiftUI, last sentence"
+    page_says: "The whole view, and the same button in a widget, are on Interactive widgets."
+    book_says: "wiki/interactive-widgets.md does not print the ShortcutsFig1View listing (it is on wiki/appintent.md), and its widget sample is a different button, Button(intent: ExampleIntent()). Its own last Not-in-the-book bullet says its cited pages print no widget version of the Siri Shortcuts button. The book only says the button is copied into a widget later. [@tech-siri-shortcuts p.1304]"
+    fix: "Point to AppIntent for the whole view; say that the widget version of this button is not printed, or link Interactive widgets only for the widget-side Button(intent:) form."
+  - id: app-shortcuts-2
+    page: app-shortcuts
+    kind: strength
+    severity: low
+    where: "wiki/app-shortcuts.md:24, 26, 27, 28, 29, Rules"
+    page_says: "Imperative rules: 'Make an action a shortcut only if it passes Apple's three tests'; 'Put a new shortcut first'; 'Move the model layer ... into a framework'; 'Make the intent the single code path'; 'register it in the WidgetBundle too'."
+    book_says: "The book softens each: Apple recommends benchmarking a candidate by three criteria; returning a new shortcut first is 'probably a good idea'; the author says 'you should really consider' a shared framework, 'I think it's wise' to centralize in intents ('I'm not dogmatic'); you will 'likely need' to register dependencies in the WidgetBundle. [@tech-siri-shortcuts pp.1303-1306]"
+    fix: "Keep the book's strength: 'consider' for the framework and the single entry point, 'probably' for the ordering, 'likely' for the WidgetBundle, and 'benchmark by' for the three tests; mark the architecture lines as the author's view."
+  - id: appintent-1
+    page: appintent
+    kind: code-differs
+    severity: low
+    where: "wiki/appintent.md:83-97, Example, third snippet (ShortcutsFig1View)"
+    page_says: "The snippet ends the Form with a closing brace and the struct's closing brace, with nothing between."
+    book_says: "The Form is followed by .navigationTitle(\"App Shortcut Example\") and .navigationBarTitleDisplayMode(.inline); the snippet drops both with no '// …' marker (only the 'full listing' link in the intro). [@tech-siri-shortcuts p.1304]"
+    fix: "Add a '// …' line after the Form's closing brace where the two modifiers were cut, or restore them."
+  - id: appintent-2
+    page: appintent
+    kind: unsupported
+    severity: low
+    where: "wiki/appintent.md:23, When to use, third bullet"
+    page_says: "Declare each result type in the return type, 'with IntentResult first'."
+    book_says: "The book says to include IntentResult when the return type combines several result types, and its samples list it first, but it never says the position matters. [@tech-siri-shortcuts p.1300]"
+    fix: "Say 'include IntentResult' and drop 'first', or present first position as what the samples do."
+  - id: appintent-3
+    page: appintent
+    kind: other
+    severity: low
+    where: "wiki/appintent.md:118, Gotchas, third bullet"
+    page_says: "'the book does not say whether the single-type form needs IntentResult.'"
+    book_says: "p.1298 says that with perform() 'you're required to return something of type some IntentResult'. That general requirement is what the p.1294 sample (some ProvidesDialog alone) clashes with, not only the multi-type tip on p.1300. [@tech-siri-shortcuts p.1298]"
+    fix: "Give the clash with both versions: p.1298 requires some IntentResult, p.1294 returns some ProvidesDialog alone, and p.1300 says leaving it out of a multi-type return never runs perform()."
+  - id: appintent-4
+    page: appintent
+    kind: omitted-rule
+    severity: low
+    where: "wiki/appintent.md:22, When to use, needsValueError bullet"
+    page_says: "Throw needsValueError to prompt for a missing value."
+    book_says: "The same mechanism can enforce that a value is supplied or serve for disambiguation between existing values. [@tech-siri-shortcuts p.1301] (rg -i disambig wiki/app-shortcuts.md wiki/appintent.md finds nothing.)"
+    fix: "Add that the prompt can also be used to disambiguate between existing values."
+  - id: appshortcutsprovider-1
+    page: appshortcutsprovider
+    kind: strength
+    severity: low
+    where: "wiki/appshortcutsprovider.md:89, Gotchas, fourth bullet"
+    page_says: "Add a new shortcut first in the list unless the existing ones stay more relevant."
+    book_says: "'It's probably a good idea to return that first before your other existing shortcuts'; if the existing ones are more relevant, leave them at the front. [@tech-siri-shortcuts p.1305]"
+    fix: "Write it as the book's suggestion ('probably a good idea')."
+  - id: spotlight-1
+    page: spotlight
+    kind: strength
+    severity: low
+    where: "wiki/spotlight.md:21, Rules, first bullet"
+    page_says: "Use both APIs for the same content in most cases."
+    book_says: "'In most cases, it's perfectly fine to use both of them'; the takeaway says to consider which API, 'or if both are appropriate'. [@tech-spotlight p.1327; @tech-spotlight p.1338]"
+    fix: "Write 'it is fine to use both in most cases' and keep the choice between the two as the decision; the summary's wording is fine."
+  - id: spotlight-2
+    page: spotlight
+    kind: omitted-rule
+    severity: low
+    where: "wiki/spotlight.md:25, Rules, 'Link the two entries'"
+    page_says: "Set relatedUniqueIdentifier to the searchable item's identifier."
+    book_says: "The order is first index the content through Core Spotlight, then set the user activity on a view controller or call becomeCurrent(); the two are then linked by the attribute set's relatedUniqueIdentifier. [@tech-spotlight p.1332] (rg -i 'first index|then later set' wiki/ finds nothing.)"
+    fix: "Add the order: index through Core Spotlight first, then set the activity or call becomeCurrent()."
+  - id: cssearchableindex-1
+    page: cssearchableindex
+    kind: code-differs
+    severity: low
+    where: "wiki/cssearchableindex.md:71-80, Example, thumbnail snippet"
+    page_says: "The snippet starts at '// Use a url' and uses attributeSet."
+    book_says: "The book's block begins with 'let attributeSet = CSSearchableItemAttributeSet(contentType: .bestInClassChapter)'; the snippet drops that declaration with no '// …' marker or sentence saying so. [@tech-spotlight p.1334]"
+    fix: "Add the first line back, or start the block with '// …' and say the attribute set is the one built above."
+  - id: surface-app-content-1
+    page: surface-app-content
+    kind: unsupported
+    severity: medium
+    where: "wiki/surface-app-content.md:42, Steps, step 9, second sentence"
+    page_says: "One activity type can serve Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting as well as Handoff."
+    book_says: "p.916 lists those features as ones powered by user activities, not that one activityType serves them all. The Core Spotlight tap arrives with its own type, CSSearchableItemActionType (p.1329), so the step's 'one activity type' is not what the book says. [@ux-handoff p.916; @tech-spotlight p.1329]"
+    fix: "Say that user activities power all of these, and that the app handles them where activities arrive; drop 'one activity type'."
+  - id: surface-app-content-2
+    page: surface-app-content
+    kind: unsupported
+    severity: low
+    where: "wiki/surface-app-content.md:42, Steps, step 9, first sentence"
+    page_says: "The book's scene delegate sends every other activity 'to the routing function Handoff uses'. [@tech-spotlight p.1329]"
+    book_says: "p.1329 prints only the call openBookChapter(with: userActivity); that it is the routing function of the Handoff chapter is stated by ux-handoff p.920, outside this playbook's ux-handoff range (pp.913-916). [@tech-spotlight p.1329]"
+    fix: "Drop 'Handoff uses', or widen the ux-handoff range and cite p.920."
+notes: "All six pages follow the book closely. No contradicted rule, wrong API name or changed snippet logic. Every Not-in-the-book bullet checked was true by rg over raw/chapters (SiriKit, AppEnum, AppEntity, SiriTipView, isEligibleForPrediction, CSSearchableItemActivityIdentifier, Live Activities, the SwiftUI becomeCurrent sample; WidgetBundle appears in tech-widgetkit only as a bundle of widgets). The folded return in the spotlight snippet (codediff line 64) is the allowed layout change. The book's own clashes (some ProvidesDialog sample, array against result builder, attributeSet against contentAttributeSet, scene against app delegate, displayName = title, docID samples) are given on the pages as the book prints them. Not flagged, since Phase 6.3 may want to see them: the Not-in-the-book bullet on indexing many items (cssearchableindex.md:129) holds, but p.1332 (outside that page's sources) passes an array to indexSearchableItems; two unlabeled joins of book samples (appshortcutsprovider.md:64-71 and appintent.md:202-215) are announced in the sentence above each block."

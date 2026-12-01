@@ -24,11 +24,11 @@ unchecked 295 · current 0 · updated 0 · superseded 0
 
 - **Hyperlink targets.** The PDF has 11 external link annotations on 7 pages (for example p. 1058: "here" links to the Spend-Stack sample repository on GitHub). `tools/extract.py` keeps the link text and drops the target. Decide before the 1.5 freeze whether to emit `[text](url)`. Raised in the 1.3 visual QA.
 - **Should `raw/image-alt.yaml` be committed?** `tools/extract.py` was written to read it as a committed file, so alt text survives a rebuild. Phase 1.4 produced 362 KB, of which about 196 KB are transcriptions: the text of 472 slides and screenshots, written out. That is the book's content, which AGENTS.md rule 4 keeps out of git. Options: (a) commit it as designed; (b) gitignore it and keep a local copy, like `raw/chapters/`; (c) split it: commit class and alt text (our own words), keep the transcriptions local. Recommended: (c), which needs a small change in `describe_images.py merge` and `extract.py`. Until decided, do not `git add` the file. Raised in 1.4.
-- **293 ui-screenshots were not re-checked.** The 1.4 verification pass re-read all 140 diagrams and code screenshots (7 had a defect) and a random 15% of the 345 ui-screenshots (3 of 52 had one). Expect about 15 small slips in the other 293 (a dropped row, a misread word, an arrow pointing at the wrong element). `uv run tools/describe_images.py verify-prep` can be pointed at them if it matters; a wiki page that quotes an image should still cite the page, so the 6.2 faithfulness check will catch the rest.
+- **293 ui-screenshots were not re-checked.** The 1.4 verification pass re-read all 140 diagrams and code screenshots (7 had a defect) and a random 15% of the 345 ui-screenshots (3 of 52 had one). Expect about 15 small slips in the other 293 (a dropped row, a misread word, an arrow pointing at the wrong element). `uv run tools/describe_images.py verify-prep` can be pointed at them if it matters; a wiki page that quotes an image should still cite the page. The 6.2 checkers compared pages with the transcriptions, not the images, so those 293 are still unchecked.
 
 - **`a11y-assistive-access` is empty.** The book's chapter on Assistive Access has no text about it (p. 355 is a bare heading, p. 356 holds the SwiftUI and UIKit takeaways). The manifest's `assistive-access` page rests on `a11y-settings` pp. 351-353. Phase 7 should add what Apple's documentation says in `## Since the book`.
 - **Book defects live in the cards.** 86 of 106 source cards have a Notes section listing clashes between the book's text, code and images, and printed typos. They are not copied here. Phase 6.2 should read them before it judges a page unfaithful.
-- **Digests are only checked for form.** `ingest.py check` verifies pages, API names, copying and size. It does not check that a rule means what the book says. Phase 6.2 covers that; sample the 56 `high`-risk version-sensitive items first.
+- **Digests are only checked for form.** `ingest.py check` verifies pages, API names, copying and size. It does not check that a rule means what the book says. Phase 6.2 checked the 56 `high`-risk version-sensitive items (43 ok, 6 partial, 7 with the wrong page list; see the last section of `meta/verify/report.md`); the other 344 are unchecked. Fix the 13 before Phase 7 reads them.
 - **Digests trimmed to fit.** `design-bars` dropped three minor rules to stay under its limit (drop a redundant title, a segmented control in the toolbar, the search bar placeholder; chapter pp. 469-492). Other agents report only warnings, so treat the digest as a selection and read the raw chapter when a page needs more.
 
 - **`.adjustable` and increment/decrement.** The book lists the `.adjustable` trait (a11y-voiceover p.41) and the increment and decrement overrides (a11y-actions pp.77-78) but never ties them together and prints no sample of an adjustable element. Since the 5.1 review, `uiaccessibilityaction` and `accessibility-traits` each carry a `**Not in the book:**` bullet for the gap instead of staying silent. Phase 7 can add Apple's documented pairing under `## Since the book`. Raised in the 5.1 pilot.
@@ -702,6 +702,19 @@ What the 5.2 writers found hard to apply, by theme, with the number of writers w
 ### Briefs
 
 - **Briefs that expected code.** Two briefs asked for code on pages whose chapters print none (the Bars and Copy chapters). (2) **Accepted:** no briefs are planned; the query step writes its own.
+
+## Faithfulness findings (6.2)
+
+`meta/verify/report.md` (generated from `meta/verify/reports/`) has 512 findings on 295 pages: 0 high, 29 medium, 483 low. Phase 6.3 decides each one: fix the page, reject the finding, or move the question here. Order of work:
+
+- **The 29 medium findings first.** They are 4 false `**Not in the book:**` bullets, 10 claims that no source makes, 4 summaries that promise too much, 3 wrong-page citations, 3 hardened hedges, 2 API names, 2 pointers (one a loop between `cksyncengine` and `cksyncengine-sync-layer`) and 1 contradiction (`uiviewcontrollertransitioncoordinator`).
+- **False gaps (47, 4 medium).** A `**Not in the book:**` bullet that another chapter contradicts. Fix the bullet, link the page that cites that chapter, and widen `sources` in the manifest first where the page has to cite it.
+- **Hardened hedges (213 `strength`).** "Can", "consider", "probably" and "try to" written as imperatives, and a worked-example choice written as a rule. Two patterns: topics write them, and playbooks and checklists inherit them. Fix the topic first, then the items that cite it.
+- **Rules that rest on a figure alone, and uncited derivations (96 `unsupported`).** AGENTS.md allows a figure under Examples, not under Rules.
+- **Citations one page off (42), summaries that promise more (29), unmarked code cuts (36).** Mechanical; a script can list the candidates.
+- **Each report's `notes` field** holds the checker's judgment calls that were not findings (for example `ux-symbols`: a tension in the book about the default rendering mode; `ux-continuity`: two Handoff rows of `scene-entry-points`). Read them before closing a cluster.
+- **Template revision.** The rubric items "Open, template revision after 6.2" under Rule friction come due once 6.3 has changed the pages; the checkers raised two more: playbook and checklist items should name the hedge when the book does, and a checklist item for advice the book hedges needs the third marker proposed there.
+- **Digest claims.** Fix the 6 partial and 7 wrong-page items in `meta/digests/*.json` (`version_sensitive`) before Phase 7.
 
 ## Unverified currency checks
 

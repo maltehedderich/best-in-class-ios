@@ -1,0 +1,132 @@
+cluster: ux-i18n
+pages_checked: [internationalization, text-direction-and-length, testing-localization, measurement, cultural-color-meaning, localize-an-app, localization-checklist]
+checked:
+  internationalization: {claims: 46, snippets: 0}
+  text-direction-and-length: {claims: 42, snippets: 2}
+  testing-localization: {claims: 34, snippets: 1}
+  measurement: {claims: 42, snippets: 2}
+  cultural-color-meaning: {claims: 24, snippets: 1}
+  localize-an-app: {claims: 52, snippets: 0}
+  localization-checklist: {claims: 40, snippets: 0}
+verdicts:
+  internationalization: minor
+  text-direction-and-length: minor
+  testing-localization: clean
+  measurement: minor
+  cultural-color-meaning: minor
+  localize-an-app: minor
+  localization-checklist: minor
+findings:
+  - id: internationalization-1
+    page: internationalization
+    kind: strength
+    severity: low
+    where: "wiki/internationalization.md:17, intro paragraph"
+    page_says: "Localizing it is 'the most common and highest-impact part of that work'."
+    book_says: "Localizing is the most common component, and it 'may be' the highest impact portion of the process; the book hedges the second half. [@ux-localization p.776]"
+    fix: "Write 'and, the book says, possibly the highest-impact part'."
+  - id: internationalization-2
+    page: internationalization
+    kind: strength
+    severity: low
+    where: "wiki/internationalization.md:27, Rules, seventh bullet"
+    page_says: "Show units the locale's way, 'never as a number plus a fixed unit name'."
+    book_says: "The sample that interpolates miles into 'miles remain.' is labeled 'Wrong, except if you're in the US'; the book keeps that exception and never says 'never'. [@ux-localization p.775]"
+    fix: "Say the fixed-unit string is wrong anywhere but the United States, as the book labels it."
+  - id: text-direction-and-length-1
+    page: text-direction-and-length
+    kind: strength
+    severity: low
+    where: "wiki/text-direction-and-length.md:23, Rules, third bullet"
+    page_says: "Symbols that point in a direction 'need direction-aware names, which flip for right-to-left languages'."
+    book_says: "Says only that many symbols support localization out of the box, for example that 'chevron.backward' adapts its direction for right-to-left languages. It makes no rule that a pointing symbol needs such a name. [@ux-sf-symbols p.947]"
+    fix: "Write it as what the book states: a symbol such as chevron.backward flips for right-to-left on its own; drop 'need'."
+  - id: text-direction-and-length-2
+    page: text-direction-and-length
+    kind: unsupported
+    severity: low
+    where: "wiki/text-direction-and-length.md:24, Rules, fourth bullet (also the Pitfalls bullet at :97 that doubts it)"
+    page_says: "If a SwiftUI view picks a directional glyph itself → read layoutDirection from the environment and choose the symbol from it."
+    book_says: "The book shows this only inside the preview sample of 'Testing for Different Territories', to show that an arrow follows the injected direction. It never recommends picking glyphs by hand, and p.947 says direction-aware symbols flip on their own. Searched the whole book for layoutDirection: only this chapter. [@ux-localization pp.779-780; @ux-sf-symbols p.947]"
+    fix: "Present it as what the book's sample does, not as a rule, or move it under How it works; keep the double-flip caveat next to it."
+  - id: text-direction-and-length-3
+    page: text-direction-and-length
+    kind: strength
+    severity: low
+    where: "wiki/text-direction-and-length.md:27, Rules, seventh bullet"
+    page_says: "In SwiftUI 'give the text about 70% of the container's width'."
+    book_says: "SwiftUI has no similar API, 'but you can get close by using about 70%' of the container's width; an approximation offered as a workaround, not an instruction. [@ux-localization p.789]"
+    fix: "Write 'you can get close with about 70% of the container's width'."
+  - id: measurement-1
+    page: measurement
+    kind: strength
+    severity: low
+    where: "wiki/measurement.md:21, When to use, first bullet"
+    page_says: "Keep any unit as a Measurement and format it, 'never a number followed by a fixed unit name'."
+    book_says: "The fixed-unit string on p.775 is 'Wrong, except if you're in the US'; p.784 calls the 'kilometers' string a temptation and states that 100 miles is not 100 kilometers. Neither says 'never'. [@ux-localization p.784]"
+    fix: "Drop 'never', or add that the fixed-unit string is fine only for a US-only app, as p.775 labels it (widen sources if p.775 is cited)."
+  - id: cultural-color-meaning-1
+    page: cultural-color-meaning
+    kind: strength
+    severity: low
+    where: "wiki/cultural-color-meaning.md:23, Rules, third bullet"
+    page_says: "If a meaning maps to different colors by territory → name the meaning in code and return the territory's color from a computed property that checks the device's locale."
+    book_says: "The book offers it as a possibility: 'we could give that feeling a meaning in our code', and 'by using a computed property, you could check the device's locale'. Not a requirement. [@ux-localization pp.789-790]"
+    fix: "Write 'you can name the meaning in code and return the color from a computed property that checks the locale'."
+  - id: localize-an-app-1
+    page: localize-an-app
+    kind: strength
+    severity: low
+    where: "wiki/localize-an-app.md:30, Steps, step 3"
+    page_says: "UIKit sets 'textAlignment = .natural, never .left'."
+    book_says: "There is 'almost never' a reason to use .left; the book keeps the 'almost'. [@ux-localization p.777]"
+    fix: "Write 'almost never .left'."
+  - id: localize-an-app-2
+    page: localize-an-app
+    kind: unsupported
+    severity: medium
+    where: "wiki/localize-an-app.md:30, Steps, step 3, second sentence"
+    page_says: "If a SwiftUI view picks a directional glyph itself → read layoutDirection from the environment and choose the symbol from it."
+    book_says: "Only the preview sample picks an arrow by direction; the book never states this as a step, and p.947 says direction-aware symbols such as chevron.backward flip on their own. A step without the double-flip caveat that text-direction-and-length:97 raises can make an agent flip a glyph twice. [@ux-localization pp.779-780; @ux-sf-symbols p.947]"
+    fix: "Reword as what the book's sample does, or add that symbols with direction-aware names already flip, and that the book does not say whether arrow.uturn.* flips."
+  - id: localize-an-app-3
+    page: localize-an-app
+    kind: strength
+    severity: low
+    where: "wiki/localize-an-app.md:33, Steps, step 6, first sentence"
+    page_says: "Pick the date format by context: 'Today' or 'Tomorrow' where people select a date, the time for an event, 'the weekday over a long span'."
+    book_says: "Over a large span the time is no issue, and the day of the week and the date within the month are 'probably more important'. The date drops out of the page's version, and 'try using' Today/Tomorrow/Yesterday is a suggestion. [@design-copy pp.547-548]"
+    fix: "Write 'over a long span, the weekday and the date matter more than the time'."
+  - id: localize-an-app-4
+    page: localize-an-app
+    kind: summary
+    severity: low
+    where: "wiki/localize-an-app.md:4 (summary, also in the manifest entry)"
+    page_says: "'Start with one area and set up territory testing, then localize strings...'"
+    book_says: "Localizing one area first is advice for a mature project that looks intimidating; for a new app the book says to plan for it from the start. The page's own Before you start makes it a condition. [@ux-localization pp.790-791]"
+    fix: "Write 'In a mature app, start with one area; set up territory testing, then ...'."
+  - id: localization-checklist-1
+    page: localization-checklist
+    kind: strength
+    severity: low
+    where: "wiki/localization-checklist.md:35, Text direction and length, first item"
+    page_says: "'No UIKit label sets textAlignment = .left'."
+    book_says: "There is 'almost never' a reason to use .left; the book keeps the 'almost', so a deliberate .left is not a failure by the book. [@ux-localization p.777]"
+    fix: "Write 'No UIKit label sets .left without a reason'."
+  - id: localization-checklist-2
+    page: localization-checklist
+    kind: unsupported
+    severity: medium
+    where: "wiki/localization-checklist.md:36, Text direction and length, second item"
+    page_says: "A view that picks a directional glyph itself 'chooses it from the layout direction; in SwiftUI it reads layoutDirection from the environment'."
+    book_says: "The book never makes this a requirement. Its sample swaps an arrow by direction in a preview, and p.947 says symbols such as chevron.backward flip on their own. A reviewer who fails a view for this may push an agent into a double flip. [@ux-localization pp.779-780; @ux-sf-symbols p.947]"
+    fix: "Drop the item, or word it as 'if the view picks the glyph by direction, the previews show it flipped (Run)', and say the book does not settle whether arrow.uturn.* flips."
+  - id: localization-checklist-3
+    page: localization-checklist
+    kind: strength
+    severity: low
+    where: "wiki/localization-checklist.md:48, Units, first item"
+    page_says: "Values are formatted with MeasurementFormatter, 'never as a number in front of a fixed unit name'."
+    book_says: "The fixed-unit sample is labeled 'Wrong, except if you're in the US'; the book keeps that exception. [@ux-localization p.775]"
+    fix: "Say it fails unless the app ships in the United States only."
+notes: "All seven pages were read in full against the excerpts; the code was compared line by line, and all snippets are faithful (the two emoji comment lines in codediff are layout). testing-localization has no finding. Gap claims were searched in raw/chapters: no layout-direction API for UIKit, no SwiftUI code for the 70% width, no unit other than length. The book prints NSLocalizedString only incidentally (a11y-voice-control p.110, journal-environment p.1426), so 'how to localize strings' stays a fair gap. The sf-symbols page (outside this cluster) states the same 'need a direction-aware name' rule as text-direction-and-length-1. Rubric note: the pointer check had nothing to flag; the Pointer lines in this cluster all land on pages that state the rule."

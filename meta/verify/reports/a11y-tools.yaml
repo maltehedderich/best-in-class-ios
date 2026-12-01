@@ -1,0 +1,54 @@
+cluster: a11y-tools
+pages_checked: [accessibility-inspector, accessibility-inspector-audit, accessibility-inspector-settings, accessibility-shortcuts]
+checked:
+  accessibility-inspector: {claims: 40, snippets: 1}
+  accessibility-inspector-audit: {claims: 32, snippets: 1}
+  accessibility-inspector-settings: {claims: 26, snippets: 1}
+  accessibility-shortcuts: {claims: 28, snippets: 0}
+verdicts:
+  accessibility-inspector: minor
+  accessibility-inspector-audit: minor
+  accessibility-inspector-settings: clean
+  accessibility-shortcuts: minor
+findings:
+  - id: accessibility-inspector-1
+    page: accessibility-inspector
+    kind: unsupported
+    severity: low
+    where: "wiki/accessibility-inspector.md:61, Reading the result, first row, What to do cell"
+    page_says: "Auto navigation skips an element: 'Mark it as an element, give it the button trait and a label'."
+    book_says: "Only the UIKit Fix 1 sets isAccessibilityElement = true, together with the button trait and the label. The SwiftUI Fix 1 only adds .accessibilityAddTraits(.isButton) and .accessibilityLabel(\"Add to Cart\"); no element-marking step is printed for SwiftUI. [@a11y-inspector p.363]"
+    fix: "Say 'Mark it as an element (UIKit)' or drop that step; for SwiftUI name only the button trait and the label."
+  - id: accessibility-inspector-audit-1
+    page: accessibility-inspector-audit
+    kind: summary
+    severity: low
+    where: "wiki/accessibility-inspector-audit.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "Summary: 'Run Audit on each screen and fix what it lists: missing labels, low contrast, text that does not scale.'"
+    book_says: "The body and its sources (pp.365-369, 374-375) never mention missing labels. The demo audit lists contrast, 'Potentially inaccessible text' and 'Dynamic Text font sizes are unsupported'. The book's remark that Audit finds elements missing 'Big Three' values is on p.359, outside this page's sources. [@a11y-inspector p.359]"
+    fix: "Drop 'missing labels' from the summary, or cite p.359 and add it to the page body."
+  - id: accessibility-inspector-audit-2
+    page: accessibility-inspector-audit
+    kind: citation
+    severity: low
+    where: "wiki/accessibility-inspector-audit.md:27, Setup, last sentence"
+    page_says: "'The audit covers the whole chosen process.' [@a11y-inspector pp.365-366]"
+    book_says: "The statement that the Inspector audits an entire process, and so also picks up Simulator elements, is on p.361, which is not in this page's sources. pp.365-366 only show the audit run against the Simulator process. [@a11y-inspector p.361]"
+    fix: "Cite p.361 and widen sources, or move the sentence to accessibility-inspector, which cites pp.359-361."
+  - id: accessibility-shortcuts-1
+    page: accessibility-shortcuts
+    kind: unsupported
+    severity: medium
+    where: "wiki/accessibility-shortcuts.md:36, Usage table, Control Center row, How to trigger it"
+    page_says: "'Tap Accessibility Shortcuts; long press the Text Size icon to see its options.'"
+    book_says: "The book gives one gesture for the Control Center controls: after naming Text Size, it says to use 'these' you long press the icon to view the options, and 'these' most likely covers both controls. It never says to tap Accessibility Shortcuts. [@a11y-shortcuts p.381]"
+    fix: "Say the book tells you to long press the icon in Control Center to see the options, and drop 'tap' or mark it as not shown."
+  - id: accessibility-shortcuts-2
+    page: accessibility-shortcuts
+    kind: citation
+    severity: low
+    where: "wiki/accessibility-shortcuts.md:17, intro paragraph, first sentence"
+    page_says: "'Three routes exist: the triple-press Accessibility Shortcut, Control Center buttons and Siri Shortcuts.' [@a11y-shortcuts pp.378-379]"
+    book_says: "pp.378-379 only print the intro ('several ways') and the first route. Control Center is on pp.380-382 and Siri Shortcuts on p.383. [@a11y-shortcuts pp.378-383]"
+    fix: "Cite pp.378-383 for the list of routes."
+notes: "The four pages follow the book closely. All Not in the book bullets check out against the excerpts and rg over raw/chapters (Restore Defaults, the option names and the Settings toggles appear only in a11y-inspector). The pointers to color-contrast, dynamic-type-layout, dynamic-type-uikit, accessibility-traits and screen-curtain land on pages that state the rule. The Contrast Calculator rule and the system-color rule of p.375 sit on color-contrast, so they are not omissions here. Code in the audit and settings snippets matches pp.368-369 and p.371; the only codediff lines are the added '// Fix N' labels."

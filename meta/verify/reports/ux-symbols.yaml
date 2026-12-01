@@ -1,0 +1,62 @@
+cluster: ux-symbols
+pages_checked: [sf-symbols, sf-symbols-rendering-modes, sf-symbols-variable-value, symboleffect]
+checked:
+  sf-symbols: {claims: 42, snippets: 5}
+  sf-symbols-rendering-modes: {claims: 40, snippets: 5}
+  sf-symbols-variable-value: {claims: 26, snippets: 4}
+  symboleffect: {claims: 46, snippets: 1}
+verdicts:
+  sf-symbols: minor
+  sf-symbols-rendering-modes: clean
+  sf-symbols-variable-value: minor
+  symboleffect: minor
+findings:
+  - id: sf-symbols-1
+    page: sf-symbols
+    kind: unsupported
+    severity: low
+    where: "wiki/sf-symbols.md:22, Rules, second bullet"
+    page_says: "Set a symbol's stroke weight with a font weight, from ultralight to heavy."
+    book_says: "The text on p.947 names ultra light at one end and bold or semi bold at the other; heavy appears only in the p.948 figure (and in p.958 code, outside this page's sources). [@ux-sf-symbols pp.947-948]"
+    fix: "Drop 'to heavy' from the rule, or move the full range to the Weights table row, which the figure supports."
+  - id: sf-symbols-2
+    page: sf-symbols
+    kind: strength
+    severity: low
+    where: "wiki/sf-symbols.md:23, Rules, third bullet"
+    page_says: "If a symbol points somewhere -> use a direction-aware name such as `chevron.backward`, so it flips for right-to-left languages."
+    book_says: "The book only describes that many symbols support localization out of the box and gives `chevron.backward` as an example that adapts for right-to-left; it does not tell the reader to choose such names or say that other names do not flip. [@ux-sf-symbols p.947]"
+    fix: "Phrase it as the book does: symbols such as `chevron.backward` adapt for right-to-left languages; drop the instruction."
+  - id: sf-symbols-3
+    page: sf-symbols
+    kind: strength
+    severity: low
+    where: "wiki/sf-symbols.md:35, How it works, third bullet"
+    page_says: "The system prefers a variant by context: filled in tab bars and swipe actions, outlined in navigation bars."
+    book_says: "The system's preference is stated for tab bars and swipe actions (filled); for navigation bars the author says an outlined variant is 'a better option', which is his advice, not a stated system behavior. [@ux-sf-symbols p.948]"
+    fix: "Split it: the system uses filled in tab bars and swipe actions; the book says outlined is the better option in navigation bars."
+  - id: sf-symbols-4
+    page: sf-symbols
+    kind: gap-claim
+    severity: low
+    where: "wiki/sf-symbols.md:104, Pitfalls, 'Not in the book' bullet"
+    page_says: "Not in the book: code for weights and variants."
+    book_says: "Only the listings behind the two figures (SFSymbolsFig3View.swift, SFSymbolsFig2View.swift) are not printed. Variant code is printed on p.959 (`UIImage(systemName: \"heart.circle\")`, `.symbolVariant(.circle)`) and p.964, and a weight in code on p.958 (`weight: .heavy`). [@ux-sf-symbols pp.958-959]"
+    fix: "Narrow the lead to 'the listings behind the weight and variant figures', and say the variant recipe is on p.959."
+  - id: sf-symbols-variable-value-1
+    page: sf-symbols-variable-value
+    kind: strength
+    severity: low
+    where: "wiki/sf-symbols-variable-value.md:4 (summary) and :24, Rules, fourth bullet"
+    page_says: "For a loading indicator -> ... and swap in a completion symbol when the work is done (summary: 'then swap in a completion symbol')."
+    book_says: "The text only says to track a 0-to-1 loading percentage and update `variableValue`; swapping to `checkmark.circle.fill` happens only in the sample code via `exportComplete`, and the book does not state it as a step to follow. [@ux-sf-symbols p.962]"
+    fix: "Present the completion swap as what the book's recipe does, not as part of the rule; adjust the summary to match."
+  - id: symboleffect-1
+    page: symboleffect
+    kind: unsupported
+    severity: low
+    where: "wiki/symboleffect.md:4 (summary), :117-118 (When to use, first two bullets), :128-129 (Symbols table, first two rows)"
+    page_says: "symbolEffect animates a symbol 'while a flag is active' / 'when a value changes'; `symbolEffect(_:isActive:)` is 'with a Boolean' and 'Runs the effect while the flag is on'; the value form 'Runs the effect when the value changes'."
+    book_says: "p.966 shows two calls and says only that some effects have an on/off API, while for others 'a value and options suffice'. It never says what `isActive` or `value` do, and the page itself notes that the declarations of `disappear` and `breathe` are not printed, so 'Boolean' is also inferred. [@ux-sf-symbols p.966]"
+    fix: "Word these as what the samples do ('the sample passes an `isActive` argument', 'the sample passes a `value`'), or mark the semantics as not stated by the book."
+notes: "No high or medium findings. Code matches the book in all 15 snippets (codediff reported 0 lines; read the order and labels by hand too). The 'Not in the book' bullets on the variable-value and symboleffect pages hold: loadingProgress, exportComplete, byLayer and variableColor code appear nowhere else in raw/chapters. Possible book tension the pages do not mention: p.949 calls monochrome 'usually the default' while p.950 calls Automatic 'the default'."

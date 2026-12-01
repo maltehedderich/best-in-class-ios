@@ -25,13 +25,14 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `meta/digests/<chapter-id>.json` | Structured extraction per chapter | agent |
 | `meta/manifest.yaml` | Every wiki page, planned before it is written: type, sources, links, writing batch | agent, human approves |
 | `meta/templates/` | Starting point for every card and page, one per page type | human + agent |
+| `meta/verify/` | Faithfulness check: one report per cluster in `reports/`, and the merged `report.md` (generated). Findings, not edits | agent, `tools/faithfulness.py merge` |
 | `meta/evals/` | Eval questions and scores. `runs/` is gitignored | agent |
 | `wiki/<slug>.md` | Knowledge pages | agent |
 | `index.md` | Catalog of all pages. **Generated** | `build` |
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
-| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `build_skill.py` | agent |
+| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `build_skill.py` | agent |
 | `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
@@ -365,6 +366,15 @@ When the installed skill consults this wiki from another project, the wiki is re
 2. Make a semantic pass over the pages changed since the last lint (see `log.md`). Look for pages that contradict each other, a rule that says more than its cited page, the same concept on two pages, links that should exist, and pages whose `currency` is older than the newest iOS release.
 3. Fix what you can, put the rest in `backlog.md`, and log the pass: `## [YYYY-MM-DD] lint | <scope>`.
 
+### Check faithfulness
+
+A fresh checker, never the page's writer, compares each page with the raw pages its `sources` allow. It reports; it edits nothing.
+
+1. `uv run tools/faithfulness.py prep [cluster-id …]` writes `meta/work/verify/<cluster>/`: each page with its source ranges, the cited raw pages (`excerpts/`), the source cards' Notes, and `codediff.md` (code lines that the cited pages do not print, whitespace ignored).
+2. One checker per cluster follows [meta/templates/faithfulness.md](meta/templates/faithfulness.md) and writes `meta/verify/reports/<cluster>.yaml`. `uv run tools/faithfulness.py check` validates the reports; `merge` writes `meta/verify/report.md`.
+3. A second agent decides every finding (Phase 6.3): fix the page, reject the finding, or move the question to `backlog.md`. A fix that changes a page's rules, code or sources follows the manifest and lint rules like any edit. Log it as `verify`.
+4. `digest-prep` lists the digests' high-risk version-sensitive claims with their book pages, for the same kind of check before a currency pass.
+
 ### Check currency
 
 1. Take the page's version-sensitive claims from the digests of its cited chapters (`version_sensitive`, by page), highest risk first.
@@ -418,6 +428,7 @@ uv run tools/manifest.py check # the page manifest: structure, page ranges, link
 uv run tools/manifest.py coverage  # what the digests teach that no planned page covers (also: risk, stats, show)
 uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, backlog gaps
 uv run tools/wiki.py lint      # structure, citation and link rules; exit 1 on errors (also: lint <slug|cluster>, lint --complete)
+uv run tools/faithfulness.py check     # validate the checkers' reports in meta/verify/reports (also: prep, merge, codediff, digest-prep)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
 grep "^## \[" log.md | tail    # recent operations

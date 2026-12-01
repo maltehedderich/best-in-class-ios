@@ -1,0 +1,200 @@
+cluster: tech-device
+pages_checked:
+  - low-power-mode
+  - processinfo
+  - multiple-windows
+  - multiple-windows-uikit
+  - multiple-windows-swiftui
+  - privacy-principles
+  - keychain
+  - lacontext
+  - safari-view-controller
+  - sfsafariviewcontroller
+  - privacy-and-security-checklist
+checked:
+  low-power-mode: {claims: 26, snippets: 2}
+  processinfo: {claims: 32, snippets: 4}
+  multiple-windows: {claims: 32, snippets: 2}
+  multiple-windows-uikit: {claims: 30, snippets: 3}
+  multiple-windows-swiftui: {claims: 24, snippets: 3}
+  privacy-principles: {claims: 32, snippets: 2}
+  keychain: {claims: 18, snippets: 2}
+  lacontext: {claims: 24, snippets: 3}
+  safari-view-controller: {claims: 22, snippets: 3}
+  sfsafariviewcontroller: {claims: 32, snippets: 5}
+  privacy-and-security-checklist: {claims: 32, snippets: 0}
+verdicts:
+  low-power-mode: clean
+  processinfo: minor
+  multiple-windows: minor
+  multiple-windows-uikit: minor
+  multiple-windows-swiftui: clean
+  privacy-principles: minor
+  keychain: minor
+  lacontext: minor
+  safari-view-controller: minor
+  sfsafariviewcontroller: minor
+  privacy-and-security-checklist: minor
+findings:
+  - id: processinfo-1
+    page: processinfo
+    kind: api-name
+    severity: low
+    where: "wiki/processinfo.md:125, Symbols, onReceive(_:) row"
+    page_says: "Lists the symbol as `onReceive(_:)`, a SwiftUI view modifier."
+    book_says: "The pages print only the call `.onReceive(processUtil.lowPowerModeChanged) { change in ... }` with a trailing closure. No signature `onReceive(_:)` is printed. [@tech-low-power pp.1144-1145]"
+    fix: "Spell the symbol as the book prints the call (`.onReceive(publisher) { ... }`) instead of inventing a signature."
+
+  - id: multiple-windows-1
+    page: multiple-windows
+    kind: strength
+    severity: low
+    where: "wiki/multiple-windows.md:22, Rules, second bullet"
+    page_says: "Make architecture choices the way a macOS app would, not a single-window iOS app."
+    book_says: "Takeaway 2 only says it helps to think in terms of macOS rather than iOS when weighing architecture choices; it gives no instruction and does not mention single-window iOS apps. [@tech-scenes p.1222]"
+    fix: "Soften to the book's wording (it helps to think in macOS terms) and drop the single-window contrast."
+
+  - id: multiple-windows-2
+    page: multiple-windows
+    kind: strength
+    severity: low
+    where: "wiki/multiple-windows.md:41, How it works, window roles bullet"
+    page_says: "A window plays one of two roles ... an auxiliary window serves one task, such as editing a photo."
+    book_says: "You can think of windows as playing one of two roles. There is always a primary window; there might be an auxiliary window, which is likely more specialized and perhaps operates on one task such as editing a photo. [@tech-scenes p.1209]"
+    fix: "Keep the book's hedges: an auxiliary window may exist and is likely more specialized, perhaps for one task."
+
+  - id: multiple-windows-3
+    page: multiple-windows
+    kind: strength
+    severity: low
+    where: "wiki/multiple-windows.md:28, Rules, last bullet"
+    page_says: "In UIKit, offer pinch to open: implement the collection view method or install `UIWindowScene.ActivationInteraction`."
+    book_says: "The book only describes that UIKit offers a system pinch gesture that opens a window in the prominent style, and how to get it. It does not tell the reader to offer it. [@tech-scenes p.1221]"
+    fix: "Present it as an available option (if you want pinch to open, ...) instead of a rule."
+
+  - id: multiple-windows-4
+    page: multiple-windows
+    kind: gap-claim
+    severity: low
+    where: "wiki/multiple-windows.md:81, Pitfalls, first Not in the book bullet"
+    page_says: "p.1221 prints no code for `UIWindowScene.ActivationInteraction` or the collection view method, nor the activation configuration they return."
+    book_says: "Another chapter prints code for `UIWindowScene.ActivationInteraction` returning a `QLPreviewSceneActivationConfiguration`, then `view.addInteraction(interaction)`. The bullet does not say so. AGENTS.md asks for one line naming the chapter. [@ux-quick-look pp.686-687]"
+    fix: "Add one line that the Quick Look chapter prints the interaction sample and link qlpreviewcontroller; keep the gap for the collection view method."
+
+  - id: multiple-windows-uikit-1
+    page: multiple-windows-uikit
+    kind: api-name
+    severity: low
+    where: "wiki/multiple-windows-uikit.md:150, Symbols, activateSceneSession row"
+    page_says: "`UIApplication.shared.activateSceneSession(for:errorHandler:)` sends the request; the closure receives an error."
+    book_says: "The sample prints `UIApplication.shared.activateSceneSession(for: req) { error in print(error) }` with a trailing closure. The label `errorHandler:` is not printed on the cited pages. [@tech-scenes p.1214]"
+    fix: "Write the symbol as printed (`activateSceneSession(for:)` with a trailing closure) or mark `errorHandler:` as not printed."
+
+  - id: privacy-principles-1
+    page: privacy-principles
+    kind: strength
+    severity: low
+    where: "wiki/privacy-principles.md:25, Rules, fifth bullet"
+    page_says: "Put the permission request in one function and check it at launch, but don't prompt right away."
+    book_says: "The author says he finds it helps to abstract the authorization check into its own function because it is used often. It is a personal practice, not a rule. Checking at launch without prompting right away is stated as such. [@tech-security pp.1262-1263]"
+    fix: "Mark the one-function advice as the author's preference (the book finds it helps) and keep the launch check as is."
+
+  - id: privacy-principles-2
+    page: privacy-principles
+    kind: strength
+    severity: low
+    where: "wiki/privacy-principles.md:26, Rules, sixth bullet"
+    page_says: "On a first request name the data and say that it stays on the device."
+    book_says: "The two prompt texts are examples for a caffeine app whose data never leaves the device. The book says contextualized prompts work better, not that every prompt must claim local storage. [@tech-security p.1263]"
+    fix: "Say prompts should give context; the example text (name the data, say it stays on the device) is the book's example for its app."
+
+  - id: keychain-1
+    page: keychain
+    kind: unsupported
+    severity: low
+    where: "wiki/keychain.md:136, intro paragraph"
+    page_says: "The call is plain Security framework code with no UI framework in it."
+    book_says: "The pages never name the Security framework and print no `import Security`. I searched raw/chapters for 'Security framework' and found no hit. They show only `SecItemAdd` and `kSec...` constants inside a SwiftUI view. [@tech-security pp.1266-1268]"
+    fix: "Drop the 'Security framework' wording, or say the book does not name the framework."
+
+  - id: keychain-2
+    page: keychain
+    kind: code-differs
+    severity: low
+    where: "wiki/keychain.md:178-197, Example, second snippet"
+    page_says: "The `addToKeychain()` snippet ends after the `throw`, without a cut marker. Only the sentence at line 199 mentions the success text."
+    book_says: "The function ends with `result = \"Credentials added to keychain!\"` after the guard. The snippet drops that line with no `// ...` marker. [@tech-security p.1268]"
+    fix: "Add a `// …` marker before the closing brace (or keep the line)."
+
+  - id: lacontext-1
+    page: lacontext
+    kind: summary
+    severity: medium
+    where: "wiki/lacontext.md:4, frontmatter summary (and manifest entry)"
+    page_says: "Check canEvaluatePolicy, then evaluatePolicy to gate a screen behind Face ID, Touch ID or the passcode."
+    book_says: "The book never says to call canEvaluatePolicy before evaluatePolicy. Its view calls only performAuth, and the page's own first Gotcha says the two checks use different policies and can disagree. [@tech-security pp.1269-1272]"
+    fix: "Rewrite the summary without the check-then-evaluate order, for example: gate a screen behind Face ID, Touch ID or the passcode with evaluatePolicy and cover the content until it succeeds."
+
+  - id: lacontext-2
+    page: lacontext
+    kind: strength
+    severity: low
+    where: "wiki/lacontext.md:22, When to use, second bullet"
+    page_says: "If the device only has Face ID -> start the authentication from a button."
+    book_says: "If you are exclusively using Face ID, it helps to provide a button to kick off authentication. The condition is that the app uses Face ID exclusively, and the advice is that a button helps. [@tech-security p.1273]"
+    fix: "Use the book's condition (exclusively using Face ID) and wording (it helps to provide a button)."
+
+  - id: lacontext-3
+    page: lacontext
+    kind: code-differs
+    severity: low
+    where: "wiki/lacontext.md:86-104, Example, third snippet"
+    page_says: "Form { // ... } .overlay { ... } .animation(...) .onAppear { ... }, labeled Adapted from p.1272."
+    book_says: "Between the end of the `Form` and `.overlay` the book prints `.navigationTitle(\"Recent Transactions\")` and `.navigationBarTitleDisplayMode(.inline)`. The snippet drops both with no marker; the only `// ...` sits inside `Form`. [@tech-security p.1272]"
+    fix: "Add a `// …` marker between the closing brace of `Form` and `.overlay`."
+
+  - id: safari-view-controller-1
+    page: safari-view-controller
+    kind: strength
+    severity: low
+    where: "wiki/safari-view-controller.md:36, How it works, custom browser row"
+    page_says: "A custom browser | The book's only reason is tracking."
+    book_says: "There are not many good reasons to build your own browser, and tracking is the primary reason. Takeaway 2 says few reasons exist outside of tracking. 'Primary' is not 'only'. [@tech-safari p.1289; @tech-safari p.1291]"
+    fix: "Write 'the book's main reason is tracking'."
+
+  - id: sfsafariviewcontroller-1
+    page: sfsafariviewcontroller
+    kind: code-differs
+    severity: low
+    where: "wiki/sfsafariviewcontroller.md:182-198, Example, SwiftUI, coordinator snippet"
+    page_says: "Shows `makeCoordinator()` and `Coordinator` as an excerpt of the wrapper, labeled Adapted from pp.1286-1287, with no cut marker."
+    book_says: "The printed struct also holds `let url`, `makeUIViewController` (with `safariVC.delegate = context.coordinator`) and `updateUIViewController` before `makeCoordinator()`. The snippet drops them with no `// ...` marker, and the Coordinator init's trailing blank line is also gone. [@tech-safari pp.1286-1287]"
+    fix: "Add a `// …` marker above `makeCoordinator()` (the intro sentence can stay)."
+
+  - id: privacy-and-security-checklist-1
+    page: privacy-and-security-checklist
+    kind: strength
+    severity: low
+    where: "wiki/privacy-and-security-checklist.md:37, Permissions, third item"
+    page_says: "The permission request sits in one function, and the app checks the state at launch without prompting right away."
+    book_says: "The one-function helper is the author's preference ('I find it helps'). Only the launch check without an immediate prompt is stated as advice. Checked as a pass/fail item it makes the preference a requirement. [@tech-security pp.1262-1263]"
+    fix: "Split the item: keep the launch check without an immediate prompt, and drop or soften the one-function part."
+
+  - id: privacy-and-security-checklist-2
+    page: privacy-and-security-checklist
+    kind: strength
+    severity: low
+    where: "wiki/privacy-and-security-checklist.md:41, Permissions, location button item"
+    page_says: "If the app needs the user's location only for a moment, it uses the location button (`LocationButton` / `CLLocationButton`)."
+    book_says: "The book only mentions that Core Location offers a location button API to access the location easily and privately for a moment, as an example of Apple's privacy APIs. It does not tell the reader to use it. [@tech-security p.1259]"
+    fix: "Phrase the item as a consideration, or drop it from the pass/fail checks."
+
+  - id: privacy-and-security-checklist-3
+    page: privacy-and-security-checklist
+    kind: strength
+    severity: low
+    where: "wiki/privacy-and-security-checklist.md:75, Incoming URLs, third item"
+    page_says: "No URL scheme performs a destructive action, such as deleting an account."
+    book_says: "The book says that creating custom URL schemes to delete or remove an account 'isn't advised' as an example, and to assume everyone could call them. It does not forbid every destructive action. [@tech-url-schemes p.1414]"
+    fix: "Narrow to the book's example (a scheme that deletes or removes an account is not advised) or say 'for example'."
+notes: "No high findings. low-power-mode and multiple-windows-swiftui are clean. Pointers (environment-variables, size-classes, text-content-types, qlpreviewcontroller) state the rules they are cited for. All Not in the book bullets hold except multiple-windows-4. A few other gap bullets are scoped to the cited pages and stay true, though other chapters touch them (usage descriptions in tech-visionkit and tech-machine-learning). Only the checklist items and rules named above are firmer than the book."

@@ -1,0 +1,146 @@
+cluster: tech-drag-drop
+pages_checked: [drag-and-drop, uidraginteraction, drag-and-drop-swiftui, table-view-drag-and-drop, nsitemprovider, uiviewcontrollerrepresentable]
+checked:
+  drag-and-drop: {claims: 45, snippets: 3}
+  uidraginteraction: {claims: 60, snippets: 5}
+  drag-and-drop-swiftui: {claims: 55, snippets: 5}
+  table-view-drag-and-drop: {claims: 45, snippets: 4}
+  nsitemprovider: {claims: 35, snippets: 1}
+  uiviewcontrollerrepresentable: {claims: 50, snippets: 1}
+verdicts:
+  drag-and-drop: minor
+  uidraginteraction: minor
+  drag-and-drop-swiftui: minor
+  table-view-drag-and-drop: minor
+  nsitemprovider: minor
+  uiviewcontrollerrepresentable: minor
+findings:
+  - id: drag-and-drop-1
+    page: drag-and-drop
+    kind: unsupported
+    severity: low
+    where: "wiki/drag-and-drop.md:26-27, Rules, sixth and seventh bullets (same wording on wiki/nsitemprovider.md:57, Gotchas)"
+    page_says: "Offer several type identifiers in the item provider. Don't produce the data when the drag starts."
+    book_says: "p.1117 only describes what happens: assigning an array of UTIs makes a promise, receivers choose the format, and no operation on the file runs when the drag starts. It gives no instruction to offer several formats or about when to produce data. [@tech-drag-and-drop p.1117]"
+    fix: "Word these as the book's description (the identifiers are a promise, the receiver picks), or mark them as the page's inference; do not present them as the book's rules."
+  - id: drag-and-drop-2
+    page: drag-and-drop
+    kind: strength
+    severity: low
+    where: "wiki/drag-and-drop.md:23, Rules, third bullet"
+    page_says: "Make drop destinations obvious, quick to give feedback, and lenient."
+    book_says: "The book's plan is that destinations are obvious, provide feedback and are lenient; 'quick' is not there. [@tech-drag-and-drop p.1116]"
+    fix: "Write 'obvious, give feedback and lenient'."
+  - id: uidraginteraction-1
+    page: uidraginteraction
+    kind: citation
+    severity: low
+    where: "wiki/uidraginteraction.md:43 (UIDragPreviewParameters row); :92 (third Example snippet label); :136 (first Gotcha)"
+    page_says: "Row cites p.1137 for 'appearance and shape of the drag item'. The performDrop snippet is labelled 'Adapted from p.1122'. The gotcha cites pp.1120-1122 for 'the item provider only promises data until then'."
+    book_says: "'Appearance and shape' is in the numbered list on p.1138; p.1137 only has the UIBezierPath rounding. The performDrop body is printed on p.1121 (p.1122 holds only the closing brace). The promise sentence is on p.1117. [@tech-drag-and-drop p.1138; @tech-drag-and-drop p.1121; @tech-drag-and-drop p.1117]"
+    fix: "Cite pp.1137-1138 on the row, pp.1121-1122 on the snippet label, and add p.1117 to the gotcha."
+  - id: drag-and-drop-swiftui-1
+    page: drag-and-drop-swiftui
+    kind: api-name
+    severity: medium
+    where: "wiki/drag-and-drop-swiftui.md:42, Symbols, loadTransferable row"
+    page_says: "Symbol written as `loadTransferable(type:completion)`."
+    book_says: "The book prints `textProvider.loadTransferable(type: String.self) { result in ... }` with a trailing closure and no completion label at all. [@tech-drag-and-drop p.1127]"
+    fix: "Write `loadTransferable(type:)` with a trailing closure, as printed."
+  - id: drag-and-drop-swiftui-2
+    page: drag-and-drop-swiftui
+    kind: api-name
+    severity: low
+    where: "wiki/drag-and-drop-swiftui.md:34 (draggable(_:preview:)) and :36 (onDrop(of:isTargeted:perform:)), Symbols"
+    page_says: "Argument labels `preview:` and `perform:` in the symbol names."
+    book_says: "The book prints `.draggable(\"Drag Me\") { Circle() ... }` and `.onDrop(of: [UTType.text], isTargeted: $targeted) { providers in ... }`, both with trailing closures. Neither label appears in the chapter. [@tech-drag-and-drop pp.1124-1126]"
+    fix: "Drop the two labels, or write the rows as the printed calls with a trailing closure."
+  - id: drag-and-drop-swiftui-3
+    page: drag-and-drop-swiftui
+    kind: unsupported
+    severity: low
+    where: "wiki/drag-and-drop-swiftui.md:37, Symbols, isTargeted row"
+    page_says: "`isTargeted`, `Binding<Bool>` parameter: 'Tells you whether a drag is over the view'."
+    book_says: "The only mention is `isTargeted: $targeted` with `@State private var targeted: Bool = false`. The book never says what the parameter does, and the sample never reads `targeted`. I found no other use with rg isTargeted over raw/chapters/. [@tech-drag-and-drop p.1126]"
+    fix: "Say the sample passes a state binding as `isTargeted` and does not use it; mark the meaning as not explained in the book."
+  - id: drag-and-drop-swiftui-4
+    page: drag-and-drop-swiftui
+    kind: strength
+    severity: low
+    where: "wiki/drag-and-drop-swiftui.md:136, Gotchas, last bullet"
+    page_says: "Drop-zone animation lives in `dropEntered` and `dropExited`, which method one cannot do."
+    book_says: "The book says the first method is simplest, the second 'allows for more callbacks' and offers the most flexibility, such as animating on enter and exit. It never says method one cannot do it, and its `isTargeted` binding is left unexplained. [@tech-drag-and-drop pp.1125-1126]"
+    fix: "Say method two gives enter, update and exit callbacks and is the book's example for animating the zone; drop 'cannot'."
+  - id: table-view-drag-and-drop-1
+    page: table-view-drag-and-drop
+    kind: unsupported
+    severity: medium
+    where: "wiki/table-view-drag-and-drop.md:41, Symbols, UITableViewDropDelegate row"
+    page_says: "`dropSessionDidUpdate` and `performDropWith`, both required."
+    book_says: "The book says only to 'implement the required methods' in the two protocols, without naming which are required. The sample implements these two. [@tech-drag-and-drop p.1132]"
+    fix: "Write 'the sample implements dropSessionDidUpdate and performDropWith'; leave the 'required' claim out, or add a Not in the book bullet saying which methods are required."
+  - id: nsitemprovider-1
+    page: nsitemprovider
+    kind: citation
+    severity: medium
+    where: "wiki/nsitemprovider.md:22, When to use, second bullet"
+    page_says: "If you drag in SwiftUI, prefer `Transferable`; use `.onDrag` and an item provider only where you need one. [@tech-drag-and-drop p.1117; @tech-live-photos p.1153]"
+    book_says: "p.1117 says only that SwiftUI has less to offer but is simpler. p.1153 says SwiftUI typically uses `Transferable`. The preference, with the `.onDrag` and item-provider alternative, is on pp.1122-1124, outside this page's sources. [@tech-drag-and-drop pp.1122-1124]"
+    fix: "Widen sources to pp.1122-1124 and cite them, or point to transferable.md where the same rule is cited (p.1122)."
+  - id: nsitemprovider-2
+    page: nsitemprovider
+    kind: unsupported
+    severity: low
+    where: "wiki/nsitemprovider.md:33, Symbols, NSItemProviderReading row"
+    page_says: "`NSItemProviderReading`: 'Possibly needed on the receiving side'."
+    book_says: "The book says custom models need at least `NSItemProviderWriting` and possibly `NSItemProviderReading`, and does not say which side reads. rg found no other mention in raw/chapters/. [@tech-drag-and-drop p.1118]"
+    fix: "Write 'Possibly needed on a custom model'."
+  - id: nsitemprovider-3
+    page: nsitemprovider
+    kind: citation
+    severity: low
+    where: "wiki/nsitemprovider.md:38, Symbols, loadTransferable(type:) row"
+    page_says: "'Loads a `Transferable` value from the provider or picker item' [@tech-live-photos p.1154]"
+    book_says: "p.1154 shows `loadTransferable` on the picker selection only. The call on an item provider is printed on p.1127, which is outside this page's sources. [@tech-live-photos p.1154; @tech-drag-and-drop p.1127]"
+    fix: "Say 'from the picker item' for p.1154, or widen sources to p.1127 and cite it for the provider."
+  - id: uiviewcontrollerrepresentable-1
+    page: uiviewcontrollerrepresentable
+    kind: unsupported
+    severity: low
+    where: "wiki/uiviewcontrollerrepresentable.md:34-35, Symbols, makeUIViewController and updateUIViewController rows"
+    page_says: "`makeUIViewController` 'Creates the controller once'; `updateUIViewController` 'Required; empty in the book's wrappers'."
+    book_says: "The book never says how often make runs or that update is required. The Quick Look wrapper prints no `updateUIViewController` at all; the others print it empty. The page's own Gotchas say the book gives no lifecycle explanation. [@ux-quick-look pp.681-682; @tech-safari p.1279]"
+    fix: "Drop 'once' and 'Required', or mark them as the page's knowledge; say the Quick Look sample omits the method."
+  - id: uiviewcontrollerrepresentable-2
+    page: uiviewcontrollerrepresentable
+    kind: strength
+    severity: low
+    where: "wiki/uiviewcontrollerrepresentable.md:54, Example intro"
+    page_says: "'The shape every wrapper with callbacks shares: ... the coordinator keeps its parent and adopts the delegate protocol.'"
+    book_says: "The CloudSharingView coordinator has delegate callbacks but is created with `Coordinator()` and keeps no parent. Live Photos, Quick Look and Safari do keep one. [@tech-cloudkit p.1071; @tech-live-photos p.1157]"
+    fix: "Say 'most of the book's coordinators keep their parent', or name CloudSharingView as the exception."
+  - id: uiviewcontrollerrepresentable-3
+    page: uiviewcontrollerrepresentable
+    kind: gap-claim
+    severity: low
+    where: "wiki/uiviewcontrollerrepresentable.md:88, Gotchas, Not in the book bullet"
+    page_says: "Not in the book: a sample of the reverse direction, a UIKit container for a SwiftUI view."
+    book_says: "The book prints `UIHostingController(rootView:)` added as a child, with its view constrained, in the share extension, and a second one in the notifications chapter. The a11y-custom-content reverse case (a containing UIView for the custom content API) is indeed not printed. [@tech-extensions pp.1319-1320]"
+    fix: "Narrow the gap to the accessibility case and add one line that tech-extensions pp.1319-1320 show a hosting controller."
+  - id: uiviewcontrollerrepresentable-4
+    page: uiviewcontrollerrepresentable
+    kind: api-name
+    severity: low
+    where: "wiki/uiviewcontrollerrepresentable.md:24, When to use, fourth bullet"
+    page_says: "If SwiftUI already has a modifier (`quickLookPreview`, `ShareLink`) and you need nothing more, skip the wrapper. [@ux-quick-look p.681; @ux-data-io p.985]"
+    book_says: "`ShareLink` is printed on p.985. `quickLookPreview` is not printed on pp.681-683; it appears on pp.678 and 687. p.681 only says the delegate methods are not exposed through a View type or modifier. [@ux-quick-look p.681]"
+    fix: "Cite p.678 and widen sources, or drop the `quickLookPreview` name here."
+  - id: uiviewcontrollerrepresentable-5
+    page: uiviewcontrollerrepresentable
+    kind: unsupported
+    severity: low
+    where: "wiki/uiviewcontrollerrepresentable.md:83, Gotchas, first bullet"
+    page_says: "Present the wrapper like any other View: in a sheet, a full-screen cover, or in the hierarchy. [@ux-quick-look pp.682-683; @tech-safari p.1280]"
+    book_says: "The cited pages show a sheet (Quick Look) and `fullScreenCover` (Safari). 'In the hierarchy' is not shown there. The last paragraph of p.1280 warns that pushing Safari's controller onto a navigation stack gives odd results. [@tech-safari p.1280]"
+    fix: "Drop 'or in the hierarchy', or cite p.1245 for PencilKit; add the Safari push warning or link the page that carries it."
+notes: "No high findings. Pointers checked and hold: spring-loading.md states the navigation purpose and the stock-control and custom-interaction rules; nsitemprovider.md states NSItemProviderWriting and possibly Reading; uidraginteraction.md states the previewProvider rule. Gap claims confirmed by rg over raw/chapters/: NSItemProviderWriting and NSItemProviderReading appear only on p.1118, UIDragPreviewTarget and UITargetedDragPreview only in prose on p.1138, no collection view drag delegate names anywhere, no drag and drop mention in ux-undo. All code in drag-and-drop, uidraginteraction, table-view-drag-and-drop and nsitemprovider matches the cited pages; the four codediff lines are layout (joined onDrop call, a comment standing in for the class line). Outside this cluster: tech-safari p.1280 (Safari view controller sits in a navigation controller, do not push it) is not in wiki/sfsafariviewcontroller.md; rg for push and navigation stack found nothing."

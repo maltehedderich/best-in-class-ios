@@ -1,0 +1,132 @@
+cluster: design-voice
+pages_checked: [app-voice, voice-types, interface-copy, formatting-dates-numbers-plurals, playfulness, feedback-and-reinforcement, copy-review-checklist]
+checked:
+  app-voice: {claims: 32, snippets: 0}
+  voice-types: {claims: 28, snippets: 0}
+  interface-copy: {claims: 36, snippets: 0}
+  formatting-dates-numbers-plurals: {claims: 38, snippets: 0}
+  playfulness: {claims: 42, snippets: 0}
+  feedback-and-reinforcement: {claims: 40, snippets: 0}
+  copy-review-checklist: {claims: 30, snippets: 0}
+verdicts:
+  app-voice: minor
+  voice-types: minor
+  interface-copy: minor
+  formatting-dates-numbers-plurals: minor
+  playfulness: minor
+  feedback-and-reinforcement: clean
+  copy-review-checklist: minor
+findings:
+  - id: app-voice-1
+    page: app-voice
+    kind: strength
+    severity: low
+    where: "wiki/app-voice.md:26, Rules, sixth bullet"
+    page_says: "Don't let two tones compete for attention: a silly error alert over a formal settings screen does not fit."
+    book_says: "After showing the silly alert over the formal Settings screen, the book says only to try to avoid using two different tones. [@design-voice p.448]"
+    fix: "Write it as 'Try to avoid two competing tones' to keep the book's strength."
+  - id: app-voice-2
+    page: app-voice
+    kind: unsupported
+    severity: low
+    where: "wiki/app-voice.md:4 (summary, also in the manifest entry) and :27, Rules, seventh bullet"
+    page_says: "Tone shows in 'error messages, labels, colors, fonts, icons and the corner radius of buttons'; the summary lists 'copy, color, type, icons, corner radius'. Cited pp.438-442."
+    book_says: "Searched excerpts pp.438-442 for icons: the prose names only 'colors, font and some text' for the Settings pair [@design-voice p.440] and corner radius and font for the buttons. Icons appear only in the figure transcription of p.440, which cannot support a Rule or the summary alone."
+    fix: "Drop 'icons' (and 'labels') from the Rule and the summary, or mark icons as visible only in the p.440 figure."
+  - id: app-voice-3
+    page: app-voice
+    kind: gap-claim
+    severity: low
+    where: "wiki/app-voice.md:51, Pitfalls, Not in the book bullet"
+    page_says: "The chapter 'maps no voice to colors, fonts or radii. The one effect it states is that square corners suggest urgency or seriousness.'"
+    book_says: "Searched design-voice: p.441 also says rounded corners feel less dramatic, and p.446 ties the lively voice to bright colors, mono fonts, rounded corners and playful copy (a loose, low-stress tone). That is an example mapping, but not 'none'. [@design-voice p.446]"
+    fix: "Say the book gives no recipe, only effects for square corners and the Up Ahead example on voice-types; or cite p.446 and link voice-types."
+  - id: voice-types-1
+    page: voice-types
+    kind: strength
+    severity: low
+    where: "wiki/voice-types.md:17, intro paragraph"
+    page_says: "The list demonstrates; it is not a set to pick from."
+    book_says: "The list is not exhaustive but demonstrative, and the reader should decide on a voice and lean into it. The book does not rule out choosing one of the five. [@design-voice p.447]"
+    fix: "Write 'the list is not exhaustive' instead of 'not a set to pick from'."
+  - id: interface-copy-1
+    page: interface-copy
+    kind: strength
+    severity: low
+    where: "wiki/interface-copy.md:26, Rules, sixth bullet"
+    page_says: "Never let the errors themselves do the talking: no raw exception text in an alert."
+    book_says: "The book calls letting errors do the talking 'worse' than programmer wording and ends with 'not ideal'; it never says 'never'. [@design-copy p.544]"
+    fix: "Write 'Avoid letting the errors do the talking'."
+  - id: interface-copy-2
+    page: interface-copy
+    kind: unsupported
+    severity: low
+    where: "wiki/interface-copy.md:56, Pitfalls, second bullet"
+    page_says: "The first Clear Cache draft is 'an explanation of how a feature works instead of why to use it'; it explains where the cache lives and what it holds, and people skip it."
+    book_says: "Searched pp.545-547: the book faults the draft for length ('people won't read it') and asks for a sentence or two on why to use the option. The draft itself also says why (performance, system resources), so 'instead of why' is the page's reading. [@design-copy p.546]"
+    fix: "Say the draft is too long and technical; keep 'a sentence or two on why' as the fix."
+  - id: formatting-dates-numbers-plurals-1
+    page: formatting-dates-numbers-plurals
+    kind: strength
+    severity: low
+    where: "wiki/formatting-dates-numbers-plurals.md:24, Rules, fourth bullet"
+    page_says: "If the view spans a long stretch of time → leave the time out; the weekday and the day of the month matter more."
+    book_says: "Across a large span of time the time itself 'really isn't an issue', and the weekday and date are probably more important. It is a weighing, not an instruction to drop the time. [@design-copy p.548]"
+    fix: "Write 'the time is not the issue; the weekday and day of the month are probably more important'."
+  - id: formatting-dates-numbers-plurals-2
+    page: formatting-dates-numbers-plurals
+    kind: other
+    severity: low
+    where: "wiki/formatting-dates-numbers-plurals.md:31, Rules, Adapt the copy to the count bullet"
+    page_says: "A tab menu reads 'Close This Tab' with one tab, 'Close Both Tabs' with two and 'Close All 3 Tabs' with three."
+    book_says: "The text only says to include a pluralized version of the copy. In the figure, 'Close This Tab' stays in all three panels; 'Close Both Tabs' and 'Close All 3 Tabs' are added above it. The Examples bullet on line 57 has this right. [@design-copy p.550]"
+    fix: "Reword to match the Examples bullet: the extra item 'Close Both Tabs' or 'Close All 3 Tabs' is added next to 'Close This Tab'."
+  - id: playfulness-1
+    page: playfulness
+    kind: strength
+    severity: low
+    where: "wiki/playfulness.md:24, Rules, fourth bullet; also :4 summary ('have a conventional alternative')"
+    page_says: "Check the three boxes: 'there is another way to get its effect'; the summary says delights must 'have a conventional alternative'."
+    book_says: "The third box reads 'there is probably another way to achieve its effect', and the text then says it pays to include more traditional means. [@design-playfulness p.557]"
+    fix: "Keep the hedge in the box ('probably') and say 'offer a conventional way' in the following bullet and the summary."
+  - id: playfulness-2
+    page: playfulness
+    kind: api-name
+    severity: low
+    where: "wiki/playfulness.md:29, Rules, UIKit Dynamics bullet; also :70, Pitfalls"
+    page_says: "'refer them to UIKit Dynamics (printed \"UIKitDynamics\")'; line 70 uses 'UIKit Dynamics' alone."
+    book_says: "The book prints the single word UIKitDynamics once, and the source card lists no typo note for it. AGENTS.md keeps the printed form and puts a suspected slip under 'Suspected book errors' in backlog.md; the backlog has no such entry. [@design-playfulness p.555]"
+    fix: "Use UIKitDynamics as printed, or add a Notes entry on the card and a Suspected book errors entry in backlog.md."
+  - id: playfulness-3
+    page: playfulness
+    kind: strength
+    severity: low
+    where: "wiki/playfulness.md:34, Rules, 'Don't be playful or patronizing' bullet"
+    page_says: "Don't be playful or patronizing in copy when an error occurred; it upsets people who are already upset."
+    book_says: "The book warns against coming off as patronizing when an error occurred and suggests lighter tones for low-impact situations. It does not forbid playful wording in errors. [@design-playfulness p.560]"
+    fix: "Write 'Don't come off as patronizing when an error occurred; keep playful copy to lighter tones and low-impact moments'."
+  - id: copy-review-checklist-1
+    page: copy-review-checklist
+    kind: strength
+    severity: medium
+    where: "wiki/copy-review-checklist.md:58, Numbers and currency, first item"
+    page_says: "Numbers and amounts use one of the styles iOS has built in 'rather than a format of their own'."
+    book_says: "Prebuilt styles exist and designers can rely on them; the book leaves the format to the reader ('best position to decide') and never says a custom format fails. An optional route is written as a pass/fail requirement. [@design-copy pp.548-549]"
+    fix: "Ask that the built-in styles were considered, or that the chosen format suits the context, not that no custom format exists."
+  - id: copy-review-checklist-2
+    page: copy-review-checklist
+    kind: strength
+    severity: low
+    where: "wiki/copy-review-checklist.md:52, Dates, fourth item"
+    page_says: "A view that spans a long stretch of time shows the weekday and the day of the month and leaves the time out."
+    book_says: "Across a large span of time the time is 'really not an issue' and the weekday and date are probably more important. [@design-copy p.548]"
+    fix: "Reword as 'the weekday and date take priority over the time'."
+  - id: copy-review-checklist-3
+    page: copy-review-checklist
+    kind: other
+    severity: low
+    where: "wiki/copy-review-checklist.md:65, Plurals, second item"
+    page_says: "A browser's tab menu reads 'Close This Tab', 'Close Both Tabs' and 'Close All 3 Tabs' with one, two and three items."
+    book_says: "In the figure the menu keeps 'Close This Tab' in all three panels and adds 'Close Both Tabs' or 'Close All 3 Tabs' above it. [@design-copy p.550]"
+    fix: "Say the menu adds a count-specific close item; do not present the three labels as replacing one another."
+notes: "Feedback-and-reinforcement is clean: every claim, table row and pointer checked, and the Procreate spelling is on the card's Notes. Pointers (undo-and-redo, haptics, loading-states, playfulness error copy) all state the pointed rule. No code blocks in the cluster. The gap claims on formatting-dates-numbers-plurals (time zones, relative dates, other-language plurals, formatters) hold across raw/chapters. Related-section lines were read as navigation, not claims."

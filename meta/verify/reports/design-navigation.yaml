@@ -1,0 +1,94 @@
+cluster: design-navigation
+pages_checked: [navigation-structure, navigation-on-ipad, row-selection-on-pop, choosing-a-bar, navigation-bars, tab-bars, sidebars, toolbars, status-bar, bar-material-appearance, spring-loading, choose-navigation-and-bars]
+checked:
+  navigation-structure: {claims: 42, snippets: 0}
+  navigation-on-ipad: {claims: 26, snippets: 1}
+  row-selection-on-pop: {claims: 15, snippets: 1}
+  choosing-a-bar: {claims: 28, snippets: 0}
+  navigation-bars: {claims: 32, snippets: 0}
+  tab-bars: {claims: 26, snippets: 0}
+  sidebars: {claims: 24, snippets: 0}
+  toolbars: {claims: 22, snippets: 0}
+  status-bar: {claims: 28, snippets: 0}
+  bar-material-appearance: {claims: 15, snippets: 0}
+  spring-loading: {claims: 14, snippets: 1}
+  choose-navigation-and-bars: {claims: 36, snippets: 0}
+verdicts:
+  navigation-structure: minor
+  navigation-on-ipad: minor
+  row-selection-on-pop: minor
+  choosing-a-bar: minor
+  navigation-bars: minor
+  tab-bars: minor
+  sidebars: clean
+  toolbars: clean
+  status-bar: clean
+  bar-material-appearance: clean
+  spring-loading: clean
+  choose-navigation-and-bars: minor
+findings:
+  - id: navigation-structure-1
+    page: navigation-structure
+    kind: gap-claim
+    severity: low
+    where: "wiki/navigation-structure.md:68, Pitfalls, last bullet (the playbook choose-navigation-and-bars.md:29, step 2, repeats it by pointer)"
+    page_says: "Not in the book: which SwiftUI views build each structure. The cited pages name navigation controllers, tab bars and a page control, but print no code and name no SwiftUI container."
+    book_says: "True of the cited pages pp.452-458. But the chapter does print a SwiftUI container for the tab bar structure: the size-class sample on p.464 shows `TabView()` for compact width (and an undefined `SplitView()`). I searched `rg -n 'TabView|NavigationStack' raw/chapters/`: `TabView()` occurs only at design-navigation p.464; `NavigationStack` only appears incidentally in tech-safari and tech-app-clips samples, not as navigation teaching. [@design-navigation p.464]"
+    fix: "Add one line to the bullet that p.464 prints `TabView()` in the size-class sample, and link size-classes or navigation-on-ipad, as tab-bars.md:51 already does."
+  - id: navigation-on-ipad-1
+    page: navigation-on-ipad
+    kind: strength
+    severity: low
+    where: "wiki/navigation-on-ipad.md:21, Rules, first bullet (summary line 4 has the same imperative: 'Rethink the iPhone structure')"
+    page_says: "Revisit the iPhone navigation structure for iPad instead of keeping it."
+    book_says: "The tip is headed 'Consider Revisiting Navigation on iPadOS'. The same structure 'may not work quite as well', and the author calls his advice 'maybe rethink things on iPad'. Only the stretched-to-fit app is called a baseline effort. [@design-navigation pp.461-464]"
+    fix: "Write 'Consider revisiting ...' and keep the baseline-effort sentence."
+  - id: row-selection-on-pop-1
+    page: row-selection-on-pop
+    kind: unsupported
+    severity: low
+    where: "wiki/row-selection-on-pop.md:24, Rules, fourth bullet"
+    page_says: "If you added the table or collection view to the hierarchy yourself → manage it: deselect the row in an animation that runs alongside the pop, and select it again if the transition is cancelled."
+    book_says: "The text only says that when you add the list to your hierarchy yourself 'you've got to manage it' and shows a table view sample. Running the deselection alongside the pop and reselecting on a cancelled transition appear only in the sample's code, not in the prose. The page states them as the book's rule, not as what the sample does. A collection view is named in the sentence but has no sample. [@design-navigation pp.465-466]"
+    fix: "Say 'manage it; the book's table view sample deselects in the coordinator's animation and reselects if the pop is cancelled', so the code behavior is not presented as a stated rule."
+  - id: choosing-a-bar-1
+    page: choosing-a-bar
+    kind: strength
+    severity: low
+    where: "wiki/choosing-a-bar.md:31, Rules, 'Use glyph items or text items in one bar, not a mix of both.' (the same hardening is in choose-navigation-and-bars.md:34, step 7: 'Use glyphs or text, not both')"
+    page_says: "Use glyph items or text items in one bar, not a mix of both."
+    book_says: "For navigation bars the book is soft: mixing glyph and text items 'typically doesn't work' visually, so 'strive to go with one or the other'. Only for toolbars does it say flatly not to mix titles and glyphs. [@design-bars p.485; @design-bars p.481]"
+    fix: "Write 'Strive for one or the other; mixing typically looks wrong', and keep the firm wording only for toolbars (p.481)."
+  - id: navigation-bars-1
+    page: navigation-bars
+    kind: strength
+    severity: low
+    where: "wiki/navigation-bars.md:30, Rules, tenth bullet"
+    page_says: "Keep the standard back chevron; people know it from all over iOS. A custom back image needs a matching mask image."
+    book_says: "The book says it 'typically doesn't make a lot of sense' to make a custom back button image, but 'you can do it', and then you must supply a mask image. It is a soft recommendation, not an instruction. [@design-bars p.487]"
+    fix: "Write 'A custom back button image rarely makes sense, since people know the chevron; if you use one, supply a matching mask image.'"
+  - id: navigation-bars-2
+    page: navigation-bars
+    kind: unsupported
+    severity: low
+    where: "wiki/navigation-bars.md:61, Pitfalls, second bullet, last sentence"
+    page_says: "Phone's control (All, Missed) switches what one list shows."
+    book_says: "Neither chapter says what Phone's control does. The bars chapter says only that a segmented control in the title view 'can even be used to help flatten navigation', 'much like the Phone app does', and the figure transcription shows All and Missed with no description of its effect. The sentence is the page's own reconciliation of p.467 and pp.472-473, presented as fact. [@design-bars p.473; @design-navigation p.467]"
+    fix: "Cut the sentence or mark it as the page's reading ('probably a filter, not shown')."
+  - id: tab-bars-1
+    page: tab-bars
+    kind: strength
+    severity: low
+    where: "wiki/tab-bars.md:23, Rules, third bullet"
+    page_says: "Take the images from SF Symbols."
+    book_says: "The book calls SF Symbols 'a perfect tool to complement tab bar titles' and says they come up later. It does not tell the reader to take the tab images from SF Symbols. [@design-bars p.475]"
+    fix: "Write 'SF Symbols are a good fit for tab bar images, the book says'."
+  - id: choose-navigation-and-bars-1
+    page: choose-navigation-and-bars
+    kind: strength
+    severity: low
+    where: "wiki/choose-navigation-and-bars.md:31 (step 4, 'or Done in a modal'), :34 (step 7, 'move it to a toolbar'), :44 (Done when, 'has fewer than five tabs')"
+    page_says: "Step 4: use trailing items for critical actions, 'or Done in a modal'. Step 7: next to a back button 'add no other leading item; move it to a toolbar'. Done when: 'The tab bar, if any, has fewer than five tabs'."
+    book_says: "Each source is softer. A modally presented view's trailing item 'should probably be a Done button' [@design-bars p.473]. If you need that leading item, 'consider supplementing your interface using a tool bar instead' [@design-bars p.485]. For tabs, 'try to aim for less than five' [@design-bars p.475]. Step 5 on the same page already says 'Aim for fewer than five tabs'."
+    fix: "Restore 'probably Done', 'consider a toolbar' and 'aim for fewer than five' in these three places, so the Done-when item does not turn the book's advice into a pass/fail gate."
+notes: "All other claims, tables, pointers and 'Not in the book' bullets check out. Gaps searched with rg across raw/chapters: no print of `isSpringLoaded`, `UITabBarItem`, `badgeValue`, `largeTitleDisplayMode`, `titleView`, `inputAccessoryView`, `UINavigationBarAppearance` or the mask image API, `preferredScreenEdgesDeferringSystemGestures`, or a sidebar API. Pointer targets (navigation-structure for the segmented control rule, size-classes, materials-and-vibrancy, safe-area, system-chrome-preferences, choosing-a-bar, bar-material-appearance) state what the pointing lines say. The code in navigation-on-ipad follows the book except for the labeled `splitVc` and `.supplementary` fixes, which the card Notes allow. Book ambiguity, not a finding: p.471 says 'If you aren't' [showing a standalone modal bar] you can add context actions; navigation-bars.md:23 follows that literal reading. design-navigation p.467 (segmented control is not navigation) and design-bars p.473 (segmented control in the title view can flatten navigation) pull apart; navigation-bars.md:61 gives both sides."

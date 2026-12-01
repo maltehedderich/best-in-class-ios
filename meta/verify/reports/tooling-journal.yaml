@@ -1,0 +1,108 @@
+cluster: tooling-journal
+pages_checked: [developer-tooling, launch-arguments, environment-variables, info-plist-keys, simctl, vmmap, plutil, xcode-schemes, development-assets, focus-for-side-projects, book-scope]
+checked:
+  developer-tooling: {claims: 10, snippets: 0}
+  launch-arguments: {claims: 42, snippets: 1}
+  environment-variables: {claims: 40, snippets: 3}
+  info-plist-keys: {claims: 42, snippets: 1}
+  simctl: {claims: 44, snippets: 3}
+  vmmap: {claims: 40, snippets: 3}
+  plutil: {claims: 30, snippets: 4}
+  xcode-schemes: {claims: 38, snippets: 0}
+  development-assets: {claims: 22, snippets: 3}
+  focus-for-side-projects: {claims: 36, snippets: 0}
+  book-scope: {claims: 42, snippets: 0}
+verdicts:
+  developer-tooling: clean
+  launch-arguments: minor
+  environment-variables: minor
+  info-plist-keys: minor
+  simctl: clean
+  vmmap: minor
+  plutil: minor
+  xcode-schemes: minor
+  development-assets: clean
+  focus-for-side-projects: clean
+  book-scope: minor
+findings:
+  - id: launch-arguments-1
+    page: launch-arguments
+    kind: unsupported
+    severity: low
+    where: "wiki/launch-arguments.md:23, When to use, third bullet"
+    page_says: "If you need to find views that focus or trait changes do not explain -> pass a focus debugger or trait logging argument."
+    book_says: "The two arguments have separate purposes: the focus debugger overlay shows which view has focus, and trait logging shows exactly when a trait collection changes and the details of the change. Nothing about finding views that focus or trait changes cannot explain. [@journal-environment p.1426]"
+    fix: "Split the condition: to see which view has focus use the focus debugger argument; to see when a trait collection changes use -UITraitCollectionChangeLoggingEnabled."
+  - id: launch-arguments-2
+    page: launch-arguments
+    kind: strength
+    severity: low
+    where: "wiki/launch-arguments.md:25, When to use, fifth bullet"
+    page_says: "If the toggle must be readable at any point while the app runs, such as forcing Pro -> use an environment variable instead."
+    book_says: "The author says the Pro toggle is better served as an environment variable 'in my opinion', and that he likes to think of environment variables as something he can reach into at any point. A launch argument is also readable through UserDefaults at any time. [@journal-environment p.1427]"
+    fix: "Mark it as the author's preference (the book argues / the author prefers) instead of a condition that decides between the two."
+  - id: environment-variables-1
+    page: environment-variables
+    kind: strength
+    severity: low
+    where: "wiki/environment-variables.md:21, When to use, first bullet; and :95, Tips, third bullet"
+    page_says: "If you need a developer toggle you can check at any point while the app runs -> use an environment variable, not a launch argument. / A launch argument is something you check at launch; an environment variable is something you reach into at any time."
+    book_says: "Both are the author's opinion: the Pro toggle is 'better served' as an environment variable 'in my opinion', and 'I like to think of' environment variables as reachable at any point and launch arguments as launch-time checks. The book adds that you should think about the two separately. [@journal-environment p.1427]"
+    fix: "Write both as the author's preference, not as a rule or a fact about the two mechanisms."
+  - id: info-plist-keys-1
+    page: info-plist-keys
+    kind: gap-claim
+    severity: low
+    where: "wiki/info-plist-keys.md:75, Gotchas, Not in the book bullet"
+    page_says: "Not in the book: the keys' behavior beyond one line each; there is no sample for any of them."
+    book_says: "Searched raw/chapters/ for each key. Three keys do have more than one line elsewhere: NSExtensionActivationRule with plist samples and NSExtensionPrincipalClass with its use [@tech-extensions pp.1312-1313; @tech-extensions p.1318], and CoreSpotlightContinuation with its steps [@tech-spotlight p.1336]. The bullet says nothing of this. The other keys appear only in journal-plist-keys (CFBundleShortVersionString also in journal-plutil)."
+    fix: "Limit the gap to the Journal's pages and say that extensions and Spotlight are covered elsewhere, linking nsextensioncontext and spotlight; widen sources if the page cites them."
+  - id: vmmap-1
+    page: vmmap
+    kind: strength
+    severity: low
+    where: "wiki/vmmap.md:84, Tips, second bullet"
+    page_says: "The book says the cost of an image often comes from its dimensions, not its file size."
+    book_says: "The author writes that 'in some cases' an image's memory hit comes from its dimensions, not its file size. [@journal-vmmap p.1443]"
+    fix: "Write 'in some cases' instead of 'often'."
+  - id: plutil-1
+    page: plutil
+    kind: strength
+    severity: low
+    where: "wiki/plutil.md:23, When to use, third bullet; and :40, Usage, lead-in to the JSON snippet"
+    page_says: "If you want to edit a plist by hand -> convert it to JSON, edit, then convert back to XML."
+    book_says: "The author says 'Personally, I find that I like to' convert plists to JSON for easier editing, then put them back to XML. It is his habit, not a general rule. [@journal-plutil pp.1447-1448]"
+    fix: "Present it as the author's habit (the author prefers JSON for editing)."
+  - id: plutil-2
+    page: plutil
+    kind: code-differs
+    severity: low
+    where: "wiki/plutil.md:42-45 (json and xm1 lines in one block) and :49-53 (-insert/-replace/-remove joined with the -lint command and its output)"
+    page_says: "Each block is presented as one sample, with no Adapted from label."
+    book_says: "The book prints four separate snippets here: the json conversion on p.1447, the xm1 conversion on p.1448 after a prose line, the -insert/-replace/-remove line on p.1448, and the -lint command with its output as a fourth snippet. [@journal-plutil pp.1447-1448]"
+    fix: "Add '# Adapted from [@journal-plutil p.1447]' style labels naming the joined pages, or split the blocks."
+  - id: xcode-schemes-1
+    page: xcode-schemes
+    kind: summary
+    severity: medium
+    where: "wiki/xcode-schemes.md:4 (summary, also in the manifest entry) and :17, intro; echoed at wiki/developer-tooling.md:40 and wiki/development-assets.md:69"
+    page_says: "Keep extra schemes for a region, a store or a debugging setup. / The book's advice is to keep extra schemes for what you do often: another language or region, a different store, a debugging setup. Cited pp.1448 and 1453."
+    book_says: "p.1448 gives a language scheme (language as a launch argument); p.1453 says larger organizations set up schemes to streamline development, indies keep schemes for different stores, and the author uses one for launch arguments and the simulator language. A region scheme is taught in [@ux-localization p.783], outside this page's sources. No cited page recommends a scheme for a debugging setup: the quick-action debugging is a Run > Info option on the existing scheme. [@journal-schemes p.1448; @journal-schemes p.1453; @tech-quick-actions pp.1354-1355]"
+    fix: "Drop 'debugging setup' from the summary and the intro; name the region scheme only with a citation to ux-localization p.783 (widen sources) or point to testing-localization; say 'a language, a store, streamlined team setups'."
+  - id: xcode-schemes-2
+    page: xcode-schemes
+    kind: citation
+    severity: low
+    where: "wiki/xcode-schemes.md:17, intro, first sentence"
+    page_says: "A scheme is a configuration of a target ... and you can create as many as you need. [@journal-schemes pp.1448-1450]"
+    book_says: "pp.1448-1450 say that every scheme can do different things and that one scheme can manage several targets; they do not call a scheme a configuration of a target. That wording is on [@journal-environment p.1422] ('a configuration, of sorts, of your app's target'), a chapter outside this page's sources."
+    fix: "Restate from p.1448 (a scheme can manage one or several targets), or add journal-environment p.1422 to the page's sources and cite it."
+  - id: book-scope-1
+    page: book-scope
+    kind: strength
+    severity: low
+    where: "wiki/book-scope.md:42, How it works, second bullet"
+    page_says: "The author puts design first because of his own early apps."
+    book_says: "After his early apps failed to stick, the author says design is 'likely the most important' thing and the book is 'primarily about design'. He does not say he puts it first, and the book's own order starts with accessibility. [@intro-welcome p.7; @intro-how-to-use p.8]"
+    fix: "Write 'the author calls design likely the most important thing' instead of 'puts design first'."
+notes: "developer-tooling, simctl, development-assets and focus-for-side-projects are clean after a claim-by-claim pass. Every snippet matches the cited pages (codediff.md had no unprinted lines); the only code issue is the unlabeled joined plutil samples. Pointer lines (info-plist-keys to spotlight, nsextensioncontext, system-chrome-preferences, lacontext, quick-actions, nsuseractivity; vmmap to image-downsampling; environment-variables to app-clip-testing-and-size) were opened and the targets state the rules. Skipped as inferences too small to report: the 'What to do' cells that say 'Add it to the strings files' (launch-arguments), 'Leave on' (xcode-schemes) and 'Treat it as the baseline' (vmmap)."

@@ -1,0 +1,76 @@
+cluster: a11y-assistive-tech
+pages_checked: [switch-control, accessibilitynavigationstyle, actions-on-accessibility-focus, voice-control, accessibility-input-labels, accessibility-focus, accessibilityfocusstate]
+checked:
+  switch-control: {claims: 46, snippets: 2}
+  accessibilitynavigationstyle: {claims: 30, snippets: 1}
+  actions-on-accessibility-focus: {claims: 24, snippets: 1}
+  voice-control: {claims: 36, snippets: 0}
+  accessibility-input-labels: {claims: 38, snippets: 6}
+  accessibility-focus: {claims: 34, snippets: 2}
+  accessibilityfocusstate: {claims: 34, snippets: 3}
+verdicts:
+  switch-control: minor
+  accessibilitynavigationstyle: minor
+  actions-on-accessibility-focus: minor
+  voice-control: clean
+  accessibility-input-labels: minor
+  accessibility-focus: minor
+  accessibilityfocusstate: minor
+findings:
+  - id: switch-control-1
+    page: switch-control
+    kind: strength
+    severity: low
+    where: "wiki/switch-control.md:33, Rules, last bullet"
+    page_says: "If the screen shows sensitive information -> offer a toggle to show or hide it."
+    book_says: "The book frames it as an option: 'Consider a toggle to hide or show it' so Switch Control users control whether the information appears. It is not stated as a requirement. [@a11y-switch-control p.98]"
+    fix: "Write 'consider offering a toggle' to keep the book's strength of claim."
+  - id: accessibilitynavigationstyle-1
+    page: accessibilitynavigationstyle
+    kind: unsupported
+    severity: low
+    where: "wiki/accessibilitynavigationstyle.md:17 (intro) and :31 (Symbols, UIAccessibilityNavigationStyle row, Kind and What it does cells)"
+    page_says: "UIAccessibilityNavigationStyle is a 'type', 'The property's type, which names the book's section'."
+    book_says: "The book never calls UIAccessibilityNavigationStyle a type. Its heading uses the name for the property ('This property only is considered when the Switch Control API is running') and footnote 91-10 names it as the one API made for Switch Control; the code sets accessibilityNavigationStyle and nowhere prints the type name. [@a11y-switch-control p.91]"
+    fix: "Describe the row as the name the book's section and footnote use for the property (see the existing Gotchas bullet), not as the property's type; or mark the type claim as outside the book."
+  - id: actions-on-accessibility-focus-1
+    page: actions-on-accessibility-focus
+    kind: strength
+    severity: low
+    where: "wiki/actions-on-accessibility-focus.md:98, Rules, fourth bullet"
+    page_says: "Rule: 'Undo the action when focus leaves.'"
+    book_says: "The book only shows its worked example: the details are revealed on focus and hidden again on loss of focus. It states no general rule to undo the action; its questions (low cost, helpful rather than obnoxious) say nothing about reversing it. [@a11y-switch-control p.97]"
+    fix: "Present it as what the book's sample does ('in the sample, the details hide again when focus leaves') instead of as a Rule for every automatic action."
+  - id: accessibility-input-labels-1
+    page: accessibility-input-labels
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-input-labels.md:93, Rules, sixth bullet"
+    page_says: "In SwiftUI, combine a row into one element with .accessibilityElement(children: .combine) before you give it an input label."
+    book_says: "The book makes the point for its own row: commenting out .accessibilityElement(children: .combine) puts an input label over every element in the cell. It adds that SwiftUI lists need time to get 'accessibility traits, container strategy and labels' right, and never says every row must use .combine. [@a11y-voice-control p.109]"
+    fix: "Say that in the book's row .combine was needed to avoid an input label on every element, and keep the Pitfalls bullet; do not state .combine as a rule for all rows."
+  - id: accessibility-focus-1
+    page: accessibility-focus
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-focus.md:26, Rules, sixth bullet"
+    page_says: "Write one code path for VoiceOver and switch users. If the two must behave differently -> ask which technology holds focus with accessibilityAssistiveTechnologyFocusedIdentifiers()."
+    book_says: "The book observes that the code for switches and for VoiceOver users is 'usually the same'; it gives the identifiers for the case where you need to tell them apart. It does not tell you to write one code path. [@a11y-focus p.132]"
+    fix: "Write 'The code for switch and VoiceOver users is usually the same; if you need to tell them apart during focus changes, ...'."
+  - id: accessibility-focus-2
+    page: accessibility-focus
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibility-focus.md:70-76, Implementation, UIKit, second snippet"
+    page_says: "Snippet starts with 'let identifier: ...' in viewDidLoad and, after '// ...', continues with 'let currentVoiceOverFocus ...' in viewDidAppear."
+    book_says: "viewDidLoad() prints super.viewDidLoad() before the identifier line, and viewDidAppear(_:) prints super.viewDidAppear(animated) before the focusedElement line. Both calls are dropped; the single '// ...' sits between the two samples, so neither cut has its own marker. [@a11y-focus pp.132-133]"
+    fix: "Put a '// ...' above each retained line, or keep the two super calls."
+  - id: accessibilityfocusstate-1
+    page: accessibilityfocusstate
+    kind: strength
+    severity: low
+    where: "wiki/accessibilityfocusstate.md:120, When to use, third bullet"
+    page_says: "If a field should have focus when the screen appears -> assign the state in onAppear, after a short delay (0.35 seconds in the book)."
+    book_says: "The sample assigns axFocus in onAppear inside DispatchQueue.main.asyncAfter(deadline: .now() + 0.35). The book gives no rule that focus on appearance needs a delay and does not explain the delay; the page's own Gotchas bullet says that. [@a11y-focus p.130]"
+    fix: "Word it as what the sample does ('the book's sample assigns it in onAppear after 0.35 seconds') rather than as the way to set initial focus."
+notes: "Apart from the low findings, claims, locators, snippets and Not in the book / not shown gaps all matched the excerpts. The Not in the book bullets were checked with rg over raw/chapters: accessibilityRespondsToUserInteraction, accessibilityNavigationStyle, accessibilityElementIsFocused, accessibilityInputLabels and AccessibilityTechnologies occur only in the cluster's chapters, and no UIKit focus-moving code is printed on the cited pages. Pointer lines (custom actions, Test a screen, Labels hints and values, Flattening, Switch Control, actions on focus) land on pages that state the rule. The one p.108 UIKit snippet fix (trailingText:) follows the card Notes and is flagged on the page, so it is not a finding."

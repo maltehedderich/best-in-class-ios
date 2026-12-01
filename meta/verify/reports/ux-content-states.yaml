@@ -1,0 +1,120 @@
+cluster: ux-content-states
+pages_checked: [loading-states, loading-controls, progress, reloading-data, animated-list-updates, empty-states, search, search-refinements, polish-a-list-screen]
+checked:
+  loading-states: {claims: 32, snippets: 1}
+  loading-controls: {claims: 26, snippets: 0}
+  progress: {claims: 32, snippets: 4}
+  reloading-data: {claims: 30, snippets: 0}
+  animated-list-updates: {claims: 34, snippets: 3}
+  empty-states: {claims: 40, snippets: 4}
+  search: {claims: 34, snippets: 2}
+  search-refinements: {claims: 32, snippets: 0}
+  polish-a-list-screen: {claims: 42, snippets: 0}
+verdicts:
+  loading-states: minor
+  loading-controls: minor
+  progress: clean
+  reloading-data: minor
+  animated-list-updates: minor
+  empty-states: minor
+  search: minor
+  search-refinements: minor
+  polish-a-list-screen: minor
+findings:
+  - id: loading-states-1
+    page: loading-states
+    kind: strength
+    severity: low
+    where: "wiki/loading-states.md:27, Rules, seventh bullet"
+    page_says: "Pair chunked progress with a label ... move the bar in step, and animate it so it does not jump."
+    book_says: "The book says you can animate the progress to make it seem smooth instead of a sudden, jerky update; the animation is an option, not an instruction. [@ux-loading-states p.729]"
+    fix: "Write 'you can animate the bar so it does not jump' or 'consider animating it'."
+  - id: loading-controls-1
+    page: loading-controls
+    kind: strength
+    severity: low
+    where: "wiki/loading-controls.md:110, 114 and 124 (Rules, second and sixth bullets; How it works, Activity indicator row, Not for cell)"
+    page_says: "Don't use a progress bar for a quick load. Give an activity indicator a label that says what is loading; leave the text out only when the context is completely clear. Table: activity indicator is 'Not for: Long loads without a text update'."
+    book_says: "Progress bars can feel heavy and somewhat out of place for quick loads. Activity indicators are often accompanied by text, and with a crystal-clear context you can forgo it. For long runs the book says to consider adding text. [@ux-loading-states pp.725-727]"
+    fix: "Soften to the book's wording: a bar can feel heavy for quick loads; text is common and may be dropped when the context is clear; consider text for long runs."
+  - id: reloading-data-1
+    page: reloading-data
+    kind: strength
+    severity: low
+    where: "wiki/reloading-data.md:27, Rules, seventh bullet"
+    page_says: "If the reload changes the view hierarchy a lot → swap the views without animation. Animate small changes, such as showing or hiding a log in button."
+    book_says: "The author finds it better to swap the views out and, for wholesale changes, says you 'likely want to skip the animation'. Animating a login button 'probably looks nice'. Both are hedged opinion. [@ux-reloading-data pp.864-865]"
+    fix: "Keep 'likely' and 'probably', or mark both as the author's preference; the How it works bullet already calls it a judgment of feel."
+  - id: animated-list-updates-1
+    page: animated-list-updates
+    kind: strength
+    severity: low
+    where: "wiki/animated-list-updates.md:92 (When to use, second bullet) and :168 (Gotchas, first bullet)"
+    page_says: "If the data is a list → prefer the implicit modifier."
+    book_says: "p.862 says which way to animate is up to engineering preferences or needs. On p.875 the author says implicit animation is wonderful for lists and that he enjoys it because there is less to think about; the explicit route is fine. [@ux-reloading-data p.862; @ux-reloading-data p.875]"
+    fix: "Present implicit as the author's preference for lists, and say the book leaves the choice open."
+  - id: animated-list-updates-2
+    page: animated-list-updates
+    kind: strength
+    severity: low
+    where: "wiki/animated-list-updates.md:170, Gotchas, third bullet"
+    page_says: "You can run the same update code every time; compute the differences yourself only for especially large data sets."
+    book_says: "The book says there is '(mostly)' no issue with using a similar sample every time, then tells you to just create a new snapshot; the unless-large-data-sets sentence only says there is no need to work out the differences yourself. The page's own next bullet (line 171) doubts the sample for a second run. [@ux-reloading-data p.863]"
+    fix: "Keep the book's 'mostly' and 'similar'; say the book sees no need to diff by hand unless the data set is especially large."
+  - id: empty-states-1
+    page: empty-states
+    kind: strength
+    severity: low
+    where: "wiki/empty-states.md:17, intro paragraph, last clause"
+    page_says: "a custom view is not hard in either framework [@ux-reloading-data p.866; @ux-reloading-data p.872]"
+    book_says: "p.872 says a custom view is not difficult and 'effortless' in SwiftUI. p.873 then says that in UIKit it is 'a bit harder to pull off' and describes swizzling, Combine or a reload wrapper. [@ux-reloading-data pp.872-873]"
+    fix: "Say a custom view is effortless in SwiftUI and a bit harder in UIKit; cite pp.872-873."
+  - id: empty-states-2
+    page: empty-states
+    kind: strength
+    severity: low
+    where: "wiki/empty-states.md:26 (Rules, sixth bullet, last sentence) and :31 (Rules, eleventh bullet)"
+    page_says: "Transition it in and out. If a custom UIKit empty view sits over a diffable data source → route every reload through one function that applies the snapshot, then adds the empty view ..."
+    book_says: "p.868 only points out that the sample's ContentUnavailableView is transitioned in and out; it gives no rule. For UIKit the author says he tries to abstract the reloading function further so he can check for empty data after a reload; this is his own practice, not a rule. [@ux-reloading-data p.868; @ux-reloading-data p.873]"
+    fix: "Write 'the sample transitions it' and mark the UIKit approach as the author's (the page already does so for Combine and overlay)."
+  - id: empty-states-3
+    page: empty-states
+    kind: summary
+    severity: low
+    where: "wiki/empty-states.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "ContentUnavailableView and its UIKit configuration cover most cases."
+    book_says: "The book says these controls are built for the empty-data scenario and describes custom views for when they are 'not what you want'. It never says how many cases they cover. [@ux-reloading-data pp.866-872]"
+    fix: "Drop 'cover most cases' or say they are built for this scenario."
+  - id: search-1
+    page: search
+    kind: strength
+    severity: low
+    where: "wiki/search.md:22, Rules, second bullet"
+    page_says: "Put search in the navigation bar unless there is a reason not to: it has the most system support and people know it."
+    book_says: "The book says the navigation bar has 'a lot of system support', is well understood and is 'probably the option you should use a majority of the time'. It makes no 'most support' comparison. [@ux-search p.709]"
+    fix: "Say 'a lot of system support' and keep the book's 'probably ... most of the time'."
+  - id: search-refinements-1
+    page: search-refinements
+    kind: strength
+    severity: low
+    where: "wiki/search-refinements.md:28 (Rules, eighth bullet) and :31 (Rules, eleventh bullet)"
+    page_says: "If there are four or five filter options → put them in a context menu. If a search takes more than about four or five seconds → update the feedback to say you are still fetching."
+    book_says: "For four to five filter options it 'probably makes sense' to use a context menu, and the author says there are no hard rules. After about four or five seconds updating the feedback 'can be a nice touch'. Both are optional advice. [@ux-search p.719]"
+    fix: "Keep 'probably makes sense' for the context menu and say the extra feedback is a nice touch."
+  - id: search-refinements-2
+    page: search-refinements
+    kind: unsupported
+    severity: low
+    where: "wiki/search-refinements.md:34, Rules, fourteenth bullet, last sentence"
+    page_says: "Keep it understandable, easy to find and accessible. [@ux-search pp.720-721]"
+    book_says: "The words 'understandable, easy to find and accessible' appear only in the Custom Search slide caption on p.720. The text says to reinforce the standard conventions and that Things 3 is functional because it is easy to understand. A Rule must not rest on a figure alone. [@ux-search pp.720-721]"
+    fix: "Cut the sentence, or turn it into 'it stays functional because it is easy to understand' (p.721) and move the caption wording to an Example."
+  - id: polish-a-list-screen-1
+    page: polish-a-list-screen
+    kind: strength
+    severity: low
+    where: "wiki/polish-a-list-screen.md:35, Steps, step 6"
+    page_says: "Show common searches as soon as the field gets focus, show a progress view while results load and update it after four or five seconds, and write a placeholder that names what can be found."
+    book_says: "Presenting common data on focus 'can help' and may let people skip the search; updating the feedback after about four or five seconds 'can be a nice touch'. Only the progress feedback itself is a 'be sure to'. [@ux-search pp.717-719]"
+    fix: "Say 'consider showing common searches' and 'a nice touch: update the feedback after four or five seconds'."
+notes: "All nine pages were read in full against their excerpts. progress is clean: all four snippets match the printed code and the cited pages. Every Not in the book bullet was checked with rg over raw/chapters. UIRefreshControl, UIActivityIndicatorView, the background-update APIs, UISearchController setup, search tokens in SwiftUI, setNeedsUpdateContentUnavailableConfiguration, the table-view prefetching protocol and the UIKit search empty view appear in no chapter, so no gap-claim. The pointers (formatting-dates-numbers-plurals, empty-states, search-refinements, progress, loading-controls, animated-list-updates) land on pages that state the rule. Book errors (Cupterino, App Store slide, UI ContentUnavailableView, swapped if/else branches, the loader.begin sketch, the p.718 vs pp.868-869 clash) are followed or flagged on the pages as the notes allow. The codediff is empty; the only joined samples (search UIKit block, empty-states and animated-list-updates adapted blocks) carry Adapted from labels and // markers. No omitted rule found: the digests' remaining rules (p.842 delay, p.849 titles) belong to other pages or the playbook."

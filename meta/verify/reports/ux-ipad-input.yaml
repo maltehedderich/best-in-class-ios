@@ -1,0 +1,76 @@
+cluster: ux-ipad-input
+pages_checked: [hardware-keyboard-support, uikeycommand, keyboardshortcut, keyboard-focus-navigation, pointer-support, uipointerinteraction, band-selection]
+checked:
+  hardware-keyboard-support: {claims: 46, snippets: 0}
+  uikeycommand: {claims: 56, snippets: 4}
+  keyboardshortcut: {claims: 36, snippets: 2}
+  keyboard-focus-navigation: {claims: 42, snippets: 5}
+  pointer-support: {claims: 50, snippets: 2}
+  uipointerinteraction: {claims: 46, snippets: 4}
+  band-selection: {claims: 26, snippets: 2}
+verdicts:
+  hardware-keyboard-support: minor
+  uikeycommand: minor
+  keyboardshortcut: minor
+  keyboard-focus-navigation: clean
+  pointer-support: minor
+  uipointerinteraction: minor
+  band-selection: minor
+findings:
+  - id: hardware-keyboard-support-1
+    page: hardware-keyboard-support
+    kind: strength
+    severity: low
+    where: "wiki/hardware-keyboard-support.md:30, Rules, tenth bullet"
+    page_says: "Don't take keys away from the system with `wantsPriorityOverSystemBehavior` on a `UIKeyCommand`."
+    book_says: "If you must use those keys another way, wantsPriorityOverSystemBehavior is the route. The author honestly can't think of a great reason to and would try another way. A soft preference, not a ban. [@ux-keyboards p.891]"
+    fix: "Write it as the author's advice (\"avoid ...; the author would look for another way\") instead of an imperative \"Don't\". The second sentence already carries the attribution."
+  - id: uikeycommand-1
+    page: uikeycommand
+    kind: gap-claim
+    severity: low
+    where: "wiki/uikeycommand.md:118, Gotchas, last bullet"
+    page_says: "Not in the book: `KeyboardFig2ViewController.changeBackground` is the action target, but the pages do not print how it is declared for the menu route."
+    book_says: "p.879 prints the declaration `@objc func changeBackground()` (the same action) and p.881 says that for the menu route we just have to define the function to be called. Only Fig2's own listing is not printed. Searched: rg changeBackground raw/chapters/. [@ux-keyboards p.879; @ux-keyboards p.881]"
+    fix: "Narrow the gap: say that Fig2's listing is not printed, that p.879 prints the action as `@objc func changeBackground()`, and that p.881 says only the function is needed. Or drop the bullet."
+  - id: keyboardshortcut-1
+    page: keyboardshortcut
+    kind: code-differs
+    severity: low
+    where: "wiki/keyboardshortcut.md:48-59, Example, first snippet"
+    page_says: "The snippet starts at `VStack {` and ends with a `// …` marker. Gotchas (line 76) says only `toggleBackgroundColor()` and the `@State` properties were cut."
+    book_says: "The VStack sits inside `ZStack { bgColor … }`, which paints the background the shortcut toggles. Those two lines and their closing brace are dropped with no marker or sentence. [@ux-keyboards p.882]"
+    fix: "Add a `// …` marker above `VStack {` (or keep the ZStack) and mention the dropped ZStack/bgColor in the Gotchas bullet at line 76."
+  - id: pointer-support-1
+    page: pointer-support
+    kind: unsupported
+    severity: low
+    where: "wiki/pointer-support.md:26, Rules, sixth bullet"
+    page_says: "Pick the effect by the element's size and background: highlight for small elements on a transparent background, lift for small opaque ones, hover for larger elements."
+    book_says: "The text says lift suits controls that already have a background and hover suits larger elements. 'Small' and 'transparent background' for highlight and 'small' and 'opaque' for lift appear only in the p.904 figure's Rules column. A Rule may not rest on a figure's transcription alone. [@ux-pointer p.903; @ux-pointer p.904]"
+    fix: "Keep the text-backed parts in the Rule (lift for controls with a background, hover for larger elements) and leave the size and transparency criteria to the table, citing the figure. The ipad-readiness-checklist and polish-for-ipad repeat the criteria."
+  - id: uipointerinteraction-1
+    page: uipointerinteraction
+    kind: code-differs
+    severity: low
+    where: "wiki/uipointerinteraction.md:47-60, Example, first snippet"
+    page_says: "The snippet uses `boxView.addInteraction(pointerInteraction)` with no declaration of `boxView` and no marker where code was cut."
+    book_says: "The listing declares `let boxView = UIView(frame: .zero)` and a comment that the box view is added to the hierarchy, then creates the interaction. The declaration is dropped without a `// …` marker. [@ux-pointer pp.904-905]"
+    fix: "Put a `// …` marker above `let pointerInteraction` (or keep the `boxView` line), under the existing Adapted label."
+  - id: uipointerinteraction-2
+    page: uipointerinteraction
+    kind: strength
+    severity: low
+    where: "wiki/uipointerinteraction.md:103, Gotchas, last bullet"
+    page_says: "SwiftUI has no matching API; track hover with `.onHover`."
+    book_says: "The book says this only for revealing elements on pointer movement: there is no specific SwiftUI API for it, so track hover with `.onHover`. SwiftUI does have `.hoverEffect(.highlight)` and `.hoverEffect(.lift)` for effects, as the page's own intro says. [@ux-pointer p.910; @ux-pointer p.907]"
+    fix: "Scope it: \"For reveal on hover, SwiftUI has no specific API; track hover with `.onHover`.\""
+  - id: band-selection-1
+    page: band-selection
+    kind: summary
+    severity: low
+    where: "wiki/band-selection.md:4 (summary)"
+    page_says: "Dragging a rectangle to select many items is free in collection views that allow multiple selection. Elsewhere, add UIBandSelectionInteraction."
+    book_says: "It is free only in a collection view that does not use a list configuration and supports the bulk selection gesture via the delegate. The book does not say what a list-configured collection view needs. [@ux-pointer p.908; @ux-pointer p.909]"
+    fix: "Add the list condition: \"free in collection views that are not lists and allow bulk selection\"; the body's first When-to-use bullet already has it. Change the manifest summary too."
+notes: "Seven pages read in full against both excerpts, no high findings. Every SwiftUI/UIKit API name, KeyEquivalent constant, table row and snippet traced; codediff.md was empty and I found no behavior changes by hand. All the Not in the book bullets were checked against raw/chapters/ with rg (modifierFlags, EventModifiers, keyboardShortcut, performPrimaryAction, UIPointerRegion, hoverEffect, onHover). Only uikeycommand-1 fails. Cross-page pointers (launch-arguments#usage for both focus-debugger spellings, keyboardshortcut gotchas, the focus debugger on keyboard-focus-navigation, band-selection list rule) are carried by their targets. The book's typos (Look/Loop, keyboardModifier, with coordinator, unclosed string, isShowingWhiteBackground, allowsPointerInteraction, Fig4/Fig5) are all followed and flagged. Not findings: several snippets collapse layout (for example the one-line `if ... { return false }` in uikeycommand) or join two book samples under a descriptive sentence without an Adapted label. Behavior is unchanged, so this is a lint matter. band-selection.md:67 says the sample 'does not compile as printed' (empty switch cases), which is true of the code, but AGENTS.md prefers a doubt there."

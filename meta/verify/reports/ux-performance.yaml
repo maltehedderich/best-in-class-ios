@@ -1,0 +1,96 @@
+cluster: ux-performance
+pages_checked: [scrolling-performance, list-prefetching-and-lazy-stacks, cell-layout-and-blending, image-downsampling, performance-checklist]
+checked:
+  scrolling-performance: {claims: 48, snippets: 2}
+  list-prefetching-and-lazy-stacks: {claims: 44, snippets: 3}
+  cell-layout-and-blending: {claims: 42, snippets: 3}
+  image-downsampling: {claims: 46, snippets: 3}
+  performance-checklist: {claims: 42, snippets: 0}
+verdicts:
+  scrolling-performance: minor
+  list-prefetching-and-lazy-stacks: minor
+  cell-layout-and-blending: minor
+  image-downsampling: clean
+  performance-checklist: minor
+findings:
+  - id: scrolling-performance-1
+    page: scrolling-performance
+    kind: summary
+    severity: medium
+    where: "wiki/scrolling-performance.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "Summary: 'Keep I/O, decoding and heavy computed properties off the main thread.'"
+    book_says: "The book says to consider moving network loads, file I/O and similar hands-off work to a background queue, and only in response to a bottleneck. [@ux-scrolling pp.658-659] It never says to keep decoding off the main thread: for the heavy computed property it says to avoid it and rethink the architecture, not to move it to a background thread. [@ux-scrolling pp.664-665] The page body has no rule about decoding off the main thread either."
+    fix: "Rewrite the summary to match the body, for example: 'Each frame must finish inside the render loop's deadline, 8.33 ms at 120 Hz. Consider moving I/O off the main thread, and avoid heavy computed properties.'"
+  - id: scrolling-performance-2
+    page: scrolling-performance
+    kind: strength
+    severity: low
+    where: "wiki/scrolling-performance.md:25, Rules, fifth bullet"
+    page_says: "'When you offload, give the work a quality of service that tells the system what kind of work it is.'"
+    book_says: "The book offers the quality of service classes as an option: when deciding how to offload, you can also use them to tell the system about the work. It does not require one. [@ux-scrolling p.659]"
+    fix: "Write 'you can also give it a quality of service' instead of the imperative. The checklist item on QoS (performance-checklist.md:53) repeats the harder wording."
+  - id: scrolling-performance-3
+    page: scrolling-performance
+    kind: citation
+    severity: low
+    where: "wiki/scrolling-performance.md:32, How it works, first paragraph, last sentence"
+    page_says: "'User actions, external events (a notification) and system events all make the display refresh.' [@ux-scrolling p.656]"
+    book_says: "p.656 holds the slide caption about events by the user, external events and internal system events. The notification example is in the App Events phase on p.657. [@ux-scrolling p.657]"
+    fix: "Cite pp.656-657 for the sentence."
+  - id: scrolling-performance-4
+    page: scrolling-performance
+    kind: strength
+    severity: low
+    where: "wiki/scrolling-performance.md:42, How it works, paragraph after the phase table"
+    page_says: "'A hitch is a frame that appears later than expected: the render server has no frame ready to commit, and the deadline passes.'"
+    book_says: "A frame that appears later than expected is 'a common cause for a hitch', and the render server 'may not' have a frame ready to commit. The book does not define a hitch this way, and p.671 speaks of different types of hitch (commit phase, GPU). [@ux-scrolling p.657; @ux-scrolling p.671]"
+    fix: "Say a late frame is a common cause of a hitch, and that the render server may not have a frame ready to commit."
+  - id: list-prefetching-and-lazy-stacks-1
+    page: list-prefetching-and-lazy-stacks
+    kind: strength
+    severity: low
+    where: "wiki/list-prefetching-and-lazy-stacks.md:22, Rules, second bullet"
+    page_says: "'Do the prefetch work off the main queue, so it does not block what UIKit needs.'"
+    book_says: "The book writes 'Even better, when you can do this off the main queue' you make sure you are not blocking main. It is an improvement, not a requirement. [@ux-scrolling p.660]"
+    fix: "Write 'when you can, do the prefetch work off the main queue'. The checklist item at performance-checklist.md:59 ('fetches off the main queue') repeats the harder wording."
+  - id: list-prefetching-and-lazy-stacks-2
+    page: list-prefetching-and-lazy-stacks
+    kind: strength
+    severity: low
+    where: "wiki/list-prefetching-and-lazy-stacks.md:44-45, How it works, phase table, Display row, 'Where your work belongs' cell (also Rules line 26)"
+    page_says: "Display phase: 'Nowhere: it must already be done'; Preparation phase: 'Here, or earlier through prefetching'."
+    book_says: "The book says you can tweak what happens and where 'either during the preparation phase or the display phase', and then says 'Your work needs to be done at this point' for the display phase, which is why prefetching is valuable. [@ux-scrolling p.661; @ux-scrolling pp.661-662] 'Nowhere' is the page's reading of an ambiguous sentence, shown as the book's rule."
+    fix: "Cite the book's wording for the display phase (your work needs to be done by then) and drop 'Nowhere', or mark the reading as an interpretation."
+  - id: list-prefetching-and-lazy-stacks-3
+    page: list-prefetching-and-lazy-stacks
+    kind: other
+    severity: low
+    where: "wiki/list-prefetching-and-lazy-stacks.md:38, How it works, table row 'Find slow views'"
+    page_says: "'Find slow views | not shown | The SwiftUI template in Instruments'."
+    book_says: "The SwiftUI template shows where body invocations come from, tracks updates over time and highlights slow frames. It does not list slow views. [@ux-scrolling p.663]"
+    fix: "Change the label to 'Find body invocations and slow frames'."
+  - id: cell-layout-and-blending-1
+    page: cell-layout-and-blending
+    kind: strength
+    severity: low
+    where: "wiki/cell-layout-and-blending.md:25, Rules, fifth bullet"
+    page_says: "'If the available width is known → calculate each cell's height yourself and cache it.'"
+    book_says: "The book says you 'can' calculate and cache heights when you know the width, as a technique to use when Auto Layout does not give the performance, and 'don't start here'. [@ux-scrolling p.667; @ux-scrolling p.668] The page's other rule (line 22) carries the 'don't start here' condition, but this bullet reads as a standalone directive."
+    fix: "Write 'you can calculate and cache heights' and tie it to the Auto Layout condition of the first two rules."
+  - id: performance-checklist-1
+    page: performance-checklist
+    kind: strength
+    severity: low
+    where: "wiki/performance-checklist.md:32, 34, 42, 43, 53, 59, 61 (Launch: code, Launch: measurement, Main thread, Lists, Checks)"
+    page_says: "Binary checks: 'nothing loads libraries dynamically with DLOpen or NSBundleLoad'; 'The first screen has a flat view hierarchy, few views and no complex layout calculation'; devices 'oldest ..., most common ... and a Pro model, in Airplane Mode'; 'Only cold launches were timed'; 'quality of service class was chosen'; 'fetches off the main queue'; 'A SwiftUI list in a ScrollView uses a lazy stack instead of VStack'."
+    book_says: "Each is softer in the book: avoid DLOpen and NSBundleLoad 'if you can' [@ux-launch-time p.631]; 'trying to flatten' and 'if you can reduce the number of views' [@ux-launch-time p.633]; test on three devices 'if you can', Pro models 'if you can', Airplane Mode 'if possible' [@ux-launch-time p.635]; focus on cold launch, warm launch is not excluded [@ux-launch-time p.629]; QoS is 'you can' [@ux-scrolling p.659]; off-main prefetch is 'even better when you can' [@ux-scrolling p.660]; a lazy stack is the first stop 'if you find that your scrolling isn't where you want it' [@ux-scrolling p.662]."
+    fix: "Phrase these items as 'where possible' or 'if scrolling falls short', as the linked pages do for DLOpen (cold-launch-phases, Rules, 'if you can') and the devices (measuring-launch-time, Setup steps 2 and 3)."
+  - id: performance-checklist-2
+    page: performance-checklist
+    kind: other
+    severity: low
+    where: "wiki/performance-checklist.md:52, 53, 62, Main thread and Lists items"
+    page_says: "Items 'moving it to a background queue was considered', 'Work was moved off the main thread in response to a bottleneck, not by default' and 'manual frames and cached heights came after that proof' carry no **Run:** marker."
+    book_says: "The book gives these as advice about process (offload in response to a bottleneck, start with Auto Layout, do not default to threads). [@ux-scrolling p.659; @ux-scrolling p.666] A reviewer cannot verify a history of decisions from the code or from the running app, so the items read as code-verifiable but are not."
+    fix: "Split each into the part a reviewer can check in code (a background queue with a main-queue hop; Auto Layout in use; heights cached) and drop or mark the process part as not verifiable."
+notes: "No high findings. All Not in the book bullets of the five pages check out against the excerpts and rg over raw/chapters (no UITableViewDataSourcePrefetching, NSCache, sizeForItemAt, invalidateLayout or Swift counterpart of +load elsewhere; UIViewRepresentable wrapping is shown in other chapters, but never for a collection or table view). Code in all snippets matches the cited pages line by line; codediff.md was empty and the Adapted labels (joined samples across a page break) are correct. The corrected spelling prefetchDataSource follows the source card's Notes. Pointers to launch-time, cold-launch-phases, measuring-launch-time, vmmap, share-and-action-extensions and the cross-links between the scrolling pages land on pages that state the rule. Rules owned by other pages (Instruments three goals on measuring-launch-time, MetricKit, state preservation on launch-time) are not omissions of the checklist."

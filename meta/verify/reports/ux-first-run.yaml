@@ -1,0 +1,162 @@
+cluster: ux-first-run
+pages_checked: [user-experience, onboarding, onboarding-state, deferred-login, launch-time, cold-launch-phases, measuring-launch-time, on-demand-resources, nsbundleresourcerequest, first-run-experience]
+checked:
+  user-experience: {claims: 8, snippets: 0}
+  onboarding: {claims: 36, snippets: 0}
+  onboarding-state: {claims: 26, snippets: 3}
+  deferred-login: {claims: 17, snippets: 0}
+  launch-time: {claims: 28, snippets: 1}
+  cold-launch-phases: {claims: 26, snippets: 0}
+  measuring-launch-time: {claims: 33, snippets: 2}
+  on-demand-resources: {claims: 29, snippets: 0}
+  nsbundleresourcerequest: {claims: 33, snippets: 4}
+  first-run-experience: {claims: 36, snippets: 0}
+verdicts:
+  user-experience: minor
+  onboarding: minor
+  onboarding-state: minor
+  deferred-login: minor
+  launch-time: minor
+  cold-launch-phases: minor
+  measuring-launch-time: minor
+  on-demand-resources: minor
+  nsbundleresourcerequest: minor
+  first-run-experience: minor
+findings:
+  - id: user-experience-1
+    page: user-experience
+    kind: strength
+    severity: low
+    where: "wiki/user-experience.md:126, Principles, fifth bullet"
+    page_says: "Watch for small 'paper cut' flaws, and prefer a plain platform control to a customized one unless a bit of flair is what that part of the app needs."
+    book_says: "The epilogue lists what the reader might now do: spot paper-cut flaws, see where a simple platform control feels much better than a customization of it, and also see where a splash of flair is exactly what a part of the app needs. It is a balance, not a default for the plain control. [@ux-epilogue p.1011]"
+    fix: "Say that a platform control sometimes feels much better than a customization and sometimes flair is right, without a 'prefer' default."
+  - id: onboarding-1
+    page: onboarding
+    kind: strength
+    severity: low
+    where: "wiki/onboarding.md:23, Rules, third bullet"
+    page_says: "Leave out terms-and-conditions modals, pushes to sign up and big carousels of features."
+    book_says: "Onboarding is 'not an ideal time' to show a modal of terms and conditions, badger people to sign up or show a huge carousel of features. The book softens it and adds that sometimes the terms cannot be avoided (then show them unobtrusively). [@ux-onboarding p.613]"
+    fix: "Write 'This is not an ideal time for ...' or 'Avoid ...' to keep the book's strength."
+  - id: onboarding-state-1
+    page: onboarding-state
+    kind: strength
+    severity: low
+    where: "wiki/onboarding-state.md:23, Rules, third bullet (and :24 for SwiftUI)"
+    page_says: "UIKit: decide in the scene delegate."
+    book_says: "For UIKit the book says 'a great place' to decide is the scene delegate. For SwiftUI it says you 'will want to look at' the App struct. Neither is stated as the only place. [@ux-onboarding p.621; @ux-onboarding p.622]"
+    fix: "Write 'A good place for UIKit is the scene delegate' and likewise for the App struct."
+  - id: onboarding-state-2
+    page: onboarding-state
+    kind: summary
+    severity: low
+    where: "wiki/onboarding-state.md:4 (summary, also in the manifest entry) and :17, intro paragraph"
+    page_says: "Sync the flag 'through iCloud' so reinstalls skip onboarding; the intro says the book 'syncs it through iCloud'."
+    book_says: "Searched the excerpt and raw/chapters/ux-onboarding.md for iCloud: no hit. The book ties the synced flag to apps that use CloudKit and calls NSUbiquitousKeyValueStore the syncing variant of UserDefaults. The Rules bullet on line 28 is faithful ('If the app uses CloudKit'). [@ux-onboarding p.623]"
+    fix: "Replace 'iCloud' in the summary and intro with 'NSUbiquitousKeyValueStore (CloudKit apps)'; change the manifest summary the same way."
+  - id: deferred-login-1
+    page: deferred-login
+    kind: strength
+    severity: low
+    where: "wiki/deferred-login.md:25, Rules, fifth bullet"
+    page_says: "Choose the opening flow that brings the app's main value to people fastest."
+    book_says: "For MiniStocks the author says that, since he wants to promote the main value proposition as quickly as possible, he makes three choices. The general statement is only that you look for the right flow that fits the app best. A worked-example goal is not a rule for every app. [@design-scattering p.422]"
+    fix: "Write the rule as 'Look for the opening flow that fits the app best', and keep 'fastest value' as MiniStocks' goal."
+  - id: deferred-login-2
+    page: deferred-login
+    kind: unsupported
+    severity: low
+    where: "wiki/deferred-login.md:24, Rules, fourth bullet"
+    page_says: "Decide this early, while you sketch the opening flow: draw the splash, the sign-up and the subscription screens side by side and picture each in the finished app."
+    book_says: "Searched pp.421-422: the book shows the three sketches side by side and says it pays to picture each in your mind's eye. It does not say to decide the sign-up question 'early' or while sketching; the three choices follow the mission statement. [@design-scattering p.421]"
+    fix: "Drop 'Decide this early' and say only that the book sketches three flows side by side and pictures each one."
+  - id: launch-time-1
+    page: launch-time
+    kind: strength
+    severity: low
+    where: "wiki/launch-time.md:24, Rules, fourth bullet"
+    page_says: "The book names application initialization ... as the phase where you can gain the most."
+    book_says: "Application initialization is the area where you can 'most likely' have the biggest impact. The hedge is lost on the page. [@ux-launch-time p.632]"
+    fix: "Write 'the phase where you can most likely gain the most'."
+  - id: launch-time-2
+    page: launch-time
+    kind: strength
+    severity: low
+    where: "wiki/launch-time.md:33, Rules, last bullet"
+    page_says: "Measure on Release builds, on an old, a common and a Pro device, in Airplane Mode."
+    book_says: "Release is a firm instruction. The three devices are 'if you can' (the Pro model is 'if you can' again), and Airplane Mode is 'best ... if possible'. [@ux-launch-time p.635]"
+    fix: "Keep Release as the rule and add 'if you can' / 'if possible' for the three devices and Airplane Mode."
+  - id: cold-launch-phases-1
+    page: cold-launch-phases
+    kind: strength
+    severity: low
+    where: "wiki/cold-launch-phases.md:24, Rules, fourth bullet"
+    page_says: "If code follows the static initialization pattern +[MyAmazingClass load] -> switch to lazy initialization with +[Class initialize]."
+    book_says: "The load code runs on every launch, and you can easily sidestep it 'in most cases' with lazy initialization. The qualifier is dropped. [@ux-launch-time p.631]"
+    fix: "Write 'in most cases you can sidestep it by lazy initialization'."
+  - id: cold-launch-phases-2
+    page: cold-launch-phases
+    kind: strength
+    severity: low
+    where: "wiki/cold-launch-phases.md:39, How it works table, phase 4, 'What your app controls' cell"
+    page_says: "Everything in the launch callbacks; the biggest gains"
+    book_says: "Application initialization is where you can 'most likely' have the biggest impact. Same dropped hedge as launch-time-1. [@ux-launch-time p.632]"
+    fix: "Write 'most likely the biggest gains'."
+  - id: measuring-launch-time-1
+    page: measuring-launch-time
+    kind: summary
+    severity: low
+    where: "wiki/measuring-launch-time.md:4 (summary, also in the manifest entry)"
+    page_says: "Measure Release builds on an old, a common and a Pro device in Airplane Mode"
+    book_says: "Release is firm, but three devices and Airplane Mode are 'if you can' and 'if possible'. The body (Setup, steps 2 and 3) keeps the hedges; the summary drops them. [@ux-launch-time p.635]"
+    fix: "Write 'Measure Release builds, if you can on an old, a common and a Pro device, in Airplane Mode ...' in the summary and the manifest."
+  - id: measuring-launch-time-2
+    page: measuring-launch-time
+    kind: unsupported
+    severity: low
+    where: "wiki/measuring-launch-time.md:66, Reading the result, third row"
+    page_says: "Work on the main thread in the App Launch trace means 'The main thread is blocked'."
+    book_says: "Look for anything on the main thread that may be taking too much time; blocking main is costly, and users notice if you block it for long. Work on main is not by itself a blocked main thread. [@ux-launch-time p.638]"
+    fix: "Write 'Work on the main thread that takes too long: it blocks the main thread, which UIKit and SwiftUI run on, so users notice'."
+  - id: on-demand-resources-1
+    page: on-demand-resources
+    kind: strength
+    severity: low
+    where: "wiki/on-demand-resources.md:28, Rules, eighth bullet"
+    page_says: "If assets serve something used once, such as onboarding -> tag them Initial Install."
+    book_says: "Initial Install is for a resource you need alongside the app's download. For assets used for something like onboarding, 'maybe this tag type would be great'; once onboarding is done they could be purged. A suggestion, not a rule. [@ux-on-demand-resources pp.649-650]"
+    fix: "Write 'consider Initial Install' and keep the purge reasoning as the book's."
+  - id: on-demand-resources-2
+    page: on-demand-resources
+    kind: other
+    severity: low
+    where: "wiki/on-demand-resources.md:45, How it works, step 1"
+    page_says: "Create tags in Xcode ... Open the project settings, choose the Resource Tags tab and click '+'."
+    book_says: "The overview on p.643 puts the Resource Tags section 'within the project navigator'. p.644 and its figure say 'under your project settings' (the project editor tab). The page gives only the p.644 version and does not mention the book's two wordings. [@ux-on-demand-resources p.643; @ux-on-demand-resources p.644]"
+    fix: "Add one clause that p.643 says 'project navigator' while p.644 and the figure show the project editor, or flag it under Pitfalls."
+  - id: nsbundleresourcerequest-1
+    page: nsbundleresourcerequest
+    kind: unsupported
+    severity: low
+    where: "wiki/nsbundleresourcerequest.md:23, When to use, third bullet"
+    page_says: "If someone is waiting for the asset -> raise loadingPriority so the system gives it precedence."
+    book_says: "Searched p.650: the condition is that you feel an asset should have more precedence than others. The book says nothing about someone waiting. [@ux-on-demand-resources p.650]"
+    fix: "Write 'If an asset should take precedence over others -> raise loadingPriority'."
+  - id: first-run-experience-1
+    page: first-run-experience
+    kind: unsupported
+    severity: low
+    where: "wiki/first-run-experience.md:21, Before you start, first bullet ('skip step 10')"
+    page_says: "If the app has a free tier or freemium parts -> ... skip step 10 (the trial timeline)."
+    book_says: "The trial-terms pattern applies whenever someone is about to sign up for or trial a subscription; it is 'especially critical' when the paywall comes in onboarding. The book does not limit it to apps that require a subscription. [@ux-purchases p.703]"
+    fix: "Skip step 10 only if the app offers no trial; otherwise keep it as 'consider', most critical for an onboarding paywall."
+  - id: first-run-experience-2
+    page: first-run-experience
+    kind: strength
+    severity: low
+    where: "wiki/first-run-experience.md:42, Done when, first bullet"
+    page_says: "A cold launch reaches the first interactive view in about 400 ms, measured on a Release build on an old, a common and a Pro device."
+    book_says: "Release is firm; testing on three devices is 'if you can' and the Pro model 'if you can' again. As a pass criterion the page makes the three devices required. [@ux-launch-time p.635]"
+    fix: "Write 'measured on a Release build, ideally on an old, a common and a Pro device'."
+notes: "All ten pages were read against the full excerpts; all findings are low, no page has a high or medium defect. codediff.md lines are faithful: ODRAssetFetch (line 54 and 84) is the typo fix the card Notes list, and the three listed lines of the SwiftUI sample are the cut markers `// …` after Image and Text. The snippets match the book's code line by line (comments, blank lines and the enclosing declaration dropped; `let image = ...; return image` folded). Every Not in the book bullet and every 'not shown' cell was searched in the excerpts and in raw/chapters/ and is true. Every pointer line (the 'see ...' lines in first-run-experience, the cold-launch-phases pointers to launch-time, the preservation pointer in on-demand-resources) points to a page that states the rule. The same dropped hedge 'if you can / if possible' (three devices, Airplane Mode) recurs on launch-time, measuring-launch-time and first-run-experience; fix it consistently in 6.3."

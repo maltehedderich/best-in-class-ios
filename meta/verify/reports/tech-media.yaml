@@ -1,0 +1,158 @@
+cluster: tech-media
+pages_checked: [live-photos, phlivephotoview, maps, mklocalsearch, lookaroundpreview, pencilkit, pkcanvasview, apple-pencil-interactions]
+checked:
+  live-photos: {claims: 36, snippets: 3}
+  phlivephotoview: {claims: 46, snippets: 4}
+  maps: {claims: 46, snippets: 5}
+  mklocalsearch: {claims: 30, snippets: 3}
+  lookaroundpreview: {claims: 22, snippets: 2}
+  pencilkit: {claims: 42, snippets: 3}
+  pkcanvasview: {claims: 45, snippets: 4}
+  apple-pencil-interactions: {claims: 36, snippets: 2}
+verdicts:
+  live-photos: minor
+  phlivephotoview: minor
+  maps: clean
+  mklocalsearch: minor
+  lookaroundpreview: minor
+  pencilkit: minor
+  pkcanvasview: minor
+  apple-pencil-interactions: minor
+findings:
+  - id: live-photos-1
+    page: live-photos
+    kind: strength
+    severity: low
+    where: "wiki/live-photos.md:27 and :28, Rules, badge and hint bullets"
+    page_says: "\"Add the LIVE badge over the photo so users know that pressing it plays it\" and \"When a Live Photo scrolls into view → call startPlayback(with: .hint)\", both written as rules."
+    book_says: "The badge is \"one way to make Live Photo support more robust\" and the hint is something \"we could\" play back; both are optional touches, and only proper playback is the baseline. [@tech-live-photos p.1158; @tech-live-photos pp.1159-1160]"
+    fix: "Mark both as the book's suggestions (consider adding the badge; you can hint on scroll), keeping the 'at the very least, support playback' rule as the only firm one."
+  - id: live-photos-2
+    page: live-photos
+    kind: citation
+    severity: low
+    where: "wiki/live-photos.md:42, paragraph under How it works"
+    page_says: "\"The view's delegate reports when playback can begin, is about to begin and has ended\" [@tech-live-photos p.1160]."
+    book_says: "p.1160 says the delegate hooks tell you the Live Photo started, stopped and is about to start, and that the press time can be lengthened. \"Can begin\" is the canBeginPlaybackWith method printed on p.1157, which lies outside this page's sources. [@tech-live-photos p.1160]"
+    fix: "Word it as the book does (started, about to start, stopped), or point to the delegate list on the Loading and showing page instead of citing p.1160 for 'can begin'."
+  - id: live-photos-3
+    page: live-photos
+    kind: omitted-rule
+    severity: low
+    where: "wiki/live-photos.md:23, Rules, third bullet"
+    page_says: "Start with the system picker filtered to Live Photos; no version is named."
+    book_says: "If you are only displaying a Live Photo, there is a quick and painless route since iOS 14; needing the tracks or creating your own takes more work. [@tech-live-photos p.1151]"
+    fix: "Add 'since iOS 14' to the picker rule (p.1151 is inside this page's sources)."
+  - id: phlivephotoview-1
+    page: phlivephotoview
+    kind: code-differs
+    severity: low
+    where: "wiki/phlivephotoview.md:68 and :84-87, Example, second snippet"
+    page_says: "\"The delegate method is printed as is\"; the snippet shows canBeginPlaybackWith with only `return true`, placed at struct level under a comment `// In Coordinator: NSObject, PHLivePhotoViewDelegate`."
+    book_says: "The method sits inside the Coordinator class and first prints \"Live Photo can begin\" before `return true`. The print line is dropped here with no `// …` marker. [@tech-live-photos p.1157]"
+    fix: "Add a `// …` marker (or keep the print line) where the print statement was dropped, and do not call the method 'printed as is'."
+  - id: phlivephotoview-2
+    page: phlivephotoview
+    kind: unsupported
+    severity: low
+    where: "wiki/phlivephotoview.md:133, Gotchas, first bullet"
+    page_says: "\"Update the view on the main queue\" as an instruction, with the book's sample as evidence."
+    book_says: "The sample assigns livePhoto and dismisses the picker inside DispatchQueue.main.async, but no text states a main-queue rule; I searched the excerpt for 'main' and 'queue' and found only the code. [@tech-live-photos p.1156]"
+    fix: "Phrase it as what the sample does ('the book's sample assigns ... inside DispatchQueue.main.async'), not as a rule."
+  - id: phlivephotoview-3
+    page: phlivephotoview
+    kind: strength
+    severity: low
+    where: "wiki/phlivephotoview.md:25, When to use, fifth bullet"
+    page_says: "\"If you cannot use the new picker → use UIImagePickerController ...\""
+    book_says: "The condition is \"if you didn't want to go this route for whatever reason\", a choice and not only a constraint. [@tech-live-photos p.1154]"
+    fix: "Write 'If you do not want to use the new picker (for whatever reason)'."
+  - id: mklocalsearch-1
+    page: mklocalsearch
+    kind: code-differs
+    severity: low
+    where: "wiki/mklocalsearch.md:64-76, Example, second snippet (selection binding)"
+    page_says: "A snippet with no `Adapted from` line that ends after the Map's closing brace."
+    book_says: "The printed MapFig4View continues with a `.toolbar { ToolbarItem ... Button(\"Show Parking\" ...) { showParking() } }` modifier on the Map, which the page drops with no `// …` marker and no label. [@tech-maps p.1196]"
+    fix: "Add `// Adapted from [@tech-maps p.1196]` and a `// …` marker where the toolbar modifier was cut."
+  - id: mklocalsearch-2
+    page: mklocalsearch
+    kind: unsupported
+    severity: low
+    where: "wiki/mklocalsearch.md:96, Gotchas, first bullet"
+    page_says: "\"Start the search inside a Task, since start() is awaited.\""
+    book_says: "The sample wraps the awaited call in a Task, but the text never says the search must start in a Task or why; the claim is inferred from the code. [@tech-maps pp.1194-1195]"
+    fix: "Say what the sample does ('the book starts the search in a Task and awaits start()'), then keep the try? remark."
+  - id: mklocalsearch-3
+    page: mklocalsearch
+    kind: pointer
+    severity: low
+    where: "wiki/mklocalsearch.md:101, Gotchas, last bullet"
+    page_says: "\"the book shows no code that reacts to the selection changing beyond the binding itself; the Look Around page adds one.\""
+    book_says: "The Look Around page prints fetchLookAround() but lists as not in the book the onChange that calls it, so it adds no code that reacts to the selection changing; only the prose says the fetch fires when the binding changes. [@tech-maps p.1198]"
+    fix: "Say that the Look Around page describes the follow-up (fetching the scene) but its trigger is not printed either."
+  - id: lookaroundpreview-1
+    page: lookaroundpreview
+    kind: strength
+    severity: low
+    where: "wiki/lookaroundpreview.md:23, When to use, third bullet"
+    page_says: "\"size it as you like; it adapts to a full-width strip, a fixed frame or a small square.\""
+    book_says: "The preview matches the size you give it and \"will do its best to adapt\", whether it covers the whole view or has a hard-coded frame. [@tech-maps p.1199]"
+    fix: "Write 'it does its best to adapt' and check the result at the sizes you use."
+  - id: lookaroundpreview-2
+    page: lookaroundpreview
+    kind: unsupported
+    severity: low
+    where: "wiki/lookaroundpreview.md:76, Gotchas, first Not in the book bullet"
+    page_says: "\"its type is MKLookAroundScene, optional, per the prose\""
+    book_says: "The prose says only a local state variable of type MKLookAroundScene; 'optional' comes from the code (`look = nil`, `if let _ = look`), not the prose. [@tech-maps p.1198]"
+    fix: "Say 'type MKLookAroundScene per the prose; the code treats it as optional'."
+  - id: pencilkit-1
+    page: pencilkit
+    kind: api-name
+    severity: low
+    where: "wiki/pencilkit.md:44, How it works table, PKTool row"
+    page_says: "`PKTool`, cited to [@tech-pencilkit p.1243]."
+    book_says: "p.1243 prints `PKTools` in that sentence (a slip not listed in the card Notes); `PKTool` is printed on p.1246, which this page may not cite. [@tech-pencilkit p.1243]"
+    fix: "Keep the printed `PKTools` with a note, or move the spelling to pkcanvasview, whose sources include p.1246; list the slip in the backlog."
+  - id: pencilkit-2
+    page: pencilkit
+    kind: summary
+    severity: low
+    where: "wiki/pencilkit.md:4, summary"
+    page_says: "\"You still handle left-handed layouts, Dark Mode, obscured content and what to do with the strokes.\""
+    book_says: "PencilKit handles Dark Mode automatically; the book only says you can opt out of it with overrideUserInterfaceStyle. [@tech-pencilkit p.1254]"
+    fix: "Drop Dark Mode from the 'you still handle' list or say 'and when to opt out of its automatic Dark Mode'."
+  - id: pkcanvasview-1
+    page: pkcanvasview
+    kind: contradicted
+    severity: low
+    where: "wiki/pkcanvasview.md:21, When to use, first bullet"
+    page_says: "\"add a PKCanvasView and attach a tool picker as its observer\""
+    book_says: "The sample calls `toolPicker.addObserver(canvas)`, so the canvas is the observer of the tool picker, not the other way round; the code on the same page is right. [@tech-pencilkit p.1244]"
+    fix: "Write 'add the canvas as an observer of the tool picker (toolPicker.addObserver(canvas))'."
+  - id: apple-pencil-interactions-1
+    page: apple-pencil-interactions
+    kind: gap-claim
+    severity: low
+    where: "wiki/apple-pencil-interactions.md:97, Gotchas, second Not in the book bullet"
+    page_says: "\"neither is how to read or set `drawingPolicy`\""
+    book_says: "p.1252 says you change the policy by assigning to the drawingPolicy property and names the three policies (Any, Pencil, Default); what is missing is the enum type and case names, and no code. I also searched raw/chapters for drawingPolicy, anyInput and pencilOnly and found no other chapter that prints them. [@tech-pencilkit p.1252]"
+    fix: "Say the book names the property and assignment but prints no code or enum case names for the policies."
+  - id: apple-pencil-interactions-2
+    page: apple-pencil-interactions
+    kind: other
+    severity: low
+    where: "wiki/apple-pencil-interactions.md:93, Gotchas, fourth bullet"
+    page_says: "\"PDF coordinates, whose origin is the bottom left, not the top as in a view.\""
+    book_says: "The sample comment says bottom left, \"not top right like view\"; the page rewords 'top right' to 'the top' without saying the book's wording looks off. [@tech-pencilkit pp.1254-1255]"
+    fix: "Quote the printed 'top right' and list it under Suspected book errors in the backlog, or keep the book's wording."
+  - id: apple-pencil-interactions-3
+    page: apple-pencil-interactions
+    kind: unsupported
+    severity: low
+    where: "wiki/apple-pencil-interactions.md:95, Gotchas, sixth bullet"
+    page_says: "\"PencilKit now does this internally, so the code is no longer needed.\""
+    book_says: "For iOS 16 and later the toggle is no longer necessary because PencilKit has optimizations that account for it, so you need not worry about performance hits from blur or effect views; the book does not say PencilKit toggles the bar itself. [@tech-pencilkit p.1253]"
+    fix: "Say 'PencilKit's own optimizations cover the latency cost, so the toggle is no longer necessary'."
+notes: "No high findings; every finding is low. Dropped the Phase 6.1 pointers on pencilkit (obscured-frame code, drawingPolicy, UIIndirectScribbleInteraction) and live-photos (delegate, SwiftUI wrapper): all targets state the rule. Code snippets match the book except where noted; all NIB gaps were searched in raw/chapters and hold (pairedVideo, applePark, searchSpan, location permission, UIKit emphasis, hover, overrideUserInterfaceStyle, UIIndirectScribbleInteraction occur only in these chapters or not at all). maps is clean. The derived-from-sample imperatives (phlivephotoview-2, mklocalsearch-2) are close to the 'derived facts' allowance, so 6.3 may reasonably accept them."

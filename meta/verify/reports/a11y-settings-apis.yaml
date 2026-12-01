@@ -1,0 +1,113 @@
+cluster: a11y-settings-apis
+pages_checked:
+  - uiaccessibility-notifications
+  - voiceover-announcements
+  - assistive-technology-status
+  - accessibilitysettings
+  - animated-images-preference
+  - assistive-access
+checked:
+  uiaccessibility-notifications: {claims: 62, snippets: 3}
+  voiceover-announcements: {claims: 34, snippets: 3}
+  assistive-technology-status: {claims: 44, snippets: 3}
+  accessibilitysettings: {claims: 48, snippets: 4}
+  animated-images-preference: {claims: 32, snippets: 3}
+  assistive-access: {claims: 30, snippets: 2}
+verdicts:
+  uiaccessibility-notifications: minor
+  voiceover-announcements: minor
+  assistive-technology-status: minor
+  accessibilitysettings: minor
+  animated-images-preference: minor
+  assistive-access: minor
+findings:
+  - id: uiaccessibility-notifications-1
+    page: uiaccessibility-notifications
+    kind: strength
+    severity: low
+    where: "wiki/uiaccessibility-notifications.md:102, Gotchas, Speak Screen and Speak Selection bullet"
+    page_says: "Unlike VoiceOver, they (Speak Screen and Speak Selection) usually need no interface changes."
+    book_says: "The sample comments say that, unlike VoiceOver, you typically do not need to hide or show any interface elements with Speak Screen or Speak Selection. That is narrower than 'no interface changes'. [@a11y-notifications pp.265-266]"
+    fix: "Say they usually need no elements hidden or shown, as the sample comments do."
+
+  - id: uiaccessibility-notifications-2
+    page: uiaccessibility-notifications
+    kind: summary
+    severity: low
+    where: "wiki/uiaccessibility-notifications.md:4, frontmatter summary"
+    page_says: "The notifications ... grouped by purpose, each with its status property and whether you post or observe it."
+    book_says: "Only the observed notifications pair with a status property (for example isSwitchControlRunning); the posted ones (screenChanged, layoutChanged, pageScrolled, announcement, pause/resume) take an argument and have none. The table also gives none for them. [@a11y-notifications pp.251-253]"
+    fix: "Say 'each observed notification with its status property' or drop the 'each'."
+
+  - id: voiceover-announcements-1
+    page: voiceover-announcements
+    kind: summary
+    severity: low
+    where: "wiki/voiceover-announcements.md:4, frontmatter summary"
+    page_says: "Post an announcement for a change the user cannot see."
+    book_says: "The book posts an announcement for things that update interface elements or affect the user experience, such as a modal loading indicator; it never says the change is one the user cannot see, and the body does not say so either. [@a11y-notifications p.256]"
+    fix: "Say 'for a change that updates the interface or the experience', as the body does."
+
+  - id: voiceover-announcements-2
+    page: voiceover-announcements
+    kind: unsupported
+    severity: low
+    where: "wiki/voiceover-announcements.md:24, Rules, fourth bullet"
+    page_says: "After a zoom action changes the zoom level, announce the new level."
+    book_says: "Searched a11y-swiftui pp.339-340: the prose says only that it is best practice to post an AccessibilityNotification of the zoom quantity. 'New' is the page's reading, and the printed sample builds zoomQuantity before it changes zoomValue, as the page's own third Pitfall says."
+    fix: "Say 'announce the zoom quantity' and leave 'new' to the Pitfall, or mark it as the page's reading."
+
+  - id: assistive-technology-status-1
+    page: assistive-technology-status
+    kind: unsupported
+    severity: low
+    where: "wiki/assistive-technology-status.md:4 (summary) and :26 (Rules, 6th bullet)"
+    page_says: "Pause Switch Control around interactions it would disrupt; 'If an animation or interaction plays where Switch Control scanning makes no sense → post pause before it and resume after it'."
+    book_says: "Searched pp.261-263: the pause sample is an animation within the interface where Switch Control scanning might not make sense. The book names no other interaction. [@a11y-notifications pp.261-262]"
+    fix: "Write 'animation' (or 'an animation or similar change') in the summary and the rule; drop 'interaction' or mark it as the page's extension."
+
+  - id: accessibilitysettings-1
+    page: accessibilitysettings
+    kind: citation
+    severity: low
+    where: "wiki/accessibilitysettings.md:4 (summary), :17 and :34 (Symbols table, first row, Kind 'struct')"
+    page_says: "AccessibilitySettings is a struct."
+    book_says: "pp.344-353 call it an API; only the first takeaway on p.355 says 'The AccessibilitySettings struct', and p.355 lies outside the page's sources. [@a11y-settings p.355]"
+    fix: "Add a11y-settings p.355 to the sources and cite it for 'struct', or say 'API' where the cited pages do."
+
+  - id: accessibilitysettings-2
+    page: accessibilitysettings
+    kind: strength
+    severity: low
+    where: "wiki/accessibilitysettings.md:22, When to use, second bullet"
+    page_says: "If the app speaks with the user's custom voice or uses the audio calling APIs → offer a button that opens the matching Settings screen with openSettings(for:)."
+    book_says: "The author says the deep link is useful in apps that use synthesized speech with a custom voice or the audio calling APIs; the Button is how his sample builds its list of links, not a recommendation. [@a11y-settings p.348]"
+    fix: "Write 'the deep link is useful for such apps' and present the button as the book's sample."
+
+  - id: accessibilitysettings-3
+    page: accessibilitysettings
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibilitysettings.md:74-90, Example, SwiftUI, second snippet"
+    page_says: "The ForEach of Buttons stands alone under an 'Adapted from [@a11y-settings pp.349-350]' line, with no marker before it."
+    book_says: "The sample wraps the ForEach in Form { Section(\"Quick Links\") { ... } }; those lines are dropped with no // … marker. They are not the enclosing declaration. [@a11y-settings p.349]"
+    fix: "Add a '// …' marker before the ForEach, or keep the Form and Section lines."
+
+  - id: animated-images-preference-1
+    page: animated-images-preference
+    kind: summary
+    severity: low
+    where: "wiki/animated-images-preference.md:4, frontmatter summary"
+    page_says: "Play GIFs and other animated images only when animatedImagesEnabled is true."
+    book_says: "The sample handles one GIF, and the page's own Pitfalls say the pages do not tell what other content the setting should govern. The book names only animated image playback and the .gif sample. [@a11y-settings pp.345-347]"
+    fix: "Say 'Play GIFs (animated images)' or 'animated images such as GIFs', without implying a rule for other content."
+
+  - id: assistive-access-1
+    page: assistive-access
+    kind: strength
+    severity: low
+    where: "wiki/assistive-access.md:23, Rules, third bullet"
+    page_says: "Don't treat the mode as a reason to rebuild your app as something else; it does not ask for that."
+    book_says: "The author says it is not necessarily meant for you to reintroduce your app in an entirely different way. Later he says we can offer streamlined interfaces or simplified modes and that we should try to follow suit. [@a11y-settings p.352; @a11y-settings pp.352-353]"
+    fix: "Soften to 'the mode does not necessarily ask you to rebuild your app' and keep the next-rule link to the optional streamlined interface."
+notes: "No finding is above low. Every cited page, table row, API name and snippet was traced to the excerpts; the pointers (accessibility-preferences, screen-change-notifications, zoom-support, accessibility-speech-attributes, switch-control, accessibility-environment-values) state what the pages say they do. All Not-in-the-book bullets hold across the whole book (AXPublisher body, SwiftUI AssistiveTouch/Guided Access values, Assistive Access setup steps, change-notification names). The book's own typos are handled as the notes list them. One reading to weigh in 6.3, not reported: assistive-technology-status.md:24 turns the p.255 comment 'Perhaps make a bottom custom modal and default UIKit presentation' into 'a default UIKit presentation instead', dropping the custom-modal half; the page hedges it with 'in comments only'."

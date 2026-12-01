@@ -1,0 +1,164 @@
+cluster: ux-continuity
+pages_checked: [state-restoration, state-restoration-uikit, state-restoration-swiftui, nsuseractivity, handoff, scene-entry-points, route-user-activities]
+checked:
+  state-restoration: {claims: 38, snippets: 1}
+  state-restoration-uikit: {claims: 30, snippets: 3}
+  state-restoration-swiftui: {claims: 30, snippets: 4}
+  nsuseractivity: {claims: 46, snippets: 2}
+  handoff: {claims: 46, snippets: 2}
+  scene-entry-points: {claims: 52, snippets: 2}
+  route-user-activities: {claims: 54, snippets: 0}
+verdicts:
+  state-restoration: minor
+  state-restoration-uikit: minor
+  state-restoration-swiftui: minor
+  nsuseractivity: minor
+  handoff: minor
+  scene-entry-points: minor
+  route-user-activities: minor
+findings:
+  - id: state-restoration-1
+    page: state-restoration
+    kind: strength
+    severity: low
+    where: "wiki/state-restoration.md:21, Rules, first bullet"
+    page_says: "Restore the task, not every detail: bring back the last selected item or the last screen, not a scroll offset."
+    book_says: "The author says you do not have to go so deep that you restore something like the scroll offset; the goal is that people can continue the task they were in. [@ux-state-restoration p.737]"
+    fix: "Soften to 'you do not have to restore details such as a scroll offset'."
+  - id: state-restoration-2
+    page: state-restoration
+    kind: strength
+    severity: low
+    where: "wiki/state-restoration.md:67, How to test, second bullet; also wiki/state-restoration-uikit.md:94, Gotchas, second bullet"
+    page_says: "Go to the Home Screen, then stop the debugger and run again; the scene delegate code, or the SwiftUI modifier, should fire."
+    book_says: "The book says to return to the Home Screen and then, if you are on the simulator, stop debugging and re-run. It gives no device instruction beyond the crash-clearing note. [@ux-state-restoration p.749]"
+    fix: "Add the condition: stop and re-run when testing in the simulator; the book gives no device steps."
+  - id: state-restoration-uikit-1
+    page: state-restoration-uikit
+    kind: strength
+    severity: low
+    where: "wiki/state-restoration-uikit.md:22, When to use, second bullet"
+    page_says: "If each scene type has its own window → correlate one activity type to each."
+    book_says: "The end-to-end recap says you 'usually' correlate an activity to scenes that get their own window. [@ux-state-restoration p.742]"
+    fix: "Write 'usually correlate one activity type to each'."
+  - id: state-restoration-swiftui-1
+    page: state-restoration-swiftui
+    kind: strength
+    severity: low
+    where: "wiki/state-restoration-swiftui.md:22, When to use, second bullet"
+    page_says: "If the value is a selected tab, a picker value or something similar → use @SceneStorage instead of an activity."
+    book_says: "p.745 only says @SceneStorage is a SwiftUI-centric per-scene way and much easier than user activities; p.750 lists tabs and picker values as what to keep in it. The book does not say to choose it instead of an activity. [@ux-state-restoration p.745; @ux-state-restoration p.750]"
+    fix: "Say @SceneStorage suits tabs and picker values and is easier than activities, without 'instead of'."
+  - id: state-restoration-swiftui-2
+    page: state-restoration-swiftui
+    kind: code-differs
+    severity: low
+    where: "wiki/state-restoration-swiftui.md:45-50, Example, first snippet"
+    page_says: "The snippet uses `book` and starts at `Text(...)`, with no marker for what was cut."
+    book_says: "The sample declares `@State private var book: BookChapter = .StateRestoration` above the body; the snippet drops that property with no `// …` marker or sentence. [@ux-state-restoration p.744]"
+    fix: "Add a `// …` marker or one sentence saying `book` is a `@State` property of type `BookChapter`."
+  - id: state-restoration-swiftui-3
+    page: state-restoration-swiftui
+    kind: citation
+    severity: low
+    where: "wiki/state-restoration-swiftui.md:101, Gotchas, fifth bullet"
+    page_says: "The chapter first says no model belongs in `userInfo` (the app crashes), then makes the typed payload an exception. Cited pp.744 and 750."
+    book_says: "The crash statement is on p.748, outside this page's sources. p.750 only says the author mentioned earlier that models should not go in activities; p.744 shows the `book` property. [@ux-state-restoration p.748; @ux-state-restoration p.750]"
+    fix: "Drop '(the app crashes)' or widen the sources to p.748 and cite it; the full contradiction is already on state-restoration."
+  - id: nsuseractivity-1
+    page: nsuseractivity
+    kind: unsupported
+    severity: low
+    where: "wiki/nsuseractivity.md:88, Gotchas, first bullet; also wiki/state-restoration.md:27, Rules, seventh bullet"
+    page_says: "Put only property-list values in `userInfo`: numbers, strings, Booleans, arrays, data, dictionaries, sets or a URL."
+    book_says: "The user activity dictionary 'should only contain primitive types such as' that list; the book does not call them property-list values (it uses 'plist' only for @SceneStorage). [@ux-state-restoration p.748]"
+    fix: "Say 'primitive types such as ...' as the book does, and drop the property-list label."
+  - id: nsuseractivity-2
+    page: nsuseractivity
+    kind: unsupported
+    severity: low
+    where: "wiki/nsuseractivity.md:45, Symbols, row for isEligibleForSearch, isEligibleForPrediction, persistentIdentifier, keywords, attributeSet"
+    page_says: "These properties are 'Spotlight and Siri Suggestions metadata'."
+    book_says: "The sample only sets the properties; no prose says what `isEligibleForPrediction`, `persistentIdentifier` or `keywords` do. p.1331 says only that the activity feeds Siri Suggestions when combined with Core Spotlight. [@tech-spotlight pp.1329-1331]"
+    fix: "Write 'set in the Spotlight sample; the book does not explain each property'."
+  - id: handoff-1
+    page: handoff
+    kind: strength
+    severity: low
+    where: "wiki/handoff.md:30, Rules, tenth bullet"
+    page_says: "Put a version number in the payload, so an activity that reaches an older or newer build can be handled without crashes."
+    book_says: "The Tip says 'consider versioning your payloads' and that this protects against crashes or odd behaviors. [@ux-handoff pp.922-923]"
+    fix: "Write 'Consider a version number in the payload'."
+  - id: handoff-2
+    page: handoff
+    kind: strength
+    severity: low
+    where: "wiki/handoff.md:27, Rules, seventh bullet (also the summary and :23)"
+    page_says: "Route through one function ... Call it from Handoff, from state restoration and when a scene connects."
+    book_says: "The author says 'you might be able to reuse some logic from state restoration' and describes what the sample project does; it is not stated as a rule. [@ux-handoff p.920]"
+    fix: "Present it as what the sample does, or as 'you might be able to reuse', not as a rule."
+  - id: handoff-3
+    page: handoff
+    kind: gap-claim
+    severity: low
+    where: "wiki/handoff.md:115, Pitfalls, last Not in the book bullet"
+    page_says: "p.914 says Handoff can also reach the app's website, 'but the chapter shows no setup for it'; see Universal Links for links between site and app."
+    book_says: "Searched raw/chapters/ for handoff: the website chapter says the site association file 'can also aid in Handoff support from your iOS app to your website' and that Handoff uses associated domains. [@ux-website p.1005; @ux-website p.1006]"
+    fix: "Say the book names the association file and associated domains as the setup for Handoff to the website (ux-website pp.1005-1006), and link universal-links.md for that."
+  - id: scene-entry-points-1
+    page: scene-entry-points
+    kind: citation
+    severity: medium
+    where: "wiki/scene-entry-points.md:90, Gotchas, first bullet"
+    page_says: "A new scene type brings its activity in `connectionOptions.userActivities`, a restored scene in `session.stateRestorationActivity`. Cited pp.741-742."
+    book_says: "pp.741-742 show only the `session.stateRestorationActivity` read. The `connectionOptions.userActivities` statement is on pp.747-748, outside this page's ux-state-restoration range (pp.741-745). [@ux-state-restoration pp.747-748]"
+    fix: "Cite pp.747-748 and widen the page's sources and the manifest entry to include them."
+  - id: scene-entry-points-2
+    page: scene-entry-points
+    kind: api-name
+    severity: medium
+    where: "wiki/scene-entry-points.md:36, Symbols, row Custom URL scheme, SwiftUI column"
+    page_says: "SwiftUI receives a custom URL scheme through `onOpenURL` (cited tech-url-schemes pp.1412-1414 and tech-airdrop p.1050)."
+    book_says: "pp.1412-1414 show no SwiftUI route. `onOpenURL` is printed only in the AirDrop sample [@tech-airdrop p.1050]; the url-schemes chapter says the author calls his handler 'from the `openURL` modifier' [@tech-url-schemes p.1416]. route-user-activities.md uses the printed `openURL modifier`, so the two pages differ."
+    fix: "Cite p.1416, name the modifier as printed (`openURL`) and add it to Suspected book errors, or mark the cell 'not shown' for custom schemes and keep `onOpenURL` on the AirDrop row only."
+  - id: scene-entry-points-3
+    page: scene-entry-points
+    kind: code-differs
+    severity: low
+    where: "wiki/scene-entry-points.md:70-83, Example, second snippet"
+    page_says: "The snippet assigns `executedQuickAction = shortcutItem` with no declaration shown and no marker."
+    book_says: "The class declares `private var executedQuickAction: UIApplicationShortcutItem? = nil` above `willConnectTo`; the snippet drops the property without a `// …` marker or a sentence. [@tech-quick-actions p.1348]"
+    fix: "Add a `// …` marker or a sentence naming the dropped `executedQuickAction` property."
+  - id: scene-entry-points-4
+    page: scene-entry-points
+    kind: unsupported
+    severity: low
+    where: "wiki/scene-entry-points.md:93, Gotchas, fourth bullet"
+    page_says: "An AirDrop URL needs `startAccessingSecurityScopedResource()` to return `true` before you read it."
+    book_says: "The AirDrop pages print the call as a `guard` in two samples but give no prose rule. The rule is stated for file URLs in activities. [@tech-airdrop pp.1050-1052; @ux-handoff p.923]"
+    fix: "Write that the book's AirDrop samples guard on the call, and cite Handoff p.923 for the rule (add it to the sources)."
+  - id: scene-entry-points-5
+    page: scene-entry-points
+    kind: gap-claim
+    severity: low
+    where: "wiki/scene-entry-points.md:101, Gotchas, last Not in the book bullet"
+    page_says: "Not in the book: where a URL or a Handoff that launches the app arrives."
+    book_says: "Searched raw/chapters/ for URLContexts and connectionOptions: the scenes chapter says the connection options may carry user activities and values in the `URLContexts` array ('maybe', 'we could'). That is a hint, not a full answer. [@tech-scenes p.1213]"
+    fix: "Say the book only hints (tech-scenes p.1213) that connection options can hold activities and URL contexts, and print no sample."
+  - id: route-user-activities-1
+    page: route-user-activities
+    kind: gap-claim
+    severity: low
+    where: "wiki/route-user-activities.md:34, Steps, step 6, Not in the book part"
+    page_says: "Not in the book: whether a URL or a Handoff that launches the app reaches the callbacks of steps 8 and 9 or the connection options."
+    book_says: "The scenes chapter says the connection options may hold user activities and a `URLContexts` array, without a sample. [@tech-scenes p.1213]"
+    fix: "Reword to say the book only hints at it (tech-scenes p.1213) and shows no code; link the page that cites that range."
+  - id: route-user-activities-2
+    page: route-user-activities
+    kind: strength
+    severity: low
+    where: "wiki/route-user-activities.md:46, Done when, last bullet"
+    page_says: "No activity carries more than identifiers and a version number."
+    book_says: "The Tips say to send 'just enough' to route people and to consider a version number; the sample activity also carries an interface choice. [@ux-handoff pp.922-923]"
+    fix: "Write 'No activity carries whole models, only just enough to route'; keep the version number optional."
+notes: "No high findings. Pointers all check out (the linked pages state the rule or carry the Not in the book bullet; anchors #gotchas and #how-to-test exist). Left alone as faithful to the book: the App Clips row of scene-entry-points puts scene(_:willContinueUserActivityWithType:) next to the Handoff row that calls it only a notification (the book prints both, tech-app-clips p.1025 and ux-handoff p.919), and handoff.md:113 hedges the root-controller clash properly. url-scheme-handling (outside this cluster) also says onOpenURL in its summary while p.1416 prints openURL. Spotlight query continuation (tech-spotlight pp.1336-1337) is an entry point the scene-entry-points table lacks, but it lies outside the page's sources."

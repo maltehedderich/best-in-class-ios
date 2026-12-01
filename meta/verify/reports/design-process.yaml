@@ -1,0 +1,176 @@
+cluster: design-process
+pages_checked: [design, learning-design, app-mission-statement, target-audience, version-one-scope, flow-sketching, high-or-low-fidelity, keep-or-cut, start-an-app-design]
+checked:
+  design: {claims: 16, snippets: 0}
+  learning-design: {claims: 30, snippets: 0}
+  app-mission-statement: {claims: 34, snippets: 0}
+  target-audience: {claims: 32, snippets: 0}
+  version-one-scope: {claims: 30, snippets: 0}
+  flow-sketching: {claims: 40, snippets: 0}
+  high-or-low-fidelity: {claims: 38, snippets: 0}
+  keep-or-cut: {claims: 32, snippets: 0}
+  start-an-app-design: {claims: 36, snippets: 0}
+verdicts:
+  design: minor
+  learning-design: minor
+  app-mission-statement: minor
+  target-audience: minor
+  version-one-scope: minor
+  flow-sketching: minor
+  high-or-low-fidelity: minor
+  keep-or-cut: clean
+  start-an-app-design: minor
+findings:
+  - id: design-1
+    page: design
+    kind: strength
+    severity: low
+    where: "wiki/design.md:17, intro paragraph, last sentence"
+    page_says: "The yardstick throughout [Book Two] is an app that feels at home on iOS."
+    book_says: "'Feeling at home' is introduced in the second-to-last chapter as the idea the author uses to tie the earlier material together and as the chapter to reread for a good state of mind; nothing says it is the yardstick of the whole book. [@design-home pp.585-586]"
+    fix: "Say the book closes with 'feeling at home' as a summing-up idea, or drop 'throughout'."
+  - id: design-2
+    page: design
+    kind: strength
+    severity: low
+    where: "wiki/design.md:110, Principles, first bullet"
+    page_says: "Treat design and user experience as separate, closely related topics, and give the app both."
+    book_says: "This is the book's working definition ('for our purposes'), after it lists three views of the relationship (equal, different, complementary) and says all of them are fine. It is not given as a rule for the reader's app. [@design-learning p.396]"
+    fix: "Write it as how the book defines the two ('for its purposes the book treats...') and keep 'everyone has a different view, and that's okay'."
+  - id: learning-design-1
+    page: learning-design
+    kind: strength
+    severity: low
+    where: "wiki/learning-design.md:22-24 (Rules, bullets 2-4) and the frontmatter summary at line 4"
+    page_says: "Rules: 'Read Apple's Human Interface Guidelines.' 'Keep a journal about the apps you like...' 'Keep your favorite apps on the Home Screen...'. Summary: 'Read the HIG, write down why apps you like feel the way they do...'"
+    book_says: "These are what the author did after Spend Stack failed ('I read...', 'I started writing down...', 'I kept my favorite apps on my home screen'). The book never tells the reader to do them. [@design-learning pp.392-393]"
+    fix: "Word them as the author's habits ('the author did X') or add that the book offers them as his example, not as steps for the reader."
+  - id: learning-design-2
+    page: learning-design
+    kind: pointer
+    severity: low
+    where: "wiki/learning-design.md:36, How it works, last paragraph"
+    page_says: "Other pages pass on what the Human Interface Guidelines say: ... and where Done goes on Navigation bars."
+    book_says: "wiki/navigation-bars.md:29 says the opposite: the author follows Apple's apps for the position of Done because he is not sure the HIG give any firm advice. That page does not pass on an HIG rule. [@design-bars pp.473-474]"
+    fix: "Drop 'where Done goes' from the list, or say that navigation-bars notes the HIG are unclear on it."
+  - id: app-mission-statement-1
+    page: app-mission-statement
+    kind: strength
+    severity: low
+    where: "wiki/app-mission-statement.md:59, Examples, Spend Stack bullet"
+    page_says: "Spend Stack never defined its 'what'... It was all three, and its users ended up deciding what it was."
+    book_says: "The users 'greatly influenced' what the app was and should be; the book does not say they decided it. [@design-your-app p.403]"
+    fix: "Say the users strongly shaped what the app became."
+  - id: app-mission-statement-2
+    page: app-mission-statement
+    kind: omitted-rule
+    severity: low
+    where: "wiki/app-mission-statement.md:17 ('Write one when an app starts') and Rules, bullet 1"
+    page_says: "Write the statement when an app starts, before any design work."
+    book_says: "The book puts the trigger at the point an app 'starts to get serious', side project or day job alike, and says that learning a new API or hacking on an app 'just because' is fine without it. [@design-your-app p.402]"
+    fix: "Add the exception for learning projects and hacking around, and the trigger 'once the app gets serious'."
+  - id: target-audience-1
+    page: target-audience
+    kind: strength
+    severity: low
+    where: "wiki/target-audience.md:30 (Rules, iPad bullet), :43 (How it works, last sentence of the first paragraph), :54 (Pitfalls, first bullet)"
+    page_says: "'Plan to ship on iPad, in version one or shortly after.' 'What looked like a general audience for MiniStocks was really an audience of finance beginners.' 'An I can do it better app is the hardest kind to make succeed.'"
+    book_says: "iPad: the author's answer 'should nearly always be yes' and 'I think you should' [@design-your-app p.414]. Audience: 'what we really had was an audience who might be beginners' [@design-your-app p.409]. Saturated market: success is 'probably the hardest to pull off' [@design-your-app p.413]. Each hedge is dropped on the page."
+    fix: "Restore 'nearly always' (iPad), 'might be' (finance beginners) and 'probably' (hardest)."
+  - id: target-audience-2
+    page: target-audience
+    kind: pointer
+    severity: low
+    where: "wiki/target-audience.md:30, Rules, iPad bullet, second sentence"
+    page_says: "How to do it lean is on [Designing for iPad]."
+    book_says: "p.414 only promises that the Device Considerations chapter will show a lean way to do iPad. wiki/ipad-design.md says only that p.414 promises one (line 63) and prints no lean route, and design-devices contains no passage on a lean route (rg 'lean' finds none). [@design-your-app p.414]"
+    fix: "Say that the book defers the lean route to its Device Considerations chapter and link ipad-design for the iPad design rules, without claiming it states the lean way."
+  - id: version-one-scope-1
+    page: version-one-scope
+    kind: strength
+    severity: low
+    where: "wiki/version-one-scope.md:26, Rules, planning-document bullet"
+    page_says: "Keep a short planning document: a one-liner, a timeline checklist from mission statement to shipping, and the MVP feature list."
+    book_says: "The author says he usually makes such a document to keep himself to task and out of 'development hell', and shows his MiniStocks one. It is his habit, not a rule. [@design-your-app p.412]"
+    fix: "Write it as the author's habit ('the author keeps...') or as an option."
+  - id: flow-sketching-1
+    page: flow-sketching
+    kind: unsupported
+    severity: low
+    where: "wiki/flow-sketching.md:23, Rules, navigation bullet; table row 1 at :44 ('each as a short flow')"
+    page_says: "Sketch each navigation pattern 'as a short sequence of screens' before you choose."
+    book_says: "The text says the author cannot tell which pattern works until he thinks through them 'by sketching them out'. The idea of a short sequence of screens, and of doing it for each pattern, comes only from the p.419 figure, which shows one exploration, of the tab bar. A rule may not add a detail only a figure holds. [@design-scattering pp.418-419]"
+    fix: "State the rule as 'sketch the candidates to see where each leads' and move the three-screen sequence to the Example."
+  - id: flow-sketching-2
+    page: flow-sketching
+    kind: unsupported
+    severity: low
+    where: "wiki/flow-sketching.md:25 (Rules, 'Sketch competing options side by side') and :31 (Rules, 'Write as many notes on a sketch as you draw components')"
+    page_says: "Both are stated as rules for the reader."
+    book_says: "Only the figure captions say them: 'sketching them out side by side' (p.421) and 'I tend to write just as many notes in my sketches as I do actual components' (p.423, the author's own habit). The body text asks only for quickly jotting down the options to see how they feel (p.420) and for scribbled lines instead of copy (p.423). Notes on Dynamic Type and graph accessibility appear only in the p.425 figure. [@design-scattering pp.420-425]"
+    fix: "Demote both to examples or how-it-works lines, or mark them as the author's habit shown in the figures."
+  - id: flow-sketching-3
+    page: flow-sketching
+    kind: strength
+    severity: low
+    where: "wiki/flow-sketching.md:26 (Rules, 'Stay shallow') and :30 (Rules, 'Do not write copy or line up components yet')"
+    page_says: "'write none of its copy and design none of its screens'; 'Do not ... line up components yet.'"
+    book_says: "The author says he would not write out 'all of the copy or designs' for a subscription flow here [@design-scattering p.420], and that he does not try to line up wireframe components perfectly [@design-scattering p.423]. Both qualifiers are dropped."
+    fix: "Use 'not all of', and 'do not try to line up perfectly'."
+  - id: flow-sketching-4
+    page: flow-sketching
+    kind: strength
+    severity: low
+    where: "wiki/flow-sketching.md:27, Rules, 'Pick the options that bring the mission statement's main value to people fastest'"
+    page_says: "A general rule for choosing among the sketched flows."
+    book_says: "The author gives this as his aim for MiniStocks ('Since I want to promote the main value proposition as quickly as possible, I can make a couple more choices'), and the next bullet on the page already labels the splash and monetization choices as MiniStocks choices. Only the sign-up advice is generalized ('Generally, I advise'). [@design-scattering pp.421-422]"
+    fix: "Write it as the MiniStocks choice, as the following bullets do."
+  - id: flow-sketching-5
+    page: flow-sketching
+    kind: citation
+    severity: low
+    where: "wiki/flow-sketching.md:36, Rules, last bullet ('Add no screens or features beyond version one')"
+    page_says: "Cites [@design-scattering p.426]."
+    book_says: "p.426 only names the temptation to go further and its two causes. The instruction 'Stick to what you've already identified as your version one, and remind yourself that anything else comes after' opens p.427, outside this page's sources (pp.416-426). [@design-scattering p.427]"
+    fix: "Cite p.427 and widen the page's sources to pp.416-427, or cite only the temptation to p.426."
+  - id: high-or-low-fidelity-1
+    page: high-or-low-fidelity
+    kind: unsupported
+    severity: low
+    where: "wiki/high-or-low-fidelity.md:28, Rules, loose design system bullet"
+    page_says: "Keep a loose design system 'somewhere outside the code'."
+    book_says: "The book says only to set up a loose design system 'somewhere' so you need not boot the simulator or open the app to look up a color. It does not say outside the code, and the page's own Not-in-the-book bullet (line 64) says the chapter 'only says to keep one somewhere'. [@design-fidelity p.436]"
+    fix: "Drop 'outside the code'."
+  - id: high-or-low-fidelity-2
+    page: high-or-low-fidelity
+    kind: strength
+    severity: low
+    where: "wiki/high-or-low-fidelity.md:30, Rules, 'Mixing is fine'"
+    page_says: "Mixing is fine: a half-finished design file can serve as a guideline while you find the final look during development."
+    book_says: "The author mixes both and found it great for Spend Stack, then adds that this works for some people and is a disaster for others. The book does not call mixing fine in general; the page's own Pitfalls (line 63) repeats the 'disaster' side. [@design-fidelity p.437]"
+    fix: "Say the author mixes the methods and that it suits some people and not others."
+  - id: start-an-app-design-1
+    page: start-an-app-design
+    kind: unsupported
+    severity: low
+    where: "wiki/start-an-app-design.md:33, step 6, last two sentences"
+    page_says: "Let the sketches revise the plan where the audience asks for it: MiniStocks drops 'the user picks three stocks' for preselected stocks once it targets novices."
+    book_says: "The book treats pick-in-onboarding versus show-right-away as an open question while sketching (p.425), and the author says that for a novice audience he will opt to preselect high-impact stocks (p.426). It never says the sketches revise the plan or that the earlier plan is dropped. [@design-scattering pp.425-426]"
+    fix: "Say that the author settles the open question by the audience, and drop 'revise the plan' and 'drops'."
+  - id: start-an-app-design-2
+    page: start-an-app-design
+    kind: unsupported
+    severity: low
+    where: "wiki/start-an-app-design.md:34, step 7, 'somewhere outside the code' (also 'a mix is fine' in the same step)"
+    page_says: "If you design in code → keep a loose design system somewhere outside the code. ... a mix is fine."
+    book_says: "The book says 'somewhere', not outside the code [@design-fidelity p.436]. On mixing, the author does it, and says it works for some people and is a disaster for others [@design-fidelity p.437]."
+    fix: "Drop 'outside the code' and reword 'a mix is fine' as one author-reported option."
+  - id: start-an-app-design-3
+    page: start-an-app-design
+    kind: strength
+    severity: low
+    where: "wiki/start-an-app-design.md:31 (step 4, planning document clause) and :40 (Done when, planning document item)"
+    page_says: "Step 4 tells the reader to write the one-liner, timeline and feature list into a short planning document, and Done when requires one."
+    book_says: "The planning document is the author's own device to keep to task ('I usually make a document like this'). The book does not prescribe it. [@design-your-app p.412]"
+    fix: "Make it optional ('the author keeps one') and remove it from Done when, or flag it as the author's habit."
+notes: "No snippets in this cluster (codediff.md listed none), so no code-differs findings. No high or medium findings: every defect is a dropped hedge or an author habit stated as a rule. keep-or-cut is clean after a full claim-by-claim read. Gap bullets checked and true: HIG content (learning-design), user research (target-audience), North Star apps (target-audience), the iOS 15 accessibility API for graphs and the time-box length (flow-sketching): rg over raw/chapters finds no name or length elsewhere. Pointers to deferred-login, paywall-timing and onboarding hold. Book clash left unflagged because the pages follow it: p.410 and p.412 have the user pick the three stocks, p.426 has the author preselect them. flow-sketching:44 and start-an-app-design:33 also say each navigation pattern is sketched as a flow, which only the p.419 figure shows for the tab bar (see flow-sketching-1)."

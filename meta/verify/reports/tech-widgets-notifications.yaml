@@ -1,0 +1,226 @@
+cluster: tech-widgets-notifications
+pages_checked: [widgets, timelineprovider, interactive-widgets, smart-stack-relevance, add-a-widget, widget-checklist, notifications, unusernotificationcenter, local-notifications, notification-checklist]
+checked:
+  widgets: {claims: 32, snippets: 1}
+  timelineprovider: {claims: 38, snippets: 4}
+  interactive-widgets: {claims: 30, snippets: 2}
+  smart-stack-relevance: {claims: 26, snippets: 3}
+  add-a-widget: {claims: 32, snippets: 0}
+  widget-checklist: {claims: 30, snippets: 0}
+  notifications: {claims: 28, snippets: 1}
+  unusernotificationcenter: {claims: 38, snippets: 4}
+  local-notifications: {claims: 26, snippets: 1}
+  notification-checklist: {claims: 34, snippets: 0}
+verdicts:
+  widgets: minor
+  timelineprovider: minor
+  interactive-widgets: minor
+  smart-stack-relevance: clean
+  add-a-widget: minor
+  widget-checklist: minor
+  notifications: minor
+  unusernotificationcenter: minor
+  local-notifications: minor
+  notification-checklist: minor
+findings:
+  - id: widgets-1
+    page: widgets
+    kind: strength
+    severity: low
+    where: "wiki/widgets.md:24, 26, 29, Rules, 4th, 6th and 9th bullets"
+    page_says: "'Keep models in a framework or Swift package'; 'Before you lay out content, check for a signed-out user and for empty data'; 'Tell people the app has widgets and how to add them'."
+    book_says: "The book hedges each: models in a framework or package 'will help' [@tech-widgetkit p.1381]; signed-in and empty data are questions you will face in production, shown in one adapted sample [@tech-widgetkit p.1397]; a callout is something the author thinks is 'a good idea' [@tech-widgetkit p.1400]."
+    fix: "Soften to the book's strength (helps, a question to answer, a good idea) or mark them as the author's advice."
+  - id: widgets-2
+    page: widgets
+    kind: unsupported
+    severity: low
+    where: "wiki/widgets.md:38, How it works, last bullet"
+    page_says: "'That is why the book accepts it while it warns against skeleton screens in apps.'"
+    book_says: "The book says widget placeholders look like skeleton UI but are not the same, because their placement promises the final interface (near 1:1) and they mask sensitive data. It does not say that it accepts them for that reason. [@ux-loading-states p.731]"
+    fix: "Cut 'That is why the book accepts it' and say only that the book calls the two different and gives these two reasons."
+  - id: widgets-3
+    page: widgets
+    kind: omitted-rule
+    severity: low
+    where: "wiki/widgets.md, Rules (absent)"
+    page_says: "No mention of the nine questions the book relays from Apple's WidgetKit getting-started article."
+    book_says: "The book lists Apple's questions to ask before building: feature availability per platform, extra frameworks, required appearances and sizes, technology for content updates, animation, interactivity, configuration options, Smart Stack visibility and functional constraints. [@tech-widgetkit p.1387] rg over wiki/ finds the list on no page."
+    fix: "Add one Rules bullet that names the list (or a short list in How it works), cited to p.1387."
+  - id: timelineprovider-1
+    page: timelineprovider
+    kind: code-differs
+    severity: low
+    where: "wiki/timelineprovider.md:75-84, Example, second snippet (the for loop)"
+    page_says: "The loop uses `currentDate` and has no `Adapted from` label. It joins the three-line `ChapterEntry(...)` initializer onto one line."
+    book_says: "The sample declares `let currentDate = Date()` right before the loop; the page drops it with no `// …` marker, so `currentDate` is undeclared in the snippet. The first snippet's marker covers the whole loop, not this line. [@tech-widgetkit p.1390]"
+    fix: "Add `let currentDate = Date()` or a `// …` marker, and an `Adapted from [@tech-widgetkit p.1390]` line for the joined initializer."
+  - id: timelineprovider-2
+    page: timelineprovider
+    kind: gap-claim
+    severity: low
+    where: "wiki/timelineprovider.md:132, Gotchas, last bullet"
+    page_says: "'**Not in the book:** the bodies of `Book`, `BookChapter` and `ChapterEntry.randomData()` past its first lines'."
+    book_says: "The body of `randomData()` is printed in full across pp.1388-1389: two `randomElement()` lines and the `return (randomBook, randomChapter)`. What is missing is `Book` (`allCases`, `chapters()`) and `BookChapter`. [@tech-widgetkit pp.1388-1389]"
+    fix: "Drop `ChapterEntry.randomData()` from the gap; keep `Book`, `BookChapter` and what `chapters()` returns."
+  - id: timelineprovider-3
+    page: timelineprovider
+    kind: strength
+    severity: low
+    where: "wiki/timelineprovider.md:22, 125, When to use 2nd bullet and Gotchas 2nd bullet"
+    page_says: "'reload that widget by its kind, not all of them'; 'Calling `reloadAllTimelines()` wholesale is the quickest way to run out.'"
+    book_says: "The book says to 'consider' reloading just the widgets you need, that reloading all is 'not always wise' and 'can deplete reload budgets'. It never ranks it as the quickest way to run out. [@tech-widgetkit p.1399]"
+    fix: "Use 'consider' for the by-kind reload and say reloadAllTimelines() can deplete the budget; cut 'quickest way'."
+  - id: interactive-widgets-1
+    page: interactive-widgets
+    kind: strength
+    severity: low
+    where: "wiki/interactive-widgets.md:29, 93, Setup 2nd bullet and Gotchas 2nd bullet"
+    page_says: "'the book moves models and API code into their own framework for this'; 'Use the same `ExampleIntent` in the app target and in the widget; the book says so'."
+    book_says: "The Siri chapter says you should 'really consider' putting models and API code in their own framework; it recommends, the book's sample does not move them. [@tech-siri-shortcuts p.1303] The widget chapter only reports that the sample intent 'is used both in the app target and the widget'. [@tech-widgetkit p.1396]"
+    fix: "Write 'the book suggests considering a shared framework' and 'the sample uses the same intent in both targets'."
+  - id: interactive-widgets-2
+    page: interactive-widgets
+    kind: unsupported
+    severity: low
+    where: "wiki/interactive-widgets.md:23, When to use 3rd bullet"
+    page_says: "'If you are unsure a task fits → apply the book's three checks for a shortcut: self-contained, doable without opening the app, efficient.'"
+    book_says: "Apple's three criteria are given for benchmarking each potential App Shortcut, not for deciding what to put in a widget button. The widget text only says to offer useful, isolated tasks. [@tech-siri-shortcuts p.1305] [@tech-widgetkit p.1406]"
+    fix: "Say the book gives these criteria for App Shortcuts, and that they may help for widget tasks as the author's reading, or drop the bullet."
+  - id: interactive-widgets-3
+    page: interactive-widgets
+    kind: unsupported
+    severity: low
+    where: "wiki/interactive-widgets.md:94, Gotchas, 3rd bullet"
+    page_says: "'Running an intent costs no reload budget, and the book's timeline relies on that: `.never` plus a reload when the intent fires.'"
+    book_says: "The book gives a different reason for `.never`: the app reloads the timeline, or the reload happens when the button is tapped. It does not tie the policy to the budget exemption. The exemption itself is on p.1382. [@tech-widgetkit p.1396]"
+    fix: "Split into two statements: intents are exempt from the budget (p.1382); the sample uses `.never` because the app or the tap reloads it (p.1396)."
+  - id: add-a-widget-1
+    page: add-a-widget
+    kind: strength
+    severity: medium
+    where: "wiki/add-a-widget.md:36, Steps, step 7"
+    page_says: "'Keep the state the intent changes in the app group, and end the timeline with `.never` so it reloads when the intent fires.'"
+    book_says: "`.never` is the policy of the book's counter sample, chosen because the app or the button tap reloads it; the book does not say an interactive widget needs it. A widget with scheduled data and a button would lose its updates. [@tech-widgetkit p.1396] Step 4 and 'Before you start' make `.never` conditional on data that changes only on action."
+    fix: "Make `.never` conditional ('if the content only changes when the user acts') and call the app-group state the sample's choice."
+  - id: add-a-widget-2
+    page: add-a-widget
+    kind: strength
+    severity: low
+    where: "wiki/add-a-widget.md:30, 37, 39, steps 1, 8 and 10"
+    page_says: "Step 1 'keep models and data code in a framework or Swift package'; step 8 'Reload only the widget that changed'; step 10 'so add a callout, a tip or a guide screen'."
+    book_says: "The book says a framework or package 'will help' [@tech-widgetkit p.1381], tells you to 'consider' reloading just the one you need [@tech-widgetkit p.1399], and calls a callout 'a good idea' in the author's opinion [@tech-widgetkit p.1400]."
+    fix: "Keep the book's hedges ('consider', 'helps', 'the author suggests') in these three steps."
+  - id: add-a-widget-3
+    page: add-a-widget
+    kind: unsupported
+    severity: low
+    where: "wiki/add-a-widget.md:44, Done when, 1st bullet"
+    page_says: "'can be added the way a user would: press and hold the Home Screen, tap +, find the app, choose the widget.' [@tech-widgetkit p.1391; @tech-widgetkit p.1402]"
+    book_says: "Those steps appear only in the transcription of Buffer's in-app guide screenshot. The text of pp.1391 and 1402 does not state them; p.1391 only says the widget has a title and a description in the gallery. [@tech-widgetkit p.1402]"
+    fix: "Attribute the steps to Buffer's guide, as widgets.md does, or cut them from the Done-when item."
+  - id: widget-checklist-1
+    page: widget-checklist
+    kind: strength
+    severity: low
+    where: "wiki/widget-checklist.md:39, 45, 59, 65, Checks"
+    page_says: "Pass/fail items: reload by kind, not reloadAllTimelines(); models in a shared framework or package; intent state lives in the app group's shared defaults; the app tells people about widgets."
+    book_says: "The book writes 'consider' for reloading just one widget [@tech-widgetkit p.1399], 'will help' for a framework or package [@tech-widgetkit p.1381], 'a good idea' for a callout [@tech-widgetkit p.1400]; the shared-defaults counter is the book's worked example, not a rule for every interactive widget [@tech-widgetkit pp.1393-1394]."
+    fix: "Phrase these as advisory items ('consider') or say that the book recommends them, and call the app-group defaults the sample's choice."
+  - id: widget-checklist-2
+    page: widget-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/widget-checklist.md:54, Layout and states, last bullet"
+    page_says: "'**Run:** Tapping the widget opens the app.'"
+    book_says: "The book says widgets 'have always been able to launch your app and provide a link to it'. That is a capability, not a requirement that every widget opens the app on tap. [@tech-widgetkit p.1384]"
+    fix: "Reword to 'If the widget links to the app, tapping it opens the app', or drop the item."
+  - id: widget-checklist-3
+    page: widget-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/widget-checklist.md:66, Discovery and Smart Stacks, 2nd bullet"
+    page_says: "'**Run:** The widget can be added the way a user would: press and hold the Home Screen, tap +, find the app, choose the widget.'"
+    book_says: "The steps exist only in the transcription of Buffer's guide screenshot (Tap and hold the Home Screen, tap the + icon, scroll to Buffer and choose a widget); no text of the book states them as a check. [@tech-widgetkit p.1402]"
+    fix: "Name Buffer's guide as the source, or reword to 'the widget appears in the gallery' with a figure-based Example only."
+  - id: notifications-1
+    page: notifications
+    kind: strength
+    severity: low
+    where: "wiki/notifications.md:28, Rules, 8th bullet"
+    page_says: "'Use the critical level only for health and safety information. It is rare.'"
+    book_says: "The book says critical notifications are rare, 'absolutely critical', 'Think health and safety', and can also come from governmental and public agencies. It does not say 'only'. The page's own table (line 48) lists public agencies. [@tech-notifications p.1234]"
+    fix: "Write 'reserve critical for information that is absolutely critical, such as health and safety or alerts from public agencies'."
+  - id: unusernotificationcenter-1
+    page: unusernotificationcenter
+    kind: unsupported
+    severity: medium
+    where: "wiki/unusernotificationcenter.md:4, 24, 44, 128, summary, When to use, Symbols and Gotchas"
+    page_says: "willPresent 'decides what shows while the app is in the foreground'; 'Skip `willPresent` and no banner appears while the app is in the foreground.'"
+    book_says: "The book says the second function 'allows the banner notification to show at all' and that without it nothing would show. It never mentions the foreground in connection with willPresent, here or anywhere in the book (rg over raw/chapters finds one willPresent, on p.1228). The page narrows the book's claim with a scope the book does not state. [@tech-notifications pp.1228-1229]"
+    fix: "State the book's claim as printed (without it nothing shows) and, if the foreground scope stays, put it under 'Not in the book' or 'Since the book'."
+  - id: unusernotificationcenter-2
+    page: unusernotificationcenter
+    kind: citation
+    severity: low
+    where: "wiki/unusernotificationcenter.md:17, intro, first sentence"
+    page_says: "'`UNUserNotificationCenter.current()` is where an app asks for permission, schedules local notifications and, through its delegate, handles notifications that arrive [@tech-notifications pp.1225-1226]'."
+    book_says: "pp.1225-1226 cover the delegate and the permission request. Scheduling a local notification with the current center is on pp.1230-1231, outside the page's sources, and it is covered on local-notifications.md. [@tech-notifications p.1230]"
+    fix: "Drop 'schedules local notifications' from the sentence or link local-notifications instead of citing it."
+  - id: unusernotificationcenter-3
+    page: unusernotificationcenter
+    kind: api-name
+    severity: low
+    where: "wiki/unusernotificationcenter.md:39, Symbols, 2nd row"
+    page_says: "`requestAuthorization(options:completionHandler:)`"
+    book_says: "The book prints only `requestAuthorization(options: [.alert, .sound]) { (success, error) in ... }` with a trailing closure; the label `completionHandler:` is not printed for this method. [@tech-notifications p.1226]"
+    fix: "Write `requestAuthorization(options:)` with a completion closure, as printed."
+  - id: unusernotificationcenter-4
+    page: unusernotificationcenter
+    kind: strength
+    severity: low
+    where: "wiki/unusernotificationcenter.md:40, Symbols, 3rd row"
+    page_says: "'The alert itself, which you will want on each request'"
+    book_says: "The book says you will 'likely' want `Alert` each time you request permission. [@tech-notifications p.1227]"
+    fix: "Write 'which you will likely want on each request'."
+  - id: local-notifications-1
+    page: local-notifications
+    kind: api-name
+    severity: low
+    where: "wiki/local-notifications.md:41, Symbols, `add(_:withCompletionHandler:)` row"
+    page_says: "`add(_:withCompletionHandler:)`"
+    book_says: "The sample calls `notificationCenter.add(localRequest) { (error) in ... }` with a trailing closure; the label `withCompletionHandler:` is not printed. [@tech-notifications p.1231]"
+    fix: "Write `add(_:)` with a completion closure, as the sample calls it."
+  - id: local-notifications-2
+    page: local-notifications
+    kind: unsupported
+    severity: low
+    where: "wiki/local-notifications.md:36, Symbols, `UNNotificationTrigger` row"
+    page_says: "'class | The base of the three triggers below'"
+    book_says: "The book says you can trigger local notifications 'using `UNNotificationTrigger`' in a few ways and then names the three trigger types. It does not call it a base class or say the three inherit from it. [@tech-notifications p.1232]"
+    fix: "Say the book introduces the three triggers under `UNNotificationTrigger`, without 'class' or 'base'."
+  - id: notification-checklist-1
+    page: notification-checklist
+    kind: unsupported
+    severity: medium
+    where: "wiki/notification-checklist.md:4, 46, 67, summary, Delegate and handling last bullet, Testing last bullet"
+    page_says: "'`willPresent` ... passes the presentation options the app wants while it is in the foreground; without it, no banner shows.' and '**Run:** With the app in the foreground, an arriving notification shows the banner, badge and sound...'"
+    book_says: "The book says the second delegate function lets the banner show at all, and without it nothing shows; it never ties willPresent to the foreground (the only willPresent in the book is on p.1228). The foreground scope is the page's addition. [@tech-notifications pp.1228-1229]"
+    fix: "Word the items as the book does (willPresent allows the banner; without it nothing shows) and drop or flag the foreground scope."
+  - id: notification-checklist-2
+    page: notification-checklist
+    kind: gap-claim
+    severity: low
+    where: "wiki/notification-checklist.md:44, Delegate and handling, 4th bullet"
+    page_says: "'**Not in the book:** the routing past reading `userInfo`'"
+    book_says: "The book prints routing code on pp.1231-1232: `BookChapter(rawValue:)`, the key window lookup and `pushBookChapter(chapter:with:)`. Only the controllers and `pushBookChapter` bodies are missing, as unusernotificationcenter.md line 134 says. [@tech-notifications pp.1231-1232]"
+    fix: "Say the book prints a routing sample on pp.1231-1232 but not the controllers it uses."
+  - id: notification-checklist-3
+    page: notification-checklist
+    kind: strength
+    severity: low
+    where: "wiki/notification-checklist.md:34, 35, 59, Permission and Interruption levels"
+    page_says: "'in the book's pattern \"Allow notifications so (benefit)\"'; 'The requested options include `.alert`, which the book expects you to want on every request'; 'Critical is used only for health and safety information.'"
+    book_says: "The pattern is 'not a hard and fast rule' [@tech-notifications p.1233]; `Alert` is 'likely' wanted each time [@tech-notifications p.1227]; critical is for information that is absolutely critical, 'think health and safety', and may come from public agencies [@tech-notifications p.1234]."
+    fix: "Keep 'likely', 'a starting point for copy' and 'for example health and safety' in the three items."
+notes: "Cluster is close to the book: every code snippet matches its cited page apart from the loop snippet on timelineprovider.md. All 'Not in the book' bullets hold except two small ones (timelineprovider-2, notification-checklist-2); I searched raw/chapters for the family case names, dynamic configuration, widgetURL, Toggle(intent:), interruption level spellings, action categories and APNS server setup. Strength drift is the recurring pattern: the book's 'consider', 'will help' and 'likely' become imperatives on several pages; widgets-1, add-a-widget-2 and widget-checklist-1 are the same root cause. The interactive-widgets.md Not-in-the-book bullet about the Siri button's widget version is accurate (the widget sample's button uses ExampleIntent), so it is not reported."

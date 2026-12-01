@@ -1,0 +1,56 @@
+cluster: ux-feedback
+pages_checked: [micro-animations, haptics, haptic-feedback-generators, undo-and-redo, undomanager]
+checked:
+  micro-animations: {claims: 38, snippets: 0}
+  haptics: {claims: 34, snippets: 2}
+  haptic-feedback-generators: {claims: 32, snippets: 2}
+  undo-and-redo: {claims: 40, snippets: 3}
+  undomanager: {claims: 44, snippets: 4}
+verdicts:
+  micro-animations: minor
+  haptics: minor
+  haptic-feedback-generators: clean
+  undo-and-redo: minor
+  undomanager: clean
+findings:
+  - id: micro-animations-1
+    page: micro-animations
+    kind: strength
+    severity: low
+    where: "wiki/micro-animations.md:21, Rules, first bullet"
+    page_says: "Add a micro animation when it does at least one of four jobs: it informs, reinforces an action, directs attention, or delights."
+    book_says: "The author says he might consider using them when an animation fits one of those four buckets, and adds that their utility expands beyond the list. [@ux-micro-animations p.795]"
+    fix: "Write it as a consideration (\"consider one when it fits a job\") and say the list is not exhaustive."
+  - id: micro-animations-2
+    page: micro-animations
+    kind: strength
+    severity: low
+    where: "wiki/micro-animations.md:23, Rules, third bullet"
+    page_says: "If the animation answers a pointer hover on iPad -> make it near instant."
+    book_says: "Hover animations of the iPadOS cursor would not work if they took long (it imagines waiting two seconds); the only target the chapter gives is within less than a second. It never says near instant. [@ux-micro-animations p.797]"
+    fix: "Drop \"near instant\"; say hover animations must be quick, and keep the under-a-second guidance."
+  - id: micro-animations-3
+    page: micro-animations
+    kind: summary
+    severity: low
+    where: "wiki/micro-animations.md:4 (summary); also :22, Rules, second bullet"
+    page_says: "Summary: the animation should \"last well under a second, and be tied to an event\". Rule 2: \"Keep each one under a second\"."
+    book_says: "The book says to try to keep them within less than a second, not well under, and that they are typically a result of something that occurred, with a fallback when they are not. [@ux-micro-animations p.797; @ux-micro-animations p.800]"
+    fix: "Summary: \"typically under a second\" and \"typically tied to an event\" (the body rule at :27 already carries the fallback); optionally \"try to keep\" in Rule 2."
+  - id: haptics-1
+    page: haptics
+    kind: strength
+    severity: low
+    where: "wiki/haptics.md:83, How to test"
+    page_says: "Try every stock pattern in the HapticsFig1View playground of the book's demo project before you pick one."
+    book_says: "The author only says he included a playground file in the demo project to get a feel for all of the patterns. It is not a required step before choosing. [@ux-haptics p.807]"
+    fix: "Word it as optional (\"the demo project has a playground, HapticsFig1View, to feel each pattern\")."
+  - id: undo-and-redo-1
+    page: undo-and-redo
+    kind: unsupported
+    severity: low
+    where: "wiki/undo-and-redo.md:31, Rules, Consider undo and redo buttons"
+    page_says: "Apple says to show them only when necessary; photo editors and PencilKit show them anyway, because many people don't know the gestures."
+    book_says: "Photo editors show the buttons front and center and PencilKit shows them by default; the book gives no reason for them. The point that many people do not know the gestures is the author's own argument for adding an affordance. [@ux-undo pp.827-828]"
+    fix: "Separate the two: photo editors and PencilKit show them; the book's own reason to add them is that many people do not know the gestures."
+notes: "All five pages read in full against their excerpts; every citation, API name, table row and snippet traced. All five code blocks of undomanager and undo-and-redo, and all four of haptics and haptic-feedback-generators, match the printed code (only comments, blank lines and marked cuts dropped, and the two Undo All samples joined under an Adapted label). The Not in the book bullets were checked with rg over raw/chapters/ and hold (no sensoryFeedback, no prepare() explanation, no body for beginGroupingUndoActions or AppPrefs, no Reduce Motion in the micro animations chapter). Pointers to reduce-motion, undomanager and haptic-feedback-generators hold. The book contradicts itself on the toaster banner (p.793 'purely informational', p.798 'typically reinforcement'); micro-animations gives both, which is faithful. Nothing found above low severity."

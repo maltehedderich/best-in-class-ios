@@ -1,0 +1,202 @@
+cluster: presentation
+pages_checked: [modality, system-modals, modal-presentation-styles, sheets-and-detents, reducing-modality-on-ipad, custom-view-controller-transitions, uiviewcontrolleranimatedtransitioning, uipresentationcontroller, uiviewcontrollertransitioncoordinator, system-chrome-preferences]
+checked:
+  modality: {claims: 26, snippets: 0}
+  system-modals: {claims: 19, snippets: 0}
+  modal-presentation-styles: {claims: 34, snippets: 0}
+  sheets-and-detents: {claims: 16, snippets: 1}
+  reducing-modality-on-ipad: {claims: 17, snippets: 0}
+  custom-view-controller-transitions: {claims: 37, snippets: 1}
+  uiviewcontrolleranimatedtransitioning: {claims: 30, snippets: 3}
+  uipresentationcontroller: {claims: 20, snippets: 3}
+  uiviewcontrollertransitioncoordinator: {claims: 19, snippets: 2}
+  system-chrome-preferences: {claims: 35, snippets: 5}
+verdicts:
+  modality: minor
+  system-modals: minor
+  modal-presentation-styles: minor
+  sheets-and-detents: clean
+  reducing-modality-on-ipad: minor
+  custom-view-controller-transitions: minor
+  uiviewcontrolleranimatedtransitioning: minor
+  uipresentationcontroller: minor
+  uiviewcontrollertransitioncoordinator: minor
+  system-chrome-preferences: minor
+findings:
+  - id: modality-1
+    page: modality
+    kind: strength
+    severity: low
+    where: "wiki/modality.md:26, Rules, sixth bullet"
+    page_says: "If the screen you cover matters to the task -> show that information inside the modal, or don't present modally."
+    book_says: "Offered as options, not a rule: you could solve it a few ways, perhaps by showing the events in the modal somehow or by not using modality; the route Apple could take is 'not the point'. The firm line is only 'make sure you have all that you need'. [@design-modality p.494]"
+    fix: "Soften to the book's wording (one option is to show the information in the modal, another is to skip modality), or keep the rule to 'make sure the modal has what the task needs'."
+  - id: system-modals-1
+    page: system-modals
+    kind: gap-claim
+    severity: low
+    where: "wiki/system-modals.md:48, Pitfalls, first Not in the book bullet"
+    page_says: "The cited pages print no API or code for alerts, action sheets or the share sheet; only the share sheet's API is pointed to ([The share sheet])."
+    book_says: "True of pp.495-498. But the book prints a SwiftUI alert (`.alert(String(...), isPresented:)` with a `Button(..., role: .cancel)`) in the Accessibility Inspector sample. [@a11y-inspector pp.362-363] No UIAlertController or confirmationDialog appears anywhere (rg over raw/chapters/)."
+    fix: "Add one line that an alert sample exists in a11y-inspector pp.362-363 (and link the page that cites it), or narrow the bullet to 'no alert API in this chapter'."
+  - id: system-modals-2
+    page: system-modals
+    kind: strength
+    severity: low
+    where: "wiki/system-modals.md:23, Rules, third bullet (also the summary, line 4: 'confirming a high-impact action')"
+    page_says: "The high impact of finishing that task is what justifies the modal."
+    book_says: "Action sheets finish a task that 'probably has a high impact', so the modal presentation is warranted; the book hedges the impact. [@design-modality p.497]"
+    fix: "Write 'a task that probably has a high impact' (or 'usually')."
+  - id: modal-presentation-styles-1
+    page: modal-presentation-styles
+    kind: strength
+    severity: low
+    where: "wiki/modal-presentation-styles.md:25, Rules, fifth bullet"
+    page_says: "Use a popover for small modal content, mostly on iPad."
+    book_says: "The book only describes it: a popover is modal, usually does not take up a huge part of the screen, is the 'tool tip' of iOS in many ways and is found primarily on iPadOS. It gives no instruction to choose it for small content. [@design-modality p.502]"
+    fix: "Reword as description ('the book describes a popover as ...') or move it to How it works only."
+  - id: modal-presentation-styles-2
+    page: modal-presentation-styles
+    kind: gap-claim
+    severity: low
+    where: "wiki/modal-presentation-styles.md:63, Pitfalls, Not in the book bullet on popovers"
+    page_says: "The cited pages print no code for presenting a popover or anchoring it."
+    book_says: "True of the cited pages, but the book prints popover anchoring elsewhere: `activityViewController.popoverPresentationController?.sourceItem = navigationItem.rightBarButtonItem`. [@tech-airdrop p.1044] AGENTS.md asks to say so when another chapter covers the gap."
+    fix: "Add one line pointing to the share sheet page, which cites tech-airdrop pp.1043-1044, or say the gap is only in these chapters."
+  - id: modal-presentation-styles-3
+    page: modal-presentation-styles
+    kind: gap-claim
+    severity: low
+    where: "wiki/modal-presentation-styles.md:64, Pitfalls, Not in the book bullet on SwiftUI"
+    page_says: "The cited pages show these styles in UIKit only and name no SwiftUI way to present a sheet, a full-screen modal or a popover."
+    book_says: "True of the cited pages, but the book prints `.sheet(isPresented:)` [@ux-quick-look p.682] and `.fullScreenCover(item:)` [@tech-safari p.1280] elsewhere; no `.popover(` appears in the book. The bullet does not say so."
+    fix: "Add a line that SwiftUI sheet and full-screen cover appear in ux-quick-look p.682 and tech-safari p.1280 (link the pages that cite them), or narrow the claim."
+  - id: reducing-modality-on-ipad-1
+    page: reducing-modality-on-ipad
+    kind: strength
+    severity: low
+    where: "wiki/reducing-modality-on-ipad.md:22, Rules, second bullet"
+    page_says: "If a sidebar can hold what a modal used to show -> keep it there, always visible, and fall back to the modal at compact sizes."
+    book_says: "This is Calendar's behavior, told as an example: the calendars are 'persistently showing in a sidebar from a toggle button', and at compact sizes it falls back to the modal. The book does not state it as a rule, and 'from a toggle button' sits oddly with 'always visible' (the page's own Examples bullet says 'shown from a toggle button'). [@design-modality p.502]"
+    fix: "Present it as the Calendar example, or drop 'always visible' and say the book shows Calendar doing this."
+  - id: reducing-modality-on-ipad-2
+    page: reducing-modality-on-ipad
+    kind: strength
+    severity: low
+    where: "wiki/reducing-modality-on-ipad.md:23, Rules, third bullet"
+    page_says: "Let people rename items, change quantities and edit other text in place instead of presenting a view to edit them."
+    book_says: "Conditional and softer: 'If you can just edit the name inline, right there - do it.' [@design-modality p.502] and 'consider inline editing for data ... consider letting people do those operations without presenting another view'. [@design-devices p.579]"
+    fix: "Write 'consider inline editing; where you can edit in place, do so'."
+  - id: custom-view-controller-transitions-1
+    page: custom-view-controller-transitions
+    kind: strength
+    severity: low
+    where: "wiki/custom-view-controller-transitions.md:25 (Rules, fifth bullet), :89 (How to test, second bullet), :4 (summary: 'keep it as short as the stock ones')"
+    page_says: "Give the transition the same duration as UIKit's own, so it never feels longer than the stock one."
+    book_says: "This is the author's Spend Stack choice, told to explain why that one worked: it 'was the same duration as UIKit transitions'. The book's general claim is only that a fun transition that does not get in the way is the sweet spot. [@ux-transitions p.756]"
+    fix: "State it as what the Spend Stack transition did, and drop 'never' and the test and summary wording that make it a requirement."
+  - id: custom-view-controller-transitions-2
+    page: custom-view-controller-transitions
+    kind: strength
+    severity: low
+    where: "wiki/custom-view-controller-transitions.md:30 and :31 (Rules, ninth and tenth bullets), :65 (Implementation, first sentence)"
+    page_says: "Keep a strong reference to the transitioning delegate. You don't create or subclass the transition coordinator or the transitioning contexts. The delegate lives on the presenting controller."
+    book_says: "Hedged: 'you typically need a strong reference to this'; 'for me - I typically put this in the presenting view controller' [@ux-transitions p.760]; 'we don't typically have to subclass or otherwise make any of these ourselves' [@ux-transitions p.767]."
+    fix: "Restore 'typically' on the strong reference and on 'don't subclass', and say the presenting controller is the author's habit (the api page already says 'the author keeps it')."
+  - id: uiviewcontrolleranimatedtransitioning-1
+    page: uiviewcontrolleranimatedtransitioning
+    kind: strength
+    severity: low
+    where: "wiki/uiviewcontrolleranimatedtransitioning.md:91, Gotchas, first bullet"
+    page_says: "Keep a strong reference to the delegate; the author keeps it on the presenting controller."
+    book_says: "'As such, you typically need a strong reference to this.' [@ux-transitions p.760]"
+    fix: "Write 'you typically need a strong reference'."
+  - id: uiviewcontrolleranimatedtransitioning-2
+    page: uiviewcontrolleranimatedtransitioning
+    kind: citation
+    severity: low
+    where: "wiki/uiviewcontrolleranimatedtransitioning.md:97, Gotchas, Not in the book bullet on the interactive controller"
+    page_says: "p.767 says the handler sits at the bottom of the sample's presentation controller file. [@ux-transitions pp.763-764; @ux-transitions pp.768-769]"
+    book_says: "The remark is on p.767 ('at the bottom - we handle the gesture and update the interactive transition's progress'). p.767 is outside this page's sources (pp.759-764, pp.768-771) and outside the cited pp.768-769. [@ux-transitions p.767]"
+    fix: "Widen the page's sources to include p.767 and cite it, or drop the p.767 sentence and point to the UIPresentationController page, which carries it."
+  - id: uipresentationcontroller-1
+    page: uipresentationcontroller
+    kind: citation
+    severity: low
+    where: "wiki/uipresentationcontroller.md:96, Gotchas, second bullet"
+    page_says: "The dimming view animation runs through the transition coordinator, so it shares the transition's timing. [@ux-transitions p.765]"
+    book_says: "p.765 prints the `transitionCoordinator.animate(alongsideTransition:)` call. The timing statement (the coordinator works in the same animation group, so you do not manage timing) is on p.767. [@ux-transitions p.767]"
+    fix: "Cite p.765; p.767 for the timing clause."
+  - id: uiviewcontrollertransitioncoordinator-1
+    page: uiviewcontrollertransitioncoordinator
+    kind: contradicted
+    severity: medium
+    where: "wiki/uiviewcontrollertransitioncoordinator.md:21, When to use, first bullet"
+    page_says: "If you want to change something while a transition runs (the presenting view's background, a dimming view) -> animate it through the coordinator. No custom transition or presentation controller is needed."
+    book_says: "Only the presenting controller's background color is shown to need no presentation controller. [@ux-transitions p.770] For a dimming view the book says the presentation controller is where it should happen, and the delegate must vend one. [@ux-transitions p.761; @ux-transitions p.764] The custom-view-controller-transitions and uipresentationcontroller pages follow that."
+    fix: "Drop 'a dimming view' from this bullet, or say the dimming view lives in a presentation controller, which animates it through the coordinator."
+  - id: uiviewcontrollertransitioncoordinator-2
+    page: uiviewcontrollertransitioncoordinator
+    kind: gap-claim
+    severity: low
+    where: "wiki/uiviewcontrollertransitioncoordinator.md:73, Gotchas, Not in the book bullet 'where to call it'"
+    page_says: "pp.767-768 and p.770 do not say in which method of the presenting or presented controller the call goes."
+    book_says: "True of those pages, but the same chapter prints a call inside the presentation controller's `presentationTransitionWillBegin()` [@ux-transitions p.765], and the design-navigation helper (an extension method) is on [@design-navigation pp.465-466]. The page's own Related line links the presentation controller page."
+    fix: "Reword: the pages do not state a rule for where to call it, but p.765 shows one call site (presentationTransitionWillBegin) and pp.465-466 another."
+  - id: uiviewcontrollertransitioncoordinator-3
+    page: uiviewcontrollertransitioncoordinator
+    kind: strength
+    severity: low
+    where: "wiki/uiviewcontrollertransitioncoordinator.md:17, lead paragraph"
+    page_says: "UIKit makes the transition coordinator and hands it to you; you don't create or subclass it."
+    book_says: "'We don't typically have to subclass or otherwise make any of these ourselves.' [@ux-transitions p.767]"
+    fix: "Write 'you typically do not create or subclass it'."
+  - id: system-chrome-preferences-1
+    page: system-chrome-preferences
+    kind: strength
+    severity: low
+    where: "wiki/system-chrome-preferences.md:21, When to use, first bullet"
+    page_says: "If the app is immersive and full screen (photo, movie, game) -> hide the home indicator or status bar. Otherwise leave them."
+    book_says: "For an immersive, full-screen experience hiding chrome is 'likely fine'; elsewhere it 'rarely' makes sense. [@ux-controllers pp.995-996] Takeaway 2 asks you to earn the right to override. [@ux-controllers p.999] The status-bar page states it with the book's strength."
+    fix: "Write 'it is likely fine to hide' and 'otherwise it rarely makes sense', or link the status-bar page instead of restating."
+  - id: system-chrome-preferences-2
+    page: system-chrome-preferences
+    kind: strength
+    severity: low
+    where: "wiki/system-chrome-preferences.md:23 (When to use, third bullet) and :39 (Symbols, modalPresentationCapturesStatusBarAppearance row)"
+    page_says: "If the controller is presented modally -> also override modalPresentationCapturesStatusBarAppearance. / Needed on a controller presented modally."
+    book_says: "The override is needed 'if you're changing things like the status bar' on a controller presented modally; the condition is dropped on the page. [@ux-controllers p.994]"
+    fix: "Add the condition: when you change the status bar from a modally presented controller."
+  - id: system-chrome-preferences-3
+    page: system-chrome-preferences
+    kind: omitted-rule
+    severity: low
+    where: "wiki/system-chrome-preferences.md, When to use (nothing on screen-edge gestures); line 141 only notes the missing API"
+    page_says: "Names deferring system gestures at the screen edges in the lead and in a Not in the book bullet, but gives no rule for when to do it."
+    book_says: "For a game with touch controls you likely want system gestures deferred at the screen edges, otherwise a swipe up goes home when the player meant an action. [@ux-controllers p.996] No wiki page carries it (rg 'defer' over wiki/)."
+    fix: "Add a When to use bullet: for a game with touch controls, defer system gestures at the screen edges; the book names no API for it."
+  - id: system-chrome-preferences-4
+    page: system-chrome-preferences
+    kind: code-differs
+    severity: low
+    where: "wiki/system-chrome-preferences.md:103-114, Example, home indicator snippet"
+    page_says: "viewDidLoad() holds super.viewDidLoad(), `// …` and setNeedsUpdateOfHomeIndicatorAutoHidden(), followed by prefersHomeIndicatorAutoHidden."
+    book_says: "The sample also declares `private let imageView = UIImageView(...)` and overrides `viewDidLayoutSubviews()` between viewDidLoad and prefersHomeIndicatorAutoHidden. [@ux-controllers pp.995-996] The `// …` inside viewDidLoad marks the cut lines there, but the dropped property and the dropped method have no marker."
+    fix: "Add `// …` where the property and viewDidLayoutSubviews were cut."
+  - id: system-chrome-preferences-5
+    page: system-chrome-preferences
+    kind: unsupported
+    severity: low
+    where: "wiki/system-chrome-preferences.md:30, Setup, second bullet"
+    page_says: "The key's raw name is `UIViewControllerBasedStatusBarAppearance`, a Boolean that decides whether the view controller sets the status bar style. [@journal-plist-keys p.1431]"
+    book_says: "The journal lists the key with that Boolean description [@journal-plist-keys p.1431], and ux-controllers names the Xcode row 'View controller-based status bar appearance' [@ux-controllers p.988]. Neither page says they are the same key; the page presents the identification as the book's statement."
+    fix: "Say the journal lists a key `UIViewControllerBasedStatusBarAppearance` with this purpose, or mark the identification as the page's inference."
+  - id: system-chrome-preferences-6
+    page: system-chrome-preferences
+    kind: unsupported
+    severity: low
+    where: "wiki/system-chrome-preferences.md:50, Example SwiftUI intro sentence"
+    page_says: "On a phone that shows and hides the home indicator."
+    book_says: "The book says it hides and shows the home indicator 'since the other three things don't apply (SharePlay, PiP and the multi-task indicator)'; with any of those in use the system hides or shows them too. 'On a phone' is not stated. [@ux-controllers p.998]"
+    fix: "Say 'when SharePlay, Picture in Picture and the multitasking indicator are not in play'."
+notes: "No high findings. Every snippet was compared line by line with the raw pages; the code matches except the one missing cut marker (system-chrome-preferences-4). Checked for contradictions inside the cluster: only uiviewcontrollertransitioncoordinator-1 (dimming view). Book errors flagged in notes.md (== at p.756, .custom against .overFullScreen, UINavController, empty parentheses on persistentSystemOverlays, self? capture, Objective-C style name, bottom-right start frame) are all reproduced or flagged as the book has them. Pointers into other pages (search, ipad-design, accessible-modal-dismissal, status-bar, info-plist-keys, share-sheet, row-selection-on-pop, interface-copy) all state what the pointer says. sheets-and-detents is clean."

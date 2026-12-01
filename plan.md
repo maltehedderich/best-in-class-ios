@@ -35,7 +35,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
 - [ ] **Phase 6: Integrate and verify**
     - [x] 6.1 Integration and `overview.md`
-    - [ ] 6.2 Faithfulness check
+    - [x] 6.2 Faithfulness check
     - [ ] 6.3 Adjudicate and fix
     - [ ] 6.4 Coverage check
 - [ ] **Phase 7: Currency pass**
@@ -94,6 +94,7 @@ best-in-class-ios/
 ├── meta/
 │   ├── digests/<chapter-id>.json     # structured extraction per chapter (Phase 2)
 │   ├── manifest.yaml          # every planned page (Phase 3); drives compilation
+│   ├── verify/                # 6.2: reports/<cluster>.yaml and the merged report.md
 │   ├── templates/             # one per page type
 │   └── evals/                 # questions, runs, scores (Phase 9)
 ├── index.md                   # generated catalog
@@ -103,6 +104,7 @@ best-in-class-ios/
 ├── tools/
 │   ├── extract.py             # PDF → raw/
 │   ├── manifest.py            # check the manifest, compare it with the digests
+│   ├── faithfulness.py        # 6.2: prep checker inputs, validate and merge their reports
 │   ├── wiki.py                # build (index, backlinks) + lint
 │   └── build_skill.py         # wiki → dist/
 └── dist/best-in-class-ios/    # generated skill (Phase 8)
@@ -262,6 +264,14 @@ Unify terminology, merge overlaps the manifest missed, make `## Related` links g
 
 **6.2 Faithfulness check** · Sonnet, parallel, fresh context per batch
 Compare each page with its cited raw pages. Flag unsupported claims, wrong API names or signatures, code that differs from the book without being labeled as adapted, and important rules from the cited sections that the page left out. The output is a report, not edits.
+
+**Result (6.2 done):** 37 fresh Sonnet checkers, one per manifest cluster, read all 295 pages against the pages they cite; one more checked the digests' 56 high-risk version-sensitive claims. Output: `meta/verify/reports/<cluster>.yaml` and the generated `meta/verify/report.md`. Nothing in `wiki/` changed.
+
+- **Tooling:** `tools/faithfulness.py` prepares each cluster's cited raw pages and lists code lines the pages do not print; the rubric is `meta/templates/faithfulness.md`; 13 new tests (120 in all).
+- **Calibration:** a pilot cluster first, then a canary: nine errors planted in copies of two pages the pilot called clean. The checker found 8 of 9 (all the high ones; it missed a "may be" hardened to "use X instead"). Eight findings re-checked by hand held.
+- **Findings:** 512 (0 high, 29 medium, 483 low) on 295 pages; 45 pages clean, 250 minor, none major. 10,227 claims traced and 511 snippets compared. No checker found a snippet that changes the book's behavior. The defects are mostly hardened hedges (213), rules resting on a figure or on no source (96), false `**Not in the book:**` bullets (47), and citations one page off (42).
+- **Digest claims:** 43 of 56 ok, 6 partial, 7 with the wrong pages, 0 wrong.
+- **Not covered:** the 293 screenshots no one re-checked; the checkers read their transcriptions. Details and the order of work for 6.3 are in `log.md` (`verify | Phase 6.2`) and `backlog.md` (Faithfulness findings).
 
 **6.3 Adjudicate and fix** · Opus
 Resolve the flagged items and rerun lint.

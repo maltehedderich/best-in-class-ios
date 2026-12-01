@@ -1,0 +1,154 @@
+cluster: a11y-content
+pages_checked:
+  - uiaccessibilityreadingcontent
+  - accessibility-speech-attributes
+  - textual-context
+  - axnamefromcolor
+  - axmfihearingdevice
+  - zoom-support
+  - accessibilitypath
+  - accessible-drag-and-drop
+  - accessibilityrepresentation
+  - custom-tab-bar-accessibility
+checked:
+  uiaccessibilityreadingcontent: {claims: 40, snippets: 3}
+  accessibility-speech-attributes: {claims: 28, snippets: 2}
+  textual-context: {claims: 44, snippets: 4}
+  axnamefromcolor: {claims: 16, snippets: 1}
+  axmfihearingdevice: {claims: 32, snippets: 3}
+  zoom-support: {claims: 42, snippets: 3}
+  accessibilitypath: {claims: 30, snippets: 2}
+  accessible-drag-and-drop: {claims: 40, snippets: 3}
+  accessibilityrepresentation: {claims: 28, snippets: 2}
+  custom-tab-bar-accessibility: {claims: 14, snippets: 1}
+verdicts:
+  uiaccessibilityreadingcontent: minor
+  accessibility-speech-attributes: minor
+  textual-context: minor
+  axnamefromcolor: clean
+  axmfihearingdevice: minor
+  zoom-support: minor
+  accessibilitypath: clean
+  accessible-drag-and-drop: minor
+  accessibilityrepresentation: minor
+  custom-tab-bar-accessibility: clean
+findings:
+  - id: uiaccessibilityreadingcontent-1
+    page: uiaccessibilityreadingcontent
+    kind: citation
+    severity: low
+    where: "wiki/uiaccessibilityreadingcontent.md:22, When to use, second bullet"
+    page_says: "To support both read-all and finger scrubbing, implement all four required functions (cited to pp.138-139)."
+    book_says: "pp.138-139 describe the two experiences (everything read at once, line-by-line scrubbing) and the focus frame following the finger. The statement that the protocol has four required functions is on p.140. [@a11y-reading p.140]"
+    fix: "Widen the citation to pp.138-140, or cite p.140 for the four required functions."
+
+  - id: uiaccessibilityreadingcontent-2
+    page: uiaccessibilityreadingcontent
+    kind: strength
+    severity: low
+    where: "wiki/uiaccessibilityreadingcontent.md:110, Gotchas, fourth bullet"
+    page_says: "Subtract the text view's first line number to index its own lines, and keep that in a named helper."
+    book_says: "The author says he finds it important to write a specific function that calls out why the offset happens and documents the logic. That is his practice for this sample, not a requirement of the protocol. [@a11y-reading p.144]"
+    fix: "Mark it as the author's practice ('the book keeps this in a named helper to document the offset')."
+
+  - id: accessibility-speech-attributes-1
+    page: accessibility-speech-attributes
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-speech-attributes.md:23, When to use, third bullet"
+    page_says: "If a reading view returns long text, give it the attributed variants of the content functions."
+    book_says: "The attributed functions are optional. The book's reason to use them is more specificity in how VoiceOver announces text (foreign words, code, pronunciation); the length of the text is not the condition. [@a11y-reading p.148]"
+    fix: "Condition the rule on text that needs specific speech (foreign words, code, pronunciation), not on long text."
+
+  - id: textual-context-1
+    page: textual-context
+    kind: strength
+    severity: low
+    where: "wiki/textual-context.md:24, Rules, fourth bullet"
+    page_says: "Don't split the text across several controls to get two contexts."
+    book_says: "The book only says that marking ranges makes it not necessary to use multiple controls for the same body of text to get differing textual contexts. It is no prohibition. [@a11y-textual-context p.170]"
+    fix: "Write 'you do not need to split the text across several controls'."
+
+  - id: textual-context-2
+    page: textual-context
+    kind: code-differs
+    severity: low
+    where: "wiki/textual-context.md:93-100, Implementation, UIKit, first snippet"
+    page_says: "An 'Adapted from pp.166-167' snippet that shows messagingLabel and, right after it, terminalOutput, with no cut marker."
+    book_says: "Between those two samples the book prints `let pathsTextView = UITextView()` and `pathsTextView.accessibilityTextualContext = .fileSystem`. The page drops them without a `// …` marker, although its intro sentence names a text view. [@a11y-textual-context p.167]"
+    fix: "Add a `// …` line where the text view lines were cut, or keep them."
+
+  - id: axmfihearingdevice-1
+    page: axmfihearingdevice
+    kind: unsupported
+    severity: low
+    where: "wiki/axmfihearingdevice.md:85, Gotchas, first bullet"
+    page_says: "Both change notifications are posted by the accessibility engine; react by updating the UI or by calling the function again (cited to p.293)."
+    book_says: "p.293 says the accessibility engine posts a notification when the value of streamingEar() changes, and its sample comment says to update the UI or call the function again. For pairedUUIDsDidChangeNotification, p.294 says only that a notification exists to tell you that device identifiers changed; it names no poster and no reaction. [@a11y-convenience p.294]"
+    fix: "Limit the bullet to the streamingEar notification, or say the second one is described only as 'a notification exists' (cite p.294)."
+
+  - id: axmfihearingdevice-2
+    page: axmfihearingdevice
+    kind: other
+    severity: low
+    where: "wiki/axmfihearingdevice.md:38, Symbols table, supportsBidirectionalStreaming() row"
+    page_says: "Whether the device supports two-way streaming."
+    book_says: "The book says the call reports whether the iOS device supports bidirectional streaming. On a page about hearing devices, 'the device' reads as the hearing device. [@a11y-convenience p.294]"
+    fix: "Write 'Whether this iPhone or iPad supports two-way streaming'."
+
+  - id: zoom-support-1
+    page: zoom-support
+    kind: strength
+    severity: low
+    where: "wiki/zoom-support.md:21, Rules, first bullet"
+    page_says: "If one of your gestures matches Zoom's, change your gesture. Keep it only when it has become muscle memory for your users."
+    book_says: "The book first gives the mechanism (register the conflict). Then the author says 'I'd suggest avoiding it in the first place' and that unless the gesture is well-worn muscle memory, it is best to shift to something else. It is his suggestion. [@a11y-convenience p.298]"
+    fix: "Mark it as the author's suggestion ('the author suggests avoiding the clash').  Keep the register call as the book's mechanism."
+
+  - id: zoom-support-2
+    page: zoom-support
+    kind: gap-claim
+    severity: low
+    where: "wiki/zoom-support.md:110, Pitfalls, first Not in the book bullet"
+    page_says: "Not in the book: which coordinate space toFrame: takes."
+    book_says: "p.298 says the rect is 'scoped to the screen's coordinates'. The bullet itself quotes this. What the book leaves out is how that fits the `in:` view argument that both samples pass; the opening claim is too broad. [@a11y-convenience p.298]"
+    fix: "Reword: p.298 says screen coordinates, but the book does not explain what the `in:` argument does."
+
+  - id: zoom-support-3
+    page: zoom-support
+    kind: gap-claim
+    severity: low
+    where: "wiki/zoom-support.md:111, Pitfalls, second Not in the book bullet"
+    page_says: "Not in the book: the UIKit representable view that p.301 recommends for Zoom support in a SwiftUI app; no sample is printed."
+    book_says: "I searched the book for UIViewRepresentable. a11y-custom-content prints a UIViewRepresentable wrapper around a UIKit view for use in SwiftUI (WrappedCornerImageView). It is not about Zoom, but it shows how to wrap a UIKit view. The bullet does not say so. [@a11y-custom-content pp.122-123]"
+    fix: "Add one line that a11y-custom-content pp.122-123 prints a general UIViewRepresentable wrapper (link the page that cites it), and keep the Zoom-specific gap."
+
+  - id: accessible-drag-and-drop-1
+    page: accessible-drag-and-drop
+    kind: strength
+    severity: low
+    where: "wiki/accessible-drag-and-drop.md:28, Rules, eighth bullet"
+    page_says: "Add your own descriptors only when the default names are not descriptive enough."
+    book_says: "The book says you can implement these APIs yourself and gives one example: if the drags are not descriptive enough, supply a better-suited name. 'For example' marks a case, not the only one. [@a11y-scenarios p.317]"
+    fix: "Write 'for example, when the drags are not descriptive enough' instead of 'only when'."
+
+  - id: accessible-drag-and-drop-2
+    page: accessible-drag-and-drop
+    kind: summary
+    severity: low
+    where: "wiki/accessible-drag-and-drop.md:4, summary, second sentence"
+    page_says: "Table and collection views supply them already."
+    book_says: "UIKit takes care of the UIAccessibilityDragging details only when you use the views' built-in drag and drop APIs. The page body (Rules) states the condition. [@a11y-scenarios p.316]"
+    fix: "Add the condition: 'Table and collection views supply them when you use their built-in drag and drop.'"
+
+  - id: accessibilityrepresentation-1
+    page: accessibilityrepresentation
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibilityrepresentation.md:61-76, Example, second snippet"
+    page_says: "`Canvas { ctx, size in // … }` followed directly by `.accessibilityRepresentation { … }`, as an 'Adapted from pp.334-335' snippet."
+    book_says: "In the book `.padding([.leading, .trailing], 16)`, `.padding(.top, 32)` and `.background { Color(uiColor: .systemGroupedBackground) }` stand between the Canvas closure and `.accessibilityRepresentation`, inside a VStack that starts with a title Text. The page drops these lines with no marker, so the modifier looks attached directly to the Canvas. [@a11y-swiftui pp.334-335]"
+    fix: "Add a `// …` line after the Canvas closure for the padding and background modifiers."
+notes: |
+  No high or medium findings. Every snippet matches the printed code apart from labeled layout changes, `// …` markers, and the typo fixes the source cards list (AccessibilityNotificatio in the zoom sample). I confirmed the Not in the book bullets by searching raw/chapters (lineNumberInTextView, textForLineNumber, textualcontext, hearing.aid.app, accessibilityShape, UIAccessibilityLocationDescriptor); only the UIViewRepresentable gap on zoom-support needs a pointer. The pointers to accessibility-scrolling and uiaccessibility-notifications land on pages that state the rule.
+  Judgment calls for 6.3: (1) accessibilitypath says 'the setter is empty on purpose' and its summary says 'leave the setter empty'; the book prints `set { }` and, on p.313, a `// do.nothing()` comment, but never states it as a rule. I treated it as derived from the code and did not flag it. (2) accessible-drag-and-drop's table gives the view argument as `view:`, or `in:` after `point:`; that follows the book's first multi-drop line and the Pitfalls bullet flags the broken second line. (3) accessible-drag-and-drop's snippet marker for the cut right-hand line says 'the same with ...', which describes a repaired form the book does not print; the Pitfalls bullet makes the cut clear, so I did not flag it. (4) accessibility-speech-attributes says the book 'does not settle' whether a true queue value interrupts; p.149 does say true interrupts, and the page's doubt is about the key name.

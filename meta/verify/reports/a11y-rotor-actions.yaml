@@ -1,0 +1,121 @@
+cluster: a11y-rotor-actions
+pages_checked:
+  - voiceover-rotor
+  - uiaccessibilitycustomrotor
+  - accessibilityrotor
+  - custom-accessibility-actions
+  - uiaccessibilityaction
+  - magic-tap
+  - accessibility-custom-content
+  - axcustomcontent
+checked:
+  voiceover-rotor: {claims: 30, snippets: 2}
+  uiaccessibilitycustomrotor: {claims: 38, snippets: 2}
+  accessibilityrotor: {claims: 34, snippets: 3}
+  custom-accessibility-actions: {claims: 40, snippets: 3}
+  uiaccessibilityaction: {claims: 28, snippets: 1}
+  magic-tap: {claims: 28, snippets: 2}
+  accessibility-custom-content: {claims: 26, snippets: 2}
+  axcustomcontent: {claims: 38, snippets: 5}
+verdicts:
+  voiceover-rotor: minor
+  uiaccessibilitycustomrotor: minor
+  accessibilityrotor: minor
+  custom-accessibility-actions: minor
+  uiaccessibilityaction: clean
+  magic-tap: clean
+  accessibility-custom-content: minor
+  axcustomcontent: minor
+findings:
+  - id: voiceover-rotor-1
+    page: voiceover-rotor
+    kind: strength
+    severity: low
+    where: "wiki/voiceover-rotor.md:23, Rules, third bullet"
+    page_says: "Shape custom rotors after the way a sighted user scans the screen."
+    book_says: "The author says to try to create them so they navigate the way users who are not visually impaired would scan and use the interface. [@a11y-rotor p.56]"
+    fix: "Soften to the book's strength: 'try to shape custom rotors after how a sighted user would scan' (or mark it as the author's advice)."
+
+  - id: uiaccessibilitycustomrotor-1
+    page: uiaccessibilitycustomrotor
+    kind: strength
+    severity: low
+    where: "wiki/uiaccessibilitycustomrotor.md:95, Gotchas, 6th bullet"
+    page_says: "The search predicate has nothing to do with NSPredicate; read it as 'the previous rotor item'."
+    book_says: "Hearing 'predicate' may make you compare it to NSPredicate, which is not accurate in this case; the author finds it helps to rename it in your head to something like 'Previous Rotor Item'. [@a11y-rotor pp.71-72]"
+    fix: "Say the comparison with NSPredicate is not accurate here, and mark the rename as the author's tip, not a rule."
+
+  - id: uiaccessibilitycustomrotor-2
+    page: uiaccessibilitycustomrotor
+    kind: unsupported
+    severity: low
+    where: "wiki/uiaccessibilitycustomrotor.md:23, When to use, third bullet"
+    page_says: "If you can split that text so each section is its own element, do that and return elements instead; text ranges take more care."
+    book_says: "The text-range rotor needs more tact than the element rotor, so if you can reconfigure your view setup to support the previous way of supporting a rotor, do so. It never says to split text into elements, and its own release-notes sample already uses three separate text views and still returns a range. [@a11y-rotor p.58]"
+    fix: "Reword to the book: if the view setup can be changed to support the element-returning rotor, prefer that. Drop 'split that text so each section is its own element'."
+
+  - id: uiaccessibilitycustomrotor-3
+    page: uiaccessibilitycustomrotor
+    kind: citation
+    severity: low
+    where: "wiki/uiaccessibilitycustomrotor.md:37, Symbols table, UIAccessibilityCustomRotorItemResult row (Page column)"
+    page_says: "targetRange is a UITextRange for text or nil, cited to p.56 and p.58."
+    book_says: "pp.56 and 58 print only targetRange: nil and targetRange: versionTextRange, with no type. The type UITextRange is named on p.73 ('translate into a UITextRange instance'); p.59, outside this page's sources, calls the value a UITextPostition object. [@a11y-rotor p.73]"
+    fix: "Add p.73 to the row's citation. Optionally note that the book is inconsistent about UITextRange vs UITextPosition (p.59, p.73), which needs p.59 added to the sources."
+
+  - id: accessibilityrotor-1
+    page: accessibilityrotor
+    kind: code-differs
+    severity: low
+    where: "wiki/accessibilityrotor.md:61-80 (color rows snippet) and 84-100 (text ranges snippet)"
+    page_says: "Both snippets are 'Adapted from' blocks that use redColors, blueColors, greenColors and welcomeText, with no cut marker where their declarations were dropped."
+    book_says: "The book prints the three `let ... ColorsModel(color:)` properties before the @Namespace line [@a11y-rotor p.63], and the `@State private var welcomeText` string before `var body` [@a11y-rotor pp.66-67]. These are properties of the enclosing struct, which AGENTS.md says to mark with `// …` (only the enclosing declaration itself needs no marker). The same applies to `private let games` in the p.61 snippet and in the voiceover-rotor snippet."
+    fix: "Add a `// …` line (for example `// … the color models`, `// … @State welcomeText`) where those declarations were cut, or say in the introducing sentence that they are not shown."
+
+  - id: custom-accessibility-actions-1
+    page: custom-accessibility-actions
+    kind: unsupported
+    severity: low
+    where: "wiki/custom-accessibility-actions.md:26, Rules, 6th bullet"
+    page_says: "After flattening a cell, give back what its hidden children could do: a custom action, accessibilityActivate or another accessibility API."
+    book_says: "The text says flattening loses functionality unless you use custom actions or any other applicable accessibility API to expose it [@a11y-actions pp.83-84]. `accessibilityActivate` appears in this context only in the figure's transcription on p.84."
+    fix: "Keep 'custom actions or another accessibility API' as the rule, and move `accessibilityActivate` to How it works or an Example as the figure's wording."
+
+  - id: custom-accessibility-actions-2
+    page: custom-accessibility-actions
+    kind: strength
+    severity: low
+    where: "wiki/custom-accessibility-actions.md:28, Rules, 8th bullet"
+    page_says: "Give a UIKit custom action an image, for example an SF Symbol, so Switch Control can show it."
+    book_says: "Some assistive technologies such as Switch Control can benefit from custom actions providing an image; when you do, they can show up in Switch Control. It is a tip, not a requirement. [@a11y-actions p.83]"
+    fix: "Write it as a tip: consider giving an action an image so it can show up in Switch Control."
+
+  - id: custom-accessibility-actions-3
+    page: custom-accessibility-actions
+    kind: strength
+    severity: low
+    where: "wiki/custom-accessibility-actions.md:29, Rules, 9th bullet"
+    page_says: "In SwiftUI, if VoiceOver is on and an inline control only clutters navigation (a star in every row) -> leave it out and offer its function as an action on the row."
+    book_says: "The book says to use the VoiceOver-enabled value to reconsider interface elements that may serve as clutter or hinder navigation, and that you could follow the same pattern with favoriting. It is an example, not a rule to remove controls. [@a11y-preferences pp.273-274]"
+    fix: "Soften to 'reconsider' and say that the book's game list shows one way: hide the star and offer favoriting as an action."
+
+  - id: accessibility-custom-content-1
+    page: accessibility-custom-content
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-custom-content.md:25, Rules, 5th bullet"
+    page_says: "If the label already describes the element well enough -> mark no custom content as important."
+    book_says: "If the label is already descriptive enough, there isn't much of a reason to mark any custom content as important. The book then adds that the property exists for a reason and to use it if you need it. [@a11y-custom-content p.119]"
+    fix: "Write 'there is little reason to mark anything as important'."
+
+  - id: axcustomcontent-1
+    page: axcustomcontent
+    kind: summary
+    severity: low
+    where: "wiki/axcustomcontent.md:4, summary"
+    page_says: "SwiftUI stacks accessibilityCustomContent modifiers, ideally with typed keys."
+    book_says: "Typed keys are a consideration for content used in more than one view or in more than one or two places; the book shows plain string keys first. [@a11y-custom-content pp.121-122]"
+    fix: "Say 'with typed keys when the same key is reused' (the body already states this condition on line 24)."
+notes: |
+  No high or medium findings. The eight pages follow their sources closely: every snippet matches the printed code apart from labeled layout changes, cut markers, and the corrected typos from the source cards (Pizza Receipe, textview/textView, the folded return in colorRowRotor). All five `**Not in the book:**` bullets I checked hold (searched raw/chapters for versionTextPosition, rangeOfVersion, responder chain, More Content, adjustable, accessibilityAction, UISwipeActionsConfiguration). The pointers to sibling pages (rotor gotchas, magic-tap#pitfalls, accessibilityelement-children#gotchas, accessibility-custom-content#implementation) land on pages that state the rule.
+  Judgment calls for 6.3: (1) the invented code comment `// nil signals the end or the beginning of the elements` in uiaccessibilitycustomrotor.md:57 is a paraphrase of the book's three comment lines on p.56 and I did not flag it; (2) uiaccessibilitycustomrotor.md:92 ('a focused element not in the stack makes both directions land on index 0') is correct but derived from the printed code, not stated by the book; (3) custom-accessibility-actions.md:101 corrects the printed `UISwipeConfiguration` to `UISwipeActionsConfiguration`, a name the book never prints (the source card lists the footnote spelling, so I treated it as allowed).

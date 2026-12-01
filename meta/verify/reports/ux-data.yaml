@@ -1,0 +1,122 @@
+cluster: ux-data
+pages_checked: [quick-look, qlpreviewcontroller, data-import-and-export, transferable, uttype, share-sheet]
+checked:
+  quick-look: {claims: 32, snippets: 2}
+  qlpreviewcontroller: {claims: 56, snippets: 5}
+  data-import-and-export: {claims: 40, snippets: 0}
+  transferable: {claims: 46, snippets: 3}
+  uttype: {claims: 36, snippets: 2}
+  share-sheet: {claims: 46, snippets: 3}
+verdicts:
+  quick-look: minor
+  qlpreviewcontroller: minor
+  data-import-and-export: minor
+  transferable: minor
+  uttype: minor
+  share-sheet: minor
+findings:
+  - id: quick-look-1
+    page: quick-look
+    kind: code-differs
+    severity: low
+    where: "wiki/quick-look.md:68-71, Implementation, UIKit snippet"
+    page_says: "The UIKit snippet is QLPreviewController() plus present(...), with no Adapted label and no cut marker."
+    book_says: "The p.678 sample has a second statement under the comment 'Or, for navigation controllers...': navigationController?.push(quickLookController, animated: true). The page drops it with no marker and no sentence. [@ux-quick-look p.678]"
+    fix: "Add a '// …' marker where the line was cut (and the Adapted label), or say the book also prints a navigation-controller form; qlpreviewcontroller.md already flags that line."
+  - id: qlpreviewcontroller-1
+    page: qlpreviewcontroller
+    kind: strength
+    severity: low
+    where: "wiki/qlpreviewcontroller.md:23, When to use, third bullet"
+    page_says: "If you need the zoom transition, or dismissal callbacks -> adopt QLPreviewControllerDelegate."
+    book_says: "The author says the preview controller has a delegate protocol 'you can use, and I highly recommend that you do use it', and presents the one-function custom transition as the reason. The page makes the delegate conditional and drops the recommendation. [@ux-quick-look p.680]"
+    fix: "Say the book highly recommends adopting the delegate, for the transition from the tapped view and for dismiss, present and in-place edit callbacks."
+  - id: data-import-and-export-1
+    page: data-import-and-export
+    kind: strength
+    severity: low
+    where: "wiki/data-import-and-export.md:17, intro paragraph, last sentence"
+    page_says: "The question users ask first when an app ends is 'How do I get my data out?'"
+    book_says: "The author recounts his own experience: when his app came to an end, the first question he got from people was how to get their data out. It is one anecdote, not a general claim about users. [@ux-data-io p.968]"
+    fix: "Attribute it to the author's experience ('the author reports that...')."
+  - id: data-import-and-export-2
+    page: data-import-and-export
+    kind: strength
+    severity: low
+    where: "wiki/data-import-and-export.md:24, 25, 26, 30, Rules (basic types / custom type, placement, selected items, share sheet plus voice)"
+    page_says: "'If you share a custom model -> create a custom content type for it', 'Put import and export where people look first', 'reveal the export action once something is selected', 'Run export through the system share sheet, but keep your app's colors and fonts'."
+    book_says: "Each is hedged in the book: custom types 'you can create' (p.970); settings view is 'probably where most people will look first', editing context 'maybe it makes sense', and 'it depends' (p.976); contextual export 'may make sense' (p.978); share sheet 'probably ... nine times out of ten' and 'doesn't mean you can't' use your app's voice (p.981). [@ux-data-io p.970; @ux-data-io p.976; @ux-data-io p.978; @ux-data-io p.981]"
+    fix: "Keep the hedges ('consider', 'the book suggests', 'it depends') on these four bullets."
+  - id: transferable-1
+    page: transferable
+    kind: strength
+    severity: low
+    where: "wiki/transferable.md:4 (summary), :32 (Symbols, transferRepresentation row), :91 (Gotchas, second bullet)"
+    page_says: "List representations from most to least specific. Put the most specific type first and fall back to more general ones."
+    book_says: "The book's example lists the custom type first and text second, and says the app uses the first type it supports. It then calls the setup flexible because 'you can start with very generalized data types, or very specific depending on your use case'. Most-specific-first is the example, not a rule. [@ux-data-io pp.974-975]"
+    fix: "Say order is a preference list and the book's example goes specific to general; drop 'most specific first' as a rule in the summary and the table."
+  - id: transferable-2
+    page: transferable
+    kind: citation
+    severity: low
+    where: "wiki/transferable.md:17 (intro, 'the SwiftUI protocol') and :24 (When to use, fourth bullet)"
+    page_says: "Transferable is the SwiftUI protocol; the SwiftUI side of NSItemProvider (cited to ux-data-io p.972 and tech-drag-and-drop p.1122)."
+    book_says: "p.972 calls it a 'Swift first framework' with a declarative API and does not tie it to SwiftUI. p.1122 offers NSItemProvider 'as we did with UIKit' or Transferable. The SwiftUI/UIKit split is stated only in tech-live-photos (outside this page's sources). [@ux-data-io p.972; @tech-drag-and-drop p.1122; @tech-live-photos p.1153]"
+    fix: "Drop 'the SwiftUI protocol' from the intro, or add tech-live-photos p.1153 to sources and cite it."
+  - id: transferable-3
+    page: transferable
+    kind: citation
+    severity: low
+    where: "wiki/transferable.md:31 (Symbols, Transferable row) and :25 (When to use, fifth bullet)"
+    page_says: "Row: 'you provide one static property' cited to p.972. Bullet: 'declare a custom content type first' cited to p.973."
+    book_says: "The 'one thing to handle ... the transferRepresentation static property' sentence is on p.973, after the page break. The need for a content type, custom or best fit, is on p.974; creating custom types is on p.970. p.973 holds neither. [@ux-data-io pp.973-974]"
+    fix: "Cite p.973 for the Transferable row, and p.970 and p.974 for the custom content type bullet."
+  - id: transferable-4
+    page: transferable
+    kind: pointer
+    severity: low
+    where: "wiki/transferable.md:97, Gotchas, eighth bullet"
+    page_says: "A SwiftUI app and a UIKit app can exchange a drag; see drag-and-drop-swiftui.md#gotchas."
+    book_says: "The target gotcha only says a String dragged from SwiftUI is accepted by a UIKit drop view that looks for any text type (matches the book). The pointer line says apps can 'exchange' a drag, which is wider than that one direction and one type. [@tech-drag-and-drop p.1123]"
+    fix: "Rephrase to the target's claim: a String dragged from SwiftUI is accepted by a UIKit drop view that looks for a text type."
+  - id: transferable-5
+    page: transferable
+    kind: strength
+    severity: low
+    where: "wiki/transferable.md:99, Gotchas, last bullet"
+    page_says: "Keep the model layer Codable: you will want to save it, send it as JSON or share it later."
+    book_says: "It is the author's personal rule of thumb ('I always make my model layer conform to Codable because eventually, I'll need to ...'), and p.971 says 'I generally start by' doing so. The page gives it as an instruction without attribution. [@tech-airdrop p.1053; @ux-data-io p.971]"
+    fix: "Write it as the author's habit: the author makes his model layer Codable from the start."
+  - id: uttype-1
+    page: uttype
+    kind: citation
+    severity: medium
+    where: "wiki/uttype.md:23, 24, 29, 33-38, 40, 55 (When to use, Setup table and bullets, Example intro), :77 (Gotchas, first bullet)"
+    page_says: "The Info-tab field explanations are cited to p.1047 (Exported Type Identifiers rows, the public.json bullet, the three-letter limit) and p.1048 (Document Types rows and bullet); the first snippet is cited to p.1048 only."
+    book_says: "The field text for Description, Identifier, Conforms To, Extensions and the three-letter note is on p.1046; the Document Types text (Types, Handler Rank, 'tells iOS your app can open it') is on p.1047. The screenshots (p.1047 and p.1048) show only the values, not the explanations. The UTType sample ends on p.1049, not p.1048. [@tech-airdrop pp.1046-1049]"
+    fix: "Shift the Exported Type Identifiers citations to pp.1046-1047 and the Document Types ones to pp.1047-1048; cite pp.1048-1049 for the snippet."
+  - id: uttype-2
+    page: uttype
+    kind: unsupported
+    severity: low
+    where: "wiki/uttype.md:24, When to use, fourth bullet"
+    page_says: "If your app should open its own type (AirDrop, Files) -> also add the type under Document Types, with handler rank Owner."
+    book_says: "Searched the tech-airdrop excerpt and raw/chapters/tech-airdrop.md: the Document Types step is introduced for AirDrop only ('if you see this type ... my app can open it'). Files as a use case appears nowhere in the step. [@tech-airdrop p.1047]"
+    fix: "Drop '(AirDrop, Files)' or write '(the book's AirDrop example)'."
+  - id: uttype-3
+    page: uttype
+    kind: strength
+    severity: low
+    where: "wiki/uttype.md:4 (summary), :22 (When to use, second bullet), :78 (Gotchas, second bullet)"
+    page_says: "A custom model needs its own type; if you share a custom model, create a custom type; put the custom type first."
+    book_says: "The book says you 'can create custom types' for wholesale sharing of a custom model (p.970). Every representation needs a content type, 'either a custom content type ... or something that fits it best' (p.974). The custom-type-first order is the book's example, with generalized-first also allowed (p.975). [@ux-data-io p.970; @ux-data-io p.974; @ux-data-io p.975]"
+    fix: "Soften 'needs' to 'can have' in the summary and bullet; present custom-first as the book's example."
+  - id: share-sheet-1
+    page: share-sheet
+    kind: strength
+    severity: low
+    where: "wiki/share-sheet.md:30, Rules, last bullet"
+    page_says: "Don't query the pasteboard at launch or similar lifecycle points: iOS keeps showing an alert. The editing menu avoids it."
+    book_says: "The book calls adding items to the editing menu 'a wonderful option to avoid the constant alert' that iOS shows when the app queries the pasteboard at launch or similar points. It gives no prohibition on querying the pasteboard. [@ux-data-io p.983]"
+    fix: "Drop the 'Don't' sentence; keep that the editing menu avoids the alert iOS shows on pasteboard reads at launch."
+notes: "All 15 code blocks compared line by line with the cited pages; codediff.md found no added or changed line, and the only silent cut is the push line in quick-look-1. Every Not in the book bullet and every 'not shown' cell checked with rg over raw/chapters/ and is true. Pointers to loading-states, airdrop, cssearchableindex, uiviewcontrollerrepresentable and nsitemprovider checked; all targets state the rule. qlpreviewcontroller.md:141 says QLPreviewingController and custom thumbnails 'appear only in the takeaways'; p.677 also announces both uses (imprecise, not filed). The book's own typos are followed or flagged correctly on every page."

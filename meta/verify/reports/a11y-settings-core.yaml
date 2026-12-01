@@ -1,0 +1,83 @@
+cluster: a11y-settings-core
+pages_checked:
+  - accessibility-preferences
+  - reduce-motion
+  - reduce-transparency
+  - swiftui-conditional-modifiers
+  - accessibility-color-settings
+  - bold-text-and-button-shapes
+  - accessibility-environment-values
+  - environmentkey
+checked:
+  accessibility-preferences: {claims: 46, snippets: 2}
+  reduce-motion: {claims: 34, snippets: 2}
+  reduce-transparency: {claims: 42, snippets: 3}
+  swiftui-conditional-modifiers: {claims: 30, snippets: 2}
+  accessibility-color-settings: {claims: 40, snippets: 3}
+  bold-text-and-button-shapes: {claims: 30, snippets: 3}
+  accessibility-environment-values: {claims: 32, snippets: 1}
+  environmentkey: {claims: 28, snippets: 3}
+verdicts:
+  accessibility-preferences: minor
+  reduce-motion: clean
+  reduce-transparency: minor
+  swiftui-conditional-modifiers: minor
+  accessibility-color-settings: clean
+  bold-text-and-button-shapes: minor
+  accessibility-environment-values: minor
+  environmentkey: clean
+findings:
+  - id: accessibility-preferences-1
+    page: accessibility-preferences
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-preferences.md:26, Rules, sixth bullet"
+    page_says: "In UIKit, observe with a Combine publisher from NotificationCenter and keep the subscription; selector observers are an Objective-C carryover; any of the three works."
+    book_says: "Combine is the method the author tends to favor and personally considers the most modern and maintainable; the book then says any approach works and the choice is the reader's. The selector route is 'more of a carryover pattern'. [@a11y-notifications pp.248-250]"
+    fix: "Mark Combine as the author's preference ('the book favors Combine') instead of opening the bullet with an imperative that the same bullet then withdraws."
+
+  - id: reduce-transparency-1
+    page: reduce-transparency
+    kind: strength
+    severity: low
+    where: "wiki/reduce-transparency.md:21, Rules, first bullet, second sentence"
+    page_says: "Blurred views made from background materials become more opaque or a solid color."
+    book_says: "If Reduce Transparency is on, the author says to consider making blurred views, commonly built from background materials, more opaque or using a solid color in their place. [@a11y-preferences p.275]"
+    fix: "Keep the book's 'consider' for the material and solid-color option (the blur removal in the fix samples on pp.235-236 stays a rule)."
+
+  - id: swiftui-conditional-modifiers-1
+    page: swiftui-conditional-modifiers
+    kind: unsupported
+    severity: low
+    where: "wiki/swiftui-conditional-modifiers.md:73, Pitfalls, first bullet"
+    page_says: "The p.239 fix closes the asyncAfter closure but not .onAppear."
+    book_says: "The p.239 sample prints two opening braces (.onAppear and asyncAfter) and one closing brace, which sits at the .onAppear indent. Which brace is missing is not stated, and by indentation the reading is the opposite. [@a11y-adaptable p.239]"
+    fix: "Say only that one closing brace is missing in the printed sample, without naming which closure is left open."
+
+  - id: swiftui-conditional-modifiers-2
+    page: swiftui-conditional-modifiers
+    kind: summary
+    severity: low
+    where: "wiki/swiftui-conditional-modifiers.md:4, frontmatter summary (and the manifest entry)"
+    page_says: "Do not branch with if to apply a modifier: it changes the view's identity and breaks animations."
+    book_says: "The author does not recommend the .if extension 'for most cases', and for two returned views the stated reason is two instances to maintain. He adds that returning two different views is sometimes what you want or unavoidable. [@a11y-adaptable pp.239-241]"
+    fix: "Add 'in most cases' (or 'usually') to the summary so it matches the Rules and the last Rules bullet."
+
+  - id: bold-text-and-button-shapes-1
+    page: bold-text-and-button-shapes
+    kind: summary
+    severity: low
+    where: "wiki/bold-text-and-button-shapes.md:4, frontmatter summary (and the manifest entry)"
+    page_says: "Text styles get bolder on their own."
+    book_says: "Most SwiftUI views will likely get heavier text by default when they rely on Text Styles, which is a hedge ('likely'), and it is said of SwiftUI only. [@a11y-preferences p.283]"
+    fix: "Write 'SwiftUI text styles likely get bolder on their own', as the body does."
+
+  - id: accessibility-environment-values-1
+    page: accessibility-environment-values
+    kind: citation
+    severity: low
+    where: "wiki/accessibility-environment-values.md:23, When to use, third bullet"
+    page_says: "If the same combination of values keeps coming back, wrap it in a custom environment key. [@a11y-preferences p.285]"
+    book_says: "p.285 only sets up the two checks (scale animation and Reduce Motion, blur and Reduce Transparency). The advice to consider a custom environment key when you keep coming back to a compound check is printed after the page break. [@a11y-preferences p.286]"
+    fix: "Cite pp.285-286 (or p.286), as the environmentkey page does."
+notes: "All 8 pages read in full against the excerpts; all 18 snippets compared line by line and match the printed code (the codediff was empty and order, cut markers and Adapted labels hold). Every Not in the book bullet and every not shown cell was searched across raw/chapters/ and holds (Differentiate Without Color, Button Shapes and Grayscale have no UIKit API anywhere in the book; accessibilityIgnoresInvertColors occurs only in the p.261 comment; VisualEffectView(visualFX:) is only used on p.236). Pointers (reduce-motion to swiftui-conditional-modifiers, the environment-value table rows to assistive-technology-status and switch-control, accessibility-preferences UIKit anchor) were opened and state what they point to. Rules that look omitted here (VoiceOver clutter, Switch Control animations, 7:1 contrast) live on assistive-technology-status, switch-control and color-contrast. No high or medium findings."

@@ -1,0 +1,161 @@
+cluster: a11y-dynamic-type
+pages_checked:
+  - dynamic-type
+  - dynamic-type-uikit
+  - uifontmetrics
+  - dynamic-type-custom-fonts
+  - dynamic-type-layout
+  - dynamic-type-size-limits
+  - dynamic-type-testing
+  - image-scaling-for-accessibility-sizes
+  - text-truncation-and-wrapping
+checked:
+  dynamic-type: {claims: 36, snippets: 3}
+  dynamic-type-uikit: {claims: 30, snippets: 4}
+  uifontmetrics: {claims: 32, snippets: 3}
+  dynamic-type-custom-fonts: {claims: 28, snippets: 3}
+  dynamic-type-layout: {claims: 36, snippets: 4}
+  dynamic-type-size-limits: {claims: 36, snippets: 4}
+  dynamic-type-testing: {claims: 30, snippets: 2}
+  image-scaling-for-accessibility-sizes: {claims: 32, snippets: 2}
+  text-truncation-and-wrapping: {claims: 24, snippets: 2}
+verdicts:
+  dynamic-type: minor
+  dynamic-type-uikit: minor
+  uifontmetrics: minor
+  dynamic-type-custom-fonts: minor
+  dynamic-type-layout: clean
+  dynamic-type-size-limits: clean
+  dynamic-type-testing: minor
+  image-scaling-for-accessibility-sizes: minor
+  text-truncation-and-wrapping: minor
+findings:
+  - id: dynamic-type-1
+    page: dynamic-type
+    kind: gap-claim
+    severity: low
+    where: "wiki/dynamic-type.md:100, Pitfalls, last bullet (Not in the book)"
+    page_says: "The size of each style at the other settings is not in the book; the pages give only the default (Large) table and the 14 to 53 point body range."
+    book_says: "The same chapter prints sizes for caption1, headline and subheadline at the default, Accessibility Large and Extra Large settings (12/17/15, 32/40/36, 43/53/49) in its custom-weight log. [@a11y-dynamic-type pp.212-213] Searched rg for the sizes across the book: no full per-style table beyond the Large tab on a11y-adaptable p.243, so the gap is real for most styles but partial."
+    fix: "Say the book gives a full table only for Large and sizes for three styles at a few other settings (link dynamic-type-custom-fonts, which cites pp.212-213)."
+
+  - id: dynamic-type-uikit-1
+    page: dynamic-type-uikit
+    kind: unsupported
+    severity: low
+    where: "wiki/dynamic-type-uikit.md:23, When to use, third bullet"
+    page_says: "Observe the change if you need to run your own code when the size changes (resize a control, log, load other assets)."
+    book_says: "The book says both observation routes are places to apply logic to things other than the text size, and the trait route hands you the previous trait collection for application logic. 'Load other assets' is not mentioned. [@a11y-dynamic-type pp.200-201]"
+    fix: "Drop 'load other assets' or write 'apply logic other than the text size'; 'resize a control' belongs to p.206, outside this page's sources."
+
+  - id: dynamic-type-uikit-2
+    page: dynamic-type-uikit
+    kind: other
+    severity: low
+    where: "wiki/dynamic-type-uikit.md:65, Example, sentence above the Combine snippet"
+    page_says: "Subscribing to the notification with Combine 'also works for a view hosted in SwiftUI'."
+    book_says: "The book says the notification method is perfectly fine to use in SwiftUI, in contrast to registerForTraitChanges, which needs a view housed in a UIHostingController. [@a11y-dynamic-type p.200]"
+    fix: "Write 'which also works in SwiftUI' (the book makes no statement about a hosted UIKit view)."
+
+  - id: uifontmetrics-1
+    page: uifontmetrics
+    kind: citation
+    severity: low
+    where: "wiki/uifontmetrics.md:37 (Symbols, adjustsFontForContentSizeCategory row) and :91 (Gotchas, first bullet)"
+    page_says: "adjustsFontForContentSizeCategory must be true on the label, or the scaled font stays at the size it had when assigned; cited to pp.202-203."
+    book_says: "pp.202-203 only show the samples with the flag set to true. The consequence of leaving it off is stated on p.206, and there for a label with a preferredFont(forTextStyle:) font, not for a scaledFont(for:) font. [@a11y-dynamic-type p.206]"
+    fix: "Cite p.206 and say the book makes the point about preferredFont; present the scaledFont case as the same behavior by analogy, or cut it."
+
+  - id: uifontmetrics-2
+    page: uifontmetrics
+    kind: code-differs
+    severity: low
+    where: "wiki/uifontmetrics.md:76-87, third snippet (Adapted from pp.205-207)"
+    page_says: "Initializer and sink-closure excerpts of ScaledControl with `// …` after the widthConstraint line and at the end of each part."
+    book_says: "The initializer prints borderColor, backgroundColor, addSubview and two centering constraints between the borderWidth line and the widthConstraint line, and the sink closure prints a heightConstraint line between the width and borderWidth lines; none of these cuts has a marker. The comments `// In the initializer` and `// In the notification's sink closure` are the writer's. [@a11y-dynamic-type pp.205-206]"
+    fix: "Put a `// …` line at the two unmarked cuts (after the borderWidth line; after the width constraint line in the sink closure)."
+
+  - id: uifontmetrics-3
+    page: uifontmetrics
+    kind: gap-claim
+    severity: low
+    where: "wiki/uifontmetrics.md:97, Gotchas, Not in the book bullet on how the font file gets into the app"
+    page_says: "How the font file `alarmclock` or `Futuro-Bold` gets into the app is not in the book."
+    book_says: "Searched rg for UIAppFonts and alarmclock.ttf: the book prints the key in a plutil conversion of the sample's Info.plist (UIAppFonts with alarmclock.ttf) and as 'Fonts provided by application' in an Info.plist editor transcription, without explaining it. [@journal-plutil p.1446; @ux-state-restoration p.739]"
+    fix: "Reword to 'no chapter explains how to register a font; the sample Info.plist lists alarmclock.ttf under UIAppFonts on journal-plutil p.1446', or note the incidental mention."
+
+  - id: dynamic-type-custom-fonts-1
+    page: dynamic-type-custom-fonts
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-custom-fonts.md:22, Rules, second bullet"
+    page_says: "If you do use a custom font, keep it to a few places, such as headers or titles, so it adds personality with less risk."
+    book_says: "If you do consider custom fonts, the author says 'perhaps' save them for limited uses, and that using one only for headers or titles 'might work nicely'. [@ux-text p.934]"
+    fix: "Write it as the author's suggestion: consider limiting a custom font to headers or titles."
+
+  - id: dynamic-type-custom-fonts-2
+    page: dynamic-type-custom-fonts
+    kind: gap-claim
+    severity: low
+    where: "wiki/dynamic-type-custom-fonts.md:84, Pitfalls, first Not in the book bullet"
+    page_says: "The pages do not show how the font file gets into the app."
+    book_says: "Same as uifontmetrics-3: the book prints UIAppFonts with alarmclock.ttf (plutil output) and 'Fonts provided by application' (Info.plist editor), without explanation. [@journal-plutil p.1446; @ux-state-restoration p.739]"
+    fix: "Add one line that another chapter shows the plist key only incidentally, with no instruction."
+
+  - id: dynamic-type-testing-1
+    page: dynamic-type-testing
+    kind: citation
+    severity: low
+    where: "wiki/dynamic-type-testing.md:64, Reading the result, first row"
+    page_says: "Text that stays the same size at the largest setting means it uses a fixed size or lacks the UIKit opt-in; cited to pp.222-224."
+    book_says: "pp.222-224 only describe testing at the smallest and largest sizes and the Environment Overrides. The diagnosis (fixed size, missing opt-in) is on pp.197-198 and p.207, outside this page's sources. [@a11y-dynamic-type p.207]"
+    fix: "Cite pp.197 and 207 (add them to the page's sources) or cut the 'What it means' cell and keep only the links."
+
+  - id: dynamic-type-testing-2
+    page: dynamic-type-testing
+    kind: gap-claim
+    severity: low
+    where: "wiki/dynamic-type-testing.md:75, Tips, bullet on PreviewProvider (Not in the book: #Preview macro)"
+    page_says: "Previews written with the `#Preview` macro or `dynamicTypeSize` are not in the book."
+    book_says: "Searched rg for '#Preview': the book prints `#Preview { }` in other chapters, though none sets a size category or dynamicTypeSize. [@a11y-settings p.350; @journal-assets p.1456]"
+    fix: "Say the book shows no Dynamic Type preview written with `#Preview` or `dynamicTypeSize`, rather than that `#Preview` is absent."
+
+  - id: image-scaling-for-accessibility-sizes-1
+    page: image-scaling-for-accessibility-sizes
+    kind: strength
+    severity: low
+    where: "wiki/image-scaling-for-accessibility-sizes.md:21-23, Rules, first three bullets"
+    page_says: "Scale glyphs and icons that help users navigate, not imagery in general; if users could not see an icon well, scale it; if Apple scales a similar glyph, follow its example."
+    book_says: "The protocol is 'meant for glyphs and icons primarily'; such imagery is 'a candidate'; the fit may not always be right and there are no cut-and-dry rules; the author thinks he 'should probably' follow Apple and 'should probably' adopt it. [@a11y-images pp.160-161]"
+    fix: "Keep the book's hedges ('probably', 'candidate') and mark the two questions as the author's way of deciding."
+
+  - id: image-scaling-for-accessibility-sizes-2
+    page: image-scaling-for-accessibility-sizes
+    kind: unsupported
+    severity: low
+    where: "wiki/image-scaling-for-accessibility-sizes.md:34, How it works, first bullet (and :74, Pitfalls, third bullet)"
+    page_says: "Images change when the content size category moves into or out of the accessibility sizes; below the accessibility sizes nothing changes."
+    book_says: "The book's sentence on when images update is hard to parse; the code comment beside it says the image resizes when isAccessibilityCategory is true, and p.158 says the larger the accessibility size, the larger the image. The page picks one reading ('moves into or out of') without saying the sentence is unclear. [@a11y-images pp.154,158]"
+    fix: "Say images resize while the category is within the accessibility sizes (the code comment), mention that the book's sentence is unclear, and list it as a doubt."
+
+  - id: text-truncation-and-wrapping-1
+    page: text-truncation-and-wrapping
+    kind: strength
+    severity: low
+    where: "wiki/text-truncation-and-wrapping.md:24, Rules, fourth bullet"
+    page_says: "Never cut off text that confirms an action, or text that is part of a larger body of information."
+    book_says: "There are a few design reasons to clip text; for text in a larger body of information 'typically, you'll want to avoid it', and that is doubly true when it confirms an action. [@ux-text p.932]"
+    fix: "Write 'avoid cutting off ... especially text that confirms an action' instead of 'never'."
+
+  - id: text-truncation-and-wrapping-2
+    page: text-truncation-and-wrapping
+    kind: summary
+    severity: low
+    where: "wiki/text-truncation-and-wrapping.md:4, summary"
+    page_says: "Give labels flexible height so they wrap, or a minimum scale factor, so text that confirms an action is never cut off."
+    book_says: "With a minimum scale factor the text may still be clipped when no size fits. The page's own Pitfalls say so. [@ux-text p.934]"
+    fix: "Say 'so text that confirms an action is not cut off', or name flexible height as the safe route and the scale factor as the fallback."
+notes: |
+  No high or medium findings. Snippets match the printed code; the only unlabeled drops are in the third uifontmetrics snippet. dynamic-type-layout and dynamic-type-size-limits are clean: every rule, table row, snippet and Not in the book bullet traced to the excerpts, including the AdaptableStackView and label2/label3 doubts, which the book's own text and code support.
+  Judgment calls for 6.3, none flagged: (1) dynamic-type-uikit.md:17 says 'nothing is on by default' (derived from p.207 and ux-text p.928, outside that page's sources); (2) the Cost and Use when cells of the tables in dynamic-type-size-limits.md:30-33 and text-truncation-and-wrapping.md:30-33 are the writer's inference from the cited pages; (3) the Usage item on Accessibility Inspector in dynamic-type-testing.md:58 has no citation; (4) layout Rule 2 ('flip the stack') states as an imperative what the book offers as 'two common approaches you can use'; (5) the audit warning text on dynamic-type.md:104 rests on the p.366 figure transcription plus p.368 prose, which is allowed for How to test.
+  The cards' Notes (heavy label vs textLabel, AdaptableStackView else-if branch, p.225 prose against the code, label2/label3) are all followed or flagged as doubts by the pages.

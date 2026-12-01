@@ -1,0 +1,170 @@
+cluster: tech-cloudkit
+pages_checked: [cloudkit, cloudkit-data-model, cloudkit-subscriptions, cloudkit-sharing, cloudkit-account-status, cksyncengine-rules, cksyncengine, cksyncengine-sync-layer, sync-data-with-cloudkit, cloudkit-sync-checklist]
+checked:
+  cloudkit: {claims: 40, snippets: 3}
+  cloudkit-data-model: {claims: 36, snippets: 3}
+  cloudkit-subscriptions: {claims: 26, snippets: 1}
+  cloudkit-sharing: {claims: 42, snippets: 6}
+  cloudkit-account-status: {claims: 26, snippets: 2}
+  cksyncengine-rules: {claims: 38, snippets: 3}
+  cksyncengine: {claims: 42, snippets: 5}
+  cksyncengine-sync-layer: {claims: 36, snippets: 5}
+  sync-data-with-cloudkit: {claims: 55, snippets: 0}
+  cloudkit-sync-checklist: {claims: 36, snippets: 0}
+verdicts:
+  cloudkit: minor
+  cloudkit-data-model: minor
+  cloudkit-subscriptions: minor
+  cloudkit-sharing: clean
+  cloudkit-account-status: minor
+  cksyncengine-rules: minor
+  cksyncengine: minor
+  cksyncengine-sync-layer: minor
+  sync-data-with-cloudkit: minor
+  cloudkit-sync-checklist: minor
+findings:
+  - id: cloudkit-1
+    page: cloudkit
+    kind: unsupported
+    severity: low
+    where: "wiki/cloudkit.md:25, Rules, third bullet (also sync-data-with-cloudkit.md:17, 31, 46 and cloudkit-sync-checklist.md:101, which repeat it)"
+    page_says: "If the user is not signed in to iCloud, keep working from the local cache. [@tech-cloudkit p.1067]"
+    book_says: "Only the flow-chart image on p.1067 has a Signed In (NO) arrow to a Work w/ local cache box. The text says the status must be available to sync anything but the public database [@tech-cloudkit p.1059] and that you check the user is signed in [@tech-cloudkit p.1066]; no sentence tells the app to work from a local cache. A Rule may not rest on a figure alone."
+    fix: "Move the signed-out behavior to How it works, where the diagram is already listed, or word it as what the book's diagram shows; keep the Rules bullet to what p.1059 and p.1066 say."
+  - id: cloudkit-2
+    page: cloudkit
+    kind: strength
+    severity: low
+    where: "wiki/cloudkit.md:4 (summary) and :21, Rules, first bullet"
+    page_says: "CloudKit is the default choice for syncing across a user's Apple devices. / If the app should show the same data on all of a user's Apple devices, sync it with CloudKit."
+    book_says: "CloudKit is likely the best choice [@tech-cloudkit p.1055]; for most cases a great option, and you should probably go with it [@tech-cloudkit p.1057]. The book hedges it as the author's judgment, not an unconditional default."
+    fix: "Write 'likely the best choice' or 'the book recommends it for most apps' in the summary and the rule."
+  - id: cloudkit-data-model-1
+    page: cloudkit-data-model
+    kind: other
+    severity: low
+    where: "wiki/cloudkit-data-model.md:21, When to use, first bullet"
+    page_says: "If the data belongs to the signed-in user, or to what others shared with them, pick the private database; shared data shows up through the shared database."
+    book_says: "Private is scoped to the user's own iCloud account; the shared database is where someone else's data that is shared with you shows up, housed in their private database [@tech-cloudkit p.1060]. Data others shared with the user belongs to the shared database, not the private one."
+    fix: "Split it: user's own data, pick the private database; data another person shared with the user, read it through the shared database."
+  - id: cloudkit-data-model-2
+    page: cloudkit-data-model
+    kind: gap-claim
+    severity: low
+    where: "wiki/cloudkit-data-model.md:84, Gotchas, second Not in the book bullet"
+    page_says: "Not in the book: how to create or save a zone. The only sample on these pages that touches zones is the modifyRecordZones call above."
+    book_says: "Searched raw/chapters for CKRecordZone(zoneName and saveZone. The book prints CKRecordZone(zoneName: \"ShoppingLists\") on p.1069 [@tech-cloudkit p.1069] and queues .saveZone(CKRecordZone(zoneName: MyZone)) as a pending database change for CKSyncEngine [@tech-cksyncengine p.1086; @tech-cksyncengine p.1095]. Only saving a zone by hand with CloudKit operations is unprinted."
+    fix: "Narrow the gap to creating and saving a zone with plain CloudKit calls, and add one line that p.1069 builds a zone and p.1086 queues .saveZone for the engine (link cloudkit-sharing and cksyncengine)."
+  - id: cloudkit-subscriptions-1
+    page: cloudkit-subscriptions
+    kind: gap-claim
+    severity: low
+    where: "wiki/cloudkit-subscriptions.md:68, Gotchas, second Not in the book bullet"
+    page_says: "Not in the book: the capabilities and registration the silent push needs (background modes, remote notification registration)."
+    book_says: "Searched raw/chapters for registerForRemoteNotifications and remote-notification. The Notifications chapter prints UIApplication.shared.registerForRemoteNotifications() in application(_:didFinishLaunchingWithOptions:), commented 'If you're going to use remote notifications' [@tech-notifications p.1225], and says CloudKit background notifications need no permission [@tech-notifications p.1224]. Background modes and capabilities are not printed anywhere."
+    fix: "Keep background modes and capability setup as the gap, and say that remote notification registration is on tech-notifications p.1225 (link the page that cites it)."
+  - id: cloudkit-subscriptions-2
+    page: cloudkit-subscriptions
+    kind: unsupported
+    severity: low
+    where: "wiki/cloudkit-subscriptions.md:22, When to use, second bullet"
+    page_says: "If the app only ever uses the default zone, or never supports sharing, a CKRecordZoneSubscription is enough, mostly."
+    book_says: "The book says to stick with CKDatabaseSubscription 'unless you're only dealing with the default zone', and that if you know you are not supporting sharing you can get away with a record zone subscription, mostly [@tech-cloudkit pp.1076-1077]. It names no alternative for an app that uses only the default zone."
+    fix: "Attach the CKRecordZoneSubscription advice to apps that do not support sharing only; for the default-zone-only case, say the book names no alternative."
+  - id: cloudkit-subscriptions-3
+    page: cloudkit-subscriptions
+    kind: api-name
+    severity: low
+    where: "wiki/cloudkit-subscriptions.md:17 and :35, intro and Symbols table"
+    page_says: "The handler lives in the app delegate; the row names it a UIApplicationDelegate method."
+    book_says: "p.1065 prints only func application(_:didReceiveRemoteNotification:fetchCompletionHandler:) and never says where it lives or names UIApplicationDelegate [@tech-cloudkit p.1065]. UIApplicationDelegate is not printed anywhere in tech-cloudkit; the chapter names only UIApplicationDelegateAdaptor, on p.1071."
+    fix: "Write 'an application(_:didReceiveRemoteNotification:fetchCompletionHandler:) method, as the book prints it' and drop the UIApplicationDelegate label, or cite the page that names the delegate."
+  - id: cloudkit-account-status-1
+    page: cloudkit-account-status
+    kind: unsupported
+    severity: low
+    where: "wiki/cloudkit-account-status.md:24, When to use, fourth bullet"
+    page_says: "If the account changes while the app runs, observe CKAccountChanged and check the status again."
+    book_says: "p.1074 says to observe CKAccountChanged, to query the status once the stack starts, and to begin syncing only on a good status; p.1075 says to subscribe to changes and also check the status when you fire things up [@tech-cloudkit pp.1074-1075]. It never says to re-check the status when a change arrives; the handleStatus body is not printed."
+    fix: "Say 'observe CKAccountChanged' and, separately, 'check the status at startup'; mark the re-check on a change as the book's implied use of handleStatus, or drop it."
+  - id: cksyncengine-rules-1
+    page: cksyncengine-rules
+    kind: strength
+    severity: low
+    where: "wiki/cksyncengine-rules.md:50, How it works, Gain and Cost table, second row"
+    page_says: "Gain: Sync logic gets simpler, no rebuilding full records on the fly."
+    book_says: "The author writes 'in my opinion, your sync logic becomes simpler' [@tech-cksyncengine p.1100]. The first table row marks the author's view; this row states the gain as fact."
+    fix: "Write 'the author finds sync logic simpler' in the Gain cell."
+  - id: cksyncengine-1
+    page: cksyncengine
+    kind: citation
+    severity: low
+    where: "wiki/cksyncengine.md:17 and :21, intro and When to use, first bullet"
+    page_says: "CKSyncEngine is CloudKit's high-level sync API from iOS 17 [@tech-cksyncengine pp.1080-1082]. If you sync CloudKit data on iOS 17 or later, use the engine [@tech-cksyncengine p.1080]."
+    book_says: "iOS 17, the high-level API on top of CloudKit, and the 'use this for iOS 17 and up' advice are on pp.1078-1079 [@tech-cksyncengine p.1078; @tech-cksyncengine p.1079], outside this page's sources. p.1080 only says token management, subscriptions and operation scheduling are handled for you."
+    fix: "Widen the page's sources to p.1078-1079 and cite them, or cite the cksyncengine-rules page's claim by pointer instead."
+  - id: cksyncengine-2
+    page: cksyncengine
+    kind: code-differs
+    severity: low
+    where: "wiki/cksyncengine.md:117-123, Example, last code block"
+    page_says: "One block holds mySyncEngine.state.add(pendingDatabaseChanges: [ .saveZone(...)]) followed by case .stateUpdate(let state): let data = ...; try? data.write(to: syncTokenURL), with no Adapted from label or separator."
+    book_says: "The two lines are separate samples, on p.1086 and p.1098 [@tech-cksyncengine p.1086; @tech-cksyncengine p.1098]. Each line matches its page, but a statement followed by a case label is not code that exists in the book."
+    fix: "Split into two blocks, one per sample, or add an Adapted from line citing both pages and a separating comment."
+  - id: cksyncengine-3
+    page: cksyncengine
+    kind: pointer
+    severity: medium
+    where: "wiki/cksyncengine.md:96 and :132 (and cksyncengine-sync-layer.md:106, :124)"
+    page_says: "Applying the fetched changes (p.1085) is in [A CKSyncEngine sync layer, end to end]. The Gotchas bullet names updateWith(record:) 'in the apply example (p.1085)'."
+    book_says: "The apply(changes:) loop on p.1085 (update or append by recordName, remove deletions, save the store) [@tech-cksyncengine p.1085] is printed on neither page. The sync-layer page cuts the case with // … and says the apply loop matches the one on the CKSyncEngine page. Each page sends the reader to the other, and the loop is nowhere in the wiki."
+    fix: "Print the short apply(changes:) loop on the CKSyncEngine page, where updateWith(record:) is flagged, and let the sync-layer page point there, or have the sync-layer page print its p.1096 loop and drop the circular claim."
+  - id: cksyncengine-sync-layer-1
+    page: cksyncengine-sync-layer
+    kind: code-differs
+    severity: low
+    where: "wiki/cksyncengine-sync-layer.md:64-76, Example, second code block (init(name:))"
+    page_says: "The block ends with self.syncRecord = record and the closing brace; a // … stands between the encryptedValues line and self.syncRecord."
+    book_says: "After self.syncRecord = record the book keeps self.zoneID = zoneID and self.recordID = recordID [@tech-cksyncengine p.1088]. The marker covers the earlier self.syncRecordData = nil line, but these two trailing lines are dropped with no marker."
+    fix: "Add a // … after self.syncRecord = record, or keep the two assignments."
+  - id: cksyncengine-sync-layer-2
+    page: cksyncengine-sync-layer
+    kind: pointer
+    severity: low
+    where: "wiki/cksyncengine-sync-layer.md:106 and :124"
+    page_says: "The batch method and the apply loop match those on [CKSyncEngine]. The apply sample on [CKSyncEngine] prints another name for the update method."
+    book_says: "cksyncengine.md prints the batch method but no apply sample; it only has a Gotchas bullet about updateWith(record:) and a call to apply(changes:) [@tech-cksyncengine p.1085]. See cksyncengine-3."
+    fix: "After cksyncengine-3 is fixed, say 'the apply loop on p.1085 is on the CKSyncEngine page'; until then, link the raw listing at p.1085."
+  - id: cksyncengine-sync-layer-3
+    page: cksyncengine-sync-layer
+    kind: citation
+    severity: low
+    where: "wiki/cksyncengine-sync-layer.md:17, intro paragraph"
+    page_says: "The example app saves favorite national parks, synced between iPhone and iPad [@tech-cksyncengine p.1087]."
+    book_says: "p.1087 says only that the app saves favorite park names [@tech-cksyncengine p.1087]. Syncing across a user's iPhone and iPad is on p.1080 [@tech-cksyncengine p.1080], outside this page's sources."
+    fix: "Drop 'synced between iPhone and iPad' or widen the sources to include p.1080."
+  - id: cksyncengine-sync-layer-4
+    page: cksyncengine-sync-layer
+    kind: strength
+    severity: low
+    where: "wiki/cksyncengine-sync-layer.md:21, When to use, first bullet"
+    page_says: "If you need a worked shape for a sync layer, copy the split: model, store, sync actor."
+    book_says: "The book lists Park, LocalStore and SyncEngine as 'the minimal parts at play might be' for its small example [@tech-cksyncengine p.1087], and leaves how the sync code and cache are coupled to the app [@tech-cksyncengine pp.1096-1097]. It does not tell readers to copy that split."
+    fix: "Write 'the book's example splits into model, store and sync actor; the book leaves the split to the app'."
+  - id: sync-data-with-cloudkit-1
+    page: sync-data-with-cloudkit
+    kind: unsupported
+    severity: low
+    where: "wiki/sync-data-with-cloudkit.md:23, Before you start, third bullet"
+    page_says: "If the app keeps its data in Core Data, the book only names NSPersistentCloudKitContainer and does not cover it; this playbook does not apply."
+    book_says: "The author says 'be aware' of the automatic Core Data and CloudKit sync and that NSPersistentCloudKitContainer is the API to look at; he has not used it [@tech-cloudkit p.1076]. The book never says a Core Data app cannot or should not follow the hand-built or CKSyncEngine route."
+    fix: "Say the book points Core Data apps to NSPersistentCloudKitContainer and has no detail on it, and drop 'this playbook does not apply'."
+  - id: cloudkit-sync-checklist-1
+    page: cloudkit-sync-checklist
+    kind: strength
+    severity: low
+    where: "wiki/cloudkit-sync-checklist.md:113, Hand-built sync layer, first item (the same one-line rule is in cloudkit.md:29 and sync-data-with-cloudkit.md:35)"
+    page_says: "The app subscribes with CKDatabaseSubscription to the private and the shared database, unless it only uses the default zone."
+    book_says: "The author prefers CKDatabaseSubscription for most apps, and adds that if you know you are not supporting sharing you can get away with a record zone subscription, mostly [@tech-cloudkit pp.1076-1077]. cloudkit-subscriptions.md carries that exemption; this item turns an opinion into a pass/fail check without it, so a no-sharing app with a record zone subscription would fail."
+    fix: "Add 'or the app does not support sharing and uses a record zone subscription' to the item."
+notes: "Sharing page is clean: all six snippets match pp.1068-1074 and the Not in the book gaps hold (no CKShare(rootRecord:) anywhere in the book; CKAcceptSharesOperation only in a comment on p.1072). The userRecord / userID adaptation in cloudkit.md:91-98 is allowed (declared name, flagged under Pitfalls, in the card Notes). Not flagged: kind and description cells of the Symbols tables that derive from printed code. Playbook and checklist Run and framework markers are right; their pointers to the Not in the book bullets on cloudkit-data-model, cloudkit-account-status, cksyncengine and cloudkit-subscriptions all resolve."

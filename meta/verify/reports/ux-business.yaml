@@ -1,0 +1,152 @@
+cluster: ux-business
+pages_checked: [paywall-design, paywall-timing, subscription-management, add-a-paywall, paywall-checklist, app-website]
+checked:
+  paywall-design: {claims: 40, snippets: 0}
+  paywall-timing: {claims: 42, snippets: 0}
+  subscription-management: {claims: 32, snippets: 2}
+  add-a-paywall: {claims: 36, snippets: 0}
+  paywall-checklist: {claims: 32, snippets: 0}
+  app-website: {claims: 40, snippets: 2}
+verdicts:
+  paywall-design: minor
+  paywall-timing: minor
+  subscription-management: minor
+  add-a-paywall: minor
+  paywall-checklist: minor
+  app-website: minor
+findings:
+  - id: paywall-design-1
+    page: paywall-design
+    kind: strength
+    severity: low
+    where: "wiki/paywall-design.md:29, Rules, ninth bullet"
+    page_says: "Check that the copy holds up in every flow."
+    book_says: "Take extra care to see how the copy holds up in several flows; the book does not say every flow. [@ux-purchases p.705]"
+    fix: "Write 'several flows' (or 'the flows you can think of') instead of 'every flow'."
+
+  - id: paywall-design-2
+    page: paywall-design
+    kind: strength
+    severity: low
+    where: "wiki/paywall-design.md:60, Pitfalls, second bullet"
+    page_says: "A trial offer shown to someone who has already used the trial is the kind of state mistake that customers do not forgive."
+    book_says: "Regular customers are not as forgiving as developers about these state mistakes; the book does not say they never forgive. [@ux-purchases p.705]"
+    fix: "Soften to 'customers are less forgiving of it than developers are'."
+
+  - id: paywall-timing-1
+    page: paywall-timing
+    kind: strength
+    severity: low
+    where: "wiki/paywall-timing.md:21-22, Rules, first and second bullets"
+    page_says: "Don't pitch right after launch, however good the paywall is."
+    book_says: "Even well-made comparisons would be received worse right after launch, and the author says you should try to avoid it. It is advice, not a prohibition. [@ux-purchases pp.693-694]"
+    fix: "Write 'Try to avoid a pitch right after launch' to keep the book's strength."
+
+  - id: paywall-timing-2
+    page: paywall-timing
+    kind: strength
+    severity: low
+    where: "wiki/paywall-timing.md:28, Rules, Discoverability, second bullet"
+    page_says: "Mark each paid feature as paid, with a lock icon or a 'pro' label, so it stays discoverable and nobody feels tricked."
+    book_says: "The author thinks it is a good idea to show clearly that a feature is paid, and suggests perhaps a lock icon or a pro label. [@ux-purchases p.695]"
+    fix: "Write 'Consider marking ...' or 'The book suggests marking ...'."
+
+  - id: subscription-management-1
+    page: subscription-management
+    kind: gap-claim
+    severity: medium
+    where: "wiki/subscription-management.md:71, Pitfalls, last bullet"
+    page_says: "Not in the book: how to schedule the reminder notification, or how to know whether the user granted permission for it."
+    book_says: "Searched raw/chapters/: tech-notifications prints requestAuthorization with a result closure, and the three-step recipe and sample for scheduling a local notification with UNNotificationRequest and triggers. [@tech-notifications p.1226; @tech-notifications pp.1230-1233]"
+    fix: "Reword to say the book covers it in tech-notifications and link [Local notifications and triggers](local-notifications.md) and [UNUserNotificationCenter](unusernotificationcenter.md); a status check outside the request callback is still not printed."
+
+  - id: subscription-management-2
+    page: subscription-management
+    kind: strength
+    severity: low
+    where: "wiki/subscription-management.md:24, Rules, fourth bullet (and the summary)"
+    page_says: "Keep important purchase information available inside the app, not elsewhere."
+    book_says: "Make this information available within the app and keep it there if you can, because it feels easier and adds no friction. [@ux-purchases p.702]"
+    fix: "Restore 'if you can', or write 'Prefer keeping ...'."
+
+  - id: add-a-paywall-1
+    page: add-a-paywall
+    kind: strength
+    severity: low
+    where: "wiki/add-a-paywall.md:28 (step 1), 42 and 43 (Done when, first two bullets)"
+    page_says: "Never right after launch. No paywall appears right after launch. Every paid feature in the interface is marked as paid."
+    book_says: "You should try to avoid a pitch at launch, and the author thinks it a good idea to mark paid features, perhaps with a lock icon or pro label. Both are advice. [@ux-purchases pp.693-694; @ux-purchases p.695]"
+    fix: "Use 'try to avoid' and 'consider marking' in step 1 and step 2, and keep the Done when bullets consistent with that."
+
+  - id: add-a-paywall-2
+    page: add-a-paywall
+    kind: citation
+    severity: low
+    where: "wiki/add-a-paywall.md:31, step 4"
+    page_says: "Count key actions or days of use locally and show the paywall at the threshold. [@ux-purchases p.699]"
+    book_says: "p.699 names counting key actions and time or days of use. The word 'locally' (track metrics locally in the app) is on p.694. [@ux-purchases p.694]"
+    fix: "Cite p.694 together with p.699."
+
+  - id: add-a-paywall-3
+    page: add-a-paywall
+    kind: unsupported
+    severity: low
+    where: "wiki/add-a-paywall.md:21-22, Before you start, first two bullets"
+    page_says: "Freemium app: do step 2, step 4 or both, and skip step 3. Subscription-required app: do step 3 and skip steps 2 and 4."
+    book_says: "p.694 lists the three techniques without a rule that excludes onboarding for freemium apps. p.697 ties the onboarding paywall to apps that require a subscription but does not say that metering is wrong for them. Only discoverability is tied to a free tier (p.694). Searched the excerpt and ux-onboarding for such a rule and found none. [@ux-purchases pp.694-697]"
+    fix: "Present the routing as the playbook's own reading (a free tier is needed for steps 2 and 4), or say that step 3 can also suit freemium apps."
+
+  - id: add-a-paywall-4
+    page: add-a-paywall
+    kind: gap-claim
+    severity: low
+    where: "wiki/add-a-paywall.md:34, step 7, Not in the book clause"
+    page_says: "Not in the book: scheduling the reminder, or knowing whether notifications are allowed."
+    book_says: "tech-notifications prints requesting authorization and scheduling a local notification with a trigger. [@tech-notifications p.1226; @tech-notifications pp.1230-1233]"
+    fix: "Follow the fix of subscription-management-1 and link the notification pages."
+
+  - id: paywall-checklist-1
+    page: paywall-checklist
+    kind: strength
+    severity: low
+    where: "wiki/paywall-checklist.md:27, 28, 48 and 52"
+    page_says: "Pass/fail items: the paywall is not presented at launch; every paid feature is marked as paid; the app states the timeframe, price and what will happen; the purchase state comes from StoreKit's APIs and notifications."
+    book_says: "The book words these as advice: try to avoid a launch pitch, I think marking is a good idea, consider the expectations pattern, and 'using StoreKit APIs and notifications you can keep tabs on state'. [@ux-purchases pp.693-695; @ux-purchases p.703; @ux-purchases p.705]"
+    fix: "Word these items as 'considered' or 'the book recommends', or mark them as the book's advice, so a custom backend is not failed."
+
+  - id: paywall-checklist-2
+    page: paywall-checklist
+    kind: citation
+    severity: low
+    where: "wiki/paywall-checklist.md:34, Checks, metered paywall item"
+    page_says: "A metered paywall counts key actions or days of use locally ... [@ux-purchases p.699]"
+    book_says: "'Locally' comes from p.694; p.699 names the key actions and the time or days. [@ux-purchases p.694]"
+    fix: "Cite p.694 together with p.699."
+
+  - id: paywall-checklist-3
+    page: paywall-checklist
+    kind: gap-claim
+    severity: low
+    where: "wiki/paywall-checklist.md:50, Checks, reminder item, Not in the book clause"
+    page_says: "Not in the book: scheduling the reminder and checking permission; see the page."
+    book_says: "tech-notifications prints requesting authorization and scheduling a local notification with a trigger. [@tech-notifications p.1226; @tech-notifications pp.1230-1233]"
+    fix: "Follow the fix of subscription-management-1."
+
+  - id: app-website-1
+    page: app-website
+    kind: strength
+    severity: low
+    where: "wiki/app-website.md:28, Rules, eighth bullet"
+    page_says: "Generating a rich link does not run JavaScript, so tags created dynamically are missed."
+    book_says: "The sample's comment is hedged: just in case JavaScript is not run when rich links are generated, the values must be in the source. [@ux-website p.1007]"
+    fix: "Write 'in case JavaScript is not run', as the book does."
+
+  - id: app-website-2
+    page: app-website
+    kind: other
+    severity: low
+    where: "wiki/app-website.md:58, Implementation, first sentence"
+    page_says: "The cited pages print HTML only."
+    book_says: "The cited ranges include the JSON site association samples, partly on p.1004 and in full on p.1006. They are on the universal-links page, but the cited pages do print JSON. [@ux-website p.1004; @ux-website p.1006]"
+    fix: "Say the page's Open Graph and Smart Banner samples are HTML, and the JSON samples are on the Universal Links page."
+notes: "Six pages, no high findings. Code snippets on subscription-management and app-website match the book (the app-website one drops only the book's comments). No pointer was broken: app-voice, deferred-login, flow-sketching and universal-links state what the links say. Strength drift on 'try to avoid', 'consider' and 'you can' is the main pattern; the playbook and checklist inherit it from the topic pages, and the 'every flow' wording of paywall-design-1 also appears in add-a-paywall step 8 and the checklist Run item, where it is scoped by the listed states. The refund prose-versus-code clash (p.701) and the missing word on p.699 are handled correctly."

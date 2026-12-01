@@ -1,0 +1,212 @@
+cluster: design-platform
+pages_checked: [gesture-design, safe-area, ipad-design, size-classes, ios-design-themes, breaking-conventions, design-review-checklist, design-robustness-checklist, ipad, polish-for-ipad, ipad-readiness-checklist]
+checked:
+  gesture-design: {claims: 42, snippets: 0}
+  safe-area: {claims: 26, snippets: 1}
+  ipad-design: {claims: 42, snippets: 0}
+  size-classes: {claims: 30, snippets: 3}
+  ios-design-themes: {claims: 36, snippets: 0}
+  breaking-conventions: {claims: 30, snippets: 0}
+  design-review-checklist: {claims: 48, snippets: 0}
+  design-robustness-checklist: {claims: 30, snippets: 0}
+  ipad: {claims: 24, snippets: 0}
+  polish-for-ipad: {claims: 48, snippets: 0}
+  ipad-readiness-checklist: {claims: 52, snippets: 0}
+verdicts:
+  gesture-design: minor
+  safe-area: minor
+  ipad-design: minor
+  size-classes: minor
+  ios-design-themes: minor
+  breaking-conventions: minor
+  design-review-checklist: minor
+  design-robustness-checklist: minor
+  ipad: minor
+  polish-for-ipad: minor
+  ipad-readiness-checklist: minor
+findings:
+  - id: gesture-design-1
+    page: gesture-design
+    kind: strength
+    severity: low
+    where: "wiki/gesture-design.md:22, 25 and 27, Rules, second, fifth and seventh bullets"
+    page_says: "'Don't invent obscure gestures, and don't make people relearn the familiar ones'; 'treat that as a clear sign to design it another way'; 'Add gestures only to flows that already work through a visible control'."
+    book_says: "Obscure or relearned gestures are 'not a design direction that often works' [@design-gestures p.563]. An interaction that matches no established gesture is a sign to 'probably' go another route [@design-gestures pp.565-566]. The book calls exclusivity the problem and says supplementing existing flows can work; it never limits gestures to flows that already have a control [@design-gestures p.568]."
+    fix: "Keep the hedges ('often works', 'probably another route') and word the seventh bullet as: a gesture may supplement a flow that has a visible control, and must never be its only path."
+  - id: gesture-design-2
+    page: gesture-design
+    kind: unsupported
+    severity: low
+    where: "wiki/gesture-design.md:24, Rules, fourth bullet"
+    page_says: "Leave the system gestures alone: Notifications from the top left, Control Center from the top right, the Home Screen from the bottom center. [@design-gestures p.565]"
+    book_says: "The text under the figure only says to leave the system gestures alone and mentions Control Center and swiping up to go home; it gives no screen position. The three positions are labels in the p.565 figure only, which may support the Examples bullet but not a Rule. [@design-gestures p.565]"
+    fix: "State the rule without the positions and move them to the Examples bullet, which already lists them."
+  - id: safe-area-1
+    page: safe-area
+    kind: gap-claim
+    severity: low
+    where: "wiki/safe-area.md:62, Pitfalls, first Not in the book bullet"
+    page_says: "Not in the book: the SwiftUI opt-out is mentioned, but the page does not name the API for it or say when to use it. [@ux-text p.943]"
+    book_says: "Searched raw/chapters for ignoresSafeArea and edgesIgnoringSafeArea: `.ignoresSafeArea()` is printed in samples at tech-safari p.1280, p.1284 and tech-security p.1272; `.edgesIgnoringSafeArea(.all)` at ux-reloading-data p.875 and a11y-preferences p.276. None of them explains the opt-out or says when to use it."
+    fix: "Say that the opt-out API appears only inside unrelated samples in those chapters, with no rule for it, or link a page that cites them; AGENTS.md asks for that one line."
+  - id: safe-area-2
+    page: safe-area
+    kind: gap-claim
+    severity: low
+    where: "wiki/safe-area.md:64, Pitfalls, third Not in the book bullet"
+    page_says: "Not in the book: the pages name 'safe area margins' next to the layout guide, but print no API for the margins. [@design-devices p.573; @ux-text p.942]"
+    book_says: "Searched raw/chapters for safeAreaInsets: a11y-basics p.22 prints `view.safeAreaInsets.left` in a UIKit sample that lays out a label. It is the only hit; no SwiftUI counterpart is printed."
+    fix: "Add one line that a11y-basics p.22 uses `safeAreaInsets` in a sample, or limit the bullet to the cited pages."
+  - id: ipad-design-1
+    page: ipad-design
+    kind: strength
+    severity: low
+    where: "wiki/ipad-design.md:23, Rules, third bullet"
+    page_says: "Hold off the iPadOS release until you have designed for iPad on purpose."
+    book_says: "The author writes 'I'd encourage you to hold off on a release for iPadOS unless you've taken the time to be intentional about its design'; it is advice, and the same chapter and design-your-app p.414 push to ship on iPad soon. [@design-devices p.578; @design-your-app p.414]"
+    fix: "Word it as the author's encouragement, as the polish-for-ipad playbook does ('The author encourages holding off...')."
+  - id: ipad-design-2
+    page: ipad-design
+    kind: unsupported
+    severity: low
+    where: "wiki/ipad-design.md:4 (summary, also in the manifest entry) and :64, Pitfalls, second bullet"
+    page_says: "Summary: 'Expect narrow windows from Slide Over and Split View'. Pitfall: 'the Slide Over or side-by-side window, where the app gets iPhone-sized space.'"
+    book_says: "pp.581-583 call the multitasking forms 'limited space' and say the iPhone design 'will surely come up' on iPad. They give no width, call no window narrow, do not equate it with iPhone size, and the text never names 'Split View' (the name is in a figure description). The next bullet on the same page says the widths are not in the book. [@design-devices pp.581-583]"
+    fix: "Write 'limited space' and 'the iPhone design will show up on iPad' in the summary and the pitfall; drop 'narrow' and 'iPhone-sized'."
+  - id: size-classes-1
+    page: size-classes
+    kind: summary
+    severity: low
+    where: "wiki/size-classes.md:4 (summary, also in the manifest entry)"
+    page_says: "An iPad window can be as narrow as an iPhone, so an idiom check picks the wrong layout."
+    book_says: "The book says windows 'can still appear quite small' and calls the Slide Over app 'small' [@tech-scenes p.1217; @design-navigation p.464]. It never compares their width with an iPhone, and the page's own last bullet says the size class per window is not in the book."
+    fix: "Write 'An iPad window can be small, so an idiom check can pick the layout meant for a large screen'."
+  - id: size-classes-2
+    page: size-classes
+    kind: gap-claim
+    severity: low
+    where: "wiki/size-classes.md:84, Pitfalls, first Not in the book bullet (also in polish-for-ipad step 2)"
+    page_says: "Not in the book: where the UIKit check runs, and how the screen updates when the size class changes while the app is open. The pages print only the condition."
+    book_says: "Searched the book for registerForTraitChanges and traitCollectionDidChange: tech-pencilkit pp.1247-1248 print `registerForTraitChanges` with `UITraitHorizontalSizeClass` and a compact test that updates bar buttons when the traits change; tech-dark-mode prints `traitCollectionDidChange` for appearance. The page links PKCanvasView in Related but does not say this."
+    fix: "Add one line that the update-on-change sample is in tech-pencilkit pp.1247-1248 and link the page that cites it (pkcanvasview); keep the bullet for the cited pages."
+  - id: ios-design-themes-1
+    page: ios-design-themes
+    kind: strength
+    severity: low
+    where: "wiki/ios-design-themes.md:4 (summary, also in the manifest entry) and :21, Rules, first bullet"
+    page_says: "'follows three themes, in this order'; 'keep them in this order: clarity, deference, depth'."
+    book_says: "The author ranks only clarity first. For the sequence he says it 'helps to remember them in the order I've written here', and that this is also Apple's order; he gives no priority between deference and depth. [@design-home p.589; @design-home p.593]"
+    fix: "Say the order is a memory aid and Apple's order, and that only clarity is ranked first."
+  - id: breaking-conventions-1
+    page: breaking-conventions
+    kind: strength
+    severity: low
+    where: "wiki/breaking-conventions.md:4 (summary) and :23, Rules, third bullet"
+    page_says: "'only when the result is still understandable and fits the app's context. Otherwise the plain platform control wins.'; 'the result must be understandable, feel great and make sense in the app's context'."
+    book_says: "Understandable, great-feeling and fitting the context describe why Things 3's custom drag and drop works; the book states no criteria and leaves it to design sense. The epilogue says a plain control may feel better in some cases and flair is right in others. [@design-home p.594; @ux-epilogue p.1011]"
+    fix: "Present the three traits as what the Things 3 example shows, not as a 'must', and drop 'Otherwise the plain platform control wins' from the summary."
+  - id: design-review-checklist-1
+    page: design-review-checklist
+    kind: strength
+    severity: low
+    where: "wiki/design-review-checklist.md:33, 37, 44, 61, 62, 68, 69, 70 and 72"
+    page_says: "Pass or fail items: 'Where the themes pull against each other, clarity wins'; 'At regular width the screen's actions sit in the navigation bar; at compact width in a toolbar'; 'The app invents no obscure gestures'; 'adds no gestures near the screen edges'; subheading 'is a few shades lighter'; rows 'carry the app's tint'; soft white rows on gray, soft gray on white; 'Every text and background pair reaches 7:1'."
+    book_says: "The book writes these as softer advice: clarity matters most, with no rule for conflicts [@design-home p.589]; 'opt for navigation bars' at regular width and toolbars 'are great' at compact [@design-bars p.481]; obscure gestures are not a direction that 'often works' and edge gestures are to be avoided 'as much as you can' [@design-gestures pp.563-564]; 'I like to make it a few shades lighter', 'we could' tint the rows, 'I typically lean towards' soft gray [@design-color pp.524-527]; 7:1 is the 'gold standard' to aim for, and contrast is to be checked [@design-color p.537]."
+    fix: "Word these items as the book does (prefer, aim for, avoid where you can) or mark them as the author's preference, so a reviewer does not fail a design that departs from them."
+  - id: design-review-checklist-2
+    page: design-review-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/design-review-checklist.md:43, Bars, first item"
+    page_says: "Each bar does its own job: navigation in a navigation bar, tab bar or sidebar, actions for what is on screen in a toolbar. [@design-bars pp.480-481]"
+    book_says: "pp.480-481 say actions go in a toolbar and navigation in 'either a tab bar or sidebar'; they do not name the navigation bar as a navigation component, and p.481 says that at regular width navigation bars elevate actions. The navigation bar's navigation role is on pp.469-470, outside the page's sources. [@design-bars p.481]"
+    fix: "Cite pp.469-470 for the navigation bar (widen the sources) or drop 'navigation bar' from the navigation list."
+  - id: design-review-checklist-3
+    page: design-review-checklist
+    kind: other
+    severity: low
+    where: "wiki/design-review-checklist.md:37 and 38, Departures from convention, first and second items"
+    page_says: "'Every departure ... is understandable, feels good and makes sense in the app's context' and 'No screen is different only to feel different' carry no Mockup: or Run: marker."
+    book_says: "Whether a departure feels good or is different only to feel different can only be judged in the design file or the running app, not from the code. AGENTS.md says every item without a marker can be verified from the code. [@design-home p.594]"
+    fix: "Start both items with **Mockup:** (or **Run:**), so a reviewer with only the code reports them as not verified."
+  - id: design-review-checklist-4
+    page: design-review-checklist
+    kind: omitted-rule
+    severity: low
+    where: "wiki/design-review-checklist.md:41-49, Bars group"
+    page_says: "The Bars group has no item for the search bar or the status bar, though the summary promises 'the right bar for each job'."
+    book_says: "'If you need to search anything in your app — you want a search bar'; a text control for search feels out of place [@design-bars p.482]. The status bar is to be left alone, and content that scrolls under it needs a blur or an opaque view [@design-bars pp.484-485]. Both live on choosing-a-bar and status-bar, which the checklist does not link for these."
+    fix: "Add one item each: search uses a search bar; the status bar is left alone and content under it has a blur or color. Link choosing-a-bar and status-bar."
+  - id: design-robustness-checklist-1
+    page: design-robustness-checklist
+    kind: strength
+    severity: low
+    where: "wiki/design-robustness-checklist.md:28-32, 37, 38, 45 and 47"
+    page_says: "'Each screen is drawn with names longer and shorter ...', 'with text that runs right to left', 'at large Dynamic Type sizes'; 'Each screen has a Dark Mode version'; 'Each list or collection screen has an empty state'; 'Text does not truncate or clip'; content 'switches to a vertical stack'."
+    book_says: "The book asks designers to 'account for' these cases or to challenge the designer to consider them; it does not ask for a drawn screen per case [@design-fidelity pp.433-434]. Empty views 'can help' and 'can provide' a call to action [@ux-reloading-data p.866]. It says 'strive to avoid' truncation, 'for the most part' [@a11y-dynamic-type p.193], and the layout 'might need to' flip its axis [@a11y-dynamic-type pp.193-194]."
+    fix: "Word the design-file items as 'accounted for in the design' and keep the book's hedges on truncation, empty views and the axis flip."
+  - id: design-robustness-checklist-2
+    page: design-robustness-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/design-robustness-checklist.md:51, intro line of Rotation and view sizes"
+    page_says: "The book asks these questions of its simplest onboarding screen, a page with three features. [@ux-onboarding p.618]"
+    book_says: "p.618 calls Apple's 'rule of three' approach arguably the simplest example but does not describe it. 'Three main value adds' is on p.614, outside the page's sources pp.618-619. [@ux-onboarding p.618]"
+    fix: "Write 'Apple's rule-of-three onboarding screen' and drop 'a page with three features', or widen the sources to p.614."
+  - id: ipad-1
+    page: ipad
+    kind: strength
+    severity: low
+    where: "wiki/ipad.md:86 and 87, Principles, second and third bullets"
+    page_says: "'Hold off the iPadOS release until its design is intentional'; 'Use the room: edit data inline instead of presenting a view, and keep information on screen instead of in a popover.'"
+    book_says: "The author 'would encourage' holding off [@design-devices p.578] and says to 'consider inline editing' and to move information somewhere persistent, recommending it where it can be done 'tactfully' [@design-devices p.579]."
+    fix: "Keep the hedges: 'The author encourages holding off', 'consider inline editing'."
+  - id: polish-for-ipad-1
+    page: polish-for-ipad
+    kind: strength
+    severity: low
+    where: "wiki/polish-for-ipad.md:30 (step 2) and :34 (step 6)"
+    page_says: "Step 2: 'In code, never test `UIDevice.current.userInterfaceIdiom == .pad`'. Step 6: 'UIKeyCommand items ... not the older keyCommands override'."
+    book_says: "The idiom check is 'almost never what you want' and 'not a great idea' [@design-navigation p.463; @tech-scenes p.1216], and the size-class API 'isn't perfect' [@design-navigation p.464]. The keyCommands override 'still works'; the author gives reasons he would move away from it or skip it for new code [@ux-keyboards pp.879-880]."
+    fix: "Write 'almost never' for the idiom check and 'prefer the menu builder over keyCommands; the old way still works'."
+  - id: polish-for-ipad-2
+    page: polish-for-ipad
+    kind: unsupported
+    severity: low
+    where: "wiki/polish-for-ipad.md:36, step 8"
+    page_says: "Pick highlight for small transparent elements, lift for small opaque ones, hover for large ones. [@ux-pointer pp.903-904]"
+    book_says: "The text says lift is ideal for controls that already have a background and hover is for larger elements; it gives no size or transparency condition for highlight and no size for lift. 'Small and transparent' and 'small and opaque' appear only in the table on the p.904 figure. [@ux-pointer pp.903-904]"
+    fix: "State the text's rules (lift for controls with a background, hover for larger ones) and mark the small/transparent split as the p.904 slide's."
+  - id: polish-for-ipad-3
+    page: polish-for-ipad
+    kind: gap-claim
+    severity: low
+    where: "wiki/polish-for-ipad.md:30, step 2, Not in the book sentence"
+    page_says: "Not in the book: where the UIKit check runs, how the screen updates when the size class changes, and which size class each multitasking window reports."
+    book_says: "tech-pencilkit pp.1247-1248 print `registerForTraitChanges` with `UITraitHorizontalSizeClass` and `UITraitVerticalSizeClass` and update bar buttons when the size class changes. Same hit as size-classes-2."
+    fix: "Say that the update-on-change sample is in tech-pencilkit pp.1247-1248 and link pkcanvasview, or limit the claim to the cited pages."
+  - id: ipad-readiness-checklist-1
+    page: ipad-readiness-checklist
+    kind: strength
+    severity: low
+    where: "wiki/ipad-readiness-checklist.md:28, 32, 39, 44, 50 and 64"
+    page_says: "Pass or fail items: no layout or navigation decision tests the idiom; names and quantities 'are edited in place'; shortcuts are 'not returned from a keyCommands override'; 'No UIKeyCommand sets wantsPriorityOverSystemBehavior'; table and collection views 'set allowsFocus and selectionFollowsFocus'; 'Table rows and large buttons have no added pointer effect'."
+    book_says: "The book hedges each: the idiom check is 'not a great idea' [@tech-scenes p.1216]; 'consider inline editing' [@design-devices p.579]; the keyCommands way 'still works' and the author would move away from it [@ux-keyboards p.879]; if you must use those key events, you need `wantsPriorityOverSystemBehavior`, though the author can't think of a great reason [@ux-keyboards p.891]; the two properties are 'one way to handle' arrow keys [@ux-keyboards p.886]; do not apply a hover effect to 'every single' row or button, and large buttons and rows 'don't really need' it [@ux-pointer p.911]."
+    fix: "Word these items as the book does (prefer, avoid unless needed, one way) so a reviewer does not fail a justified use."
+  - id: ipad-readiness-checklist-2
+    page: ipad-readiness-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/ipad-readiness-checklist.md:33, Layout and design, seventh item"
+    page_says: "Information the iPhone layout shows in a popover stays on screen on iPad wherever it fits tactfully. [@design-devices pp.579-580]"
+    book_says: "The book's example is Calendar on iPad, which used to show its calendar list in a popover on iPad and moved it to a permanent sidebar. It does not say the iPhone layout shows information in popovers. [@design-devices pp.579-580]"
+    fix: "Write 'Information that a popover shows on iPad stays on screen wherever it fits tactfully'."
+  - id: ipad-readiness-checklist-3
+    page: ipad-readiness-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/ipad-readiness-checklist.md:61, Pointer, fourth item"
+    page_says: "Each custom control has the pointer effect that fits it, or none: highlight for small elements on a transparent background, lift for small opaque ones, hover for larger ones. [@ux-pointer pp.902-904]"
+    book_says: "Text: lift is for controls that already have a background and hover for larger elements; custom controls get an effect 'if they should have any at all' [@ux-pointer pp.902-903]. The small/transparent and small/opaque conditions are in the p.904 slide table only [@ux-pointer p.904]."
+    fix: "State the text's conditions as the rule and cite the p.904 slide for the size and transparency split."
+notes: "Code: safe-area (1 snippet) and size-classes (3) match the cited pages line by line; no code-differs finding. Pointers checked: every 'see <page>' line and every Not in the book bullet that sends the reader to another wiki page (navigation-on-ipad, sidebars, reducing-modality-on-ipad, hardware-keyboard-support, keyboard-focus-navigation, pointer-support, multiple-windows, modality, color-hierarchy, zoom-support, ios-design-themes, breaking-conventions) resolves to a page that states it. Several ipad-readiness-checklist items name UIKit-only APIs (canPerformAction, pressesBegan, allowsFocus, UIBandSelectionInteraction) without a UIKit marker; the API names make the framework clear, so not a finding. All findings are low: no contradicted rule, wrong API name or changed snippet."

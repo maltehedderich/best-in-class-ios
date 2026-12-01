@@ -1,0 +1,218 @@
+cluster: a11y-playbooks
+pages_checked:
+  - make-a-custom-control-accessible
+  - make-a-list-cell-accessible
+  - adapt-to-accessibility-settings
+  - support-dynamic-type
+  - test-accessibility
+  - accessibility-audit-checklist
+  - dynamic-type-checklist
+checked:
+  make-a-custom-control-accessible: {claims: 46, snippets: 0}
+  make-a-list-cell-accessible: {claims: 42, snippets: 0}
+  adapt-to-accessibility-settings: {claims: 56, snippets: 0}
+  support-dynamic-type: {claims: 62, snippets: 0}
+  test-accessibility: {claims: 52, snippets: 0}
+  accessibility-audit-checklist: {claims: 40, snippets: 0}
+  dynamic-type-checklist: {claims: 42, snippets: 0}
+verdicts:
+  make-a-custom-control-accessible: minor
+  make-a-list-cell-accessible: minor
+  adapt-to-accessibility-settings: minor
+  support-dynamic-type: minor
+  test-accessibility: clean
+  accessibility-audit-checklist: minor
+  dynamic-type-checklist: minor
+findings:
+  - id: make-a-custom-control-accessible-1
+    page: make-a-custom-control-accessible
+    kind: citation
+    severity: low
+    where: "wiki/make-a-custom-control-accessible.md:42, Done when, first bullet"
+    page_says: "VoiceOver stops on the control once and speaks its label, value and role. [@a11y-basics pp.28-32]"
+    book_says: "pp.28-32 cover label, hint and value and the scoreboard grouping; none of them says VoiceOver speaks the element's role. The role idea (traits answer 'what kind of element is this', so VoiceOver knows its primary role) is printed on p.39 of the VoiceOver chapter, outside the page's sources; p.40, which is inside them, only says traits can reflect more than one role. [@a11y-voiceover p.40]"
+    fix: "Drop 'and role' from the bullet, or add a citation inside the page's sources that says VoiceOver conveys the role (the trait)."
+
+  - id: make-a-custom-control-accessible-2
+    page: make-a-custom-control-accessible
+    kind: unsupported
+    severity: low
+    where: "wiki/make-a-custom-control-accessible.md:37 (step 9 title and body) and :45 (Done when, fourth bullet)"
+    page_says: "Step 9 is 'Tell Switch Control it is interactive'; the Done-when bullet says 'Switch Control treats the control as something it can act on.'"
+    book_says: "The accessibilityRespondsToUserInteraction section says the property helps give the accessibility engine a better idea of which elements are interactive (a text control with a gesture recognizer). It never says that Switch Control reads it, although the section sits in the Switch Control chapter. [@a11y-switch-control p.94]"
+    fix: "Say the property tells the accessibility engine the view is interactive, and mark the Switch Control link as the chapter's placement, not a stated effect; reword the Done-when bullet the same way."
+
+  - id: make-a-list-cell-accessible-1
+    page: make-a-list-cell-accessible
+    kind: unsupported
+    severity: low
+    where: "wiki/make-a-list-cell-accessible.md:30, Steps, step 2"
+    page_says: "Expose each hidden function, such as the favorite star, as a custom action, through accessibilityActivate or another accessibility API. [@a11y-actions pp.83-84]"
+    book_says: "The text says flattening loses functionality unless you use custom actions (or any other applicable accessibility API) to expose it. accessibilityActivate is named only in the p.84 figure's transcription, as one of three options: custom actions, accessibility activate or another accessibility API. [@a11y-actions p.84]"
+    fix: "Write 'as a custom action, or through another accessibility API' as the rule, and keep accessibilityActivate only as the figure's wording (Example), not as a way to expose a custom action."
+
+  - id: make-a-list-cell-accessible-2
+    page: make-a-list-cell-accessible
+    kind: strength
+    severity: low
+    where: "wiki/make-a-list-cell-accessible.md:33, Steps, step 5, second sentence"
+    page_says: "Give an item .high importance only if it must be read with the label every time."
+    book_says: "If the label is already descriptive enough there is not much reason to mark custom content as important, and too much important content makes descriptions too long; but the property exists for a reason, so if you need it, by all means use it. The Location example is something the author might consider elevating. [@a11y-custom-content p.119]"
+    fix: "Soften 'only if' to the book's wording: there is little reason to mark anything important when the label is descriptive; use .high when one detail must be heard regardless of More Content."
+
+  - id: make-a-list-cell-accessible-3
+    page: make-a-list-cell-accessible
+    kind: summary
+    severity: low
+    where: "wiki/make-a-list-cell-accessible.md:4, summary"
+    page_says: "Add custom actions for its buttons and swipes."
+    book_says: "The page's pages cover custom actions for a small control such as the favorite star. Swipe actions built with the UITableViewDelegate swipe configuration are reported by VoiceOver for free, as the page's own third Before-you-start bullet says; no cited page shows a custom action for a swipe. [@a11y-actions p.79]"
+    fix: "Change the summary to 'add custom actions for the functions of its small controls' (or name the favorite star), and keep swipes out unless a cited page covers custom swipe gestures."
+
+  - id: make-a-list-cell-accessible-4
+    page: make-a-list-cell-accessible
+    kind: gap-claim
+    severity: low
+    where: "wiki/make-a-list-cell-accessible.md:29, Steps, step 1, Not in the book bullet (last sentence)"
+    page_says: "Not in the book: ... the page does not say which class setData(from:) belongs to. [@a11y-voiceover p.44]"
+    book_says: "p.44 alone does not name the class, but p.80, which this playbook also cites, calls setData(from: model) on a cell cast to FlattenCell. The class body is still not printed, so only the 'which class' half of the gap is closed. Borderline: the bullet is scoped to p.44. [@a11y-actions p.80]"
+    fix: "Reword to 'the class body is not printed; p.80 calls setData(from:) on a FlattenCell' or drop the 'which class' part."
+
+  - id: adapt-to-accessibility-settings-1
+    page: adapt-to-accessibility-settings
+    kind: strength
+    severity: low
+    where: "wiki/adapt-to-accessibility-settings.md:21, Before you start, first bullet"
+    page_says: "If the screen is UIKit, do step 2 first: every later step reads a UIAccessibility property and observes its change notification, best through one shared settings object."
+    book_says: "The author keeps this logic in one object because he finds value in it, and adds that if your style or architecture suits checking the values directly, by all means do so. Step 5 (text styles) reads no setting and observes nothing, and the page itself says steps 6 to 8 show SwiftUI only. [@a11y-adaptable p.236]"
+    fix: "Say the book keeps the read-and-observe logic in one object as its own habit and allows checking values directly; limit 'every later step' to the blur and animation steps."
+
+  - id: support-dynamic-type-1
+    page: support-dynamic-type
+    kind: strength
+    severity: low
+    where: "wiki/support-dynamic-type.md:29, step 1 ('never .font(.system(size:))') and :41, Done when, first bullet ('No text sets a fixed point size')"
+    page_says: "Set another style with .font(.headline), never .font(.system(size:)); no text sets a fixed point size."
+    book_says: "A specific font size is guaranteed to stay at that size and will not respect Dynamic Type; setting a font should typically be done with a text style over a hardcoded size. The book's own ViewThatFits sample uses .font(.system(size:)), and p.219 prints a point-size cap as one way to limit a style. [@a11y-dynamic-type p.207; @ux-text p.927]"
+    fix: "Write 'typically use a text style instead of .font(.system(size:)); a fixed size will not scale', and soften the Done-when bullet to 'no text sets a fixed point size unless the design caps it on purpose'."
+
+  - id: support-dynamic-type-2
+    page: support-dynamic-type
+    kind: strength
+    severity: low
+    where: "wiki/support-dynamic-type.md:31, step 3, first sentence"
+    page_says: "Question a custom font first, and if you keep it, keep it to headers or titles. [@ux-text p.934]"
+    book_says: "If you consider custom fonts, perhaps save them for limited uses; the author says that, for example, perhaps only using a custom font for headers or titles might work nicely. [@ux-text p.934]"
+    fix: "Write it as the author's suggestion: 'if you keep one, consider limiting it to headers or titles'."
+
+  - id: support-dynamic-type-3
+    page: support-dynamic-type
+    kind: strength
+    severity: low
+    where: "wiki/support-dynamic-type.md:33, step 5, second sentence"
+    page_says: "Never cut off text that confirms an action. [@ux-text p.932]"
+    book_says: "There are a few design reasons to clip text, but typically you want to avoid it for text in a larger body of information; this is doubly true when the text confirms an action. [@ux-text p.932]"
+    fix: "Write 'avoid cutting off text that confirms an action; the book calls this doubly true'."
+
+  - id: support-dynamic-type-4
+    page: support-dynamic-type
+    kind: gap-claim
+    severity: low
+    where: "wiki/support-dynamic-type.md:37, step 9, Not in the book bullet"
+    page_says: "Not in the book: previews written with the #Preview macro or dynamicTypeSize. [@a11y-dynamic-type p.225]"
+    book_says: "Searched raw/chapters: the book prints previews written with the #Preview macro on p.350 of a11y-settings and pp.1455-1456 of journal-assets, but none with a size category or dynamicTypeSize, so the Dynamic Type part of the gap holds. The macro itself is printed elsewhere. Borderline, low. [@a11y-settings p.350]"
+    fix: "Narrow the bullet to 'a Dynamic Type preview written with #Preview and a size category'; the macro appears in other chapters (a11y-settings p.350, journal-assets p.1456)."
+
+  - id: accessibility-audit-checklist-1
+    page: accessibility-audit-checklist
+    kind: unsupported
+    severity: low
+    where: "wiki/accessibility-audit-checklist.md:37, Traits, second bullet"
+    page_says: "Every visual section heading has the header trait. [@a11y-inspector p.365]"
+    book_says: "p.365 prints only the Fix 2 code that adds the header trait and confirms it in the Inspector. The reasoning is on p.364, outside this page's sources: if several 'Summary' views could appear, it would make more sense to add .header for easier navigation, and it opens the element to the header rotor. No cited page says every visual heading needs it. [@a11y-inspector p.365]"
+    fix: "Re-scope the item to the book's case (a heading that can repeat or that users navigate by), widen the sources to p.364 if the reasoning is wanted, or move the claim to backlog."
+
+  - id: accessibility-audit-checklist-2
+    page: accessibility-audit-checklist
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-audit-checklist.md:31, Elements and labels, fifth bullet"
+    page_says: "Hints exist only where the result of an action isn't obvious. [@a11y-basics pp.30-33]"
+    book_says: "The hint is used less often than the label and helps where the control gives no textual inference about what it does (the play icon). The book never says to omit hints elsewhere or that a hint that states an obvious result fails a review. [@a11y-basics pp.30-31]"
+    fix: "Write 'a hint helps where the result of an action isn't obvious from the label' and drop 'only'."
+
+  - id: accessibility-audit-checklist-3
+    page: accessibility-audit-checklist
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-audit-checklist.md:60, Gestures and actions, third bullet"
+    page_says: "Gesture-based layouts such as a cover flow explain how to move around in their labels or hints. [@a11y-navigation p.190]"
+    book_says: "The text says to consider more verbose accessibility labels or hints if the app's navigation leans on visual cues; only the slide's transcription says you need robust labels and hints. A rule from a figure alone is not a Rule. [@a11y-navigation pp.189-190]"
+    fix: "Word the item as 'considered': labels or hints were considered for gesture-based layouts where visual cues carry the navigation."
+
+  - id: accessibility-audit-checklist-4
+    page: accessibility-audit-checklist
+    kind: strength
+    severity: low
+    where: "wiki/accessibility-audit-checklist.md:61, Gestures and actions, fourth bullet"
+    page_says: "Everything the children of a flattened row could do is available as a custom action. [@a11y-actions pp.83-84]"
+    book_says: "Flattened subviews lose functionality unless you expose it with custom actions or any other applicable accessibility API; the figure adds accessibility activate. A function exposed another way is not a failure. [@a11y-actions p.84]"
+    fix: "Write 'available as a custom action or through another accessibility API'."
+
+  - id: dynamic-type-checklist-1
+    page: dynamic-type-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:27 ('never to hit a point size') and :28 ('nothing uses .font(.system(size:))')"
+    page_says: "Every font is picked by the role its text plays, never to hit a point size; nothing uses .font(.system(size:))."
+    book_says: "Text styles describe purpose, so you are less inclined to hunt for a perfect size; a specific size will not respect Dynamic Type; setting a font should typically use a text style over a hardcoded size. The book's own ViewThatFits sample (p.940) uses .font(.system(size:)). [@a11y-dynamic-type p.195; @ux-text p.927]"
+    fix: "Word these as 'typically' or add 'unless the size is deliberately capped'; keep the rule that a fixed size does not scale."
+
+  - id: dynamic-type-checklist-2
+    page: dynamic-type-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:30, Text styles and fonts, fourth bullet"
+    page_says: "A custom font, if there is one, is kept to a few places such as headers or titles. [@ux-text p.934]"
+    book_says: "Perhaps save custom fonts for limited uses; the author says perhaps using one only for headers or titles might work nicely. [@ux-text p.934]"
+    fix: "Word the item as a consideration: a custom font was questioned and, if kept, limited (headers or titles is the book's example)."
+
+  - id: dynamic-type-checklist-3
+    page: dynamic-type-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:44, Truncation and wrapping, third bullet"
+    page_says: "Everything readable at a small size is still readable at the largest; only a headline that leads to more content may truncate."
+    book_says: "Text shouldn't truncate or clip for the most part; there are exceptions, 'there always are', and the News-style headline is the author's example (perhaps headlines could truncate). Text that explains a feature must not clip. 'Only' is the page's word. [@a11y-dynamic-type p.193]"
+    fix: "Replace 'only a headline ... may truncate' with 'a headline that hints at more content is the book's example of an acceptable truncation'."
+
+  - id: dynamic-type-checklist-4
+    page: dynamic-type-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:59, Size limits, second bullet (first sentence)"
+    page_says: "Limits are ranges of size categories, not point caps."
+    book_says: "The book prints a point-cap function and says it can be mirrored in UIKit or SwiftUI; it then says a range (a bound such as .accessibility1 to .large) is much more ideal for accessibility than a fixed point cap. The page's own line 61 also allows a point cap where a spec demands one. [@a11y-dynamic-type pp.219-220]"
+    fix: "Write 'prefer ranges of size categories over point caps' to match the book's wording and the page's own line 61."
+
+  - id: dynamic-type-checklist-5
+    page: dynamic-type-checklist
+    kind: strength
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:65, Glyphs and images, first bullet"
+    page_says: "Every glyph that shows how something is done or where a tap leads, and that users could not see well unscaled, grows at accessibility sizes; so does one that Apple scales in its own apps. [@a11y-images pp.160-161]"
+    book_says: "The author says there are no cut-and-dry rules for scaling and that this is how he thinks about it: if Apple scales a similar glyph he should probably follow, and if a user couldn't see the icon well unscaled and it shows how something is done or where a tap leads, he should probably adopt it. [@a11y-images pp.160-161]"
+    fix: "Write 'should probably grow' and mark the two tests as the author's heuristic."
+
+  - id: dynamic-type-checklist-6
+    page: dynamic-type-checklist
+    kind: gap-claim
+    severity: low
+    where: "wiki/dynamic-type-checklist.md:79, Testing, first bullet, Not in the book"
+    page_says: "Not in the book: previews written with the #Preview macro. [@a11y-dynamic-type p.225; @ux-text pp.943-944]"
+    book_says: "Searched raw/chapters: the book prints previews written with the #Preview macro on p.350 of a11y-settings and pp.1455-1456 of journal-assets, but none that set a size category, so the Dynamic Type part of the gap holds. The macro itself is printed elsewhere. Borderline, low. [@a11y-settings p.350]"
+    fix: "Narrow the bullet to 'a Dynamic Type preview written with #Preview and a size category'; the macro appears in other chapters (a11y-settings p.350, journal-assets p.1456)."
+notes: |
+  No high or medium findings. All seven pages were read in full against the excerpts; none has a code block, so snippets are 0 and codediff was empty. Every inline API name was searched in the excerpts and is printed (the typos in the cards' Notes are corrected on purpose); the one exception is UIControl in the make-a-custom-control intro, a plain framework type that no cited page prints, which I did not report as a finding.
+  Gaps checked and held: no sample for accessibilityIncrement/Decrement (only a11y-actions pp.77-78); no UIKit API for Differentiate Without Color or Button Shapes; no VisualEffectView body; no font-file registration; no SwiftUI code for wrapping or a point cap; no code embedding a UIKit screen in a scroll view; the shortcut-menu Dynamic Type clash on a11y-shortcuts pp.379-381. The pointers to uiaccessibilityaction#gotchas, voiceover-gestures#pitfalls, environmentkey, accessibility-color-settings, bold-text-and-button-shapes, accessibilityelement-children and voiceover-reading-order all land on pages that state the rule.
+  Judgment calls for 6.3: (1) the AdaptableStackView critique (support-dynamic-type step 6, dynamic-type-checklist line 51) is true of the printed code (the else if resets a vertical axis; init never calls adjustAxisIfNeeded) and is hedged with 'probably' or 'not compiled', so I did not flag it; (2) make-a-custom-control 'Before you start' skips steps 2 to 4 when an accessibilityRepresentation stand-in is used; the book shows element, label and button trait from the stand-in, but never says the value (step 3) is covered too; I did not flag it; (3) list-cell 'skip step 5 when the label carries everything' cites pp.120-121 while the nearest statement is on p.119; I did not flag it. The many low strength findings are hardened words (never, only, every, not X) in rules the book words as 'typically', 'perhaps', 'probably' or 'consider'.

@@ -1,0 +1,168 @@
+cluster: tech-sharing
+pages_checked: [technologies, airprint, uiprintinteractioncontroller, airdrop, uiactivityitemsource, share-and-action-extensions, nsextensioncontext, app-groups, share-content]
+checked:
+  technologies: {claims: 16, snippets: 0}
+  airprint: {claims: 32, snippets: 3}
+  uiprintinteractioncontroller: {claims: 36, snippets: 3}
+  airdrop: {claims: 32, snippets: 2}
+  uiactivityitemsource: {claims: 24, snippets: 2}
+  share-and-action-extensions: {claims: 36, snippets: 1}
+  nsextensioncontext: {claims: 36, snippets: 3}
+  app-groups: {claims: 20, snippets: 1}
+  share-content: {claims: 44, snippets: 0}
+verdicts:
+  technologies: clean
+  airprint: clean
+  uiprintinteractioncontroller: minor
+  airdrop: minor
+  uiactivityitemsource: minor
+  share-and-action-extensions: minor
+  nsextensioncontext: minor
+  app-groups: minor
+  share-content: minor
+findings:
+  - id: uiprintinteractioncontroller-1
+    page: uiprintinteractioncontroller
+    kind: api-name
+    severity: low
+    where: "wiki/uiprintinteractioncontroller.md:32-33, Symbols table, rows present(animated:completionHandler:) and present(from:in:animated:completionHandler:)"
+    page_says: "Names two methods with a completionHandler: label, citing p.1033 and pp.1039-1040."
+    book_says: "p.1033 and pp.1039-1040 print both calls with a trailing closure only: present(animated: true) {...} and present(from: .zero, in: view, animated: true) {...}. The completionHandler: label is printed once, in present(animated: true, completionHandler: nil) on p.1041 (not cited in these rows). For the from:in:animated: form the label is never printed. [@tech-airprint p.1041]"
+    fix: "Cite p.1041 for the first full name and write the iPad form as present(from:in:animated:) with a trailing closure, or mark the full name as not printed."
+  - id: airdrop-1
+    page: airdrop
+    kind: gap-claim
+    severity: medium
+    where: "wiki/airdrop.md:93-94, Pitfalls, third and fourth bullet (Not in the book)"
+    page_says: "Not in the book: whether or when to release the security-scoped access, and how to tell an AirDropped file from other URLs."
+    book_says: "The Handoff chapter says that startAccessingSecurityScopedResource() must be balanced with stopAccessingSecurityScopedResource() when you are done [@ux-handoff p.923]. The URL-schemes chapter's scene delegate tries the custom scheme first and treats the URL as an AirDrop payload only after that [@tech-url-schemes p.1413]. Searched raw/chapters for stopAccessingSecurityScopedResource: only ux-handoff prints it."
+    fix: "Say the AirDrop pages are silent but ux-handoff p.923 says to balance the call with stopAccessing...(); link handoff and url-scheme-handling for the scheme-first order (widen sources or point to those pages)."
+  - id: airdrop-2
+    page: airdrop
+    kind: strength
+    severity: low
+    where: "wiki/airdrop.md:22, Rules, second bullet; also wiki/share-content.md:34, step 6 title 'Leave AirDrop in'"
+    page_says: "'Leave AirDrop in.' as an imperative rule."
+    book_says: "After showing how to exclude AirDrop, the author says only that he struggles to find any reason to do it. [@tech-airdrop p.1045]"
+    fix: "Write it as the author's view (the book sees no reason to exclude AirDrop), not as an instruction."
+  - id: airdrop-3
+    page: airdrop
+    kind: strength
+    severity: low
+    where: "wiki/airdrop.md:24, Rules, fourth bullet"
+    page_says: "Make the model layer Codable from the start: saving to disk, JSON and AirDrop all need it."
+    book_says: "It is the author's own rule of thumb ('I always make my model layer conform to Codable') because he will eventually save, use JSON or share via AirDrop. Codable makes Transferable a one-line conformance; the book does not say AirDrop or the other uses need it. [@tech-airdrop p.1053]"
+    fix: "Attribute it to the author and say Codable makes these easy, instead of saying they all need it."
+  - id: uiactivityitemsource-1
+    page: uiactivityitemsource
+    kind: strength
+    severity: low
+    where: "wiki/uiactivityitemsource.md:23, When to use, third bullet"
+    page_says: "If your model layer is not made of structs -> still create a model just for sharing."
+    book_says: "Even if you are not using structs, 'it's probably a good idea' to create a model just for AirDrop and sharing that adopts UIActivityItemSource. [@tech-airdrop p.1054]"
+    fix: "Keep the hedge: the book thinks it is probably a good idea."
+  - id: uiactivityitemsource-2
+    page: uiactivityitemsource
+    kind: gap-claim
+    severity: low
+    where: "wiki/uiactivityitemsource.md:84, Gotchas, third bullet (Not in the book)"
+    page_says: "Not in the book: how UTType.bestInClassChapter is declared."
+    book_says: "The declaration, extension UTType { public static let bestInClassChapter = UTType(exportedAs: ...) }, is printed on p.1048 of the same chapter (outside this page's sources). The bullet already links the uttype page, which cites it. [@tech-airdrop p.1048]"
+    fix: "Say the declaration is on p.1048 and on the uttype page, and keep only the placeholder gap as not in the book."
+  - id: share-and-action-extensions-1
+    page: share-and-action-extensions
+    kind: strength
+    severity: low
+    where: "wiki/share-and-action-extensions.md:35, Rules, last bullet"
+    page_says: "Tell people the extension exists, with TipKit or a modal view that gives short setup steps."
+    book_says: "'This is a case where you might use TipKit or some other modal view'; short instructions are 'not a bad idea'. [@tech-extensions p.1324]"
+    fix: "Soften to consider, as the book does."
+  - id: share-and-action-extensions-2
+    page: share-and-action-extensions
+    kind: summary
+    severity: low
+    where: "wiki/share-and-action-extensions.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "An action extension 'transforms it in place'."
+    book_says: "Action extensions augment or transform the supplied information and can then return it to the host app; 'in place' is never said. [@tech-extensions p.1311]"
+    fix: "Say 'transforms it and hands it back' in the summary and the manifest entry."
+  - id: nsextensioncontext-1
+    page: nsextensioncontext
+    kind: code-differs
+    severity: low
+    where: "wiki/nsextensioncontext.md:66-83, Example, second snippet (line 72 uses utType)"
+    page_says: "The snippet calls hasItemConformingToTypeIdentifier(utType.identifier) with no declaration of utType and no // ... marker for it."
+    book_says: "The book's sample declares private let utType: UTType = .image just before viewDidLoad, and the page drops that property without a marker. [@tech-extensions p.1314]"
+    fix: "Add a // ... line or a sentence saying the utType property (= .image) is cut."
+  - id: app-groups-1
+    page: app-groups
+    kind: unsupported
+    severity: medium
+    where: "wiki/app-groups.md:22, When to use, second bullet"
+    page_says: "If you only cache lightweight identifiers or app-specific data -> shared defaults are enough."
+    book_says: "The book says that whether or not you cache lightweight identifiers or app-specific data, having it available in your targets is usually a requirement. It never says shared user defaults are enough for that case. Searched tech-extensions pp.1320-1321 and tech-widgetkit pp.1393-1396. [@tech-extensions p.1321]"
+    fix: "Cut the bullet or restate it: data such as lightweight identifiers or app data is usually needed in the extension targets, and App Groups give access to shared user defaults and other stores."
+  - id: app-groups-2
+    page: app-groups
+    kind: strength
+    severity: low
+    where: "wiki/app-groups.md:23-24, When to use, third and fourth bullet"
+    page_says: "If the extension needs the app's model layer -> put the models in a Swift package or framework. If a widget button changes state -> store it in shared defaults."
+    book_says: "Swift packages are 'tangentially related', how the author does it himself [@tech-extensions p.1321]. The count in shared defaults is the choice of the widget worked example, not a rule for widget buttons [@tech-widgetkit p.1393]."
+    fix: "Mark the first as the author's practice and the second as what the sample does."
+  - id: app-groups-3
+    page: app-groups
+    kind: pointer
+    severity: low
+    where: "wiki/app-groups.md:17, intro, last sentence"
+    page_says: "'Why extensions need it, and what else to share, is on Share and action extensions.'"
+    book_says: "share-and-action-extensions only says to enable App Groups on the extension targets to share user defaults (line 34). It has nothing on why extensions need it (they rely on the app's data, p.1321) or on sharing models via Swift packages. [@tech-extensions p.1321]"
+    fix: "Move the reason and the Swift-package tip onto this page with citations, or reword the pointer to what the other page holds."
+  - id: app-groups-4
+    page: app-groups
+    kind: contradicted
+    severity: low
+    where: "wiki/app-groups.md:58, Gotchas, last bullet (Not in the book)"
+    page_says: "The widget sample reloads through a timeline policy."
+    book_says: "The sample uses the .never reload policy, and the book says the reload happens within the app or when the button is tapped. A .never policy does not reload. [@tech-widgetkit p.1396]"
+    fix: "Say the sample uses .never and the book says the timeline reloads from the app or on the button tap, with no code shown."
+  - id: share-content-1
+    page: share-content
+    kind: summary
+    severity: low
+    where: "wiki/share-content.md:4, frontmatter summary (also the manifest entry)"
+    page_says: "'Make the model Transferable first.'"
+    book_says: "The page's own order is Codable (step 1), content type (step 2), then Transferable (step 3), and UIKit uses a UIActivityItemSource wrapper instead; the book never says Transferable comes first. [@tech-airdrop p.1045]"
+    fix: "Say 'Make the model Codable first' or 'tie a custom model to its type first'."
+  - id: share-content-2
+    page: share-content
+    kind: strength
+    severity: low
+    where: "wiki/share-content.md:33 step 5 ('Don't build your own sheet') and :38 step 10 ('tell people the extension exists')"
+    page_says: "Both are written as rules."
+    book_says: "The book never found a suitable reason to recreate the system share sheet and names an exception, specializing export to a social network via deep links [@ux-data-io p.982]. It says you might use TipKit or a modal view to hint at an extension [@tech-extensions p.1324]."
+    fix: "Write step 5 as the book's view with its exception and step 10 as a consideration."
+  - id: share-content-3
+    page: share-content
+    kind: unsupported
+    severity: low
+    where: "wiki/share-content.md:37, step 9"
+    page_says: "Destinations are 'obvious, quick with feedback and lenient'."
+    book_says: "Drop destinations should be obvious, provide feedback and be lenient. 'Quick' is not said. [@tech-drag-and-drop p.1116]"
+    fix: "Write 'obvious, giving feedback and lenient'."
+  - id: share-content-4
+    page: share-content
+    kind: unsupported
+    severity: low
+    where: "wiki/share-content.md:33, step 5, sentence on the representable"
+    page_says: "A SwiftUI app that needs the exclusions or the completion handler wraps the controller in a representable."
+    book_says: "The book wraps UIActivityViewController in a representable to get its full power and functionality outside UIKit, and prints a sample with excludedActivityTypes and a completion handler. It does not say ShareLink lacks these. [@ux-data-io p.984]"
+    fix: "Say the book wraps the controller in a representable for the full UIKit functionality, and that the sample exposes the exclusions and the completion handler."
+  - id: share-content-5
+    page: share-content
+    kind: gap-claim
+    severity: low
+    where: "wiki/share-content.md:34, step 6, Not in the book sentence"
+    page_says: "Not in the book: when to end the security-scoped access."
+    book_says: "The Handoff chapter says to balance startAccessingSecurityScopedResource() with stopAccessingSecurityScopedResource() when done. [@ux-handoff p.923]"
+    fix: "Same fix as airdrop-1: say the AirDrop pages are silent and link the page that cites ux-handoff p.923."
+notes: "Code in all snippets matches the cited pages apart from the cut lines marked with // ... and the one unmarked utType property. The hub and airprint pages are clean. Related, outside this cluster: wiki/drag-and-drop.md:23 also says 'quick to give feedback' (see share-content-3), and the hub line 41 ('never a rebuilt one') repeats the strength drift of share-content-2. Every Not in the book bullet was searched across raw/chapters; the ones on airprint, uiprintinteractioncontroller, share-and-action-extensions and nsextensioncontext hold."
