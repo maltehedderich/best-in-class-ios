@@ -83,7 +83,22 @@ req.windowDuration = CMTime(seconds: 4, preferredTimescale: 1000)
 - Two typos in the printed samples: `SNClassifySoundReques (` (p.1185) and `timeRange.star` (p.1186). The Example uses `SNClassifySoundRequest` and `start`. [@tech-machine-learning pp.1185-1186]
 - The guard keeps any result that has a classification for the identifier (`let _ =`), so it does not test confidence. The separate confidence sample reads `applause.confidence` directly, although the classification lookup is treated as optional in the guard. [@tech-machine-learning p.1185; @tech-machine-learning p.1186]
 - If you cannot give the sound a set duration, as with applause, use a list of ranges through `SNTimeDurationConstraint`. [@tech-machine-learning p.1186]
-- Identifiers like `acoustic_guitar` do not suit an interface. The book shows a lookup in the main bundle's `SoundNames` table, built from Apple code it spotted, and is unsure it is officially supported. [@tech-machine-learning p.1183]
+- Identifiers like `acoustic_guitar` do not suit an interface. The book shows a lookup in the main bundle's `SoundNames` table, built from Apple code it spotted, and is unsure it is officially supported. The helper turns the identifier into a display name: underscores become spaces, the words are capitalized, and the result is the key into the `SoundNames` table [@tech-machine-learning p.1183]:
+  ```swift
+  static func displayNameForLabel(_ label: String) -> String {
+      let localizationTable = "SoundNames"
+      let unlocalized = label
+                       .replacingOccurrences(of: "_", with: " ")
+                       .capitalized
+
+      return Bundle
+             .main
+             .localizedString(forKey: unlocalized,
+                              value: unlocalized,
+                              table: localizationTable)
+  }
+  ```
+  The book's call, `displayNameForLabel("acoustic_guitar")`, gives "Acoustic Guitar". [@tech-machine-learning p.1183]
 - Samples differ: p.1184 declares `lastestTimeStamp` (one `CMTime`), and pp.1185-1186 keep an array `timestamps`. [@tech-machine-learning pp.1184-1186]
 - **Not in the book:** `getVideoURL()` (p.1184) has no body, and `SNAudioStreamAnalyzer` has no sample. [@tech-machine-learning p.1184; @tech-machine-learning p.1187]
 

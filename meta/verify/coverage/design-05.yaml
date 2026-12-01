@@ -1,0 +1,90 @@
+batch: design-05
+units:
+  - id: design-keep-or-cut:T1
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "Benchmark every design item for the next release against the app's mission statement before you start on it: does it help the app do its core job better?"
+      - page: keep-or-cut
+        quote: "If an item does not serve the mission statement → make it one of your first proposed cuts. It can still happen later."
+  - id: design-keep-or-cut:T2
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "If something has security implications (sensitive data leaking, one user seeing another user's data) → ship it and its design quickly, without lowering quality."
+      - page: keep-or-cut
+        quote: "Make room for a major differentiator, a hook or novel feature that sets the app apart, but only one or two per release."
+  - id: design-keep-or-cut:T3
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "Show a design to developers early, often and openly. They know which parts need more discussion."
+      - page: keep-or-cut
+        quote: "If a developer says an item is out of scope or too hard for this release → take them at their word and cut it for now."
+  - id: design-keep-or-cut:T4
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "If a design is not coming together → do not ship it if you can avoid that; work on something else until it does."
+  - id: design-keep-or-cut:T5
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "In a disagreement, be agreeable: assume your own view may be less valid than you first thought, and phrase objections as questions."
+  - id: design-keep-or-cut:S1
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "deciding what goes into a release, what waits and what goes is part of the designer's job, not only the product manager's"
+  - id: design-keep-or-cut:S2
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "Benchmark every design item for the next release against the app's mission statement before you start on it: does it help the app do its core job better?"
+      - page: keep-or-cut
+        quote: "If something has security implications (sensitive data leaking, one user seeing another user's data) → ship it and its design quickly, without lowering quality."
+      - page: keep-or-cut
+        quote: "Be strict about what counts as a differentiator. Many such items are only fun or new, do not support the mission statement, and can wait."
+  - id: design-keep-or-cut:S3
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "If a developer says an item is out of scope or too hard for this release → take them at their word and cut it for now."
+      - page: keep-or-cut
+        quote: "If a design does not clearly serve the mission statement → find out why, and whether it can change to fit the app's purpose better."
+      - page: keep-or-cut
+        quote: "If a design is not coming together → do not ship it if you can avoid that; work on something else until it does."
+  - id: design-keep-or-cut:S4
+    verdict: covered
+    evidence:
+      - page: keep-or-cut
+        quote: "In a disagreement, be agreeable: assume your own view may be less valid than you first thought, and phrase objections as questions."
+      - page: keep-or-cut
+        quote: "If you are vetoed, accept it."
+      - page: keep-or-cut
+        quote: "Defending your choices behind walls gets you nowhere; the other side already thinks you are wrong."
+  - id: design-epilogue:T1
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Learn design as a skill of its own. Being able to write and ship working code did not make the author's apps look good; they looked amateur until he learned design."
+  - id: design-epilogue:T2
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Plan for revision after revision: early design choices often do not survive, and the finished design may look nothing like the first one."
+  - id: design-epilogue:T3
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Improve in small steps, to your work or to how you think about it; do not wait for one big revelation."
+  - id: design-epilogue:S1
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Plan for revision after revision: early design choices often do not survive, and the finished design may look nothing like the first one."
+      - page: learning-design
+        quote: "Improve in small steps, to your work or to how you think about it; do not wait for one big revelation."
+      - page: learning-design
+        quote: "Learn design as a skill of its own. Being able to write and ship working code did not make the author's apps look good; they looked amateur until he learned design."
+notes: "No gaps found in this batch. keep-or-cut carries all six reasons (three keep, three cut), the disagreement advice and the examples, and has a Not-in-the-book bullet for clashing reasons. keep-or-cut:S1 (the introduction) is mostly motivation and a transition; marked covered rather than no-rule because the page's opening paragraph states its one point (deciding what ships is part of the designer's job). The S4 unit also holds the TL;DR (shipping is complex, be diligent and sometimes flexible about keep or cut) and a closing remark that the designer has a large sphere of influence; both are motivation and are echoed only by the page's opening paragraph, which I treated as enough. design-epilogue:S1 is the whole-chapter unit and repeats the three takeaways, so its evidence repeats theirs; the chapter's anecdote (the 2011 To-Do app, the author's path to design) is on learning-design only as one clause of the Learn-design rule, which is enough since it is a story. No page contradicts a unit. Line numbers in units.md refer to wiki/keep-or-cut.md and wiki/learning-design.md as of this run."

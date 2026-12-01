@@ -1,0 +1,455 @@
+batch: ux-01
+units:
+  # ---------------------------------------------------------------- ux-easy-flying
+  - id: ux-easy-flying:T1
+    verdict: covered
+    evidence:
+      - page: user-experience
+        quote: |-
+          Design and user experience are separate topics that are closely related, and an app needs both.
+  - id: ux-easy-flying:T2
+    verdict: covered
+    evidence:
+      - page: user-experience
+        quote: |-
+          People sense a good experience even when they cannot say why, and a poor one stands out.
+  - id: ux-easy-flying:T3
+    verdict: no-rule
+    reason: "The author announces that the book looks at scenarios within iOS apps; a statement of scope with nothing to build, design or review against."
+  - id: ux-easy-flying:S1
+    verdict: covered
+    evidence:
+      - page: user-experience
+        quote: |-
+          User experience is how an app feels: it is snappy, things work without people having to think, and people trust it to do what they need.
+      - page: user-experience
+        quote: |-
+          For a splash screen, design decides the layout, fonts and colors; user experience keeps it snappy, informative and out of the way.
+  - id: ux-easy-flying:S2
+    verdict: covered
+    evidence:
+      - page: user-experience
+        quote: |-
+          Good experience comes from the right APIs used the right way at the right time: making a screen snappy or deferring its network request is quickly a technical question.
+  - id: ux-easy-flying:S3
+    verdict: covered
+    evidence:
+      - page: first-run-experience
+        quote: |-
+          Don't make people wait for a video or other media: an app that opens to a loading indicator loses many potential customers right there.
+      - page: first-run-experience
+        quote: |-
+          Apple's framework for this is on-demand resources; your own networking works too.
+
+  # ---------------------------------------------------------------- ux-onboarding
+  - id: ux-onboarding:T1
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          Nearly every app has one, and the book wants it fast, informative and cheerful, where too many apps make it annoying and intrusive
+  - id: ux-onboarding:T2
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          The book judges every onboarding by three goals: show just enough, be quick, be happy
+  - id: ux-onboarding:T3
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          Always give people a button to skip it, whichever style you choose.
+      - page: onboarding
+        quote: |-
+          Make it easy to get back to later, for example from a settings or configuration screen.
+  - id: ux-onboarding:S1
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          Always give people a button to skip it, whichever style you choose. Forcing onboarding on people is as quick a route to a bad review as an early ratings prompt.
+  - id: ux-onboarding:S2
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          Make it easy to get back to later, for example from a settings or configuration screen. Many people install an app only to try it, and may want the tour after all.
+      - page: first-run-experience
+        quote: |-
+          Make it easy to reopen later, for example from a settings screen, as Things 3 can restore its demo project from its settings.
+  - id: ux-onboarding:S3
+    verdict: covered
+    evidence:
+      - page: onboarding-state
+        quote: |-
+          Cache a Bool in `UserDefaults` that records whether onboarding has been shown.
+      - page: onboarding-state
+        quote: |-
+          UIKit: a great place to decide is the scene delegate. In `scene(_:willConnectTo:options:)`, create the `UIWindow`, set its root view controller to the main or the onboarding controller from the flag, then make it key and visible.
+      - page: onboarding-state
+        quote: |-
+          SwiftUI: look at the `App` struct. Branch inside `WindowGroup` on an `@AppStorage` flag, which user defaults back.
+  - id: ux-onboarding:S4
+    verdict: covered
+    evidence:
+      - page: onboarding-state
+        quote: |-
+          Don't make people wait for onboarding videos or media to download. An app that opens to a loading indicator before anything else loses many potential customers right there.
+      - page: onboarding-state
+        quote: |-
+          Consider moving such media out of onboarding to a place people visit at their own pace, such as a settings or configuration screen.
+      - page: onboarding-state
+        quote: |-
+          Fetch material that onboarding depends on in the background, where people never notice it. Apple's [on-demand resources](on-demand-resources.md) are built for this, and your own networking works too.
+  - id: ux-onboarding:S5
+    verdict: covered
+    evidence:
+      - page: onboarding-state
+        quote: |-
+          If the app uses CloudKit → also write the flag to `NSUbiquitousKeyValueStore`, the syncing variant of user defaults, so a reinstall or a second device (an iPad next to an iPhone, a new iPhone) can skip onboarding
+      - page: onboarding-state
+        quote: |-
+          Treat the synced flag as a best effort. The store may not have synced by the time the app launches, so the onboarding must stay skippable.
+      - page: onboarding-state
+        quote: |-
+          If the onboarding is hands-on → you can track which parts of it the person has already done, the same way.
+  - id: ux-onboarding:S6
+    verdict: covered
+    evidence:
+      - page: onboarding
+        quote: |-
+          If terms and conditions must appear → show them unobtrusively, out of the way but still reachable: in secondary colors, near the bottom.
+  - id: ux-onboarding:S7
+    verdict: covered
+    evidence:
+      - page: deferred-login
+        quote: |-
+          If you can, don't make people sign in before they have seen what the app does well.
+      - page: deferred-login
+        quote: |-
+          Let people into the app, or let them try parts of it, without first committing to one more login they must create, remember and maintain.
+
+  # ---------------------------------------------------------------- ux-launch-time
+  - id: ux-launch-time:T1
+    verdict: covered
+    evidence:
+      - page: launch-time
+        quote: |-
+          A slow launch is a poor first impression, and paired with a poor onboarding it may leave few chances to win people back
+      - page: launch-time
+        quote: |-
+          Aim for Apple's standard of 400 milliseconds, about half a second, from icon tap to the first interactive view.
+  - id: ux-launch-time:T2
+    verdict: covered
+    evidence:
+      - page: cold-launch-phases
+        quote: |-
+          Every launch fix lands in one of them, so knowing the sequence tells you where to look
+      - page: cold-launch-phases
+        quote: |-
+          You can affect nearly all six phases; a few, such as `libSystemInit`, have fixed costs you cannot touch
+  - id: ux-launch-time:T3
+    verdict: covered
+    evidence:
+      - page: performance-checklist
+        quote: |-
+          A test measures launch with `XCTOSSignpostMetric.applicationLaunch`, in the delivery pipeline or run by hand, so launch time is checked as the app grows.
+      - page: measuring-launch-time
+        quote: |-
+          Compare versions once enough data has come in; a rise is a regression
+  - id: ux-launch-time:S1
+    verdict: covered
+    evidence:
+      - page: launch-time
+        quote: |-
+          If that data is mission-critical and should be backed up → use the application support directory; subdirectories inside it are fine.
+      - page: launch-time
+        quote: |-
+          If launch installs files or writes other data → put it in subdirectories of the app's `~/Library`.
+      - page: launch-time
+        quote: |-
+          Get every location from `FileManager` and choose the search path directory on purpose: caches, temporary files and backed-up data each have their own.
+  - id: ux-launch-time:S2
+    verdict: covered
+    evidence:
+      - page: launch-time
+        quote: |-
+          If some launches get a little faster with no code change → suspect prewarming before you credit your work.
+      - page: launch-time
+        quote: |-
+          From iOS 15 the system may prewarm an app: it runs the launch sequence up to, but not including, `main()` of `UIApplicationMain(_:_:_:_:)`, and builds and caches what it can ahead of a full launch.
+  - id: ux-launch-time:S3
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          If you can, pick three devices, min-mid-max: the oldest (slowest) device the app runs on, the most common one, and a high-end Pro model if you can.
+      - page: measuring-launch-time
+        quote: |-
+          Set the scheme's build configuration to Release; most schemes are on Debug.
+      - page: measuring-launch-time
+        quote: |-
+          Turn on Airplane Mode if you can, so network conditions you don't control stay out of the numbers.
+  - id: ux-launch-time:S4
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          XCTest has a dedicated signpost metric for launches; measure the app's launch by bundle identifier
+      - page: measuring-launch-time
+        quote: |-
+          If you want launch numbers you can repeat, in a CI pipeline or by hand → add the XCTest launch metric.
+  - id: ux-launch-time:S5
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          If you want to spot a regression between released versions → compare them in Organizer's Launch Time.
+      - page: measuring-launch-time
+        quote: |-
+          The author checks Organizer between versions, once enough data has rolled in.
+      - page: measuring-launch-time
+        quote: |-
+          Organizer only gets data from people who agreed, during iOS setup, to share it with developers. The author has no hard number; others told him about 25 percent.
+  - id: ux-launch-time:S6
+    verdict: covered
+    evidence:
+      - page: launch-time
+        quote: |-
+          Preserve the app's state; the book counts it as a help for launch time as well
+      - page: state-restoration
+        quote: |-
+          Count launch time among the reasons to preserve state: the launch-time chapter says it can help there too.
+  - id: ux-launch-time:S7
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          If you need to find what makes a launch slow → profile with the App Launch template, the book's number one tool for launch work.
+      - page: measuring-launch-time
+        quote: |-
+          It blocks the main thread, usually the first spot to check; UIKit and SwiftUI run on it, so users notice a long block
+      - page: measuring-launch-time
+        quote: |-
+          **Minimize work:** defer anything that does not help push the app's first frame.
+  - id: ux-launch-time:S8
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          If you want the launch data delivered to the app, to handle as you see fit → adopt MetricKit.
+      - page: measuring-launch-time
+        quote: |-
+          Conform to `MXMetricManagerSubscriber`; MetricKit collects data over 24 hours and delivers it to the app, launches included
+  - id: ux-launch-time:S9
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          SwiftUI apps built on the `App` type are measured with the same tools as UIKit apps: Instruments, XCTest and the rest.
+  - id: ux-launch-time:S10
+    verdict: covered
+    evidence:
+      - page: measuring-launch-time
+        quote: |-
+          Run it in Terminal to list the dyld environment variables, then add the ones you want to the scheme as environment variables; the output appears in Xcode's console
+      - page: environment-variables
+        quote: |-
+          If you need to see how dynamic linking behaves during launch → add a `DYLD_` variable.
+
+  # ---------------------------------------------------------------- ux-on-demand-resources
+  - id: ux-on-demand-resources:T1
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Look for assets that are not needed to get started, such as a how-to video, a tips section, the levels of a game the player has not reached, or cooking videos, and make them ODR.
+  - id: ux-on-demand-resources:T2
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Decide which of those assets to download, and above all when.
+      - page: on-demand-resources
+        quote: |-
+          Choose the tag type by when the asset is needed (table below).
+  - id: ux-on-demand-resources:T3
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Never write code that relies on an ODR asset still being there.
+      - page: on-demand-resources
+        quote: |-
+          Treat ODR assets as transient: they last until the system purges them, and then you fetch them again.
+  - id: ux-on-demand-resources:S1
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Put a set of images or media into one asset catalog, tag the catalog, and request it all at once, instead of setting up one tag per file.
+  - id: ux-on-demand-resources:S2
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          If assets serve something used once, such as onboarding → consider tagging them Initial Install; the book thinks this tag type may be great for it.
+      - page: on-demand-resources
+        quote: |-
+          With the app; it counts toward the download size
+  - id: ux-on-demand-resources:S3
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Stay under the limits: 512 MB per tag after app slicing, and 20 GB for all stored ODR assets.
+  - id: ux-on-demand-resources:S4
+    verdict: covered
+    evidence:
+      - page: nsbundleresourcerequest
+        quote: |-
+          If an asset should take precedence over others → raise `loadingPriority`; the book's sample does.
+      - page: nsbundleresourcerequest
+        quote: |-
+          How much precedence the download gets; the default is 0.5
+      - page: nsbundleresourcerequest
+        quote: |-
+          If you show a download indicator or progress bar → observe the request's `progress`.
+  - id: ux-on-demand-resources:S5
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          If some assets must stay around longer than others → give their tag a higher preservation priority. With one tag for everything it does nothing.
+      - page: nsbundleresourcerequest
+        quote: |-
+          Tags with a higher priority are purged later
+  - id: ux-on-demand-resources:S6
+    verdict: covered
+    evidence:
+      - page: on-demand-resources
+        quote: |-
+          Expect a request to fail without a network connection, and handle the size, tag and space errors as well.
+      - page: nsbundleresourcerequest
+        quote: |-
+          The tag does not exist, most likely a typo in the request
+      - page: on-demand-resources
+        quote: |-
+          Run the app and open Xcode's Disk Report from the debug navigator: its On Demand Resources table lists each tag with its size and status.
+
+  # ---------------------------------------------------------------- ux-scrolling
+  - id: ux-scrolling:T1
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          Smooth scrolling is central to the iOS experience, and a hitch is jarring enough that people with no technical knowledge notice it
+  - id: ux-scrolling:T2
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          A common cause of a hitch is a late frame: when a frame shows up after it was expected, the render server may lack one ready to commit, and the deadline is missed
+      - page: scrolling-performance
+        quote: |-
+          Choppy scrolling has many causes
+  - id: ux-scrolling:T3
+    verdict: no-rule
+    reason: "Encouragement that knowing what to avoid lets Apple's APIs deliver smooth scrolling; the things to avoid are the rules on the scrolling pages, and no agent acts differently for this sentence."
+  - id: ux-scrolling:S1
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          If network loads, file I/O or other work that needs no user input slows scrolling → consider moving it to a background queue, then update the interface back on the main queue.
+      - page: scrolling-performance
+        quote: |-
+          Don't offload work by default. Concurrency is easy to get wrong, so use background queues in response to a performance bottleneck, not up front.
+      - page: scrolling-performance
+        quote: |-
+          When you offload, you can also give the work a quality of service that tells the system what kind of work it is (table below).
+  - id: ux-scrolling:S2
+    verdict: covered
+    evidence:
+      - page: list-prefetching-and-lazy-stacks
+        quote: |-
+          In a collection or table view, adopt the prefetching protocol to fetch models or assets before their cells are displayed.
+      - page: list-prefetching-and-lazy-stacks
+        quote: |-
+          Even better, when you can, do the prefetch work off the main queue, so it does not block what UIKit needs.
+      - page: list-prefetching-and-lazy-stacks
+        quote: |-
+          If SwiftUI still cannot reach the scrolling you need → consider wrapping a collection or table view. Their imperative API lets you tune every phase: reuse, measurement, layout.
+  - id: ux-scrolling:S3
+    verdict: covered
+    evidence:
+      - page: list-prefetching-and-lazy-stacks
+        quote: |-
+          In SwiftUI, if scrolling is not where you want it → replace the stack inside the `ScrollView` with a lazy stack first (`VStack` → `LazyVStack`).
+      - page: list-prefetching-and-lazy-stacks
+        quote: |-
+          After the lazy stack, reduce view updates and profile with the SwiftUI template in Instruments.
+  - id: ux-scrolling:S4
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          In SwiftUI, avoid computed model properties that do heavy work, such as downloading and decoding images, when `body` reads them. Rethink the architecture instead.
+      - page: scrolling-performance
+        quote: |-
+          The book avoids costly computed properties outside SwiftUI too, because they bite someone sooner or later.
+  - id: ux-scrolling:S5
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          Don't put a large amount of text into one view in a scroll view (a whole book in one text view). Split the text into parts as far as the interface allows.
+  - id: ux-scrolling:S6
+    verdict: covered
+    evidence:
+      - page: cell-layout-and-blending
+        quote: |-
+          Start with Auto Layout. Consider manual layout only if Instruments proves that the Auto Layout solver takes a noticeable amount of time.
+      - page: cell-layout-and-blending
+        quote: |-
+          With manual layout, override `viewWillLayoutSubviews` or a similar method to calculate positions and sizes when the available size changes.
+      - page: cell-layout-and-blending
+        quote: |-
+          Return the cached heights from the table view delegate's `heightForRowAt`, or from a collection view layout (a flow layout or `UICollectionViewCompositionalLayout`).
+  - id: ux-scrolling:S7
+    verdict: covered
+    evidence:
+      - page: cell-layout-and-blending
+        quote: |-
+          Don't give cells a `.clear` background to match the list. Set the background color the containing control actually has.
+      - page: cell-layout-and-blending
+        quote: |-
+          Make views opaque whenever you can.
+      - page: cell-layout-and-blending
+        quote: |-
+          In the Simulator, turn on Debug → Color Blended Layers. Blended views get a red box and the others green; aim for as much green as you can.
+  - id: ux-scrolling:S8
+    verdict: covered
+    evidence:
+      - page: scrolling-performance
+        quote: |-
+          Profile with the Animation Hitches template in Instruments. Its hitch track shows each hitch's duration, the code that ran before it and the kind of hitch (commit phase, GPU).
+  - id: ux-scrolling:S9
+    verdict: covered
+    evidence:
+      - page: image-downsampling
+        quote: |-
+          Estimate an image's decoded memory from its pixel dimensions at four bytes per pixel, not from its file size or its view's size.
+      - page: image-downsampling
+        quote: |-
+          Downsample: create a smaller image buffer that matches the size of the image view showing it.
+      - page: image-downsampling
+        quote: |-
+          For a plain thumbnail, call `preparingThumbnail(of:)` on the `UIImage`, with the view's size.
+notes: |-
+  No gaps found in this batch: 48 of 50 units are covered, 2 are no-rule (ux-easy-flying:T3, ux-scrolling:T3), none partial or missing. I read each unit against the listed items and then the full pages (onboarding, onboarding-state, deferred-login, first-run-experience, launch-time, cold-launch-phases, measuring-launch-time, environment-variables, performance-checklist, on-demand-resources, nsbundleresourcerequest, scrolling-performance, list-prefetching-and-lazy-stacks, cell-layout-and-blending, image-downsampling, user-experience).
+  Judgment calls. ux-easy-flying:T3 and ux-scrolling:T3 are scope or encouragement statements. ux-easy-flying:S3 is mostly a roadmap of the book's format; I marked it covered because its one actionable point (do not block people on a media download, and on-demand resources is Apple's answer) is first-run-experience step 2, whose bullet also cites ux-easy-flying p.610. ux-easy-flying:T2 and ux-scrolling:T2 are motivation, but a page states each (user-experience Principles, scrolling-performance intro and How it works), so covered. ux-launch-time:S6 is a bare pointer to the state-restoration chapter in the book itself; launch-time and state-restoration carry that pointer, which is all the book says.
+  The one checker warning left (ux-launch-time:S7, measuring-launch-time:72) is a numbered list item under the sentence "The App Launch template has three goals [@ux-launch-time pp.638-639]:". The list items carry no citation of their own, so the tool sees no page; the goals are on the page and I kept the quote.
+  API-like names the tool listed that are not gaps: OnboardingFig1 (a file-name comment in the code), ChapterCodeSamplesViewController and DynamicViewProperty (screenshot transcriptions), BetterCacheAlert and CoreSimulator (Xcode screenshot), NSStringDrawingContext and NSStringDrawingOptions (only inside the printed boundingRect signature, which the page carries as `boundingRect(with:options:attributes:context:)`).
+  Outside the units: environment-variables line 89 says "The book prints these names" and then lists only 8 of the 19 dyld names (the DYLD_PRINT_* ones). measuring-launch-time prints all 19 and is correct, so nothing is missing, but the sentence on environment-variables reads as if the book printed only those 8. The raw text is the unit ux-launch-time:S10, pp.639-640. No page contradicts a unit. I did not open the raw chapters or compare the "How it Works" sections outside the units.

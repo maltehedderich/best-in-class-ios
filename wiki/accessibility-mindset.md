@@ -6,7 +6,7 @@ aliases: [accessibility impact check, business case for accessibility, accessibi
 domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [a11y-mindset pp.16-21, a11y-epilogue pp.384-386]
+sources: [a11y-mindset pp.16-21, a11y-basics p.21, a11y-epilogue pp.384-386]
 currency: unchecked
 status: draft
 last_reviewed: 2026-12-01
@@ -23,6 +23,7 @@ Apple's frameworks give an app much of its accessibility for free, yet many apps
 - Treat accessibility as work you are going to get done, not as something that would be nice to have. [@a11y-mindset p.17]
 - If "it's the right thing to do" doesn't win the budget → argue competitive advantage: many popular apps do little for accessibility, so supporting it can draw their users to you. [@a11y-mindset p.19]
 - If you don't know where to start → start small with the foundations, then add more advanced support as your confidence grows. [@a11y-mindset p.19]
+- To choose where to start, sort the work into the book's four areas, each with a typical user complaint: vision (text is hard to read), hearing (no captions), physical and motor skills (a button cannot be touched) and literacy and learning (what is conveyed is unclear). [@a11y-basics p.21]
 - Use your own app with assistive technologies such as Screen Curtain, VoiceOver or Voice Control turned on; the book calls it one of the best ways to learn what to support. [@a11y-mindset p.19]
 - Don't push accessibility to the next sprint or the next release. Those promises tend to end with the work dropped. [@a11y-epilogue p.385]
 - Don't take any milestone as the finish line: zero errors in Accessibility Inspector, a passed audit, a testing budget and feedback from people with disabilities are all steps. [@a11y-epilogue p.386]

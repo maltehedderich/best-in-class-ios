@@ -1,0 +1,445 @@
+batch: tech-01
+units:
+  - id: tech-heart:T1
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "Treat the frameworks as the heart of the platform: the book calls them the reason people come to iOS and stay, and says you should pay close attention to them."
+  - id: tech-heart:T2
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "There are many frameworks and they change often, so keep up with each release."
+  - id: tech-heart:T3
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "Nobody knows them all; the book says not to agonize over feeling behind."
+  - id: tech-heart:S1
+    verdict: no-rule
+    reason: "The author's opening story about the WWDC tag cloud and the claim that iOS has not stagnated. It is motivation with nothing to act on; the one actionable thought (pay attention to the frameworks) is stated in the next section and is on the technologies hub."
+  - id: tech-heart:S2
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "Treat the frameworks as the heart of the platform: the book calls them the reason people come to iOS and stay, and says you should pay close attention to them."
+      - page: technologies
+        quote: "Widgetsmith, built on WidgetKit, reached number one in the download charts and passed 100 million downloads. Not every new framework takes hold, but most of what Apple introduces does."
+  - id: tech-heart:S3
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "It assumes you already build iOS apps, with UIKit or with SwiftUI"
+  - id: tech-heart:S4
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: "Book Four covers the frameworks Apple announces at WWDC each year, plus lesser-known ones such as AirPrint. Each chapter introduces a framework, shows how it works at a high level, then gives tips"
+  - id: tech-app-clips:T1
+    verdict: covered
+    evidence:
+      - page: app-clips
+        quote: 'Limit the clip to one focused task, a "vertical slice" of something the app already does well.'
+  - id: tech-app-clips:T2
+    verdict: covered
+    evidence:
+      - page: app-clips
+        quote: "Keep it light. The book counts a clip as a success when people want the full app afterwards; in most cases they should not want to keep reusing the clip."
+  - id: tech-app-clips:T3
+    verdict: covered
+    evidence:
+      - page: app-clips
+        quote: "If data or sign-in state should carry over to the full app → migrate it with care. Sign-in status can be persisted with `ASAuthorizationAppleIDProvider`."
+  - id: tech-app-clips:S1
+    verdict: covered
+    evidence:
+      - page: app-clip-testing-and-size
+        quote: "If you want to try other URLs than the one you have → set `_XCAppClipURL` in the clip's scheme."
+      - page: app-clip-testing-and-size
+        quote: "The test URL ends up as the user activity's `webpageURL`, so the clip's launch code sees it as it would see a real invocation."
+      - page: app-clip-testing-and-size
+        quote: "If you want the full launch experience (Messages, Safari, NFC, App Clip Codes, QR codes) → enable Local Experiences on the device."
+  - id: tech-app-clips:S2
+    verdict: covered
+    evidence:
+      - page: app-clip-testing-and-size
+        quote: "If a link does not open the clip or app → check the deployed association file with `SWCutil`."
+      - page: universal-links
+        quote: "Run `SWCutil dl -d <domain>` to print what the domain's association file declares: the `appclips` and `applinks` entries with their app IDs and paths."
+      - page: universal-links
+        quote: "After a deploy, check what the domain really serves with `SWCutil`, for example to catch a wrong or missing bundle identifier."
+  - id: tech-app-clips:S3
+    verdict: covered
+    evidence:
+      - page: app-clip-testing-and-size
+        quote: "In Organizer, select `Distribute App` and choose `Development`."
+      - page: app-clip-testing-and-size
+        quote: "Open `App Thinning Size Report.txt` in the result; it holds the sizes per device."
+      - page: app-clip-testing-and-size
+        quote: "Choose the app's primary scheme, not the clip's."
+  - id: tech-app-clips:S4
+    verdict: covered
+    evidence:
+      - page: app-clip-testing-and-size
+        quote: "Use SVGs for iconography and SF Symbols where you can; they scale and the system bundles the symbols. Image and icon packs are a common source of size inflation."
+      - page: app-clip-testing-and-size
+        quote: "Compress audio. The book's research found no audio optimization in asset catalogs, so it suggests MP3 or AAC, and a lower bit rate if the quality holds."
+      - page: app-clip-testing-and-size
+        quote: "Prefer Apple's frameworks, which ship with iOS and cost no size; the book's example is replacing a JSON decoding library with your own `Codable` code."
+  - id: tech-app-clips:S5
+    verdict: covered
+    evidence:
+      - page: app-clip-testing-and-size
+        quote: "If shared code must skip something in a clip → guard it with an `APPCLIP` compiler flag."
+      - page: app-clip-testing-and-size
+        quote: "For the flag, open the clip's target, go to `build settings -> Swift Compiler`, click `Define New Condition` and add `APPCLIP` for both schemes."
+  - id: tech-app-clips:S6
+    verdict: covered
+    evidence:
+      - page: app-clips
+        quote: "Once the user has done the main task (ordered a coffee), consider offering the full app with StoreKit: `appStoreOverlay` with an `SKOverlay.AppClipConfiguration`."
+  - id: tech-airprint:T1
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "If the app prints anything → use AirPrint. The book calls it *the* way to print from an iOS app."
+      - page: airprint
+        quote: "It is built into most printers, and its APIs let people pick a printer while the app decides what gets printed"
+  - id: tech-airprint:T2
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "In SwiftUI → call the UIKit controller from a button action. The controller is mostly independent of a presenting view controller, so you can reuse an existing formatter without much trouble."
+      - page: airprint
+        quote: "The API is UIKit only; SwiftUI apps call the same classes"
+  - id: tech-airprint:T3
+    verdict: covered
+    evidence:
+      - page: uiprintinteractioncontroller
+        quote: "If you need full control of the header, content and footer → subclass `UIPrintPageRenderer`; the book prints no sample."
+      - page: airprint
+        quote: "draw it with `UIGraphicsPDFRenderer`, assign the data to `printingItem`"
+      - page: uiprintinteractioncontroller
+        quote: "If a map view, text view or web view should print what it shows → ask it for its own formatter."
+  - id: tech-airprint:S1
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "draw it with `UIGraphicsPDFRenderer`, assign the data to `printingItem`"
+      - page: uiprintinteractioncontroller
+        quote: "If you need full control of the header, content and footer → subclass `UIPrintPageRenderer`; the book prints no sample."
+  - id: tech-airprint:S2
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "Add `UIApplicationSupportsPrintCommand` with the value YES to Info.plist and implement `printContent(_:)`, so ⌘P works from iPad keyboards and the macOS menu bar."
+      - page: airprint
+        quote: "When the print command fires, UIKit walks the responder chain and calls `printContent(_:)` on the first responder that implements it"
+  - id: tech-airprint:S3
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "On iPad → present with `present(from:in:animated:)`; `present(animated:)` slides up from the bottom on iPhone but does not work on iPad. The book uses the iPad variant on both."
+      - page: airprint
+        quote: "The book branches on `userInterfaceIdiom` while saying apps should usually avoid the iPhone-or-iPad question, and then uses the iPad variant on both anyway."
+  - id: tech-airprint:S4
+    verdict: covered
+    evidence:
+      - page: airprint
+        quote: "In SwiftUI → call the UIKit controller from a button action. The controller is mostly independent of a presenting view controller, so you can reuse an existing formatter without much trouble."
+  - id: tech-airdrop:T1
+    verdict: no-rule
+    reason: "Motivation ('AirDrop is frictionless'). No page says it, and an agent acts on the concrete routes in T2 and T3, which are on the airdrop page."
+  - id: tech-airdrop:T2
+    verdict: covered
+    evidence:
+      - page: airdrop
+        quote: "If you share text, images or URLs → do nothing extra. AirDrop appears in the share sheet from `ShareLink` and from `UIActivityViewController`."
+  - id: tech-airdrop:T3
+    verdict: covered
+    evidence:
+      - page: share-content
+        quote: "Text, images and media need no type of your own; a custom model does."
+      - page: uttype
+        quote: "If you want to share a custom model as a whole → you can create a custom type for it; the book's AirDrop walkthrough declares one."
+      - page: airdrop
+        quote: "To AirDrop a custom model, take the five steps in [How it works](#how-it-works), in either framework."
+  - id: tech-airdrop:S1
+    verdict: covered
+    evidence:
+      - page: airdrop
+        quote: "Consider making the model layer `Codable` from the start."
+      - page: transferable
+        quote: "If the model is already `Codable` → conform to `Transferable` in essentially one line with `CodableRepresentation`."
+      - page: airdrop
+        quote: "If the model travels as JSON → let the custom type conform to `public.json` (the book adds `public.data`)."
+  - id: tech-airdrop:S2
+    verdict: covered
+    evidence:
+      - page: uiactivityitemsource
+        quote: "If your model is a struct → write the wrapper anyway; the protocol requires an object."
+      - page: uiactivityitemsource
+        quote: "If your model layer is not made of structs → the book thinks it is probably still a good idea to create a model just for sharing, so the logic stays out of the rest of the code."
+      - page: uiactivityitemsource
+        quote: "If the sharing logic grows (a title, a description, a string built from properties) → keep it in the wrapper."
+  - id: tech-cloudkit:T1
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "If the app should show the same data on all of a user's Apple devices → the book says you should probably sync it with CloudKit, likely the best choice for most apps."
+  - id: tech-cloudkit:T2
+    verdict: covered
+    evidence:
+      - page: cloudkit-sharing
+        quote: "CloudKit can share any of an app's data with other people who use the app, which makes collaboration possible"
+      - page: cloudkit-sharing
+        quote: "Present `UICloudSharingController` with the share and its container for the sharing interface."
+  - id: tech-cloudkit:T3
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "Treat the server as the source of truth, and reconcile sync conflicts as well as you can."
+  - id: tech-cloudkit:S1
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "Deploy the schema to production in the CloudKit dashboard before release. Development creates record types on the fly; in production every operation fails fast until the schema is deployed. Deploying needs no app update."
+  - id: tech-cloudkit:S2
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "If a custom operation takes far too long on a good network → give it a higher `qualityOfService`, such as `.userInitiated`. CloudKit defaults to `.utility`, which can last up to seven days."
+  - id: tech-cloudkit:S3
+    verdict: covered
+    evidence:
+      - page: cloudkit-sharing
+        quote: "If you need your own sharing interface → look up the participant (by email, phone number or record ID), set its permission, add it to the `CKShare` and save the share to the private database. The recipient accepts through the share's `url`."
+  - id: tech-cloudkit:S4
+    verdict: covered
+    evidence:
+      - page: cloudkit-account-status
+        quote: "If you sync with the private database → read the status when the sync stack starts, and begin only on `available`."
+      - page: cloudkit-account-status
+        quote: "If you use the private database → subscribe to `CKAccountChanged`"
+  - id: tech-cloudkit:S5
+    verdict: covered
+    evidence:
+      - page: cloudkit-account-status
+        quote: "If the status is `temporarilyUnavailable` → the user has to finish setup in iOS. You can only hint, in your interface, that they visit Settings."
+  - id: tech-cloudkit:S6
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: 'If you need a stable notion of "the same user on another device" without a backend (for lightweight things such as preferences) → use the iCloud user record ID from `userRecordID()`, even if you sync nothing.'
+      - page: cloudkit
+        quote: "The user record ID tells you nothing except that someone is signed in to iCloud; it is a random identifier with no other use."
+  - id: tech-cloudkit:S7
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "If the app keeps its data in Core Data → look at `NSPersistentCloudKitContainer`, the automatic Core Data and CloudKit sync."
+      - page: cloudkit
+        quote: "the author has not used `NSPersistentCloudKitContainer`, so the book says nothing about how it works or when to prefer it to a hand-built sync layer."
+  - id: tech-cloudkit:S8
+    verdict: covered
+    evidence:
+      - page: cloudkit
+        quote: "Offer a local export of the user's data. Sync does not protect against data loss."
+      - page: data-import-and-export
+        quote: "Don't count sync as data loss prevention: even with CloudKit sync, give people a way to get their data out."
+  - id: tech-cloudkit:S9
+    verdict: covered
+    evidence:
+      - page: cloudkit-subscriptions
+        quote: "If you sync a private database and may support sharing → for most apps the author would stick with `CKDatabaseSubscription`, on both the private and the shared database."
+      - page: cloudkit-subscriptions
+        quote: "If you know the app does not support sharing → you can get away with a `CKRecordZoneSubscription`, mostly."
+      - page: cloudkit-subscriptions
+        quote: "subscribe to database changes in the private and the shared database, read the changed zones from the database subscription, pass them to a `CKFetchRecordZoneChangesOperation`"
+  - id: tech-cksyncengine:T1
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "You declare what changed locally and react to what comes in; the engine decides when to talk to iCloud"
+      - page: cksyncengine-rules
+        quote: "Don't push records to CloudKit yourself. Tell the engine what changed and answer its delegate callbacks."
+  - id: tech-cksyncengine:T2
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "The engine's part: push notification coordination, change token management, subscriptions and the scheduling of operations."
+      - page: cksyncengine
+        quote: "If you sync CloudKit data on iOS 17 or later → use the engine instead of change tokens, subscriptions and operations by hand."
+  - id: tech-cksyncengine:T3
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "If you sync with CloudKit and the app runs on iOS 17 or later → use `CKSyncEngine`. The book calls it the easiest and most reliable way to sync private CloudKit data."
+  - id: tech-cksyncengine:S1
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Set each record ID's `recordName` to your model's identifier, so the server's record and the local one match."
+  - id: tech-cksyncengine:S2
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Create the custom zone yourself, early, on every device the first time the app runs: the engine manages change tokens and subscriptions, not the zone."
+      - page: cksyncengine-rules
+        quote: "A good place to create the zone is the account-change event, which the engine also sends when it first starts."
+  - id: tech-cksyncengine:S3
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Store personal fields that you never query with `NSPredicate` (names, toggles, notes) in `encryptedValues`. They stay encrypted at rest, on Apple's servers too, and need no setup."
+  - id: tech-cksyncengine:S4
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Don't expect a sync right after you queue a change. The system waits for good conditions: battery state, network, user activity and similar signals."
+  - id: tech-cksyncengine:S5
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "On every `.stateUpdate` event, save the `stateSerialization` token somewhere durable: `UserDefaults`, a local file or the keychain. Without it, the engine fetches your whole record zone again at the next launch."
+  - id: tech-cksyncengine:S6
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Mark every deletion explicitly with `.deleteRecord(recordID)`; the engine never infers one. Creates and edits share one call."
+  - id: tech-cksyncengine:S7
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "If the user pulls to refresh, or uses a control in settings to retry when sync seems off → call `fetchChanges()` or `sendChanges()`. Otherwise let the engine run on its own."
+  - id: tech-cksyncengine:S8
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Sync a custom zone in the private database, or the shared database. The default zone and the public database do not work with the engine."
+  - id: tech-cksyncengine:S9
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "On an `.accountChange` event where the user signed out or switched accounts → clear the engine's state and your caches, and prepare to create the engine again."
+      - page: cloudkit-account-status
+        quote: "If you use `CKSyncEngine` and the user signs out or switches accounts → set the engine to nil, and clear caches and the store."
+  - id: tech-cksyncengine:S10
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "If your model embeds its `CKRecord` (the book's approach) → update the record's fields before sending, handle a missing record (a new object that never synced), and archive with secure coding."
+      - page: cksyncengine-rules
+        quote: "The record can be archived with `NSKeyedArchiver` and cached, so a cold start needs no fetch"
+      - page: cksyncengine-rules
+        quote: "When a record arrives from iCloud, archive its system fields, so the record can be rebuilt later without asking CloudKit again"
+  - id: tech-cksyncengine:S11
+    verdict: covered
+    evidence:
+      - page: cksyncengine-rules
+        quote: "Treat the server as the source of truth, and keep local data hydrated from it."
+  - id: tech-dark-mode:T1
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "Dark Mode is a system setting that draws the whole interface, your app included, in darker colors."
+  - id: tech-dark-mode:T2
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "Build on stock components and [semantic colors](semantic-colors.md); together they give most of Dark Mode for free."
+  - id: tech-dark-mode:T3
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "Make every custom color adapt to the style too; the asset catalog and the dynamic provider are on [Semantic colors](semantic-colors.md)."
+  - id: tech-dark-mode:S1
+    verdict: covered
+    evidence:
+      - page: materials-and-vibrancy
+        quote: "In SwiftUI, give the container a material as its background style, such as `.thinMaterial`. In UIKit, add a `UIVisualEffectView` built with a `UIBlurEffect`."
+      - page: materials-and-vibrancy
+        quote: "Put text that sits on a material or an image under a vibrancy effect so it stays legible."
+      - page: materials-and-vibrancy
+        quote: "If color should pass through the effect → use the vibrancy style `.label`. Every other style adapts to the alpha of the content instead."
+  - id: tech-dark-mode:S2
+    verdict: covered
+    evidence:
+      - page: interface-style
+        quote: "The style flips between light and dark when the user leaves your app. iOS redraws your hierarchy in the other style to take the snapshot that multitasking shows, so code that reacts to the style runs although the user changed nothing."
+  - id: tech-dark-mode:S3
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "Let iOS handle elevation: it tweaks some colors of modal surfaces so they stand out from the view behind."
+      - page: dark-mode
+        quote: "iOS therefore dims colors in the interface behind, so it recedes, and brightens them on the elevated one, which then comes forward"
+  - id: tech-dark-mode:S4
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "If an image runs bright, as branding art in onboarding may → have your designer make a dark variant and put it in the asset catalog next to the light one. iOS swaps them for you; no code needed."
+  - id: tech-drag-and-drop:T1
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: "Look at every design for places where move, copy or reorder fit, and support as many drag and drop interactions as you can."
+  - id: tech-drag-and-drop:T2
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: "Make the outcome of a drop obvious: it should never surprise."
+  - id: tech-drag-and-drop:T3
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: "Look at every design for places where move, copy or reorder fit, and support as many drag and drop interactions as you can."
+  - id: tech-drag-and-drop:S1
+    verdict: covered
+    evidence:
+      - page: table-view-drag-and-drop
+        quote: "If rows should be reordered with a diffable data source → subclass the data source; that is where the move methods are exposed."
+      - page: table-view-drag-and-drop
+        quote: "Assign `dragDelegate` and `dropDelegate` on the table view and set `dragInteractionEnabled` to `true`."
+      - page: table-view-drag-and-drop
+        quote: "Implement the required methods of `UITableViewDragDelegate` and `UITableViewDropDelegate`."
+  - id: tech-drag-and-drop:S2
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: "Support multi-item drags (flocking): let people tap more items with a free finger to add them to a running drag. There is no limit on the count."
+      - page: uidraginteraction
+        quote: "If a drag should carry several items → implement one more drag delegate method, `itemsForAddingTo`."
+  - id: tech-drag-and-drop:S3
+    verdict: covered
+    evidence:
+      - page: spring-loading
+        quote: "If a custom view should act when a drag hovers over it → add a `UISpringLoadedInteraction` to the view and handle the activation in its closure."
+      - page: spring-loading
+        quote: "Lean on the stock controls: various UIKit controls, buttons among them, conform to `UISpringLoadedInteractionSupporting` out of the box."
+  - id: tech-drag-and-drop:S4
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: "Make drop zones obvious, above all outside lists: change the view when a drag enters, undo it when the drag leaves, and reset it as the drop lands."
+      - page: drag-and-drop
+        quote: "The book gets the same drop-zone feedback in SwiftUI from a `DropDelegate`"
+  - id: tech-drag-and-drop:S5
+    verdict: covered
+    evidence:
+      - page: uidraginteraction
+        quote: "If the drag image should look different (rounded corners, another view) → return preview parameters from the drag item's `previewProvider`."
+      - page: uidraginteraction
+        quote: "Appearance and shape of the drag item; a `UIBezierPath` rounds the corners"
+  - id: tech-drag-and-drop:S6
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: 'After a drop, consider a banner that says what happened ("X moved to Y") with an undo button: accidental drops happen, and how to undo one is not obvious. Keep the system''s undo and redo working too.'
+      - page: undo-and-redo
+        quote: 'After a drag and drop → consider a banner such as "X moved to Y" with an undo button, because how to undo a drop is not obvious.'
+notes: |-
+  Every Tips section and takeaway of the eight chapters has its rules on a page; I found no real gap and wrote none.
+  Judgment calls: tech-heart:S1 (the tag-cloud opening) and tech-airdrop:T1 ("frictionless sharing") are no-rule: motivation that no page states and that changes nothing an agent does. tech-heart:S3 and S4 (assumptions, what the book covers) are book-meta, but the technologies hub states them, so they are covered. tech-airdrop:T3 says "be sure to implement a custom Uniform Type Identifier", the wiki says "you can create a custom type" (uttype) next to "a custom model does [need a type]" (share-content step 2) and the five-step list; I took the share-content line as the carrier, so the strength matches.
+  Detail-level pieces left unreported on purpose: airprint S1 says a regular graphics renderer works as well as the PDF one, and that UIPrintPageRenderer can be used with or without formatters (the wiki gives the PDF route and the page-renderer route only). tech-cloudkit:S4 and S5 (account tips) are carried only on cloudkit-account-status; nothing is lost.
+  Outside the units: no page contradicts a unit. I spot-checked tech-dark-mode "How it Works" (colorSchemeContrast, Environment Overrides, dynamic provider, 4.5:1 and 7:1) and found each on semantic-colors, interface-style, dark-mode or color-contrast. The remaining "How it Works" sections of the batch were not audited. Line counts: cloudkit-sharing is 150 lines and uidraginteraction is 150, so neither can take an addition without a split.

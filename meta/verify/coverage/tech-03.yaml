@@ -1,0 +1,353 @@
+batch: tech-03
+units:
+  - id: tech-scenes:T1
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'Support multiple windows in every iPadOS app. Only very specialized apps have a reason to opt out'
+  - id: tech-scenes:T2
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'When you weigh architecture choices, it helps to think in terms of macOS rather than iOS.'
+  - id: tech-scenes:T3
+    verdict: no-rule
+    reason: 'Closing motivation: multiple windows enable flows that power users enjoy and casual users enjoy discovering. It names no rule, API or step; the actionable advice (offer a new-window route, drag and drop between windows) is carried by the other takeaways and tips.'
+  - id: tech-scenes:S1
+    verdict: covered
+    evidence:
+      - page: size-classes
+        quote: 'Build views that adapt and resize with the space they get. In UIKit, use Auto Layout rather than hard-coded frame calculations; in SwiftUI, use `ViewThatFits` and size class information.'
+      - page: size-classes
+        quote: 'Don''t branch layout or navigation on `UIDevice.current.userInterfaceIdiom == .pad`. The book says that is almost never what you want.'
+  - id: tech-scenes:S2
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'notice it (Combine or any other way) and, if the view is on screen, offer to restore the data or close the view automatically.'
+  - id: tech-scenes:S3
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'Keep state that belongs to one window off singletons. A singleton fits settings that every window honors, such as accessibility settings.'
+  - id: tech-scenes:S4
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'Offer "Open in a New Window" in context menus, as Apple''s own apps do. In SwiftUI, use `openWindow` and pass the model''s identifier, not the model'
+      - page: multiple-windows-swiftui
+        quote: 'The value type of `openWindow(value:)` must match the type in the `WindowGroup` initializer, or nothing is hooked up.'
+      - page: multiple-windows-swiftui
+        quote: 'Make the model `Hashable` and `Codable` for state restoration; `Hashable` is also how the framework tells a new value from an existing window.'
+  - id: tech-scenes:S5
+    verdict: covered
+    evidence:
+      - page: drag-and-drop
+        quote: 'Allow drops, and drags, on any control that holds data people can edit: a profile photo control accepts a dropped photo, a text control accepts text, and so on for URLs.'
+      - page: multiple-windows
+        quote: 'Accept drags and drops on any control that holds user-editable data, such as a profile photo, text or a URL, so people can move data between windows.'
+  - id: tech-scenes:S6
+    verdict: covered
+    evidence:
+      - page: multiple-windows
+        quote: 'If you want pinch to open in UIKit → implement `collectionView(_:sceneActivationConfigurationForItemAt:point:)` and return an activation configuration, or install `UIWindowScene.ActivationInteraction` on any other view.'
+  - id: tech-notifications:T1
+    verdict: covered
+    evidence:
+      - page: notifications
+        quote: 'A notification brings timely information to people, or tells them that something important happened in the app'
+  - id: tech-notifications:T2
+    verdict: covered
+    evidence:
+      - page: notifications
+        quote: 'Don''t send notifications for promotional sales, or to pull people back into the app with dark patterns and similar cheap tactics.'
+      - page: notifications
+        quote: 'Send only what people would want to rely on. Status updates sent with empathy build trust; notifications that don''t matter get muted.'
+  - id: tech-notifications:T3
+    verdict: covered
+    evidence:
+      - page: notifications
+        quote: 'Notifications come from the device (local) or from a server through APNS (remote), and reach the user whether or not the app is in the foreground'
+      - page: local-notifications
+        quote: 'If the notification comes from the device, not a server → schedule it locally.'
+  - id: tech-notifications:S1
+    verdict: covered
+    evidence:
+      - page: notification-checklist
+        quote: 'The trigger fits the need: a time interval for a delay, a calendar trigger for a time or day, a location trigger for arriving at or leaving a place.'
+  - id: tech-notifications:S2
+    verdict: covered
+    evidence:
+      - page: notifications
+        quote: 'Don''t show the system permission prompt the moment onboarding starts. First give the reason, in terms of what the user gains.'
+      - page: notifications
+        quote: 'Write that reason as "Allow notifications so (benefit)", for example so the app can say when a timer is up.'
+  - id: tech-notifications:S3
+    verdict: covered
+    evidence:
+      - page: notifications
+        quote: 'Give every local notification you schedule an interruption level that matches its urgency; for remote notifications you can set it on the server.'
+      - page: notifications
+        quote: 'Focus Modes change where and how a notification is presented, never whether it is delivered: it is available at once whatever Focus is on'
+      - page: notifications
+        quote: 'Something that needs action now, such as a package delivery'
+  - id: tech-notifications:S4
+    verdict: covered
+    evidence:
+      - page: unusernotificationcenter
+        quote: 'If the app has its own notification settings → add `.providesAppNotificationSettings` and implement `openSettingsFor`.'
+      - page: unusernotificationcenter
+        quote: 'The settings link is for settings you build inside your app, not the system''s Push Notifications options.'
+  - id: tech-notifications:S5
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need to test a push notification without a server → use `simctl push` with a JSON payload.'
+      - page: simctl
+        quote: 'A `.apns` file is the same JSON with one more key, `Simulator Target Bundle`, set to the bundle identifier; drag it onto the Simulator instead of running a command.'
+  - id: tech-pencilkit:T1
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'Use PencilKit for any drawing need: sketching, markup, signatures, handwriting.'
+  - id: tech-pencilkit:T2
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'Look beyond drawing: the Pencil also marks up PDFs, and newer features such as hover invite new uses.'
+  - id: tech-pencilkit:T3
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'Look beyond drawing: the Pencil also marks up PDFs, and newer features such as hover invite new uses.'
+  - id: tech-pencilkit:S1
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'Adopt `PKCanvasViewDelegate` to learn when the drawing changes, a tool starts or stops, and rendering finishes.'
+      - page: pencilkit
+        quote: 'If you offer custom tools next to the tool picker → use the tool callbacks to give feedback.'
+      - page: pencilkit
+        quote: 'If you restore drawings from disk → show a loading element until rendering has finished; it can take a while.'
+  - id: tech-pencilkit:S2
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'If you put custom controls over the canvas → consider a right- and left-handed toggle that moves them between the leading and trailing edges.'
+  - id: tech-pencilkit:S3
+    verdict: covered
+    evidence:
+      - page: apple-pencil-interactions
+        quote: 'If only the Pencil should draw → set the canvas''s `drawingPolicy`. The `UIPencilInteraction.prefersPencilOnlyDrawing` boolean is the global setting.'
+      - page: apple-pencil-interactions
+        quote: 'Follows the global setting while the tool picker shows; with it hidden, only the Pencil draws'
+  - id: tech-pencilkit:S4
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'If you target iOS 16 or later → the navigation bar blur toggling found in older PencilKit samples is no longer necessary.'
+  - id: tech-pencilkit:S5
+    verdict: covered
+    evidence:
+      - page: apple-pencil-interactions
+        quote: 'If the app reacts to the Pencil''s double tap → follow the user''s preferred action from Settings; if you can''t, switch modes non-destructively.'
+      - page: apple-pencil-interactions
+        quote: 'The user''s choice: `.ignore`, `.switchEraser`, `.switchPrevious`, `.showColorPalette`, `.showInkAttributes`'
+  - id: tech-pencilkit:S6
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'Let PencilKit adapt inks and the palette to Dark Mode. If a drawing depends on exact colors (a detailed portrait) → keep one appearance with `overrideUserInterfaceStyle`.'
+  - id: tech-pencilkit:S7
+    verdict: covered
+    evidence:
+      - page: apple-pencil-interactions
+        quote: 'If a screenshot made with the Pencil should produce something else (a PDF) → adopt `UIScreenshotServiceDelegate`.'
+      - page: apple-pencil-interactions
+        quote: 'Provides your data when a screenshot is taken with the Pencil'
+      - page: apple-pencil-interactions
+        quote: 'The screenshot sample''s comment puts the `.pdf` page rectangle in PDF coordinates'
+  - id: tech-pencilkit:S8
+    verdict: covered
+    evidence:
+      - page: apple-pencil-interactions
+        quote: 'If empty space should accept handwriting, as Reminders does → install `UIIndirectScribbleInteraction` on a view and adopt its protocol.'
+  - id: tech-pencilkit:S9
+    verdict: covered
+    evidence:
+      - page: pencilkit
+        quote: 'To draw along a stroke or trace it, read `path.interpolatedPoints(by:)`. The path''s own points are B-spline control points, not points on the line.'
+      - page: pencilkit
+        quote: 'A drawing holds an array of strokes. Each stroke has a path (its shape), an ink, a transform for its position and a mask; its render bounds is one rectangle that covers them all.'
+  - id: tech-security:T1
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'People expect security and privacy from every iOS app; Apple advertises both'
+  - id: tech-security:T2
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Treat all user data as data to protect, not just some of it.'
+  - id: tech-security:T3
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Give users control over all of their data in the app, including a way to export it.'
+  - id: tech-security:S1
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Check the authorization state every time before you use a protected API, even if the user granted access before: any permission can be turned off in Settings at any time.'
+      - page: privacy-principles
+        quote: 'Check the permission during launch, but don''t prompt right away: ask where it makes the most sense, and say why.'
+      - page: privacy-principles
+        quote: 'Give each prompt its context; the book says contextualized prompts always work better.'
+  - id: tech-security:S2
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Explain exactly what you track, beyond the App Store privacy details, and offer a tracking screen in settings: a toggle per field and a button that turns all tracking off.'
+  - id: tech-security:S3
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Set the text content type on every text input that has one, so iOS privacy features such as Hide My Email and Password AutoFill work.'
+      - page: text-content-types
+        quote: 'In UIKit, set the `textContentType` property; in SwiftUI, apply the `.textContentType(_:)` modifier of the same name.'
+  - id: tech-security:S4
+    verdict: covered
+    evidence:
+      - page: keychain
+        quote: 'If the app stores a password, key, certificate or other secret locally → put it in the keychain.'
+      - page: keychain
+        quote: 'Adds the item described by a `CFDictionary`; returns an `OSStatus`'
+  - id: tech-security:S5
+    verdict: covered
+    evidence:
+      - page: lacontext
+        quote: 'If a screen shows data the user would not want in plain view, such as bank transactions → cover it, run the authentication when the screen appears, and uncover it on success.'
+      - page: lacontext
+        quote: 'If the app uses Face ID exclusively → it helps to start the authentication from a button.'
+      - page: lacontext
+        quote: 'If the app goes to the background → cover the content again so the app switcher does not reveal it.'
+  - id: tech-security:S6
+    verdict: covered
+    evidence:
+      - page: privacy-principles
+        quote: 'Audit every third-party SDK before you add it, analytics above all. Question each data point: a generated identifier may do where you thought you needed an email address.'
+  - id: tech-safari:T1
+    verdict: covered
+    evidence:
+      - page: safari-view-controller
+        quote: 'To show web pages inside the app → use `SFSafariViewController`.'
+  - id: tech-safari:T2
+    verdict: covered
+    evidence:
+      - page: safari-view-controller
+        quote: 'Don''t build your own browser. Apart from tracking, the book finds few reasons to, and Apple''s Human Interface Guidelines call copying Safari unnecessary and discouraged.'
+  - id: tech-safari:T3
+    verdict: covered
+    evidence:
+      - page: safari-view-controller
+        quote: 'Never push it onto a navigation stack, and never show it through a `NavigationLink`. It comes inside its own navigation controller, so pushing it gives a double navigation bar.'
+      - page: safari-view-controller
+        quote: 'Present it modally: a sheet or full-screen cover in SwiftUI, a form sheet or another modal presentation in UIKit.'
+  - id: tech-safari:S1
+    verdict: covered
+    evidence:
+      - page: sfsafariviewcontroller
+        quote: 'If the page should open in reader mode or collapse the bars on scroll → pass a `SFSafariViewController.Configuration`.'
+      - page: sfsafariviewcontroller
+        quote: 'Tint and bar colors are the classic APIs with a "preferred" prefix, so the system can override them. Pick legible colors.'
+  - id: tech-safari:S2
+    verdict: covered
+    evidence:
+      - page: sfsafariviewcontroller
+        quote: 'If you know a slow page is next → prewarm its connection. Only do this for something that takes more than a few seconds on a solid connection.'
+      - page: sfsafariviewcontroller
+        quote: 'Prewarm connections and keep the token; the framework prewarms only while you hold a strong reference'
+  - id: tech-safari:S3
+    verdict: covered
+    evidence:
+      - page: sfsafariviewcontroller
+        quote: 'If you need to know when the user is done or the first load finished → set a `SFSafariViewControllerDelegate`.'
+      - page: sfsafariviewcontroller
+        quote: 'Set to `self` in UIKit or to `context.coordinator` in SwiftUI'
+  - id: tech-safari:S4
+    verdict: covered
+    evidence:
+      - page: sfsafariviewcontroller
+        quote: 'If the user types the URL → make entry easy: URL content type and keyboard, a placeholder, no capitalization, and the return key loads the page.'
+      - page: text-content-types
+        quote: 'set the content type and the keyboard type to URL, show a placeholder such as "Enter in URL", turn off autocapitalization, and load the page from the keyboard''s default key.'
+  - id: tech-safari:S5
+    verdict: covered
+    evidence:
+      - page: safari-view-controller
+        quote: 'Don''t build your own browser. Apart from tracking, the book finds few reasons to, and Apple''s Human Interface Guidelines call copying Safari unnecessary and discouraged.'
+      - page: safari-view-controller
+        quote: 'If a one-off interaction needs full access to a web page → use WebKit''s `WKWebView`.'
+  - id: tech-safari:S6
+    verdict: covered
+    evidence:
+      - page: safari-view-controller
+        quote: 'Don''t hide the Safari view or keep it in the background to watch browsing events. It breaks the App Store Review Guidelines: the app gets rejected, and you could lose your developer account.'
+  - id: tech-notifications:S6
+    verdict: covered
+    evidence:
+      - page: local-notifications
+        quote: 'If it should fire after a set delay → `UNTimeIntervalNotificationTrigger`.'
+      - page: local-notifications
+        quote: '`UNTimeIntervalNotificationTrigger(timeInterval:repeats:)` | initializer | Fires after a set amount of time'
+  - id: tech-notifications:S7
+    verdict: covered
+    evidence:
+      - page: local-notifications
+        quote: 'If it should fire at a specific time or day → `UNCalendarNotificationTrigger`, given a `Date` structure.'
+      - page: local-notifications
+        quote: '`UNCalendarNotificationTrigger` | class | Fires at a time or day given as `Date` structures'
+  - id: tech-notifications:S8
+    verdict: covered
+    evidence:
+      - page: local-notifications
+        quote: '`UNLocationNotificationTrigger` | class | A geofence: it takes a `CLRegion` and fires on entering or leaving it'
+      - page: local-notifications
+        quote: 'A location trigger needs "When In Use" authorization from Core Location.'
+      - page: local-notifications
+        quote: 'If it should fire when the user arrives at or leaves a place → `UNLocationNotificationTrigger` with a region.'
+  - id: tech-notifications:S9
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need to test a push notification without a server → use `simctl push` with a JSON payload.'
+      - page: simctl
+        quote: 'Send a push payload to the app with the given bundle identifier, from the folder that holds the file'
+      - page: simctl
+        quote: 'Copy payloads to the desktop so the `push` command stays short.'
+  - id: tech-notifications:S10
+    verdict: covered
+    evidence:
+      - page: unusernotificationcenter
+        quote: 'For the `.apns` file, add the key `"Simulator Target Bundle"` with your bundle identifier to the JSON, name the file with the `.apns` extension and drop it on the Simulator.'
+      - page: simctl
+        quote: 'A `.apns` file is the same JSON with one more key, `Simulator Target Bundle`, set to the bundle identifier; drag it onto the Simulator instead of running a command.'
+  - id: tech-safari:S7
+    verdict: covered
+    evidence:
+      - page: text-content-types
+        quote: 'set the content type and the keyboard type to URL, show a placeholder such as "Enter in URL", turn off autocapitalization, and load the page from the keyboard''s default key.'
+      - page: text-content-types
+        quote: 'In a UIKit URL field, the default key''s action is a `UIAction` passed in the text field''s `primaryAction` initializer'
+      - page: text-content-types
+        quote: 'For a URL field, the book lists `.textContentType` and `.keyboardType` set to `URL`, a placeholder (`urlTF.placeholder = "Enter in URL"`), and `.autocapitalizationType` set to `.none`'
+  - id: tech-safari:S8
+    verdict: covered
+    evidence:
+      - page: text-content-types
+        quote: 'A URL field with the content type, the URL keyboard, no autocorrection or capitalization, and loading on submit'
+      - page: sfsafariviewcontroller
+        quote: '`.textContentType(.URL)`, `.keyboardType(.URL)`, `.textInputAutocapitalization(.never)`, `.autocorrectionDisabled()`, `.onSubmit` | SwiftUI modifiers | URL entry'
+      - page: text-content-types
+        quote: 'set the content type and the keyboard type to URL, show a placeholder such as "Enter in URL", turn off autocapitalization, and load the page from the keyboard''s default key.'
+notes: 'No gaps found in this batch; every unit that holds a rule is carried, usually on the topic page and again on a checklist or playbook. (1) tech-scenes:T3 is a motivation line, so no-rule. (2) tech-notifications:S1 is only the lead-in to the trigger kinds; I marked it covered on the checklist item that lists the three kinds, because the unit text itself has nothing else. The raw Tips of tech-notifications also hold ### subsections that units.md does not list as units: Time Intervals, Calendar Based, Location Based (pp.1232-1233), Use simctl and Drag and Drop .apns Files (pp.1237-1238). tech-safari has In UIKit and In SwiftUI under Make URL Entry Easy (pp.1288-1289), and the unit text for S4 stops before them. I checked them against the wiki anyway and found them carried (local-notifications When to use, simctl Usage and Tips, text-content-types Implementation and Rules). If the unit builder is meant to include level-3 sections under a Tips subsection, units.md is missing these. (3) tech-security:S6 says to advocate for less tracking inside the organization and to question assumptions; the wiki has the audit-and-question-each-data-point rule but no line about advocating, which I treated as motivation, not a gap. (4) tech-pencilkit:S7 says the screenshot gesture is a Pencil swipe from the bottom-left corner; the wiki says only a screenshot made with the Pencil. I did not count that as a gap, since the code does not depend on the gesture. (5) tech-pencilkit:S2 also remarks that the left-handed toggle idea reaches beyond drawing apps; not on a page, treated as a side remark. (6) The wiki pages checked (multiple-windows, size-classes, notifications, unusernotificationcenter, pencilkit, apple-pencil-interactions, privacy-principles, lacontext, keychain, sfsafariviewcontroller, safari-view-controller, text-content-types, simctl) do not contradict the units. (7) The evidence on tech-notifications:T1, tech-security:T1 and tech-notifications:T3 comes from a page-opening paragraph, not a Rules bullet; all three takeaways are close to motivation, and no Rules line states them directly. (8) Supplement for the Tips subsections that units.md first missed (tech-notifications:S6 to S10, tech-safari:S7 and S8), judged on their own: all seven are covered, no gaps, which agrees with note (2). S6 to S8 are one-sentence descriptions of the three trigger kinds; the trigger, the Date wording, the CLRegion geofence and the When In Use authorization are all on local-notifications (When to use, Setup, Symbols), and its Not-in-the-book bullet says the calendar and location trigger code is not printed. S9 is on simctl (When to use, Usage with the command, Tips); S10 is on unusernotificationcenter Gotchas and simctl Tips. Safari S7 is on text-content-types Rules and Implementation, with the primaryAction listing on sfsafariviewcontroller; Safari S8 has its code on text-content-types Implementation and the modifiers in the sfsafariviewcontroller Symbols table. The page text for the calendar trigger follows the book, which says Date structures; I did not check that against the API, as the wiki is the book as of May 2025. The rubric says quotes of 6 to 35 words, but the tool enforces only 4 words minimum; I quoted across table cells where a single cell was too short.'

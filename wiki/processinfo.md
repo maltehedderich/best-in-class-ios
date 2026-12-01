@@ -104,6 +104,9 @@ A view then switches over `processUtil.info.thermalState` and colors the label: 
 - SwiftUI has no environment value for these states, and UIKit needs notification observers to stay current; that is why the book wraps `ProcessInfo`. [@tech-low-power p.1143]
 - `ProcessInfo` interprets environment variables and arguments as UTF-8 strings and ignores one that cannot be converted. [@tech-low-power p.1146]
 - The LLDB line is Objective-C, although the book prints it in a `swift` fence, and the book introduces it as a way to find the cause of a sudden termination while it reads the sudden-termination disabling count. Copy it into the debugger console, not into Swift. [@tech-low-power p.1147]
+  ```
+  p (long)[[NSClassFromString(@"NSProcessInfo") processInfo] _suddenTerminationDisablingCount]
+  ```
 - **Not in the book:** how UIKit code uses `ProcessUtil`; the pages show only SwiftUI views and name no UIKit observer. [@tech-low-power pp.1143-1147]
 - **Not in the book:** what each thermal state means for the app, and which work to pause at `.serious` or `.critical`. [@tech-low-power p.1146]
 

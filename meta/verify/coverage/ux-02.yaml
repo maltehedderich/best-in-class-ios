@@ -1,0 +1,345 @@
+batch: ux-02
+units:
+  # ---------------------------------------------------------------- ux-quick-look
+  - id: ux-quick-look:T1
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "If a person taps a file your app cannot open natively (a Keynote file, a .json file, a custom format) → show it in Quick Look."
+  - id: ux-quick-look:T2
+    verdict: covered
+    evidence:
+      - page: qlpreviewcontroller
+        quote: "`QLPreviewingController` (for your own file types) and custom thumbnails appear only in the takeaways."
+      - page: qlpreviewcontroller
+        quote: "For your own file types; named in the takeaways, not shown"
+  - id: ux-quick-look:T3
+    verdict: covered
+    evidence:
+      - page: qlpreviewcontroller
+        quote: "`QLPreviewingController` (for your own file types) and custom thumbnails appear only in the takeaways."
+  - id: ux-quick-look:S1
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "Use Quick Look's image viewer instead of building your own, unless you have specific requirements."
+  - id: ux-quick-look:S2
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "Keep Quick Look to lightweight viewing and editing. If you need views on top of the preview, or playback controls for video → use the framework built for it"
+  - id: ux-quick-look:S3
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "If the title should be readable → return your own preview item that carries a title. By default the preview uses the item's URL as its title."
+      - page: qlpreviewcontroller
+        quote: "If the preview needs a readable title → return your own `QLPreviewItem` class."
+  - id: ux-quick-look:S4
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "Prefer `NSURL` instances as preview items. A Swift `URL` bridges to `NSURL` with `as NSURL`."
+      - page: qlpreviewcontroller
+        quote: "Write your own `QLPreviewItem` class only when you need the title."
+  - id: ux-quick-look:S5
+    verdict: covered
+    evidence:
+      - page: quick-look
+        quote: "To open a preview from a context menu or another system interaction → give the files to a `QLPreviewSceneActivationConfiguration`; the framework does the rest and shows the preview in a prominent window."
+      - page: qlpreviewcontroller
+        quote: "With `quickLookPreview(_:in:)`, the URL you assign is the selected item, so it must be in the array."
+      - page: qlpreviewcontroller
+        quote: "Lets any `UIView` open the preview; add it with `addInteraction`"
+
+  # ---------------------------------------------------------------- ux-purchases
+  - id: ux-purchases:T1
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Purchase flows drive revenue, so making them pleasant pays off directly."
+  - id: ux-purchases:T2
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Try to win people over before any monetization screen appears, and balance showing the app's value against asking them to convert."
+  - id: ux-purchases:T3
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Watch how the purchase flows perform and be ready to change them quickly; getting them right takes many misses."
+  - id: ux-purchases:S1
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Sell the product: show why people would love it and be glad to pay."
+      - page: paywall-design
+        quote: "People like being sold to. The problem in many apps is that they state what is for sale and stop there."
+  - id: ux-purchases:S2
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Draw a clear line between what people *have* on the free plan and what they would *get* by paying."
+      - page: paywall-design
+        quote: "Don't run down the free tier. Keep its value and move the focus to how good the paid features are."
+      - page: paywall-design
+        quote: "Consider tags on paid-only rows (\"Flighty Exclusive\", \"Best-in-Class\") to push their value further."
+  - id: ux-purchases:S3
+    verdict: covered
+    evidence:
+      - page: paywall-timing
+        quote: "Try to avoid a pitch right after launch: even a well-made paywall is received worse there, and people feel bad about an app that opens with a sales pitch."
+      - page: paywall-timing
+        quote: "Show paid options in the interface next to the free ones, and present the paywall when people interact with one."
+      - page: paywall-timing
+        quote: "Track the relevant metrics locally: key actions (a number of posts in a social app), time or days of use, or both. Show the paywall once the threshold is reached."
+  - id: ux-purchases:S4
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "If you can make the buying experience more fun, do it, and tailor it to the app's voice"
+      - page: paywall-design
+        quote: "Consider graphics that show what each feature does, rather than a plain list of what subscribing gets you"
+  - id: ux-purchases:S5
+    verdict: covered
+    evidence:
+      - page: subscription-management
+        quote: "Start a refund from the app with `Transaction.beginRefundRequest`, which presents the system's refund interface. It beats answering a support ticket or sending people to Apple's refund page with a URL."
+      - page: subscription-management
+        quote: "Use the result of the refund request to tailor the app's copy, or to offer more help."
+      - page: subscription-management
+        quote: "`Transaction.RefundRequestStatus.userCancelled` | The user cancelled the request"
+  - id: ux-purchases:S6
+    verdict: covered
+    evidence:
+      - page: subscription-management
+        quote: "Show the subscription's status: when it renews and which tier the person is on."
+      - page: subscription-management
+        quote: "If you have offer codes (for example for reactivation) → list them in the app."
+      - page: subscription-management
+        quote: "Read the renewal date, status and more from StoreKit, through the product's `subscriptionInfo`."
+  - id: ux-purchases:S7
+    verdict: covered
+    evidence:
+      - page: subscription-management
+        quote: "Break the trial down into three junctures: today, the payment reminder date and the charge date."
+      - page: subscription-management
+        quote: "On the reminder date, send a push notification. If you have a backend, consider email too: the user may not have granted notification permission."
+      - page: subscription-management
+        quote: "Before someone signs up or starts a trial, consider stating the timeframes, the price and what will happen."
+  - id: ux-purchases:S8
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Never hide the paywall's close button, and never write dishonest copy."
+      - page: paywall-design
+        quote: "Shortcuts with apps and payments are the quickest way to a bad reputation."
+  - id: ux-purchases:S9
+    verdict: covered
+    evidence:
+      - page: paywall-design
+        quote: "Track the purchase state each person is in (in a trial, not in a trial, up for reactivation and their combinations)"
+      - page: paywall-design
+        quote: "Once they have used it and it no longer applies → stop showing it."
+      - page: paywall-design
+        quote: "You can keep tabs on that state with StoreKit's APIs and notifications."
+
+  # ---------------------------------------------------------------- ux-search
+  - id: ux-search:T1
+    verdict: covered
+    evidence:
+      - page: search
+        quote: "Whatever the amount of data, people will want to find part of it quickly, and iOS has had a well-defined search experience for several releases"
+  - id: ux-search:T2
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "Stick to the platform's search patterns unless you have a compelling reason not to."
+  - id: ux-search:T3
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "When the field gets focus, it can help to show what people commonly search for, as Messages does with recently shared links and contacts."
+  - id: ux-search:S1
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "Let people combine criteria with search tokens, such as a year and a place in Photos, instead of typing one long query."
+      - page: search-refinements
+        quote: "the book presents search tokens as a UIKit feature and gives no SwiftUI route."
+  - id: ux-search:S2
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "When the field gets focus, it can help to show what people commonly search for, as Messages does with recently shared links and contacts. Done well, it can save the search altogether."
+  - id: ux-search:S3
+    verdict: covered
+    evidence:
+      - page: empty-states
+        quote: "In search, use the middle of the view for it when nothing has been searched yet or nothing matched."
+      - page: empty-states
+        quote: "On a first launch, use it to tell people what to do next, such as \"Create Your First Post\" in a social app."
+      - page: empty-states
+        quote: "The Search chapter says there is none for empty data views in search (p.718)"
+  - id: ux-search:S4
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "Show where the search stands, whether results update as people type or after they submit. If the data comes from an API, show a progress view, a spinner or anything else."
+      - page: search-refinements
+        quote: "If a search runs past about four or five seconds → a refreshed message saying you are still fetching can be a nice touch."
+      - page: search-refinements
+        quote: "Write a placeholder that names what can be found (\"Find bookings, flights and more…\" in a travel app), not a bare \"Search…\"."
+  - id: ux-search:S5
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "If the scope bar is too limiting → add a filter button with a filter icon; most people know it refines the search."
+      - page: search-refinements
+        quote: "If there are four or five filter options → a context menu probably makes sense; it can also nest a submenu."
+      - page: search-refinements
+        quote: "If filtering takes more than that → consider presenting every option in a sheet or a modal view."
+  - id: ux-search:S6
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "If you build custom search UI anyway → try to design it so it reinforces the standard conventions: a search button brings up search, and a text field narrows the results."
+      - page: search-refinements
+        quote: "In UIKit, change the search bar's fonts, colors and padding through its text label, which is public."
+      - page: search-refinements
+        quote: "Custom search rarely ends up in between: it tends to go either great or terrible."
+
+  # ---------------------------------------------------------------- ux-loading-states
+  - id: ux-loading-states:T1
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "Prefer determinate loading, which shows what is done and what is left. If the load may take longer than 10 seconds → determinate is the only way"
+      - page: loading-states
+        quote: "If the load takes only a few seconds (a feed or list fetched when the app opens) → an indeterminate spinner is fine"
+  - id: ux-loading-states:T2
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "Make loading informational: if you can tell people how far along the load is, do."
+      - page: loading-states
+        quote: "Make it sensible: place the indicator by the weight of the task."
+      - page: loading-states
+        quote: "Make it truthful: the indicator must match the work done."
+  - id: ux-loading-states:T3
+    verdict: covered
+    evidence:
+      - page: loading-controls
+        quote: "Prefer these controls to a custom loading screen. Custom experiences fit long loads in other genres, such as games."
+  - id: ux-loading-states:S1
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "If the load takes only a few seconds (a feed or list fetched when the app opens) → an indeterminate spinner is fine"
+      - page: loading-states
+        quote: "If a longer load cannot measure bytes → chunk the work into countable operations."
+      - page: loading-states
+        quote: "Treat these as suggestions, not laws. Safari uses determinate loading for pages that usually load in a second or two"
+  - id: ux-loading-states:S2
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "Be careful with skeleton UI. Its placeholders do not represent the data that arrives (four or five shimmering blocks, then two results with other heights)"
+      - page: loading-states
+        quote: "Widget placeholders look like skeleton UI but are not the same: their shapes match the finished widget nearly one to one, and they mask private data."
+      - page: loading-states
+        quote: "The standard loading controls avoid skeleton UI's drawbacks because they claim nothing about the coming interface"
+  - id: ux-loading-states:S3
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "If a load runs past about five seconds → tell people it is still moving, with text or a count such as \"2 of 6 Workouts\"."
+      - page: loading-states
+        quote: "The book's sketch for a slow load: start loading, and if it is still running after five seconds, show a hidden label"
+  - id: ux-loading-states:S4
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "Word loading labels for people, not programmers:"
+      - page: formatting-dates-numbers-plurals
+        quote: "Make singular items singular and plural items plural:"
+      - page: formatting-dates-numbers-plurals
+        quote: "Let iOS APIs and Foundation's formatters produce the wording"
+  - id: ux-loading-states:S5
+    verdict: covered
+    evidence:
+      - page: loading-states
+        quote: "Avoid the load altogether where you can: fetch updates in the background with iOS's background APIs, so people return to content and not to a spinner."
+  - id: ux-loading-states:S6
+    verdict: covered
+    evidence:
+      - page: progress
+        quote: "If the UI is SwiftUI → pass the `Progress` to `ProgressView`; it updates itself and adds a text label."
+      - page: progress
+        quote: "If the UI is UIKit → set the bar's `observedProgress`, and observe `completedUnitCount` with Combine if you want text as well."
+      - page: progress
+        quote: "If the work may need to stop → `Progress` can be cancelled and paused, and it reports lifecycle events such as cancellation and completion."
+
+  # ---------------------------------------------------------------- ux-state-restoration
+  - id: ux-state-restoration:T1
+    verdict: covered
+    evidence:
+      - page: state-restoration
+        quote: "Restore the task, thinking high level: bring back the last selected item or the last screen; you don't have to go as deep as a scroll view's offset."
+  - id: ux-state-restoration:T2
+    verdict: covered
+    evidence:
+      - page: state-restoration-swiftui
+        quote: "Restoration matters most on iPadOS, where several windows are part of everyday work."
+      - page: state-restoration
+        quote: "on iPad people also work in several windows at once, which makes restoration matter more there"
+  - id: ux-state-restoration:T3
+    verdict: covered
+    evidence:
+      - page: state-restoration
+        quote: "If the app still uses the view-controller-based restoration from before iOS 12 (the takeaways name the `UIStateRestoration` protocol) → move off it"
+  - id: ux-state-restoration:S1
+    verdict: covered
+    evidence:
+      - page: state-restoration
+        quote: "Start with one activity type per scene delegate, which is usually enough. Add a type for a drastically different flow only when the `userInfo` grows unwieldy."
+      - page: state-restoration
+        quote: "If the app has several scene types that open in their own windows → read the activity from `connectionOptions.userActivities.first`, and fall back to `session.stateRestorationActivity`."
+  - id: ux-state-restoration:S2
+    verdict: covered
+    evidence:
+      - page: nsuseractivity
+        quote: "Put only primitive types in `userInfo`, such as numbers, strings, Booleans, arrays, data, dictionaries, sets or a URL. A model object crashes the app; store an identifier or raw value instead."
+      - page: state-restoration
+        quote: "Put only primitive types into `userInfo`, and rebuild model objects from an identifier or an enum's raw value"
+  - id: ux-state-restoration:S3
+    verdict: covered
+    evidence:
+      - page: state-restoration
+        quote: "Don't force quit to test: the system deletes preserved state when an app is force quit, and on device when it crashes at launch, so a restoration bug cannot trap the app in a crash loop."
+      - page: state-restoration
+        quote: "Trigger the code that sets the activity (open an item) and go to the Home Screen. If you are on the simulator, then stop debugging and run again."
+  - id: ux-state-restoration:S4
+    verdict: covered
+    evidence:
+      - page: state-restoration
+        quote: "If restoring may take more than a second or two → request an extension and signal when you are done"
+      - page: state-restoration-uikit
+        quote: "While the extension runs, the launch image stays visible and the main run loop still executes; call `completeStateRestoration()` when done."
+      - page: state-restoration-uikit
+        quote: "`scene(_:restoreInteractionStateWith:)` | scene delegate method | The hook for slow restoration"
+  - id: ux-state-restoration:S5
+    verdict: covered
+    evidence:
+      - page: state-restoration-swiftui
+        quote: "If your model is `Codable` and you use SwiftUI with user activities → use the typed payload functions; the book recommends them."
+      - page: state-restoration-swiftui
+        quote: "Stores a `Codable` model; the system keys `userInfo` by its coding keys"
+  - id: ux-state-restoration:S6
+    verdict: covered
+    evidence:
+      - page: state-restoration-swiftui
+        quote: "Keep it light: large models or data risk performance issues, and the system manages the storage, so keep sensitive information out."
+      - page: state-restoration-swiftui
+        quote: "If the value is a selected tab, a picker value or something similar → `@SceneStorage` suits it"
+notes: "No gaps found; all 47 units are covered. Judgment calls and observations. (1) ux-quick-look:S5: the wiki carries the rule (give the files to QLPreviewSceneActivationConfiguration, with UIWindowScene.ActivationAction as the menu action, initialPreviewIndex, the ActivationInteraction snippet, and quickLookPreview(_:in:)), but it prints no code for the context-menu form (UIContextMenuConfiguration returning a UIMenu whose child is the ActivationAction, p.685); the page only links the raw page. I kept it covered because the rule and every symbol are there; an agent that wants the table-view code has to open the raw chapter. If the next step wants it, it is a detail for qlpreviewcontroller (149 lines, already at the limit) or context-menu-previews. (2) ux-quick-look:S4: the book says toll-free bridging works both ways (URL to NSURL and back); the wiki only states URL to NSURL. Trivial, not reported. (3) ux-quick-look:T2/T3: covered only through Not in the book bullets and a Symbols row, because the book itself prints nothing but the takeaway. (4) ux-search:T1 rests on the intro sentence of the search page (p.706), not on a Rule; the claim that virtually every app benefits from search is carried as 'people will want to find part of it quickly, whatever the amount of data'. There is no Rule that says to add search. I judged this enough because no agent would act differently. (5) Takeaway evidence for ux-loading-states:T1-T3 and ux-search:T1 cites the chapter pages that carry the idea, not the takeaway page (no wiki line cites p.736 of ux-loading-states); the tool only requires a citation of the chapter for takeaways, so it raised no warning. (6) Several covered units cite pages from other chapters or are spread over two pages (for example, loading-states:S4 splits between loading-states and formatting-dates-numbers-plurals), which is by the one-rule-one-page convention. (7) ux-search:S3: the book says there is no system support for empty data views; the wiki records that and the contradiction with ux-reloading-data on empty-states (Pitfalls); no page contradicts a unit. (8) I did not read the How it Works sections of these chapters line by line, apart from a skim of ux-state-restoration pp.736-745, where every point I saw is on the wiki."

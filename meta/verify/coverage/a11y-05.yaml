@@ -1,0 +1,203 @@
+batch: a11y-05
+units:
+  - id: a11y-swiftui:T1
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'UIKit and SwiftUI share most accessibility APIs, and both make much of an app accessible by default, though there is nearly always more work to do'
+      - page: accessibility
+        quote: 'SwiftUI exposes nearly all of UIKit''s accessibility APIs, often in a simpler form; learn the techniques that are specific to it.'
+  - id: a11y-swiftui:T2
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'Both frameworks make much of an app accessible by default, but there is nearly always more work to get the rest of the way.'
+  - id: a11y-swiftui:T3
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'SwiftUI exposes nearly all of UIKit''s accessibility APIs, often in a simpler form; learn the techniques that are specific to it.'
+  - id: a11y-swiftui:S1
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'SwiftUI exposes nearly all of UIKit''s accessibility APIs, often in a simpler form; learn the techniques that are specific to it.'
+  - id: a11y-swiftui:S2
+    verdict: covered
+    evidence:
+      - page: accessibilityelement-children
+        quote: 'If the children describe one thing and the user should hear them in one stop → `.combine`, SwiftUI''s version of flattening.'
+      - page: accessibilityrepresentation
+        quote: 'If a custom view looks and acts like a stock control (a photo with "Add to Order" on it that works as a button) → put that stock control in the representation.'
+      - page: voiceover-reading-order
+        quote: 'If SwiftUI reads an action before the item it acts on (the "Add to Order" text before the item''s name) → give the element that should come first a higher `accessibilitySortPriority`.'
+  - id: a11y-settings:T1
+    verdict: covered
+    evidence:
+      - page: accessibilitysettings
+        quote: 'A struct that reports system-wide accessibility preferences (animated images, text layout, the blinking cursor, whether Assistive Access runs) and opens Settings at an accessibility screen'
+      - page: accessibilitysettings
+        quote: 'The book expects more cases, because the call takes an enum instead of opening one fixed screen.'
+  - id: a11y-settings:T2
+    verdict: covered
+    evidence:
+      - page: animated-images-preference
+        quote: 'Check `AccessibilitySettings.animatedImagesEnabled` before you animate a GIF.'
+      - page: accessibilitysettings
+        quote: 'If you need one of the preferences it exposes → read the property directly. Every value is read-only.'
+  - id: a11y-settings:T3
+    verdict: covered
+    evidence:
+      - page: accessibilitysettings
+        quote: 'If the app speaks with the user''s custom voice or uses the audio calling APIs → the book calls the deep link `openSettings(for:)` useful there; its sample builds one button per Settings screen.'
+      - page: accessibilitysettings
+        quote: 'The book expects more cases, because the call takes an enum instead of opening one fixed screen.'
+  - id: a11y-settings:S1
+    verdict: covered
+    evidence:
+      - page: accessibilitysettings
+        quote: 'A struct that reports system-wide accessibility preferences (animated images, text layout, the blinking cursor, whether Assistive Access runs) and opens Settings at an accessibility screen'
+      - page: accessibilitysettings
+        quote: 'It adds to the other accessibility APIs and does not replace them'
+  - id: a11y-settings:S2
+    verdict: covered
+    evidence:
+      - page: animated-images-preference
+        quote: 'Check `AccessibilitySettings.animatedImagesEnabled` before you animate a GIF.'
+      - page: animated-images-preference
+        quote: 'If it is `false` → take only the first frame of the GIF and show that.'
+      - page: animated-images-preference
+        quote: 'If it is `true` → animate the GIF as usual; the book uses `CGAnimateImageAtURLWithBlock`.'
+  - id: a11y-settings:S3
+    verdict: covered
+    evidence:
+      - page: accessibilitysettings
+        quote: '`openSettings(for:)` is `async` and `throws`: call it with `try await` from a `Task`, and handle the error.'
+      - page: accessibilitysettings
+        quote: '`Feature` has two cases, and `.allowAppsToAddAudioToCalls` needs iOS 18.2; gate it with `#available(iOS 18.2, *)`.'
+      - page: accessibilitysettings
+        quote: 'If the app speaks with the user''s custom voice or uses the audio calling APIs → the book calls the deep link `openSettings(for:)` useful there; its sample builds one button per Settings screen.'
+  - id: a11y-settings:S4
+    verdict: covered
+    evidence:
+      - page: accessibilitysettings
+        quote: 'If you render or edit text yourself → respect `prefersNonBlinkingTextInsertionIndicator`.'
+      - page: accessibilitysettings
+        quote: 'The user prefers horizontal text in languages that can run both horizontally and vertically'
+      - page: accessibilitysettings
+        quote: 'If a preference may change while the app runs → observe its change notification and read the property again.'
+  - id: a11y-settings:S5
+    verdict: covered
+    evidence:
+      - page: assistive-access
+        quote: 'Test your layouts under it. Apps get less room to draw in, because the mode keeps its navigation controls on screen at all times.'
+      - page: assistive-access
+        quote: 'Detect the mode with `AccessibilitySettings.isAssistiveAccessEnabled` in UIKit, or the `accessibilityAssistiveAccessEnabled` environment value in SwiftUI. Both arrived in iOS 18.'
+      - page: assistive-access
+        quote: 'If the mode is on → consider a streamlined interface or a simplified mode of your app.'
+  - id: a11y-settings:S6
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: 'The properties of the system''s `AccessibilitySettings` struct have change notifications too; observe them with the same pattern.'
+      - page: animated-images-preference
+        quote: 'To follow a change while the app runs → observe `AccessibilitySettings.animatedImagesEnabledDidChangeNotification` and read the property again.'
+      - page: animated-images-preference
+        quote: 'p.353 says to follow the notification pattern of the notifications chapter, but the live check passes the notification''s name, a constant, to `onChange(of:)`.'
+  - id: a11y-assistive-access:T1
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'UIKit and SwiftUI share most accessibility APIs, and both make much of an app accessible by default, though there is nearly always more work to do'
+      - page: accessibility
+        quote: 'SwiftUI exposes nearly all of UIKit''s accessibility APIs, often in a simpler form; learn the techniques that are specific to it.'
+  - id: a11y-assistive-access:T2
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'Both frameworks make much of an app accessible by default, but there is nearly always more work to get the rest of the way.'
+  - id: a11y-assistive-access:T3
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: 'SwiftUI exposes nearly all of UIKit''s accessibility APIs, often in a simpler form; learn the techniques that are specific to it.'
+  - id: a11y-assistive-access:S1
+    verdict: no-rule
+    reason: 'The chapter holds only its heading (3 words); the real Assistive Access guidance sits in the Accessibility Settings chapter (a11y-settings:S5). assistive-access already records that this chapter is empty.'
+  - id: a11y-inspector:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'The book''s takeaway: the Inspector exposes nearly every issue on the spot, but you have to run audits and make it part of your routine.'
+  - id: a11y-inspector:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'The book''s takeaway: the Inspector exposes nearly every issue on the spot, but you have to run audits and make it part of your routine.'
+      - page: test-accessibility
+        quote: 'A ritual helps: the book''s "AX Testing" Shortcut on the Mac turns on Do Not Disturb, plays music, opens Xcode and launches Accessibility Inspector.'
+  - id: a11y-inspector:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'If you are stuck on a hard accessibility case → inspect other apps to see how they solve it.'
+  - id: a11y-inspector:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'With the Inspector running against a device, you can inspect any installed app, not only your own.'
+      - page: accessibility-inspector
+        quote: 'Use Settings mode to see how another app handles the lowest and highest Dynamic Type sizes'
+      - page: accessibility-inspector-settings
+        quote: 'If you want to see how another app behaves at the smallest and largest text sizes → open that app and set the size from the Inspector.'
+  - id: a11y-inspector:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'What the element can do; each action has a Perform button, so you can activate the element from the Inspector'
+      - page: accessibility-inspector
+        quote: 'Its address in memory, class name and more'
+      - page: accessibility-inspector
+        quote: 'The entire view tree for the element'
+  - id: a11y-inspector:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector-audit
+        quote: 'The Options button limits the audit to the categories you pick; only those are reported.'
+      - page: accessibility-inspector-audit
+        quote: 'If the list is noisy and you test one concern, such as Dynamic Type → narrow the audit with Options.'
+  - id: a11y-inspector:S4
+    verdict: covered
+    evidence:
+      - page: color-contrast
+        quote: 'If the app has custom colors, as nearly every app does for its brand → make sure each pair passes the contrast threshold.'
+      - page: color-contrast
+        quote: 'If a pair fails → put both colors into the Contrast Calculator and change them until the result passes. It updates as you edit the values.'
+      - page: color-contrast
+        quote: 'Stay with the system''s semantic colors where you can; they reach that ratio easily.'
+  - id: a11y-inspector:S5
+    verdict: covered
+    evidence:
+      - page: accessibility-inspector
+        quote: 'A Shortcut can make the routine concrete: the book''s "AX Testing" shortcut turns on Do Not Disturb, plays music, opens Xcode and runs a shell script that opens the Inspector.'
+      - page: test-accessibility
+        quote: 'A ritual helps: the book''s "AX Testing" Shortcut on the Mac turns on Do Not Disturb, plays music, opens Xcode and launches Accessibility Inspector.'
+notes: >-
+  No gaps found in this batch. a11y-swiftui:S2 (4,200 words, no Tips section) was judged piece by piece against
+  accessibilityelement-children, accessibilityrepresentation, voiceover-reading-order, zoom-support,
+  custom-tab-bar-accessibility, accessibility-labels-hints-values, accessibility-elements and accessibility-inspector.
+  Each rule-level point has a line there: the three child behaviors and the default, when to pick which, the stock
+  Button turning into a custom action under .combine, the Container rotor under .contain, .ignore needing traits and
+  Big Three values, representation being hidden and non-interactive (keep onTapGesture), the Canvas ForEach stand-in,
+  the Xcode accessibility inspector for previews, sort priority 0 and higher-first, auditing container order, the
+  zoom action with an announcement, the isTabBar trait or a representation, and accessibilityLabel(_:isEnabled:).
+  The takeaways of a11y-swiftui (p.344) and a11y-assistive-access (p.356) are word for word the same SwiftUI-versus-UIKit
+  sentences, so they share evidence. No wiki page cites a11y-swiftui p.344; the hub `accessibility` carries the idea
+  through its intro and two Principles lines, which cite a11y-swiftui pp.319-323 and the p.356 copy in
+  a11y-assistive-access. Takeaway units list no candidate items, so a checker finds these lines only by search. Small side remarks
+  I did not report as gaps: SwiftUI's declarative state tracking lets it post accessibility notifications for you
+  (p.323); the view tree is built from the view graph via a host view (carried on accessibility-elements). In
+  a11y-inspector:S5 the book's wider point (any ritual, such as a pomodoro timer or a dedicated place, can start an
+  accessibility session) appears on the wiki only as the AX Testing shortcut and "a ritual helps"; I treated that as
+  covered. a11y-inspector:T1 ("plays a critical role") is motivation; the page carries it only through the T2 takeaway
+  line, so it is the weakest "covered" in the batch. No page contradicts a unit.

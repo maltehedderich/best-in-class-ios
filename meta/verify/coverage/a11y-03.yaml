@@ -1,0 +1,205 @@
+batch: a11y-03
+units:
+  - id: a11y-navigation:T1
+    verdict: covered
+    evidence:
+      - page: accessible-gesture-controls
+        quote: "Keep navigation predictable and dependable; it is usually not the place to experiment."
+  - id: a11y-navigation:T2
+    verdict: covered
+    evidence:
+      - page: accessible-navigation
+        quote: "Keep navigation clear, concise and out of the way."
+      - page: accessible-gesture-controls
+        quote: "If a gesture is the only way to navigate → while VoiceOver is active, add a control for the same move, such as a button that presents or dismisses the current view."
+  - id: a11y-navigation:T3
+    verdict: covered
+    evidence:
+      - page: accessible-navigation
+        quote: "Navigation that only costs you some patience can leave a user of assistive technologies no way forward except to force quit."
+  - id: a11y-navigation:S1
+    verdict: covered
+    evidence:
+      - page: voiceover-reading-order
+        quote: "in UIKit, put them in a container view and set its `shouldGroupAccessibilityChildren` to `true`. VoiceOver then follows the container's subview order."
+      - page: voiceover-reading-order
+        quote: "In SwiftUI, the book's `VStack` of the controls already reads them in order. If you do need the same effect in SwiftUI, the book points to `.accessibilityElement(children: .contain)`."
+  - id: a11y-navigation:S2
+    verdict: covered
+    evidence:
+      - page: screen-change-notifications
+        quote: "ask whether the element VoiceOver focuses first (it may be the back button, depending on the screen) helps the user orient. If not → post `.screenChanged` in `viewDidAppear` with the element that helps most."
+      - page: screen-change-notifications
+        quote: "Don't pass a SwiftUI view as the argument. The parameter is typed `Any`, but the notification is not meant for SwiftUI, and the app will likely crash."
+  - id: a11y-navigation:S3
+    verdict: covered
+    evidence:
+      - page: screen-curtain
+        quote: "Decide on a goal before you start, for example: in a shopping list app, add an item and then edit it"
+      - page: screen-curtain
+        quote: "Launch the app from a cold start."
+      - page: screen-curtain
+        quote: "Note every place where you could not go on: those are the holes in the experience to fill."
+  - id: a11y-navigation:S4
+    verdict: covered
+    evidence:
+      - page: accessible-gesture-controls
+        quote: "If a gesture is the only way to navigate → while VoiceOver is active, add a control for the same move, such as a button that presents or dismisses the current view."
+      - page: accessible-gesture-controls
+        quote: "Support the escape gesture for custom alerts, modal views and any screen without an obvious way out."
+      - page: accessible-gesture-controls
+        quote: "consider more verbose labels or hints that tell VoiceOver users how to move around."
+  - id: a11y-dynamic-type:T1
+    verdict: covered
+    evidence:
+      - page: dynamic-type
+        quote: "lets every user read text at the size they pick; after VoiceOver the book counts it as perhaps the accessibility API with the most impact"
+      - page: dynamic-type
+        quote: "Make all text respond to Dynamic Type. It is the first of the book's three text rules"
+  - id: a11y-dynamic-type:T2
+    verdict: covered
+    evidence:
+      - page: dynamic-type
+        quote: "Plan for Dynamic Type when a feature or app is new. Retrofitting a mature app is painful, and the work spans design, accessibility and engineering."
+      - page: support-dynamic-type
+        quote: "If the feature is new → design for it now: the font size is not guaranteed, static constraints become dynamic, and views that never scrolled may have to."
+  - id: a11y-dynamic-type:T3
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "Xcode and iOS give you several ways to change the text size, on a device or in the Simulator"
+      - page: dynamic-type
+        quote: "UIKit: opt in every `UILabel`, `UITextView` and `UITextField`. Assign `UIFont.preferredFont(forTextStyle:)` and set `adjustsFontForContentSizeCategory` to true."
+  - id: a11y-dynamic-type:S1
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "If the app is running and you want to change the size without leaving Xcode → use Environment Overrides."
+      - page: dynamic-type-testing
+        quote: "While the app runs, press the Environment Overrides button at the right of the debug area toolbar. The popover has Appearance, a Text switch with a Dynamic Type slider, and Accessibility checkboxes."
+  - id: a11y-dynamic-type:S2
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "If you want to check that the app follows the setting immediately, as users change it → use the Control Center text size. A size that waits for a reload is a problem."
+      - page: dynamic-type-testing
+        quote: "Compare other apps at the smallest and largest sizes through Control Center. Apple's stock apps are a good place to look when you are stuck on a design."
+      - page: dynamic-type-testing
+        quote: "Control Center: open Settings, then Control Center, and add Text Size."
+  - id: a11y-dynamic-type:S3
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "**Previews, every size.** Loop over all size categories and set each in the environment"
+      - page: dynamic-type-testing
+        quote: "If you want to see many sizes of one view side by side → use Xcode Previews, for SwiftUI and UIKit views."
+      - page: dynamic-type-testing
+        quote: "Stack turns vertical and labels wrap at the AX sizes"
+  - id: a11y-adaptable:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "An adaptable interface follows the user's accessibility settings, not only the design spec, and it follows them while the app is running"
+  - id: a11y-adaptable:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "Build these patterns early. Paying the design and engineering cost once, up front, is what makes adaptable interfaces realistic."
+  - id: a11y-adaptable:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "Build these patterns early. Paying the design and engineering cost once, up front, is what makes adaptable interfaces realistic."
+      - page: accessibility-preferences
+        quote: "Most settings are handled the same way: read the setting for the initial setup, then respond when the user toggles it"
+  - id: a11y-adaptable:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "An adaptable interface follows the user's accessibility settings, not only the design spec"
+      - page: adapt-to-accessibility-settings
+        quote: "Use it on any screen that was built to match the design spec, before you call it finished"
+  - id: a11y-adaptable:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "Audit each screen element by element and name the setting each one must respect: a blur → Reduce Transparency, an animation → Reduce Motion, text → Dynamic Type."
+      - page: accessibility-preferences
+        quote: "If the user changes a setting in Settings while your screen is loaded → the screen shows the change when they come back, without a reload or a relaunch."
+      - page: accessibility-audit-checklist
+        quote: "Blurs become opaque or disappear when Reduce Transparency (`isReduceTransparencyEnabled`) is on."
+  - id: a11y-adaptable:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: "Read the setting when you set the view up, and also observe its change. An `if` on the setting at load time only works for the first load."
+      - page: reduce-transparency
+        quote: "Wrap it in a view that sets its `effect` to `nil` while the setting is on and restores the effect when it is off."
+      - page: swiftui-conditional-modifiers
+        quote: "Keep one set of modifiers and put the condition inside their arguments, so that in the off case the modifier has no effect."
+  - id: a11y-adaptable:S4
+    verdict: no-rule
+    reason: "Encouragement that learning accessibility takes time. Its one aside (more could be done, such as a scroll view for large text or reacting to Low Power Mode) only name-drops two topics that other pages teach: adapt-to-accessibility-settings step 5 names the scroll view as further work, and low-power-mode and dynamic-type-layout carry the rest."
+  - id: a11y-dynamic-type:S4
+    verdict: covered
+    evidence:
+      - page: dynamic-type-uikit
+        quote: "If you repeat the two steps on many controls → wrap them in a small extension."
+      - page: support-dynamic-type
+        quote: "A small `UILabel` extension can do all three in one call."
+      - page: dynamic-type-uikit
+        quote: "The book then returns `self` and a `UILabel` from the same function, so calls chain."
+  - id: a11y-dynamic-type:S5
+    verdict: partial
+    evidence:
+      - page: dynamic-type
+        quote: "Plan for Dynamic Type when a feature or app is new. Retrofitting a mature app is painful, and the work spans design, accessibility and engineering."
+      - page: support-dynamic-type
+        quote: "If the feature is new → design for it now: the font size is not guaranteed, static constraints become dynamic, and views that never scrolled may have to."
+    gaps:
+      - what: "Where a layout is a simple container view, it should probably become a stack view, so that it can later flip its axis when the text grows."
+        importance: detail
+        cite: "[@a11y-dynamic-type p.210]"
+        action: add
+        page: dynamic-type-layout
+        reason: "The page is at 146 lines, so a line may not fit. dynamic-type (123 lines) carries the plan-early rule and has room; its Rules list is the alternative."
+        resolution:
+          kind: fixed
+          page: dynamic-type
+          quote: 'a simple container view should probably be a stack view, so the layout can change its axis at large sizes'
+          note: 'Added a Rules bullet that keeps the book''s hedge (probably). Put on dynamic-type instead of dynamic-type-layout, which is at 146 lines; dynamic-type already cites p.210.'
+  - id: a11y-dynamic-type:S6
+    verdict: covered
+    evidence:
+      - page: dynamic-type-custom-fonts
+        quote: "UIKit: for another weight, read the `pointSize` of `UIFont.preferredFont(forTextStyle:)` and build `UIFont.systemFont(ofSize:weight:)` with it. The size stays the user's, the weight is yours."
+      - page: dynamic-type-custom-fonts
+        quote: "SwiftUI: for another weight, set a text style and add `fontWeight(_:)`; don't give a point size. The text keeps scaling."
+      - page: dynamic-type-custom-fonts
+        quote: "UIKit: rebuild that font on every content size change, or it stops following the setting. The book's label listens with Combine."
+  - id: a11y-dynamic-type:S7
+    verdict: covered
+    evidence:
+      - page: dynamic-type-layout
+        quote: "At accessibility sizes, flip the stack: change the `UIStackView` axis in UIKit, swap `HStack` for `VStack` in SwiftUI."
+      - page: dynamic-type-layout
+        quote: "Decide on whether the content size has crossed into the accessibility sizes (`isAccessibilityCategory`), not on individual text styles."
+      - page: dynamic-type-layout
+        quote: 'Watch small static screens, such as an "About" view with the icon, some metadata and a blurb: they often clip at large sizes. Embed them in a scroll view.'
+  - id: a11y-dynamic-type:S8
+    verdict: covered
+    evidence:
+      - page: dynamic-type-size-limits
+        quote: "If you must cap a point size → compare the preferred font's `pointSize` with the cap and return a system font of the cap's size when it is larger. Re-apply it on every size change."
+      - page: dynamic-type-size-limits
+        quote: "Prefer a range (\"no bigger than `.accessibility1`, no smaller than `.large`\") over a point cap (\"keep this at 40 points\"); the range is better for accessibility."
+      - page: dynamic-type-size-limits
+        quote: "UIKit: give the control a text-style font and set `adjustsFontForContentSizeCategory` first; `minimumContentSizeCategory` and `maximumContentSizeCategory` then apply on top."
+  - id: a11y-dynamic-type:S9
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "If you test with any method → test the smallest size, then the largest. A layout that survives both should survive the sizes between."
+      - page: dynamic-type-testing
+        quote: "Xcode and iOS give you several ways to change the text size, on a device or in the Simulator"
+notes: "No gaps found; every unit is carried. The evidence limit of three entries cuts several pieces from the longer units: for a11y-adaptable:S3 the quoted lines stand for the whole fix, and the Reduce Motion end-state rule (reduce-motion), the font fix with its weight caveat (dynamic-type, Rules), the shared settings object (accessibility-preferences) and the Apple style table (dynamic-type) are all on pages too. Judgment calls: (1) a11y-navigation:T2 names 'iconography', which no page mentions; I treated the takeaway as a restatement of the chapter's rules (clear controls, a button for a gesture, the right APIs), which are carried. (2) The navigation takeaway T1 ('predictable and dependable') lives only on accessible-gesture-controls. accessible-navigation, whose alias is 'predictable navigation' and whose sources stop at p.177, does not state it. A reader who opens the navigation topic would not see it; a one-line pointer there would help but is not a gap in the wiki. (3) Evidence quotes for the takeaways of a11y-dynamic-type and a11y-adaptable mostly cite pages other than the takeaway's own page (p.227, p.246): only accessibility-preferences cites p.246, and no page cites p.227. The tool raised no warning for them. No page contradicts a unit. The p.225 mismatch between the book's prose and its code (AdaptableStack turns horizontal vs. VStack) is already recorded on dynamic-type-testing. Supplement for a11y-dynamic-type:S4 to S9 (records appended at the end of the list, after a11y-adaptable:S4, so existing records stay in place): one detail gap, on S5 (a simple container view should probably become a stack view; p.210). I chose partial for S5 because the sentence is a concrete instruction no page carries, but it is hedged in the book and the neighbouring rule (keep layouts ready to flip to vertical, dynamic-type-layout) covers the intent, so covered would also be defensible. The three-entry evidence limit leaves pieces out of the quotes that are nonetheless on pages: S6 the headline-heavier-than-caption point (dynamic-type-custom-fonts, opening paragraph) and the size log table; S7 the scroll view rule, the trait-collection check in a view controller and the SwiftUI sizeCategory environment value (dynamic-type-layout Rules and How it works); S8 the three ways to refresh a point cap, the parent-view limit and appliedContentSizeCategoryLimitsDescription (dynamic-type-size-limits Rules and How it works); S9 the same rule in dynamic-type-size-limits How to test. Existing page notes: dynamic-type-layout is at 146 lines. No page contradicts any of these units."

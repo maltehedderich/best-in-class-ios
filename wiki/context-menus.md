@@ -23,7 +23,7 @@ A context menu offers more actions for an element. People touch and hold the ele
 - Fill the menu with a few high-value, mission-critical actions, not a list of everything possible. The book's warning image is a kitchen junk drawer. [@ux-context-menus pp.843-844]
 - Don't default to actions that live only in the menu: menu items should be shortcuts to actions people can also reach by other means, so try not to hide things away in a menu. In Mail, the toolbar has most of a message's menu actions too. [@ux-context-menus pp.844-845]
 - Nest at most one submenu. Needing a second level means the menu carries too much, and its actions probably no longer belong to the item. [@ux-context-menus pp.845-846]
-- Sort the actions into buckets of similar patterns, divide the menu along them, and stay at about three sections. [@ux-context-menus pp.846-849]
+- Sort the actions into buckets of similar patterns, divide the menu along them, and stay at about three sections. A divider gives the menu a visual hierarchy that people can scan quickly, since each new group signals a switch of context. [@ux-context-menus pp.846-849]
 - Give the destructive action its own section and mark it as destructive, as the book's Delete is. [@ux-context-menus pp.847-848]
 - Leave the menu title empty by default; the element the menu came from supplies the context. [@ux-context-menus p.849]
 - If the menu acts on several selected items, or is a submenu whose parent row it now covers → a title can help, such as Mail's "3 messages selected". [@ux-context-menus p.849]

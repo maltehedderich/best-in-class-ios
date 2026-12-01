@@ -1,0 +1,449 @@
+batch: tech-04
+units:
+  # ---- tech-siri-shortcuts ----
+  - id: tech-siri-shortcuts:T1
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'Build your own shortcuts with the App Intents framework.'
+  - id: tech-siri-shortcuts:T2
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'App Shortcuts are small, contained tasks that your app offers to the system.'
+      - page: app-shortcuts
+        quote: 'Not everything should be a shortcut. Apple recommends benchmarking each candidate by three criteria: it stands on its own, it works without opening the app, and it is quick and uncomplicated.'
+  - id: tech-siri-shortcuts:T3
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'to make the intent the single entry point for a common action: the app''s button, the widget''s button and Siri all run the same intent.'
+      - page: interactive-widgets
+        quote: 'If the same action exists in the app, Siri and a widget → write one App Intent and call it from all of them, so there is a single code path.'
+  - id: tech-siri-shortcuts:S1
+    verdict: covered
+    evidence:
+      - page: appintent
+        quote: 'If `perform()` returns a value, a spoken dialog or both → declare each in the return type and include `IntentResult`; the samples list it first.'
+      - page: appintent
+        quote: 'Keep `IntentResult` in a return type that combines several result types. Without it the code still compiles, but `perform()` never runs.'
+      - page: appintent
+        quote: 'Give the intent a default initializer and one that takes its parameters. Without them it may not work in other targets or never run'
+  - id: tech-siri-shortcuts:S2
+    verdict: covered
+    evidence:
+      - page: appintent
+        quote: 'throw `needsValueError` from `perform()` to prompt for it. The same prompt can enforce that a value is supplied, or disambiguate between existing values.'
+  - id: tech-siri-shortcuts:S3
+    verdict: covered
+    evidence:
+      - page: appshortcutsprovider
+        quote: 'If the Shortcuts tile should match your branding → set `shortcutTileColor`.'
+      - page: appshortcutsprovider
+        quote: 'The tile color has to be a `ShortcutTileColor` case. A color from your asset catalog does not work.'
+  - id: tech-siri-shortcuts:S4
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'Consider moving the model layer, API utilities and data fetching into their own framework that the app, widget and intent targets share; then no target needs shims or copied models.'
+      - page: app-shortcuts
+        quote: 'Widgets can hold buttons and toggles, and what they do runs through your intents, so the demo''s "Say a Phrase" intent can run from a widget button'
+  - id: tech-siri-shortcuts:S5
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'to make the intent the single entry point for a common action: the app''s button, the widget''s button and Siri all run the same intent.'
+      - page: app-shortcuts
+        quote: 'With App Intents imported, `Button` takes an intent in its initializer, so the app runs the same intent that the widget and Siri run'
+  - id: tech-siri-shortcuts:S6
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'Not everything should be a shortcut. Apple recommends benchmarking each candidate by three criteria: it stands on its own, it works without opening the app, and it is quick and uncomplicated.'
+      - page: app-shortcuts
+        quote: 'Offer at most 10 App Shortcuts.'
+      - page: app-shortcuts
+        quote: 'Give each intent a single responsibility, so the same intent can serve other places too, such as Live Activity code.'
+  - id: tech-siri-shortcuts:S7
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'Order the shortcuts on purpose: the order the provider returns them in is the order Spotlight and the Shortcuts app show. A new shortcut probably belongs first, unless the existing ones stay more relevant.'
+  - id: tech-siri-shortcuts:S8
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'register it when the app initializes and inject it into the intent; if the intents also run in a widget, you''ll likely need to register it in the `WidgetBundle` too.'
+      - page: appintent
+        quote: 'The same dependency pattern works for `AppIntent` and `EntityQuery` conformers.'
+  - id: tech-siri-shortcuts:S9
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'Tell users the shortcuts exist: show a `SiriTipView`, and link to the app''s actions in the Shortcuts app with `ShortcutsLink()`.'
+      - page: appshortcutsprovider
+        quote: 'A tip that displays and dismisses itself; the binding controls it from code'
+      - page: appshortcutsprovider
+        quote: 'Users can open the app and ask Siri "what can I do here?"; it lists the provided App Shortcuts.'
+  - id: tech-siri-shortcuts:S10
+    verdict: covered
+    evidence:
+      - page: app-shortcuts
+        quote: 'If an intent only makes sense inside one widget (a quote toggle) → set `isDiscoverable` to false, so the system stops surfacing it in Core Spotlight, suggestions and elsewhere.'
+
+  # ---- tech-extensions ----
+  - id: tech-extensions:T1
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Share and action extensions are extra targets in your project that put your app into the system share sheet, so people can use it on data from other apps'
+      - page: share-and-action-extensions
+        quote: 'If the extension should change the data it gets and hand it back → build an action extension.'
+  - id: tech-extensions:T2
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Do what the extension needs and little more: the process is constrained, and long-running tasks don''t suit either type.'
+      - page: share-and-action-extensions
+        quote: 'Spend your one share extension on a critical workflow.'
+  - id: tech-extensions:T3
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Spend your one share extension on a critical workflow. Apple allows one per app target; action extensions have no such limit.'
+      - page: share-and-action-extensions
+        quote: 'Don''t use APIs marked `NS_EXTENSION_UNAVAILABLE`.'
+  - id: tech-extensions:S1
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'remove `NSExtensionMainStoryboard` and add `NSExtensionPrincipalClass` with the view controller''s class name, prefixed with `$(PRODUCT_MODULE_NAME).` in Swift.'
+  - id: tech-extensions:S2
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'For a SwiftUI UI → host it in a `UIHostingController`, either as a child of the extension''s view controller or presented from `viewDidLoad`.'
+      - page: share-and-action-extensions
+        quote: 'If the SwiftUI view must end the extension → pass it the extension context, or signal through Combine or a similar mechanism.'
+      - page: share-and-action-extensions
+        quote: 'If you process the items before showing the view → show an activity indicator while that takes time.'
+  - id: tech-extensions:S3
+    verdict: covered
+    evidence:
+      - page: app-groups
+        quote: 'If an extension or widget needs data the main app owns → enable App Groups on both targets and read shared user defaults.'
+      - page: app-groups
+        quote: 'If the extension needs the app''s model layer → the author pairs App Groups with separate Swift packages or frameworks, so the targets can pull in the models and share data as needed.'
+  - id: tech-extensions:S4
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Spend your one share extension on a critical workflow. Apple allows one per app target; action extensions have no such limit.'
+      - page: share-and-action-extensions
+        quote: 'If the share extension needs more over the years → add an optional step to its flow rather than change what it does. People build muscle memory with these flows.'
+  - id: tech-extensions:S5
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Keep memory low: downsample or shrink large assets from the extension context before you use them.'
+      - page: share-and-action-extensions
+        quote: 'A large photo can crash an image extension: the book''s 20 MB photo did. The limit is undocumented; the book has seen 10 to 15 MB reported, with crashes anywhere around that.'
+      - page: share-and-action-extensions
+        quote: 'Share the largest photo in the library to your extension; if it crashes right away, its memory use is too high.'
+  - id: tech-extensions:S6
+    verdict: covered
+    evidence:
+      - page: share-and-action-extensions
+        quote: 'Consider telling people the extension exists, with TipKit or another modal view; a short set of setup steps is not a bad idea either.'
+      - page: share-and-action-extensions
+        quote: 'The book''s how-to copy for a share extension: tap the share icon, scroll to "Edit", choose the app'
+      - page: share-and-action-extensions
+        quote: 'End of the actions list, then "Edit Actions…"'
+
+  # ---- tech-spotlight ----
+  - id: tech-spotlight:T1
+    verdict: covered
+    evidence:
+      - page: spotlight
+        quote: 'Spotlight is the main way people search on iOS, and an app can feed its own data into it, so people find that content without opening the app'
+  - id: tech-spotlight:T2
+    verdict: covered
+    evidence:
+      - page: spotlight
+        quote: 'Consider which of the two APIs fits, or whether both do. In most cases it is fine to use both for the same content, and together they give you the benefits of each.'
+  - id: tech-spotlight:T3
+    verdict: covered
+    evidence:
+      - page: spotlight
+        quote: 'Keep the indexed content in step with the app''s current data.'
+      - page: cssearchableindex
+        quote: 'If the indexed data was renamed, deleted or changed → delete or re-index the items, so the index follows the app''s state.'
+  - id: tech-spotlight:S1
+    verdict: covered
+    evidence:
+      - page: cssearchableindex
+        quote: 'If you have no custom content type → use `.content` for the attribute set.'
+      - page: cssearchableindex
+        quote: 'The attribute set needs a uniform type identifier; the book uses its own type from an earlier chapter, `.bestInClassChapter`.'
+  - id: tech-spotlight:S2
+    verdict: covered
+    evidence:
+      - page: cssearchableindex
+        quote: 'If you want a picture beside the result → set a thumbnail on the attribute set.'
+      - page: cssearchableindex
+        quote: 'A thumbnail by URL, by data, and a dark mode version'
+      - page: cssearchableindex
+        quote: 'Without a custom thumbnail, Spotlight uses the app icon.'
+  - id: tech-spotlight:S3
+    verdict: covered
+    evidence:
+      - page: cssearchableindex
+        quote: 'If the indexed data was renamed, deleted or changed → delete or re-index the items, so the index follows the app''s state.'
+      - page: cssearchableindex
+        quote: 'Removes items by identifier'
+  - id: tech-spotlight:S4
+    verdict: covered
+    evidence:
+      - page: cssearchableindex
+        quote: 'To reindex without code while testing: Settings, then "Developer", then "Corespotlight Testing".'
+  - id: tech-spotlight:S5
+    verdict: covered
+    evidence:
+      - page: spotlight
+        quote: 'If a Spotlight search should continue inside the app (Maps carrying on a restaurant search) → set the `CoreSpotlightContinuation` key in `Info.plist` to true, look for activities of type `CSQueryContinuationActionType`, read the search term from the `CSSearchQueryString` key of `userInfo`, and show your search UI.'
+
+  # ---- tech-quick-actions ----
+  - id: tech-quick-actions:T1
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Offer quick actions for the app''s high-value tasks.'
+  - id: tech-quick-actions:T2
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Update dynamic actions as the data changes, for example to the recipes viewed last.'
+  - id: tech-quick-actions:T3
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Plan for four actions at most, static and dynamic together, and mix the two kinds.'
+  - id: tech-quick-actions:S1
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Don''t trim dynamic actions to the slots that are left. Assign them all: iOS shows the most recent ones that fit, and extra ones cause no crash or odd behavior.'
+      - page: quick-actions
+        quote: 'Trimming the recent items yourself, as in `Array(recentlyViewedCodeSamples.prefix(3))`, is unnecessary.'
+  - id: tech-quick-actions:S2
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Check the app''s state before acting. Actions can be there right after install, so a static "view feed" action may arrive before the user has signed in.'
+      - page: quick-actions
+        quote: 'Even "always relevant" actions need a state check.'
+  - id: tech-quick-actions:S3
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Keep titles short enough not to truncate, leave room for localization, and make the result obvious before the tap: "Find Nearest Store", not "Find".'
+      - page: quick-actions
+        quote: 'Add a subtitle only when it carries essential context, such as an inbox''s unread count.'
+  - id: tech-quick-actions:S4
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'Update dynamic actions as the data changes, for example to the recipes viewed last.'
+      - page: quick-actions
+        quote: 'Compare the menu before and after using the app. Dynamic actions should follow recent activity, as Messages'' do after you view a few conversations.'
+  - id: tech-quick-actions:S5
+    verdict: covered
+    evidence:
+      - page: quick-actions
+        quote: 'To debug an action that launches the app, set the scheme''s Run action to wait for the executable to be launched, and break in `scene(_:willConnectTo:options:)`.'
+      - page: xcode-schemes
+        quote: 'choose Edit Scheme → Run → Info → Launch and check "Wait for the executable to be launched". LLDB then attaches when the process starts'
+
+  # ---- tech-visionkit ----
+  - id: tech-visionkit:T1
+    verdict: covered
+    evidence:
+      - page: visionkit
+        quote: 'VisionKit lets an app read photos and video much as a person does'
+  - id: tech-visionkit:T2
+    verdict: covered
+    evidence:
+      - page: visionkit
+        quote: 'Add VisionKit features where they fit naturally, such as Live Text so people can copy text out of images.'
+  - id: tech-visionkit:T3
+    verdict: covered
+    evidence:
+      - page: visionkit
+        quote: 'For advanced use cases → consider looking into Vision.'
+  - id: tech-visionkit:S1
+    verdict: covered
+    evidence:
+      - page: visionkit
+        quote: 'Start with the most accurate settings, and test on a real device every time instead of assuming they are too slow.'
+      - page: visionkit
+        quote: 'Ask for the narrowest data you need, such as one kind of text in one language.'
+      - page: visionkit
+        quote: 'Default the recognition language to the device''s locale instead of a broad set of languages.'
+  - id: tech-visionkit:S2
+    verdict: covered
+    evidence:
+      - page: visionkit
+        quote: 'Results arrive on a background thread → go back to the main queue before you touch the interface. Missing it rarely crashes, but it can stall the app for seconds or hang it for good.'
+      - page: visionkit
+        quote: 'Run from Xcode: its main thread checker reports interface updates made off the main queue.'
+
+  # ---- tech-widgetkit ----
+  - id: tech-widgetkit:T1
+    verdict: covered
+    evidence:
+      - page: widgets
+        quote: 'Show information that is useful and timely enough to act on; that is what a widget is for.'
+  - id: tech-widgetkit:T2
+    verdict: covered
+    evidence:
+      - page: interactive-widgets
+        quote: 'If the app has a useful, self-contained task → offer it as a widget button or toggle.'
+  - id: tech-widgetkit:T3
+    verdict: covered
+    evidence:
+      - page: widget-checklist
+        quote: 'The first version is one widget in the sizes its content needs, not every size in every place at once.'
+      - page: widgets
+        quote: 'Ask three questions: what quick, useful information can it show, should the user act on it (an interactive widget), and which sizes fit.'
+  - id: tech-widgetkit:S1
+    verdict: covered
+    evidence:
+      - page: timelineprovider
+        quote: 'If the app is Objective-C → wrap `WidgetCenter` in a Swift shim, because those APIs are Swift only.'
+      - page: timelineprovider
+        quote: 'Reloads cost budget: stay within it, or reloads run the risk of being ignored. Reloading every timeline wholesale with `reloadAllTimelines()` is not always the best idea, and it can deplete the budget.'
+  - id: tech-widgetkit:S2
+    verdict: covered
+    evidence:
+      - page: timelineprovider
+        quote: 'If the app changes data a widget shows → consider reloading just that widget by its kind; reloading all of them is not always wise and can deplete the budget.'
+      - page: timelineprovider
+        quote: 'Passes a result with the widgets the user has added; each has a `kind`'
+  - id: tech-widgetkit:S3
+    verdict: covered
+    evidence:
+      - page: widgets
+        quote: 'Start with one widget and get it right. Ask three questions: what quick, useful information can it show, should the user act on it (an interactive widget), and which sizes fit. Ship that, then add sizes, options and places.'
+  - id: tech-widgetkit:S4
+    verdict: covered
+    evidence:
+      - page: widgets
+        quote: 'Widgets can still be tricky to set up, so the author thinks it a good idea to tell people the app has widgets, and even how to add them, with a callout, a tip or something similar.'
+      - page: widget-checklist
+        quote: 'The app tells people it has widgets, and even how to add them, with a callout, a tip or something similar; the author thinks it a good idea.'
+  - id: tech-widgetkit:S5
+    verdict: covered
+    evidence:
+      - page: smart-stack-relevance
+        quote: 'donate the intent that powers the widget, declare an intent that will be relevant later, or give timeline entries a relevance score. Each suits a different situation'
+  - id: tech-widgetkit:S6
+    verdict: covered
+    evidence:
+      - page: smart-stack-relevance
+        quote: 'If users run the same intent over and over and a widget uses it → donate it, with `IntentDonationManager` or `donate()` on the intent.'
+      - page: smart-stack-relevance
+        quote: 'A widget already in a Smart Stack is more likely to rise to the top; if it is not in one, the system will likely suggest it.'
+      - page: smart-stack-relevance
+        quote: 'know that a manual donation reaches further: the system may also surface the intent in Spotlight, as a Lock Screen shortcut, on the Siri watch face and more.'
+  - id: tech-widgetkit:S7
+    verdict: covered
+    evidence:
+      - page: smart-stack-relevance
+        quote: 'If an intent will matter later today, such as a game that starts in the evening → declare a `RelevantIntent` with a date range.'
+      - page: smart-stack-relevance
+        quote: 'An intent, the widget kind it belongs to, and when it is relevant'
+      - page: smart-stack-relevance
+        quote: 'The `RelevantIntent` sample runs ahead of the event: the book says the code fires in the morning, before the game.'
+  - id: tech-widgetkit:S8
+    verdict: covered
+    evidence:
+      - page: smart-stack-relevance
+        quote: 'If the widget''s own entries differ in importance over time → give each entry a `TimelineEntryRelevance` score.'
+      - page: smart-stack-relevance
+        quote: 'A score for one entry; you pick the scale, such as 1-10 or 1-100'
+      - page: smart-stack-relevance
+        quote: 'Score the entries; a game day outranks a game week, and a bye week scores zero'
+
+  # ---- tech-url-schemes ----
+  - id: tech-url-schemes:T1
+    verdict: covered
+    evidence:
+      - page: custom-url-schemes
+        quote: 'A custom URL scheme is an app-specific URL, such as `twitter://` or the demo''s `bic://`, that deep links into an app, from your own app or from other apps'
+  - id: tech-url-schemes:T2
+    verdict: covered
+    evidence:
+      - page: custom-url-schemes
+        quote: 'To open a screen of another app, look for the scheme it documents; that needs no SDK.'
+      - page: custom-url-schemes
+        quote: 'If your app should handle a scheme → register it in Xcode as a URL Types entry: identifier, scheme and role.'
+  - id: tech-url-schemes:T3
+    verdict: covered
+    evidence:
+      - page: custom-url-schemes
+        quote: 'Assume anyone can call your scheme, including URLs you never documented. Reject malformed URLs and validate every parameter.'
+      - page: custom-url-schemes
+        quote: 'Make the handling foolproof: no URL may do damage or reach user data.'
+  - id: tech-url-schemes:S1
+    verdict: covered
+    evidence:
+      - page: custom-url-schemes
+        quote: 'Assume anyone can call your scheme, including URLs you never documented. Reject malformed URLs and validate every parameter.'
+      - page: custom-url-schemes
+        quote: 'Make the handling foolproof: no URL may do damage or reach user data.'
+      - page: custom-url-schemes
+        quote: 'Don''t expose destructive actions, such as deleting an account, through a scheme.'
+  - id: tech-url-schemes:S2
+    verdict: covered
+    evidence:
+      - page: custom-url-schemes
+        quote: 'If Markdown text in a SwiftUI `Text` should link to screens of your app → give its inline links your custom scheme.'
+      - page: url-scheme-handling
+        quote: 'A small `DeepLinker` maps the `open` query item to a destination; `handle(_:)` parses, logs and sets the property that drives a presentation'
+  - id: tech-url-schemes:S3
+    verdict: covered
+    evidence:
+      - page: universal-links
+        quote: 'If a link has to do more than deep link (work on the web, fall back to the website''s content when the app is not installed, help SEO, support App Clips) → use a Universal Link instead of a custom scheme.'
+
+  # ---- tech-epilogue ----
+  - id: tech-epilogue:T1
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: 'Expect to relearn: SwiftUI is young next to UIKit, as UIKit is next to AppKit, and shifts like that send everyone back to learning from scratch. Curiosity is what keeps you going.'
+  - id: tech-epilogue:T2
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: 'There are many frameworks and they change often, so keep up with each release.'
+      - page: technologies
+        quote: 'Expect to relearn: SwiftUI is young next to UIKit, as UIKit is next to AppKit, and shifts like that send everyone back to learning from scratch.'
+  - id: tech-epilogue:T3
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: 'Expect to relearn: SwiftUI is young next to UIKit, as UIKit is next to AppKit, and shifts like that send everyone back to learning from scratch.'
+  - id: tech-epilogue:T4
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: 'There are many frameworks and they change often, so keep up with each release.'
+  - id: tech-epilogue:S1
+    verdict: covered
+    evidence:
+      - page: technologies
+        quote: 'Expect to relearn: SwiftUI is young next to UIKit, as UIKit is next to AppKit, and shifts like that send everyone back to learning from scratch. Curiosity is what keeps you going.'
+      - page: technologies
+        quote: 'There are many frameworks and they change often, so keep up with each release.'
+notes: "All 62 units are carried; no gaps. Judgment calls: tech-extensions:T2 (quick, meaningful flows) rests on the do-little-in-a-constrained-process rule and the critical-workflow rule, no page uses the word quick. tech-epilogue:T4 (come back to the book with each release) is carried only as the generic keep-up-with-each-release principle; the author's wish that the book grows is a promotion, not something an agent acts on. Small details left unreported because the page's wording already implies them: tech-extensions:S1 says that in Objective-C the bare class name suffices (the page says the module prefix is for Swift only); tech-spotlight:S2 says a custom content type's existing thumbnail can be reused for the Spotlight thumbnail (the page covers thumbnails, not that reuse). Unit candidate lists were accurate; the api-like names listed as unmentioned (AddNumbersIntent, BICShareExtension, LLDBInitFile, LinkedIn, DeepLinks.featureComparison, stringURL and similar) are sample or screenshot details, not taught APIs. I saw no page that contradicts a unit. Spot checks outside units (ShortcutTileColor case list, the four-action limit, the 10-shortcut limit, SiriTipView/ShortcutsLink pairs) match the book. Supplement for tech-widgetkit:S6, S7 and S8 (units the first extraction missed; 65 units in all, the count above predates them): all three are covered by smart-stack-relevance with no gaps. S6 (donate via IntentDonationManager or donate() on the intent, reach beyond Smart Stacks, donate when the intent repeats and a widget uses it) and S8 (TimelineEntryRelevance score, free scale, per-entry score) match the page's When to use, Symbols and Example. S7 is carried too; the sample's calendar arithmetic (TimeZone, calendar.dateComponents) is elided on the page with a link to the full listing, which I treated as an incidental detail, not a gap. I saw no page that contradicts these units."

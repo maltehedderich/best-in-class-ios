@@ -1,0 +1,352 @@
+batch: a11y-02
+units:
+  # ---- a11y-switch-control ----
+  - id: a11y-switch-control:T1
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "Switch Control lets people with limited mobility use an iPhone or iPad through switch hardware, often mounted on a chair or wheelchair"
+  - id: a11y-switch-control:T2
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "Get VoiceOver right first. Labels, values, hints, custom actions and system actions all carry over to Switch Control."
+  - id: a11y-switch-control:T3
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "the extra work is mostly navigation order and exposing elements to the accessibility APIs"
+      - page: switch-control
+        quote: "If the intended order inside a container is not top-to-bottom, then left-to-right → change it with `accessibilityNavigationStyle`"
+      - page: switch-control
+        quote: "If a view takes input the accessibility engine can't see, such as a label with a gesture recognizer → set `accessibilityRespondsToUserInteraction = true`."
+  - id: a11y-switch-control:S1
+    verdict: covered
+    evidence:
+      - page: accessibilitynavigationstyle
+        quote: "set `.combined` on each container and assign `accessibilityElements` in the order you mean"
+      - page: accessibilitynavigationstyle
+        quote: "Each element inside the container is navigated on its own"
+      - page: accessibilitynavigationstyle
+        quote: "If VoiceOver reads in the wrong order → this property won't help, because only Switch Control considers it"
+  - id: a11y-switch-control:S2
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "If a view takes input the accessibility engine can't see, such as a label with a gesture recognizer → set `accessibilityRespondsToUserInteraction = true`."
+      - page: switch-control
+        quote: "`accessibilityRespondsToUserInteraction` is derived from other properties; set it when you need to state the element's intent. A `.notEnabled` trait makes it false automatically."
+      - page: switch-control
+        quote: "Or reach a similar result with an element that has the button trait: `isAccessibilityElement = true` and `accessibilityTraits = [.button]`."
+  - id: a11y-switch-control:S3
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "Add custom actions early. The Switch Control menu lists them next to gestures and swipe actions, so one action serves VoiceOver and switch users"
+      - page: switch-control
+        quote: "If a task takes an accessibility user five steps where a touch user needs one swipe → shorten it; the fix is usually a few lines of code."
+  - id: a11y-switch-control:S4
+    verdict: covered
+    evidence:
+      - page: actions-on-accessibility-focus
+        quote: "In UIKit, override `accessibilityElementDidBecomeFocused()` to run the action and `accessibilityElementDidLoseFocus()` to undo it."
+      - page: actions-on-accessibility-focus
+        quote: "Before you automate an action, check that it is low cost: it deletes nothing and doesn't open a new screen."
+      - page: actions-on-accessibility-focus
+        quote: "Then ask whether it would help or annoy if it ran on every focus. Only if it helps → run it on focus."
+  - id: a11y-switch-control:S5
+    verdict: covered
+    evidence:
+      - page: switch-control
+        quote: "If Switch Control is on → relax timeouts, such as the time allowed to enter a two-factor code."
+      - page: switch-control
+        quote: "If the screen shows sensitive information → consider a toggle to show or hide it, so switch users control whether it appears."
+  # ---- a11y-voice-control ----
+  - id: a11y-voice-control:T1
+    verdict: covered
+    evidence:
+      - page: voice-control
+        quote: "Voice Control, added in iOS 13, lets people operate the iPhone by speaking alone. It helps most those with motor disabilities who find it hard to touch the device"
+  - id: a11y-voice-control:T2
+    verdict: covered
+    evidence:
+      - page: voice-control
+        quote: "The names Voice Control shows come from each element's accessibility label, so an app with good labels works without extra code"
+      - page: voice-control
+        quote: "Voice Control builds on them with no extra work."
+  - id: a11y-voice-control:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-input-labels
+        quote: "UIKit sets the `accessibilityUserInputLabels` property, SwiftUI the `accessibilityInputLabels` modifier"
+      - page: accessibility-input-labels
+        quote: "Put the name you want displayed first. The item names overlay shows only the first entry; saying any entry works."
+  - id: a11y-voice-control:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-input-labels
+        quote: "Keep the long, flattened label for VoiceOver and add the input label on top. VoiceOver and Voice Control never run together, so neither takes anything from the other."
+      - page: accessibility-input-labels
+        quote: "Don't leave users only the grid or numbers overlay because the names are too long to say; give them the choice."
+      - page: accessibility-input-labels
+        quote: "Without `.accessibilityElement(children: .combine)` on the SwiftUI row, the engine puts an input label over every element in the row."
+  - id: a11y-voice-control:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-input-labels
+        quote: "If an input label doesn't come from user content → localize it."
+      - page: accessibility-input-labels
+        quote: "a string from `NSLocalizedString` | `Text` made from a `LocalizedStringKey`"
+  - id: a11y-voice-control:S3
+    verdict: covered
+    evidence:
+      - page: voice-control
+        quote: "Check the item names overlay to see at a glance which elements lack a label."
+      - page: voice-control
+        quote: "Check the numbers overlay to see whether elements are grouped and ordered sensibly."
+      - page: voice-control
+        quote: "Use the overlays as an early scan only; still walk through every flow yourself."
+  # ---- a11y-custom-content ----
+  - id: a11y-custom-content:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-custom-content
+        quote: 'VoiceOver reads them only when the user asks for them through the "More Content" rotor'
+  - id: a11y-custom-content:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-custom-content
+        quote: "If an element holds dense information that would overload its label → keep the label short and offer the rest as custom content."
+  - id: a11y-custom-content:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-custom-content
+        quote: "Every `.high` item lengthens what VoiceOver says for the element. Mark too many items, or even one, and you can undo what custom content gained."
+      - page: accessibility-custom-content
+        quote: "If the label already describes the element well enough → there is little reason to mark any custom content as important; if you do need it, use it."
+  - id: a11y-custom-content:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-custom-content
+        quote: "If the label already describes the element well enough → there is little reason to mark any custom content as important; if you do need it, use it."
+      - page: accessibility-custom-content
+        quote: 'If one detail must be heard whether or not the user picks "More Content" (the book''s case: a photo''s location) → give that item `.high` importance.'
+      - page: accessibility-custom-content
+        quote: "In SwiftUI, either leave out `.accessibilityLabel` and let the `.high` item take its place, or keep both so the item enriches the label."
+  - id: a11y-custom-content:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-custom-content
+        quote: "Audit every element with three questions: does it have useful detail too big for the label? Is any of that detail critical enough to announce every time?"
+      - page: accessibility-custom-content
+        quote: "If any answer is yes → adopt `AXCustomContentProvider` (UIKit) or the `accessibilityCustomContent` modifier (SwiftUI)."
+  - id: a11y-custom-content:S3
+    verdict: covered
+    evidence:
+      - page: axcustomcontent
+        quote: "If a key is needed in more than one or two places → define it once as a static property on `AccessibilityCustomContentKey`."
+  - id: a11y-custom-content:S4
+    verdict: covered
+    evidence:
+      - page: axcustomcontent
+        quote: "If the SwiftUI app runs before iOS 15, where the modifier does not exist → wrap a UIKit view that adopts the protocol in a `UIViewRepresentable`."
+      - page: axcustomcontent
+        quote: "The other direction also works, with more effort: wrap a SwiftUI view in a `UIView` to reach the API, then bring it back with a representable."
+  # ---- a11y-behaviors ----
+  - id: a11y-behaviors:T1
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: "Improve accessibility little by little and keep it in mind all the time; nobody gets perfect marks on the first try."
+  - id: a11y-behaviors:T2
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: "People reach an app in many ways (swipes, keyboard shortcuts, the iPad pointer); the accessibility behaviors tell the system how elements should be focused, read and sized for each."
+  - id: a11y-behaviors:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "In UIKit, override the methods of `UIAccessibilityFocus` to react when focus changes."
+      - page: uiaccessibilityreadingcontent
+        quote: "The UIKit protocol for a view that shows long-form content through TextKit, CoreText or plain UIKit."
+  - id: a11y-behaviors:T4
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "UIKit's `UIAccessibilityContentSizeCategoryImageAdjusting` protocol has a single property, `adjustsImageSizeForAccessibilityContentSizeCategory`."
+  - id: a11y-behaviors:T5
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "A textual context marks text that should not be read verbatim as prose (code, paths, console commands, chat messages)"
+  - id: a11y-behaviors:S1
+    verdict: covered
+    evidence:
+      - page: accessibility
+        quote: "Improve accessibility little by little and keep it in mind all the time; nobody gets perfect marks on the first try."
+      - page: accessibility
+        quote: "People reach an app in many ways (swipes, keyboard shortcuts, the iPad pointer); the accessibility behaviors tell the system how elements should be focused, read and sized for each."
+  # ---- a11y-focus ----
+  - id: a11y-focus:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "Don't treat focus as selection or activation. A focused element is one the user can activate or select next."
+      - page: accessibility-focus
+        quote: "Accessibility focus is the element that VoiceOver, Voice Control or another assistive technology currently rests on."
+  - id: a11y-focus:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "override `accessibilityElementDidBecomeFocused()`, `accessibilityElementDidLoseFocus()`, `accessibilityElementIsFocused() -> Bool`"
+  - id: a11y-focus:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "If a low-cost action would help on every focus → run it automatically"
+      - page: accessibility-focus
+        quote: "Leave the routine moves to iOS, which focuses elements on its own. Your part is to save steps for users who need extra ones to activate things."
+  - id: a11y-focus:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "If you need to tell them apart during focus changes → ask which technology holds focus with `accessibilityAssistiveTechnologyFocusedIdentifiers()`."
+      - page: accessibility-focus
+        quote: "`AssistiveTechnologyIdentifier` has two values: `.notificationSwitchControl` and `.notificationVoiceOver`."
+      - page: accessibility-focus
+        quote: "The identifier method belongs to the `UIAccessibilityFocus` informal protocol, so any accessibility element can call it"
+  - id: a11y-focus:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-focus
+        quote: "If you need the element that has focus → call `UIAccessibility.focusedElement(using:)` with an `AssistiveTechnologyIdentifier` for one technology, or `nil` for the latest focus from either."
+  - id: a11y-focus:S3
+    verdict: covered
+    evidence:
+      - page: accessibilityfocusstate
+        quote: "If focus should move between several views from code → use an optional `Hashable` enum, bind each view to one case with `equals:`, and assign the case you want focused."
+      - page: accessibilityfocusstate
+        quote: "When focus leaves, SwiftUI sets the state to `false` for a `Bool` and to `nil` for a custom type, so declare a custom type as optional."
+  - id: a11y-focus:S4
+    verdict: covered
+    evidence:
+      - page: accessibilityfocusstate
+        quote: "If only one technology matters → create the state with `AccessibilityFocusState(for:)` and an `AccessibilityTechnologies` value such as `.voiceOver`."
+  # ---- a11y-reading ----
+  - id: a11y-reading:T1
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityreadingcontent
+        quote: "If VoiceOver reads your custom reading view all at once, not at all or out of order → adopt the protocol."
+  - id: a11y-reading:T2
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityreadingcontent
+        quote: "It tells the accessibility engine which line is at a touch point, what text and frame each line has, and what the whole page says"
+      - page: uiaccessibilityreadingcontent
+        quote: "If the view should support both read-all and finger scrubbing → implement all four required functions; the focus frame then follows the line under the finger."
+  - id: a11y-reading:T3
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityreadingcontent
+        quote: "If the content has foreign words or code → also return attributed strings"
+      - page: accessibility-speech-attributes
+        quote: "If a string holds words in another language (a Spanish name in an English novel) → set `.accessibilitySpeechLanguage` on that range."
+  - id: a11y-reading:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-scrolling
+        quote: "If a long-form reading view should go on to the next page once its content has been read → use the same override and trait."
+      - page: accessibility-scrolling
+        quote: "Tells the accessibility engine the element turns pages, so reading continues onto the next one"
+  - id: a11y-reading:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-speech-attributes
+        quote: "implement the optional attributed variants of the content functions, which supersede the plain ones when implemented."
+      - page: accessibility-speech-attributes
+        quote: "If the text is code and punctuation should be read literally → set `.accessibilitySpeechPunctuation`."
+      - page: accessibility-speech-attributes
+        quote: "An `NSNumber` from 0 to 2; default 1.0"
+  - id: a11y-reading:S3
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityreadingcontent
+        quote: "Name line numbers with an enum such as `DisplayType` instead of magic numbers; the book credits a 2019 WWDC session for the idea."
+  - id: a11y-reading:S4
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityreadingcontent
+        quote: "If one text view can hold all the content (no images, no rich media) → use a single TextKit view; the implementation shrinks to tracking text and frames per line in one view."
+  # ---- a11y-images ----
+  - id: a11y-images:T1
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "glyphs that show direction or what a control does should grow for people with visual impairments too"
+  - id: a11y-images:T2
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "`UIImageView`, `UIButton` and `NSTextAttachment` already adopt it, so the work is switching it on and supplying vector artwork"
+  - id: a11y-images:T3
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "Ship the image as a vector asset: export it with vector data (a PDF, for example), add it to the asset catalog, check Preserve Vector Data and pick a single scale."
+  - id: a11y-images:S1
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "Don't adopt the protocol on a custom control. To scale anything else, use `UIFontMetrics`"
+  - id: a11y-images:S2
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "Constrain the image view with `greaterThanOrEqualToConstant`; `equalToConstant` keeps it at that size at every setting."
+      - page: image-scaling-for-accessibility-sizes
+        quote: "Fixed width and height constraints win: with `equalToConstant: 64` the image view stays 64 by 64 points at an accessibility size."
+  - id: a11y-images:S3
+    verdict: covered
+    evidence:
+      - page: image-scaling-for-accessibility-sizes
+        quote: "The protocol is meant mainly for glyphs and icons: imagery that helps users navigate or orient themselves is a candidate."
+      - page: image-scaling-for-accessibility-sizes
+        quote: "If users could not see an icon well unscaled and it shows how something is done or where a tap leads → the author would probably scale it."
+      - page: image-scaling-for-accessibility-sizes
+        quote: "If Apple scales a similar glyph in its own apps → the author would probably follow its example."
+  # ---- a11y-textual-context ----
+  - id: a11y-textual-context:T1
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "A textual context marks text that should not be read verbatim as prose (code, paths, console commands, chat messages)"
+  - id: a11y-textual-context:T2
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "If an element shows text that a person would not read aloud as plain prose (source code, a file path, a console command, a chat message) → give it the matching textual context."
+  - id: a11y-textual-context:T3
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "If only part of a string has a context (a code sample inside prose, in a `UITextView` or a TextKit view) → mark that range through an attributed string."
+  - id: a11y-textual-context:S1
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "If only part of a string has a context (a code sample inside prose, in a `UITextView` or a TextKit view) → mark that range through an attributed string. You don't need to split the text across several controls to get two contexts."
+      - page: textual-context
+        quote: "Use the attributed-string route only with controls that take attributed text: `UILabel`, `UITextView`, `UITextField`, or an `AttributedString` shown in a SwiftUI text view."
+  - id: a11y-textual-context:S2
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "If a control's text can change (paging, an update from a server) → set a context that fits the new text. If it fits none of the seven contexts, set `nil` in UIKit or `.plain` in SwiftUI."
+  - id: a11y-textual-context:S3
+    verdict: covered
+    evidence:
+      - page: textual-context
+        quote: "If a container or custom control houses text of one context → set the context on the container as well."
+notes: "No gaps found in this batch: all 53 units are covered. a11y-behaviors:T3-T5 are overview points that name protocols taught in later chapters (UIAccessibilityFocus, UIAccessibilityReadingContent, UIAccessibilityContentSizeCategoryImageAdjusting, UIAccessibilityTextualContext). The only page that cites a11y-behaviors is the accessibility hub, whose Principles carry T1, T2 and the whole-chapter unit S1 but name none of the four protocols. I judged T3-T5 covered through the pages that own each protocol (accessibility-focus, uiaccessibilityreadingcontent, image-scaling-for-accessibility-sizes, textual-context); the tool warns about this because those lines cite other chapters. A reader who opens only the hub is routed to those pages by its listings. No page contradicts a unit. Spot checks of the How it Works sections (switch scanning modes, Voice Control overlays, More Content rotor, focus callbacks) found them on the pages."

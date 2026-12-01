@@ -6,7 +6,7 @@ aliases: [SF Symbols app, systemName, system images, SFSymbols, symbol weights, 
 domains: [ux, design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, design-bars p.475]
+sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, ux-sf-symbols p.968, design-bars p.475]
 currency: unchecked
 status: draft
 last_reviewed: 2026-12-01
@@ -18,6 +18,7 @@ SF Symbols is Apple's set of over 4,000 vector icons. It ships with iOS, so usin
 
 ## Rules
 
+- For icons in an iOS app, reach for SF Symbols before custom icon assets; the book's closing takeaway calls them the best way to do iconography. [@ux-sf-symbols p.968]
 - Size a symbol with a font (a text style such as `.headline`, or a point size), not with a frame, so it matches the text beside it and follows Dynamic Type. [@ux-sf-symbols p.945; @ux-sf-symbols pp.960-961]
 - Set a symbol's stroke weight with a font weight, from a thin one such as ultralight to a thick one such as bold or semibold; the book's figure shows the full range (table below). [@ux-sf-symbols pp.947-948]
 - Ask for a variant (circle, fill, slash and so on) by its name in UIKit, such as `"heart.circle"`; in SwiftUI, by name or with `.symbolVariant(_:)`. [@ux-sf-symbols p.959]

@@ -45,6 +45,7 @@ The `UIAccessibility` informal protocol and its six core properties (`isAccessib
 
 <!-- generated:derived -->
 - [Accessibility elements](../wiki/accessibility-elements.md) · topic · pp.21-30
+- [Accessibility mindset](../wiki/accessibility-mindset.md) · topic · p.21
 - [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.23-34
 - [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.24-33
 - [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.28-34

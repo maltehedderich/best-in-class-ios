@@ -1,0 +1,90 @@
+batch: a11y-06
+units:
+  - id: a11y-shortcuts:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'The book''s takeaway: running the app and using the technologies yourself is the best test, and easy toggles leave no excuse to skip it.'
+  - id: a11y-shortcuts:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'If you test accessibility often → make the toggles quick, which makes you test more.'
+  - id: a11y-shortcuts:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'running the app and using the technologies yourself is the best test, and easy toggles leave no excuse to skip it.'
+  - id: a11y-shortcuts:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'iOS can switch accessibility technologies on and off without a trip to Settings, a feature flip or hard-coded paths. Three routes exist: the triple-press Accessibility Shortcut, Control Center buttons and Siri Shortcuts.'
+      - page: accessibility-shortcuts
+        quote: 'Convenient toggles are good for the people who rely on these technologies as well as for developers.'
+  - id: a11y-shortcuts:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'Triple-press shortcut: Settings -> Accessibility -> Accessibility, then the Accessibility Shortcut row. Tick the features you want.'
+      - page: accessibility-shortcuts
+        quote: 'Triple press of the sleep/wake button; on a device with a home button, triple press that button'
+      - page: dynamic-type-testing
+        quote: 'The book''s author calls this the technique he uses most for testing: a quick way to change Dynamic Type, turn on VoiceOver and more.'
+  - id: a11y-shortcuts:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'Control Center: Settings -> Control Center, then add Accessibility Shortcuts, and Text Size for Dynamic Type.'
+      - page: accessibility-shortcuts
+        quote: 'Long press the control''s icon in Control Center to view its options; the book''s figure shows the Accessibility Shortcuts menu'
+  - id: a11y-shortcuts:S4
+    verdict: covered
+    evidence:
+      - page: screen-curtain
+        quote: 'The book calls it the best way to test VoiceOver support and the standard measure of how much work an app still needs'
+      - page: screen-curtain
+        quote: 'Triple-tap the screen with three fingers to turn the display off. The same gesture turns it back on.'
+      - page: screen-curtain
+        quote: 'If you need to argue for accessibility work on your team → show a teammate the feature and see how much they get done without sight.'
+  - id: a11y-shortcuts:S5
+    verdict: covered
+    evidence:
+      - page: accessibility-shortcuts
+        quote: 'Say, for example, "Hey Siri - toggle increase contrast"'
+      - page: accessibility-shortcuts
+        quote: 'If you test a mix of settings regularly → build a Shortcut that sets them together.'
+      - page: accessibility-shortcuts
+        quote: 'Siri Shortcuts: open the Gallery tab in the Shortcuts app and look at the accessibility section.'
+  - id: a11y-epilogue:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'imagine being blind, or unable to use your hands or to speak, and finding that the apps you need don''t support the accessibility APIs'
+      - page: accessibility-mindset
+        quote: 'Plenty of apps with millions of users handle the accessibility APIs badly or not at all.'
+  - id: a11y-epilogue:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Don''t push accessibility to the next sprint or the next release. Those promises tend to end with the work dropped.'
+  - id: a11y-epilogue:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Don''t take any milestone as the finish line: zero errors in Accessibility Inspector, a passed audit, a testing budget and feedback from people with disabilities are all steps.'
+  - id: a11y-epilogue:T4
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Make the app a little better than it was the day before, every day.'
+  - id: a11y-epilogue:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Don''t push accessibility to the next sprint or the next release. Those promises tend to end with the work dropped.'
+      - page: accessibility-mindset
+        quote: 'Don''t take any milestone as the finish line: zero errors in Accessibility Inspector, a passed audit, a testing budget and feedback from people with disabilities are all steps.'
+      - page: accessibility-mindset
+        quote: 'Make the app a little better than it was the day before, every day.'
+notes: ''

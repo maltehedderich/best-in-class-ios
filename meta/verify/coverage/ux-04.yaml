@@ -1,0 +1,345 @@
+batch: ux-04
+units:
+  # ---- ux-reloading-data ----
+  - id: ux-reloading-data:T1
+    verdict: covered
+    evidence:
+      - page: polish-a-list-screen
+        quote: "one of its most important interactions, and one that makes an app feel complete and polished when it is done right"
+      - page: reloading-data
+        quote: "A reload is done well when people see that something is happening and then see the new content arrive with a brief animation"
+  - id: ux-reloading-data:T2
+    verdict: covered
+    evidence:
+      - page: animated-list-updates
+        quote: "If SwiftUI shows the data → animate every mutation of it, implicitly with `.animation(_:value:)` or explicitly with `withAnimation`."
+      - page: animated-list-updates
+        quote: "If UIKit shows the data in a table or collection view → use a diffable data source and apply snapshots with `animatingDifferences: true`, instead of managing index paths."
+  - id: ux-reloading-data:T3
+    verdict: covered
+    evidence:
+      - page: reloading-data
+        quote: "If the data is ready before the interface appears (a local cache read from disk, the app returning to the foreground) → show it at once, without animation."
+      - page: reloading-data
+        quote: "If the reload changes the view hierarchy a lot (a row of items becomes several rows plus a new section) → you likely want to skip the animation"
+  - id: ux-reloading-data:S1
+    verdict: covered
+    evidence:
+      - page: reloading-data
+        quote: "If the data is ready before the interface appears (a local cache read from disk, the app returning to the foreground) → show it at once, without animation."
+      - page: reloading-data
+        quote: "If the reload changes the view hierarchy a lot (a row of items becomes several rows plus a new section) → you likely want to skip the animation"
+  - id: ux-reloading-data:S2
+    verdict: covered
+    evidence:
+      - page: empty-states
+        quote: "Give it two jobs: hint at what will appear once there is data, and offer a clear call to action to get it."
+      - page: empty-states
+        quote: "In SwiftUI, show and hide `ContentUnavailableView` from your own condition, like any other view; nothing presents it for you."
+      - page: empty-states
+        quote: "In UIKit, assign a configuration to the view controller's `contentUnavailableConfiguration`. Rebuild it in `updateContentUnavailableConfiguration(using:)`, and assign `nil` when no empty view should show."
+
+  # ---- ux-keyboards ----
+  - id: ux-keyboards:T1
+    verdict: covered
+    evidence:
+      - page: hardware-keyboard-support
+        quote: "People with a keyboard attached are often power users who move through the app with keys alone and lean on shortcuts"
+  - id: ux-keyboards:T2
+    verdict: covered
+    evidence:
+      - page: hardware-keyboard-support
+        quote: "Apple made the hardware keyboard a first-class input on iPadOS around iOS 13.4, and stock APIs give a good baseline for free"
+  - id: ux-keyboards:T3
+    verdict: covered
+    evidence:
+      - page: keyboard-focus-navigation
+        quote: "The book's closing point is that focus is tied to navigation, so a good keyboard experience depends on understanding it"
+  - id: ux-keyboards:S1
+    verdict: covered
+    evidence:
+      - page: keyboard-focus-navigation
+        quote: "If selection follows focus → move the code that opens an item out of `tableView(_:didSelectRowAt:)` and into `tableView(_:performPrimaryActionForRowAt:)`."
+      - page: keyboard-focus-navigation
+        quote: "If a table or collection view should follow the arrow keys → set `allowsFocus` and `selectionFollowsFocus` to `true`."
+      - page: keyboard-focus-navigation
+        quote: "If only some items should select as focus moves → return a `Bool` per index path from `collectionView(_:selectionFollowsFocusForItemAt:)`."
+  - id: ux-keyboards:S2
+    verdict: partial
+    evidence:
+      - page: uikeycommand
+        quote: "If a standard edit command is all you need (cut, copy, paste, bold) → override the `UIResponderStandardEditActions` method; no `UIKeyCommand` required."
+      - page: uikeycommand
+        quote: "⌘X `cut(_:)`, ⌘C `copy(_:)`, ⌘V `paste(_:)`, ⌘A `selectAll(_:)`, ⌘B `toggleBoldface(_:)`, ⌘I `toggleItalics(_:)`"
+      - page: uikeycommand
+        quote: "If an edit action does nothing → the control is probably not first responder, or another responder implements the action first. The responder chain decides."
+    gaps:
+      - what: 'Which shortcut triggers which standard edit function (command-X cut, C copy, V paste, A select all, B bold, I italic, U underline, plus and minus for size), and that any UIView or UIViewController can override them because each is a UIResponder.'
+        importance: detail
+        cite: '[@ux-keyboards pp.887-888]'
+        action: add
+        page: uikeycommand
+        resolution:
+          kind: fixed
+          page: uikeycommand
+          quote: 'Any `UIView` or `UIViewController` can override these, since each is a `UIResponder`'
+          note: 'Found by the blind audit (Opus), not by the batch checker, which had noted the missing key combinations. The Symbols row now carries the shortcut for each function and the UIResponder remark.'
+  - id: ux-keyboards:S3
+    verdict: covered
+    evidence:
+      - page: uikeycommand
+        quote: "If you must react to single keys, such as arrow keys that nudge an element → override `pressesBegan` and `pressesEnded` on `UIResponder`."
+      - page: uikeycommand
+        quote: "Call `super` for every key you do not handle, so system behavior keeps working."
+  - id: ux-keyboards:S4
+    verdict: covered
+    evidence:
+      - page: hardware-keyboard-support
+        quote: "If you handle key presses yourself → keep the platform conventions in the table below, and pass every key you don't handle on to `super` so system behavior keeps working."
+      - page: hardware-keyboard-support
+        quote: "If you think you need `wantsPriorityOverSystemBehavior` on a `UIKeyCommand` to take a key from the system → the author can't think of a great reason to"
+      - page: hardware-keyboard-support
+        quote: "Sidebars, text fields and text views follow these conventions without extra code"
+  - id: ux-keyboards:S5
+    verdict: covered
+    evidence:
+      - page: hardware-keyboard-support
+        quote: "If the stock menus (`.edit`, `.view`, `.file` and so on) don't fit → insert your own titled `UIMenu` next to them."
+      - page: uikeycommand
+        quote: "Adds a menu next to a stock one, such as `.view`"
+      - page: uikeycommand
+        quote: "Adds more to a custom menu, by its `identifier`"
+  - id: ux-keyboards:S6
+    verdict: covered
+    evidence:
+      - page: hardware-keyboard-support
+        quote: "In UIKit, `discoverabilityTitle` replaces the command's title there; in SwiftUI the overlay shows the button's text."
+      - page: hardware-keyboard-support
+        quote: "If an action is unavailable in the current state → dim its shortcut instead of removing it, by returning `false` from `canPerformAction(_:withSender:)`; people still learn that it exists."
+      - page: hardware-keyboard-support
+        quote: "To retitle a command from app state, override `validate(_:)`."
+  - id: ux-keyboards:S7
+    verdict: covered
+    evidence:
+      - page: keyboard-focus-navigation
+        quote: "If the halo should hug a view's shape (a 20-point corner radius) → assign a `UIFocusHaloEffect(roundedRect:cornerRadius:curve:)` to the view's `focusEffect`."
+      - page: keyboard-focus-navigation
+        quote: "Know the default focus look before you change it: most views show a `UIFocusHaloEffect`, while table and collection view items use a highlighted effect."
+      - page: keyboard-focus-navigation
+        quote: "If a view needs a focus style of its own → set its `focusEffect` to `nil`, implement `didUpdateFocus` and restyle the view when `context.nextFocusedItem == self`."
+  - id: ux-keyboards:S8
+    verdict: covered
+    evidence:
+      - page: keyboard-focus-navigation
+        quote: "At a breakpoint, run `po UIFocusDebugger.checkFocusability(for:)` in LLDB: it says whether the item can take focus at all, and why or why not."
+      - page: keyboard-focus-navigation
+        quote: "Run `po UIFocusDebugger.checkFocusGroupTree(for:)` to list the item's focus groups, which shows why another part of the screen takes focus first."
+      - page: keyboard-focus-navigation
+        quote: "Add the focus debugger launch argument to the scheme, then hold Option for an overlay of the tab order, or Option and Control for all focus groups."
+
+  # ---- ux-pointer ----
+  - id: ux-pointer:T1
+    verdict: covered
+    evidence:
+      - page: pointer-support
+        quote: "It extends touch input instead of copying the precise macOS arrow, because iPadOS controls were built for fingers"
+  - id: ux-pointer:T2
+    verdict: covered
+    evidence:
+      - page: pointer-support
+        quote: "Audit the app by using it with a pointer. Most controls already behave, but not all, and some need padding fixes."
+      - page: pointer-support
+        quote: "Pick the effect that fits the element: lift suits controls that already have a background, hover suits larger elements where morphing into their shape would feel jarring."
+  - id: ux-pointer:T3
+    verdict: covered
+    evidence:
+      - page: pointer-support
+        quote: "Reach for custom pointer shapes or hover responses where they make an element's purpose clearer, such as an arrow accessory that says the selection will rotate."
+      - page: uipointerinteraction
+        quote: "If the pointer's shape should say what the element does (an I-beam, a crosshair) → return a `UIPointerStyle` with a `UIPointerShape`."
+  - id: ux-pointer:S1
+    verdict: covered
+    evidence:
+      - page: band-selection
+        quote: "If the view is a collection view that does not use a list configuration → implement the bulk selection delegate method; band selection then works with no more code."
+      - page: band-selection
+        quote: "If the view is a custom grid → add a `UIBandSelectionInteraction` yourself."
+      - page: band-selection
+        quote: "If the screen is SwiftUI → the book does not know of a way; as far as the author knows it is not available."
+  - id: ux-pointer:S2
+    verdict: covered
+    evidence:
+      - page: uipointerinteraction
+        quote: "If an element should appear while the pointer is near → animate in `willEnter` and out in `willExit`."
+      - page: uipointerinteraction
+        quote: "For revealing elements on hover, SwiftUI has no specific API; track hover with `.onHover`."
+  - id: ux-pointer:S3
+    verdict: covered
+    evidence:
+      - page: pointer-support
+        quote: "Don't add pointer effects to every table row or button. Rows and large buttons already have generous tap targets, which is why they show no effect by default."
+  - id: ux-pointer:S4
+    verdict: covered
+    evidence:
+      - page: pointer-support
+        quote: "In Simulator, click the circle icon at the top right of the window: your Mac's trackpad or mouse becomes the iPad pointer. Press Escape to go back to touch."
+
+  # ---- ux-handoff ----
+  - id: ux-handoff:T1
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Handoff lets a person start something on one Apple device and pick it up on another"
+  - id: ux-handoff:T2
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "User activities also drive Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting, so one well-built activity serves several features"
+      - page: handoff
+        quote: "Represent each main flow with an `NSUserActivity`, and list its type in Info.plist under `NSUserActivityTypes` as a reverse-DNS string"
+  - id: ux-handoff:T3
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Support Handoff. There is little to design, the system handles the interaction, and the book says every app gains from it."
+      - page: handoff
+        quote: "Plan routing and navigation early; push notifications and state restoration need it as well as Handoff."
+  - id: ux-handoff:S1
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Plan routing and navigation early; push notifications and state restoration need it as well as Handoff."
+      - page: route-user-activities
+        quote: "Handoff is mostly navigation, sending people from one place in the app to another, and state restoration and push notifications need the same routing."
+  - id: ux-handoff:S2
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Support only the activities that fit each platform; a mature Mac app may support more than its iPhone or iPad version. On watchOS an app can only send activities, never receive them."
+  - id: ux-handoff:S3
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Consider a version number in the payload, so an activity that reaches an older or newer build of the app can be handled without crashes or odd behavior."
+      - page: nsuseractivity
+        quote: "A version number in the payload protects against crashes and odd behavior when an activity reaches a build with different functionality."
+  - id: ux-handoff:S4
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "Send identifiers, or the minimum needed to resume, never whole data models."
+      - page: handoff
+        quote: "Messages hands off the thread, not the message being written."
+  - id: ux-handoff:S5
+    verdict: covered
+    evidence:
+      - page: handoff
+        quote: "If the activity carries a file URL → call `startAccessingSecurityScopedResource()` and go ahead only when it returns `true`. Balance it with `stopAccessingSecurityScopedResource()` when you are done."
+      - page: handoff
+        quote: "If a file URL from an activity can't be opened → look for the missing `startAccessingSecurityScopedResource()` call; Xcode's log or the file manager's `Error` shows it."
+
+  # ---- ux-text ----
+  - id: ux-text:T1
+    verdict: covered
+    evidence:
+      - page: text-principles
+        quote: "Let text respond to accessibility needs before design preferences. Above all, use [Dynamic Type](dynamic-type.md)."
+  - id: ux-text:T2
+    verdict: covered
+    evidence:
+      - page: text-principles
+        quote: "Text should typically wrap rather than clip its contents"
+      - page: text-principles
+        quote: "Text that works responds to accessibility preferences, shows hierarchy through its size and weight, and adapts to the space it has"
+  - id: ux-text:T3
+    verdict: covered
+    evidence:
+      - page: text-principles
+        quote: "Use the platform's text features so people can handle text the way they want, not the way you expect"
+  - id: ux-text:S1
+    verdict: covered
+    evidence:
+      - page: dynamic-type
+        quote: "if you take one thing away, use Dynamic Type"
+      - page: dynamic-type
+        quote: "SwiftUI: when you set a font, pass a text style, not a size: `system(_:design:weight:)` takes the style plus an optional design and weight."
+      - page: dynamic-type
+        quote: "UIKit: opt in every `UILabel`, `UITextView` and `UITextField`. Assign `UIFont.preferredFont(forTextStyle:)` and set `adjustsFontForContentSizeCategory` to true."
+  - id: ux-text:S2
+    verdict: covered
+    evidence:
+      - page: dynamic-type-layout
+        quote: "Start every new screen as a scrolling view; nearly every view should be one."
+      - page: dynamic-type-layout
+        quote: "Text that fits a typical iPhone with room to spare is cut off on the smallest iPhone at the largest accessibility size."
+  - id: ux-text:S3
+    verdict: covered
+    evidence:
+      - page: text-truncation-and-wrapping
+        quote: "Give text a flexible height, and optionally a flexible width; not a flexible width with a fixed height."
+      - page: text-truncation-and-wrapping
+        quote: "Avoid cutting off text that is part of a larger body of information, and above all text that confirms an action"
+      - page: text-truncation-and-wrapping
+        quote: "If the height must stay fixed → set a minimum scale factor, so the text shrinks to fit down to a floor."
+  - id: ux-text:S4
+    verdict: covered
+    evidence:
+      - page: dynamic-type-custom-fonts
+        quote: "Question every custom font. The system fonts bring many accessibility sizes, many weights and a match with SF Symbols, and they are built for every accessibility feature iOS has."
+      - page: dynamic-type-custom-fonts
+        quote: "If you do consider a custom font → the author suggests saving it for limited uses, perhaps only headers or titles, so it adds personality with less risk."
+      - page: dynamic-type-custom-fonts
+        quote: "UIKit: pass the custom font through `UIFontMetrics(forTextStyle:)` and its `scaledFont(for:)`, then set `adjustsFontForContentSizeCategory` to true."
+  - id: ux-text:S5
+    verdict: covered
+    evidence:
+      - page: edit-menu-custom-actions
+        quote: "Append to `suggestedActions` rather than building a menu from scratch: that is how your actions appear alongside the system ones."
+      - page: edit-menu-custom-actions
+        quote: "If the action needs selected text → add it only when the range is not empty, and leave it out otherwise."
+      - page: edit-menu-custom-actions
+        quote: "If people may repeat the action, such as indenting → give the `UIAction` the `.keepsMenuPresented` attribute."
+  - id: ux-text:S6
+    verdict: covered
+    evidence:
+      - page: text-content-types
+        quote: "Set a content type on every text input that has one. For almost anything iOS knows about the user, such as a card number or an address, a type probably exists."
+      - page: text-content-types
+        quote: "In UIKit, set the `textContentType` property; in SwiftUI, apply the `.textContentType(_:)` modifier of the same name."
+      - page: text-content-types
+        quote: "For a two-factor code field → `oneTimeCode`, so that iOS can fill in the code that just arrived."
+  - id: ux-text:S7
+    verdict: covered
+    evidence:
+      - page: viewthatfits
+        quote: 'If a string has a shorter version ("Try it out for free today!" and "Try today!") → offer both inside `ViewThatFits`.'
+      - page: viewthatfits
+        quote: "Order the views from largest to smallest. It goes down the list and picks the first that fits."
+      - page: viewthatfits
+        quote: "If the fit should be tested on the vertical axis → specify the axis; horizontal is the default."
+  - id: ux-text:S8
+    verdict: covered
+    evidence:
+      - page: text-principles
+        quote: "For typographic variety, use the system font's widths: compressed, condensed, expanded and standard, the default."
+      - page: text-principles
+        quote: "Combine widths with weights for variety. In SwiftUI, widths animate too, so text can move from compressed to expanded."
+  - id: ux-text:S9
+    verdict: covered
+    evidence:
+      - page: safe-area
+        quote: "Respect the safe area layout guides and margins wherever you show text, so that no hardware feature covers it."
+      - page: safe-area
+        quote: "In SwiftUI, keep the default: the layout system honors the safe area for you, and you would have to opt out by hand."
+      - page: safe-area
+        quote: "In UIKit, constrain views to the safe area layout guide, in container views too."
+  - id: ux-text:S10
+    verdict: covered
+    evidence:
+      - page: dynamic-type-testing
+        quote: "If you want to see many sizes of one view side by side → use Xcode Previews, for SwiftUI and UIKit views."
+      - page: dynamic-type-testing
+        quote: "Preview the view at the smallest and the largest size only"
+      - page: dynamic-type-checklist
+        quote: "SwiftUI views, and UIKit views wrapped for Xcode Previews, have previews at the smallest and the largest size category, or one per `ContentSizeCategory`."
+notes: "All 44 units are covered; no gaps found, so no gap is reported. Judgment calls: (1) ux-keyboards:T2 is a prediction that keyboard and mouse input will grow on iPadOS. The wiki states only that the keyboard is a first-class input on iPadOS (hardware-keyboard-support top paragraph), so I marked it covered on that line; no-rule would also be defensible, and either way nothing needs adding. (2) The takeaways sit on each chapter's last page (p.877, 897, 913, 924, 945), which almost no wiki line cites. Their evidence quotes come from lines that cite the chapter's advice pages, so expect citation-touch warnings for the T units. (3) ux-keyboards:S8 raw text ends with the book's own leftover note 'NEXT: make images, do the rest.' (p.895); it is not a rule and is not on any page (correctly). (4) ux-keyboards:S2 prints a shortcut-to-function table (cmd-X Cut, cmd-B Toggle Bold, and so on); uikeycommand lists the nine function names but not the key combinations. I judged that a detail an agent does not need, so no gap. (5) Small details not reported: ux-keyboards:S6 names UICommand as the parameter type of validate(_:) and the wiki prints only validate(_:); ux-pointer:S2 and ux-text:S7 also print incidental sample names (dynamicView, scaledToFit) that no page needs. (6) The raw sample ids in the 'names no page mentions' hints (ReloadingDataFig3ViewController, KeyboardFig3ViewController, futuroFont, myLabel and similar) are sample variables, not taught APIs. (7) Page size: empty-states is at 146 lines, so any later addition there needs a split; no addition is proposed. Outside the units: empty-states.md and ux-search p.718 are already flagged on the page as contradicting each other (no system support for empty views in search vs ContentUnavailableView.search); no new contradiction seen. No page contradicts any unit."

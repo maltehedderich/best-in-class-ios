@@ -1,0 +1,319 @@
+batch: ux-05
+units:
+  # ---------------------------------------------------------------- ux-sf-symbols
+  - id: ux-sf-symbols:T1
+    verdict: missing
+    gaps:
+      - what: "Prefer SF Symbols for icons in an iOS app instead of custom icon assets; the book's closing advice is that they are the best way to do iconography. No page states this preference (sf-symbols only describes the set and how to size it)."
+        importance: detail
+        cite: "[@ux-sf-symbols p.968]"
+        action: add
+        page: sf-symbols
+        resolution:
+          kind: fixed
+          page: sf-symbols
+          quote: 'For icons in an iOS app, reach for SF Symbols before custom icon assets'
+          note: 'Added a first Rules bullet that attributes the preference to the book''s closing takeaway. The page''s sources now include ux-sf-symbols p.968; manifest and frontmatter changed together.'
+  - id: ux-sf-symbols:T2
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "Set a symbol's stroke weight with a font weight, from a thin one such as ultralight to a thick one such as bold or semibold"
+      - page: sf-symbols-rendering-modes
+        quote: "If you want depth from a single color → hierarchical: the system varies the opacity of that color by how important each layer is."
+      - page: sf-symbols-variable-value
+        quote: "Use a variable fill to show a level, such as volume, battery health or Wi-Fi strength, or to show a sequence, steps or progress."
+  - id: ux-sf-symbols:T3
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "you usually size one with a font, and it adapts to settings such as Dynamic Type and Bold Text without extra work"
+  - id: ux-sf-symbols:S1
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "Start in Apple's SF Symbols app to browse the catalog, preview the rendering modes and see how a symbol will look at runtime. Select a symbol and press ⌘⇧V to copy its name."
+      - page: sf-symbols
+        quote: "Open the symbol in the SF Symbols app and read its inspector: rendering previews, localization previews for left-to-right and right-to-left, and the OS versions each mode is available in."
+  - id: ux-sf-symbols:S2
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "Size a symbol with a font (a text style such as `.headline`, or a point size), not with a frame, so it matches the text beside it and follows Dynamic Type."
+      - page: sf-symbols
+        quote: "To match a text style to a point size, the book points to the typography table in Apple's Human Interface Guidelines."
+  - id: ux-sf-symbols:S3
+    verdict: covered
+    evidence:
+      - page: sf-symbols-variable-value
+        quote: "For a loading indicator → keep the progress from 0 to 1 in a variable, the way Foundation's `Progress` API does, and pass it as `variableValue`."
+      - page: sf-symbols-variable-value
+        quote: "Drive the value from the app's real loading logic; the book's timer only fakes an export."
+  - id: ux-sf-symbols:S4
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "it is reserved: use it only for what Apple's note names, such as the iCloud service, or expect app review to reject the app."
+  - id: ux-sf-symbols:S5
+    verdict: covered
+    evidence:
+      - page: sf-symbols
+        quote: "In SwiftUI, put `.symbolVariant(_:)` on a container to give every symbol inside it the same variant; it is an environment value."
+      - page: sf-symbols
+        quote: "In SwiftUI, use `Label` for a title with a symbol next to it, and interpolate an `Image` into `Text` for a symbol inside a sentence."
+      - page: sf-symbols
+        quote: "SwiftUI can also give a symbol a material as its style, `.foregroundStyle(.thickMaterial)`."
+  - id: ux-sf-symbols:S6
+    verdict: covered
+    evidence:
+      - page: symboleffect
+        quote: "Effects can repeat or play once, and can choose which of the symbol's layers take part"
+      - page: symboleffect
+        quote: "The list is the book's \"as of now\", the effects available when it was written."
+  - id: ux-sf-symbols:S7
+    verdict: covered
+    evidence:
+      - page: symboleffect
+        quote: "If an image switches between two related symbols, such as `pencil` and `pencil.slash` for a disabled state → `.contentTransition(.symbolEffect)`."
+      - page: symboleffect
+        quote: "If the two symbols aren't related → you still get the classic down-to-up replace, not the magic one."
+      - page: symboleffect
+        quote: "To preview magic replace, turn on \"Prefer Magic Replace\" while previewing animations in the SF Symbols app on macOS."
+  # ---------------------------------------------------------------- ux-data-io
+  - id: ux-data-io:T1
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "Offer import and export. It is convenient, and the book calls it the right thing to do, because people should own their data."
+  - id: ux-data-io:T2
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "Pick the export route that makes the most sense in the context of your app."
+  - id: ux-data-io:T3
+    verdict: covered
+    evidence:
+      - page: share-content
+        quote: "To leave the app, a model must turn itself into binary data and back, and say what kind of data it is."
+      - page: transferable
+        quote: "Uses the type's `Codable` conformance; JSON by default, custom encoding and decoding possible"
+      - page: transferable
+        quote: "The author makes his model layer `Codable` from the start, as a rule of thumb: eventually he needs to save it, handle it as JSON or share it."
+  - id: ux-data-io:S1
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "Put import and export in obvious places. A settings view is probably where most people look first; while people edit or create data, it may make sense to offer it in that view."
+      - page: data-import-and-export
+        quote: "If export applies to selected items → it may make sense to make the action contextual and reveal it once something is selected."
+      - page: data-import-and-export
+        quote: "If an export takes long to gather (years of data in a social app) → consider building it on the server, and tell people it will finish later and how it will reach them."
+  - id: ux-data-io:S2
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "If a client-side import or export is slow and not asynchronous → show progress or status updates; the book calls keeping people informed during long tasks critical."
+  - id: ux-data-io:S3
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "If you offer several formats → make it obvious that there are several, and make picking one just as clear, for instance by naming the formats up front."
+  - id: ux-data-io:S4
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "In the author's estimate, nine exports in ten go through the system share sheet, and he thinks they should; you can still carry your app's colors and fonts into the screens around it."
+  - id: ux-data-io:S5
+    verdict: covered
+    evidence:
+      - page: share-sheet
+        quote: "Export and share through the system share sheet. The author has never found a good reason to recreate or redesign it; a custom sheet adds friction."
+      - page: share-sheet
+        quote: "The one exception the book allows: a specialized export to something like a social network, through deep links."
+      - page: share-sheet
+        quote: "A custom sheet pushed for custom capabilities probably means the task is misunderstood at a technical level; the system sheet has API routes for almost any sharing need."
+  - id: ux-data-io:S6
+    verdict: covered
+    evidence:
+      - page: share-sheet
+        quote: "For copy and paste, use `UIPasteBoard`, `UIPasteButton` or items in the system's editing menu."
+      - page: share-sheet
+        quote: "Open it from the standard share glyph, the box with an up arrow: SF Symbols name `square.and.arrow.up`, or one of its variants."
+      - page: share-sheet
+        quote: "The book calls it ubiquitous, understood and trusted, and one of the best ways to export data"
+  # ---------------------------------------------------------------- ux-controllers
+  - id: ux-controllers:T1
+    verdict: no-rule
+    reason: "A framing statement that the view controller is the core UIKit building block. It tells an agent nothing to do or avoid; the rules that follow from it (which controller decides, the overrides) are the content of T3 and of the tips."
+  - id: ux-controllers:T2
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "If the app is immersive and full screen (photo, movie, game) → it is likely fine to hide the home indicator or status bar. Otherwise it rarely makes sense; earn the right to override."
+      - page: status-bar
+        quote: "Outside such cases, it rarely makes sense to hide or disable system chrome; it is there across the system because people use it often."
+  - id: ux-controllers:T3
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "If the controller whose preference should count sits inside a navigation or tab bar controller → the container must forward the question with a `childFor…` override."
+      - page: system-chrome-preferences
+        quote: "The pattern in Apple's docs has three parts: the property, the function that says it changed, and an optional child override."
+  - id: ux-controllers:S1
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "If the app is immersive and full screen (photo, movie, game) → it is likely fine to hide the home indicator or status bar. Otherwise it rarely makes sense; earn the right to override."
+      - page: status-bar
+        quote: "If the app is a game with touch controls → you likely want the system gestures at the screen edges deferred, so that a swipe meant for the game does not go home."
+      - page: system-chrome-preferences
+        quote: "The home indicator follows the same flow: call the update in `viewDidLoad()` and return the preference"
+  - id: ux-controllers:S2
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "To animate a status bar change, call the update inside an animation block. For hiding and showing, override the update animation"
+      - page: system-chrome-preferences
+        quote: "Hide and show with `.fade`, `.slide` or `.none`"
+  - id: ux-controllers:S3
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "If you use SwiftUI → `.persistentSystemOverlays` on the view."
+      - page: system-chrome-preferences
+        quote: "Controls the home indicator, the SharePlay indicator, the multitasking indicator and Picture in Picture on iPad"
+  - id: ux-controllers:S4
+    verdict: covered
+    evidence:
+      - page: system-chrome-preferences
+        quote: "These are preferences: UIKit does not promise to honor them. The author has not seen one ignored, and the status bar may still show when the system insists."
+  # ---------------------------------------------------------------- ux-website
+  - id: ux-website:T1
+    verdict: covered
+    evidence:
+      - page: app-website
+        quote: "People usually reach an app through the App Store, and very often through the app's website first."
+      - page: app-website
+        quote: "The book calls the site the app's front door: people may pass through it once, but it always leaves a first impression"
+  - id: ux-website:T2
+    verdict: covered
+    evidence:
+      - page: app-website
+        quote: "Explain the problem the app solves, and make its value easy to understand."
+  - id: ux-website:T3
+    verdict: covered
+    evidence:
+      - page: app-website
+        quote: "Add a Smart Banner, so the site shows a banner at the top that links straight to the App Store listing."
+      - page: universal-links
+        quote: "If the app has a web counterpart, such as a SaaS product or a feature-rich web app → host a site association file, so links and QR codes to the site open the app."
+  - id: ux-website:S1
+    verdict: covered
+    evidence:
+      - page: app-website
+        quote: "If you need marketing material in a hurry → use Apple's free marketing tools (tools.applemediaservices.com) for QR codes, app icon assets and more."
+  - id: ux-website:S2
+    verdict: covered
+    evidence:
+      - page: app-website
+        quote: "Add a Smart Banner, so the site shows a banner at the top that links straight to the App Store listing. It is one meta tag with the app's identifier."
+  # ---------------------------------------------------------------- ux-epilogue
+  - id: ux-epilogue:T1
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Good user experience sits in a balance: a usable, predictable app on one side, platform technologies with a touch of your own design opinions on the other"
+      - page: breaking-conventions
+        quote: "The work is never finished: the book calls finding this balance a constant pursuit"
+  - id: ux-epilogue:T2
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Look for \"paper cut\" issues: small things that are off here and there and spoil how the app feels."
+      - page: breaking-conventions
+        quote: "User experience is subjective and opinionated, and the book measures it by how an app feels more than how it looks"
+  - id: ux-epilogue:T3
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Know when a plain platform control will feel better than a customized one, and when a bit of flair is exactly what a part of the app needs."
+  - id: ux-epilogue:T4
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Develop your own design style, but keep the person using the app at the center of every decision."
+  - id: ux-epilogue:T5
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Put yourself in the user's place, or talk to users: who are they, what are they after, what are they trying to do"
+  - id: ux-epilogue:S1
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Know when a plain platform control will feel better than a customized one, and when a bit of flair is exactly what a part of the app needs."
+      - page: breaking-conventions
+        quote: "Develop your own design style, but keep the person using the app at the center of every decision."
+      - page: breaking-conventions
+        quote: "Put yourself in the user's place, or talk to users: who are they, what are they after, what are they trying to do"
+  # ---------------------------------------------------------------- supplement: Tips subsections the first unit extraction missed
+  - id: ux-sf-symbols:S8
+    verdict: covered
+    evidence:
+      - page: symboleffect
+        quote: "Animates only the parts that changed, when the two symbols share a structure"
+      - page: symboleffect
+        quote: "Swaps one symbol for another, up and down by default"
+      - page: symboleffect
+        quote: "Brings the symbol in, whole or layer by layer"
+  - id: ux-sf-symbols:S9
+    verdict: covered
+    evidence:
+      - page: symboleffect
+        quote: "A short, snappy scale in and out"
+      - page: symboleffect
+        quote: "Turns the symbol around an anchor you choose"
+      - page: symboleffect
+        quote: "A slow scale in and out, like breathing"
+  - id: ux-sf-symbols:S10
+    verdict: covered
+    evidence:
+      - page: symboleffect
+        quote: "Animates multicolor symbols over time; options `.iterative`, `.cumulative`, `.reversing`, `.dimInactiveLayers`, `.hideInactiveLayers`"
+      - page: symboleffect
+        quote: "If an effect is a one-off → the book calls its API an on/off situation; the sample passes an `isActive:` argument to `symbolEffect(_:isActive:)`."
+      - page: symboleffect
+        quote: "For other effects, a value and options suffice: the sample passes `.repeat(.continuous)` and a `value` to `symbolEffect(_:options:value:)`."
+  - id: ux-data-io:S7
+    verdict: covered
+    evidence:
+      - page: share-sheet
+        quote: "For copy and paste, use `UIPasteBoard`, `UIPasteButton` or items in the system's editing menu."
+      - page: share-sheet
+        quote: "The book calls the editing menu a wonderful way to avoid the constant alert iOS shows when an app queries the pasteboard at launch or similar lifecycle points."
+  - id: ux-data-io:S8
+    verdict: covered
+    evidence:
+      - page: share-sheet
+        quote: "Open it from the standard share glyph, the box with an up arrow: SF Symbols name `square.and.arrow.up`, or one of its variants."
+      - page: share-sheet
+        quote: "`UIActivityViewController(activityItems:applicationActivities:)`, then `present` | `ShareLink`, with `item`, `subject` and `message`"
+      - page: share-sheet
+        quote: "If you want the controller's full power in SwiftUI (excluded activities, a completion handler) → you can wrap `UIActivityViewController` in a representable, as the book's sample does."
+  - id: ux-data-io:S9
+    verdict: covered
+    evidence:
+      - page: data-import-and-export
+        quote: "`PDFKit`, `TabularData` | Files in .pdf and .csv format"
+      - page: data-import-and-export
+        quote: "Moving items into and out of the app, which people expect"
+      - page: data-import-and-export
+        quote: "Sync across devices and protection against data loss"
+notes: |
+  ux-data-io:S6 ("APIs for Data I/O"): the unit text is only the one-sentence intro. The subsections that follow it in the raw chapter (Copy and Paste, The Share Sheet with the share glyph and the UIViewControllerRepresentable wrapper, ShareLink, Out of the Box Methods) are not units of their own, so I read them in raw/chapters/ux-data-io.md pp.983-986 and checked them against share-sheet, data-import-and-export (How it works routes table) and share-content. All of them are carried. I gave the unit covered rather than no-rule for that reason.
+  ux-sf-symbols:T1 is the only gap in the batch. It is a recommendation (prefer SF Symbols for iconography) that no sf-symbols line states; I rated it detail because an agent building an iOS UI would mostly reach for symbols anyway.
+  ux-sf-symbols:S6 has no rule of its own (it introduces the list of animations on p.964-965); the list itself is on symboleffect and the unit's content (repeat, one-shot, choose layers) is carried there, including the "Not in the book" bullet for choosing layers.
+  ux-controllers:S1 and status-bar/system-chrome-preferences: the game-with-touch-controls advice (defer system gestures at the screen edges) is carried as a rule but names no API; the book names none either, and both pages say so.
+  The API-like names the tool listed as unmentioned (SFSymbolsFig1View, ControllerConsiderationsFig2ViewController, viewDidLayoutSubviews, LinkedIn) are sample file names, a sample class, an incidental override that the sample uses to resize its image view, and an app name. None is taught, so none is a gap.
+  ux-data-io:S5 keeps one warning: the "custom capabilities" argument sits in a bullet list on share-sheet (How it works) whose citation is on the introducing sentence, so the tool sees the bullet as uncited. The four arguments against a custom share sheet are all on the page; share-sheet:21 and :22 carry the rule and its exception with their own citations.
+  Supplement (ux-sf-symbols:S8 to S10, ux-data-io:S7 to S9, added after the unit extraction was fixed): all six are covered and none has a gap. ux-sf-symbols:S8 to S10 are the effect lists and the two API forms of symboleffect, carried row by row in its Symbols table and in When to use. Only three quotes are allowed per unit, so S8 and S9 quote three of their five and six rows; every effect they list has its own row. ux-data-io:S7 is carried by share-sheet and share-content step 7. ux-data-io:S8 is carried by share-sheet (glyph rule, ShareLink and UIActivityViewController row, representable rule) plus its Implementation code; the variants of the glyph that the screenshot lists (fill, circle, shareplay and so on) are not named on the page, which says only "or one of its variants", and I judged that not a gap because no rule depends on them. The prose name UIActivityItemViewController (a slip for UIActivityViewController) is already flagged under Pitfalls on share-sheet. ux-data-io:S9 is the routes table on data-import-and-export (AirPrint, PDFKit and TabularData, AirDrop, drag and drop, iCloud), where AirPrint and AirDrop rows are one-line pointers to their own pages; the "no code for PDF or CSV" gap is a Not in the book bullet. The tool's list of unmentioned API-like names for ux-data-io:S8 (DataIOFig1View, ShareHandler, returnedItems, self.activityItems, self.applicationActivities, self.onShare) holds sample file, typealias and property names, so none is a gap. Rubric ambiguity: a quote must be at least 6 words, so one-word table cells such as "Printing" or "Pulses the opacity" cannot be quoted alone; I quoted cells with at least six words and left those rows out.

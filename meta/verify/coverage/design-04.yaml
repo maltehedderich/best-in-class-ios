@@ -1,0 +1,290 @@
+batch: design-04
+units:
+  - id: design-playfulness:T1
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Keep it rare. Seen too often, playfulness saturates and stops adding to the experience; a little now and then is the sweet spot."
+      - page: playfulness
+        quote: "Add playfulness where it feels right for the context, and don't force it where it makes no sense."
+  - id: design-playfulness:T2
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Consider small physical responses, such as a button that scales down while pressed and back on release."
+      - page: playfulness
+        quote: "Let elements settle like objects: a Picture-in-Picture window swiped across the screen sticks to a corner."
+  - id: design-playfulness:T3
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "check the author's three boxes: it is not a critical feature, so nothing is lost if nobody discovers it; it does not get in the way and is not annoying"
+      - page: playfulness
+        quote: "If the playful interaction reveals something people may want → also offer the conventional route. For a clipped image, let people swipe left or right"
+  - id: design-playfulness:T4
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Keep novelty ignorable and scarce. People open the app to get something done, and too many novel touches turn annoying, then into a roadblock."
+  - id: design-playfulness:T5
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Don't come off as patronizing when an error occurred; it only upsets people who are already upset."
+      - page: playfulness
+        quote: "Try lighter tones and low-impact moments for playful copy instead"
+      - page: playfulness
+        quote: "Test playful copy with people before you commit to it."
+  - id: design-playfulness:S1
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Add playfulness where it feels right for the context, and don't force it where it makes no sense."
+      - page: playfulness
+        quote: "Searching for the right places to be playful seldom pays off; the good ones tend to come from a feeling for the context."
+  - id: design-playfulness:S2
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Play off physical expectations: something pushed with force should slide, something dropped should gain speed and fall."
+      - page: playfulness
+        quote: "Consider small physical responses, such as a button that scales down while pressed and back on release."
+      - page: playfulness
+        quote: "If a developer builds such physics-style interactions → you can refer them to UIKit Dynamics"
+  - id: design-playfulness:S3
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "check the author's three boxes: it is not a critical feature, so nothing is lost if nobody discovers it; it does not get in the way and is not annoying"
+      - page: playfulness
+        quote: "showing more of it only when they tilt the device would be a mistake."
+      - page: playfulness
+        quote: "Surprise people: give them a little punch of fun when they are not looking for it, best of all one they stumble upon."
+  - id: design-playfulness:S4
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Keep novelty ignorable and scarce. People open the app to get something done, and too many novel touches turn annoying, then into a roadblock."
+      - page: playfulness
+        quote: "Consider Easter eggs and small rewards, such as an extra app icon to unlock. People like to share them, and done right they can build community."
+      - page: playfulness
+        quote: "Build novelty on the UI you already have and on the moment: a Christmas greeting as the first row of an existing notifications feed, balloons on the profile on the user's birthday."
+  - id: design-playfulness:S5
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Don't come off as patronizing when an error occurred; it only upsets people who are already upset."
+      - page: playfulness
+        quote: "Try lighter tones and low-impact moments for playful copy instead"
+      - page: playfulness
+        quote: "Test playful copy with people before you commit to it."
+  - id: design-playfulness:S6
+    verdict: covered
+    evidence:
+      - page: playfulness
+        quote: "Use as much as needed, but as little as possible."
+      - page: playfulness
+        quote: "Keep it rare. Seen too often, playfulness saturates and stops adding to the experience; a little now and then is the sweet spot."
+      - page: playfulness
+        quote: "Most apps exist for a focused purpose, and people want the app to do its job far more than they want it to play."
+  - id: design-gestures:T1
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "The book's view is that designing them well is mostly a matter of avoiding the wrong choices"
+      - page: gesture-design
+        quote: "Avoid obscure gestures and gestures that make people relearn the familiar ones"
+  - id: design-gestures:T2
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "Never make a core interaction available only through a gesture."
+      - page: gesture-design
+        quote: "if a swipe on that cell were the only way to add an item, it would be undiscoverable, untraditional and inaccessible at once."
+  - id: design-gestures:T3
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "Leave the system gestures alone, such as Control Center and the swipe up to go home"
+      - page: gesture-design
+        quote: "Avoid gestures near the screen edges as much as you can, unless the app is a game."
+  - id: design-gestures:T4
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "If a new interaction does not match one of the established gestures in the table below → the book calls it a clear sign to probably go another route."
+  - id: design-gestures:T5
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "A gesture can supplement a flow that already works through a visible control; it should never be the flow's only path."
+      - page: gesture-design
+        quote: "If an action is easy to reach through an obvious control → add a gesture for it anyway, even one few people will find. It is often much faster."
+  - id: design-gestures:S1
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "Avoid obscure gestures and gestures that make people relearn the familiar ones: the book says that direction rarely works on iOS."
+      - page: gesture-design
+        quote: "The iPhone has no buttons on its front, so gestures carry every interaction on iOS"
+  - id: design-gestures:S2
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "Never make a core interaction available only through a gesture."
+      - page: gesture-design
+        quote: "Avoid gestures near the screen edges as much as you can, unless the app is a game. An override there almost certainly takes a system capability away."
+      - page: gesture-design
+        quote: "If a new interaction does not match one of the established gestures in the table below → the book calls it a clear sign to probably go another route."
+  - id: design-gestures:S3
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "Use shake only for Undo and Redo; the book calls it exclusively reserved for them"
+      - page: gesture-design
+        quote: "Mail: swipe three fingers up or down to select many messages (see Pitfalls)"
+      - page: gesture-design
+        quote: "Drag and drop (iOS 11): an image dragged out of Photos into a note"
+  - id: design-gestures:S4
+    verdict: covered
+    evidence:
+      - page: gesture-design
+        quote: "A gesture can supplement a flow that already works through a visible control; it should never be the flow's only path."
+      - page: gesture-design
+        quote: "If an action is easy to reach through an obvious control → add a gesture for it anyway, even one few people will find. It is often much faster."
+      - page: gesture-design
+        quote: "Coaching people toward a complementary gesture with a tool tip is welcome, but not required."
+  - id: design-devices:T1
+    verdict: covered
+    evidence:
+      - page: polish-for-ipad
+        quote: "each device has its own constraints and pays to be designed for on its own"
+  - id: design-devices:T2
+    verdict: covered
+    evidence:
+      - page: safe-area
+        quote: "Design inside the safe area; within it you can lay content out as you like without clipping."
+      - page: status-bar
+        quote: "Don't hide the status bar to put your own version in its place."
+      - page: status-bar
+        quote: "put a blur view or an opaque color under the status bar so it stays legible"
+  - id: design-devices:T3
+    verdict: covered
+    evidence:
+      - page: ipad-readiness-checklist
+        quote: "The iPad screens have a design of their own, made on purpose, not the iPhone design released as is."
+      - page: ipad-design
+        quote: "Reduce modality: consider letting people edit a name or a quantity inline instead of presenting another view."
+      - page: ipad-design
+        quote: "Consider using the extra space to keep information on screen instead of in a popover"
+  - id: design-devices:T4
+    verdict: covered
+    evidence:
+      - page: ipad-design
+        quote: 'Specify layouts as "lots of space" and "limited space", not "iPhone" and "iPad".'
+      - page: ipad-design
+        quote: "Design for multitasking: the app may run in Slide Over, side by side with another app in a resizable split, or as several windows of its own."
+  - id: design-devices:T5
+    verdict: covered
+    evidence:
+      - page: sidebars
+        quote: "Use sidebars on iPad to flatten the hierarchy: put the highest-impact flows within reach without extra work."
+      - page: sidebars
+        quote: "make getting around on iPad easier; the book counts saving taps among the highest-impact tweaks in design."
+  - id: design-devices:S1
+    verdict: covered
+    evidence:
+      - page: ipad-design
+        quote: "Don't just enlarge the iPhone design for iPad; use the extra space the iPad gives you."
+      - page: safe-area
+        quote: "The chapter's wider aim: don't interfere with the parts of the device and the system that iOS users already know"
+  - id: design-devices:S2
+    verdict: covered
+    evidence:
+      - page: safe-area
+        quote: "Design inside the safe area; within it you can lay content out as you like without clipping."
+      - page: safe-area
+        quote: "Expect the safe area margins to differ between iPhones. A design that follows them mostly stops caring whether a device has a home indicator or a home button."
+      - page: safe-area
+        quote: "Place content outside the safe area only for immersion, which almost always means media or games."
+  - id: design-devices:S3
+    verdict: covered
+    evidence:
+      - page: status-bar
+        quote: "Don't hide the status bar to put your own version in its place. The result feels fractured, like an app where something is slightly off."
+      - page: status-bar
+        quote: "What an app can change: hide the status bar with an animation, and switch its content between a light and a dark style."
+      - page: status-bar
+        quote: "put a blur view or an opaque color under the status bar so it stays legible"
+  - id: design-devices:S4
+    verdict: covered
+    evidence:
+      - page: ipad-design
+        quote: "The author encourages holding off the iPadOS release until you have designed for iPad on purpose."
+      - page: ipad-design
+        quote: "Design for what people do on iPad: on iPhone they want to see or do something quickly, on iPad they want to see and do more, and they likely have more time."
+      - page: ipad-design
+        quote: "Flatten navigation, for example with a sidebar: saving taps is among the highest-impact changes a design can make"
+  - id: design-home:T1
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "an app should feel at home on iOS. Such an app uses the platform's design paradigms, is easy to navigate and uses system features, and people trust it"
+      - page: design
+        quote: "Aim for an app that feels at home on iOS: it uses the platform's design paradigms, is easy to get around, uses system features, and people look forward to using it."
+  - id: design-home:T2
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "Use the three themes as the compass for design decisions."
+      - page: ios-design-themes
+        quote: "Put clarity first. Without it, following deference and depth will not save the design."
+  - id: design-home:T3
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "make the content the hero. Gestures, bezels and shadows have their place, but on iOS they must not be the hero."
+      - page: ios-design-themes
+        quote: "keep bezels, gradients and drop shadows to a minimum; a heavy shadow around a list makes people notice the adornment instead of the content."
+  - id: design-home:T4
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "use a navigation stack for drill-down, so people feel they go deeper with each choice and always know how they got there."
+      - page: ios-design-themes
+        quote: "use layers to show what needs attention now: what sits on top is what to act on. An alert on top says there is no other choice."
+      - page: ios-design-themes
+        quote: "use realistic motion to show hierarchy: people know they can drag a presented sheet up and down to see more options."
+  - id: design-home:T5
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Don't be different only to feel different; the book draws the line there."
+      - page: breaking-conventions
+        quote: "Build the foundation first: follow the three iOS themes, clarity, deference and depth."
+  - id: design-home:S1
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "an app should feel at home on iOS. Such an app uses the platform's design paradigms, is easy to navigate and uses system features, and people trust it"
+      - page: design
+        quote: "Aim for an app that feels at home on iOS: it uses the platform's design paradigms, is easy to get around, uses system features, and people look forward to using it."
+  - id: design-home:S2
+    verdict: covered
+    evidence:
+      - page: ios-design-themes
+        quote: "Put clarity first. Without it, following deference and depth will not save the design."
+      - page: ios-design-themes
+        quote: "keep bezels, gradients and drop shadows to a minimum; a heavy shadow around a list makes people notice the adornment instead of the content."
+      - page: ios-design-themes
+        quote: "use layers to show what needs attention now: what sits on top is what to act on. An alert on top says there is no other choice."
+  - id: design-home:S3
+    verdict: covered
+    evidence:
+      - page: breaking-conventions
+        quote: "Don't be different only to feel different; the book draws the line there."
+      - page: breaking-conventions
+        quote: "Develop the design sense to tell a justified departure from an unjustified one; the book holds that there is a correct and an incorrect way to be different."
+      - page: breaking-conventions
+        quote: "If people skim a screen for quick shots of data → consider showing that data inline on taller list rows, instead of a list that leads to a detail view."
+notes: "No gaps found in this batch; every unit is covered. Judgment calls and observations: (1) design-devices:T1 (design for each device individually) is stated only in the intro sentence of the polish-for-ipad playbook; no topic page or hub states it as a general principle, and the hub design and ipad-design do not repeat it. I counted it as covered because the rule is one sentence and acts only as framing, but a reviewer may want it as a Principles line on a page like ipad-design or the design hub. (2) design-playfulness:T5 says never use playful copy in error messages; the wiki states the book's own, softer wording (do not come off as patronizing when an error occurred), so I did not treat that as a gap. (3) design-playfulness: the tilt-to-reveal accelerometer example appears in the How it works table and Examples, not as a Rule; its rule (offer the swipe route) is a Rule, so covered. (4) design-home:S2 and design-devices:S3, S4 print only illustrative or incidental details the wiki also keeps (Maps sheet, Calendar sidebar); the listed API-like names (A2111LL, JordanMorgan10) are a model number in a screenshot and a sample username, not APIs. No page contradicts a unit. No counts or lists on the checked pages disagree with the book (playfulness lists four sources, as the book does; the gesture table lists the book's eight gesture types)."

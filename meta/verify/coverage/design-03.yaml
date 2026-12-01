@@ -1,0 +1,243 @@
+batch: design-03
+units:
+  - id: design-feedback:T1
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Lean into what builds confidence and avoid what erodes it. Show that what people expected did happen, that what they started finished, and that a mistake can be undone."
+  - id: design-feedback:T2
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Decide which of the four types an interaction needs: confirmational, informational, reversible or tactile."
+  - id: design-feedback:T3
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Let people undo mistakes and reverse critical actions. How you do it matters less than offering it at all."
+  - id: design-feedback:T4
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Keep informational feedback out of the way: no extra steps to reach it, and no blocking of any interface operation."
+  - id: design-feedback:T5
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Don't add feedback to everything: most interactions need none."
+      - page: feedback-and-reinforcement
+        quote: "Like animations, feedback works in small doses; a little goes a long way."
+  - id: design-feedback:S1
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Protect what people enter themselves. When they try to delete something, ask whether they meant it, and offer a way out in case the tap was an accident or they change their mind."
+      - page: feedback-and-reinforcement
+        quote: "After a high-impact action such as deleting or unfollowing, consider a short message with an immediate undo. The book says it may or may not suit your app."
+  - id: design-feedback:S2
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Lean into what builds confidence and avoid what erodes it. Show that what people expected did happen, that what they started finished, and that a mistake can be undone."
+      - page: feedback-and-reinforcement
+        quote: "The author describes confidence as a line, not a spectrum: people love an app or hate it, use it because they want to or tolerate it because they must."
+  - id: design-feedback:S3
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Decide which of the four types an interaction needs: confirmational, informational, reversible or tactile."
+      - page: feedback-and-reinforcement
+        quote: "Let people undo mistakes and reverse critical actions. How you do it matters less than offering it at all."
+      - page: feedback-and-reinforcement
+        quote: "Look for places where a little bump, nudge or tap of haptics would make an interaction feel livelier or reinforce it"
+  - id: design-feedback:S4
+    verdict: covered
+    evidence:
+      - page: feedback-and-reinforcement
+        quote: "Don't add feedback to everything: most interactions need none."
+      - page: feedback-and-reinforcement
+        quote: "Don't spam alerts that carry no value, don't block interaction to reinforce something, and don't put haptics on every control."
+      - page: feedback-and-reinforcement
+        quote: "Put yourself in the user's place and ask three questions: which things in the app would make sense to reinforce, which actions would people want to undo"
+  - id: design-color:T1
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "Settle four text colors before anything else: headings, subheadings, body text, and description or callout text."
+  - id: design-color:T2
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "To show that subheadings rank lower, the author likes to make them a few shades lighter than their heading."
+      - page: color-hierarchy
+        quote: "If rows lead somewhere (they are actionable, not just information) → you can give them the app's tint, your brand color, so they read better as tappable."
+      - page: color-hierarchy
+        quote: "If the screen has a gray background → that opens up a soft white for the rows, which can make the grouping clearer."
+  - id: design-color:T3
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "Expect fewer colors than on the web: rules learned on other platforms may not apply as much. Managing fewer colors is a sign you are probably on the right path."
+  - id: design-color:T4
+    verdict: covered
+    evidence:
+      - page: semantic-colors
+        quote: "Define your own colors in Xcode's asset catalog, the preferred way: one name carries the semantic meaning, a light and a dark value, and values for accessibility settings."
+      - page: dark-mode
+        quote: "Design the dark appearance from the start, next to the light one."
+  - id: design-color:T5
+    verdict: covered
+    evidence:
+      - page: tint-and-accent-color
+        quote: "The book calls the tint a great place for your brand: the brand's primary color, whatever it is, likely suits it."
+      - page: accessibility-color-settings
+        quote: "Never let color alone carry meaning; pair it with an icon, such as a trash can on a delete action."
+      - page: sf-symbols-rendering-modes
+        quote: "Try styles and colors in Apple's free SF Symbols Mac app while you design, or to prototype icons."
+  - id: design-color:S1
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "The book sums up color on iOS in three rules: get the colors of your text right, build hierarchy out of color, and don't overdo it"
+      - page: color-hierarchy
+        quote: "Expect fewer colors than on the web: rules learned on other platforms may not apply as much."
+  - id: design-color:S2
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "Expect fewer colors than on the web: rules learned on other platforms may not apply as much. Managing fewer colors is a sign you are probably on the right path."
+      - page: color-hierarchy
+        quote: "Keep applying color theory and balance from other platforms; what changes is the amount of color."
+  - id: design-color:S3
+    verdict: covered
+    evidence:
+      - page: color-hierarchy
+        quote: "Start with the colors of your text, after your brand color. They decide how users find their way through the hierarchy by eye."
+      - page: color-hierarchy
+        quote: "Settle four text colors before anything else: headings, subheadings, body text, and description or callout text."
+      - page: color-hierarchy
+        quote: "Pick the background color early too, since it shapes how the chunks of content on it should look."
+  - id: design-color:S4
+    verdict: covered
+    evidence:
+      - page: semantic-colors
+        quote: "When you design, opt to keep colors in terms of semantic colors, named by role rather than by value."
+      - page: semantic-colors
+        quote: "Start from the semantic colors iOS ships; there are many, and they adapt to the color scheme and to accessibility settings without extra work."
+      - page: semantic-colors
+        quote: "Define your own colors in Xcode's asset catalog, the preferred way: one name carries the semantic meaning, a light and a dark value, and values for accessibility settings."
+  - id: design-color:S5
+    verdict: covered
+    evidence:
+      - page: dark-mode
+        quote: "Design the dark appearance from the start, next to the light one."
+      - page: dark-mode
+        quote: "Test on devices from the beginning. Contrast problems show up quickly and are the easiest color mistake to make in dark mode."
+      - page: dark-mode
+        quote: "Let iOS handle elevation: it tweaks some colors of modal surfaces so they stand out from the view behind."
+  - id: design-color:S6
+    verdict: covered
+    evidence:
+      - page: app-themes
+        quote: "If an app-wide theme option is critical to the app → tell the developers early (and, the book adds, buy them lunch)."
+      - page: app-themes
+        quote: "Don't count a light, dark or follow-the-system picker as a theme. The system is built to work that way, so it is cheap for developers."
+  - id: design-color:S7
+    verdict: covered
+    evidence:
+      - page: tint-and-accent-color
+        quote: "The book calls the tint a great place for your brand: the brand's primary color, whatever it is, likely suits it."
+      - page: tint-and-accent-color
+        quote: "If the tint gets separate values for light and dark mode → keep the two close; they should not drift apart too far."
+      - page: tint-and-accent-color
+        quote: "If the tint is your brand color → consider reusing it as the fill or the text color of primary buttons; the author likes to."
+  - id: design-color:S8
+    verdict: covered
+    evidence:
+      - page: color-contrast
+        quote: "Aim for a contrast ratio of 7:1, which the book calls the gold standard on iOS."
+      - page: accessibility-color-settings
+        quote: "Never let color alone carry meaning; pair it with an icon, such as a trash can on a delete action."
+      - page: accessibility-color-settings
+        quote: "Check your palette with Increase Contrast and with Reduce Transparency on; where a color does not hold up, supply a different one for that case."
+  - id: design-color:S9
+    verdict: covered
+    evidence:
+      - page: sf-symbols-rendering-modes
+        quote: "Try styles and colors in Apple's free SF Symbols Mac app while you design, or to prototype icons."
+      - page: sf-symbols-rendering-modes
+        quote: "Preview the modes in the SF Symbols Mac app: its inspector sets the rendering (Monochrome, Hierarchical, Palette) and the colors, such as Accent."
+  - id: design-copy:T1
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Give copy the attention that typography and color get; it is a design component."
+      - page: interface-copy
+        quote: "Few meetings are held over the wording of a network error alert, yet wrong copy is one of the design mistakes people notice"
+  - id: design-copy:T2
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "If you are not sure who the audience is → assume a general one, and be very direct, polite and simple."
+      - page: interface-copy
+        quote: "Worse than programmer wording is letting the errors themselves do the talking, such as raw exception text in an alert; avoid it."
+      - page: interface-copy
+        quote: "Avoid jargon unless your target market is other developers, and even then go easy on it."
+  - id: design-copy:T3
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Pair interactive elements with verbs. If the context is not crystal clear → use a verb and a noun:"
+      - page: interface-copy
+        quote: "Assume your first draft of an explanation is too long, doubly so when it spells out the consequences of something technical."
+      - page: interface-copy
+        quote: "If an option needs explaining → a sentence, two at most, on why someone would use it."
+  - id: design-copy:T4
+    verdict: covered
+    evidence:
+      - page: formatting-dates-numbers-plurals
+        quote: "Format a date for the context it appears in."
+      - page: formatting-dates-numbers-plurals
+        quote: "Decide per context whether to round up or down, whether to show the currency symbol, and how much granularity the amount needs."
+      - page: formatting-dates-numbers-plurals
+        quote: "Adapt the copy to the count: when you show a plural set of items, include a pluralized version of the copy"
+  - id: design-copy:S1
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Give copy the attention that typography and color get; it is a design component."
+      - page: interface-copy
+        quote: "Few meetings are held over the wording of a network error alert, yet wrong copy is one of the design mistakes people notice"
+  - id: design-copy:S2
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Write for the people you build for. This goes hand in hand with the app's voice: once you know who you build for, you know how to talk to them."
+      - page: interface-copy
+        quote: "If you are not sure who the audience is → assume a general one, and be very direct, polite and simple."
+      - page: interface-copy
+        quote: "Worse than programmer wording is letting the errors themselves do the talking, such as raw exception text in an alert; avoid it."
+  - id: design-copy:S3
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Pair interactive elements with verbs. If the context is not crystal clear → use a verb and a noun:"
+      - page: interface-copy
+        quote: "Aim for short and informative: enough text to say what something does, short enough to skim."
+  - id: design-copy:S4
+    verdict: covered
+    evidence:
+      - page: interface-copy
+        quote: "Assume your first draft of an explanation is too long, doubly so when it spells out the consequences of something technical."
+      - page: interface-copy
+        quote: "If an option needs explaining → a sentence, two at most, on why someone would use it."
+  - id: design-copy:S5
+    verdict: covered
+    evidence:
+      - page: formatting-dates-numbers-plurals
+        quote: "Format a date for the context it appears in."
+      - page: formatting-dates-numbers-plurals
+        quote: "Decide per context whether to round up or down, whether to show the currency symbol, and how much granularity the amount needs."
+      - page: formatting-dates-numbers-plurals
+        quote: "Adapt the copy to the count: when you show a plural set of items, include a pluralized version of the copy"
+notes: "No gaps found in the 32 units. design-color:S9 is covered, but one sentence of the unit has no page: SF Symbols adapt to the light or dark interface style (design-color p.538). The sf-symbols page carries the Dynamic Type, weight and font alignment parts, and the color part is on sf-symbols-rendering-modes. I called it motivation and not a rule, so no gap; if a later step wants it, it would be a detail line on sf-symbols (check its length with wc first). design-color:T5 names four ideas (tint, color alone, contrast, SF Symbols styles) and the evidence cap is three, so the contrast idea is evidenced on S8 (color-contrast) and not repeated. In design-feedback:S3 I listed one evidence line each for the types, not all four types; the table rows on feedback-and-reinforcement (lines 43-46) carry all four. The wiki already notes the one contradiction in the chapters, Notification Center against Control Center for Dark Mode (dark-mode Pitfalls). The API-like names listed for design-color:S4 (darkTextColor, lightTextColor, groupTableViewBackgroundColor, opaqueSeparatorColor, systemBrownColor and so on) come only from the color-picker screenshot transcription; the book does not teach them and semantic-colors lists the ones that matter, so they are not gaps. FitnessAI, GumRoad and JordanMorgan10 are text inside screenshots."

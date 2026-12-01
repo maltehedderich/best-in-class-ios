@@ -1,0 +1,420 @@
+batch: ux-03
+units:
+  # ---------------------------------------------------------------- ux-transitions
+  - id: ux-transitions:T1
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "Learn the stock presentation and transition styles first. Write a custom transition only when you need full control over where the controller starts, where it ends and how it moves."
+  - id: ux-transitions:T2
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "The API is confusing at first: some objects are yours, some are UIKit's, and you need only some of them."
+      - page: custom-view-controller-transitions
+        quote: "Start from the effect you want and work backwards to the objects it needs. Build only those: extra pieces are work for little payoff."
+  - id: ux-transitions:T3
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "Consider a custom transition in onboarding or early in the app, where it can impress people, but keep it light: a weighty one there can lose them for good."
+      - page: custom-view-controller-transitions
+        quote: "If users may open the wrong item by accident → consider an interactive transition, so a swipe can cancel it before it finishes, as in Photos."
+  - id: ux-transitions:S1
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "Start from the effect you want and work backwards to the objects it needs. Build only those: extra pieces are work for little payoff."
+      - page: uiviewcontrollertransitioncoordinator
+        quote: "If you want to change the presenting controller's view while a transition runs (the book's sample turns its background red) → animate it through the coordinator. No custom transition or presentation controller is needed."
+      - page: uiviewcontrolleranimatedtransitioning
+        quote: "If the presented view needs its own motion (coming up from a corner, a spring) → vend an animator from the delegate. No presentation controller is needed for that."
+  - id: ux-transitions:S2
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "Consider a custom transition in onboarding or early in the app, where it can impress people, but keep it light: a weighty one there can lose them for good."
+  - id: ux-transitions:S3
+    verdict: covered
+    evidence:
+      - page: sheets-and-detents
+        quote: "Don't write a custom view controller transition for a bottom sheet; UIKit supports one out of the box."
+      - page: sheets-and-detents
+        quote: "Configure the sheet through the presented controller's `sheetPresentationController`, a `UISheetPresentationController`: set its `detents`, then present the controller."
+  - id: ux-transitions:S4
+    verdict: covered
+    evidence:
+      - page: modal-presentation-styles
+        quote: "If the content under the presented controller must stay visible (a blur, a see-through view) → use `overFullScreen`."
+      - page: modal-presentation-styles
+        quote: "Stock full-screen presentation removes the views beneath the presented controller. A blur or a transparent view then has nothing to hint at, which gives odd results."
+  - id: ux-transitions:S5
+    verdict: covered
+    evidence:
+      - page: custom-view-controller-transitions
+        quote: "In SwiftUI → link the outgoing and incoming views through a namespace with `.matchedGeometryEffect`. SwiftUI presentations work differently, but this is the closest match."
+
+  # ---------------------------------------------------------------- ux-localization
+  - id: ux-localization:T1
+    verdict: covered
+    evidence:
+      - page: internationalization
+        quote: "Don't fit the design or the architecture to one demographic."
+  - id: ux-localization:T2
+    verdict: covered
+    evidence:
+      - page: internationalization
+        quote: "Don't release in every territory just because the App Store lets you; going global is real work."
+  - id: ux-localization:T3
+    verdict: covered
+    evidence:
+      - page: internationalization
+        quote: "Plan for other territories from the start, as with accessibility; the book says the process then stays fairly smooth."
+  - id: ux-localization:S1
+    verdict: covered
+    evidence:
+      - page: testing-localization
+        quote: "If you need a SwiftUI view in both reading directions → inject `layoutDirection` into the environment of its previews."
+      - page: internationalization
+        quote: "Test early and often, all through the work."
+      - page: testing-localization
+        quote: "If you need the running app in another locale, in UIKit or SwiftUI → add a launch argument to the scheme."
+  - id: ux-localization:S2
+    verdict: covered
+    evidence:
+      - page: measurement
+        quote: "keep it as a `Measurement` and format it with `MeasurementFormatter`, rather than the tempting number followed by a fixed unit name"
+      - page: measurement
+        quote: "The formatter uses the device's locale by default, as other formatters do. Set `locale` only to force one"
+      - page: measurement
+        quote: "If you need only the number in another unit → `converted(to:)`."
+  - id: ux-localization:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-speech-attributes
+        quote: "If Siri should speak a phrase in the right language whatever the device's locale → use the language key."
+      - page: localize-an-app
+        quote: "give the attributed string the `.accessibilitySpeechLanguage` key, so Siri reads a French phrase in French whatever the device's localization."
+  - id: ux-localization:S4
+    verdict: covered
+    evidence:
+      - page: text-direction-and-length
+        quote: "In UIKit, set `textAlignment` to `.natural`, not to `.left`; the book sees almost no reason ever to use `.left`."
+      - page: text-direction-and-length
+        quote: "Scroll views, Auto Layout, the trait collection | `ViewThatFits`, or an `HStack` that becomes a `VStack`"
+      - page: text-direction-and-length
+        quote: "`readableContentGuide` | no API; about 70% of the container's width gets close"
+  - id: ux-localization:S5
+    verdict: covered
+    evidence:
+      - page: cultural-color-meaning
+        quote: "you can name the meaning in code and return the territory's color from a computed property that checks the device's locale, as the book's `success` color does."
+  - id: ux-localization:S6
+    verdict: covered
+    evidence:
+      - page: internationalization
+        quote: "If the project is mature → localize piecemeal: pick one self-contained experience, or one spot in the code, and build the approach there first."
+      - page: localize-an-app
+        quote: "Once that architecture works, scale it to the rest of the app in step 10."
+  - id: ux-localization:S7
+    verdict: covered
+    evidence:
+      - page: launch-arguments
+        quote: "Use `-AppleLocale` to test right-to-left languages, and `-AppleLanguages` when you only need localized strings."
+      - page: launch-arguments
+        quote: "Repeats every localized string, to test layouts with long text"
+      - page: testing-localization
+        quote: "If you test one territory often → make a dedicated scheme for it instead of juggling launch arguments."
+
+  # ---------------------------------------------------------------- ux-micro-animations
+  - id: ux-micro-animations:T1
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Try to keep each one under a second, and snappy. The book's warning: your animations are probably too long."
+      - page: micro-animations
+        quote: "Consider a micro animation when it fits one of four jobs: it informs, reinforces an action, directs attention to an element, or delights."
+  - id: ux-micro-animations:T2
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Consider a micro animation when it fits one of four jobs: it informs, reinforces an action, directs attention to an element, or delights."
+  - id: ux-micro-animations:T3
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Don't animate everything. Each micro animation has to be earned and must not distract; an app where every element pops, scales and fades has become a toy."
+  - id: ux-micro-animations:S1
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Try to keep each one under a second, and snappy. The book's warning: your animations are probably too long."
+      - page: micro-animations
+        quote: "If the animation answers a pointer hover on iPad → keep it quick."
+      - page: micro-animations
+        quote: "Watch the total: animations are easy to sprinkle in and become too much over time, and nothing drains the user's attention budget faster."
+  - id: ux-micro-animations:S2
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Let one animation do several jobs where it fits, such as a banner that confirms what the user did and reports the result."
+  - id: ux-micro-animations:S3
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Let the [app's voice](app-voice.md) decide how micro animations look and feel, never whether there are any."
+      - page: micro-animations
+        quote: "A serious, all-business app uses them too, styled to match, the way it styles its buttons."
+  - id: ux-micro-animations:S4
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Treat micro animations as additive: the interaction must work without the animation, which only makes it better."
+      - page: micro-animations
+        quote: "Typically tie a micro animation to something that happened. If it is not tied to an event, make sure it still helps the user along."
+      - page: micro-animations
+        quote: 'When you look for places to add one, ask whether an animation would make something more informative, ease anxiety ("did I really delete this post?"), clarify navigation, or bring delight.'
+  - id: ux-micro-animations:S5
+    verdict: covered
+    evidence:
+      - page: micro-animations
+        quote: "Keep a collection of micro animations you liked: a note with a screenshot, what each was for and why it worked."
+      - page: micro-animations
+        quote: "It shows where people expect them, where they are a pleasant extra, and how other designers solved the same problem."
+
+  # ---------------------------------------------------------------- ux-haptics
+  - id: ux-haptics:T1
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Haptics give a digital interaction a physical response, so it feels tangible instead of rigid"
+      - page: haptics
+        quote: "Choose the family by what the haptic says: impact for a physical metaphor, notification for the outcome of a task, selection for a changing selection (table below)."
+  - id: ux-haptics:T2
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "If you need your own pattern, haptics synced to audio, or an AHAP file → use Core Haptics. The book does not cover it: it suits very interactive apps such as games"
+      - page: haptics
+        quote: "Prefer the stock patterns. People recognize them and know what they mean, so used correctly they bring muscle memory with them."
+  - id: ux-haptics:T3
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Keep haptics in support of the interaction; they should never overpower it."
+  - id: ux-haptics:S1
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Don't skip iPad. A guard that returns early on the `.pad` idiom is a mistake: Core Haptics also plays on paired game controllers that support haptics"
+  - id: ux-haptics:S2
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Don't play a haptic on every button tap; `Button` and `UIButton` don't by default, for a reason."
+      - page: haptics
+        quote: "If the button produces an outcome, such as placing an order or posting → a haptic can reflect that outcome."
+  - id: ux-haptics:S3
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Wrap the generators in one helper so that any stock haptic is one call away"
+      - page: haptic-feedback-generators
+        quote: "They extend a common base class, but there is no shared object to create: you create the generator of the family you want to play"
+  - id: ux-haptics:S4
+    verdict: covered
+    evidence:
+      - page: haptics
+        quote: "Let people turn haptics off inside the app, even though they can switch them off for the whole device. A Boolean in user defaults is probably enough"
+      - page: haptics
+        quote: "check it at the top of the wrapper functions, as the book's selection sample does."
+
+  # ---------------------------------------------------------------- ux-undo
+  - id: ux-undo:T1
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Support undo and redo in every version you ship; the book calls it table stakes, not an option."
+  - id: ux-undo:T2
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Decide what is undoable so that people can predict the result of each undo and redo before they trigger it."
+  - id: ux-undo:T3
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "The APIs show their age, but implement them anyway, next to Apple's newer technologies."
+  - id: ux-undo:S1
+    verdict: covered
+    evidence:
+      - page: undomanager
+        quote: 'If one tap should undo a whole series of actions ("Undo All") → group them by hand.'
+      - page: undomanager
+        quote: "Balance every `beginUndoGrouping()` with an `endUndoGrouping()`, or the system throws an `NSInternalInconsistencyException`."
+      - page: undomanager
+        quote: "`groupsByEvent` | property, `true` by default | The manager groups actions for you, which gives the standard undo and redo"
+  - id: ux-undo:S2
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: 'Name each action, so the alert and the edit menu say what will happen ("Undo Add Pizza" instead of "Undo").'
+      - page: undo-and-redo
+        quote: "Point out what an undo or redo changed: highlight the row, scroll to the text, pop the photo."
+      - page: undomanager
+        quote: "`redoMenuTitle(forUndoActionName:)` | method | Changes the title the edit menu shows for an action"
+  - id: ux-undo:S3
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "For the shake alert, let the view controller become first responder: on a shake, the first object in the responder chain that can become first responder handles it."
+      - page: undo-and-redo
+        quote: "You cannot show the system undo alert yourself. Detecting the shake through a notification is not enough, though you could show an undo alert of your own."
+  - id: ux-undo:S4
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Make every operation of the screen's main task undoable: editing the photo, building the recipe, writing the post. One manager can mix adds, renames and edits."
+      - page: undo-and-redo
+        quote: "Before an undo or redo runs, check that its target still exists and that the change still makes sense; a sync service or another change may have touched it since."
+  - id: ux-undo:S5
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Consider undo and redo buttons, especially when the actions have high impact."
+      - page: undo-and-redo
+        quote: "If you add buttons → use the SF Symbols for undo and redo, nothing fancy, and put them in familiar spots, ideally a navigation bar or toolbar."
+  - id: ux-undo:S6
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Enable the buttons from the undo manager's `canUndo` and `canRedo`, not from your data model; an enabled button that does nothing confuses people."
+      - page: undomanager
+        quote: "Bind buttons to the manager, not your data. What can be undone lives in the undo manager, not in your store."
+  - id: ux-undo:S7
+    verdict: covered
+    evidence:
+      - page: undo-and-redo
+        quote: "Don't turn off the system's three-finger editing gestures unless the interaction demands it, as in a game or another unusual interaction."
+      - page: undo-and-redo
+        quote: "Returning `.none` from `editingInteractionConfiguration` turns off all of the system's three-finger editing gestures, not only undo and redo, and opts users out of any that Apple adds later."
+
+  # ---------------------------------------------------------------- ux-context-menus
+  - id: ux-context-menus:T1
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "A context menu offers more actions for an element. People touch and hold the element"
+      - page: context-menus
+        quote: "If the menu acts on several selected items, or is a submenu whose parent row it now covers → a title can help"
+  - id: ux-context-menus:T2
+    verdict: covered
+    evidence:
+      - page: pull-down-buttons
+        quote: "Use a pull-down button for actions on the button's own element or on the whole screen, as Notes does with its more button for the open note."
+  - id: ux-context-menus:T3
+    verdict: covered
+    evidence:
+      - page: pull-down-buttons
+        quote: "Use menus with restraint across the app. They are the system's way to offer flexible options that would otherwise clutter the interface."
+      - page: context-menus
+        quote: "Fill the menu with a few high-value, mission-critical actions, not a list of everything possible."
+  - id: ux-context-menus:S1
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "If an item holds data that can be changed, edited or otherwise acted on → give it a context menu, on every screen where it appears."
+      - page: context-menus
+        quote: "If the item has nothing to act on, such as rows of version information → leave the menu out; nobody expects one."
+  - id: ux-context-menus:S2
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: 'Consider a one-time alert along the lines of "Tap and hold on any (item/note/tag/etc) to (copy/paste/etc) and more."'
+      - page: context-menus
+        quote: "Skip it if your audience already knows menus, as with a developer tool. Once is probably enough, as long as menus work the same everywhere."
+  - id: ux-context-menus:S3
+    verdict: covered
+    evidence:
+      - page: context-menu-previews
+        quote: "If an action pushes or presents a view and you give no preview provider → consider a delay of about a third of a second, so the menu dismisses before the presentation starts."
+      - page: context-menu-previews
+        quote: "Without a preview provider, a pushed or presented view appears while the menu is still dismissing, a mix the author finds odd."
+      - page: context-menu-previews
+        quote: "To delay a presentation, the book wraps it in `DispatchQueue.main.asyncAfter` with 0.33 seconds"
+  - id: ux-context-menus:S4
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "Fill the menu with a few high-value, mission-critical actions, not a list of everything possible."
+  - id: ux-context-menus:S5
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "Don't default to actions that live only in the menu: menu items should be shortcuts to actions people can also reach by other means, so try not to hide things away in a menu."
+  - id: ux-context-menus:S6
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "Nest at most one submenu. Needing a second level means the menu carries too much, and its actions probably no longer belong to the item."
+  - id: ux-context-menus:S7
+    verdict: partial
+    evidence:
+      - page: context-menus
+        quote: "Sort the actions into buckets of similar patterns, divide the menu along them, and stay at about three sections."
+      - page: context-menus
+        quote: "Give the destructive action its own section and mark it as destructive, as the book's Delete is."
+      - page: uimenu
+        quote: "If a UIKit menu needs dividers → nest a `UIMenu` with the `.displayInline` option per group."
+    gaps:
+      - what: 'A divider gives a context menu a visual hierarchy that people can scan quickly, because each new group signals a switch of context; this is the reason for dividing the menu.'
+        importance: detail
+        cite: '[@ux-context-menus pp.846-847]'
+        action: add
+        page: context-menus
+        resolution:
+          kind: fixed
+          page: context-menus
+          quote: 'A divider gives the menu a visual hierarchy that people can scan quickly'
+          note: 'Found by the blind audit (Opus). The sections bullet in Rules now gives the book''s reason for the dividers.'
+  - id: ux-context-menus:S8
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: "Leave the menu title empty by default; the element the menu came from supplies the context."
+      - page: context-menus
+        quote: "If the menu acts on several selected items, or is a submenu whose parent row it now covers → a title can help"
+  - id: ux-context-menus:S9
+    verdict: covered
+    evidence:
+      - page: context-menus
+        quote: 'If people create data in the app → offer "Add New …" from a long press or right-click on blank space, as Files does with New Folder; especially on iPad.'
+  - id: ux-context-menus:S10
+    verdict: covered
+    evidence:
+      - page: context-menu-previews
+        quote: "If the lifted view has rounded corners and the preview shows a square → return a `UITargetedPreview` with clipped `UIPreviewParameters`."
+      - page: context-menus
+        quote: "If the lifted preview looks wrong, such as a square around a cell with rounded corners → clip it with a targeted preview"
+  - id: ux-context-menus:S11
+    verdict: covered
+    evidence:
+      - page: uimenu
+        quote: "If the actions are icon-friendly and few, such as cut, copy and paste → set a smaller element size"
+      - page: uimenu
+        quote: "`small` | Icon only, side by side. Needs images everyone understands | Four items"
+      - page: uimenu
+        quote: "`medium` | Icon and title, side by side | Three items"
+  - id: ux-context-menus:S12
+    verdict: covered
+    evidence:
+      - page: uimenu
+        quote: "If the menu content needs asynchronous work → add a `UIDeferredMenuElement`, but avoid it if you can: menus are about quickness."
+      - page: uimenu
+        quote: "For asynchronous items, the completion handler receives an array with the menu to show; an activity indicator shows meanwhile"
+  - id: ux-context-menus:S13
+    verdict: covered
+    evidence:
+      - page: pull-down-buttons
+        quote: "If the choices are lightweight and belong to the view that is already showing → consider a pull-down menu before you present another view or view controller."
+notes: "No gaps found in this batch; every unit's rule-level guidance is on a page. Spot checks outside the units: the haptics chapter's family and style lists (impact Light/Medium/Heavy/Rigid/Soft, three notification outcomes, one selection pattern) and the UIMenu element-size caps (small four, medium three) agree with the wiki. ux-haptics:T2 says custom patterns come from Core Audio; the wiki (haptics Pitfalls) records this as a probable slip against the Core Haptics section, which I count as carried. ux-transitions:T2 has no line citing p.774; I used the Pitfalls bullet on the confusing API (cites pp.758-759 and p.769), which carries the idea. ux-localization:S1 lists maxWidth and minWidth as unmentioned names; they only appear in the preview sample's layout and teach nothing. ux-undo:S5's SF Symbols figure names arrow.uturn.backward; the wiki keeps that name only in a Not-in-the-book bullet and the rule says to search SF Symbols, which matches the book's text, so I did not report it."

@@ -1,0 +1,198 @@
+batch: a11y-04
+units:
+  - id: a11y-notifications:T1
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'Know that a notification exists for most settings, and look it up here when you need one.'
+  - id: a11y-notifications:T2
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'If assistive technologies should learn about a change in your interface → post the matching notification with `UIAccessibility.post`.'
+      - page: uiaccessibility-notifications
+        quote: 'If your interface adapts to a setting or to a running technology → observe its notification, then read the paired status property in the handler'
+  - id: a11y-notifications:T3
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'Don''t learn the list by heart. Know that a notification exists for most settings, and look it up here when you need one.'
+  - id: a11y-notifications:S1
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'UIKit''s accessibility notifications run in two directions. You post some yourself, through `UIAccessibility.post(notification:argument:)`, to tell assistive technologies what changed.'
+      - page: uiaccessibility-notifications
+        quote: 'If you work in SwiftUI → several of these settings reach you as environment values instead.'
+  - id: a11y-notifications:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: 'In UIKit, any of three observer routes works; pick what your codebase can maintain.'
+      - page: accessibility-preferences
+        quote: 'selector observers are an Objective-C carryover, and block observers are prone to retain cycles'
+      - page: accessibility-preferences
+        quote: 'In the subscriber, read the matching `UIAccessibility` property to learn the new state, as the book''s samples do.'
+  - id: a11y-notifications:S3
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'If assistive technologies should learn about a change in your interface → post the matching notification with `UIAccessibility.post`. `NotificationCenter`''s own `post` cannot send these.'
+      - page: uiaccessibility-notifications
+        quote: '`UIAccessibility.post` takes only `UIAccessibility.Notification` values, which are all listed in `UIAccessibilityConstants.h`.'
+  - id: a11y-notifications:S4
+    verdict: covered
+    evidence:
+      - page: screen-change-notifications
+        quote: 'If a new view takes over nearly the whole screen → post `.screenChanged`, even when no view controller was dismissed, as when a browser switches tabs.'
+      - page: screen-change-notifications
+        quote: 'If part of the current screen changes (a control appears, an element is hidden or moved, content changes or goes away) → post `.layoutChanged`.'
+      - page: accessibility-scrolling
+        quote: 'Pass `.pageScrolled` a string with the new position, such as "Page 1 of 4". Posting the same string again tells the user the bounds are reached.'
+  - id: a11y-notifications:S5
+    verdict: covered
+    evidence:
+      - page: voiceover-announcements
+        quote: 'If something updates the interface or changes the experience, such as a modal loading indicator during a network request → post an announcement whose argument is the text to speak.'
+      - page: voiceover-announcements
+        quote: 'If you must act once the announcement is over → observe `announcementDidFinishNotification`. UIKit posts it whether or not the announcement succeeded, so read the success flag before you act.'
+      - page: assistive-technology-status
+        quote: 'In the change handler, read the status property: apply the adaptation when the technology runs, undo it when it stops.'
+  - id: a11y-notifications:S6
+    verdict: covered
+    evidence:
+      - page: bold-text-and-button-shapes
+        quote: 'In UIKit, read `UIAccessibility.isBoldTextEnabled` and observe `boldTextStatusDidChangeNotification`; the book''s handler considers bolder or higher-contrast interface elements.'
+      - page: accessibilitysettings
+        quote: 'If you render or edit text yourself → respect `prefersNonBlinkingTextInsertionIndicator`.'
+      - page: uiaccessibility-notifications
+        quote: 'Most handlers ignore the notification itself (`.sink { _ in`), read the status property and switch the adaptation on or off. Closed Captioning, for an app with its own captions'
+  - id: a11y-notifications:S7
+    verdict: covered
+    evidence:
+      - page: accessibility-color-settings
+        quote: 'If Increase Contrast is on (`UIAccessibility.isDarkerSystemColorsEnabled`) → raise the contrast of your interface elements.'
+      - page: accessibility-color-settings
+        quote: 'Images should usually not be inverted; the book points to `UIView.accessibilityIgnoresInvertColors` for that.'
+      - page: accessibility-color-settings
+        quote: 'If Grayscale is on (`UIAccessibility.isGrayscaleEnabled`) → make the adjustments gray scale needs; the book leaves them open.'
+  - id: a11y-notifications:S8
+    verdict: covered
+    evidence:
+      - page: assistive-technology-status
+        quote: 'If an animation plays where Switch Control scanning might not make sense → post `pauseAssistiveTechnology` before it and `resumeAssistiveTechnology` after it, both with the Switch Control identifier.'
+      - page: assistive-technology-status
+        quote: 'Balance every pause with a resume; the two are always used as a pair.'
+      - page: assistive-technology-status
+        quote: 'If AssistiveTouch or Guided Access is running → the samples hide chrome the user may not need in that mode, and restore it when the mode ends.'
+  - id: a11y-notifications:S9
+    verdict: covered
+    evidence:
+      - page: uiaccessibility-notifications
+        quote: 'Speak Screen and Speak Selection differ from VoiceOver: each has a control panel for speed and playback, and they suit users with low vision who still find their way by sight.'
+      - page: uiaccessibility-notifications
+        quote: 'System audio changed from stereo to mono. Read `UIAccessibility.isMonoAudioEnabled`'
+      - page: uiaccessibility-notifications
+        quote: 'A hearing device connected or disconnected. Compare `UIAccessibility.hearingDevicePairedEar` with `UIAccessibility.HearingDeviceEar`, such as `.both`'
+  - id: a11y-notifications:S10
+    verdict: covered
+    evidence:
+      - page: reduce-motion
+        quote: 'In UIKit, read `UIAccessibility.isReduceMotionEnabled`, and observe `reduceMotionStatusDidChangeNotification` for changes.'
+      - page: uiaccessibility-notifications
+        quote: 'The Shake to Undo sample offers other undo and redo controls when `isShakeToUndoEnabled` is true, and relies on shaking when it is false.'
+      - page: uiaccessibility-notifications
+        quote: 'Shake to Undo toggled. Read `UIAccessibility.isShakeToUndoEnabled`'
+  - id: a11y-preferences:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: 'An adaptable interface follows the user''s accessibility settings, not only the design spec, and it follows them while the app is running'
+  - id: a11y-preferences:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: 'UIKit does the second step with notifications; SwiftUI hands you the settings as environment values that refresh the view on their own'
+  - id: a11y-preferences:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-preferences
+        quote: 'In SwiftUI, read the setting with `@Environment` and a key path and declare the view for both states. No observer code is needed: the value updates and SwiftUI re-renders `body`.'
+      - page: accessibility-preferences
+        quote: 'UIKit updates the interface by hand in response to an event; SwiftUI declares up front what should happen and lets the system carry it out.'
+  - id: a11y-preferences:S1
+    verdict: covered
+    evidence:
+      - page: environmentkey
+        quote: 'If you keep writing the same compound check, such as Reduce Motion together with Reduce Transparency → consider a custom key for it.'
+      - page: environmentkey
+        quote: 'Declares a key; it requires the type of the value and a default value'
+      - page: environmentkey
+        quote: 'Exposes the key under a name: `get { self[Key.self] }`. Leave it read-only, or add a setter to make it writable'
+  - id: a11y-convenience:T1
+    verdict: no-rule
+    reason: "The chapter's closing reflection that a niche tool exists for most one-off accessibility needs. No page states it, and an agent acts on the APIs (carried on axnamefromcolor, axmfihearingdevice and zoom-support), not on this remark."
+  - id: a11y-convenience:T2
+    verdict: no-rule
+    reason: "Advice to the reader to familiarize rather than memorize the niche tools: a study habit, not something a coding agent does differently. The tools themselves are on three pages."
+  - id: a11y-convenience:T3
+    verdict: no-rule
+    reason: "Says the tools may not always be needed but are worth passing knowledge of: motivation for the chapter, no rule or step."
+  - id: a11y-convenience:S1
+    verdict: covered
+    evidence:
+      - page: zoom-support
+        quote: 'If you keep the clashing gesture → call `UIAccessibility.registerGestureConflictWithZoom()` once, when the view loads.'
+      - page: axnamefromcolor
+        quote: 'If a VoiceOver user needs to know a color (a swatch, a color picker''s current color) → set the element''s label or value from this function.'
+      - page: axmfihearingdevice
+        quote: 'If you need the devices that match your app''s entitlements → use `pairedDeviceIdentifiers()`.'
+  - id: a11y-scenarios:T1
+    verdict: covered
+    evidence:
+      - page: accessibilitypath
+        quote: 'If an element is a circle, a triangle or a map annotation, and the rectangular frame looks wrong → return a path with the element''s geometry.'
+  - id: a11y-scenarios:T2
+    verdict: covered
+    evidence:
+      - page: accessible-drag-and-drop
+        quote: 'If you use the built-in drag and drop of a table or collection view → UIKit supplies the descriptors.'
+      - page: accessible-drag-and-drop
+        quote: 'For each view that can start a drag (`UIDragInteraction`), assign a `UIAccessibilityLocationDescriptor` to its `accessibilityDragSourceDescriptors`.'
+  - id: a11y-scenarios:T3
+    verdict: covered
+    evidence:
+      - page: accessible-drag-and-drop
+        quote: 'Expose every drag and drop to the rotor, and test each area that uses `UIDragInteraction` or `UIDropInteraction`.'
+  - id: a11y-scenarios:S1
+    verdict: covered
+    evidence:
+      - page: accessibilitypath
+        quote: 'The path must be in screen coordinates. The header comments say that setting or overriding it makes assistive technology prefer the path over the accessibility frame.'
+      - page: accessibilitypath
+        quote: 'With `nil` as the target, returns the value in screen coordinates'
+      - page: accessibilitypath
+        quote: 'A triangle has no initializer, so it draws each point through `convert`, with `nil` for screen coordinates'
+  - id: a11y-scenarios:S2
+    verdict: covered
+    evidence:
+      - page: accessibilitypath
+        quote: 'Override the property; do not assign a path. The engine asks often, and a shape in a scroll view moves with every frame.'
+  - id: a11y-scenarios:S3
+    verdict: covered
+    evidence:
+      - page: accessible-drag-and-drop
+        quote: 'If a subview covers the drag source (a label as large as the view) → take it out of accessibility and make the view itself the element; otherwise the label swallows the drag.'
+  - id: a11y-scenarios:S4
+    verdict: covered
+    evidence:
+      - page: accessible-drag-and-drop
+        quote: 'If one view has several drag points or drop zones → create one descriptor per location, each with its point, and assign them all in the array.'
+      - page: accessible-drag-and-drop
+        quote: 'Leave out the point in most cases: without one, the engine uses the center of the view. Pass a point when the view has more than one drag point or drop zone.'
+  - id: a11y-scenarios:S5
+    verdict: covered
+    evidence:
+      - page: accessible-drag-and-drop
+        quote: 'If you use the built-in drag and drop of a table or collection view → UIKit supplies the descriptors.'
+notes: "No gaps found in this batch. Judgment calls: (1) a11y-convenience:T1-T3 are no-rule; they only encourage knowing the niche tools exist, and no page states that. If the team wants the idea kept, one line on the accessibility hub would carry it. (2) a11y-notifications:T1 is covered by a line that says a notification exists for 'most settings', where the book says it covers every facet; I treated that as the same advice (look it up when needed). (3) a11y-notifications:S10, the Shake to Undo piece: the page records only what the sample prints (offer other undo and redo controls when isShakeToUndoEnabled is true) and flags that it reads inverted; I counted that as carried because the book gives no more. (4) a11y-notifications:S8 AssistiveTouch: the 'not posted unless Guided Access is enabled' claim is on assistive-technology-status as a contradiction in the book, which is how the book prints it. (5) Evidence for the a11y-preferences and a11y-scenarios takeaways (all on the chapters' last pages, pp.289 and 318) cites other pages of the same chapter, since only accessible-drag-and-drop:30 cites p.318 and no wiki line cites a11y-preferences p.289; expect citation-page warnings there. (6) The listed API-like names with no page mention (didBecomeActiveNotification, forName, the *StatusChanged publishers, the ConvenienceFunctionsFig* and ContextualScenarioFig* sample files, DigitView, LinearGradient, thePathCode) are variables or file names of samples, not taught; uiaccessibility-notifications already flags that the AXPublisher publishers are not printed. (7) No page contradicts a unit. Counts checked: the notification table on uiaccessibility-notifications lists 25 notifications, which matches the book's headings."

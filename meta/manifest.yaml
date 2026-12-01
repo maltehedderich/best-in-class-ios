@@ -47,7 +47,7 @@ clusters:
     title: Accessibility mindset
     summary: "Check the accessibility impact of every feature before you design or code it, use your own app with assistive technologies, and never treat the work as finished."
     aliases: [accessibility impact check, business case for accessibility, accessibility is never done, deferring accessibility]
-    sources: [a11y-mindset pp.16-21, a11y-epilogue pp.384-386]
+    sources: [a11y-mindset pp.16-21, a11y-basics p.21, a11y-epilogue pp.384-386]
     links: [test-accessibility, accessibility-audit-checklist, screen-curtain]
   - slug: accessibility-elements
     type: topic
@@ -1743,7 +1743,7 @@ clusters:
     aliases: [SF Symbols app, systemName, system images, SFSymbols, symbol weights, symbolVariant, reserved symbols, symbol sizing]
     domains: [ux, design]
     frameworks: [swiftui, uikit]
-    sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, design-bars p.475]
+    sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, ux-sf-symbols p.968, design-bars p.475]
     links: [sf-symbols-rendering-modes, sf-symbols-variable-value, symboleffect, tab-bars, image-scaling-for-accessibility-sizes, text-direction-and-length]
   - slug: sf-symbols-rendering-modes
     type: topic

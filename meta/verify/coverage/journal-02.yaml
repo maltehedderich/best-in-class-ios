@@ -1,0 +1,70 @@
+batch: journal-02
+units:
+  - id: journal-focus:T1
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Put your job and other responsibilities first, then hunt for small gaps in the schedule for the project."
+      - page: focus-for-side-projects
+        quote: "Starting a 9-to-5 day an hour early, or ending an hour late, gives five hours a week, about twenty a month"
+  - id: journal-focus:T2
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Time-box the work: give yourself a date or a regular cadence of progress, and keep to it."
+      - page: focus-for-side-projects
+        quote: "Prefer deadlines you set yourself."
+  - id: journal-focus:T3
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: 'Do the least enjoyable task first (the book cites the saying "Eat your frog"), so the rest of the session goes to the work you want, with more focus.'
+      - page: focus-for-side-projects
+        quote: "Make the App Store assets before the features you would rather build"
+  - id: journal-focus:T4
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Accept that some days focus will not come. You cannot force it; small habits and changes to your surroundings might help you focus more often."
+      - page: focus-for-side-projects
+        quote: "Go easy on yourself: drop unrealistic expectations and stop measuring yourself against what others do."
+  - id: journal-focus:S1
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Accept that some days focus will not come. You cannot force it; small habits and changes to your surroundings might help you focus more often."
+      - page: focus-for-side-projects
+        quote: "Expecting it to work every day: the author says the habits usually work, not always"
+      - page: focus-for-side-projects
+        quote: "On unfocused days, more coffee does not bring focus back"
+  - id: journal-focus:S2
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Start with mindset, the habit the author ranks first: believe the project will get done, slowly and at a pace that respects burnout, before you count the reasons it can't."
+      - page: focus-for-side-projects
+        quote: "Put your job and other responsibilities first, then hunt for small gaps in the schedule for the project."
+      - page: focus-for-side-projects
+        quote: "Treat a long project as a marathon: steady progress over a long time, with work and family always ahead of it."
+  - id: journal-focus:S3
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Time-box the work: give yourself a date or a regular cadence of progress, and keep to it."
+      - page: focus-for-side-projects
+        quote: "Prefer deadlines you set yourself. External deadlines at work are rarely fun, but an internal one is future you pushing present you toward something you care about."
+      - page: focus-for-side-projects
+        quote: "He promised an update every two weeks for two and a half years, skipping only when sick or on vacation"
+  - id: journal-focus:S4
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: 'Do the least enjoyable task first (the book cites the saying "Eat your frog"), so the rest of the session goes to the work you want, with more focus.'
+      - page: focus-for-side-projects
+        quote: "Make the App Store assets before the features you would rather build"
+  - id: journal-focus:S5
+    verdict: covered
+    evidence:
+      - page: focus-for-side-projects
+        quote: "Go easy on yourself: drop unrealistic expectations and stop measuring yourself against what others do."
+notes: "All nine units are carried by wiki/focus-for-side-projects.md, the only page that cites journal-focus. No gaps. The only listed API-like name, JustHustleHarder, is a hashtag the author mocks, not an API; no page needs it. S1 also holds the author's context (four-day week, sabbatical, spouse at home); the page carries that under How it works (line 40) as 'not a hustle routine', which is enough. T1 and S2 mention one extra hour a day; the page has it in the Examples table, not in a Rule, which I judged sufficient. The page's Related links are not checked here."

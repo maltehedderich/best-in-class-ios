@@ -1,0 +1,216 @@
+batch: design-01
+units:
+  - id: design-learning:T1
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Design is a skill like programming: it comes fast to some people and slowly to others, and the only difference is how long it takes before the work is good"
+  - id: design-learning:T2
+    verdict: covered
+    evidence:
+      - page: design
+        quote: "Anyone can learn design, and it pays off: it takes bad apps to good and good apps to great."
+  - id: design-learning:T3
+    verdict: covered
+    evidence:
+      - page: design
+        quote: "design is how it looks and how that look serves its goal, user experience is how it feels and works"
+  - id: design-learning:T4
+    verdict: covered
+    evidence:
+      - page: design
+        quote: "The advice is opinionated, a mix of Apple designers and evangelists, the Human Interface Guidelines and the author's own views"
+  - id: design-learning:S1
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "Treat design as a deciding factor in the app's success; working features do not make up for it."
+  - id: design-learning:S2
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "it comes fast to some people and slowly to others, and the only difference is how long it takes before the work is good"
+      - page: learning-design
+        quote: "Designing means answering it yourself: what a tap does, whether a button sits at the top or the bottom, color, typography, hierarchy, navigation"
+  - id: design-learning:S3
+    verdict: covered
+    evidence:
+      - page: learning-design
+        quote: "he read Apple's Human Interface Guidelines, wrote down in his journal why he liked some apps and why they made him feel the way they did"
+      - page: learning-design
+        quote: "The book gives three reasons the first Spend Stack failed: operations that only gestures could perform, colors that were striking in a bad way, and no support for accessibility needs."
+      - page: learning-design
+        quote: "Let users judge. You may like your own design and feel good about it, but whether it is good is for users to decide."
+  - id: design-learning:S4
+    verdict: covered
+    evidence:
+      - page: design
+        quote: "design is how it looks and how that look serves its goal, user experience is how it feels and works"
+      - page: design
+        quote: "A splash screen shows the split: its layout, fonts, colors and behavior on rotation are design; staying snappy and not stalling on a network request are user experience."
+      - page: design
+        quote: "The advice is opinionated, a mix of Apple designers and evangelists, the Human Interface Guidelines and the author's own views"
+  - id: design-learning:S5
+    verdict: covered
+    evidence:
+      - page: design
+        quote: "Work in the book's order: define what you are designing, shape it into something tangible, then design it for iOS."
+      - page: design
+        quote: "Anyone can learn design, and it pays off: it takes bad apps to good and good apps to great."
+  - id: design-your-app:T1
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "answer three questions: what problem the app solves, who is most likely to use it, and what its smallest version looks like."
+  - id: design-your-app:T2
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "It need not be grand or ambitious. Aim for short, easy to take in, and one core responsibility."
+      - page: app-mission-statement
+        quote: "Benchmark every feature and every design item against the statement: does it help the app do its one thing better?"
+      - page: app-mission-statement
+        quote: "it tells you what to cut and what to keep"
+  - id: design-your-app:T3
+    verdict: covered
+    evidence:
+      - page: target-audience
+        quote: "Prefer a focused audience to a catch-all one. If the app turns out not to be for everyone, the book calls that better."
+      - page: target-audience
+        quote: "Keep the mission statement and change the execution for the audience (table below)."
+  - id: design-your-app:T4
+    verdict: covered
+    evidence:
+      - page: version-one-scope
+        quote: "Sort the features with the mission statement into three groups: what to do now, what you might do later, and what you will not do at all."
+      - page: version-one-scope
+        quote: "Cut features, never design: a 1.0 leaves features for later releases, not design considerations."
+  - id: design-your-app:T5
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "Before you open Sketch, Figma or even pen and paper, answer three questions: what problem the app solves, who is most likely to use it, and what its smallest version looks like."
+  - id: design-your-app:S1
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "Like a writer who has a thesis, research and an outline before facing the blank page, the three questions lay the foundation before design starts"
+      - page: app-mission-statement
+        quote: "Before you open Sketch, Figma or even pen and paper, answer three questions: what problem the app solves, who is most likely to use it, and what its smallest version looks like."
+  - id: design-your-app:S2
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "Before you open Sketch, Figma or even pen and paper, answer three questions: what problem the app solves, who is most likely to use it, and what its smallest version looks like."
+      - page: app-mission-statement
+        quote: "Give the three questions thirty minutes to an hour. Longer drifts into analysis paralysis."
+      - page: app-mission-statement
+        quote: "Leave details and edge cases for later; they come up anyway once you place elements in the interface."
+  - id: design-your-app:S3
+    verdict: covered
+    evidence:
+      - page: app-mission-statement
+        quote: "Keep the statement to one sentence. If it runs longer, narrow it."
+      - page: app-mission-statement
+        quote: "If the statement holds two ideas → apply the parent-child method: the idea the other depends on is the parent and stays; the dependent idea is the child and becomes a feature."
+      - page: app-mission-statement
+        quote: "Benchmark every feature and every design item against the statement: does it help the app do its one thing better?"
+  - id: design-your-app:S4
+    verdict: covered
+    evidence:
+      - page: target-audience
+        quote: "Think through who is most likely to use the app: their habits, how they like to be addressed, what matters to them and what does not."
+      - page: target-audience
+        quote: "If you think the app is for everyone → reconsider. It probably is not, and even a very large audience has overlaps and shared traits to find and design for."
+      - page: target-audience
+        quote: "Use the audience to find pain points sooner, and to see what not to build as clearly as what to build."
+  - id: design-your-app:S5
+    verdict: covered
+    evidence:
+      - page: version-one-scope
+        quote: "Sort the features with the mission statement into three groups: what to do now, what you might do later, and what you will not do at all."
+      - page: version-one-scope
+        quote: "Make \"now\" one major feature, a few supporting ones and one nice-to-have touch of polish."
+      - page: version-one-scope
+        quote: "Cut features, never design: a 1.0 leaves features for later releases, not design considerations."
+  - id: design-your-app:S6
+    verdict: covered
+    evidence:
+      - page: target-audience
+        quote: "If the reason for the app is \"this exists already, but I can do it better\" → go ahead; the book counts that as a good reason."
+      - page: ipad-design
+        quote: "Plan to ship on iPad: the author thinks the answer should nearly always be yes, and that if iPad is not in the first version, it should follow shortly after."
+      - page: target-audience
+        quote: "Pick a few North Star apps that you look up to, keep them on your Home Screen, and go back to them early and whenever you are stuck."
+  - id: design-scattering:T1
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "Draw on a sheet of paper or in any iPad app that lets you draw; keep everything low fidelity."
+      - page: flow-sketching
+        quote: "Aim at the flow, not the look: how people move through the app's functions, and which screens that takes."
+  - id: design-scattering:T2
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "If more than one navigation pattern could fit (a tab bar, a navigation stack, something else) → sketch them out before you choose, to get a feel for where each might lead."
+      - page: flow-sketching
+        quote: "Picture each sketched option in high fidelity, as if you opened the running app with it. Ask how it feels and whether one works better than the others."
+      - page: flow-sketching
+        quote: "Stay shallow. If a flow will exist (a subscription), note that it is part of the flow; do not write out all of its copy or designs here."
+  - id: design-scattering:T3
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "If the app has any sign-up → defer it so people can use the app without one"
+      - page: flow-sketching
+        quote: "Keep the splash page minimal and bring in monetization only after the app has proven its value"
+  - id: design-scattering:T4
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "Then walk through the rest of the app, every place people could go, until all main screens are sketched."
+      - page: flow-sketching
+        quote: "Time-box decisions about data access and API providers: take a good compromise between value and utility and move on, instead of comparing prices for days."
+      - page: flow-sketching
+        quote: "Add no screens or features beyond version one; the low-friction medium makes it tempting"
+  - id: design-scattering:T5
+    verdict: covered
+    evidence:
+      - page: version-one-scope
+        quote: "Keep moving: ambiguity and indecision kill a product's momentum, so work fast and iteratively."
+      - page: flow-sketching
+        quote: "Aim at the flow, not the look: how people move through the app's functions, and which screens that takes."
+  - id: design-scattering:S1
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "Draw on a sheet of paper or in any iPad app that lets you draw; keep everything low fidelity."
+      - page: flow-sketching
+        quote: "Aim at the flow, not the look: how people move through the app's functions, and which screens that takes."
+  - id: design-scattering:S2
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "If more than one navigation pattern could fit (a tab bar, a navigation stack, something else) → sketch them out before you choose, to get a feel for where each might lead."
+      - page: flow-sketching
+        quote: "Aim at the flow, not the look: how people move through the app's functions, and which screens that takes."
+  - id: design-scattering:S3
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "Start at the splash page and decide three things: how much to tell people up front, whether there is a sign-up flow, and whether to show subscription pricing."
+      - page: flow-sketching
+        quote: "If the app has any sign-up → defer it so people can use the app without one"
+      - page: flow-sketching
+        quote: "Keep the splash page minimal and bring in monetization only after the app has proven its value"
+  - id: design-scattering:S4
+    verdict: covered
+    evidence:
+      - page: flow-sketching
+        quote: "Then walk through the rest of the app, every place people could go, until all main screens are sketched."
+      - page: flow-sketching
+        quote: "If a decision is open (pick stocks during onboarding, or show some right away) → draw several scenarios, keep the one that feels right and drop the rest."
+      - page: flow-sketching
+        quote: "Time-box decisions about data access and API providers: take a good compromise between value and utility and move on, instead of comparing prices for days."
+notes: "No gaps found; all 29 units are covered. design-your-app:T5 (the p.416 TL;DR) is carried only indirectly: no wiki page cites p.416, and the quoted line (app-mission-statement, the three questions before any design tool) states the same precondition without that page, so I marked it covered rather than no-rule; the tool accepts it because takeaways are checked against the chapter only. Nothing outside the units contradicted a page. Small observations, none a gap: target-audience says users like to be 'addressed' where p.408 says 'communicated with'; the 'AutoLayout' spelling the tool lists for design-your-app:S6 is the book's prose spelling of a product name and the wiki uses 'Auto Layout', which is fine under AGENTS.md. Several Spend Stack and MiniStocks examples and the iOS device table (p.414, cropped) are on the pages as Examples only, which is enough since the text relies on none of their detail."

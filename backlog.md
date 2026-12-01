@@ -731,6 +731,30 @@ What the 6.3 adjudicators found hard to apply. Points that AGENTS.md now settles
 - **New questions** went to Open questions and Suspected book errors above; each names its page.
 - **Template revision.** The items marked "Open, template revision" under both Rule friction sections come due now that 6.3 has changed the pages: one `design` operation that brings every page of a type in line.
 
+## Coverage check (6.4)
+
+`meta/verify/coverage.md` (generated from `meta/verify/coverage/`) judges all 910 units: covered 889, partial 5, missing 2, no-rule 14. Every takeaway and every Tips section of the book reaches a page, except for 7 pieces of `detail` guidance, and all 7 are now on a page (a11y-basics p.21, a11y-dynamic-type p.210, ux-sf-symbols p.968, tech-low-power p.1147, tech-machine-learning p.1183, ux-keyboards pp.887-888, ux-context-menus pp.846-847). No `rule`-level gap was found. 5 gaps came from the 22 batch checkers (Sonnet) and the 6 supplements for the units the TOC lacks; 2 came from a blind audit by three Opus agents of 24 long `covered` units (about 200 pieces of guidance), which the first checkers had marked `covered`.
+
+- **Details left out on purpose.** Each is `detail` that no rule depends on, or its page is full (a page holds at most 150 lines). The `no-rule` units are listed in the report with their reasons.
+  - `sf-symbols`: symbols adapt to the light or dark interface style (design-color p.538; the page's sources do not include design-color).
+  - `ipad-design` or the `design` hub: "design for each device on its own" is stated only in the intro of `polish-for-ipad` (design-devices, takeaway 1).
+  - `uikeycommand`: `UICommand` is named on no page (ux-keyboards, Tips on menus).
+  - `qlpreviewcontroller` (149 lines): the context-menu sample for `QLPreviewSceneActivationConfiguration` is linked, not shown (ux-quick-look p.685); the book says `URL` and `NSURL` bridge both ways, the page says one way (ux-quick-look).
+  - `search`: no Rule says to add search; the page's intro carries it (ux-search takeaway 1).
+  - `live-photos`: the advantages of `PHPickerViewController` over `UIImagePickerController` (more selectable assets, steadier with large assets, more input validation), and that `UIImagePickerController` is not officially deprecated (tech-live-photos, How it Works).
+  - `maps` (146 lines): names about 10 of the book's 39 point-of-interest categories and gives the total (tech-maps).
+  - `uttype`: the book says to be sure to implement a custom type for AirDrop; the page says you can create one (tech-airdrop takeaway 3). AirPrint custom rendering: a regular graphics renderer also works outside PDF, and `UIPrintPageRenderer` runs with or without formatters.
+  - `share-and-action-extensions`: in Objective-C the bare principal class name is enough; `cssearchableindex`: a custom content type's thumbnail can be reused for Spotlight.
+  - `privacy-principles`: "advocate for less tracking in your organization" (tech-security). `pencilkit`: the screenshot gesture is a Pencil swipe from the bottom-left corner, and a left-handed toggle suits more than drawing apps.
+  - `accessibility-inspector`: any ritual works for a testing habit, such as a pomodoro timer (a11y-inspector); `accessibility`: SwiftUI's declarative state tracking posts accessibility notifications for you (a11y-swiftui p.323).
+  - `accessibility`: the hub names none of the four protocols that a11y-behaviors takeaways 3 to 5 point at; their own pages carry them. `UIAccessibilityContainer` appears only in the a11y-basics takeaway and on no page.
+  - `xcode-schemes`: what Product > Analyze does (journal-schemes p.1452).
+  - `undo-and-redo`: the SF Symbol name `arrow.uturn.backward` stays in a `**Not in the book:**` bullet because only a figure prints it (ux-undo).
+  - Book slip: ux-keyboards ends with a stray author note ("NEXT: make images, do the rest."). It is on no page.
+- **For the next faithfulness pass.** `keychain` line 22 pairs the keychain with `LAContext` and cites pp.1266-1268, but only p.1268 touches Local Authentication; the "stores versus asks" pairing may be the writer's framing. `playfulness` carries the softer "don't be patronizing" wording, while takeaway 5 of design-playfulness says never to use playful copy in error messages. `environment-variables` line 89 says the book prints these names and lists 8 of the 19 dyld variables, while `measuring-launch-time` prints all 19.
+- **Tool changes made on the way.** `coverage.py` first built its Tips units from the TOC's level-2 entries, and `raw/toc.yaml` lacks 30 `###` headings of Tips sections (27 after the TL;DR ones). The tool now makes a unit of every such heading, numbered after the listed ones so earlier reports stay valid, and adds them to no batch's size. Six batches got a supplement check for them: all 27 covered, none a gap. Whether `raw/toc.yaml` should list these headings is a `restructure` question and stays open (the extraction and every card use the TOC as it is).
+- **Rubric friction.** The checkers' notes led to six changes in `meta/templates/coverage.md`: the minimum quote length (4 words, no maximum enforced), quotes that join two table cells, list items under a cited lead-in that inherit no citation, takeaways that the script checks against the chapter only, takeaways that point at another chapter's page, and hint names that are file names or screenshot text. **Open:** the cap of three evidence quotes is tight for units with five or more pieces; the script could allow more for a `covered` unit.
+
 ## Unverified currency checks
 
 <!-- Version-sensitive claims that couldn't be checked against current Apple documentation. -->

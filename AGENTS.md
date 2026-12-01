@@ -26,14 +26,15 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `meta/manifest.yaml` | Every wiki page, planned before it is written: type, sources, links, writing batch | agent, human approves |
 | `meta/templates/` | Starting point for every card and page, one per page type | human + agent |
 | `meta/verify/` | Faithfulness check: one report per cluster in `reports/` (findings, not edits), one decision per finding in `decisions/`, and the merged `report.md` (generated) | agent, `tools/faithfulness.py merge` |
+| `meta/verify/coverage/` | Coverage check: one report per batch of chapters (a verdict for every takeaway and Tips section, with the gaps and, later, how each was resolved), and the merged `meta/verify/coverage.md` (generated) | agent, `tools/coverage.py merge` |
 | `meta/evals/` | Eval questions and scores. `runs/` is gitignored | agent |
 | `wiki/<slug>.md` | Knowledge pages | agent |
 | `index.md` | Catalog of all pages. **Generated** | `build` |
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
-| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `build_skill.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository | agent |
+| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `build_skill.py` | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py` for the two checks | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -375,6 +376,14 @@ A fresh checker, never the page's writer, compares each page with the raw pages 
 3. A second agent decides every finding (Phase 6.3, rubric [meta/templates/adjudication.md](meta/templates/adjudication.md)): fix the page, reject the finding, or move the question to `backlog.md`. It records each decision with a note in `meta/verify/decisions/<cluster>.yaml`. A fix that changes a page's rules, code or sources follows the manifest and lint rules like any edit. `check --decided` makes a finding without a decision an error; `merge` writes the decisions into `report.md`. Log it as `verify`.
 4. `digest-prep` lists the digests' high-risk version-sensitive claims with their book pages, for the same kind of check before a currency pass.
 
+### Check coverage
+
+The faithfulness check goes from the page to the book. This check goes the other way: does every takeaway and every Tips section of the book reach a wiki page? A fresh checker, never the page's writer, judges it; it reports and edits nothing.
+
+1. `uv run tools/coverage.py units` lists the **units**: each chapter's takeaways (or, for a chapter without that section, the main points of its source card), and its Tips subsections, every `###` heading of the Tips section, also those that `raw/toc.yaml` leaves out (or, for a chapter without Tips, its content sections). `batches` groups the chapters; `prep [batch …]` writes `meta/work/coverage/<batch>/units.md`: the raw text of every unit, the wiki items whose citations touch its pages, and the API-like names it prints that no wiki page mentions.
+2. One checker per batch follows [meta/templates/coverage.md](meta/templates/coverage.md) and writes `meta/verify/coverage/<batch>.yaml`: a verdict for every unit (`covered`, `partial`, `missing`, `no-rule`), evidence as a verbatim line of a wiki page, and a gap for each piece of guidance that no page carries. `uv run tools/coverage.py check` validates the reports and proves every quoted line is on the page it names.
+3. Fix the gaps (Phase 6.4 step 3): add the rule to the page that owns the topic, in a bullet that cites the book, or move it to `backlog.md` ("Missing pages" or "Open questions"), or reject the gap with a reason. Record each as `resolution` on the gap. A fixed gap follows the manifest and lint rules like any edit. `check --resolved` makes an open gap an error; `merge` writes `meta/verify/coverage.md`. Log it as `verify`.
+
 ### Check currency
 
 1. Take the page's version-sensitive claims from the digests of its cited chapters (`version_sensitive`, by page), highest risk first.
@@ -429,6 +438,7 @@ uv run tools/manifest.py coverage  # what the digests teach that no planned page
 uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, backlog gaps
 uv run tools/wiki.py lint      # structure, citation and link rules; exit 1 on errors (also: lint <slug|cluster>, lint --complete)
 uv run tools/faithfulness.py check     # validate the checkers' reports and the 6.3 decisions (also: check --decided, prep, merge, codediff, digest-prep)
+uv run tools/coverage.py check         # validate the coverage reports (also: units, batches, prep, check --resolved, merge)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
 grep "^## \[" log.md | tail    # recent operations

@@ -33,11 +33,11 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 5.1 Pilot cluster, critique, templates locked
     - [x] 5.2 Fan out over all manifest clusters
     - [x] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
-- [ ] **Phase 6: Integrate and verify**
+- [x] **Phase 6: Integrate and verify**
     - [x] 6.1 Integration and `overview.md`
     - [x] 6.2 Faithfulness check
     - [x] 6.3 Adjudicate and fix
-    - [ ] 6.4 Coverage check
+    - [x] 6.4 Coverage check
 - [ ] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
     - [ ] 8.1 `SKILL.md`
@@ -288,6 +288,13 @@ Resolve the flagged items and rerun lint.
 Every chapter's takeaways and Tips map to at least one wiki page. Anything left over goes into a page or into `backlog.md`.
 
 **Done when:** lint is clean, the faithfulness report has no open high-severity items, and the coverage report is complete.
+
+**Result (6.4 done):** All 910 units (the takeaways, or main points, and the Tips subsections or sections of 106 chapters) are judged, and `meta/verify/coverage.md` is the report: covered 889, partial 5, missing 2, no-rule 14. Seven pieces of `detail` guidance were on no page; all seven are now on one, and nothing at `rule` level was missing. 22 Sonnet checkers took the batches after a pilot and a canary with planted deletions (5 of 5 found). They also showed that `raw/toc.yaml` lacks 30 `###` headings of the Tips sections; the tool now makes a unit of each, and six supplement checks found all 27 covered.
+
+- **Audit:** three Opus agents re-judged 24 long `covered` units blind (about 200 pieces) and found 3 missing details in 2 units, none at rule level. That is the best estimate of what the checkers miss: small details, not rules.
+- **Rubric and tooling:** `meta/templates/coverage.md`; `tools/coverage.py check --resolved` makes an open gap an error and proves each quoted line is on its page; `merge` writes the report. 14 new tests (139 in all).
+- **Backlog:** the details left out on purpose, three questions for a faithfulness pass, and the open question about listing the 30 headings in `raw/toc.yaml` ("Coverage check (6.4)").
+- **Gate:** `check --resolved` 23 of 23 reports ok; `lint --complete` 0 errors and 0 warnings; `manifest.py check`, `ingest.py check` 0 errors; `faithfulness.py check --decided` 0 of 525 open. Details are in `log.md` (`verify | Phase 6.4`).
 
 ## Phase 7: Currency pass · Opus, with documentation lookups (recommended for v1)
 

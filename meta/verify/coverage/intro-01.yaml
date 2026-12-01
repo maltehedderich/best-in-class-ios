@@ -1,0 +1,137 @@
+batch: intro-01
+units:
+  - id: intro-welcome:T1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "The book treats an app as more than an iPhone app: the same binary may run on iOS, iPadOS, tvOS, macOS, visionOS and watchOS."
+  - id: intro-welcome:T2
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Expect SwiftUI and UIKit side by side. The book covers both because some things cannot be done in SwiftUI, and UIKit fills the gap."
+  - id: intro-welcome:T3
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Read the book's \"design\" broadly: how the app looks and feels, the emotions it evokes, the technology it uses, and the way it uses an API."
+      - page: book-scope
+        quote: "The author calls design likely the most important thing, though not the only one, and the book is primarily about design, in a broad sense."
+  - id: intro-welcome:T4
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "they solved real problems but fell flat after launch, with hidden gestures as the only navigation, colors that felt off and features users expect from an iOS app missing."
+  - id: intro-welcome:S1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "The book treats an app as more than an iPhone app: the same binary may run on iOS, iPadOS, tvOS, macOS, visionOS and watchOS."
+  - id: intro-welcome:S2
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Read the book's \"design\" broadly: how the app looks and feels, the emotions it evokes, the technology it uses, and the way it uses an API."
+      - page: book-scope
+        quote: "The author calls design likely the most important thing, though not the only one, and the book is primarily about design, in a broad sense."
+  - id: intro-how-to-use:T1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "comes in five parts (accessibility, design, user experience, iOS technologies and frameworks, and general tips) and is organized to be dipped into for the task at hand, though it can also be read in order"
+  - id: intro-how-to-use:T2
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Treat design, user experience and accessibility as part of the answer, not as extras: the book holds that knowing the APIs is never enough for a great app."
+  - id: intro-how-to-use:T3
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Expect SwiftUI and UIKit side by side. The book covers both because some things cannot be done in SwiftUI, and UIKit fills the gap."
+  - id: intro-how-to-use:T4
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Almost every chapter has the same three parts; some topics, design topics among them, are long-form chapters instead"
+      - page: book-scope
+        quote: "A bullet-list breakdown of APIs, properties and techniques, where the book shows how far an API can go"
+  - id: intro-how-to-use:T5
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "If a topic is missing from the part where you expected it → look in a related part. A topic that spans areas is filed in one of them"
+  - id: intro-how-to-use:S1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "comes in five parts (accessibility, design, user experience, iOS technologies and frameworks, and general tips) and is organized to be dipped into for the task at hand, though it can also be read in order"
+      - page: book-scope
+        quote: "Getting Apple's attention; holds the core iOS topics the author expects most readers to start with"
+      - page: book-scope
+        quote: "The series is not a tutorial, though it has plenty of code samples."
+  - id: intro-how-to-use:S2
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Treat design, user experience and accessibility as part of the answer, not as extras: the book holds that knowing the APIs is never enough for a great app."
+      - page: book-scope
+        quote: "Being ready for roadblocks; the book also calls it the tips journal"
+  - id: intro-how-to-use:S3
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Expect SwiftUI and UIKit side by side. The book covers both because some things cannot be done in SwiftUI, and UIKit fills the gap."
+      - page: book-scope
+        quote: "The book calls SwiftUI young and missing pieces that UIKit fills; read that as the state of SwiftUI when the edition was written."
+  - id: intro-how-to-use:S4
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "If a topic is missing from the part where you expected it → look in a related part. A topic that spans areas is filed in one of them"
+  - id: intro-how-to-use:S5
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Almost every chapter has the same three parts; some topics, design topics among them, are long-form chapters instead"
+      - page: book-scope
+        quote: "A refresher on the API or topic for readers who need one; in some chapters this is most of the content"
+      - page: book-scope
+        quote: "A bullet-list breakdown of APIs, properties and techniques, where the book shows how far an API can go"
+  - id: intro-how-to-use:S6
+    verdict: no-rule
+    reason: "How to reach the author (a private Discord, an e-mail address, X) to report errors or suggest topics, plus a remark that the book is never finished. Nothing a coding or reviewing agent can act on; the wiki is read-only and the versioned-software point is carried from intro-scope p.15."
+  - id: intro-how-to-use:S7
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "It expects programming knowledge and teaches how to use Apple's APIs well, not how to program."
+      - page: book-scope
+        quote: "Nearly 40% of the series is about design and user experience."
+  - id: intro-scope:T1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "If the question is about a framework on the out-of-scope list below → say that the book does not cover it, and keep anything you add apart from the wiki's cited advice."
+      - page: book-scope
+        quote: "AirPlay, Apple News Format, Apple Pay, ARKit, Bonjour, Business Chat, CarPlay, Catalyst, Exposure Notifications, MusicKit"
+  - id: intro-scope:T2
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "The list names major frameworks only, and a single API may be missing even from a framework the book teaches."
+  - id: intro-scope:T3
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "Treat the book as versioned software: the author revises it every year as frameworks and tooling ship, and the out-of-scope list may change between editions."
+  - id: intro-scope:S1
+    verdict: covered
+    evidence:
+      - page: book-scope
+        quote: "If the question is about a framework on the out-of-scope list below → say that the book does not cover it, and keep anything you add apart from the wiki's cited advice."
+      - page: book-scope
+        quote: "The list names major frameworks only, and a single API may be missing even from a framework the book teaches."
+      - page: book-scope
+        quote: "Treat the book as versioned software: the author revises it every year as frameworks and tooling ship, and the out-of-scope list may change between editions."
+notes: "All 22 units (21 covered, 1 no-rule) are carried by wiki/book-scope.md, the only page that cites the three intro chapters in this batch. No gaps. Judgment calls: (1) intro-welcome:T2 is a motivating question on p.6 (where do SwiftUI and UIKit fit?). Its answer is the rule on book-scope that cites intro-how-to-use p.11, so the quote's citation does not touch p.6 and the tool may flag it; I kept it because the page states the answer and I found no better p.6 line. (2) intro-welcome:S1 holds one actionable fact (one binary can run on six platforms); the screen-size history and the SwiftUI question are motivation. (3) intro-how-to-use:S2 describes the series as 'the human interface guidelines and documentation combined into short, applicable posts'; that characterisation is on no page. I did not count it as a gap because no agent would act differently. (4) intro-how-to-use:S6 is no-rule (author's contact details). Page nits outside the units, for the style pass, not coverage: book-scope line 42 read 'and the book primarily about design' (a verb was missing; fixed in 6.4); the platform order on the page (iOS, iPadOS, tvOS, ...) differs from the printed order on p.6 (iOS, tvOS, iPadOS, ...), which is harmless. The out-of-scope table lists 17 entries as the book does, counted by the page's own grouping (10 + 1 + 1 + 4 + 1), and agrees with the book's list. The page has 85 lines, so there is room to add anything later."

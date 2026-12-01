@@ -1,0 +1,456 @@
+batch: journal-01
+units:
+  - id: journal-intro:T1
+    verdict: covered
+    evidence:
+      - page: developer-tooling
+        quote: 'Each Journal entry is one simple, actionable tip, with hardly any pictures and no large code samples, so expect a quick reference rather than a tutorial.'
+  - id: journal-intro:T2
+    verdict: covered
+    evidence:
+      - page: developer-tooling
+        quote: 'The Journal, the book''s closing part, is a set of short entries, each one tip the author wants every developer to know, told in 1,000 words or less'
+      - page: developer-tooling
+        quote: 'Each Journal entry is one simple, actionable tip, with hardly any pictures and no large code samples, so expect a quick reference rather than a tutorial.'
+  - id: journal-intro:T3
+    verdict: covered
+    evidence:
+      - page: developer-tooling
+        quote: 'The entries are written to be read in a spare five minutes: short and digestible, the opposite of dense technical reading.'
+  - id: journal-intro:S1
+    verdict: covered
+    evidence:
+      - page: developer-tooling
+        quote: 'Small workflow tricks pay off for years: the Journal opens with the author learning custom Xcode schemes from an experienced colleague at his first job'
+      - page: developer-tooling
+        quote: 'The entries are written to be read in a spare five minutes: short and digestible, the opposite of dense technical reading.'
+
+  - id: journal-environment:T1
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'Edit the scheme, then Run → Arguments, and add the pair under Environment Variables.'
+      - page: launch-arguments
+        quote: 'Choose Edit Scheme from the target in Xcode, then Run → Arguments.'
+  - id: journal-environment:T2
+    verdict: covered
+    evidence:
+      - page: launch-arguments
+        quote: 'A launch argument is a dash-prefixed name, usually followed by a value, that you add to an Xcode scheme. It adds or overrides a `UserDefaults` value for that one process'
+      - page: launch-arguments
+        quote: 'Repeats every localized string, to test layouts with long text'
+  - id: journal-environment:T3
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'If you need a developer toggle you can check at any point while the app runs → the author prefers an environment variable to a launch argument'
+      - page: environment-variables
+        quote: 'If you want to unlock paid features while developing → add `ForcePro` with the value `true` and check it before the entitlement check.'
+  - id: journal-environment:T4
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'To keep the flags in one place, the book wraps each in a static property of `EnvironmentConfig`.'
+      - page: environment-variables
+        quote: 'If you need demo data or a demo team → add a flag and read it from one small config struct.'
+  - id: journal-environment:T5
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'Metal and other Apple frameworks document debugging variables; the book says they are easy to miss, so look in the docs of each API.'
+      - page: environment-variables
+        quote: 'Find objects you access after they were released'
+  - id: journal-environment:S1
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'Edit the scheme, then Run → Arguments, and add the pair under Environment Variables.'
+      - page: launch-arguments
+        quote: 'Type it as a dash, the name, a space and the value: `-NSDoubleLocalizedString YES`. Some arguments take no value.'
+      - page: environment-variables
+        quote: '"Environment variable" means something else in SwiftUI: values the framework propagates through the view tree.'
+  - id: journal-environment:S2
+    verdict: covered
+    evidence:
+      - page: launch-arguments
+        quote: 'If you need to test long strings → pass `-NSDoubleLocalizedString YES`.'
+      - page: launch-arguments
+        quote: 'If you need a developer toggle your own code reads at launch (a debug flag, a profiling switch, a flag that jumps to a new screen) → add your own argument.'
+      - page: launch-arguments
+        quote: 'Read it by name, without the dash'
+  - id: journal-environment:S3
+    verdict: covered
+    evidence:
+      - page: environment-variables
+        quote: 'The variable belongs to that scheme and process, so it cannot slip into a production build'
+      - page: environment-variables
+        quote: 'If you want to unlock paid features while developing → add `ForcePro` with the value `true` and check it before the entitlement check.'
+      - page: environment-variables
+        quote: 'Metal and other Apple frameworks document debugging variables; the book says they are easy to miss, so look in the docs of each API.'
+
+  - id: journal-plist-keys:T1
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'A missing key can crash the app, for instance when it touches a hardware resource without the matching key.'
+      - page: info-plist-keys
+        quote: 'If the app touches hardware or a protected resource → add its privacy key first.'
+  - id: journal-plist-keys:T2
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Separate `.plist` files for debug and release builds are possible; set the paths in the build settings.'
+  - id: journal-plist-keys:T3
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Says the app does not use encryption, so you skip the App Store Connect prompt'
+      - page: info-plist-keys
+        quote: 'The view controller the extension presents itself with, to replace the template''s default'
+      - page: info-plist-keys
+        quote: 'The current version, for a Settings screen or debugging files'
+  - id: journal-plist-keys:T4
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'The syntax it gives is `[propety list key]-[Apple platform]~[Apple Device]`; platforms are `iphoneos` and `macos`, devices are `iphone` and `ipad`.'
+  - id: journal-plist-keys:S1
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'A missing key can crash the app, for instance when it touches a hardware resource without the matching key.'
+      - page: info-plist-keys
+        quote: 'A modern SwiftUI template may not show an `info.plist`; adding a privacy key, such as camera access, creates one.'
+      - page: info-plist-keys
+        quote: 'Separate `.plist` files for debug and release builds are possible; set the paths in the build settings.'
+  - id: journal-plist-keys:S2
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'If you want to handle Spotlight searches inside your app → set `CoreSpotlightContinuation`'
+      - page: info-plist-keys
+        quote: 'Enables Core Spotlight continuation, so the app can handle searches that come from Spotlight'
+  - id: journal-plist-keys:S3
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'If you need Siri to recognize your app by another name → set `INAlternativeAppNames`.'
+      - page: info-plist-keys
+        quote: 'Other names Siri recognizes the app by'
+  - id: journal-plist-keys:S4
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'If the status bar style should come from the view controller → use `UIViewControllerBasedStatusBarAppearance`'
+      - page: info-plist-keys
+        quote: 'Whether the view controller present determines the status bar style'
+  - id: journal-plist-keys:S5
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Changes True Tone behavior, for apps that do not mesh with color shifts'
+      - page: info-plist-keys
+        quote: 'String: `UIWhitePointAdaptivityStyleStandard`, `…Reading`, `…Photo`, `…Video`, `…Game`'
+  - id: journal-plist-keys:S6
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Whether the view controller present determines the status bar style'
+      - page: info-plist-keys
+        quote: 'The book lists `UIViewControllerBasedStatusBarAppearance` twice, with the same text.'
+  - id: journal-plist-keys:S7
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: '`YES` means the app handles the original of a file passed to it, not a copy'
+  - id: journal-plist-keys:S8
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'The user-visible app name on the Home Screen, recognized by Siri'
+  - id: journal-plist-keys:S9
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: '`CFBundleIdentifier` | String | The app''s bundle identifier'
+  - id: journal-plist-keys:S10
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'The current version, for a Settings screen or debugging files'
+  - id: journal-plist-keys:S11
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'If an extension must appear in the share sheet → set `NSExtensionActivationRule`'
+      - page: info-plist-keys
+        quote: 'The rules for showing an app extension in the share sheet'
+  - id: journal-plist-keys:S12
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'The view controller the extension presents itself with, to replace the template''s default'
+  - id: journal-plist-keys:S13
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Array of strings: `UIDocumentPickerModeImport`, `…Open`, `…ExportToService`, `…MoveToService`'
+      - page: info-plist-keys
+        quote: 'The document picker modes the app supports'
+  - id: journal-plist-keys:S14
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: '`NSExtensionJavaScriptPreprocessingFile` | String | A JavaScript file for a Share extension'
+      - page: nsextensioncontext
+        quote: 'If the extension should offer a JavaScript file for a share extension → use `NSExtensionJavaScriptPreprocessingFile`'
+  - id: journal-plist-keys:S15
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Says the app does not use encryption, so you skip the App Store Connect prompt'
+  - id: journal-plist-keys:S16
+    verdict: covered
+    evidence:
+      - page: info-plist-keys
+        quote: 'Open the file in Xcode and click the plus icon for a menu of hundreds of keys, shown as human-readable names rather than raw keys.'
+      - page: info-plist-keys
+        quote: 'The syntax it gives is `[propety list key]-[Apple platform]~[Apple Device]`; platforms are `iphoneos` and `macos`, devices are `iphone` and `ipad`.'
+
+  - id: journal-simctl:T1
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: '`simctl` is part of the Xcode install; there is nothing else to download.'
+      - page: simctl
+        quote: 'Check which Xcode the tools point to with `xcode-select --print-path`.'
+  - id: journal-simctl:T2
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need a video of the Simulator → use `simctl io` with `recordVideo`.'
+      - page: simctl
+        quote: 'Screenshot; .png, .tiff, .bmp, .gif and .jpeg are supported'
+  - id: journal-simctl:T3
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'Every subcommand takes a device. `booted` stands for the running device. If several run, `simctl` picks one, and the book uses `booted` throughout.'
+      - page: simctl
+        quote: 'To name a device, take its UDID from `xcrun simctl list`.'
+  - id: journal-simctl:T4
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need a log of everything in a Simulator session → use `simctl diagnose`, and keep the result private.'
+      - page: simctl
+        quote: 'The dump holds personal information, accounts, file paths, IP addresses and installed apps'
+  - id: journal-simctl:T5
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need to test a deep link or a custom URL scheme → use `simctl openurl`.'
+      - page: simctl
+        quote: 'Opens the URL on the device, in Safari for a web URL'
+  - id: journal-simctl:S1
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: '`simctl` is a command-line utility inside `xcrun` that controls the iOS Simulator from Terminal, from device bookkeeping to recording video.'
+      - page: simctl
+        quote: 'Check which Xcode the tools point to with `xcode-select --print-path`.'
+      - page: simctl
+        quote: 'The selected Xcode; a beta shows `Xcode-Beta`'
+  - id: journal-simctl:S2
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need a video of the Simulator → use `simctl io` with `recordVideo`.'
+      - page: simctl
+        quote: 'Screenshot; .png, .tiff, .bmp, .gif and .jpeg are supported'
+      - page: simctl
+        quote: 'The record destination can be a URL that sets up a server socket to pipe video over.'
+  - id: journal-simctl:S3
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'Every subcommand takes a device. `booted` stands for the running device. If several run, `simctl` picks one, and the book uses `booted` throughout.'
+      - page: simctl
+        quote: 'Lists device pairs, types, availability and runtimes, with UDIDs'
+      - page: simctl
+        quote: 'Same screenshot, with a UDID for the device'
+  - id: journal-simctl:S4
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need a log of everything in a Simulator session → use `simctl diagnose`, and keep the result private.'
+      - page: simctl
+        quote: 'The dump holds personal information, accounts, file paths, IP addresses and installed apps'
+  - id: journal-simctl:S5
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: 'If you need to test a deep link or a custom URL scheme → use `simctl openurl`.'
+      - page: simctl
+        quote: 'Opens a custom scheme with parameters; plain `sms:` opens Messages'
+  - id: journal-simctl:S6
+    verdict: covered
+    evidence:
+      - page: simctl
+        quote: '`xcrun simctl icloudsync booted` | Forces an iCloud sync'
+      - page: simctl
+        quote: '`xcrun simctl erase booted` | Resets device content and settings'
+      - page: simctl
+        quote: '`xcrun simctl launch booted (ID)` | Launches an app by bundle ID'
+
+  - id: journal-vmmap:T1
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'Pick the argument: a process identifier, a process name or the name of a `.memgraph` file.'
+      - page: vmmap
+        quote: 'A memory graph file is the book''s preferred argument, and it helps to diagnose memory leaks, among other issues.'
+  - id: journal-vmmap:T2
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'The summary coalesces regions, so you see where things stand instead of every region'
+      - page: vmmap
+        quote: 'The book says dirty and swapped memory is what you probably need to address.'
+  - id: journal-vmmap:T3
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'To pull one framework out of the long output, pipe through `grep`'
+      - page: vmmap
+        quote: 'The app''s footprint, about 70 MB in the book''s example with a full-size image'
+  - id: journal-vmmap:T4
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'Run the command on the optimized build''s memory graph after downsampling, with the same flags, to compare.'
+      - page: image-downsampling
+        quote: 'Confirm a saving by measuring memory before and after, for example with `vmmap` on two memory graphs.'
+  - id: journal-vmmap:T5
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'If you want a graphical view of the same data → use Instruments, with the Allocations or VM Tracker template.'
+  - id: journal-vmmap:S1
+    verdict: covered
+    evidence:
+      - page: vmmap
+        quote: 'Pick the argument: a process identifier, a process name or the name of a `.memgraph` file.'
+      - page: vmmap
+        quote: 'The book says dirty and swapped memory is what you probably need to address.'
+      - page: vmmap
+        quote: 'If you suspect an image was not downsampled → look at the `Image IO` row and the physical footprint, fix it, and measure again.'
+
+  - id: journal-plutil:T1
+    verdict: covered
+    evidence:
+      - page: plutil
+        quote: 'If you want an app''s `Info.plist` in code → convert it to a Swift dictionary.'
+      - page: plutil
+        quote: 'Add `-header` to generate a header file'
+      - page: plutil
+        quote: 'If a third-party tool needs another format → convert to XML, binary or JSON.'
+  - id: journal-plutil:T2
+    verdict: covered
+    evidence:
+      - page: plutil
+        quote: 'If you want to edit a plist by hand → the author likes to convert it to JSON for easier editing, then put it back to XML.'
+  - id: journal-plutil:T3
+    verdict: covered
+    evidence:
+      - page: plutil
+        quote: 'If you changed a plist and need to know it is still valid → lint it.'
+      - page: plutil
+        quote: '`-insert`, `-replace`, `-remove` | Add, replace or remove keys'
+  - id: journal-plutil:S1
+    verdict: covered
+    evidence:
+      - page: plutil
+        quote: '`plutil` is a command-line tool from Xcode Tools for `.plist` files: it checks that a file is valid, edits it, and converts it between formats.'
+      - page: plutil
+        quote: 'If you want to edit a plist by hand → the author likes to convert it to JSON for easier editing, then put it back to XML.'
+      - page: plutil
+        quote: 'If you changed a plist and need to know it is still valid → lint it.'
+
+  - id: journal-schemes:T1
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'If you test another language often → make a scheme with a language [launch argument](launch-arguments.md), so you skip the Settings app.'
+  - id: journal-schemes:T2
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'Tasks before and after a build, launch arguments, environment variables, LLDB init file, build configuration, diagnostics, options'
+      - page: xcode-schemes
+        quote: 'Runtime checks; they affect build times and LLDB | Turn them off when finished'
+  - id: journal-schemes:T3
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'If you always profile with the same Instruments template → set it once under Profile.'
+      - page: xcode-schemes
+        quote: 'Pick the one you use most; default is the template chooser'
+  - id: journal-schemes:T4
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'Builds the target''s dependencies in the listed order; this can make builds slower, and the book calls it deprecated'
+      - page: xcode-schemes
+        quote: 'Build in parallel unless a legacy setup forces otherwise'
+  - id: journal-schemes:T5
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'If you need pushes from APNS during a test → run with the Release build configuration.'
+  - id: journal-schemes:S1
+    verdict: covered
+    evidence:
+      - page: xcode-schemes
+        quote: 'A new project starts with one scheme, and each new target, a widget extension for instance, gets its own. One scheme can build several targets.'
+      - page: xcode-schemes
+        quote: 'Builds the target''s dependencies in the listed order; this can make builds slower, and the book calls it deprecated'
+      - page: xcode-schemes
+        quote: 'Runtime checks; they affect build times and LLDB | Turn them off when finished'
+
+  - id: journal-assets:T1
+    verdict: covered
+    evidence:
+      - page: development-assets
+        quote: 'A development asset catalog is an asset catalog that Xcode ignores when it archives the app, so what you put in it never ships.'
+  - id: journal-assets:T2
+    verdict: covered
+    evidence:
+      - page: development-assets
+        quote: 'A new Xcode project has one by default: Preview Assets, inside the Preview Content group.'
+      - page: development-assets
+        quote: 'An existing project, or a new target without one, can add it in the target''s General settings, in the Development Assets section near the bottom.'
+  - id: journal-assets:T3
+    verdict: covered
+    evidence:
+      - page: development-assets
+        quote: 'If a preview needs realistic images or media → put them in the development asset catalog and load them like any asset.'
+      - page: development-assets
+        quote: 'If a preview or test needs mock `.json` for a `Codable` model, or a raw data file → keep that file there too.'
+  - id: journal-assets:T4
+    verdict: covered
+    evidence:
+      - page: development-assets
+        quote: 'The catalogs are configured per target.'
+      - page: development-assets
+        quote: 'The book''s habit is to reference development assets only from preview code'
+  - id: journal-assets:S1
+    verdict: covered
+    evidence:
+      - page: development-assets
+        quote: 'A development asset catalog is an asset catalog that Xcode ignores when it archives the app, so what you put in it never ships.'
+      - page: development-assets
+        quote: 'An existing project, or a new target without one, can add it in the target''s General settings, in the Development Assets section near the bottom.'
+      - page: development-assets
+        quote: 'The book''s habit is to reference development assets only from preview code'
+notes: 'No gaps found in this batch; every unit is covered. Where a single table cell was under 6 words I quoted two adjacent cells of the row, joined by the pipe; the tool accepts these. Outside the units: (1) The Analyze tab on journal-schemes p.1452 says Product -> Analyze runs the static analyzer, which finds logic errors, potential Objective-C bugs and security issues, and that its only setting is the build configuration. xcode-schemes line 43 gives only the setting and never says what Analyze does or that it is reached through Product -> Analyze (Product -> Profile is named). I judged this a detail an agent would not err without, so I did not report it as a gap. (2) The tool lists API-like names as "mentioned by no page" that are in fact carried in abbreviated form: info-plist-keys prints `…Reading`, `…Photo`, `…Video`, `…Game` for the UIWhitePointAdaptivityStyle values and `…Open`, `…ExportToService`, `…MoveToService` for the UIDocumentPickerModes values, so UIWhitePointAdaptivityStyleGame/Photo/Reading/Video and UIDocumentPickerModeOpen/ExportToService/MoveToService are false positives (the page abbreviates, it does not omit). The other listed names (the UserDefaults dump keys, plutil sample keys, TestScheme, buffer.sampleComposerDemo, headerTitle, shouldAddDemoData/shouldAddDemoTeam) are incidental sample detail, not taught. (3) journal-intro T1-T3 and S1 are the book''s framing of itself; I marked them covered because developer-tooling states them under Principles, though no agent would act differently without them (no-rule would also be defensible). (4) journal-plist-keys S4 and S6 are the same entry that the book prints twice (p.1431 and p.1432); the wiki flags the duplicate on info-plist-keys. No page contradicts a unit.'

@@ -28,6 +28,7 @@ Dynamic Type, around since iOS 7, lets every user read text at the size they pic
 - If the old font had a weight you want to keep → in SwiftUI, add `.fontWeight` after the style; in UIKit, the style's own weight replaces it unless you use the custom-weight approach on [Custom fonts and weights](dynamic-type-custom-fonts.md). [@a11y-adaptable pp.242-244]
 - If you use a custom font, or a glyph or control should grow with the text → scale it with `UIFontMetrics` ([UIFontMetrics](uifontmetrics.md)); SwiftUI scales a custom font relative to a text style. [@a11y-dynamic-type p.197; @a11y-dynamic-type p.208]
 - Plan for Dynamic Type when a feature or app is new. Retrofitting a mature app is painful, and the work spans design, accessibility and engineering. [@a11y-dynamic-type pp.209-210]
+- Expect Dynamic Type to touch the architecture: a simple container view should probably be a stack view, so the layout can change its axis at large sizes. [@a11y-dynamic-type p.210]
 - Check again for hardcoded sizes after quick design tweaks and messy merges; that is how they reach production. [@a11y-adaptable p.244]
 
 ## How it works

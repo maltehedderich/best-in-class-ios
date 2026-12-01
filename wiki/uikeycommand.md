@@ -36,7 +36,7 @@ last_reviewed: 2026-12-01
 | `insertChild(_:atStartOfMenu:)` | method | Adds a menu inside a stock menu such as `.edit` | [@ux-keyboards p.881] |
 | `insertSibling(_:afterMenu:)` | method | Adds a menu next to a stock one, such as `.view` | [@ux-keyboards p.891] |
 | `insertChild(_:atEndOfMenu:)` | method | Adds more to a custom menu, by its `identifier` | [@ux-keyboards p.891] |
-| `UIResponderStandardEditActions` | protocol | `cut(_:)`, `copy(_:)`, `paste(_:)`, `selectAll(_:)`, `toggleBoldface(_:)`, `toggleItalics(_:)`, `toggleUnderline(_:)`, `increaseSize(_:)`, `decreaseSize(_:)` | [@ux-keyboards pp.887-888] |
+| `UIResponderStandardEditActions` | protocol | Any `UIView` or `UIViewController` can override these, since each is a `UIResponder`: ⌘X `cut(_:)`, ⌘C `copy(_:)`, ⌘V `paste(_:)`, ⌘A `selectAll(_:)`, ⌘B `toggleBoldface(_:)`, ⌘I `toggleItalics(_:)`, ⌘U `toggleUnderline(_:)`, ⌘+ `increaseSize(_:)`, ⌘- `decreaseSize(_:)` | [@ux-keyboards pp.887-888] |
 | `pressesBegan`, `pressesEnded` | `UIResponder` methods | Raw key presses, read from `press.key?.keyCode` | [@ux-keyboards pp.889-890] |
 | `wantsPriorityOverSystemBehavior` | `UIKeyCommand` property | Overrides system behavior for a key | [@ux-keyboards p.891] |
 | `discoverabilityTitle` | `UIKeyCommand` property | The overlay title | [@ux-keyboards p.892] |

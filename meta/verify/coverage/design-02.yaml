@@ -1,0 +1,410 @@
+batch: design-02
+units:
+  # ---------------------------------------------------------------- design-fidelity
+  - id: design-fidelity:T1
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "Decide when to pay the time cost: up front in a design file, or along the way as questions come up in code."
+  - id: design-fidelity:T2
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "Less guessing: flows, button placement and text fit are settled. Faster implementation: the file is a blueprint. Predefined components | Takes a lot of time. Golden path: mockups assume ideal data"
+      - page: high-or-low-fidelity
+        quote: "Check a high fidelity design against real data before you build it; if someone else made it, challenge them to cover the gaps."
+  - id: design-fidelity:T3
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "If you design mostly in code → set up a loose design system somewhere, so you need not run the app to learn what color a section header is."
+      - page: high-or-low-fidelity
+        quote: "Instant gratification: the app is on a device early. Design and implementation happen together"
+      - page: high-or-low-fidelity
+        quote: "Time is a gamble: every change needs a simulator or device. No reference: you look up your design system in code"
+  - id: design-fidelity:T4
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "If you work in a team → expect high fidelity; it is far more common in teams. Working alone, you are free to choose."
+      - page: high-or-low-fidelity
+        quote: "If you want a middle path → the author mixes both methods: a half-finished design file serves as a guideline while he finds the final look during development."
+      - page: high-or-low-fidelity
+        quote: "Try the approach you expect not to suit you. Even if you drop it, you take lessons back to your own design flow."
+  - id: design-fidelity:T5
+    verdict: covered
+    evidence:
+      - page: start-an-app-design
+        quote: "You know whether the look comes from a design file, from code or from both; a rough draft is as fine a starting point as a polished file."
+  - id: design-fidelity:S1
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "Decide when to pay the time cost: up front in a design file, or along the way as questions come up in code."
+      - page: high-or-low-fidelity
+        quote: "Choose by your strengths. Developers tend to dive into code; designers like to build a high fidelity vision of the app before Xcode is ever opened."
+      - page: high-or-low-fidelity
+        quote: "If you use a design tool but want to keep moving → make a low fidelity version of the wireframe there that settles just enough, such as colors and font sizes."
+  - id: design-fidelity:S2
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "Less guessing: flows, button placement and text fit are settled. Faster implementation: the file is a blueprint. Predefined components | Takes a lot of time. Golden path: mockups assume ideal data"
+      - page: high-or-low-fidelity
+        quote: "If you go high fidelity → define components once (buttons and their subtypes, colors, font weights) and build new screens from them."
+      - page: high-or-low-fidelity
+        quote: "Check a high fidelity design against real data before you build it; if someone else made it, challenge them to cover the gaps."
+  - id: design-fidelity:S3
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "If you design mostly in code → set up a loose design system somewhere, so you need not run the app to learn what color a section header is."
+      - page: high-or-low-fidelity
+        quote: "If a screen sits deep in the app (several taps away, with no shortcut you can add) → consider a high fidelity design for that flow even if you otherwise work in code."
+      - page: high-or-low-fidelity
+        quote: "SwiftUI suits low fidelity: it gives visual feedback while you code, and the book says it aims to end the storyboard-or-code debate."
+  - id: design-fidelity:S4
+    verdict: covered
+    evidence:
+      - page: high-or-low-fidelity
+        quote: "If you want a middle path → the author mixes both methods: a half-finished design file serves as a guideline while he finds the final look during development."
+      - page: high-or-low-fidelity
+        quote: "Consider designing directly in SwiftUI; the book argues it can be nearly as fast as a design tool, or faster, depending on your skill."
+      - page: high-or-low-fidelity
+        quote: "If you work in a team → expect high fidelity; it is far more common in teams. Working alone, you are free to choose."
+  # ---------------------------------------------------------------- design-voice
+  - id: design-voice:T1
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "Finding the voice early makes later decisions easier and keeps the app consistent"
+      - page: app-voice
+        quote: "Settle the voice early and keep it consistent. Design leaves room to break with convention, but for the voice the book says consistency pays."
+  - id: design-voice:T2
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "Look for tone in every part of the app, not only in the copy: error messages and other text, colors, fonts, navigation and the corner radius of buttons all carry it."
+      - page: app-voice
+        quote: "Tone is commonly bound to interface elements, so a new corner radius or a new typeface changes it too"
+  - id: design-voice:T3
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "Settle it once you know what the app does, who it is for and what version one looks like. The voice comes out of the goals, the audience and the mission statement."
+      - page: voice-types
+        quote: "Treat the five as examples. There are many other ways to build a voice: decide what yours is and lean into it."
+  - id: design-voice:T4
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "If the choice is yours → derive the voice from who the app is for and what it does. Then ask how it should make those people feel, and how you want them to talk about it to others."
+      - page: app-voice
+        quote: "Try to avoid two different tones competing for attention: a silly error alert over a formal settings screen does not fit."
+  - id: design-voice:S1
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "Settle the voice early and keep it consistent. Design leaves room to break with convention, but for the voice the book says consistency pays."
+      - page: app-voice
+        quote: "A wrong voice puts them off or confuses them; the right one makes them feel connected to the app"
+  - id: design-voice:S2
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "Decide the voice before colors, typography, copy and navigation. The author sees those as functions of the voice first and of design second."
+      - page: app-voice
+        quote: "Look for tone in every part of the app, not only in the copy: error messages and other text, colors, fonts, navigation and the corner radius of buttons all carry it."
+      - page: app-voice
+        quote: "Tone is commonly bound to interface elements, so a new corner radius or a new typeface changes it too"
+  - id: design-voice:S3
+    verdict: covered
+    evidence:
+      - page: voice-types
+        quote: "Treat the five as examples. There are many other ways to build a voice: decide what yours is and lean into it."
+      - page: voice-types
+        quote: "Carry the voice beyond the words. The book's examples set their tone with color, type, corner radius and how interactive the app is, as well as with copy."
+      - page: voice-types
+        quote: "A voice can be a user setting: Carrot lets people opt into a sarcastic, insulting tone that its character uses throughout the app."
+  - id: design-voice:S4
+    verdict: covered
+    evidence:
+      - page: app-voice
+        quote: "If the choice is yours → derive the voice from who the app is for and what it does. Then ask how it should make those people feel, and how you want them to talk about it to others."
+      - page: app-voice
+        quote: "Try to avoid two different tones competing for attention: a silly error alert over a formal settings screen does not fit."
+      - page: app-voice
+        quote: "Consider a voice that sets the app apart: a less serious take on a field of \"all business\" apps, or the reverse. Used well, a voice can become a competitive advantage."
+  # ---------------------------------------------------------------- design-navigation
+  - id: design-navigation:T1
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "Navigation should work in the background. People only notice it when it is bad, confusing or broken, so if they talk or think about it, the design has gone wrong"
+  - id: design-navigation:T2
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "If the app's primary content is of one central type (Settings holds settings, Mail holds mail) → use hierarchical navigation"
+      - page: navigation-structure
+        quote: "If the app has several distinct content categories that would make little sense bundled together → use flat navigation, usually a tab bar with one tab per path"
+      - page: navigation-structure
+        quote: "If the experience itself should lead (a game, an immersive magazine, a learning app for kids, an IDE) → use context- or experience-driven navigation"
+  - id: design-navigation:T3
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "Use the stock UIKit and SwiftUI navigation controls, and use navigation bars and tab bars the way they were designed."
+      - page: navigation-structure
+        quote: "Don't reinvent navigation: people want to reach the content, not learn a new way to move around."
+      - page: navigation-structure
+        quote: "In a left-to-right locale, a pushed screen slides in from the right edge. A push from the left feels wrong, and stock controls make it nearly impossible."
+  - id: design-navigation:T4
+    verdict: covered
+    evidence:
+      - page: navigation-on-ipad
+        quote: "Consider revisiting the iPhone navigation structure for iPad; it may not work quite as well there. An app stretched to fill the space is only the baseline effort."
+      - page: navigation-on-ipad
+        quote: "Branch the navigation on the horizontal size class, not on `UIDevice.current.userInterfaceIdiom == .pad`, which the book says is almost never what you want."
+  - id: design-navigation:T5
+    verdict: covered
+    evidence:
+      - page: row-selection-on-pop
+        quote: "Deselect it when the user pops the pushed view off the stack, so the highlight fades during the way back."
+      - page: choose-navigation-and-bars
+        quote: "never when it presents one modally. Segmented controls and toolbars look like navigation but organize, filter or act on the current context."
+      - page: navigation-structure
+        quote: "Don't rely on a toolbar for navigation. Give it the most common actions of the view on screen, actions that only make sense for that view."
+  - id: design-navigation:S1
+    verdict: covered
+    evidence:
+      - page: navigation-on-ipad
+        quote: "Branch the navigation on the horizontal size class, not on `UIDevice.current.userInterfaceIdiom == .pad`, which the book says is almost never what you want."
+      - page: navigation-on-ipad
+        quote: "In UIKit, give a `UISplitViewController` one view controller per column for regular size (`.primary`, `.supplementary`, `.secondary`) and a tab bar controller for `.compact`"
+      - page: navigation-on-ipad
+        quote: "If the app uses flat navigation → show a split view at regular width, which keeps the same flat structure, and a tab bar at compact width, where it works better."
+  - id: design-navigation:S2
+    verdict: covered
+    evidence:
+      - page: row-selection-on-pop
+        quote: "Don't deselect the row when its view is pushed. Removing the highlight right after the tap erases the breadcrumb."
+      - page: row-selection-on-pop
+        quote: "Deselect it when the user pops the pushed view off the stack, so the highlight fades during the way back."
+      - page: row-selection-on-pop
+        quote: "If you added the table or collection view to the hierarchy yourself → you have to manage it."
+  - id: design-navigation:S3
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "Derive the structure from the content. Ask how different each chunk of content you will show is from the others."
+      - page: navigation-structure
+        quote: "If the content is centralized and its ideas build on one another → hierarchical."
+      - page: navigation-structure
+        quote: "If the experience itself should lead (a game, an immersive magazine, a learning app for kids, an IDE) → use context- or experience-driven navigation"
+  - id: design-navigation:S4
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "Show a right chevron on a row or button only when tapping it pushes a view onto the navigation stack, never when it presents modally. The glyph promises a push."
+  - id: design-navigation:S5
+    verdict: covered
+    evidence:
+      - page: navigation-structure
+        quote: "Don't navigate with a segmented control. A segmented control swaps data of the current context in and out, by filtering the same view or by showing something different."
+      - page: navigation-structure
+        quote: "Don't rely on a toolbar for navigation. Give it the most common actions of the view on screen, actions that only make sense for that view."
+  # ---------------------------------------------------------------- design-bars
+  - id: design-bars:T1
+    verdict: covered
+    evidence:
+      - page: choosing-a-bar
+        quote: "Ask one question first: does this bar offer actions or navigation? Actions → a toolbar. Navigation → a tab bar or a sidebar."
+      - page: choose-navigation-and-bars
+        quote: "Each bar does one job, and no screen shows a toolbar next to a tab bar, except as an input accessory."
+  - id: design-bars:T2
+    verdict: covered
+    evidence:
+      - page: navigation-bars
+        quote: "If the user is more than one level deep in the hierarchy → the first leading item is the back button."
+      - page: navigation-bars
+        quote: "If the view is presented modally → the trailing item should probably be Done."
+  - id: design-bars:T3
+    verdict: covered
+    evidence:
+      - page: tab-bars
+        quote: "On iPadOS a sidebar probably makes more sense. Swap the tab bar and the sidebar as the size class changes: with multitasking, an iPad can be compact"
+      - page: choose-navigation-and-bars
+        quote: "Aim for fewer than five tabs: more brings up a More button, a sign to rethink the top level. Keep the set and order of tabs stable from one launch to the next."
+      - page: tab-bars
+        quote: "Don't disable a tab either. If its content is unavailable or out of reach, say so in the content view, with a text control or similar, or in an alert."
+  - id: design-bars:T4
+    verdict: covered
+    evidence:
+      - page: search
+        quote: "If anything in the app needs searching → use a search bar. A plain text field would feel out of place"
+      - page: search-refinements
+        quote: "Make tokens from terms people commonly search for. Tokens combine, and each can be undone with one tap."
+      - page: status-bar
+        quote: "If the screen plays a video or shows other media → hiding the status bar for a while makes sense."
+  - id: design-bars:T5
+    verdict: covered
+    evidence:
+      - page: choosing-a-bar
+        quote: "Keep navigation bars and toolbars uncrowded: with too many items they become unwieldy and distracting."
+      - page: choosing-a-bar
+        quote: "Strive for glyph items or text items in one bar, not a mix: mixing them typically doesn't work visually."
+      - page: choosing-a-bar
+        quote: "Don't show a toolbar and a tab bar in the same view. The one exception is a toolbar that serves as an input accessory above the keyboard."
+  - id: design-bars:S1
+    verdict: covered
+    evidence:
+      - page: choosing-a-bar
+        quote: "If a navigation bar shows a back button → add no other leading item. If you need that item, consider a toolbar for it."
+      - page: choosing-a-bar
+        quote: "Trailing items in a navigation bar: the author stays at three or fewer in a compact horizontal size class, and four in a regular one."
+      - page: choosing-a-bar
+        quote: "Keep navigation bars and toolbars uncrowded: with too many items they become unwieldy and distracting."
+  - id: design-bars:S2
+    verdict: covered
+    evidence:
+      - page: choosing-a-bar
+        quote: "Strive for glyph items or text items in one bar, not a mix: mixing them typically doesn't work visually."
+      - page: choosing-a-bar
+        quote: "Use glyphs with some caution: they command more attention than text."
+      - page: navigation-bars
+        quote: "**Wallet:** a title and one bold add button in the trailing slot, nothing else."
+  - id: design-bars:S3
+    verdict: covered
+    evidence:
+      - page: navigation-bars
+        quote: "Custom push and pop transitions are fine when they serve the app; the navigation itself stays hierarchical."
+  - id: design-bars:S4
+    verdict: covered
+    evidence:
+      - page: spring-loading
+        quote: "If people would benefit from going back, or from triggering an action, by dragging something onto a bar item → make sure the item supports spring loading."
+      - page: spring-loading
+        quote: "The user drags something onto a spring-loaded item and holds it there. After a moment, about a second in the book's demo, the item blinks and activates"
+  - id: design-bars:S5
+    verdict: covered
+    evidence:
+      - page: navigation-bars
+        quote: "When the layout adapts to size classes → give the bar items a specific position for each size class."
+  - id: design-bars:S6
+    verdict: covered
+    evidence:
+      - page: bar-material-appearance
+        quote: "If you replace the back chevron with a custom back button image → also supply a matching custom mask image. Without it, popping a view off the navigation stack shows an unwanted clipping effect."
+      - page: navigation-bars
+        quote: "A custom back button image typically doesn't make much sense: people know the chevron from all over iOS."
+  - id: design-bars:S7
+    verdict: covered
+    evidence:
+      - page: toolbars
+        quote: "When people enter data in a text control → consider a toolbar with custom items right above the keyboard, to dismiss the keyboard or to work with the focused data."
+      - page: toolbars
+        quote: "A keyboard toolbar can be as small as one Done button that ends editing, or a button for the next step."
+  - id: design-bars:S8
+    verdict: covered
+    evidence:
+      - page: choosing-a-bar
+        quote: "Don't show a toolbar and a tab bar in the same view. The one exception is a toolbar that serves as an input accessory above the keyboard."
+      - page: tab-bars
+        quote: "Both the tab bar and the toolbar sit at the bottom, one for navigation and one for actions, which is why the two do not belong in one view."
+  - id: design-bars:S9
+    verdict: covered
+    evidence:
+      - page: bar-material-appearance
+        quote: "By default, iOS hides the background material of tab bars and navigation bars while no content lies beneath them, and shows it once content is under them"
+      - page: bar-material-appearance
+        quote: "If the design needs a different look, such as no blur or an opaque color → restyle the bar with the `UITabBarAppearance` APIs."
+      - page: bar-material-appearance
+        quote: "If you restyle → you can give content scrolled beneath the bar and no content beneath it a look of their own, fonts included, and control when each one applies."
+  - id: design-bars:S10
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "Make tokens from terms people commonly search for. Tokens combine, and each can be undone with one tap."
+      - page: search-refinements
+        quote: "Let people combine criteria with search tokens, such as a year and a place in Photos, instead of typing one long query."
+      - page: search-refinements
+        quote: "Few apps use tokens. The book's guess is that they came in quietly, as an iOS 13 enhancement."
+  - id: design-bars:S11
+    verdict: covered
+    evidence:
+      - page: search-refinements
+        quote: "Don't add much more than a segmented control to the search bar; a crowded search bar overwhelms."
+      - page: search-refinements
+        quote: "**Mail:** a two-part scope bar, All Mailboxes or Current Mailbox, above suggested searches."
+  # ---------------------------------------------------------------- design-modality
+  - id: design-modality:T1
+    verdict: covered
+    evidence:
+      - page: modality
+        quote: "Keep modality for a single context that needs the user's attention, and try not to use it for anything else."
+  - id: design-modality:T2
+    verdict: covered
+    evidence:
+      - page: modality
+        quote: "Ask two questions: does the user need to get a focused task done, and is that task different enough from the current context? If both answers are yes, modality likely fits."
+      - page: modality
+        quote: "If the app is universal → also ask whether the iPad has room to inline or flatten the content. If it does, the book would not use a modal there"
+  - id: design-modality:T3
+    verdict: covered
+    evidence:
+      - page: modality
+        quote: "Focus: everything else is hidden, so the task at hand is all the user can attend to | Context: whatever the covered screen offered is out of reach while the modal is up"
+      - page: modality
+        quote: "Weigh focus against context for each modal: decide where you present it and why."
+  - id: design-modality:T4
+    verdict: covered
+    evidence:
+      - page: modality
+        quote: "Always include an exit. If the presentation brings no way out by default → add an explicit close control."
+      - page: modal-presentation-styles
+        quote: "If the style takes the whole screen (full screen) → add a close button; the presentation has no exit of its own."
+  - id: design-modality:T5
+    verdict: covered
+    evidence:
+      - page: reducing-modality-on-ipad
+        quote: "On iPad, prefer inline content to a modal wherever the space lets you keep the context."
+      - page: sheets-and-detents
+        quote: "If you want to offer editing controls for what is on screen → consider a half-height sheet; the data stays front and center while the controls work on it."
+  - id: design-modality:S1
+    verdict: covered
+    evidence:
+      - page: modality
+        quote: "Always include an exit. If the presentation brings no way out by default → add an explicit close control."
+      - page: modality
+        quote: "A missing exit is easy to overlook while programming. On a presentation that takes the whole screen, the user is then trapped with no escape."
+      - page: modal-presentation-styles
+        quote: "If the style takes the whole screen (full screen) → add a close button; the presentation has no exit of its own."
+  - id: design-modality:S2
+    verdict: covered
+    evidence:
+      - page: reducing-modality-on-ipad
+        quote: "On iPad, prefer inline content to a modal wherever the space lets you keep the context."
+      - page: reducing-modality-on-ipad
+        quote: "If a sidebar can hold what a modal used to show → consider inlining it there, as many of Apple's apps did once iPadOS 14 brought the sidebar."
+      - page: reducing-modality-on-ipad
+        quote: "Consider letting people rename items, change quantities and edit other text in place instead of presenting a view to edit them; where you can edit inline, the book says do it."
+  - id: design-modality:S3
+    verdict: covered
+    evidence:
+      - page: modal-presentation-styles
+        quote: "Automatic, page and form sheets | Not the whole view: a sheet with rounded edges | Slide it down to dismiss; recent iOS versions add a little padding at its top"
+      - page: modal-presentation-styles
+        quote: "Full screen | The whole view | None built in: add a close button"
+      - page: modal-presentation-styles
+        quote: 'Usually a small part of the screen; the book calls it the "tool tip" of iOS, found mostly on iPadOS'
+  - id: design-modality:S4
+    verdict: covered
+    evidence:
+      - page: sheets-and-detents
+        quote: "If you want to offer editing controls for what is on screen → consider a half-height sheet; the data stays front and center while the controls work on it."
+      - page: sheets-and-detents
+        quote: "If editable controls don't fit inline in a list of data → put them in a half-height sheet. The book calls it a good compromise that still avoids full modality."
+      - page: sheets-and-detents
+        quote: "A half-height sheet is still modal in presentation, even though it doesn't hide the whole view."
+notes: "All 52 units are carried; I found no rule-level gap. Judgment calls. (1) design-bars:T1 cites p.492 (the TL;DR), and no wiki line cites that page; the idea sits on choosing-a-bar and the playbook under pp.481 and 488 (the tool reported no warning for this). (2) The listed names `JordanMorgan10`, `ndarQuickView` and `isOniPad` are sample data, a cropped screenshot fragment and a bad-practice label, not APIs; no gap. (3) design-fidelity:S3 says low fidelity suits people who are motivated by getting the app on a device early (and that a designer gets the same feeling from a high fidelity file); the wiki keeps this only as the table cell 'Instant gratification', which I treated as motivation, not a rule. (4) design-voice:T2 lists icons as a carrier of tone; the book's text names colors, fonts, copy, navigation and corner radius, and only the figure shows icons, so the wiki's list (app-voice Rules, pp.438-442) is faithful to the text. (5) design-bars:T3/T4 evidence spans several pages because no single line carries the whole summary; scope control for T4 is carried by search-refinements and quoted under S11. Nothing contradicts a unit. The 'Wiki items' lists in units.md truncate long lines, so I opened navigation-structure, navigation-on-ipad, row-selection-on-pop, choosing-a-bar, navigation-bars, tab-bars, toolbars, search, search-refinements, status-bar, spring-loading, bar-material-appearance, modality, modal-presentation-styles, reducing-modality-on-ipad, sheets-and-detents, high-or-low-fidelity, app-voice, voice-types and the playbooks to confirm each piece."

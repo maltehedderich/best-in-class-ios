@@ -1,0 +1,343 @@
+batch: a11y-01
+units:
+  - id: a11y-mindset:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'It is moral, raises usage and brings more users'
+  - id: a11y-mindset:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'You can''t cover all of accessibility at once. Cover some of it, and more over time.'
+  - id: a11y-mindset:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Use your own app with assistive technologies such as Screen Curtain, VoiceOver or Voice Control turned on'
+  - id: a11y-mindset:S1
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Apple''s frameworks give an app much of its accessibility for free, yet many apps still shut out the people who need assistive features, often for years'
+      - page: accessibility-mindset
+        quote: 'Treat accessibility as work you are going to get done, not as something that would be nice to have.'
+  - id: a11y-mindset:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'Before you dive into a task''s code, design or specification, weigh its accessibility impact.'
+      - page: accessibility-mindset
+        quote: 'Get every discipline on board where you can. Where the team isn''t there yet, start with your own work.'
+      - page: accessibility-mindset
+        quote: 'Treat accessibility as work you are going to get done, not as something that would be nice to have.'
+  - id: a11y-mindset:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'If "it''s the right thing to do" doesn''t win the budget → argue competitive advantage: many popular apps do little for accessibility, so supporting it can draw their users to you.'
+      - page: accessibility-mindset
+        quote: 'Users with accessibility needs meet needless friction; an accessible app lets everyone in'
+  - id: a11y-mindset:S4
+    verdict: covered
+    evidence:
+      - page: accessibility-mindset
+        quote: 'If you don''t know where to start → start small with the foundations, then add more advanced support as your confidence grows.'
+      - page: accessibility-mindset
+        quote: 'Use your own app with assistive technologies such as Screen Curtain, VoiceOver or Voice Control turned on'
+      - page: accessibility-mindset
+        quote: 'Empathy comes from two things together: knowing the accessibility APIs, and using apps with assistive technologies turned on.'
+  - id: a11y-basics:T1
+    verdict: covered
+    evidence:
+      - page: accessibility-elements
+        quote: 'Count on stock UIKit and SwiftUI controls for most of the work (the book says 90%), and supply the rest yourself where the UI is custom.'
+      - page: accessibility-elements
+        quote: 'UIKit vends elements through `UIAccessibility`, an informal protocol (an Objective-C category whose parts a type may implement or skip) that SwiftUI also builds on'
+  - id: a11y-basics:T2
+    verdict: covered
+    evidence:
+      - page: accessibility-elements
+        quote: 'If several views carry one piece of information (a caption and its number) → replace them with one `UIAccessibilityElement` whose label joins both'
+      - page: accessibility-elements
+        quote: 'If content is drawn and has no `UIView` behind it (a custom-drawn icon) → create a `UIAccessibilityElement` for it.'
+  - id: a11y-basics:T3
+    verdict: covered
+    evidence:
+      - page: accessibility-labels-hints-values
+        quote: 'The book calls the label, the value and the hint "The Big Three", the properties with the biggest impact on VoiceOver'
+  - id: a11y-basics:S1
+    verdict: missing
+    gaps:
+      - what: 'The book sorts accessibility work on iOS into four areas, each with a typical user complaint: vision (text is hard to read), hearing (no captions), physical and motor (cannot touch a button) and literacy and learning (cannot tell what is conveyed). It offers this overview so you can decide where to start.'
+        importance: detail
+        cite: '[@a11y-basics p.21]'
+        action: add
+        page: accessibility-mindset
+        resolution:
+          kind: fixed
+          page: accessibility-mindset
+          quote: 'To choose where to start, sort the work into the book''s four areas, each with a typical user complaint'
+          note: 'Added a Rules bullet with the four areas. The page''s sources now include a11y-basics p.21, a boundary page that a11y-mindset shares; manifest and frontmatter changed together.'
+  - id: a11y-basics:S2
+    verdict: covered
+    evidence:
+      - page: accessibility-elements
+        quote: 'Learn the six core properties first: `isAccessibilityElement`, `accessibilityTraits`, `accessibilityFrame`, `accessibilityLabel`, `accessibilityValue` and `accessibilityHint`.'
+      - page: accessibility-elements
+        quote: 'Count on stock UIKit and SwiftUI controls for most of the work (the book says 90%), and supply the rest yourself where the UI is custom.'
+      - page: accessibility-labels-hints-values
+        quote: 'Keep labels short and to the point, and localize the label, the value and the hint.'
+  - id: a11y-basics:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-elements
+        quote: 'If several views carry one piece of information (a caption and its number) → replace them with one `UIAccessibilityElement` whose label joins both'
+      - page: accessibility-elements
+        quote: 'If content is drawn and has no `UIView` behind it (a custom-drawn icon) → create a `UIAccessibilityElement` for it.'
+      - page: accessibility-elements
+        quote: 'VoiceOver reads in the direction of the device''s locale. In many English-speaking regions it starts top left, moves right, then down a row, like a book.'
+  - id: a11y-basics:S4
+    verdict: covered
+    evidence:
+      - page: accessibility-labels-hints-values
+        quote: 'Don''t fold the value or the hint into the label. iOS decides when to speak each one, and many elements need no hint or value at all.'
+      - page: accessibility-labels-hints-values
+        quote: 'If the outcome of using the element isn''t clear from its label → add a hint that says what will happen ("Start streaming the broadcast").'
+      - page: accessibility-labels-hints-values
+        quote: 'If the element has a current value (a slider''s level, the text typed into a field) → set `accessibilityValue` and let the label name the field ("Message Text").'
+  - id: a11y-voiceover:T1
+    verdict: covered
+    evidence:
+      - page: voiceover
+        quote: 'VoiceOver is usually the first stop of an accessibility pass.'
+  - id: a11y-voiceover:T2
+    verdict: covered
+    evidence:
+      - page: voiceover
+        quote: 'Get the label, value and hint right first'
+  - id: a11y-voiceover:T3
+    verdict: covered
+    evidence:
+      - page: voiceover
+        quote: 'Then look for navigation problems, and for screens so dense that VoiceOver use becomes tedious.'
+  - id: a11y-voiceover:S1
+    verdict: covered
+    evidence:
+      - page: voiceover-gestures
+        quote: 'Learn the gestures before you test a screen with VoiceOver.'
+      - page: voiceover-gestures
+        quote: 'Opens the Item Chooser, for faster navigation'
+      - page: voiceover-gestures
+        quote: 'Goes back to the previous screen or dismisses a modal'
+  - id: a11y-voiceover:S2
+    verdict: covered
+    evidence:
+      - page: screen-change-notifications
+        quote: 'If part of the current screen changes (a control appears, an element is hidden or moved, content changes or goes away) → post `.layoutChanged`.'
+      - page: screen-change-notifications
+        quote: 'If a new view takes over nearly the whole screen → post `.screenChanged`, even when no view controller was dismissed, as when a browser switches tabs.'
+      - page: screen-change-notifications
+        quote: 'Move focus to a particular element sparingly: only when it is nearly certain that most users would go there next.'
+  - id: a11y-voiceover:S3
+    verdict: covered
+    evidence:
+      - page: accessibility-traits
+        quote: 'Leave the traits of stock controls alone; the system sets them (a `UIButton` is already a button). Set them yourself for a custom control, or when the meaning of an existing control changes.'
+      - page: accessibility-traits
+        quote: 'If an element plays several roles → combine traits; the property is a bitmask (`[.button, .header]`).'
+      - page: accessibility-traits
+        quote: 'In SwiftUI, add traits with `.accessibilityAddTraits`, and remove implicit ones that no longer apply with `.accessibilityRemoveTraits`, such as `.isStaticText` on tappable text.'
+  - id: a11y-voiceover:S4
+    verdict: covered
+    evidence:
+      - page: screen-curtain
+        quote: 'If you need to know how far a VoiceOver user gets in your app → run a real task with Screen Curtain on.'
+      - page: screen-curtain
+        quote: 'Triple-tap the screen with three fingers to turn the display off. The same gesture turns it back on.'
+      - page: screen-curtain
+        quote: 'Pick a real task and check that you can also edit what you created, as well as you would by sight.'
+  - id: a11y-voiceover:S5
+    verdict: covered
+    evidence:
+      - page: accessibility-labels-hints-values
+        quote: 'The book calls the label, the value and the hint "The Big Three", the properties with the biggest impact on VoiceOver'
+      - page: accessibility-labels-hints-values
+        quote: 'Derived from a UIKit control''s title; set by SwiftUI most of the time'
+  - id: a11y-voiceover:S6
+    verdict: covered
+    evidence:
+      - page: flattening-accessibility-hierarchy
+        quote: 'If a row shows several labels about one item → hide the labels from accessibility and give the row one label that covers them.'
+      - page: flattening-accessibility-hierarchy
+        quote: 'Rebuild the combined label each time the row''s data changes, in the method that sets the data.'
+      - page: flattening-accessibility-hierarchy
+        quote: 'In SwiftUI, flatten with `.accessibilityElement(children: .combine)`, or set one `accessibilityLabel` on the row view as the book''s game list does.'
+  - id: a11y-voiceover:S7
+    verdict: no-rule
+    reason: 'The unit holds the heading and one transition sentence ("some things that might get in the way"). The pitfalls themselves sit in sub-headings (Modality, Implied Modality, Information Overload, Missing out on accessibilityActivate()) that units.md does not list; see notes.'
+  - id: a11y-voiceover:S8
+    verdict: covered
+    evidence:
+      - page: voiceover
+        quote: 'None of the APIs is hard; the work fails when you don''t know they exist.'
+  - id: a11y-voiceover:S9
+    verdict: covered
+    evidence:
+      - page: accessible-modal-dismissal
+        quote: 'If a modal, sheet, popup or custom alert closes only by a gesture → give VoiceOver users an obvious way out: a visible close button, or an `accessibilityPerformEscape()` override.'
+      - page: accessible-modal-dismissal
+        quote: 'Override `accessibilityPerformEscape()` on the presented view or its view controller, call the dismissal code you already have, and return `true`.'
+  - id: a11y-voiceover:S10
+    verdict: covered
+    evidence:
+      - page: accessible-modal-dismissal
+        quote: 'If a plain `UIView` is presented the way a view controller would be → set its `accessibilityViewIsModal` to `true`, so VoiceOver focuses on that view and skips the elements beneath it.'
+      - page: accessible-modal-dismissal
+        quote: 'The escape override is not only for custom view controller transitions: a plain view presented like a modal needs it too.'
+      - page: accessible-modal-dismissal
+        quote: 'Without it, VoiceOver also picks up every element below the view, such as the table view of the screen that presented it.'
+  - id: a11y-voiceover:S11
+    verdict: covered
+    evidence:
+      - page: voiceover
+        quote: 'Information overload: if a container holds three or four elements → consider reporting the container as the only element. Swiping through several labels slows the task down.'
+      - page: voiceover
+        quote: 'If users may want the detail you merged away → offer it through the `AXCustomContentProvider` protocol'
+  - id: a11y-voiceover:S12
+    verdict: covered
+    evidence:
+      - page: accessible-gesture-controls
+        quote: 'If a control completes its task through a gesture → override `accessibilityActivate()` and run the same logic, so activating the element does what the full gesture does.'
+      - page: accessible-gesture-controls
+        quote: 'Keep one copy of that logic: the override and the gesture handler call the same method.'
+      - page: accessible-gesture-controls
+        quote: 'A VoiceOver user may not be able to complete a slide or a similar gesture at all; without the override, the task stays out of reach.'
+  - id: a11y-rotor:T1
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'The rotor (the book''s "Rotor Control") is VoiceOver''s dial for moving by category: the user picks one, such as Headings, and then jumps between the elements of that category.'
+  - id: a11y-rotor:T2
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'If users would scan the screen by a category that no system rotor covers (the rows of a grid, the favorites in a list) → add a custom rotor.'
+  - id: a11y-rotor:T3
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'Give heading-like elements the header trait, and other elements the trait that matches their role, so the system rotors find them.'
+  - id: a11y-rotor:S1
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'Assign rotors to the view whose content they navigate; they are offered while that view has focus.'
+      - page: uiaccessibilitycustomrotor
+        quote: 'p.68 says a parent can collect its children''s rotors into its own array'
+  - id: a11y-rotor:S2
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'Give heading-like elements the header trait, and other elements the trait that matches their role, so the system rotors find them.'
+      - page: voiceover-rotor
+        quote: 'If the category exists in `SystemRotorType` but the system doesn''t offer it on your screen (images) → create the rotor with that system type instead of a name.'
+      - page: voiceover-rotor
+        quote: '`heading`, `headingLevel1` … `headingLevel6`'
+  - id: a11y-rotor:S3
+    verdict: covered
+    evidence:
+      - page: uiaccessibilitycustomrotor
+        quote: 'Return `nil` when there is nothing further in that direction; VoiceOver tells the user they reached a beginning or an end.'
+      - page: uiaccessibilitycustomrotor
+        quote: 'The result always needs an element; the text range is the optional part.'
+  - id: a11y-rotor:S4
+    verdict: covered
+    evidence:
+      - page: uiaccessibilitycustomrotor
+        quote: 'The element focused before this swipe'
+      - page: uiaccessibilitycustomrotor
+        quote: 'Swipe down is `.next`, swipe up is `.previous` (the samples'' code disagrees; see Gotchas)'
+      - page: uiaccessibilitycustomrotor
+        quote: 'The author finds it helps to think of it as "Previous Rotor Item", since that is what it often represents.'
+  - id: a11y-rotor:S5
+    verdict: covered
+    evidence:
+      - page: uiaccessibilitycustomrotor
+        quote: 'For text, tag each version header with a custom attribute, then find its range again when the rotor runs'
+      - page: uiaccessibilitycustomrotor
+        quote: 'A custom attribute that marks the text a rotor jumps to'
+  - id: a11y-rotor:S6
+    verdict: covered
+    evidence:
+      - page: voiceover-rotor
+        quote: 'If a custom rotor doesn''t appear → check that the items you return are accessibility elements with a navigational trait; static text does nothing for a rotor.'
+      - page: voiceover-rotor
+        quote: 'A dead rotor (assigned but never shown) usually means the returned items aren''t accessible.'
+  - id: a11y-rotor:S7
+    verdict: covered
+    evidence:
+      - page: accessibilityrotor
+        quote: 'Rotors look for the container trait. `List` and `LazyVStack` have it; another custom view may need `.accessibilityElement(children: .combine)` before the rotor picks it up.'
+  - id: a11y-rotor:S8
+    verdict: covered
+    evidence:
+      - page: accessibilityrotor
+        quote: 'Inside a `ScrollViewReader`, an entry''s content may be offscreen when the rotor reaches it. Give the entry a trailing closure that calls `reader.scrollTo(model)`'
+      - page: accessibilityrotor
+        quote: 'If an entry can be offscreen inside a `ScrollViewReader` → scroll to it in the entry''s closure.'
+  - id: a11y-actions:T1
+    verdict: covered
+    evidence:
+      - page: custom-accessibility-actions
+        quote: 'It hands users who cannot swipe or hit a small control the same shortcuts as everyone else'
+  - id: a11y-actions:T2
+    verdict: covered
+    evidence:
+      - page: custom-accessibility-actions
+        quote: 'If a function is reachable only through a small control, such as the favorite star in each row → add a custom action for it.'
+  - id: a11y-actions:T3
+    verdict: covered
+    evidence:
+      - page: uiaccessibilityaction
+        quote: 'If the action is one of the standard ones (activate, step a value, scroll, dismiss, the screen''s main action) → override the method.'
+  - id: a11y-actions:S1
+    verdict: covered
+    evidence:
+      - page: custom-accessibility-actions
+        quote: 'Consider giving a UIKit custom action an image, for example an SF Symbol: assistive technologies such as Switch Control can benefit, and can show the action with it.'
+  - id: a11y-actions:S2
+    verdict: covered
+    evidence:
+      - page: flattening-accessibility-hierarchy
+        quote: 'After flattening, expose what the hidden children could do (the favorite star) through custom actions or any other applicable accessibility API.'
+      - page: custom-accessibility-actions
+        quote: 'After flattening a cell, give back what its hidden children could do: a custom action or any other applicable accessibility API.'
+  - id: a11y-actions:S3
+    verdict: covered
+    evidence:
+      - page: accessible-gesture-controls
+        quote: 'Audit your gesture recognizers. A view or flow that relies only on a gesture almost certainly needs work for assistive technologies.'
+      - page: accessible-gesture-controls
+        quote: 'If a control completes its task through a gesture → override `accessibilityActivate()` and run the same logic, so activating the element does what the full gesture does.'
+      - page: accessible-gesture-controls
+        quote: 'If the action is critical to the screen as a whole rather than to the element → `accessibilityPerformMagicTap()` may be the better choice.'
+  - id: a11y-actions:S4
+    verdict: covered
+    evidence:
+      - page: magic-tap
+        quote: 'From the override, call the method the UI already uses and return `true`, even if that method knows nothing of success.'
+      - page: accessibility-audit-checklist
+        quote: 'Accessibility overrides call the same method the UI calls; the logic is not duplicated.'
+      - page: accessible-gesture-controls
+        quote: 'Keep one copy of that logic: the override and the gesture handler call the same method.'
+  - id: a11y-actions:S5
+    verdict: covered
+    evidence:
+      - page: magic-tap
+        quote: 'Pick the core action of the experience: a messaging app sends the message, a VoIP app answers and hangs up calls, a podcast player plays and pauses.'
+      - page: magic-tap
+        quote: 'Let it stand for the whole view, not for one element: the user can perform it anywhere, whatever has focus.'
+      - page: magic-tap
+        quote: 'If the action belongs to one element, such as a slide control → override `accessibilityActivate()`. If it is critical for the screen as a whole → Magic Tap may be the better choice.'
+notes: 'Four Tips subsections of a11y-voiceover are not units in units.md, because raw/toc.yaml lists no entries for them although raw/chapters/a11y-voiceover.md has them as ### headings (lines 266-357): Modality (pp.45-46), Implied Modality (p.47), Information Overload (p.47) and Missing out on accessibilityActivate() (pp.47-49). The unit "Common Pitfalls" (S7) therefore holds only its heading and one transition sentence, and the batch never asked about them. I checked all four by hand and every piece is carried: Modality (a visible close button or an accessibilityPerformEscape override) on accessible-modal-dismissal Rules; Implied Modality (accessibilityViewIsModal on a plain UIView) on accessible-modal-dismissal Rules and voiceover Rules; Information Overload (report a container of three or four elements as one element, and offer the detail through AXCustomContentProvider) on voiceover Rules; accessibilityActivate for a gesture-only control on accessible-gesture-controls Rules, voiceover Rules and uiaccessibilityaction. The other four chapters match their raw headings, so this looks specific to a11y-voiceover; the toc entries (or the unit splitter) probably need the four missing level-2 sections. a11y-basics:T2 names UIAccessibilityContainer. No wiki page mentions it, and the book prints the name only in that takeaway (raw/chapters/a11y-basics.md line 310), so I did not report it as a gap. a11y-basics:S1 is marked missing on a single detail gap, the four-area taxonomy; if you read it as orientation only, no-rule would also be defensible. I put the gap on accessibility-mindset (73 lines), whose sources do not include a11y-basics, so widening them (or the hub accessibility, 127 lines) is needed. For the takeaways of a11y-rotor (p.76) and a11y-actions (p.88) no wiki citation touches the takeaway page, so the check will flag those quotes as citation-on-another-page warnings; the quoted lines state the same advice. Table-cell quotes (voiceover-gestures, uiaccessibilitycustomrotor) get their citation from the table''s intro sentence or Page column. I found no page that contradicts a unit. Supplement: the four a11y-voiceover subsections named above now exist as units S9 (Modality), S10 (Implied Modality), S11 (Information Overload) and S12 (Missing out on accessibilityActivate()), and are recorded after S8 in units.md order. All four are covered with no gaps, which confirms the earlier hand check. The S7 reason above is out of date: S7 still holds only its heading and one transition sentence, and its pitfalls are now judged in S9 to S12. S9 to S12 sit after S8 in units.md although their pages (pp.45-49) precede or overlap S8 (p.49). The S12 unit lists VOFig3ViewController as an API-like name that no page mentions; it is only the file name in the sample''s first comment, so I did not report it.'

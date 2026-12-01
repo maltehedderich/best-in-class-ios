@@ -1,0 +1,186 @@
+batch: tech-02
+units:
+  - id: tech-low-power:T1
+    verdict: covered
+    evidence:
+      - page: low-power-mode
+        quote: "stretches battery life by turning off whatever drains it, so the system runs only the essentials"
+  - id: tech-low-power:T2
+    verdict: covered
+    evidence:
+      - page: low-power-mode
+        quote: "Don't only read the state in `viewDidLoad()` or `onAppear`; subscribe to the change notification so the app reacts when the mode changes."
+      - page: low-power-mode
+        quote: "Compare the system's own cuts (below) with what your app does: the matches are what to pause or stop while Low Power Mode is on."
+  - id: tech-low-power:T3
+    verdict: covered
+    evidence:
+      - page: low-power-mode
+        quote: "Wrap `ProcessInfo` in one object that both UIKit and SwiftUI can use: UIKit needs notification observers to stay current, and SwiftUI offers no environment value for the mode."
+  - id: tech-low-power:S1
+    verdict: partial
+    evidence:
+      - page: processinfo
+        quote: "For the thermal state, add a published property and a second subscription to `ProcessUtil`, following the same pattern"
+      - page: processinfo
+        quote: "`ProcessInfo` interprets environment variables and arguments as UTF-8 strings and ignores one that cannot be converted."
+      - page: processinfo
+        quote: "The shared instance; `ProcessInfo` also accepts the shorthand `let info: ProcessInfo = .processInfo`"
+    gaps:
+      - what: "The LLDB command for finding the cause of a sudden termination is never printed. The page says to copy 'the LLDB line' into the debugger and names `_suddenTerminationDisablingCount`, but an agent cannot run it without the command: an Objective-C expression that sends that selector to the `ProcessInfo` instance obtained through `NSClassFromString` and casts the result to `long`."
+        importance: detail
+        cite: "[@tech-low-power p.1147]"
+        action: add
+        page: processinfo
+        resolution:
+          kind: fixed
+          page: processinfo
+          quote: 'Copy it into the debugger console, not into Swift.'
+          note: 'The Gotchas bullet now carries the command as the book prints it, in a code block under it.'
+  - id: tech-live-photos:T1
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "a takeaway calls Live Photos a format found only on Apple platforms, while the bonus tip offers Apple's JavaScript library for showing them on web pages."
+  - id: tech-live-photos:T2
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "At the very least, support proper playback wherever Live Photos appear; then look for new ways to use them."
+  - id: tech-live-photos:T3
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "At the very least, support proper playback wherever Live Photos appear; then look for new ways to use them."
+  - id: tech-live-photos:S1
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "Consider the LIVE badge over the photo: the book calls it one way to make Live Photo support more robust, and it tells users that pressing plays the photo."
+      - page: live-photos
+        quote: "`PHLivePhotoView.livePhotoBadgeImage(options:)` with `PHLivePhotoBadgeOptions`: `.overContent`, or `.liveOff`"
+  - id: tech-live-photos:S2
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "call `startPlayback(with: .hint)` when a Live Photo scrolls into view; it plays a little of the motion without sound. The hint is not built in; you start it yourself."
+      - page: live-photos
+        quote: "`.hint`: some motion, no sound; `.full`: all of it"
+      - page: live-photos
+        quote: "its gesture is `playbackGestureRecognizer`, which you can move to another view"
+  - id: tech-live-photos:S3
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "The view's delegate tells you when playback is about to start, has started and has stopped, and can make the press that starts playback longer."
+  - id: tech-live-photos:S4
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "If you need those files (to upload, export or edit them) → ask `PHAssetResource.assetResources(for:)` for the resources of the `PHLivePhoto` you already show, and read each one through `PHAssetResourceManager`."
+      - page: live-photos
+        quote: "If a server or another app must show it as a Live Photo later → upload all of its parts; without them it ends up a static image."
+      - page: live-photos
+        quote: "`PHAssetResource`, read with `PHAssetResourceManager`; the video is the `PHAssetResourceType.pairedVideo` resource"
+  - id: tech-live-photos:S5
+    verdict: covered
+    evidence:
+      - page: live-photos
+        quote: "LivePhotosKit JS, from Apple's CDN in a `<script>` tag or with `npm install --save livephotoskit`"
+      - page: live-photos
+        quote: "The CDN script address is printed with a stray space, `lpk/ 1/livephotoskit.js`; without it the path is `https://cdn.apple-livephotoskit.com/lpk/1/livephotoskit.js`."
+  - id: tech-machine-learning:T1
+    verdict: covered
+    evidence:
+      - page: machine-learning-frameworks
+        quote: "Machine learning on iOS is not one framework to import but several, some alike in API design and some unlike anything else, all built on Core ML"
+  - id: tech-machine-learning:T2
+    verdict: covered
+    evidence:
+      - page: machine-learning-frameworks
+        quote: "Get a broad picture of what is available before you go deep on one API: knowing what you can do comes before how."
+  - id: tech-machine-learning:T3
+    verdict: covered
+    evidence:
+      - page: machine-learning-frameworks
+        quote: "Don't force machine learning into an app; look for use cases that fit what the app does."
+  - id: tech-machine-learning:S1
+    verdict: no-rule
+    reason: "The chapter's opening pitch: machine learning is everywhere on iOS, the field is intimidating, this chapter surveys it to spark ideas. It name-drops Core ML, Create ML and PyTorch, which the next section teaches or the chapter does not use. No rule, step or API an agent could act on; the survey intent is already stated at the top of machine-learning-frameworks."
+  - id: tech-machine-learning:S2
+    verdict: covered
+    evidence:
+      - page: machine-learning-frameworks
+        quote: "Machine learning on iOS is not one framework to import but several, some alike in API design and some unlike anything else, all built on Core ML"
+      - page: machine-learning-frameworks
+        quote: "Apple runs most of its models on the device, though not all. That keeps the user's data private, avoids the wait for a network call, and removes a point of failure on a poor connection."
+      - page: machine-learning-frameworks
+        quote: "Create ML is both a macOS app and a framework. The app trains models from templates, takes video or audio from an iPhone over Continuity as training data, and lets you pause and resume training."
+  - id: tech-machine-learning:S3
+    verdict: partial
+    evidence:
+      - page: vnimagerequesthandler
+        quote: "Vision's requests do not run on the main queue, because they can be expensive. Hop to main for any interface work, and read interface properties such as `bounds` into a variable before the request."
+      - page: sfspeechrecognizer
+        quote: "Get the user's consent first. Unlike the other ML APIs in the chapter, Speech needs it."
+      - page: snclassifysoundrequest
+        quote: "The flow is: get a classifier, decide which sounds to listen for, identify the audio, create an observer"
+    gaps:
+      - what: "To show a classifier label such as `acoustic_guitar` to users, the book's helper replaces the underscores with spaces, capitalizes the result and looks it up with `Bundle.main.localizedString(forKey:value:table:)` in a table named `SoundNames`. The page names the table and the doubt about official support but not the key transformation or the call, so an agent cannot reproduce the lookup."
+        importance: detail
+        cite: "[@tech-machine-learning p.1183]"
+        action: add
+        page: snclassifysoundrequest
+        resolution:
+          kind: fixed
+          page: snclassifysoundrequest
+          quote: 'The helper turns the identifier into a display name: underscores become spaces, the words are capitalized'
+          note: 'The Gotchas bullet now carries the book''s displayNameForLabel helper (11 lines) and the Acoustic Guitar result.'
+  - id: tech-maps:T1
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "Use MapKit whenever the app needs geographic map features, and look past GPS and navigation for other uses."
+  - id: tech-maps:T2
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "Use MapKit whenever the app needs geographic map features, and look past GPS and navigation for other uses."
+  - id: tech-maps:T3
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "Keep the map familiar to users, even when it serves an unusual purpose."
+  - id: tech-maps:S1
+    verdict: covered
+    evidence:
+      - page: lookaroundpreview
+        quote: "Show the preview only when you have a scene: the book checks that the backing `MKMapItem` supports Look Around, and shows the small view only then."
+      - page: lookaroundpreview
+        quote: "If the preview must fit the layout → give it the size you need: it matches that size and does its best to adapt, whether it covers the whole view or has a fixed frame."
+      - page: lookaroundpreview
+        quote: "If the user selects a place and a street-level view would help → fetch its scene with `MKLookAroundSceneRequest` and show a `LookAroundPreview`."
+  - id: tech-maps:S2
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "If you show the user with `UserAnnotation` → add `MapUserLocationButton` as well; the annotation alone does not move the map to the user."
+      - page: maps
+        quote: "Add the built-in controls (`MapCompass`, `MapScaleView`, `MapUserLocationButton`, `MapPitchToggle`) in `.mapControls`, or place them anywhere: they are ordinary SwiftUI views."
+  - id: tech-maps:S3
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "Before you place annotations for common kinds of places yourself, check whether the standard style's points of interest already show them."
+      - page: maps
+        quote: "The standard style's initializer also takes `elevation` (`.realistic`), `emphasis` (`.muted`), `pointsOfInterest` (`.including(_:)` with `MKPointOfInterestCategory` values) and `showsTraffic`"
+      - page: maps
+        quote: 'The author believes that searching for one of the point-of-interest categories gets custom markers (the blue "P" parking pins) for free, but says he could not confirm it in the documentation.'
+  - id: tech-maps:S4
+    verdict: covered
+    evidence:
+      - page: maps
+        quote: "Don't hide the Apple Maps logo or the legal link. Leave about 7 points of padding at their sides and about 10 points above and below; hiding them can get the app rejected."
+      - page: maps
+        quote: 'The App Review paragraph says the logo and legal link are "now shown" when the map is 200×100 or smaller.'
+notes: "tech-live-photos:T1 is carried only by a Pitfalls line that reports the book's own contradiction (the takeaway says Apple-only, the web tip offers LivePhotosKit JS). I took it as covered because the page states the takeaway's claim and the tension, and no agent would act on the claim alone. tech-low-power:T1-T3 have no wiki line whose citation touches p.1149 (low-power-mode sources stop at p.1145), so the check will warn that the evidence cites other pages; the lines I quote are the right ones. tech-machine-learning:S3 evidence names three of four frameworks because of the three-entry limit; the Natural Language rules (processString, dominantLanguage, Locale for readable names, languageConstraints) are also carried on nllanguagerecognizer. tech-maps:S3 lists 39 point-of-interest categories; maps.md names only about ten of them and says the total, and the page is at 146 lines, so I did not report the full list as a gap (a reader can get the enum members from the API; detail at most). Outside the units: (1) the Live Photos How it Works section (p.1152) gives PHPickerViewController's advantages over UIImagePickerController (more user-selected assets, better stability with large assets, more input validation) and says UIImagePickerController is not officially deprecated; rg finds none of this on live-photos or phlivephotoview, which carry only the out-of-process point. Detail. (2) The Low Power Mode How it Works section and the Tips section are carried in full on low-power-mode and processinfo; I found no disagreement with the chapter. (3) Machine Learning has no Tips section, so I judged its content sections as units; the Create ML template list in the p.1168 screenshot and the three example Apple model names (depth prediction, MNIST, drawing classifier) are screenshot detail and not on the pages by name, which I did not count as gaps."
