@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Refunds, subscription status and trial timelines
-summary: "Keep purchase information inside the app: the system refund sheet, renewal date and tier, offer codes, and a three-step timeline of what a free trial will do."
+summary: "Keep purchase information inside the app if you can: the system refund sheet, renewal date and tier, offer codes, and a three-step timeline of what a free trial will do."
 aliases: [Transaction.beginRefundRequest, subscriptionInfo, Transaction.RefundRequestStatus, StoreKit, refund request, free trial timeline, offer codes]
 domains: [ux]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-purchases pp.701-704]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Refunds, subscription status and trial timelines
@@ -21,7 +21,7 @@ Once someone pays, or is about to start a trial, the book wants the rest of the 
 - Expect refunds, and make them easy to request. [@ux-purchases p.701]
 - Start a refund from the app with `Transaction.beginRefundRequest`, which presents the system's refund interface. It beats answering a support ticket or sending people to Apple's refund page with a URL. [@ux-purchases p.701]
 - Use the result of the refund request to tailor the app's copy, or to offer more help. [@ux-purchases p.701]
-- Keep important purchase information available inside the app, not elsewhere. [@ux-purchases p.702]
+- Make important purchase information available inside the app, and keep it there if you can: it feels easier and adds no needless friction. [@ux-purchases p.702]
 - If you have offer codes (for example for reactivation) → list them in the app. [@ux-purchases p.702]
 - Show the subscription's status: when it renews and which tier the person is on. [@ux-purchases p.702]
 - Read the renewal date, status and more from StoreKit, through the product's `subscriptionInfo`. [@ux-purchases p.702]
@@ -68,11 +68,15 @@ let info = myProduct.subscriptionInfo
 - **Not in the book:** where `aTransaction` comes from, how the call returns the status, and what presents the interface. p.701 prints the one line only. [@ux-purchases p.701]
 - **Not in the book:** which properties `subscriptionInfo` has, and how to get the renewal date and the tier from it. [@ux-purchases p.702]
 - **Not in the book:** how to list or redeem offer codes; p.702 says to list them and names no API. [@ux-purchases p.702]
-- **Not in the book:** how to schedule the reminder notification, or how to know whether the user granted permission for it. [@ux-purchases pp.703-704]
+- **Not in the book:** how to check, after the permission request, whether the user still allows notifications, which decides whether the email fallback is needed. [@ux-purchases pp.703-704]
+
+Scheduling a local notification for a date, and asking for notification permission, are on [Local notifications and triggers](local-notifications.md) and [UNUserNotificationCenter and its delegate](unusernotificationcenter.md).
 
 ## Related
 
 - [Paywall design](paywall-design.md): copy that matches the purchase state, including trial offers
 - [When to show the paywall](paywall-timing.md): the onboarding paywall, where a clear trial timeline matters most
 - [Add a paywall](add-a-paywall.md): where refunds and subscription status fit in the whole task
+- [Local notifications and triggers](local-notifications.md): scheduling the payment reminder for a date
+- [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): asking for notification permission
 - Checklists that use this page: [Paywall checklist](paywall-checklist.md)

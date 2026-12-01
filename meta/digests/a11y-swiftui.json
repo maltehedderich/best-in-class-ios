@@ -82,7 +82,7 @@
   {"term": "custom tab bar", "also": ["floating tab bar", "isTabBar trait"]}
 ],
 "version_sensitive": [
-  {"claim": "A custom floating tab bar (capsule on ultraThinMaterial, not the built-in tab bar APIs) is marked with the isTabBar trait.", "ios": null, "why": "iOS 26 redesigned tab bars and materials (Liquid Glass); built-in options may replace custom bars.", "risk": "high", "pages": [340, 342]},
+  {"claim": "A custom floating tab bar (capsule on ultraThinMaterial, not the built-in tab bar APIs) is marked with the isTabBar trait.", "ios": null, "why": "iOS 26 redesigned tab bars and materials (Liquid Glass); built-in options may replace custom bars.", "risk": "high", "pages": [341, 342]},
   {"claim": "Xcode Previews inspector offers an Accessibility Inspector tab with live element data.", "ios": null, "why": "Xcode UI and inspector layout change between releases.", "risk": "medium", "pages": [335, 336]},
   {"claim": "SwiftUI exposes nearly all UIKit accessibility APIs and is close to parity.", "ios": null, "why": "The parity claim was true as of the book; newer releases may have added APIs.", "risk": "medium", "pages": [319]}
 ]

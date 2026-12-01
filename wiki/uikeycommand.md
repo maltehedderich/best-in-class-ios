@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-keyboards pp.878-881, ux-keyboards pp.887-893]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIKeyCommand and the menu builder
@@ -115,7 +115,7 @@ The `cut(_:)` override is one method: `override func cut(_ sender: Any?)` that s
 - The category sample prints `UIMenu(title:"Favorite Samples,` with no closing quote, so it does not compile as printed. [@ux-keyboards p.891]
 - The `validate(_:)` sample reads `isShowingWhiteBackground`, which the earlier samples never define; they use `showGreenBackground`. [@ux-keyboards p.893; @ux-keyboards p.879]
 - **Not in the book:** every sample binds the bare space bar, so the pages do not show how to add modifier flags such as Command. [@ux-keyboards pp.879-881]
-- **Not in the book:** `KeyboardFig2ViewController.changeBackground` is the action target, but the pages do not print how it is declared for the menu route. [@ux-keyboards p.881]
+- **Not in the book:** the listing of `KeyboardFig2ViewController`, whose `changeBackground` the menu route's selector names. p.881 says you only have to define the function to be called; the `keyCommands` sample declares its action as `@objc func changeBackground()`. [@ux-keyboards p.879; @ux-keyboards p.881]
 
 ## Related
 

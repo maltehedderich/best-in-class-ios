@@ -1,0 +1,62 @@
+cluster: tech-sharing
+decisions:
+  - id: uiprintinteractioncontroller-1
+    decision: fixed
+    note: "The iPhone row now cites p.1041, where `completionHandler: nil` is printed, and says the other samples pass a trailing closure; the iPad row is `present(from:in:animated:)`, printed with a trailing closure only."
+  - id: airdrop-1
+    decision: fixed
+    note: "Confirmed with rg: only ux-handoff p.923 prints stopAccessingSecurityScopedResource, and tech-url-schemes p.1413 tries the scheme before AirDrop. The release bullet is now a plain Pitfall that links Handoff; the second gap keeps only onOpenURL and links Handling incoming URLs for the scene delegate. Both added to Related."
+  - id: airdrop-2
+    decision: fixed
+    note: "Rule now says you can exclude AirDrop and that the author struggles to see a reason to (p.1045); share-content step 6 lost its 'Leave AirDrop in' title the same way."
+  - id: airdrop-3
+    decision: fixed
+    note: "'Consider making the model layer Codable': written as the author's rule of thumb, with Codable making sharing easy rather than AirDrop needing it (p.1053)."
+  - id: uiactivityitemsource-1
+    decision: fixed
+    note: "'the book thinks it is probably still a good idea', as p.1054 says."
+  - id: uiactivityitemsource-2
+    decision: fixed
+    note: "The gap keeps only the placeholder; the bullet now says the bestInClassChapter extension is printed in the chapter's SwiftUI part (p.1048) and links the uttype page, which cites it."
+  - id: share-and-action-extensions-1
+    decision: fixed
+    note: "'Consider telling people …; a short set of setup steps is not a bad idea either' (p.1324); share-content step 10 hedged the same way."
+  - id: share-and-action-extensions-2
+    decision: fixed
+    note: "Summary (manifest first): 'an action extension transforms it and can hand it back', as p.1311 says."
+  - id: nsextensioncontext-1
+    decision: fixed
+    note: "Restored the printed `private let utType: UTType = .image` line at the top of the snippet, in book order (p.1314)."
+  - id: app-groups-1
+    decision: fixed
+    note: "Replaced the unsupported 'shared defaults are enough' bullet with what p.1321 says: extensions seldom work apart from the app, and having its data in the targets is usually a requirement, cached identifiers or not."
+  - id: app-groups-2
+    decision: fixed
+    note: "Swift packages are now the author's practice paired with App Groups; the widget bullet says the book's interactive widget sample keeps its count in shared defaults."
+  - id: app-groups-3
+    decision: fixed
+    note: "The reason now lives on this page (app-groups-1 fix, p.1321), and the intro pointer only sends the reader to Share and action extensions for building the extensions."
+  - id: app-groups-4
+    decision: fixed
+    note: "The bullet now says the sample sets `.never` and the book says the timeline reloads from the app or on the button tap with no reload call printed (p.1396); 'Not in the book' dropped, since tech-widgetkit pp.1398-1399 print WidgetCenter reloads, linked on timelineprovider."
+  - id: share-content-1
+    decision: fixed
+    note: "Summary (manifest first): 'Make a custom model Codable and tie it to its type first', matching steps 1 to 3."
+  - id: share-content-2
+    decision: fixed
+    note: "Step 5 gives the author's view with the deep-link exception (p.982); step 10 says 'consider telling people'. Same drift fixed on the technologies hub line ('and the case against rebuilding it')."
+  - id: share-content-3
+    decision: fixed
+    note: "'obvious, giving feedback and lenient' (p.1116); the same 'quick' on drag-and-drop.md is drag-and-drop-2 in tech-drag-drop."
+  - id: share-content-4
+    decision: fixed
+    note: "Step 5: if you want the controller's full functionality outside UIKit you can wrap it in a representable; the book's sample exposes excludedActivityTypes and the completion handler (pp.984-985)."
+  - id: share-content-5
+    decision: fixed
+    note: "Step 6 keeps only the onOpenURL gap (linking AirDrop) and links Handoff for ending security-scoped access and Handling incoming URLs for the scheme-first order."
+handoffs:
+  - page: share-sheet
+    change: "Rules, first bullet, and the manifest summary ('Do not rebuild it'): write it as the author's view, that he has never found a suitable reason to recreate or redesign the system sheet, as on share-content step 5. [@ux-data-io p.982]"
+  - page: share-sheet
+    change: "Rules, representable bullet: 'If you want the controller's full power outside UIKit → you can wrap it in a representable; the book's sample exposes excludedActivityTypes and the completion handler', as on share-content step 5. [@ux-data-io pp.984-985]"
+notes: "All 18 findings held against the raw pages; the checker's book_says matched in every case. Manifest: summaries of share-and-action-extensions and share-content."

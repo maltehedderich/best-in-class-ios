@@ -1,7 +1,7 @@
 ---
 type: api
 title: NSUserActivity
-summary: "One object behind state restoration, Handoff, Spotlight and new windows. Declare its types in Info.plist and keep the payload to identifiers plus a version."
+summary: "One object behind state restoration, Handoff, Spotlight and new windows. Declare its types in Info.plist, keep the payload to identifiers, and consider a version number."
 aliases: [NSUserActivity, NSUserActivityTypes, userActivity, addUserInfoEntries, becomeCurrent, user activity, activity type, userInfo payload, payload versioning]
 domains: [ux, technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.737-740, ux-state-restoration p.748, ux-handoff pp.916-918, ux-handoff pp.922-923, tech-spotlight pp.1329-1331, tech-scenes pp.1213-1214]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # NSUserActivity
@@ -42,7 +42,7 @@ last_reviewed: 2026-11-30
 | `windowScene?.userActivity` | property of the window scene | The scene's activity, set as the user navigates | [@ux-state-restoration p.740] |
 | `userActivity` | property of `UIViewController` | Assigning an activity there makes it available in Spotlight search | [@tech-spotlight p.1330] |
 | `becomeCurrent()` | method | Makes the activity current where there is no view controller, as in SwiftUI | [@tech-spotlight p.1330] |
-| `isEligibleForSearch`, `isEligibleForPrediction`, `persistentIdentifier`, `keywords`, `attributeSet` | properties | Spotlight and Siri Suggestions metadata | [@tech-spotlight pp.1329-1330] |
+| `isEligibleForSearch`, `isEligibleForPrediction`, `persistentIdentifier`, `keywords`, `attributeSet` | properties | Set in the book's Spotlight sample; `attributeSet` takes the same `CSSearchableItemAttributeSet` as a Core Spotlight item. The book does not explain the others | [@tech-spotlight pp.1329-1330] |
 | `UISceneSessionActivationRequest(role:userActivity:options:)` | initializer | Asks UIKit for a new scene that shows what the activity describes | [@tech-scenes pp.1213-1214] |
 | `UIApplication.shared.activateSceneSession(for:)` | method | Runs that request | [@tech-scenes p.1214] |
 
@@ -74,7 +74,7 @@ extension UIViewController {
 
 The book calls this from the row selection handler, `setSceneUserActivityFor(bookChapter: chapter, interface: interfaceChoice)` [@ux-state-restoration p.740]. For Handoff that alone is enough to make the prompt appear on other devices [@ux-handoff p.918].
 
-Version the payload so an older or newer build can handle the activity [@ux-handoff pp.922-923]:
+The book suggests you consider versioning the payload, so an older or newer build can handle the activity [@ux-handoff pp.922-923]:
 
 ```swift
 let data: [AnyHashable:Any] = ["myID":UUID().uuidString,
@@ -85,7 +85,7 @@ myActivity.addUserInfoEntries(from: data)
 
 ## Gotchas
 
-- Put only property-list values in `userInfo`: numbers, strings, Booleans, arrays, data, dictionaries, sets or a URL. A model object crashes the app; store an identifier or raw value instead. [@ux-state-restoration p.748]
+- Put only primitive types in `userInfo`, such as numbers, strings, Booleans, arrays, data, dictionaries, sets or a URL. A model object crashes the app; store an identifier or raw value instead. [@ux-state-restoration p.748]
 - A payload that crosses devices may not exceed 3 KB before other APIs are needed. Send the identifier, not the data. [@ux-handoff p.916; @ux-handoff p.923]
 - A version number in the payload protects against crashes and odd behavior when an activity reaches a build with different functionality. [@ux-handoff p.923]
 - A file URL in the payload needs `startAccessingSecurityScopedResource()` to return `true` before you use it, and a matching `stopAccessingSecurityScopedResource()` afterwards. [@ux-handoff p.923]

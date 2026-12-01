@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1366-1370]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Live Text with ImageAnalysisInteraction
 
-`ImageAnalysisInteraction` is a UIKit interaction you attach to a view to surface detected content on top of an existing image [@tech-visionkit p.1367]. It works like other `UIInteraction` types: create it, assign a delegate, attach it to a view [@tech-visionkit p.1366]. You pair it with an `ImageAnalyzer.Configuration` and an `ImageAnalyzer` [@tech-visionkit pp.1366-1367].
+`ImageAnalysisInteraction` is an interaction you add to an existing image view; once the analysis is assigned, VisionKit presents the visual chrome on top of the image [@tech-visionkit p.1367]. It works like other `UIInteraction` types: create it, assign a delegate, attach it to a view [@tech-visionkit p.1366]. You pair it with an `ImageAnalyzer.Configuration` and an `ImageAnalyzer` [@tech-visionkit pp.1366-1367].
 
 ## When to use
 
@@ -40,19 +40,20 @@ End to end, the order is: create the interaction and set its preferred types, ad
 ```swift
 // Adapted from [@tech-visionkit p.1368]
 private func scanImage() async {
-    guard let img = imageView.image else { return }
-    // Add interaction with interaction types
+    guard let img = imageView.image else {
+        print("Image isn't present within image view.")
+        return
+    }
     let liveTextInteraction = ImageAnalysisInteraction(self)
     liveTextInteraction.preferredInteractionTypes = [.textSelection]
     imageView.addInteraction(liveTextInteraction)
-    // Create a config and analyzer
     let configuration = ImageAnalyzer.Configuration([.text])
     let analyzer = ImageAnalyzer()
-    // Perform analysis, and set it back to the interaction
     do {
         let analysis = try await analyzer.analyze(img, configuration: configuration)
         liveTextInteraction.analysis = analysis
         liveTextInteraction.preferredInteractionTypes = .automatic
+        print("Text detected.")
     } catch {
         print(error.localizedDescription)
     }
@@ -74,7 +75,7 @@ extension VisionKitFig2ViewController: ImageAnalysisInteractionDelegate {
 
 - Without `preferredInteractionTypes`, nothing happens. [@tech-visionkit p.1367]
 - The configuration needs the data you want analyzed, just as the interaction needs its preferred types; set both. [@tech-visionkit p.1367]
-- The analysis runs concurrently with the display; it is `async`, so call it from a `Task`. [@tech-visionkit pp.1368-1369]
+- `analyze(_:configuration:)` is `async`. The sample calls `scanImage()` inside a `Task` from `viewDidAppear`, and the analysis runs concurrently while the image displays. [@tech-visionkit pp.1368-1369]
 - The book says to assign a delegate, but the sample only passes `self` to the initializer. Whether that is the delegate is not stated. [@tech-visionkit pp.1366-1368]
 - **Not in the book:** only `.text`, `.textSelection` and `.automatic` are printed. The values for subject lifting, Visual Lookup and codes, in the configuration and in the interaction types, are not. [@tech-visionkit pp.1367-1368]
 - **Not in the book:** the image view setup is left to the sample project, and these pages show no SwiftUI form of the interaction. [@tech-visionkit pp.1366-1368]

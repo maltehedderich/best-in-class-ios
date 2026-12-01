@@ -57,6 +57,6 @@ Accessibility Inspector is the stand-alone macOS developer tool that checks a ru
 - [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.365-372, pp.376-377
 - [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.365-369
 - [Accessibility Inspector](../wiki/accessibility-inspector.md) · tool · pp.356-365, pp.372-374, pp.376-378
-- [Auditing a screen with Accessibility Inspector](../wiki/accessibility-inspector-audit.md) · tool · pp.365-369, pp.374-375
+- [Auditing a screen with Accessibility Inspector](../wiki/accessibility-inspector-audit.md) · tool · p.359, pp.365-369, pp.374-375
 - [Toggling accessibility settings from the Mac](../wiki/accessibility-inspector-settings.md) · tool · pp.369-373
 <!-- /generated:derived -->

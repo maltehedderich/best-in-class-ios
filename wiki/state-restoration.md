@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.736-745, ux-state-restoration pp.747-752, ux-launch-time p.637]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # State restoration
@@ -18,13 +18,13 @@ State restoration reopens the app the way the user left it: the app hands the sy
 
 ## Rules
 
-- Restore the task, not every detail: bring back the last selected item or the last screen, not a scroll offset. If people can carry on with what they were doing, restoration does its job. [@ux-state-restoration p.737; @ux-state-restoration p.752]
+- Restore the task, thinking high level: bring back the last selected item or the last screen; you don't have to go as deep as a scroll view's offset. If people can carry on with what they were doing, restoration does its job. [@ux-state-restoration p.737; @ux-state-restoration p.752]
 - Store just enough to find the place again, such as an identifier, and update the activity as the user moves through the app (in a movie app, the most recently viewed movie). [@ux-state-restoration p.737]
 - Use the activity-based approach in both frameworks. If the app still uses the view-controller-based restoration from before iOS 12 (the takeaways name the `UIStateRestoration` protocol) → move off it; Apple has deprecated that approach. [@ux-state-restoration p.737; @ux-state-restoration p.752]
 - Register each activity type in Info.plist, in the `NSUserActivityTypes` array, as a reverse-DNS string, and use the same string as the activity's `activityType`. SwiftUI needs the entry too. [@ux-state-restoration pp.738-739; @ux-state-restoration pp.742-743]
 - Start with one activity type per scene delegate, which is usually enough. Add a type for a drastically different flow only when the `userInfo` grows unwieldy. [@ux-state-restoration p.747]
 - If the app has several scene types that open in their own windows → read the activity from `connectionOptions.userActivities.first`, and fall back to `session.stateRestorationActivity`. [@ux-state-restoration pp.747-748]
-- Put only property-list values into `userInfo`, and rebuild model objects from an identifier or an enum's raw value; the allowed types and the crash are on [NSUserActivity](nsuseractivity.md#gotchas). [@ux-state-restoration p.748]
+- Put only primitive types into `userInfo`, and rebuild model objects from an identifier or an enum's raw value; the allowed types and the crash are on [NSUserActivity](nsuseractivity.md#gotchas). [@ux-state-restoration p.748]
 - If restoring may take more than a second or two → request an extension and signal when you are done; the code is on [State restoration in UIKit](state-restoration-uikit.md). [@ux-state-restoration pp.749-750]
 - Count launch time among the reasons to preserve state: the launch-time chapter says it can help there too. [@ux-launch-time p.637]
 
@@ -64,7 +64,7 @@ guard let userActivity = connectionOptions.userActivities.first ?? session.state
 ## How to test
 
 - Don't force quit to test: the system deletes preserved state when an app is force quit, and on device when it crashes at launch, so a restoration bug cannot trap the app in a crash loop. [@ux-state-restoration p.749]
-- Trigger the code that sets the activity (open an item), go to the Home Screen, then stop the debugger and run again. The scene delegate code, or the SwiftUI modifier, should fire and reopen the item. [@ux-state-restoration p.749]
+- Trigger the code that sets the activity (open an item) and go to the Home Screen. If you are on the simulator, then stop debugging and run again. The scene delegate code, or the SwiftUI modifier, should fire and reopen the item. [@ux-state-restoration p.749]
 
 ## Related
 

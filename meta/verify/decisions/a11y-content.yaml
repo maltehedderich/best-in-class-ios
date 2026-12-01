@@ -1,0 +1,42 @@
+cluster: a11y-content
+decisions:
+  - id: uiaccessibilityreadingcontent-1
+    decision: fixed
+    note: "Citation widened to pp.138-140; p.140 states the four required functions."
+  - id: uiaccessibilityreadingcontent-2
+    decision: fixed
+    note: "Gotcha now marks the named helper as the author's practice: he keeps the offset in a helper that documents why it happens (p.144)."
+  - id: accessibility-speech-attributes-1
+    decision: fixed
+    note: "Condition is now text that needs more specific speech (foreign words, code), and the variants are called optional and said to supersede the plain ones, as p.148 says; length is no longer the trigger."
+  - id: textual-context-1
+    decision: fixed
+    note: "'You don't need to split the text across several controls', as p.170 says; no prohibition."
+  - id: textual-context-2
+    decision: fixed
+    note: "Restored the two printed pathsTextView lines between the label and the terminal view (p.167); the snippet now matches the intro's 'label, text view or custom view'."
+  - id: axmfihearingdevice-1
+    decision: fixed
+    note: "Gotcha split: the engine posts streamingEarDidChangeNotification and the sample's comment says to update the UI or call again (p.293); for pairedUUIDsDidChangeNotification the book only says it exists to tell you identifiers changed (p.294)."
+  - id: axmfihearingdevice-2
+    decision: fixed
+    note: "Row now 'Whether the iOS device supports bidirectional streaming', as p.294 says."
+  - id: zoom-support-1
+    decision: fixed
+    note: "Rule now marks it as the author's suggestion: avoid the clash; unless the gesture is muscle memory for your users, it is best to shift to another one (p.298). The register call stays the book's mechanism."
+  - id: zoom-support-2
+    decision: fixed
+    note: "Gap narrowed to what the book leaves out: what the `in:` argument does, given that p.298 says the rect is in screen coordinates and both samples pass `in: self.view`."
+  - id: zoom-support-3
+    decision: fixed
+    note: "Gap narrowed to a Zoom sample for the representable view; added a navigation line that a general UIViewRepresentable wrapper is shown on axcustomcontent (which cites a11y-custom-content pp.121-124)."
+  - id: accessible-drag-and-drop-1
+    decision: fixed
+    note: "'You can still supply your own, for example with a better-suited name when the default drags aren't descriptive enough', as p.317 says; no longer 'only when'."
+  - id: accessible-drag-and-drop-2
+    decision: fixed
+    note: "Summary now 'supply them with their built-in drag and drop' (p.316 condition); manifest entry changed first."
+  - id: accessibilityrepresentation-1
+    decision: fixed
+    note: "Added a `// … .padding and .background modifiers` marker between the Canvas closure and .accessibilityRepresentation (pp.334-335)."
+notes: "All 13 findings held. Checker's judgment calls (1) accessibilitypath's empty setter, (2) the drag table's view argument, (3) the drag snippet's 'the same with' marker and (4) the speech queue doubt were reviewed and left as they are: each is written as what the samples print or is already flagged under Pitfalls."

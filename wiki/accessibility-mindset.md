@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-mindset pp.16-21, a11y-epilogue pp.384-386]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility mindset
@@ -18,16 +18,14 @@ Apple's frameworks give an app much of its accessibility for free, yet many apps
 
 ## Rules
 
-- Before you start a task, check its accessibility impact. If the check finds a problem → propose changes first, then begin the work. [@a11y-mindset p.18]
-- Make the check before the design and the specification as well as before the code. [@a11y-mindset p.18]
+- Before you dive into a task's code, design or specification, weigh its accessibility impact. The book's flow chart (How it works) sends a task that fails the check to proposed changes. [@a11y-mindset p.18]
 - Get every discipline on board where you can. Where the team isn't there yet, start with your own work. [@a11y-mindset p.18]
 - Treat accessibility as work you are going to get done, not as something that would be nice to have. [@a11y-mindset p.17]
 - If "it's the right thing to do" doesn't win the budget → argue competitive advantage: many popular apps do little for accessibility, so supporting it can draw their users to you. [@a11y-mindset p.19]
 - If you don't know where to start → start small with the foundations, then add more advanced support as your confidence grows. [@a11y-mindset p.19]
-- Use your own app with VoiceOver, Voice Control and Screen Curtain turned on; it is how you learn what to support. [@a11y-mindset pp.19-20]
+- Use your own app with assistive technologies such as Screen Curtain, VoiceOver or Voice Control turned on; the book calls it one of the best ways to learn what to support. [@a11y-mindset p.19]
 - Don't push accessibility to the next sprint or the next release. Those promises tend to end with the work dropped. [@a11y-epilogue p.385]
 - Don't take any milestone as the finish line: zero errors in Accessibility Inspector, a passed audit, a testing budget and feedback from people with disabilities are all steps. [@a11y-epilogue p.386]
-- Ask people with real disabilities how the app could work better for them. [@a11y-epilogue p.386]
 - Make the app a little better than it was the day before, every day. [@a11y-epilogue p.386]
 
 ## How it works

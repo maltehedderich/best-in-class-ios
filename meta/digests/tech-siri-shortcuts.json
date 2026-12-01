@@ -59,14 +59,14 @@
 ],
 "version_sensitive": [
   {"claim": "Shortcuts are the future of automation and App Intents is the modern way to build intents.", "ios": null, "why": "Siri and App Intents changed in iOS 26.", "risk": "high", "pages": [1291, 1293]},
-  {"claim": "SiriKit predefined intents are still required for media, messaging, payments, car, lists, workouts and VoIP.", "ios": null, "why": "Domain coverage may have moved to App Intents.", "risk": "high", "pages": [1293]},
+  {"claim": "Use SiriKit, for some intents the only way, for media, messaging, payments, car, lists, workouts and VoIP.", "ios": null, "why": "Domain coverage may have moved to App Intents.", "risk": "high", "pages": [1293]},
   {"claim": "App Shortcuts work from install and surface in Siri, Shortcuts, Spotlight, widgets and the listed system places.", "ios": null, "why": "System surfaces may have changed.", "risk": "high", "pages": [1292, 1297]},
   {"claim": "Before iOS 16, shortcuts needed intent definition files and manual parameter resolution.", "ios": "iOS 16", "why": "Framework evolution.", "risk": "medium", "pages": [1295]},
   {"claim": "An app may provide at most 10 App Shortcuts.", "ios": null, "why": "Numeric limit Apple may have changed.", "risk": "high", "pages": [1305]},
   {"claim": "Default and parameter initializers must be handwritten because they cannot be synthesized yet.", "ios": null, "why": "Synthesis may have been added.", "risk": "medium", "pages": [1300]},
   {"claim": "A combined return type without IntentResult compiles but never runs perform().", "ios": null, "why": "App Intents behavior may have changed.", "risk": "medium", "pages": [1300]},
   {"claim": "ShortcutTileColor has 15 cases and no custom Asset Catalog colors.", "ios": null, "why": "Palette may have changed.", "risk": "medium", "pages": [1302, 1303]},
-  {"claim": "AppDependencyManager and @Dependency inject intent dependencies; widget bundles register them too.", "ios": null, "why": "App Intents API may have changed.", "risk": "high", "pages": [1306]},
+  {"claim": "AppDependencyManager and @Dependency inject intent dependencies; widget bundles likely register them too.", "ios": null, "why": "App Intents API may have changed.", "risk": "high", "pages": [1306]},
   {"claim": "SiriTipView, ShortcutsLink and asking Siri what can be done in the app expose App Shortcuts.", "ios": null, "why": "Siri behavior and views may have changed.", "risk": "high", "pages": [1306, 1307]},
   {"claim": "isDiscoverable false keeps an intent out of Core Spotlight and suggestions.", "ios": null, "why": "Discovery behavior may have changed.", "risk": "high", "pages": [1307]},
   {"claim": "Debug intents by running them in the simulator's Shortcuts app with LLDB on perform().", "ios": null, "why": "Xcode and Simulator workflow.", "risk": "low", "pages": [1298]}

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-reloading-data pp.861-864, ux-reloading-data pp.874-876]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Animating list updates
@@ -19,7 +19,7 @@ The APIs that turn a data change into an animated reload. SwiftUI updates the vi
 ## When to use
 
 - If SwiftUI shows the data → animate every mutation of it, implicitly with `.animation(_:value:)` or explicitly with `withAnimation`. [@ux-reloading-data p.862]
-- If the data is a list → prefer the implicit modifier: list changes should usually animate, and the explicit route needs `withAnimation` wherever the data is mutated. [@ux-reloading-data pp.874-875]
+- If the data is a list → the author prefers the implicit modifier: most of the time list changes should animate, and the explicit route needs `withAnimation` wherever the data is mutated. p.862 leaves the choice to your engineering preferences or needs. [@ux-reloading-data p.862; @ux-reloading-data pp.874-875]
 - If you want more control over when changes animate → take the explicit route and wrap them in `withAnimation`, as p.874 does with `self.isShowingLogInButton.toggle()`. [@ux-reloading-data pp.874-875]
 - If added and removed rows should have their own effect → put `.transition` on the views of a `ForEach` that is not inside a `List`. [@ux-reloading-data p.875]
 - If UIKit shows the data in a table or collection view → use a diffable data source and apply snapshots with `animatingDifferences: true`, instead of managing index paths. [@ux-reloading-data pp.862-863]
@@ -95,9 +95,9 @@ datasource.apply(snap, animatingDifferences: true)
 
 ## Gotchas
 
-- The explicit route animates only the mutations you wrap, so it has to be used wherever the data is mutated; the book prefers the implicit modifier for lists because there is less to think about. [@ux-reloading-data p.875]
+- The explicit route animates only the mutations you wrap, so it has to be used wherever the data is mutated; that is one reason the author enjoys implicit animations, with generally less to think about. [@ux-reloading-data p.875]
 - `List` and some other view types override your transition; a `ForEach` on its own honors it. [@ux-reloading-data p.875]
-- The diffable data source does not rebuild everything: it works out what changed between the old and the new snapshot and animates only that. You can run the same update code every time; compute the differences yourself only for especially large data sets. [@ux-reloading-data p.863]
+- The diffable data source does not rebuild everything: it works out what changed between the old and the new snapshot and animates only that. So the book sees (mostly) no issue with running similar update code every time, and unless the data set is especially large, no need to work out the differences yourself. [@ux-reloading-data p.863]
 - The prose says to create a new snapshot for each update, but the sample starts from `datasource.snapshot()` and appends section `0` and the items to it. Run a second time as printed, it probably appends them to a snapshot that already holds them. Not run here. [@ux-reloading-data p.863]
 - **Not in the book:** `Food`, `Food.random()`, `Place.places()`, `games`, `VideoGameCell` and the creation of `datasource` are not printed in these pages; p.862 points to the book's other UIKit samples for diffable data sources. [@ux-reloading-data pp.862-863; @ux-reloading-data pp.874-875]
 

@@ -1,7 +1,7 @@
 ---
 type: topic
 title: The share sheet
-summary: "Export through the system share sheet (ShareLink or UIActivityViewController) behind the standard share glyph. Do not rebuild it."
+summary: "Export through the system share sheet (ShareLink or UIActivityViewController) behind the standard share glyph. The author sees no reason to rebuild it."
 aliases: [UIActivityViewController, ShareLink, SharePreview, excludedActivityTypes, UIPasteBoard, "square.and.arrow.up", activity view controller, share button, custom share sheet]
 domains: [ux, technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-data-io pp.982-986, tech-airdrop pp.1042-1045, tech-airdrop p.1049, design-modality pp.496-497]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # The share sheet
@@ -18,16 +18,16 @@ The system share sheet is the control people use every day to send content to ot
 
 ## Rules
 
-- Export and share through the system share sheet. Don't recreate or redesign it. [@ux-data-io pp.982-983]
+- Export and share through the system share sheet. The author has never found a good reason to recreate or redesign it; a custom sheet adds friction. [@ux-data-io pp.982-983]
 - The one exception the book allows: a specialized export to something like a social network, through deep links. [@ux-data-io p.982]
 - Open it from the standard share glyph, the box with an up arrow: SF Symbols name `square.and.arrow.up`, or one of its variants. [@ux-data-io pp.983-984]
 - In SwiftUI → use `ShareLink`; it brings up the share sheet without wrapped UIKit code. [@ux-data-io p.985]
 - In UIKit → present a `UIActivityViewController` with the items you share. [@ux-data-io pp.984-985; @tech-airdrop pp.1043-1044]
-- If SwiftUI needs the controller's full power (excluded activities, a completion handler) → wrap `UIActivityViewController` in a representable. [@ux-data-io pp.984-985]
+- If you want the controller's full power in SwiftUI (excluded activities, a completion handler) → you can wrap `UIActivityViewController` in a representable, as the book's sample does. [@ux-data-io pp.984-985]
 - If you share text, images or URLs → AirDrop is offered with no extra work; when it needs more is on [AirDrop](airdrop.md). [@tech-airdrop pp.1043-1045]
 - If an activity should not be offered → list it in `excludedActivityTypes`. The book excludes Facebook and Twitter, and sees no reason to exclude AirDrop. [@tech-airdrop pp.1044-1045]
 - If you share a custom model with `ShareLink` → make it `Transferable`. The book also passes a `SharePreview` built from the item's name. [@tech-airdrop p.1049]
-- For copy and paste, use `UIPasteBoard`, `UIPasteButton` or items in the system's editing menu. Don't query the pasteboard at launch or similar lifecycle points: iOS keeps showing an alert. The editing menu avoids it. [@ux-data-io p.983]
+- For copy and paste, use `UIPasteBoard`, `UIPasteButton` or items in the system's editing menu. The book calls the editing menu a wonderful way to avoid the constant alert iOS shows when an app queries the pasteboard at launch or similar lifecycle points. [@ux-data-io p.983]
 
 ## How it works
 

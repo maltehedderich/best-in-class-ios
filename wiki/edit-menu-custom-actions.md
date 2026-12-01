@@ -1,15 +1,15 @@
 ---
 type: api
 title: Custom actions in the text edit menu
-summary: Return the suggested actions plus your own from the edit menu callback, show yours only for a selection, and keep the menu open for repeatable actions.
+summary: Return the suggested actions plus your own from the edit menu callback, add selection-only actions only for a selection, and keep the menu open for repeatable actions.
 aliases: [editMenuForTextIn, edit menu, editing controller, suggestedActions, keepsMenuPresented]
 domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
-sources: [ux-text pp.935-937]
+sources: [ux-text p.927, ux-text pp.935-937]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom actions in the text edit menu
@@ -69,13 +69,13 @@ let highlightAction = UIAction(title: "# H1", attributes: .keepsMenuPresented) {
 
 - Append to `suggestedActions` rather than building a menu from scratch: that is how your actions appear alongside the system ones. [@ux-text p.937]
 - The cut body uses `textView.text.substring(with: range)` on a `String` and assigns `UIFont` values on an `AttributedString`. Both look doubtful without a compiler, so the Example leaves the body out. [@ux-text p.936]
-- The body sets a fixed 24 pt bold font, although the chapter says to avoid hard-coded sizes. Treat it as a demo. [@ux-text p.936]
+- The cut body sets a fixed 24 pt bold font [@ux-text p.936], although the chapter says a new font should typically use a text style rather than a hardcoded size, so that it scales with Dynamic Type [@ux-text p.927].
 - **Not in the book:** what happens to the selection after the action runs, and how to restore the text style at the end of the range. [@ux-text pp.936-937]
 - **Not in the book:** a SwiftUI route to the same menu. [@ux-text pp.935-937]
 - **Not in the book:** `paste(_:)` is named for custom controls, with a pointer to the keyboard chapter. The pages print no override. [@ux-text pp.935-936]
 
 ## Related
 
-- [Text that works](text-principles.md): why to use platform text features before custom ones
+- [Text that works](text-principles.md): why to use platform text features, so people can handle text their way
 - [UIMenu and UIAction](uimenu.md): the menu and action types returned here
 - [UIKeyCommand and the menu builder](uikeycommand.md): key commands and the `canPerformAction` sample

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-maps pp.1197-1200]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Look Around previews
@@ -20,7 +20,7 @@ Look Around shows what a place looks like from a first-person view. In SwiftUI, 
 
 - If the user selects a place and a street-level view would help → fetch its scene with `MKLookAroundSceneRequest` and show a `LookAroundPreview`. [@tech-maps pp.1197-1198]
 - Show the preview only when you have a scene: the book checks that the backing `MKMapItem` supports Look Around, and shows the small view only then. [@tech-maps p.1198; @tech-maps p.1199]
-- If the preview must fit the layout → size it as you like; it adapts to a full-width strip, a fixed frame or a small square. [@tech-maps p.1199]
+- If the preview must fit the layout → give it the size you need: it matches that size and does its best to adapt, whether it covers the whole view or has a fixed frame. The book shows a long strip and a small square. [@tech-maps p.1199]
 - For the search and the selection that feed it → see [Map search and marker selection](mklocalsearch.md). [@tech-maps p.1198]
 
 ## Symbols
@@ -73,7 +73,7 @@ Show the preview in a bottom inset once `look` is set; it expands on tap [@tech-
 
 - Call `fetchLookAround()` when the selection binding changes. [@tech-maps p.1198]
 - The sample sets `look = nil` before the request, so the previous place's preview disappears while the new scene loads. [@tech-maps p.1199]
-- **Not in the book:** the declaration of `look` (its type is `MKLookAroundScene`, optional, per the prose) and the `onChange` that calls `fetchLookAround()` are not printed; the listing is a fragment. [@tech-maps pp.1198-1199]
+- **Not in the book:** the declaration of `look` (its type is `MKLookAroundScene` per the prose; the code treats it as optional) and the `onChange` that calls `fetchLookAround()` are not printed; the listing is a fragment. [@tech-maps pp.1198-1199]
 - **Not in the book:** the check that the map item supports Look Around is described, but no code shows it. [@tech-maps p.1198]
 - **Not in the book:** no code reacts to the user leaving full-screen Look Around. [@tech-maps pp.1198-1200]
 

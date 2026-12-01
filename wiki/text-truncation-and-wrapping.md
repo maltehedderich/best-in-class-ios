@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Wrap text instead of truncating it
-summary: "Give labels flexible height so they wrap, or a minimum scale factor, so text that confirms an action is never cut off."
+summary: "Give labels flexible height so text wraps instead of being cut off. If the height must stay fixed, a minimum scale factor shrinks the text to fit, though it can still clip."
 aliases: [minimumScaleFactor, truncation, clipping, ellipsis, wrapping text]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-text p.928, ux-text pp.932-934, a11y-dynamic-type pp.192-193]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Wrap text instead of truncating it
@@ -21,7 +21,7 @@ Truncated or clipped text takes away content the user probably wants to read [@a
 - Strive to avoid truncating or clipping text. [@a11y-dynamic-type pp.192-193]
 - If the text is a headline that leads to more content, as in a news feed → it may truncate; users understand that the headline hints at the rest. [@a11y-dynamic-type p.193]
 - Never let text that explains a feature clip at a larger text size. Content a user could read at a small size must stay readable when they raise the size they rely on. [@a11y-dynamic-type p.193]
-- Never cut off text that confirms an action, or text that is part of a larger body of information. "Sign up with …" leaves the user guessing which method the button uses. [@ux-text p.932]
+- Avoid cutting off text that is part of a larger body of information, and above all text that confirms an action; the book grants a few design reasons to clip. "Sign up with …" leaves the user guessing which method the button uses. [@ux-text p.932]
 - Give text a flexible height, and optionally a flexible width; not a flexible width with a fixed height. [@ux-text p.932]
 - If the height must stay fixed → set a minimum scale factor, so the text shrinks to fit down to a floor. [@ux-text pp.932-933]
 - UIKit: set `numberOfLines = 0` on a label so its text can wrap; the book's Dynamic Type sample does it to account for wrapping. [@ux-text p.928]

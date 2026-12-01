@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-safari pp.1275-1276, tech-safari pp.1280-1282, tech-safari pp.1289-1291]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # In-app browsing with Safari
@@ -33,7 +33,7 @@ Your options for showing the web [@tech-safari pp.1275-1276; @tech-safari pp.128
 |---|---|---|
 | `SFSafariViewController` | People should browse a page without leaving the app | None the book names; users get their logins, passwords, history and cookies in a browser they know |
 | `WKWebView` | A one-off interaction needs full access to the page | not shown |
-| A custom browser | The book's only reason is tracking | Confuses users; the HIG discourages it |
+| A custom browser | Tracking is the book's main reason; it sees few others | Confuses users; the HIG discourages it |
 
 Apps could always send a link out to Safari itself, which takes the user out of the app [@tech-safari p.1275].
 

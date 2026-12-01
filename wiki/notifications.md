@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-notifications pp.1222-1225, tech-notifications pp.1233-1235]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Notifications
@@ -25,7 +25,7 @@ A notification brings timely information to people, or tells them that something
 - Write that reason as "Allow notifications so (benefit)", for example so the app can say when a timer is up. The book calls it a starting point for copy, not a hard rule. [@tech-notifications p.1233]
 - If the app only needs to learn that data changed → use a background notification: it isn't shown, and usually needs no permission. CloudKit change notifications work this way. [@tech-notifications p.1224]
 - Give every local notification you schedule an interruption level that matches its urgency; for remote notifications you can set it on the server. [@tech-notifications p.1234]
-- Use the critical level only for health and safety information. It is rare. [@tech-notifications p.1234]
+- Reserve the critical level for information that is absolutely critical, such as health and safety; governmental and public agencies send these too. Critical notifications are rare. [@tech-notifications p.1234]
 - Set up the notification center delegate when the app launches: in UIKit in `didFinishLaunchingWithOptions`, in SwiftUI through an app delegate adaptor or an object created at launch. The code is on [UNUserNotificationCenter and its delegate](unusernotificationcenter.md). [@tech-notifications p.1225]
 - If the app has its own notification settings → add `.providesAppNotificationSettings` to the options you request; Settings then shows a button that leads to them. [@tech-notifications p.1235]
 
@@ -68,7 +68,7 @@ To try a payload without a server, send it to the Simulator with [simctl](simctl
 
 ## Related
 
-- [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): delegate setup, the permission request, handling a tap, foreground banners, the link from Settings
+- [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): delegate setup, the permission request, handling a tap, the banner `willPresent` allows, the link from Settings
 - [Local notifications and triggers](local-notifications.md): content, time, calendar and location triggers, and the request
 - [Notification checklist](notification-checklist.md): what to verify before you ship
 - [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): background notifications that signal data changes

@@ -53,7 +53,7 @@
 ],
 "version_sensitive": [
   {"claim": "The Quick Look framework was introduced with iOS 4.", "ios": "iOS 4", "why": "Historical claim; the API may have changed since.", "risk": "low", "pages": [675]},
-  {"claim": "The viewer bar shows Done, the file name as title, a markup button and a share button.", "ios": null, "why": "Bars and chrome were redesigned in iOS 26.", "risk": "high", "pages": [677, 686]},
+  {"claim": "Pictured: the iPhone viewer's top bar has Done, file name, markup (share at the bottom); the iPad sheet's has Done, file name, share.", "ios": null, "why": "Bars and chrome were redesigned in iOS 26.", "risk": "high", "pages": [677, 686]},
   {"claim": "Scene activation shows the preview in a prominent window on iPad.", "ios": null, "why": "iPad window presentation may have changed.", "risk": "medium", "pages": [685, 686]}
 ]
 }

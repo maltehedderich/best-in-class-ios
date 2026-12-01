@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-custom-content pp.112-114, a11y-custom-content pp.119-121]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Customized accessibility content
@@ -22,7 +22,7 @@ Some elements hold more than a label can carry: a photo has a camera make, a loc
 - If an element holds dense information that would overload its label → keep the label short and offer the rest as custom content. [@a11y-custom-content pp.112-114]
 - Audit every element with three questions: does it have useful detail too big for the label? Is any of that detail critical enough to announce every time? Is there data you planned to leave out that custom content can now expose? [@a11y-custom-content pp.120-121]
 - If any answer is yes → adopt `AXCustomContentProvider` (UIKit) or the `accessibilityCustomContent` modifier (SwiftUI). [@a11y-custom-content p.121]
-- If the label already describes the element well enough → mark no custom content as important. [@a11y-custom-content p.119]
+- If the label already describes the element well enough → there is little reason to mark any custom content as important; if you do need it, use it. [@a11y-custom-content p.119]
 - If one detail must be heard whether or not the user picks "More Content" (the book's case: a photo's location) → give that item `.high` importance. [@a11y-custom-content p.119]
 - In SwiftUI, either leave out `.accessibilityLabel` and let the `.high` item take its place, or keep both so the item enriches the label. [@a11y-custom-content p.120]
 

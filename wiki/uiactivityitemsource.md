@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-airdrop pp.1050-1052, tech-airdrop pp.1054-1055]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIActivityItemSource
@@ -20,7 +20,7 @@ A UIKit protocol that an object adopts to hand a model to `UIActivityViewControl
 
 - If you share a custom model through the UIKit share sheet (AirDrop included) → wrap it in an `NSObject` that adopts `UIActivityItemSource`. [@tech-airdrop pp.1050-1051]
 - If your model is a struct → write the wrapper anyway; the protocol requires an object. [@tech-airdrop p.1050; @tech-airdrop p.1054]
-- If your model layer is not made of structs → still create a model just for sharing, so the logic stays out of the rest of the code. [@tech-airdrop p.1054]
+- If your model layer is not made of structs → the book thinks it is probably still a good idea to create a model just for sharing, so the logic stays out of the rest of the code. [@tech-airdrop p.1054]
 - If the sharing logic grows (a title, a description, a string built from properties) → keep it in the wrapper. [@tech-airdrop p.1054]
 - If the app is SwiftUI → conform the model to `Transferable` instead, as the book does for SwiftUI; see [Transferable](transferable.md). [@tech-airdrop p.1051]
 
@@ -81,7 +81,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 
 - As printed, `itemForActivityType` returns `self.bookChapter`, the struct, while the receiving scene delegate decodes `BookChapterContainer`. The shared payload and the decoded type differ. Not compiled. The receiving side is on [AirDrop](airdrop.md). [@tech-airdrop pp.1051-1052]
 - The placeholder returns the chapter's `rawValue`, a string, while the item is the struct. The book does not comment on the difference. [@tech-airdrop p.1051]
-- **Not in the book:** how `UTType.bestInClassChapter` is declared, and what the sheet does with the placeholder. The sample only uses them. See [Content types and custom UTTypes](uttype.md) for the type. [@tech-airdrop p.1051]
+- **Not in the book:** what the sheet does with the placeholder; the sample only returns one. [@tech-airdrop p.1051] The `UTType.bestInClassChapter` extension is printed in the chapter's SwiftUI part: see [Content types and custom UTTypes](uttype.md).
 
 ## Related
 

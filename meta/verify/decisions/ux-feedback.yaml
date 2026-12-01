@@ -1,0 +1,18 @@
+cluster: ux-feedback
+decisions:
+  - id: micro-animations-1
+    decision: fixed
+    note: "'Consider a micro animation when it fits one of four jobs …; the book adds that their use goes beyond this list' (p.795)."
+  - id: micro-animations-2
+    decision: fixed
+    note: "'keep it quick' replaces 'near instant'; the two-second example stays, and the under-a-second rule sits in the bullet above (p.797)."
+  - id: micro-animations-3
+    decision: fixed
+    note: "Summary (manifest first): 'Consider … Try to keep it under a second, and typically tie it to an event.' Rule 2 now 'Try to keep each one under a second' and the event rule 'Typically tie …' (pp.797, 800)."
+  - id: haptics-1
+    decision: fixed
+    note: "How to test now offers the HapticsFig1View playground as the author's aid to get a feel for the patterns, not a required step (p.807)."
+  - id: undo-and-redo-1
+    decision: fixed
+    note: "Apple's 'only when necessary', photo editors front and center and PencilKit by default are given as the book lists them; 'many people don't know the gestures or the shake' is the book's own case for buttons (pp.827-828). Also restored 'ideally' for the navigation bar or toolbar placement (p.828)."
+notes: "All five findings held against the raw pages. Manifest summary changed for micro-animations."

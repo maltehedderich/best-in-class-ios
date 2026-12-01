@@ -1,7 +1,7 @@
 ---
 type: topic
 title: App voice
-summary: "Pick one tone from the app's audience and purpose and apply it everywhere: copy, color, type, icons, corner radius. Mixed tones make an app feel incoherent."
+summary: "Pick one tone from the app's audience and purpose and carry it everywhere: copy, color, type, corner radius. Try to avoid two tones competing for attention."
 aliases: [tone, tone of voice, app personality, consistent tone, voice as differentiator]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-voice pp.438-443, design-voice pp.447-450]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App voice
@@ -23,8 +23,8 @@ An app's voice is the way it chooses to present itself to people; the book treat
 - Decide the voice before colors, typography, copy and navigation. The author sees those as functions of the voice first and of design second. [@design-voice p.440]
 - If the choice is yours → derive the voice from who the app is for and what it does. Then ask how it should make those people feel, and how you want them to talk about it to others. [@design-voice p.448]
 - If the voice was decided for you (in a team) → stick to it as well as you can. [@design-voice p.448]
-- Don't let two tones compete for attention: a silly error alert over a formal settings screen does not fit. [@design-voice p.448]
-- Look for tone in every part of the app, not only in the copy: error messages, labels, colors, fonts, icons and the corner radius of buttons all carry it. The chances to show tone come up more often than you think. [@design-voice pp.438-442]
+- Try to avoid two different tones competing for attention: a silly error alert over a formal settings screen does not fit. [@design-voice p.448]
+- Look for tone in every part of the app, not only in the copy: error messages and other text, colors, fonts, navigation and the corner radius of buttons all carry it. The chances to show tone come up more often than you think. [@design-voice pp.438-442]
 - Decide what your voice is, whether or not it is one of the five on [Voice types](voice-types.md), and lean into it. [@design-voice p.447]
 - Consider a voice that sets the app apart: a less serious take on a field of "all business" apps, or the reverse. Used well, a voice can become a competitive advantage. [@design-voice p.449]
 - Choose a voice you are excited about and carry it into every other design decision. [@design-voice p.449]
@@ -48,7 +48,7 @@ Like different covers of one song, the same function can feel quite different de
 ## Pitfalls
 
 - Skipping ahead to the voice before the audience and the scope are clear leads, in the author's experience, to an unfocused design process. [@design-voice p.442]
-- **Not in the book:** how to turn a voice into concrete values. The chapter shows contrasts (square or rounded corners, a serif or the system font, another tint with row icons) but maps no voice to colors, fonts or radii. The one effect it states is that square corners suggest urgency or seriousness. [@design-voice pp.440-442]
+- **Not in the book:** a recipe for turning a voice into concrete values. The chapter shows contrasts (square or rounded corners, a serif or the system font, another tint with row icons) and says which version feels more serious or more playful (square corners suggest urgency or seriousness, rounded ones feel less dramatic), but gives no rule for which values fit which voice. [@design-voice pp.440-442] How the book describes the lively voice in colors, fonts, corners and copy is on [Voice types](voice-types.md).
 
 ## How to test
 

@@ -1,7 +1,7 @@
 ---
 type: api
 title: AXCustomContent and accessibilityCustomContent
-summary: "UIKit adopts AXCustomContentProvider and returns label and value pairs. SwiftUI stacks accessibilityCustomContent modifiers, ideally with typed keys."
+summary: "UIKit adopts AXCustomContentProvider and returns label and value pairs. SwiftUI stacks accessibilityCustomContent modifiers; consider typed keys for a key you reuse."
 aliases: [AXCustomContentProvider, AXCustomContent, accessibilityCustomContent, AccessibilityCustomContentKey, importance, custom content before iOS 15]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-custom-content pp.114-119, a11y-custom-content pp.121-124]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AXCustomContent and accessibilityCustomContent

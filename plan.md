@@ -36,7 +36,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
 - [ ] **Phase 6: Integrate and verify**
     - [x] 6.1 Integration and `overview.md`
     - [x] 6.2 Faithfulness check
-    - [ ] 6.3 Adjudicate and fix
+    - [x] 6.3 Adjudicate and fix
     - [ ] 6.4 Coverage check
 - [ ] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
@@ -275,6 +275,14 @@ Compare each page with its cited raw pages. Flag unsupported claims, wrong API n
 
 **6.3 Adjudicate and fix** · Opus
 Resolve the flagged items and rerun lint.
+
+**Result (6.3 done):** Every finding is decided: 525 in all (the 512 page findings and the 13 digest claims that did not hold), 518 fixed, 7 rejected, none open. All 29 medium findings were fixed. I decided a pilot cluster and the digest claims myself; ten Opus agents took the other 36 clusters in related groups, each deciding every finding against the raw pages. Each agent wrote `meta/verify/decisions/<cluster>.yaml` and listed the changes that pages outside its group needed; I applied those afterwards. 254 wiki pages changed; the manifest got 63 new summaries and 16 widened `sources`.
+
+- **Rubric and tooling:** `meta/templates/adjudication.md`. `tools/faithfulness.py check --decided` makes an open finding an error, and `merge` writes the decisions into `report.md`. `digest-prep` printed a `[first, last]` range as two pages, which caused four of the seven wrong-page digest verdicts; it now expands the range. 5 new tests (125 in all).
+- **Rules:** the `**Consider:**` checklist marker for advice the book hedges (81 items on 14 checklists; a miss is a suggestion, never a fail). AGENTS.md now settles figures the text adopts as procedure, the Notes correction rule, prose shorthand against a second spelling, gaps that lie outside a playbook's sources, raw anchors where no page cites the chapter that fills a gap, Related entries, hedges in Done when, and the iOS 18 claim (iOS 18.2 on a11y-settings p.348). This closes 8 of the rule-friction items from 5.2.
+- **Rejected (7):** four low findings, where the book says it in a caption, an aside or a prose plural, or a framework name is spelled as a product name, and three digest verdicts. The reasons are in the decisions files.
+- **Backlog:** four suspected book errors and two open questions, each with its page. The template revision is now due (the items marked "Open, template revision").
+- **Gate:** `check --decided` reports 0 of 525 open, `lint --complete` 0 errors and 0 warnings, and `manifest.py check` and `ingest.py check` 0 errors. Details are in `log.md` (`verify | Phase 6.3`).
 
 **6.4 Coverage check** · script + Sonnet
 Every chapter's takeaways and Tips map to at least one wiki page. Anything left over goes into a page or into `backlog.md`.

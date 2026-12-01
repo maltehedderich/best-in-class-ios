@@ -1,0 +1,63 @@
+cluster: design-process
+decisions:
+  - id: design-1
+    decision: fixed
+    note: "Intro now says that near its end the book brings the process together under the idea of an app that feels at home on iOS; 'yardstick throughout' is gone."
+  - id: design-2
+    decision: fixed
+    note: "Principle written as the book's working definition ('for its purposes'), with 'you need them both' and the p.396 caption's point that differing views are okay."
+  - id: learning-design-1
+    decision: fixed
+    note: "HIG, journal and Home Screen habits merged into one bullet told as the author's story after the first Spend Stack, not as steps; summary rewritten the same way (manifest first). The design hub's line for the page no longer says 'read the HIG'."
+  - id: learning-design-2
+    decision: fixed
+    note: "The HIG list now sends to Navigation bars for the author's doubt that the HIG give firm advice on where Done goes, as that page says. [@design-bars pp.473-474]"
+  - id: app-mission-statement-1
+    decision: fixed
+    note: "'its users ended up greatly influencing what it was and should be', as p.403 says."
+  - id: app-mission-statement-2
+    decision: fixed
+    note: "Added the p.402 rule: learning an API or hacking 'just because' needs no statement; once an app gets serious, side project or day job, decide what it is. Intro line now says 'once an app gets serious'."
+  - id: target-audience-1
+    decision: fixed
+    note: "Restored 'nearly always' (iPad, p.414), 'might be beginners' (p.409) and 'probably the hardest' (p.413)."
+  - id: target-audience-2
+    decision: fixed
+    note: "The iPad bullet now says the book defers the lean route to its Device Considerations chapter and links Designing for iPad for its design rules only. Handoff for the same dropped hedge on ipad-design."
+  - id: version-one-scope-1
+    decision: fixed
+    note: "Planning document written as the author's habit to keep himself to task, as an 'If you want…' rule. Same fix in start-an-app-design (start-an-app-design-3)."
+  - id: flow-sketching-1
+    decision: fixed
+    note: "Rule now follows the text of pp.417-418 (sketch the candidates to feel where each leads); the table row says only the tab bar is explored as a three-screen flow (p.419 figure)."
+  - id: flow-sketching-2
+    decision: fixed
+    note: "'Side by side' rule replaced by the p.420 text (quickly jot down each option to see how it feels); the notes-as-many-as-components caption and the p.425 sketch notes moved to How it works as the author's habit."
+  - id: flow-sketching-3
+    decision: fixed
+    note: "'do not write out all of its copy or designs here' (p.420) and 'don't try to line up components perfectly' (p.423)."
+  - id: flow-sketching-4
+    decision: fixed
+    note: "Written as the MiniStocks choice. Same defect fixed in the next-but-one rule (audience settles the stock choice is now the author's MiniStocks call) and in start-an-app-design step 6."
+  - id: flow-sketching-5
+    decision: fixed
+    note: "Widened sources to design-scattering pp.416-427 (manifest first) and cited pp.426-427, since the instruction to stick to version one opens p.427."
+  - id: high-or-low-fidelity-1
+    decision: fixed
+    note: "Dropped 'outside the code': 'set up a loose design system somewhere', as p.436 says. Same fix in start-an-app-design step 7."
+  - id: high-or-low-fidelity-2
+    decision: fixed
+    note: "Rule now says the author mixes both methods and that it works for some people and not others; same fix in start-an-app-design step 7 (start-an-app-design-2)."
+  - id: start-an-app-design-1
+    decision: fixed
+    note: "Step 6 now says the author opts to preselect stocks for a novice audience where the version-one plan had the user pick three; 'revise the plan' and 'drops' are gone. 'Note open questions on the sketches' (figure only) became 'draw several scenarios' (p.425 text), and the fastest-value choices are labelled as MiniStocks choices."
+  - id: start-an-app-design-2
+    decision: fixed
+    note: "Step 7: 'somewhere' without 'outside the code'; the mix is the author's practice, which works for some people and not others (p.437)."
+  - id: start-an-app-design-3
+    decision: fixed
+    note: "Step 4 makes the planning document the author's habit ('if you want to keep yourself to task'); Done when now checks the now/later/never sort of p.410 instead."
+handoffs:
+  - page: ipad-design
+    change: "Rules, first bullet ('Plan to ship on iPad'): restore the book's hedge, the author thinks the answer should nearly always be yes, as on target-audience. [@design-your-app p.414]"
+notes: "All 19 findings held against the raw pages; none was rejected. The checker's book_says matched the excerpts in every case."

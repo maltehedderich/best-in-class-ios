@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-vmmap pp.1440-1444"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # vmmap
@@ -81,7 +81,7 @@ The book's three kinds of memory, in its words: clean is allocated memory, dirty
 ## Tips
 
 - Run the command on the optimized build's memory graph after downsampling, with the same flags, to compare. [@journal-vmmap p.1444]
-- The book says the cost of an image often comes from its dimensions, not its file size. [@journal-vmmap p.1443]
+- The book says that in some cases the memory cost of an image comes from its dimensions, not its file size. [@journal-vmmap p.1443]
 - The book writes `--summary` in its text and first example but `-summary` in the option table and the second measurement. Both appear; the table's `-verbose` row also says `-submap` while the list has `-submaps`. [@journal-vmmap pp.1441-1444]
 - The book says dirty and swapped memory needs attention, then calls dirty and compressed memory the two footprints to track. [@journal-vmmap pp.1442-1443]
 - The text says about 14 megabytes of dirty memory; the screenshot shows 13.4M. [@journal-vmmap p.1444]

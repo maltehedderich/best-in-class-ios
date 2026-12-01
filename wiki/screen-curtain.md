@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.41-42, a11y-navigation p.189, a11y-shortcuts p.382, a11y-mindset pp.19-20]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Screen Curtain
@@ -21,7 +21,7 @@ Screen Curtain is a VoiceOver feature that blacks out the display while VoiceOve
 - If you need to know how far a VoiceOver user gets in your app → run a real task with Screen Curtain on. [@a11y-voiceover pp.41-42]
 - If you are checking navigation → look for the gaps a user without sight falls into. [@a11y-navigation p.189]
 - If you need to argue for accessibility work on your team → show a teammate the feature and see how much they get done without sight. [@a11y-shortcuts p.382]
-- If you are new to accessibility → using your own app with assistive technologies on, Screen Curtain among them, is the way to learn what to support. [@a11y-mindset pp.19-20]
+- If you are new to accessibility → using your own app with assistive technologies on, Screen Curtain among them, is one of the best ways to learn what to support. [@a11y-mindset p.19]
 
 ## Setup
 
@@ -40,7 +40,7 @@ VoiceOver must be running; Screen Curtain only works on top of it [@a11y-voiceov
 | What happened | What it means | What to do | Page |
 |---|---|---|---|
 | You could not finish a step | A VoiceOver user probably can't either, and may not know the feature exists | Fill that hole; the [Accessibility audit checklist](accessibility-audit-checklist.md) links the fix for each kind of failure | [@a11y-navigation p.189] |
-| You got stuck in a sheet or popup | It has no accessible way out | Support the escape gesture; see [Dismissing modals with VoiceOver](accessible-modal-dismissal.md) | [@a11y-navigation p.189] |
+| You got stuck in a custom alert, sheet or popup | The book's tip for screens with no obvious way out applies | Support the escape gesture; see [Dismissing modals with VoiceOver](accessible-modal-dismissal.md) | [@a11y-navigation p.189] |
 | You barely got started | Expect a lot of work: this is what blind users meet in the app today | Don't be discouraged; fix the issues you found | [@a11y-voiceover p.42] |
 
 ## Tips

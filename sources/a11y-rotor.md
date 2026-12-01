@@ -57,4 +57,5 @@ The Rotor Control is VoiceOver's two-finger dial for restricting swipe navigatio
 - [accessibilityElement(children:)](../wiki/accessibilityelement-children.md) · api · p.74
 - [accessibilityRotor](../wiki/accessibilityrotor.md) · api · pp.59-67, pp.74-76
 - [UIAccessibilityCustomRotor](../wiki/uiaccessibilitycustomrotor.md) · api · pp.53-58, pp.68-73
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.52-53
 <!-- /generated:derived -->

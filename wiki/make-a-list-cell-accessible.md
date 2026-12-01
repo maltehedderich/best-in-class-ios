@@ -1,7 +1,7 @@
 ---
 type: playbook
 title: Make a list cell accessible
-summary: "Steps for a dense cell: flatten it into one element, add custom actions for its buttons and swipes, add short input labels, and move details into custom content."
+summary: "Steps for a dense cell: flatten it into one element, expose its small controls' functions such as a favorite star as custom actions, add short input labels, move details into custom content."
 aliases: [accessible table view cell, accessible list row, list cell VoiceOver]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.43-45, a11y-actions pp.78-84, a11y-voice-control pp.106-110, a11y-custom-content pp.119-121]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Make a list cell accessible
@@ -26,16 +26,16 @@ When this playbook is done, a row that shows several facts about one item (a tit
 
 ## Steps
 
-1. **Flatten the row into one element.** Take the subviews out of accessibility and give the row one label with all their facts, item first, so no value is read apart from the item it belongs to; rebuild the label whenever the data changes. [@a11y-voiceover pp.43-44] UIKit sets `isAccessibilityElement = false` on each subview and `accessibilityLabel` in `setData(from:)`; SwiftUI puts `.accessibilityLabel` on the row view [@a11y-voiceover p.44], or `.accessibilityElement(children: .combine)` [@a11y-voice-control p.108]. **Not in the book:** neither sample on p.44 makes the row itself an element (no `isAccessibilityElement` on the UIKit cell, no `.accessibilityElement` on the SwiftUI row), and the page does not say which class `setData(from:)` belongs to. [@a11y-voiceover p.44] See [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md).
-2. **Give back what the hidden subviews did.** Flattening takes the subviews' functions out of the accessibility engine along with them. Expose each one, such as the favorite star, as a custom action, through `accessibilityActivate` or another accessibility API. [@a11y-actions pp.83-84] Name the action for what it does ("Toggle Favorite") and run the logic in its handler. UIKit builds a `UIAccessibilityCustomAction(name:)` whose handler returns whether it worked and assigns it to the cell's `accessibilityCustomActions` [@a11y-actions p.80]; SwiftUI adds `.accessibilityAction(named:)` to the row [@a11y-actions p.81]. See [Custom accessibility actions](custom-accessibility-actions.md).
+1. **Flatten the row into one element.** Take the subviews out of accessibility and give the row one label with all their facts, item first, so no value is read apart from the item it belongs to; rebuild the label whenever the data changes. [@a11y-voiceover pp.43-44] UIKit sets `isAccessibilityElement = false` on each subview and `accessibilityLabel` in `setData(from:)`; SwiftUI puts `.accessibilityLabel` on the row view [@a11y-voiceover p.44], or `.accessibilityElement(children: .combine)` [@a11y-voice-control p.108]. **Not in the book:** neither sample on p.44 makes the row itself an element (no `isAccessibilityElement` on the UIKit cell, no `.accessibilityElement` on the SwiftUI row), and the cell class that holds `setData(from:)` is not printed; a11y-actions p.80 calls it on a `FlattenCell`. [@a11y-voiceover p.44; @a11y-actions p.80] See [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md).
+2. **Give back what the hidden subviews did.** Flattening takes the subviews' functions out of the accessibility engine along with them. Expose each one, such as the favorite star, as a custom action or through another accessibility API that applies. [@a11y-actions pp.83-84] Name the action for what it does ("Toggle Favorite") and run the logic in its handler. UIKit builds a `UIAccessibilityCustomAction(name:)` whose handler returns whether it worked and assigns it to the cell's `accessibilityCustomActions` [@a11y-actions p.80]; SwiftUI adds `.accessibilityAction(named:)` to the row [@a11y-actions p.81]. See [Custom accessibility actions](custom-accessibility-actions.md).
 3. **Show actions in Switch Control (UIKit).** Optional: create the action with `UIAccessibilityCustomAction(name:image:)`, for example with an SF Symbol, so Switch Control can show the image. [@a11y-actions p.83] The cited pages show no SwiftUI code for this. See [Custom accessibility actions](custom-accessibility-actions.md).
 4. **Give the row a short spoken name.** A flattened label such as "$4.25 spent at Starbucks for Espresso" is too long to say in Voice Control. Keep it for VoiceOver and add a short input label, such as the item's name and vendor; the two technologies never run together. [@a11y-voice-control pp.106-109] UIKit sets `accessibilityUserInputLabels` on the cell; SwiftUI adds `.accessibilityInputLabels` after `.combine`. [@a11y-voice-control p.108] Localize an input label that doesn't come from user content. [@a11y-voice-control p.110] **Not in the book:** how the sample cell applies the long label passed to its `setData` method; the cell class is not printed. [@a11y-voice-control pp.107-108] See [Accessibility input labels](accessibility-input-labels.md).
-5. **Move the rest into custom content.** Ask of the row: does it have useful detail too big for the label, must any of it be heard every time, and is there data you meant to leave out? If yes → UIKit adopts `AXCustomContentProvider`, SwiftUI uses the `accessibilityCustomContent` modifier. [@a11y-custom-content pp.120-121] Give an item `.high` importance only if it must be read with the label every time; each one lengthens what VoiceOver says. [@a11y-custom-content p.119] See [Customized accessibility content](accessibility-custom-content.md).
+5. **Move the rest into custom content.** Ask of the row: does it have useful detail too big for the label, must any of it be heard every time, and is there data you meant to leave out? If yes → UIKit adopts `AXCustomContentProvider`, SwiftUI uses the `accessibilityCustomContent` modifier. [@a11y-custom-content pp.120-121] If the label already describes the row well enough, there is little reason to give an item `.high` importance, and each one lengthens what VoiceOver says; if one detail must be heard with the label every time, by all means use it. [@a11y-custom-content p.119] See [Customized accessibility content](accessibility-custom-content.md).
 
 ## Done when
 
 - One swipe moves VoiceOver exactly one row, and it reads all of that row. [@a11y-voiceover pp.44-45]
-- On the row, VoiceOver says "Actions Available", and swiping up or down reaches every function the row offers by touch. [@a11y-actions p.79; @a11y-actions p.84]
+- Every function the row offers by touch can be reached with VoiceOver: as an action (on the row VoiceOver says "Actions Available", and swiping up or down lists them) or through another accessibility API. [@a11y-actions p.79; @a11y-actions p.84]
 - Voice Control's item names overlay shows one short name per row, such as "Espresso Starbucks", and not one per view in the row. [@a11y-voice-control p.109]
 - Unless the user picks "More Content", VoiceOver reads the row's label plus any `.high` item, and no other detail. [@a11y-custom-content pp.119-120]
 - The [Accessibility audit checklist](accessibility-audit-checklist.md) passes for the screen.

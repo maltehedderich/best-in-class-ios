@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voice-control pp.104-110]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility input labels
@@ -23,8 +23,7 @@ Input labels are the names Voice Control accepts for an element. Without them, t
 - If the accessibility label is too long to say, like a flattened row's "$4.25 spent at Starbucks for Espresso" → add a short input label, such as name plus vendor. [@a11y-voice-control pp.106-108]
 - Don't leave users only the grid or numbers overlay because the names are too long to say; give them the choice. [@a11y-voice-control p.107]
 - Keep the long, flattened label for VoiceOver and add the input label on top. VoiceOver and Voice Control never run together, so neither takes anything from the other. [@a11y-voice-control p.109]
-- In SwiftUI, combine a row into one element with `.accessibilityElement(children: .combine)` before you give it an input label. [@a11y-voice-control pp.108-109]
-- Run SwiftUI lists through Voice Control a few times; traits, the container strategy and labels take care to get right there. [@a11y-voice-control pp.109-110]
+- Expect to spend time on traits, the container strategy and labels in SwiftUI lists, and run them through Voice Control a few times. The book's row needs `.accessibilityElement(children: .combine)`; see Pitfalls. [@a11y-voice-control pp.109-110]
 - If an input label doesn't come from user content → localize it. [@a11y-voice-control p.110]
 
 ## How it works

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1358-1366, tech-visionkit pp.1376-1377]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # DataScannerViewController
@@ -38,7 +38,7 @@ A ready-made view controller that scans text and barcodes in a live video feed, 
 | `qualityLevel` | initializer argument | Affects the camera's resolution: fast, accurate or a mix; the sample uses `.balanced` | [@tech-visionkit p.1363] |
 | `recognizesMultipleItems` | initializer argument | All results in view, or the one in the middle; the user can change it by tapping | [@tech-visionkit p.1363] |
 | `isHighFrameRateTrackingEnabled` | initializer argument | Turn on to overlay your own adornments on the feed | [@tech-visionkit p.1364] |
-| `isHighlightingEnabled` | initializer argument | The yellow, target-like highlight over matches | [@tech-visionkit p.1364] |
+| `isHighlightingEnabled` | initializer argument | The yellow, target-like highlight over matches; unless you give your own feedback for matches, the author thinks it a good call to leave it on | [@tech-visionkit p.1364] |
 | `isSupported`, `isAvailable` | type properties | Hardware and system support, and camera permission | [@tech-visionkit pp.1364-1365] |
 | `startScanning()`, `stopScanning()` | methods | Start after presenting; stop before dismissing | [@tech-visionkit pp.1363-1365] |
 | `DataScannerViewControllerDelegate` | protocol | `didAdd`, `didTapOn` and `becameUnavailableWithError` callbacks | [@tech-visionkit pp.1365-1366] |
@@ -85,6 +85,11 @@ Handle results in the delegate [@tech-visionkit pp.1365-1366]; [full listing](..
 
 ```swift
 // Adapted from [@tech-visionkit pp.1365-1366]
+func dataScanner(_ dataScanner: DataScannerViewController,
+                 didAdd addedItems: [RecognizedItem],
+                 allItems: [RecognizedItem]) {
+    // Items discovered
+}
 func dataScanner(_ dataScanner: DataScannerViewController, didTapOn item: RecognizedItem) {
     switch item {
     case .text(let scannedURL):
@@ -101,9 +106,9 @@ func dataScanner(_ dataScanner: DataScannerViewController,
 
 ## Gotchas
 
-- The sample's `else` branch for an unavailable scanner only says a delegate callback will fire, which is `becameUnavailableWithError`. [@tech-visionkit pp.1363-1366]
+- The sample's `else` branch for an unavailable scanner holds only the comment "Delegate callback will fire" and names no callback. The delegate on p.1366 has `becameUnavailableWithError`, probably the one meant. [@tech-visionkit pp.1363-1366]
 - Be specific: narrow data and language mean better performance and a better-suited model. Default to the device's locale. [@tech-visionkit p.1359; @tech-visionkit p.1377]
-- The accuracy tip says to vary the quality level of the "document scanner" between `.balanced`, `.fast` and `.accurate`, but `qualityLevel` is an argument of this initializer. Treat the tip as data scanner advice, and test on a device. [@tech-visionkit p.1363; @tech-visionkit pp.1376-1377]
+- The accuracy tip says to vary the quality level of the "document scanner" between `.balanced`, `.fast` and `.accurate`, but `qualityLevel` is an argument of the data scanner's initializer; the book does not say which scanner it means. Either way, it says to test on a device every time. [@tech-visionkit p.1363; @tech-visionkit pp.1376-1377]
 - `isHighFrameRateTrackingEnabled` is for custom overlays; leave it false otherwise. [@tech-visionkit p.1364]
 - **Not in the book:** barcodes are listed as `VNBarcodeSymbology` values, but no call that passes them in `recognizedDataTypes` is printed. The `didAdd` handler body is a comment only. [@tech-visionkit pp.1360-1366]
 

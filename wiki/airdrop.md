@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-airdrop pp.1042-1046, tech-airdrop pp.1049-1053]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AirDrop
@@ -19,9 +19,9 @@ There is no AirDrop framework to import: apps reach AirDrop through the share sh
 ## Rules
 
 - If you share text, images or URLs → do nothing extra. AirDrop appears in the share sheet from `ShareLink` and from `UIActivityViewController`. [@tech-airdrop pp.1043-1045]
-- Leave AirDrop in. You can hide it by adding `UIActivity.ActivityType.airDrop` to `excludedActivityTypes`, but the book finds no reason to. [@tech-airdrop pp.1044-1045]
+- You can hide AirDrop by adding `UIActivity.ActivityType.airDrop` to `excludedActivityTypes`. The author, with AirDrop a core platform feature, struggles to see a reason to. [@tech-airdrop pp.1044-1045]
 - To AirDrop a custom model, take the five steps in [How it works](#how-it-works), in either framework. [@tech-airdrop p.1045; @tech-airdrop p.1053]
-- Make the model layer `Codable` from the start: saving to disk, JSON and AirDrop all need it, and `Transferable` then takes one line. [@tech-airdrop p.1053]
+- Consider making the model layer `Codable` from the start. The author always does, as a rule of thumb, because saving to disk, JSON or AirDrop comes up sooner or later; `Codable` makes sharing easy, and `Transferable` then takes about one line. [@tech-airdrop p.1053]
 - If the model travels as JSON → let the custom type conform to `public.json` (the book adds `public.data`). [@tech-airdrop p.1046; @tech-airdrop p.1053]
 - In SwiftUI, a model that is `Transferable` and `Codable` shows AirDrop right away. The book still walks the whole flow (declare the type, share, import) as the practical route. [@tech-airdrop p.1046]
 - In UIKit → share an object, not a struct: wrap the model in an `NSObject` class that adopts `UIActivityItemSource` and reports the custom type identifier. [@tech-airdrop pp.1050-1051]
@@ -90,8 +90,8 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 - The SwiftUI receiver decodes a placeholder type `Model`, not the chapter's `BookChapter`. [@tech-airdrop p.1050]
 - In UIKit, the item source returns the `BookChapter` struct for the activity, but the receiver decodes `BookChapterContainer`. As printed, the shared payload and the decoded type differ. Not compiled. [@tech-airdrop pp.1051-1052]
-- **Not in the book:** the samples start security-scoped access to the URL and never end it; the cited pages do not say whether or when to release it. [@tech-airdrop p.1050; @tech-airdrop p.1052]
-- **Not in the book:** how to tell an AirDropped file from other URLs that reach the same `onOpenURL` or scene delegate method. Where URLs arrive in general: [Where launches and hand-ins arrive](scene-entry-points.md). [@tech-airdrop pp.1049-1052]
+- The AirDrop samples start security-scoped access to the URL and never end it, and the AirDrop chapter does not say when to release it. [@tech-airdrop p.1050; @tech-airdrop p.1052] The Handoff chapter covers ending it with `stopAccessingSecurityScopedResource()`: see [Handoff](handoff.md).
+- **Not in the book:** how to tell an AirDropped file from other URLs that reach the same `onOpenURL`. [@tech-airdrop pp.1049-1050] For the UIKit scene delegate, the URL schemes chapter tries the custom scheme first and treats what is left as AirDrop: see [Handling incoming URLs](url-scheme-handling.md). Where URLs arrive in general: [Where launches and hand-ins arrive](scene-entry-points.md).
 
 ## Related
 
@@ -100,5 +100,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 - [Transferable](transferable.md): linking the SwiftUI model to its type
 - [UIActivityItemSource](uiactivityitemsource.md): the UIKit wrapper that reports the type identifier
 - [Where launches and hand-ins arrive](scene-entry-points.md): `onOpenURL` and the scene delegate among the other entry points
+- [Handling incoming URLs](url-scheme-handling.md): the scene delegate that tries a custom URL scheme before AirDrop
+- [Handoff](handoff.md): balancing security-scoped access to a file URL
 - [Let people share and export content](share-content.md): AirDrop next to the other sharing routes
 - [Data import and export](data-import-and-export.md): where import and export go, progress and supported formats

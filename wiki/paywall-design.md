@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-purchases pp.688-693, ux-purchases pp.700-701, ux-purchases pp.704-706]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Paywall design
@@ -26,10 +26,10 @@ In-app purchases and subscriptions drive revenue for most iOS apps, and the book
 - If you can make the buying experience more fun, do it, and tailor it to the app's voice ([App voice](app-voice.md)). [@ux-purchases p.700]
 - Consider graphics that show what each feature does, rather than a plain list of what subscribing gets you (Castro, below). [@ux-purchases p.700]
 - Never hide the paywall's close button, and never write dishonest copy. [@ux-purchases p.704]
-- Track the purchase state each person is in (in a trial, not in a trial, up for reactivation and their combinations) and check that the copy holds up in every flow. [@ux-purchases pp.704-705]
+- Track the purchase state each person is in (in a trial, not in a trial, up for reactivation and their combinations) and take extra care that the copy holds up in several flows. [@ux-purchases pp.704-705]
 - If the user is eligible for a free trial → prompt them to use it ("Try it Free for 7 Days"). Once they have used it and it no longer applies → stop showing it. [@ux-purchases p.705]
-- Keep tabs on that state with StoreKit's APIs and notifications. [@ux-purchases p.705]
-- Win people over before any monetization screen appears, and balance showing the app's value against asking them to convert. [@ux-purchases p.706]
+- You can keep tabs on that state with StoreKit's APIs and notifications. [@ux-purchases p.705]
+- Try to win people over before any monetization screen appears, and balance showing the app's value against asking them to convert. [@ux-purchases p.706]
 - Watch how the purchase flows perform and be ready to change them quickly; getting them right takes many misses. [@ux-purchases p.706]
 
 ## How it works
@@ -57,7 +57,7 @@ The book's reasoning behind the rules:
 ## Pitfalls
 
 - Even a well-made comparison lands badly when it appears right after launch. [@ux-purchases p.693]
-- A trial offer shown to someone who has already used the trial is the kind of state mistake that customers do not forgive. [@ux-purchases p.705]
+- A trial offer shown to someone who has already used the trial is the kind of state mistake that customers forgive less readily than developers do. [@ux-purchases p.705]
 - Hidden close buttons and dishonest copy are what the book calls trashy or scammy. [@ux-purchases p.704]
 - **Not in the book:** pricing, conversion tuning and copy tweaks for more activations. The chapter leaves them out on purpose. [@ux-purchases p.689]
 - **Not in the book:** how to read trial eligibility or the purchase state from StoreKit. p.705 names StoreKit's APIs and notifications but prints no code. [@ux-purchases pp.704-705]

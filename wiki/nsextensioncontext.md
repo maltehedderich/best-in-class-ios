@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-extensions pp.1312-1317, journal-plist-keys pp.1433-1434]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Extension activation rules and input handling
@@ -64,6 +64,8 @@ Reading the first item provider and loading an image from it [@tech-extensions p
 
 ```swift
 // Adapted from [@tech-extensions pp.1314-1315]
+private let utType: UTType = .image
+
 guard let firstItem = extensionContext?.inputItems.first as? NSExtensionItem,
       let firstItemProvider = firstItem.attachments?.first else {
     cancelExtension(error: .noPhotosFound)

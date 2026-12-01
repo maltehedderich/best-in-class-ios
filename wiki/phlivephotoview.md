@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-live-photos pp.1152-1158, tech-live-photos pp.1160-1161]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Loading and showing Live Photos
@@ -22,7 +22,7 @@ Two steps: get a `PHLivePhoto` from the user's library, then assign it to a `PHL
 - If the screen is SwiftUI → use `PhotosPicker`, then `loadTransferable(type:)`; this is the route the book recommends. [@tech-live-photos pp.1152-1154]
 - If the screen is UIKit → use `PHPickerViewController`, then the result's item provider. [@tech-live-photos pp.1152-1153]
 - If you already hold a `PHAsset` that is a Live Photo → fetch it with `PHImageManager`. [@tech-live-photos p.1154]
-- If you cannot use the new picker → use `UIImagePickerController` with `kUTTypeImage` and `kUTTypeLivePhoto` in `mediaTypes`; the `editingInfo` dictionary then holds a `PHLivePhoto` under the `livePhoto` key. [@tech-live-photos p.1154]
+- If you don't want the new picker, for whatever reason → use `UIImagePickerController` with `kUTTypeImage` and `kUTTypeLivePhoto` in `mediaTypes`; the `editingInfo` dictionary then holds a `PHLivePhoto` under the `livePhoto` key. [@tech-live-photos p.1154]
 - If SwiftUI needs to display one → wrap `PHLivePhotoView` yourself; SwiftUI has no equivalent. [@tech-live-photos p.1156]
 
 ## Symbols
@@ -65,7 +65,7 @@ selection.loadTransferable(type: PHLivePhoto.self) { result in
 }
 ```
 
-The SwiftUI wrapper that shows the loaded photo [@tech-live-photos pp.1157-1158]; [full listing](../raw/chapters/tech-live-photos.md#p1157). The delegate method is printed as is; see Gotchas.
+The SwiftUI wrapper that shows the loaded photo [@tech-live-photos pp.1157-1158]; [full listing](../raw/chapters/tech-live-photos.md#p1157). The delegate method keeps the book's missing return type; see Gotchas.
 
 ```swift
 // Adapted from [@tech-live-photos pp.1157-1158]
@@ -83,6 +83,7 @@ struct LivePhotoView: UIViewRepresentable {
     // …
     // In Coordinator: NSObject, PHLivePhotoViewDelegate
     func livePhotoView(_ livePhotoView: PHLivePhotoView, canBeginPlaybackWith playbackStyle: PHLivePhotoViewPlaybackStyle) -> {
+        print("Live Photo can begin")
         return true
     }
 }
@@ -130,7 +131,7 @@ PHImageManager.default().requestLivePhoto(for: asset,
 
 ## Gotchas
 
-- Update the view on the main queue: the book assigns `livePhoto` and dismisses the picker inside `DispatchQueue.main.async`. [@tech-live-photos p.1156]
+- The book's sample assigns `livePhoto` and dismisses the picker inside `DispatchQueue.main.async`, in the item provider's completion handler; the text states no rule about queues. [@tech-live-photos p.1156]
 - A `PHLivePhotoView` shows a regular-looking image until the user presses and holds it. [@tech-live-photos p.1158]
 - The delegate can also lengthen the press needed to start playback. [@tech-live-photos p.1160]
 - The `canBeginPlaybackWith` method is printed with `-> {` and no return type, yet returns `true`, so a return type is missing. The book does not print the type. Not compiled here. [@tech-live-photos p.1157]

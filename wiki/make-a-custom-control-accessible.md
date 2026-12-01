@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-basics pp.24-33, a11y-voiceover p.40, a11y-voiceover pp.47-49, a11y-actions pp.77-78, a11y-actions p.85, a11y-swiftui pp.329-332, a11y-switch-control pp.94-95, a11y-scenarios pp.303-306, a11y-voice-control pp.104-106]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Make a custom control accessible
@@ -34,15 +34,15 @@ When this playbook is done, a control you built yourself (a drawn shape, an imag
 6. **Make a gesture-driven control activate (UIKit).** If the control works by a pan or a full slide → override `accessibilityActivate()` and call the method the gesture calls; VoiceOver runs it on a double tap. [@a11y-voiceover pp.48-49] a11y-actions p.85 says a two-finger tap instead; both versions are on [UIAccessibilityAction](uiaccessibilityaction.md#gotchas). [@a11y-actions p.85] The cited pages show no SwiftUI code for this; SwiftUI's action modifiers are on [Custom accessibility actions](custom-accessibility-actions.md). See [Gesture-driven controls and navigation](accessible-gesture-controls.md) and [UIAccessibilityAction](uiaccessibilityaction.md).
 7. **Make it step, scroll or dismiss (UIKit).** If users change its value → `accessibilityIncrement()` and `accessibilityDecrement()`; if it scrolls → `accessibilityScroll`; if it closes like a modal → `accessibilityPerformEscape()`. [@a11y-actions pp.77-78] **Not in the book:** a sample for increment and decrement, and what else an element needs before VoiceOver offers them; see [UIAccessibilityAction](uiaccessibilityaction.md). [@a11y-actions pp.77-78] The cited pages show no SwiftUI code for this; SwiftUI's action modifiers are on [Custom accessibility actions](custom-accessibility-actions.md).
 8. **Give Voice Control names users would say.** If an icon has several plausible names (settings, cog, gear) or the label is too long to say → set input labels. Any of them works, and the first one is shown on screen. [@a11y-voice-control pp.105-106] UIKit sets `accessibilityUserInputLabels` [@a11y-voice-control pp.104-105]; SwiftUI uses `accessibilityInputLabels` [@a11y-voice-control p.106]. See [Accessibility input labels](accessibility-input-labels.md).
-9. **Tell Switch Control it is interactive (UIKit).** If a view that isn't a control responds to touch → set `accessibilityRespondsToUserInteraction = true`, or make it an element with the button trait. [@a11y-switch-control pp.94-95] The cited pages show no SwiftUI code for this. See [Switch Control](switch-control.md).
+9. **Tell the accessibility engine it is interactive (UIKit).** If a view that isn't a control responds to touch, such as a label with a gesture recognizer → set `accessibilityRespondsToUserInteraction = true`, which can help the accessibility engine know it is interactive; making it an element with the button trait has a similar outcome. [@a11y-switch-control pp.94-95] The book sets this out in its Switch Control chapter but does not say what Switch Control does with it. The cited pages show no SwiftUI code for this. See [Switch Control](switch-control.md).
 10. **Match the focus outline to the shape (UIKit).** Optional. Return a `UIBezierPath` in screen coordinates from `accessibilityPath`; set it to `nil` to get the default frame back. The book says this API is not exposed to SwiftUI as of iOS 15. [@a11y-scenarios pp.303-306] See [accessibilityPath](accessibilitypath.md).
 
 ## Done when
 
-- VoiceOver stops on the control once and speaks its label, value and role. [@a11y-basics pp.28-32]
+- VoiceOver stops on the control once and speaks its label and value. [@a11y-basics pp.28-32] Its traits reflect the role of the control it imitates. [@a11y-voiceover p.40]
 - A double tap with VoiceOver does what the gesture does. [@a11y-voiceover pp.48-49]
 - Voice Control's item names overlay shows a short name you could say out loud. [@a11y-voice-control pp.104-106]
-- Switch Control treats the control as something it can act on. [@a11y-switch-control pp.94-95]
+- A non-control view that responds to touch sets `accessibilityRespondsToUserInteraction`, or is an element with the button trait. [@a11y-switch-control pp.94-95]
 - The [Accessibility audit checklist](accessibility-audit-checklist.md) passes for the screen.
 
 ## Related

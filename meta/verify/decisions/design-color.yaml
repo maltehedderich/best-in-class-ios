@@ -1,0 +1,37 @@
+cluster: design-color
+decisions:
+  - id: color-hierarchy-1
+    decision: fixed
+    note: "Rule 9, the web palette example and the first Pitfall now follow pp.522-523: rules from other platforms may not apply as much, iOS typically means fewer colors, and fewer is probably a sign you are on the right path. 'Don't bring', 'carries over badly' and 'does not need' are gone."
+  - id: color-hierarchy-2
+    decision: fixed
+    note: "Rule 5 is what the author likes, rule 6 says you can give actionable rows the tint, rule 7 says a gray background opens up soft white rows, rule 8 is what the author typically leans toward (pp.524-527). The second Pitfall no longer says 'soften it'."
+  - id: semantic-colors-1
+    decision: fixed
+    note: "'When you design, opt to keep colors in terms of semantic colors … even a specific gray can be packaged' (p.531); the text color rule is now 'less as black and more as the best color for typography' (p.1107). Same defect fixed in the custom control rule ('you likely have to', 'system controls always adapt') and in the checklist's Mockup item on role names."
+  - id: interface-style-1
+    decision: fixed
+    note: "Intro and the first When to use bullet now say semantic colors make Dark Mode practically done and reading the style goes a bit deeper (p.1104); the 'only' and 'skip this API' restrictions are gone."
+  - id: interface-style-2
+    decision: fixed
+    note: "'Use preferredColorScheme(_:). Setting colorScheme yourself is possible, but typically not the route you want', with a pointer to the Gotchas bullet that gives the reason (p.1106)."
+  - id: materials-and-vibrancy-1
+    decision: fixed
+    note: "The gap is narrowed to the three-line blur sample; the vibrancy sample on the same page sets fxView.frame = view.bounds. A navigation line says the Reduce Transparency chapter sizes its blur view with a frame and an autoresizing mask and links reduce-transparency, which cites a11y-adaptable pp.232-236 and links the full listing."
+  - id: app-themes-1
+    decision: fixed
+    note: "Summary (manifest first): 'if one is critical to the app, tell the developers early', as p.534 says; the body rule already said so."
+  - id: tint-and-accent-color-1
+    decision: fixed
+    note: "Summary (manifest first): 'The brand's primary color is likely a good fit; consider reusing it for primary buttons' (pp.536-537). Rule 1 lost its imperative 'Make', the same defect: the book calls the tint a great place for the brand, whose primary color likely suits it."
+  - id: color-contrast-1
+    decision: fixed
+    note: "The Pitfall now says only what the p.367 screenshot shows (the fix suggestion aims above 3.0), sets it against the 7:1 gold standard (p.537), and says the book never names the ratio that clears an audit warning."
+  - id: dark-mode-checklist-1
+    decision: fixed
+    note: "Dropped the item. The book never limits reading the style, and its own custom color route branches on colorScheme or the trait collection (pp.1108-1109), which item 'Every custom color adapts' already accepts; the book-backed part (semantic colors carry color changes) is covered by the stock components and custom color items."
+  - id: dark-mode-checklist-2
+    decision: fixed
+    note: "Custom controls and text colors are now **Consider:** items with the book's 'likely' and 'less about' (p.1107); the preferredColorScheme item is scoped to forcing the whole view tree and says setting colorScheme is 'typically' not the route (p.1106). Same defect: the dark image variant (p.1114, 'you can', 'great for') and vibrancy (p.1110, 'can ensure') items took **Consider:**, and How to use gained the Consider sentence."
+handoffs: []
+notes: "All 11 findings held against the raw pages. Echoes checked in other clusters: design-review-checklist already marks its color hierarchy, palette and tint items **Consider:**; no handoff needed."

@@ -1,0 +1,48 @@
+cluster: a11y-dynamic-type
+decisions:
+  - id: dynamic-type-1
+    decision: fixed
+    note: "The gap is now 'a full table of each style's size at the other settings', with a navigation line to dynamic-type-custom-fonts, which carries the pp.212-213 log of caption1, headline and subheadline."
+  - id: dynamic-type-uikit-1
+    decision: fixed
+    note: "When to use now says 'apply logic to things other than the text size', as p.201 does, and names the previous trait collection of the trait route (p.199); 'resize a control' and 'load other assets' are cut."
+  - id: dynamic-type-uikit-2
+    decision: fixed
+    note: "'a route the book calls fine to use in SwiftUI too', as p.200 says; the hosted-view wording is gone."
+  - id: uifontmetrics-1
+    decision: fixed
+    note: "The Symbols row now says every sample sets the flag after the scaled font (pp.202-203, ux-text p.935 'Opt into Dynamic Type'); the Gotcha attributes the stale-size point to the preferred font of p.206 and says the book does not repeat it for a scaled font."
+  - id: uifontmetrics-2
+    decision: fixed
+    note: "Added // … after the borderWidth line of the initializer and after the width line of the sink closure; the writer's two comments are replaced by the book's own (pp.205-206), and the sentence above names the sink closure."
+  - id: uifontmetrics-3
+    decision: fixed
+    note: "Gap kept ('no chapter explains it'); one navigation line says the sample Info.plist, converted on the plutil page, lists alarmclock.ttf under UIAppFonts without comment (journal-plutil p.1446)."
+  - id: dynamic-type-custom-fonts-1
+    decision: fixed
+    note: "'the author suggests saving it for limited uses, perhaps only headers or titles', the hedge of ux-text p.934; the same hardening in support-dynamic-type step 3 and dynamic-type-checklist is handled with a11y-playbooks."
+  - id: dynamic-type-custom-fonts-2
+    decision: fixed
+    note: "Same wording as uifontmetrics-3: no chapter explains it; navigation line to plutil for the incidental UIAppFonts entry."
+  - id: dynamic-type-testing-1
+    decision: fixed
+    note: "Widened sources by a11y-dynamic-type p.197 and p.207 (manifest first): p.197 gives the two UIKit steps, p.207 says a fixed SwiftUI size stays at that size. The row now cites them."
+  - id: dynamic-type-testing-2
+    decision: fixed
+    note: "The gap now reads 'a Dynamic Type preview written with #Preview or dynamicTypeSize; other chapters print #Preview, but none sets a size' (rg: a11y-settings p.350, journal-assets p.1456)."
+  - id: image-scaling-for-accessibility-sizes-1
+    decision: fixed
+    note: "Rule 1 says the protocol is meant mainly for glyphs and icons, which are a candidate, with no cut-and-dried rule (p.160); Rules 2 and 3 are the author's 'probably' (p.161)."
+  - id: image-scaling-for-accessibility-sizes-2
+    decision: fixed
+    note: "How it works says the p.154 sentence is hard to parse and gives the code comment and the p.158 demo; the Pitfall is now 'probably does not change below the accessibility sizes', not verified. Open question in backlog."
+  - id: text-truncation-and-wrapping-1
+    decision: fixed
+    note: "'Avoid cutting off … and above all text that confirms an action; the book grants a few design reasons to clip', as ux-text p.932 says."
+  - id: text-truncation-and-wrapping-2
+    decision: fixed
+    note: "Summary (page and manifest) now names flexible height as the route and the scale factor as the fixed-height fallback that can still clip (ux-text pp.932-934)."
+backlog:
+  - section: Open questions
+    text: "Does adjustsImageSizeForAccessibilityContentSizeCategory resize images only within the accessibility sizes, or also when the category moves between standard sizes? The sentence on a11y-images p.154 is hard to parse; its code comment points to the accessibility sizes only. Settle on a device. [@a11y-images p.154; @a11y-images p.158]"
+notes: "The checker's book_says matched the raw pages in all 14 findings. Not acted on (outside the findings): the Usage item on Accessibility Inspector in dynamic-type-testing (line 58) still carries no citation; it reads as navigation to two Inspector pages but states what the Inspector does."

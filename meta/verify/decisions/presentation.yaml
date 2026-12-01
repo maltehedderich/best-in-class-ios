@@ -1,0 +1,69 @@
+cluster: presentation
+decisions:
+  - id: modality-1
+    decision: fixed
+    note: "The rule now says the book names two ways out (show the information in the modal somehow, or skip modality) and keeps p.494's firm line: make sure the modal has all the task needs."
+  - id: system-modals-1
+    decision: fixed
+    note: "Added that the book's only alert code is a SwiftUI .alert with isPresented: inside an Accessibility Inspector sample, linked to the raw anchor a11y-inspector p.362 (no wiki page shows the .alert lines); rg finds no UIAlertController or confirmationDialog."
+  - id: system-modals-2
+    decision: fixed
+    note: "'Because finishing that task probably has a high impact, the book finds the modal warranted' (p.497). Summary (manifest first) now says 'confirming an action of the task in progress', dropping 'high-impact'."
+  - id: modal-presentation-styles-1
+    decision: fixed
+    note: "Cut the popover Rule; the How it works table row now carries p.502's description ('tool tip' of iOS, found mostly on iPadOS)."
+  - id: modal-presentation-styles-2
+    decision: fixed
+    note: "Added that the share sheet sample anchors its popover with popoverPresentationController?.sourceItem, linking share-sheet, which cites tech-airdrop p.1044 and shows the line."
+  - id: modal-presentation-styles-3
+    decision: fixed
+    note: "Added that samples elsewhere use .sheet(isPresented:) (raw anchor ux-quick-look p.682, which no page shows) and .fullScreenCover(item:) (safari-view-controller) without discussing styles, and that no SwiftUI popover appears."
+  - id: reducing-modality-on-ipad-1
+    decision: fixed
+    note: "Rule now says 'consider inlining it there, as many of Apple's apps did' (p.501) and tells the sidebar-from-a-toggle-button behavior as the book's Calendar example (p.502); 'always visible' dropped."
+  - id: reducing-modality-on-ipad-2
+    decision: fixed
+    note: "'Consider letting people … edit in place …; where you can edit inline, the book says do it' (p.502, p.579). Same 'consider' added to the persistent-information rule (p.579), and the summary (manifest first) no longer says the iPhone layout uses popovers (same defect as ipad-readiness-checklist-2)."
+  - id: custom-view-controller-transitions-1
+    decision: fixed
+    note: "Rule, How to test and summary (manifest first) now present the same-duration point as one reason the author's Spend Stack transition worked (p.756); the general rule is 'keep it from getting in the way'."
+  - id: custom-view-controller-transitions-2
+    decision: fixed
+    note: "'You typically need a strong reference', 'You typically don't create or subclass' and 'The author typically keeps the delegate on the presenting controller' (p.760, p.767)."
+  - id: uiviewcontrolleranimatedtransitioning-1
+    decision: fixed
+    note: "'You typically need a strong reference to the delegate; the author typically keeps it on the presenting controller' (p.760)."
+  - id: uiviewcontrolleranimatedtransitioning-2
+    decision: fixed
+    note: "Dropped the p.767 sentence; the bullet now cites p.764 (inside sources), which says the sample drives the progress in the presentation controller, and links uipresentationcontroller, which carries the p.767 gap."
+  - id: uipresentationcontroller-1
+    decision: fixed
+    note: "Bullet now cites p.765 and p.767 (the timing clause); p.767 lies inside the page's sources."
+  - id: uiviewcontrollertransitioncoordinator-1
+    decision: fixed
+    note: "First bullet keeps only p.770's case (the presenting controller's view, red background). New bullet: custom chrome is the presentation controller's job and it can animate it (pp.767, 769), with a navigation line to uipresentationcontroller for the dimming view. No longer contradicts pp.761/764 or the sibling pages."
+  - id: uiviewcontrollertransitioncoordinator-2
+    decision: fixed
+    note: "Gap now reads 'a rule for where to call it': the cited pages name no method, the pp.465-466 helper's call site is not printed, and a navigation line points to the presentation controller call site on uipresentationcontroller (p.765 lies outside this page's sources)."
+  - id: uiviewcontrollertransitioncoordinator-3
+    decision: fixed
+    note: "'you typically don't create or subclass it' (p.767)."
+  - id: system-chrome-preferences-1
+    decision: fixed
+    note: "'it is likely fine to hide …; otherwise it rarely makes sense; earn the right to override' (pp.995-996, takeaway p.999)."
+  - id: system-chrome-preferences-2
+    decision: fixed
+    note: "Condition restored in the When to use bullet and the Symbols row: a modally presented controller that changes the status bar (p.994)."
+  - id: system-chrome-preferences-3
+    decision: fixed
+    note: "Added a When to use bullet: a game with touch controls likely wants system gestures deferred at the screen edges (p.996); it points to the existing Gotchas gap for the missing API. Page is 149 lines."
+  - id: system-chrome-preferences-4
+    decision: fixed
+    note: "Added // … markers where the imageView property and viewDidLayoutSubviews() were cut (pp.995-996)."
+  - id: system-chrome-preferences-5
+    decision: fixed
+    note: "'The journal lists UIViewControllerBasedStatusBarAppearance … ; the book does not tie it to the Xcode row by name.'"
+  - id: system-chrome-preferences-6
+    decision: fixed
+    note: "'… which hides and shows the home indicator when SharePlay, Picture in Picture and the multitasking indicator are not in play' (p.998); 'on a phone' dropped."
+notes: "Every finding held against the raw pages, including the medium one (uiviewcontrollertransitioncoordinator-1: pp.761 and 764 put the dimming view in a presentation controller). Manifest summaries changed for system-modals, reducing-modality-on-ipad and custom-view-controller-transitions."

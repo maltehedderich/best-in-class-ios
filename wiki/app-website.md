@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-website pp.999-1004, ux-website pp.1006-1010]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # The app's website
@@ -55,7 +55,7 @@ The Open Graph tags the book lists [@ux-website pp.1007-1008]:
 
 ## Implementation
 
-The cited pages print HTML only. The Open Graph tags in the `<head>`, without the book's comments, which are in the Rules above [@ux-website p.1007] ([full listing](../raw/chapters/ux-website.md#p1007)):
+The samples here are HTML; the site association JSON printed on the same pages is on [Universal Links and the site association file](universal-links.md). The Open Graph tags in the `<head>`, without the book's comments, which are in the Rules above [@ux-website p.1007] ([full listing](../raw/chapters/ux-website.md#p1007)):
 
 ```html
 <meta name="og:title" content="The Title" />

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-onboarding pp.612-620, ux-onboarding pp.624-625]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Onboarding
@@ -20,7 +20,7 @@ Onboarding is the screen or flow that greets people when they first open an app.
 
 - Fit the onboarding to the app and what it is for: some apps need a little more, some a little less. [@ux-onboarding p.613]
 - Show just enough: the app's value, or some critical information, and then get out of the way. [@ux-onboarding p.613]
-- Leave out terms-and-conditions modals, pushes to sign up and big carousels of features. [@ux-onboarding p.613]
+- Onboarding is not an ideal time for a terms-and-conditions modal, a push to sign up or a big carousel of features; avoid them. [@ux-onboarding p.613]
 - Keep it very quick. No loading indicator should sit there for more than a few seconds at most. [@ux-onboarding p.613]
 - Aim for a smile. Fit the delight to the app's voice; jokes and cuteness are not required. [@ux-onboarding pp.613-614]
 - Always give people a button to skip it, whichever style you choose. Forcing onboarding on people is as quick a route to a bad review as an early ratings prompt. [@ux-onboarding p.613; @ux-onboarding p.619]
@@ -72,7 +72,7 @@ Downloads that hold up onboarding are on [Showing onboarding once](onboarding-st
 
 ## Related
 
-- [Showing onboarding once](onboarding-state.md): the viewed flag, the root view chosen at launch, iCloud sync for reinstalls, background downloads
+- [Showing onboarding once](onboarding-state.md): the viewed flag, the root view chosen at launch, syncing it for reinstalls, background downloads
 - [Deferring sign-up and login](deferred-login.md): letting people in before they make an account
 - [When to show the paywall](paywall-timing.md): why not at launch, and when a paywall may close the onboarding
 - [Build the first-run experience](first-run-experience.md): onboarding in order with launch time, login and the paywall

@@ -1,0 +1,81 @@
+cluster: tech-widgets-notifications
+decisions:
+  - id: widgets-1
+    decision: fixed
+    note: "The three Rules carry the book's strength again: a framework or package 'will help' and you will want app groups (p.1381); signed-out and empty states are production questions that the adapted sample answers (p.1397); a callout is a good idea in the author's view (p.1400). The How it works line on opening the app now says widgets have always been able to open their app (p.1384)."
+  - id: widgets-2
+    decision: fixed
+    note: "Cut 'That is why the book accepts it'; the bullet now says the book calls placeholders and skeleton screens different and gives its two reasons. 'Almost one to one' became 'always matches one to one', as the text of p.731 says; the figure's 'nearly' gives way to the text."
+  - id: widgets-3
+    decision: fixed
+    note: "Added a Rules bullet, after the author's three questions, that lists the nine questions the book relays from Apple's WidgetKit getting-started article, cited to p.1387 (page at 106 lines)."
+  - id: timelineprovider-1
+    decision: fixed
+    note: "Restored the printed `let currentDate = Date()` before the loop and added `// Adapted from [@tech-widgetkit p.1390]` for the joined initializer; nothing else in the snippet changed."
+  - id: timelineprovider-2
+    decision: fixed
+    note: "Confirmed with rg that no chapter declares Book or BookChapter. The gap now names the declarations of Book (with the allCases and chapters() that randomData() calls) and BookChapter; randomData() is out of it."
+  - id: timelineprovider-3
+    decision: fixed
+    note: "When to use says to consider reloading just that widget by kind, since reloading all is not always wise and can deplete the budget; the Gotcha drops 'quickest way to run out'. The summary's 'Reload only the kind that changed' became 'Consider reloading …' (manifest first). Same hedge restored in add-a-widget step 8 and the widget-checklist item."
+  - id: interactive-widgets-1
+    decision: fixed
+    note: "Setup now says the sample uses Counter and ExampleIntent in both targets (pp.1393-1396) and that the Siri chapter says you should really consider a framework for shared model and API code (p.1303). The Gotcha says the sample uses the same intent in both targets, not that the book requires it."
+  - id: interactive-widgets-2
+    decision: fixed
+    note: "Dropped the bullet: Apple's three criteria are for App Shortcuts (p.1305) and live on app-shortcuts; the p.1406 bullet above already covers widget tasks."
+  - id: interactive-widgets-3
+    decision: fixed
+    note: "Split in two: an app intent's reload costs no budget (p.1382); the sample uses .never because the app or the button tap reloads it (p.1396). The page no longer ties the two together. The summary's 'changes shared state in an app group' became the sample's choice (manifest first)."
+  - id: add-a-widget-1
+    decision: fixed
+    note: "Step 7 makes .never conditional on content that only changes when the user acts, and cites pp.1382-1383 for that use case. The app-group count and the shared intent are now the sample's choices (pp.1393-1396). Step 4 and Before you start were already conditional."
+  - id: add-a-widget-2
+    decision: fixed
+    note: "Step 1: a framework or package 'will help'. Step 8 is now 'Consider reloading only the widget that changed', and reloadAllTimelines() is 'not always wise'. Step 10 is now 'Consider telling people the widget exists', and its body says the author thinks a callout is a good idea."
+  - id: add-a-widget-3
+    decision: fixed
+    note: "Split the Done-when item: the gallery title and description cite p.1391; the add-widget steps are attributed to Buffer's in-app guide (figure, p.1402), as on widgets.md."
+  - id: widget-checklist-1
+    decision: fixed
+    note: "Added **Consider:** to four items: reload by kind ('can deplete the budget'), the shared framework ('will help'), intent state where both read it (now the sample's app-group defaults) and the widget callout (the author's 'good idea'). The relevant-intent and TimelineEntryRelevance items got it too: p.1402 offers the three Smart Stack methods as options. The How to use sentence is added."
+  - id: widget-checklist-2
+    decision: fixed
+    note: "Reworded to 'If the widget links to the app, tapping it opens the app' (p.1384); the gap and its link to widgets stay."
+  - id: widget-checklist-3
+    decision: fixed
+    note: "The Run item now says the steps are the ones Buffer's in-app widget guide lists (figure, p.1402), worded as in the transcription ('scroll to the app')."
+  - id: notifications-1
+    decision: fixed
+    note: "Rule now reserves critical for absolutely critical information, such as health and safety, and says governmental and public agencies send these too and that they are rare (p.1234). The Related line's 'foreground banners' now reads 'the banner willPresent allows'."
+  - id: unusernotificationcenter-1
+    decision: fixed
+    note: "The summary (manifest first), When to use, the Symbols row and the Example sentence state the book's claim: willPresent lets the banner show at all, and without it nothing shows (pp.1228-1229). The foreground Gotcha became a Not in the book bullet: the book does not say when iOS calls willPresent. Backlog: an Open question for the currency pass."
+  - id: unusernotificationcenter-2
+    decision: fixed
+    note: "Dropped 'schedules local notifications' from the cited sentence. A navigation sentence now sends the reader to local-notifications."
+  - id: unusernotificationcenter-3
+    decision: fixed
+    note: "The Symbols row is `requestAuthorization(options:)`, and the trailing closure reports success or an error, as p.1226 prints it."
+  - id: unusernotificationcenter-4
+    decision: fixed
+    note: "Now 'which you will likely want on each request' (p.1227). The same hedge is restored in the notification-checklist item, which now starts with **Consider:**."
+  - id: local-notifications-1
+    decision: fixed
+    note: "The Symbols row is `add(_:)`, and the trailing closure reports an error, as p.1231 calls it."
+  - id: local-notifications-2
+    decision: fixed
+    note: "The UNNotificationTrigger row has kind 'type' and says the book introduces the three triggers as the ways to use it; 'class' and 'base' are gone."
+  - id: notification-checklist-1
+    decision: fixed
+    note: "Summary (manifest first): 'the banner allowed in willPresent'. The willPresent item states the book's claim and flags the foreground and background scope as Not in the book, linking unusernotificationcenter. The foreground Run item now checks that a notification fires and shows its banner once permission is granted (p.1231). Related says 'the banner willPresent allows'. Backlog item shared with unusernotificationcenter-1."
+  - id: notification-checklist-2
+    decision: fixed
+    note: "The didReceive item now says the routing sample is on pp.1231-1232. Its gap is narrowed to the controllers that sample uses and links local-notifications, whose bullet holds that gap."
+  - id: notification-checklist-3
+    decision: fixed
+    note: "Split the onboarding item. The timing part stays a hard check (p.1233: don't). The 'Allow notifications so (benefit)' pattern is a **Consider:** item, a starting point for copy and not a hard rule. The .alert item is **Consider:** with 'likely'. The critical item now says absolutely critical, such as health and safety or public agencies. How to use gained the Consider sentence."
+backlog:
+  - section: Open questions
+    text: "When does iOS call `userNotificationCenter(_:willPresent:withCompletionHandler:)`, and does a banner show without it while the app is in the background? The book says only that without it nothing shows once the notification fires and never ties it to the foreground; unusernotificationcenter and notification-checklist flag the gap for the currency pass. [@tech-notifications pp.1228-1229]"
+notes: "All 25 findings held against the raw pages. Manifest: summaries of timelineprovider, interactive-widgets, unusernotificationcenter and notification-checklist; no sources changed. interactive-widgets no longer cites tech-siri-shortcuts p.1305, but the range pp.1303-1305 is still touched. The longest pages are unusernotificationcenter (143 lines) and timelineprovider (142)."

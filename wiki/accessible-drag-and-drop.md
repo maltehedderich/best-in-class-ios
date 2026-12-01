@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Accessible drag and drop
-summary: "Name drag sources and drop points with location descriptors so VoiceOver offers them in the Actions rotor. Table and collection views supply them already."
+summary: "Name drag sources and drop points with location descriptors so VoiceOver offers them in the Actions rotor. Table and collection views supply them with their built-in drag and drop."
 aliases: [UIAccessibilityDragging, accessibilityDragSourceDescriptors, accessibilityDropPointDescriptors, UIAccessibilityLocationDescriptor, VoiceOver drag and drop, Drag Item action]
 domains: [accessibility]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-scenarios p.303, a11y-scenarios pp.307-311, a11y-scenarios pp.314-318]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessible drag and drop
@@ -25,7 +25,7 @@ VoiceOver offers drags the way it offers custom actions: in the Actions rotor, u
 - Leave out the point in most cases: without one, the engine uses the center of the view. Pass a point when the view has more than one drag point or drop zone. [@a11y-scenarios p.310; @a11y-scenarios p.315]
 - If a subview covers the drag source (a label as large as the view) → take it out of accessibility and make the view itself the element; otherwise the label swallows the drag. If you can't, pass the label as the descriptor's view. [@a11y-scenarios pp.314-315]
 - If one view has several drag points or drop zones → create one descriptor per location, each with its point, and assign them all in the array. [@a11y-scenarios pp.315-316]
-- If you use the built-in drag and drop of a table or collection view → UIKit supplies the descriptors. Add your own only when the default names are not descriptive enough. [@a11y-scenarios pp.316-317]
+- If you use the built-in drag and drop of a table or collection view → UIKit supplies the descriptors. You can still supply your own, for example with a better-suited name when the default drags aren't descriptive enough. [@a11y-scenarios pp.316-317]
 - If a descriptor has to be computed when the engine asks for it → override the property instead of assigning it. [@a11y-scenarios p.311]
 - Expose every drag and drop to the rotor, and test each area that uses `UIDragInteraction` or `UIDropInteraction`. [@a11y-scenarios p.318]
 

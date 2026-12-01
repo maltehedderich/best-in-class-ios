@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1117-1122, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1137-1139]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIDragInteraction and UIDropInteraction
@@ -40,7 +40,7 @@ The UIKit pair for drag and drop on any `UIView`. When a drag begins, UIKit buil
 | `dropInteraction(_:canHandle:)` | delegate method | Whether the view accepts this session | [@tech-drag-and-drop p.1121] |
 | `dropInteraction(_:sessionDidUpdate:)` | delegate method | Returns a `UIDropProposal`, e.g. `.copy`; a copy shows the green plus | [@tech-drag-and-drop pp.1121-1122] |
 | `dropInteraction(_:performDrop:)` | delegate method | Loads the dropped objects with `loadObjects(ofClass:)` | [@tech-drag-and-drop p.1121] |
-| `UIDragPreviewParameters` | class | Appearance and shape of the drag item; a `UIBezierPath` rounds the corners | [@tech-drag-and-drop p.1137] |
+| `UIDragPreviewParameters` | class | Appearance and shape of the drag item; a `UIBezierPath` rounds the corners | [@tech-drag-and-drop pp.1137-1138] |
 | `UIDragPreview` | class | Holds the parameters and names the view to preview | [@tech-drag-and-drop p.1138] |
 | `UIDragPreviewTarget` | class | The source or destination of a drag item, in coordinates, for animations | [@tech-drag-and-drop p.1138] |
 | `UITargetedDragPreview` | class | A preview packaged with its target, optionally with parameters | [@tech-drag-and-drop p.1138] |
@@ -89,7 +89,7 @@ extension NumberDropView: UIDropInteractionDelegate {
 ```
 
 ```swift
-// Adapted from [@tech-drag-and-drop p.1122]
+// Adapted from [@tech-drag-and-drop pp.1121-1122]
 extension NumberDropView: UIDropInteractionDelegate {
     func dropInteraction(_ interaction: UIDropInteraction, performDrop session: UIDropSession) {
         let _ = session.loadObjects(ofClass: String.self) { textItems in
@@ -133,7 +133,7 @@ return [dragItem]
 
 ## Gotchas
 
-- A `UIDragSession` starts when the system's gesture recognizer begins the drag; a `UIDropSession` lets the system ask your delegate how to handle the drop. Drops are consumed asynchronously, and the item provider only promises data until then. [@tech-drag-and-drop pp.1120-1122]
+- A `UIDragSession` starts when the system's gesture recognizer begins the drag; a `UIDropSession` lets the system ask your delegate how to handle the drop. Drops are consumed asynchronously, and the item provider only promises data until then. [@tech-drag-and-drop p.1117; @tech-drag-and-drop pp.1120-1122]
 - `NSString`, `NSURL`, `UIColor`, `UIImage` and `NSAttributedString` need no extra work as providers; custom models need `NSItemProviderWriting` and maybe `NSItemProviderReading`. See [NSItemProvider](nsitemprovider.md). [@tech-drag-and-drop p.1118]
 - The prose prints `NSSting` where `NSString` is meant. [@tech-drag-and-drop p.1118]
 - The prose names `sessionDidUpdate` and `performDrop` as the minimum for a drop view, but the sample also implements `canHandle`, and the text then counts three methods. [@tech-drag-and-drop pp.1120-1122]

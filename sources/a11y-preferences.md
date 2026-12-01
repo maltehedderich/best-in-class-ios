@@ -46,7 +46,7 @@ SwiftUI exposes the user's accessibility settings as read-only `EnvironmentValue
 - [Reduce Motion](../wiki/reduce-motion.md) · topic · pp.277-278
 - [Reduce Transparency](../wiki/reduce-transparency.md) · topic · pp.275-277
 - [Switch Control](../wiki/switch-control.md) · topic · pp.274-275
-- [Accessibility environment values in SwiftUI](../wiki/accessibility-environment-values.md) · api · pp.270-285
+- [Accessibility environment values in SwiftUI](../wiki/accessibility-environment-values.md) · api · pp.270-286
 - [Custom environment keys](../wiki/environmentkey.md) · api · pp.285-289
 - [Adapt a screen to accessibility settings](../wiki/adapt-to-accessibility-settings.md) · playbook · pp.272-285
 <!-- /generated:derived -->

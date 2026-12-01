@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [design-voice pp.443-447]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Voice types
 
-The book tours five voices through apps that ship them, to show what a chosen tone looks like on real screens [@design-voice pp.443-447]. The list demonstrates; it is not a set to pick from [@design-voice p.447]. Use it as a reference when you name your app's voice. How to choose one is on [App voice](app-voice.md).
+The book tours five voices through apps that ship them, to show what a chosen tone looks like on real screens [@design-voice pp.443-447]. The list is not exhaustive, only demonstrative [@design-voice p.447]. Use it as a reference when you name your app's voice. How to choose one is on [App voice](app-voice.md).
 
 ## Rules
 

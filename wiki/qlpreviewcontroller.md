@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-quick-look pp.678-683, ux-quick-look pp.684-688, tech-scenes p.1210]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # QLPreviewController and quickLookPreview
@@ -20,7 +20,7 @@ last_reviewed: 2026-11-30
 
 - If the app is UIKit → adopt `QLPreviewControllerDataSource` and return one `QLPreviewItem` per index. [@ux-quick-look pp.678-679]
 - If the app is SwiftUI and a bound `URL?` is enough → use `.quickLookPreview($url)`; for several files add `in:` with the array. [@ux-quick-look p.678; @ux-quick-look p.687]
-- If you need the zoom transition, or dismissal callbacks → adopt `QLPreviewControllerDelegate`. SwiftUI has no modifier for it, so [wrap the controller](uiviewcontrollerrepresentable.md). [@ux-quick-look pp.680-681]
+- Adopt `QLPreviewControllerDelegate`, as the author highly recommends: it gives the transition from the tapped view and callbacks for dismissal, presentation and in-place edits. SwiftUI has no modifier for it, so [wrap the controller](uiviewcontrollerrepresentable.md). [@ux-quick-look pp.680-681]
 - If the preview needs a readable title → return your own `QLPreviewItem` class. [@ux-quick-look p.684]
 - If a context menu or a pinch should open the preview in its own window → use `QLPreviewSceneActivationConfiguration`. The system shows it in the prominent window style. [@ux-quick-look p.685; @tech-scenes p.1210]
 

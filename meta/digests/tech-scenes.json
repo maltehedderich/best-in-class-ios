@@ -63,7 +63,7 @@
 ],
 "version_sensitive": [
   {"claim": "Multiple windows debuted on the platform in iOS 13.", "ios": "iOS 13", "why": "Historical claim; windowing may have changed.", "risk": "low", "pages": [1205]},
-  {"claim": "Stage Manager, Slide Over, Split View and Picture in Picture are the multitasking modes; Stage Manager is macOS-like.", "ios": null, "why": "iPadOS windowing may have been redesigned.", "risk": "high", "pages": [1205, 1209]},
+  {"claim": "Stage Manager, Slide Over, Split View and Picture in Picture are the multitasking modes; Stage Manager is macOS-like.", "ios": null, "why": "iPadOS windowing may have been redesigned.", "risk": "high", "pages": [1207, 1209]},
   {"claim": "Windows exist on macOS, iPadOS and visionOS but not iOS, tvOS or watchOS; iOS may get them.", "ios": null, "why": "Platform support may have changed.", "risk": "medium", "pages": [1205, 1206]},
   {"claim": "Window presentation styles are prominent, standard and automatic.", "ios": null, "why": "Window presentation APIs may have changed.", "risk": "medium", "pages": [1209, 1210]},
   {"claim": "The app delegate manages scenes, scene delegates take over duties like URL opening, and modern apps already have the scene manifest.", "ios": null, "why": "UIKit lifecycle requirements may have changed.", "risk": "medium", "pages": [1210, 1211]},

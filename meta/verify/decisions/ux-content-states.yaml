@@ -1,0 +1,39 @@
+cluster: ux-content-states
+decisions:
+  - id: loading-states-1
+    decision: fixed
+    note: "'You can animate it too, so it moves smoothly instead of jumping', as p.729 ('you can animate this too')."
+  - id: loading-controls-1
+    decision: fixed
+    note: "The checker's line numbers were off (the lines are 22, 26 and 36); the defects held. A progress bar 'can feel heavy and somewhat out of place' for a quick load (pp.725-726); activity indicators 'often come with text', which you can leave out when the context is crystal clear (p.727); table cells now read 'Quick loads, where it can feel heavy' and 'not stated; if it runs long, consider adding text' (pp.727-728)."
+  - id: reloading-data-1
+    decision: fixed
+    note: "Drastic hierarchy change: 'you likely want to skip the animation; the author finds it better to swap the views'; a small change such as a log in button 'probably looks nice animated' (pp.864-865)."
+  - id: animated-list-updates-1
+    decision: fixed
+    note: "The checker's line numbers were off (lines 22 and 98). When to use: 'the author prefers the implicit modifier … p.862 leaves the choice to your engineering preferences or needs', citing p.862 and pp.874-875. Gotchas: 'one reason the author enjoys implicit animations' (p.875)."
+  - id: animated-list-updates-2
+    decision: fixed
+    note: "Line 100: 'the book sees (mostly) no issue with running similar update code every time, and unless the data set is especially large, no need to work out the differences yourself' (p.863). The next bullet's doubt about the sample stays."
+  - id: empty-states-1
+    decision: fixed
+    note: "Intro: 'A custom view is effortless in SwiftUI and a bit harder in UIKit', citing pp.872-873 (inside the page's sources)."
+  - id: empty-states-2
+    decision: fixed
+    note: "'The book's sample transitions it in and out' (pp.867-868). The UIKit reload-function rule is now the author's approach ('the author abstracts the reloading function…; the sample's one function…'), as p.873."
+  - id: empty-states-3
+    decision: fixed
+    note: "Summary (manifest first): '…ContentUnavailableView and its UIKit configuration are built for this.', as p.866 ('built specifically for this scenario'). Page stays at 146 lines."
+  - id: search-1
+    decision: fixed
+    note: "Rule: 'Search in the navigation bar is probably the option to use most of the time: by far the most common approach, a lot of system support, well understood' (p.709). The summary ('Put search in the navigation bar unless a tab or a bottom sheet fits the app better') already carries the condition and stays."
+  - id: search-refinements-1
+    decision: fixed
+    note: "Four or five filter options: 'a context menu probably makes sense' (pp.719-720); the four-to-five-second update 'can be a nice touch' (p.719), reworded to clear a 20-word copy warning. The focus suggestion rule now says 'it can help' (p.717), the same hedge as polish-a-list-screen-1."
+  - id: search-refinements-2
+    decision: fixed
+    note: "The rule now rests on the text of pp.720-721: try to design custom search so it reinforces the standard conventions; Things 3 stays functional because it is easy to understand. The p.720 slide caption (understandable, easy to find, accessible) moved to the Things 3 example, where a figure may support Examples."
+  - id: polish-a-list-screen-1
+    decision: fixed
+    note: "Step 6: 'Consider showing common searches … it can help'; 'Be sure to show a progress view'; 'updating it after four or five seconds can be a nice touch' (pp.717-719). Checked for echoes of the other findings: step 3 already says the book prefers swapping views for drastic changes; step 5's placement keeps its 'unless' condition. Step 8 was edited earlier under ux-performance (list-prefetching-and-lazy-stacks-1: 'fetch off the main queue when you can', lazy stack swap 'if scrolling falls short')."
+notes: "All twelve findings held against the raw pages; two had wrong line numbers (loading-controls-1, animated-list-updates-1). No handoffs, no backlog items."

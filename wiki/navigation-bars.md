@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.467]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Navigation bars
@@ -27,7 +27,7 @@ A navigation bar tells people where they are and helps them navigate. It always 
 - The title view can hold nearly any view. A segmented control there can flatten navigation, as in Phone's Recents. [@design-bars pp.472-473] The navigation chapter's rule on segmented controls is on [Navigation structure](navigation-structure.md).
 - If the trailing items should reinforce the critical actions of the current context → make them actionable items, such as Add or Edit. [@design-bars p.473]
 - If the view is presented modally → the trailing item should probably be Done. The author follows Apple's apps and puts Done at the top right in many views, as he is not sure the Human Interface Guidelines give any firm advice. [@design-bars pp.473-474]
-- Keep the standard back chevron; people know it from all over iOS. A custom back image needs a matching mask image ([Bar materials and appearance](bar-material-appearance.md)). [@design-bars p.487]
+- A custom back button image typically doesn't make much sense: people know the chevron from all over iOS. If you make one anyway, supply a matching custom mask image ([Bar materials and appearance](bar-material-appearance.md)). [@design-bars p.487]
 - When the layout adapts to size classes → give the bar items a specific position for each size class. Photos in iOS 15 moves its items and even uses a toolbar in some cases. [@design-bars p.487]
 - Custom push and pop transitions are fine when they serve the app; the navigation itself stays hierarchical. The book points to Wallet in iOS 15. [@design-bars p.486]
 
@@ -58,7 +58,7 @@ The trailing items depend on the context more than any other part [@design-bars 
 ## Pitfalls
 
 - The book says the item prompt shows "right about the title view"; it means above it. [@design-bars p.471]
-- Two chapters frame a segmented control in the title view differently. The bars chapter says it can help flatten navigation, as in Phone's Recents [@design-bars pp.472-473]; the navigation chapter says segmented controls are not meant for navigation, only for switching data of the current context in and out [@design-navigation p.467]. Phone's control (All, Missed) switches what one list shows.
+- Two chapters frame a segmented control in the title view differently. The bars chapter says it can help flatten navigation, as in Phone's Recents [@design-bars pp.472-473]; the navigation chapter says segmented controls are not meant for navigation, only for switching data of the current context in and out [@design-navigation p.467].
 - **Not in the book:** the chapter names `UIBarButtonItem` and `.toolbar` for the leading and trailing items but prints no code for either, and names no API for the title view, the large title or the item prompt. [@design-bars pp.470-472]
 - **Not in the book:** the chapter only says that robust APIs exist for custom push and pop transitions and does not name them; Wallet's transition and Photos' item placement are not shown, so their exact behavior cannot be recovered. [@design-bars pp.486-487] Building custom transitions: [Custom view controller transitions](custom-view-controller-transitions.md).
 

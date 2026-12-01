@@ -1,7 +1,7 @@
 ---
 type: topic
 title: CloudKit
-summary: "CloudKit is the default choice for syncing across a user's Apple devices. A sync layer caches locally, checks the account, sets up zones and subscriptions, then pushes and fetches."
+summary: "The book calls CloudKit likely the best choice for sync across a user's Apple devices. A sync layer caches locally, checks the account, sets up zones and subscriptions, then pushes and fetches."
 aliases: [iCloud sync, CKContainer, sync layer, CloudKit dashboard, development versus production schema, userRecordID, quality of service, Core Data and CloudKit]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1055-1060, tech-cloudkit pp.1066-1068, tech-cloudkit pp.1072-1073, tech-cloudkit pp.1075-1078, tech-cksyncengine p.1078]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # CloudKit
@@ -18,15 +18,15 @@ CloudKit is Apple's framework for syncing an app's data across one person's Appl
 
 ## Rules
 
-- If the app should show the same data on all of a user's Apple devices → sync it with CloudKit. [@tech-cloudkit p.1055; @tech-cloudkit p.1057]
+- If the app should show the same data on all of a user's Apple devices → the book says you should probably sync it with CloudKit, likely the best choice for most apps. [@tech-cloudkit p.1055; @tech-cloudkit p.1057]
 - If the app runs on iOS 17 or later → the book says to sync with `CKSyncEngine` rather than build the flow below by hand. Read [Syncing with CKSyncEngine](cksyncengine-rules.md) first. [@tech-cksyncengine p.1078]
 - Give the app a single container (`CKContainer`). Several apps can use one container, much like App Groups, but most apps have one of their own. [@tech-cloudkit p.1060]
 - Before you sync the private database, check that the iCloud account status is `available`. An app that only uses the public database can skip the check. [@tech-cloudkit p.1059; @tech-cloudkit p.1066]
-- If the user is not signed in to iCloud → keep working from the local cache. [@tech-cloudkit p.1067]
+- If the user is not signed in to iCloud → keep working from the local cache. This step comes from the book's diagram of the steps a sync layer should work in. [@tech-cloudkit pp.1066-1067]
 - Build the sync layer in the order under [How it works](#how-it-works): cache, account, zone, subscription, offline changes, deletes and fetch, commit. [@tech-cloudkit pp.1066-1067]
 - Deploy the schema to production in the CloudKit dashboard before release. Development creates record types on the fly; in production every operation fails fast until the schema is deployed. Deploying needs no app update. [@tech-cloudkit p.1072]
 - If a custom operation takes far too long on a good network → give it a higher `qualityOfService`, such as `.userInitiated`. CloudKit defaults to `.utility`, which can last up to seven days. [@tech-cloudkit p.1073]
-- Subscribe with `CKDatabaseSubscription` unless the app only uses the default zone. Record zone and query subscriptions do not report changes from the shared database. [@tech-cloudkit pp.1076-1077]
+- For most apps, the author would subscribe with `CKDatabaseSubscription`, unless the app only uses the default zone: record zone and query subscriptions do not report changes from the shared database. An app that does not support sharing can get away with a record zone subscription, mostly; see [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md). [@tech-cloudkit pp.1076-1077]
 - Offer a local export of the user's data. Sync does not protect against data loss. [@tech-cloudkit p.1076]
 - Treat the server as the source of truth, and reconcile sync conflicts as well as you can. [@tech-cloudkit p.1078]
 - If you need a stable notion of "the same user on another device" without a backend (for lightweight things such as preferences) → use the iCloud user record ID from `userRecordID()`, even if you sync nothing. [@tech-cloudkit pp.1075-1076]

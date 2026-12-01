@@ -1,0 +1,32 @@
+cluster: design-navigation
+decisions:
+  - id: navigation-structure-1
+    decision: fixed
+    note: "The gap keeps its claim for the cited pages and adds a navigation line: the chapter's size-class sample with `TabView()` (p.464, outside the page's sources) is on Adapt with size classes. The playbook's step 2 points to this bullet and still holds."
+  - id: navigation-on-ipad-1
+    decision: fixed
+    note: "'Consider revisiting … it may not work quite as well there', as the p.461 tip heading and text say; the baseline-effort sentence stays. Summary now 'Consider rethinking' (manifest first), and choose-navigation-and-bars step 11 is now 'Consider rethinking the structure for iPad'. Handoff for polish-for-ipad step 3."
+  - id: row-selection-on-pop-1
+    decision: fixed
+    note: "The rule keeps the p.465 text ('you have to manage it') and gives the deselect-alongside and reselect-on-cancel behavior as what the book's table view sample does. The summary says the same (manifest first)."
+  - id: choosing-a-bar-1
+    decision: fixed
+    note: "'Strive for glyph items or text items, not a mix: mixing typically doesn't work visually' (p.485), with a navigation line to Toolbars, which holds the flat toolbar rule of p.481. Step 7 of choose-navigation-and-bars now says 'strive for'. Handoff for design-review-checklist."
+  - id: navigation-bars-1
+    decision: fixed
+    note: "A custom back button image 'typically doesn't make much sense'; if you make one anyway, supply a matching mask image (p.487)."
+  - id: navigation-bars-2
+    decision: fixed
+    note: "Cut the sentence on what Phone's All/Missed control does; the Pitfall now only sets p.467 against pp.472-473."
+  - id: tab-bars-1
+    decision: fixed
+    note: "'Consider SF Symbols for the images: the book calls them a perfect complement to tab bar titles' (p.475)."
+  - id: choose-navigation-and-bars-1
+    decision: fixed
+    note: "Step 4: 'in a modal, the trailing item should probably be Done' (p.473); step 7: 'if you need that item, consider a toolbar instead' (p.485); Done when: tabs stay under five 'where it can, as the book aims' (p.475)."
+handoffs:
+  - page: polish-for-ipad
+    change: "Step 3 ('Rethink the navigation for regular width. Don't simply keep the iPhone structure'): make it 'Consider rethinking …', since the iPhone structure 'may not work quite as well' on iPad, as on navigation-on-ipad. [@design-navigation pp.461-463]"
+  - page: design-review-checklist
+    change: "Item 'The items of a bar are all glyphs or all text': start it with **Consider:** and say 'strive for one or the other; mixing typically doesn't work visually', as on choosing-a-bar. [@design-bars p.485]"
+notes: "All 8 findings held against the raw pages."

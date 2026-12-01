@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-reading pp.147-149, ux-localization p.787]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Speech attributes for attributed strings
@@ -20,7 +20,7 @@ Predefined `NSAttributedString` keys, listed under `UIAccessibilityConstants`, t
 
 - If a string holds words in another language (a Spanish name in an English novel) → set `.accessibilitySpeechLanguage` on that range. [@a11y-reading p.148]
 - If the text is code and punctuation should be read literally → set `.accessibilitySpeechPunctuation`. [@a11y-reading p.148]
-- If a reading view returns long text → give it the attributed variants of the content functions, which replace the plain ones when implemented. [@a11y-reading pp.147-148]
+- If a reading view's text needs more specific speech (foreign words, code) → implement the optional attributed variants of the content functions, which supersede the plain ones when implemented. [@a11y-reading pp.147-148]
 - If Siri should speak a phrase in the right language whatever the device's locale → use the language key. [@ux-localization p.787]
 
 ## Symbols

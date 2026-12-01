@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-actions pp.76-85, a11y-preferences pp.273-274]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom accessibility actions
@@ -23,10 +23,10 @@ A custom action is a named function attached to an element, such as "Toggle Favo
 - If a function is reachable only through a small control, such as the favorite star in each row → add a custom action for it. [@a11y-actions pp.79-80]
 - Prefer stock UIKit and SwiftUI components: their accessibility, actions included, comes for free, and a custom interface means building it yourself at a higher cost. [@a11y-actions p.79]
 - Name each action for what it does ("Toggle Favorite"), run the logic in its handler, and in UIKit return whether it worked. [@a11y-actions pp.80-81]
-- After flattening a cell, give back what its hidden children could do: a custom action, `accessibilityActivate` or another accessibility API. See [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md). [@a11y-actions pp.83-84]
+- After flattening a cell, give back what its hidden children could do: a custom action or any other applicable accessibility API. See [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md). [@a11y-actions pp.83-84]
 - If a feature works only through a gesture recognizer → a system action fits: `accessibilityActivate`, or Magic Tap when the action is critical for the whole screen. See [Gesture-driven controls and navigation](accessible-gesture-controls.md). [@a11y-actions pp.84-85]
-- Give a UIKit custom action an image, for example an SF Symbol, so Switch Control can show it. [@a11y-actions p.83]
-- In SwiftUI, if VoiceOver is on and an inline control only clutters navigation (a star in every row) → leave it out and offer its function as an action on the row. [@a11y-preferences pp.273-274]
+- Consider giving a UIKit custom action an image, for example an SF Symbol: assistive technologies such as Switch Control can benefit, and can show the action with it. [@a11y-actions p.83]
+- In SwiftUI, if VoiceOver is on → reconsider inline controls that may clutter or hinder navigation. The book's game list hides the star in every row and offers favoriting as an action on the row instead. [@a11y-preferences pp.273-274]
 
 ## How it works
 
@@ -98,7 +98,7 @@ let actionDelete = UIAccessibilityCustomAction(name: "Delete", image: trashImg) 
 - The SwiftUI closure returns nothing, while the UIKit handler has to return a `Bool`. [@a11y-actions p.81]
 - **Not in the book:** the prose on p.273 treats favoriting as one more custom action, but the game-list sample on p.274 adds `.accessibilityAction { … }` without `named:`, unlike the named action on p.81. The book does not say what VoiceOver offers for an action without a name. [@a11y-preferences pp.273-274; @a11y-actions p.81]
 - **Not in the book:** with VoiceOver on, that game-list sample removes the star, the only part of the row that shows whether the game is a favorite, and puts the state in no label or value. [@a11y-preferences pp.273-274]
-- Printed typos: `UIAccessbilityCustomAction` (p.80) is `UIAccessibilityCustomAction`, and the footnote's `UISwipeConfiguration` (p.79) is `UISwipeActionsConfiguration`. [@a11y-actions pp.79-80]
+- Printed typos: `UIAccessbilityCustomAction` (p.80) is `UIAccessibilityCustomAction`, as p.83 prints it. The p.79 footnote names the swipe configuration type `UISwipeConfiguration`; the book prints no other spelling, so it is kept as printed. [@a11y-actions pp.79-80; @a11y-actions p.83]
 
 ## How to test
 

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-preferences pp.285-289]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom environment keys
@@ -18,7 +18,7 @@ A type that adopts SwiftUI's `EnvironmentKey` protocol, plus a property in an `E
 
 ## When to use
 
-- If you keep writing the same compound check, such as Reduce Motion together with Reduce Transparency → define a custom key for it. [@a11y-preferences pp.285-286]
+- If you keep writing the same compound check, such as Reduce Motion together with Reduce Transparency → consider a custom key for it. [@a11y-preferences pp.285-286]
 - If the check appears once → a local Boolean that combines the two environment values is fine. [@a11y-preferences pp.285-286]
 - If your app's accessibility needs mix several settings → expect a few of these keys; the author writes a few in SwiftUI. [@a11y-preferences p.288]
 

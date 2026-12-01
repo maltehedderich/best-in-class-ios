@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-modality pp.501-503, ux-transitions pp.756-758, ux-transitions p.761, ux-transitions p.768, ux-transitions p.772]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Modal presentation styles
@@ -22,7 +22,6 @@ Once a screen should be modal, its style decides how much of the screen it cover
 - If the content under the presented controller must stay visible (a blur, a see-through view) → use `overFullScreen`. The other full-screen style removes the views beneath, and you need no custom transition for this. [@ux-transitions p.757; @ux-transitions p.772]
 - If you want the content centered at a size you choose → use `formSheet` and override `preferredContentSize`. It only differs from a page sheet in a regular horizontal and vertical size class. [@ux-transitions p.757]
 - Use `currentContext` only over a view controller whose `definesPresentationContext` is `true`; the new controller covers that one's content. [@ux-transitions p.757]
-- Use a popover for small modal content, mostly on iPad; the book calls it the "tool tip" of iOS. [@design-modality p.502]
 - Combine a transition style with a presentation style where it helps; many of them work together (a page sheet with a cross dissolve, for example). The partial page curl needs a full-screen presentation. [@ux-transitions p.758]
 - Try each stock style before you write a custom transition; when a custom one is worth it is on [Custom view controller transitions](custom-view-controller-transitions.md). [@ux-transitions p.758]
 - If you write a custom transition → set `.custom`; the setup is on [Custom view controller transitions](custom-view-controller-transitions.md). [@ux-transitions p.757; @ux-transitions p.768]
@@ -35,7 +34,7 @@ How the kinds of modal look to the user [@design-modality p.502]:
 |---|---|---|---|
 | Automatic, page and form sheets | Not the whole view: a sheet with rounded edges | Slide it down to dismiss; recent iOS versions add a little padding at its top | [@design-modality p.502] |
 | Full screen | The whole view | None built in: add a close button | [@design-modality p.502] |
-| Popover | Usually a small part of the screen | not shown | [@design-modality p.502] |
+| Popover | Usually a small part of the screen; the book calls it the "tool tip" of iOS, found mostly on iPadOS | not shown | [@design-modality p.502] |
 
 The UIKit values the book lists [@ux-transitions p.757]:
 
@@ -60,8 +59,8 @@ The presentation style tells the system where the controller begins and where it
 - The book disagrees with itself on custom transitions: p.768 says to start one with `.custom`, while the sample on p.761 sets `.overFullScreen` together with a custom `transitioningDelegate`. [@ux-transitions p.761; @ux-transitions p.768]
 - Page and form sheets can adapt and present a little differently, but neither covers the whole view. [@design-modality p.502]
 - **Not in the book:** p.758 describes cross dissolve and the partial page curl, but prints neither the property that sets a transition style nor its values. [@ux-transitions p.758]
-- **Not in the book:** the cited pages print no code for presenting a popover or anchoring it. [@design-modality p.502]
-- **Not in the book:** the cited pages show these styles in UIKit only; they name no SwiftUI way to present a sheet, a full-screen modal or a popover. [@ux-transitions pp.756-758]
+- **Not in the book:** the cited pages print no code for presenting a popover or anchoring it. The share sheet sample anchors its popover with `popoverPresentationController?.sourceItem`; see [The share sheet](share-sheet.md). [@design-modality p.502]
+- **Not in the book:** the cited pages show these styles in UIKit only; they name no SwiftUI way to present a sheet, a full-screen modal or a popover. Samples elsewhere use `.sheet(isPresented:)` ([ux-quick-look p.682](../raw/chapters/ux-quick-look.md#p682)) and `.fullScreenCover(item:)` ([Safari view controller](safari-view-controller.md)) without discussing styles; no SwiftUI popover appears. [@ux-transitions pp.756-758]
 
 ## How to test
 

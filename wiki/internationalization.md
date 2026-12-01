@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [ux-localization pp.774-779, ux-localization pp.790-791]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Internationalization
 
-Internationalizing an app means designing it for a global audience. Localizing it, translating the interface for each place it ships in, is the most common and highest-impact part of that work, but not all of it [@ux-localization p.776]. The book's reason to care: the App Store reaches over 175 countries in 40 languages, so every app takes part in a global market, even one that does not ship worldwide yet [@ux-localization p.775].
+Internationalizing an app means designing it for a global audience. Localizing it, translating the interface for each place it ships in, is the most common part of that work and, the book says, may be the highest-impact one, but it is not all of it [@ux-localization p.776]. The book's reason to care: the App Store reaches over 175 countries in 40 languages, so every app takes part in a global market, even one that does not ship worldwide yet [@ux-localization p.775].
 
 ## Rules
 
@@ -24,7 +24,7 @@ Internationalizing an app means designing it for a global audience. Localizing i
 - Don't stop at translation: cover text alignment and length, the meaning of colors, units, the tone and spelling of copy, and icons too. [@ux-localization pp.775-779]
 - Expect alignment and length to change by territory, and don't pin text to the left; the book sees almost no reason to. Detail: [Text direction and length across languages](text-direction-and-length.md). [@ux-localization p.777]
 - Find out what each color stands for in every territory you support. Detail: [Color meaning across cultures](cultural-color-meaning.md). [@ux-localization p.778]
-- Show units the locale's way, never as a number plus a fixed unit name: the United States is one of the last countries on the imperial system. Detail: [Measurement and MeasurementFormatter](measurement.md). [@ux-localization p.775]
+- Show units the locale's way. The book marks a number plus a fixed unit name ("miles remain.") wrong except in the United States, one of the last countries on the imperial system. Detail: [Measurement and MeasurementFormatter](measurement.md). [@ux-localization p.775]
 - Slang and local idioms can stay. The book disagrees with the usual advice against them because they give an app personality, but asks for tact. [@ux-localization p.778]
 - Spell words the territory's way ("color" or "colour"). The book's reasoning: users who see the small details done right trust the app with the big ones. [@ux-localization p.778]
 - Rely on the system's alignment APIs and SF Symbols for icons next to text. They take care of most script differences, but not of what an icon means in a given context. [@ux-localization pp.778-779]

@@ -9,19 +9,19 @@ platforms: [iphone, ipad]
 sources: [tech-extensions pp.1320-1321, tech-widgetkit pp.1393-1396]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App Groups
 
-A capability that gives an app and its other targets access to shared group containers, such as shared user defaults [@tech-extensions pp.1320-1321]. It applies to share and action extensions and to every other target you add, including widget extensions [@tech-extensions p.1321]. Why extensions need it, and what else to share, is on [Share and action extensions](share-and-action-extensions.md).
+A capability that gives an app and its other targets access to shared group containers, such as shared user defaults [@tech-extensions pp.1320-1321]. It applies to share and action extensions and to every other target you add, including widget extensions [@tech-extensions p.1321]. Building the extensions themselves is on [Share and action extensions](share-and-action-extensions.md).
 
 ## When to use
 
 - If an extension or widget needs data the main app owns → enable App Groups on both targets and read shared user defaults. [@tech-extensions p.1320; @tech-widgetkit p.1393]
-- If you only cache lightweight identifiers or app-specific data → shared defaults are enough. [@tech-extensions p.1321]
-- If the extension needs the app's model layer → put the models in a Swift package or framework, and share the data. [@tech-extensions p.1321]
-- If a widget button changes state → store it in shared defaults; see [Interactive widgets](interactive-widgets.md). [@tech-widgetkit p.1393]
+- Expect an extension to need the app's data. Extensions seldom work apart from the main app, and the book calls having its data at hand in your targets, cached identifiers or not, usually a requirement. [@tech-extensions p.1321]
+- If the extension needs the app's model layer → the author pairs App Groups with separate Swift packages or frameworks, so the targets can pull in the models and share data as needed. [@tech-extensions p.1321]
+- If a widget button changes state the app also shows → the book's interactive widget sample keeps that count in shared defaults; see [Interactive widgets](interactive-widgets.md). [@tech-widgetkit p.1393]
 
 ## Setup
 
@@ -55,7 +55,7 @@ sharedDefaults.set(count, forKey: "count")
 - The sample passes a placeholder as the group name and force-unwraps the defaults. Replace the name with your group's. [@tech-widgetkit p.1394]
 - The book enables the capability on both the app and the extension target "so you'll have access" to the shared defaults. [@tech-widgetkit p.1393]
 - **Not in the book:** how to create or name the group identifier, and how to reach the group's file container. The book names "other stores" and group containers but prints no sample. [@tech-extensions p.1321]
-- **Not in the book:** how a widget or extension learns that the app changed the defaults. The widget sample reloads through a timeline policy and the app reads the count when the scene phase changes. [@tech-widgetkit pp.1394-1396]
+- The widget sample sets the `.never` reload policy: the book says the timeline reloads from within the app or when the button is tapped, and prints no reload call for this sample. The app reads the count when the scene phase changes. [@tech-widgetkit pp.1394-1396] Reloading widgets from the app with `WidgetCenter` is on [TimelineProvider and the widget building blocks](timelineprovider.md).
 
 ## Related
 

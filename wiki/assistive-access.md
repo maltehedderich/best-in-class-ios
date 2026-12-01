@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-settings pp.351-353, a11y-assistive-access pp.355-356]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Assistive Access
@@ -20,7 +20,7 @@ Assistive Access is a system mode, introduced in iOS 17, that strips iOS down to
 
 - Turn Assistive Access on yourself to see what it does; it needs a few setup steps in the Accessibility settings first. [@a11y-settings p.352]
 - Test your layouts under it. Apps get less room to draw in, because the mode keeps its navigation controls on screen at all times. [@a11y-settings p.352]
-- Don't treat the mode as a reason to rebuild your app as something else; it does not ask for that. [@a11y-settings p.352]
+- The mode does not necessarily ask you to rework your app into something entirely different. [@a11y-settings p.352]
 - If you opt out of the smaller area with the Info.plist key `UISupportsFullScreenInAssisstiveAccess` (spelled as printed) → make sure your layout hides no navigation and no interactive element. Apple's own apps set the key, but it is not the default, for good reason. [@a11y-settings p.352]
 - Detect the mode with `AccessibilitySettings.isAssistiveAccessEnabled` in UIKit, or the `accessibilityAssistiveAccessEnabled` environment value in SwiftUI. Both arrived in iOS 18. [@a11y-settings p.352]
 - If the mode is on → consider a streamlined interface or a simplified mode of your app. Apple's Messages and Camera do this, and the book suggests following them. [@a11y-settings pp.352-353]

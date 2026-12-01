@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Variable-value symbols
-summary: "A value from 0 to 1 fills part of a symbol and dims the rest. Use it for volume, strength and progress, then swap in a completion symbol."
+summary: "A value from 0 to 1 fills part of a symbol and dims the rest. Use it for a level such as volume or signal strength, or for progress such as a loading indicator."
 aliases: [variableValue, variable fill, variable color, symbol progress indicator]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.951-953, ux-sf-symbols pp.958-959, ux-sf-symbols pp.961-963]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Variable-value symbols
@@ -21,7 +21,7 @@ Some symbols support a variable fill: part of the symbol is filled and the rest 
 - Use a variable fill to show a level, such as volume, battery health or Wi-Fi strength, or to show a sequence, steps or progress. [@ux-sf-symbols pp.951-952]
 - Pass the fill as a fraction from 0 to 1; the system applies it to the right layers. [@ux-sf-symbols p.952; @ux-sf-symbols p.962]
 - Passing the argument costs nothing: a symbol without a variable fill ignores it, without an error. [@ux-sf-symbols p.952]
-- For a loading indicator → keep the progress from 0 to 1 in a variable, the way Foundation's `Progress` API does, pass it as `variableValue`, and swap in a completion symbol when the work is done. [@ux-sf-symbols pp.961-962]
+- For a loading indicator → keep the progress from 0 to 1 in a variable, the way Foundation's `Progress` API does, and pass it as `variableValue`. The book's recipe also swaps in `checkmark.circle.fill` once its export completes. [@ux-sf-symbols pp.961-962]
 - Drive the value from the app's real loading logic; the book's timer only fakes an export. [@ux-sf-symbols p.962]
 
 ## How it works

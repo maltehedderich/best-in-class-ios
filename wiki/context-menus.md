@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Context menus
-summary: "Put a few high-value actions in a context menu, never the only route to an action. Offer it wherever the item appears, with one submenu level and about three groups."
+summary: "Put a few high-value actions in a context menu, as shortcuts to actions people can also reach elsewhere. Offer it wherever the item appears, with one submenu level and about three groups."
 aliases: [".contextMenu", long press menu, Haptic Touch menu, right-click menu, menu contents, submenus, menu titles]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-context-menus pp.831-836, ux-context-menus pp.840-841, ux-context-menus pp.843-850]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Context menus
@@ -21,12 +21,12 @@ A context menu offers more actions for an element. People touch and hold the ele
 - If an item holds data that can be changed, edited or otherwise acted on → give it a context menu, on every screen where it appears. A rich menu on one list and none on the same items one screen later frustrates people. [@ux-context-menus pp.840-841]
 - If the item has nothing to act on, such as rows of version information → leave the menu out; nobody expects one. [@ux-context-menus pp.840-841]
 - Fill the menu with a few high-value, mission-critical actions, not a list of everything possible. The book's warning image is a kitchen junk drawer. [@ux-context-menus pp.843-844]
-- Make every action reachable another way too; a menu is a shortcut, never the only route. In Mail, the actions of a message's menu are also in the toolbar. [@ux-context-menus pp.844-845]
+- Don't default to actions that live only in the menu: menu items should be shortcuts to actions people can also reach by other means, so try not to hide things away in a menu. In Mail, the toolbar has most of a message's menu actions too. [@ux-context-menus pp.844-845]
 - Nest at most one submenu. Needing a second level means the menu carries too much, and its actions probably no longer belong to the item. [@ux-context-menus pp.845-846]
 - Sort the actions into buckets of similar patterns, divide the menu along them, and stay at about three sections. [@ux-context-menus pp.846-849]
 - Give the destructive action its own section and mark it as destructive, as the book's Delete is. [@ux-context-menus pp.847-848]
 - Leave the menu title empty by default; the element the menu came from supplies the context. [@ux-context-menus p.849]
-- If the menu acts on several selected items, or is a submenu whose parent row it now covers → add a title, such as Mail's "3 messages selected". [@ux-context-menus p.849]
+- If the menu acts on several selected items, or is a submenu whose parent row it now covers → a title can help, such as Mail's "3 messages selected". [@ux-context-menus p.849]
 - If people create data in the app → offer "Add New …" from a long press or right-click on blank space, as Files does with New Folder; especially on iPad. [@ux-context-menus pp.849-850]
 - If the item leads somewhere → let the menu preview the destination; the API is on [Context menu previews](context-menu-previews.md). [@ux-context-menus p.836]
 - If the lifted preview looks wrong, such as a square around a cell with rounded corners → clip it with a targeted preview, on [Context menu previews](context-menu-previews.md). [@ux-context-menus p.850]
@@ -78,11 +78,11 @@ UIKit builds the same groups from one `UIMenu` with the `.displayInline` option 
 ## How to test
 
 - Touch and hold, and on iPad right-click, each kind of item that holds data, on every screen where it appears: each should offer its menu. [@ux-context-menus p.832; @ux-context-menus pp.840-841]
-- For every action in a menu, find the other route to it in the interface. [@ux-context-menus pp.844-845]
+- For each action in a menu, look for another route to it in the interface; an action found only in the menu is hidden away. [@ux-context-menus pp.844-845]
 
 ## Related
 
-- [Context menu previews](context-menu-previews.md): destination previews, the UIKit configuration, waiting for the menu to close before you navigate, and clipped previews
+- [Context menu previews](context-menu-previews.md): destination previews, the UIKit configuration, the optional delay before you navigate, and clipped previews
 - [UIMenu and UIAction](uimenu.md): inline groups, menu element sizes and deferred items
 - [Pull-down buttons](pull-down-buttons.md): the same menus shown from a button, for the button's element or the whole screen
 - [Gesture design](gesture-design.md): touch and hold, and gestures as shortcuts to actions that also have a visible control

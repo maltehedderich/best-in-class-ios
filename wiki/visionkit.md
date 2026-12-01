@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1356-1359, tech-visionkit pp.1362-1363, tech-visionkit p.1370, tech-visionkit pp.1376-1378]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # VisionKit
@@ -18,7 +18,7 @@ VisionKit lets an app read photos and video much as a person does: take the name
 
 ## Rules
 
-- If a ready-made interface covers the task (scanning, Live Text, document capture) → use VisionKit. For advanced or custom work → move to Vision. [@tech-visionkit p.1357; @tech-visionkit p.1378]
+- If a ready-made interface covers the task (scanning, Live Text, document capture) → use VisionKit, which does these common tasks faster. For advanced use cases → consider looking into Vision. [@tech-visionkit p.1357; @tech-visionkit p.1378]
 - Choose the control by what the user points it at [@tech-visionkit p.1358; @tech-visionkit p.1362; @tech-visionkit p.1370]:
 
 | Option | Use when | Cost |

@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [a11y-switch-control pp.91-94]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # accessibilityNavigationStyle
 
-A UIKit property you set on a container to tell Switch Control how to move through what it holds: as one stop, or element by element. Only Switch Control reads it, and the book counts its type, `UIAccessibilityNavigationStyle`, as the one API made just for Switch Control [@a11y-switch-control pp.91-92].
+A UIKit property you set on a container to tell Switch Control how to move through what it holds: as one stop, or element by element. Only Switch Control reads it, and the book counts it, under the name `UIAccessibilityNavigationStyle`, as the one API made just for Switch Control [@a11y-switch-control pp.91-92].
 
 ## When to use
 
@@ -28,7 +28,7 @@ A UIKit property you set on a container to tell Switch Control how to move throu
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
 | `accessibilityNavigationStyle` | property | Set on a container: how Switch Control navigates the elements inside it | [@a11y-switch-control p.91; @a11y-switch-control p.93] |
-| `UIAccessibilityNavigationStyle` | type | The property's type, which names the book's section | [@a11y-switch-control p.91] |
+| `UIAccessibilityNavigationStyle` | name in the book | The name the section heading and footnote give this API; the code sets `accessibilityNavigationStyle` | [@a11y-switch-control pp.91-92] |
 | `.automatic` | value | The default: the system moves top-to-bottom, then left-to-right | [@a11y-switch-control p.91] |
 | `.separate` | value | Each element inside the container is navigated on its own | [@a11y-switch-control pp.91-92] |
 | `.combined` | value | The container is one stop, however many elements it holds; once it is chosen, the user steps through its elements | [@a11y-switch-control p.92; @a11y-switch-control p.94] |
@@ -62,7 +62,7 @@ A switch user now picks the top or the bottom container, then moves through its 
 ## Gotchas
 
 - Without the change, the scan follows the default order and starts at button "2" of the red container: 2, 1, 0 in the figure. p.92 attributes that order to the VoiceOver engine, the figure on p.93 to Switch Control. [@a11y-switch-control pp.92-93]
-- The section heading names the type, `UIAccessibilityNavigationStyle`; the property the code sets is `accessibilityNavigationStyle`. [@a11y-switch-control p.91; @a11y-switch-control p.93]
+- The section heading and the p.91 footnote say `UIAccessibilityNavigationStyle`; the property the code sets is `accessibilityNavigationStyle`. The book does not say how the two names relate. [@a11y-switch-control pp.91-92; @a11y-switch-control p.93]
 - The ordering comment counts 1,2,3 and then 4,5,6, but each container titles its buttons from 0 (`String(idx)`). [@a11y-switch-control pp.93-94]
 - **Not in the book:** the helpers `randomYPositionIn(container:)`, `xPositionFor(index:)` and `createButtonWithText(_:)`, and the constant `buttonsPerContainer`, are not printed. [@a11y-switch-control p.93]
 - **Not in the book:** a SwiftUI way to set the navigation style or the Switch Control order; pp.91-94 show UIKit only. [@a11y-switch-control pp.91-94]

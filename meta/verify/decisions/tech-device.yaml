@@ -1,0 +1,60 @@
+cluster: tech-device
+decisions:
+  - id: processinfo-1
+    decision: fixed
+    note: "Symbols row (line 38, not 125) now reads `onReceive(_:) { … }`, 'view modifier with a trailing closure', the form other api pages use for a call printed with a trailing closure; no `perform:` label invented. [@tech-low-power p.1144]"
+  - id: multiple-windows-1
+    decision: fixed
+    note: "Rule now says it helps to think in terms of macOS rather than iOS when weighing architecture choices; the single-window contrast is gone. [@tech-scenes p.1222]"
+  - id: multiple-windows-2
+    decision: fixed
+    note: "How it works keeps the hedges of p.1209: you can think of two roles, there is always a primary window, there may be an auxiliary one, likely more specialized, perhaps for one task."
+  - id: multiple-windows-3
+    decision: fixed
+    note: "Rule reads 'If you want pinch to open in UIKit → …'; p.1221 describes the option and gives no instruction to offer it."
+  - id: multiple-windows-4
+    decision: fixed
+    note: "Confirmed ux-quick-look pp.686-687 prints `UIWindowScene.ActivationInteraction` returning a QLPreviewSceneActivationConfiguration. The gap bullet keeps only the collection view method and its configuration and links qlpreviewcontroller; the UIKit line under Implementation says the same in one parenthesis. Handoff for the same gap on polish-for-ipad."
+  - id: multiple-windows-uikit-1
+    decision: fixed
+    note: "Symbols row now reads `UIApplication.shared.activateSceneSession(for:) { … }`, a method with a trailing closure; `errorHandler:` is not printed on p.1214."
+  - id: privacy-principles-1
+    decision: fixed
+    note: "Rule leads with the launch check without an immediate prompt (stated advice, p.1263) and marks the own-function helper as the author's preference ('I find it helps', p.1262). Same change on the checklist (privacy-and-security-checklist-1)."
+  - id: privacy-principles-2
+    decision: fixed
+    note: "Rule now gives the book's claim (contextualized prompts always work better) and presents the two wordings as its caffeine-app examples. The checklist's prompt-wording item was reworded the same way."
+  - id: keychain-1
+    decision: fixed
+    note: "Confirmed no 'Security framework' in raw/chapters. Intro now says the sample's keychain calls (`SecItemAdd`, the `kSec…` keys) use no UI framework, as what the sample does, citing pp.1266-1268."
+  - id: keychain-2
+    decision: fixed
+    note: "Restored the printed `result = \"Credentials added to keychain!\"` line (one blank line dropped to stay at 20 lines); the sentence after the snippet now points to that line."
+  - id: lacontext-1
+    decision: fixed
+    note: "Summary (manifest first, then frontmatter): 'Gate a sensitive screen behind Face ID, Touch ID or the passcode with LAContext's evaluatePolicy. Cover the content until it succeeds and again in the background.' Checked pp.1268-1273: the view calls only performAuth, no page orders canEvaluatePolicy before evaluatePolicy, and no other wiki page repeats that order."
+  - id: lacontext-2
+    decision: fixed
+    note: "When to use now has the book's condition and strength: if the app uses Face ID exclusively, it helps to start from a button (p.1273). The checklist's Face ID item now starts with **Consider:** and uses the same condition."
+  - id: lacontext-3
+    decision: fixed
+    note: "Added a `// …` marker between the closing brace of `Form` and `.overlay` for the cut navigationTitle and navigationBarTitleDisplayMode lines. [@tech-security p.1272]"
+  - id: safari-view-controller-1
+    decision: fixed
+    note: "Row reads 'Tracking is the book's main reason; it sees few others', after p.1289 ('the primary reason') and the takeaway on p.1291."
+  - id: sfsafariviewcontroller-1
+    decision: fixed
+    note: "Added a `// …` marker above makeCoordinator() for the cut url property, makeUIViewController and updateUIViewController; the dropped blank line in the init is layout. [@tech-safari pp.1286-1287]"
+  - id: privacy-and-security-checklist-1
+    decision: fixed
+    note: "Split into the launch check without an immediate prompt (pp.1262-1263) and a **Consider:** item for the own-function helper (p.1262); How to use got the fixed **Consider:** sentence."
+  - id: privacy-and-security-checklist-2
+    decision: fixed
+    note: "Item starts with **Consider:** and says the book names the location button as an easy, private way (p.1259), matching the 'consider' rule on privacy-principles."
+  - id: privacy-and-security-checklist-3
+    decision: fixed
+    note: "Narrowed to the book's example: no URL scheme deletes or removes an account, which the book advises against since anyone could call it. Rejected the part that asks for **Consider:**: p.1414 states firmly that no URL may do damage (the item before), and this is its example."
+handoffs:
+  - page: polish-for-ipad
+    change: "Step 10: the gap 'code for pinch to open' should name only the collection view method; ux-quick-look pp.686-687 print `UIWindowScene.ActivationInteraction` (see qlpreviewcontroller), as on multiple-windows. [@tech-scenes p.1221]"
+notes: "All 18 findings held at least in part; the checker's book_says matched the raw pages. processinfo-1's line number was off (row at line 38). Unflagged and left as is: the checklist's 'stays covered until Local Authentication succeeds' item rests on the sample's 'we could show a blur view' (p.1270)."

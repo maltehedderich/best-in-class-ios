@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-913, tech-scenes pp.1205-1222]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # iPad readiness checklist
@@ -18,7 +18,7 @@ Run this against an iPad build, or the diff that prepares one, before the iPad r
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on an iPad or in the iPad Simulator, some with a hardware keyboard or a pointer; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on an iPad or in the iPad Simulator, some with a hardware keyboard or a pointer; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -29,25 +29,25 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Views adapt to the room they get: Auto Layout rather than hard frame calculations in UIKit, `ViewThatFits` and size classes in SwiftUI. [@tech-scenes p.1217] → [Adapt with size classes, not device checks](size-classes.md)
 - [ ] Layouts are specified for "a lot of space" and "limited space", not for "iPhone" and "iPad". [@design-devices p.583] → [Designing for iPad](ipad-design.md)
 - [ ] **Run:** As the Slide Over app, as one side of a split and as a small window in Stage Manager, the app resizes correctly and its layout fits the window. [@design-devices pp.581-583; @tech-scenes p.1206] → [Designing for iPad](ipad-design.md) · [Multiple windows](multiple-windows.md)
-- [ ] Names, quantities and similar data are edited in place, not in a modal view presented for the edit. [@design-devices p.579] → [Reducing modality on iPad](reducing-modality-on-ipad.md)
-- [ ] Information the iPhone layout shows in a popover stays on screen on iPad wherever it fits tactfully. [@design-devices pp.579-580] → [Reducing modality on iPad](reducing-modality-on-ipad.md)
+- [ ] **Consider:** Names, quantities and similar data are edited in place, not in a modal view presented for the edit. [@design-devices p.579] → [Reducing modality on iPad](reducing-modality-on-ipad.md)
+- [ ] **Consider:** Information that a popover shows on iPad moves to a place that stays on screen, wherever it fits tactfully; the author recommends it, as Calendar did with its list of calendars. [@design-devices pp.579-580] → [Reducing modality on iPad](reducing-modality-on-ipad.md)
 - [ ] The highest-impact flows are reachable with few taps, for example from a sidebar, without crowding the screen with information. [@design-devices pp.583-584] → [Sidebars](sidebars.md)
 
 ### Hardware keyboard
 
 - [ ] The app's main actions have keyboard shortcuts. [@ux-keyboards pp.879-881] → [Hardware keyboard support](hardware-keyboard-support.md)
-- [ ] UIKit shortcuts are `UIKeyCommand` items in `UIMenu` objects inserted in `buildMenu(with:)`, not returned from a `keyCommands` override. [@ux-keyboards pp.878-881] → [UIKeyCommand and the menu builder](uikeycommand.md)
+- [ ] **Consider:** UIKit shortcuts are `UIKeyCommand` items in `UIMenu` objects inserted in `buildMenu(with:)`; a `keyCommands` override still works, but the author would move away from it. [@ux-keyboards pp.878-881] → [UIKeyCommand and the menu builder](uikeycommand.md)
 - [ ] Every UIKit shortcut sits in a stock menu (`.edit`, `.view`, `.file` …) or in a titled `UIMenu` of the app's own. [@ux-keyboards p.880; @ux-keyboards p.891] → [UIKeyCommand and the menu builder](uikeycommand.md)
 - [ ] A SwiftUI shortcut meant as a single key passes `modifiers: []`, so it does not turn into a Command shortcut such as Command-Space, the system's search. [@ux-keyboards p.883] → [keyboardShortcut](keyboardshortcut.md)
 - [ ] A shortcut that is unavailable in the current state is dimmed by returning `false` from `canPerformAction(_:withSender:)`, not removed. [@ux-keyboards pp.892-893] → [UIKeyCommand and the menu builder](uikeycommand.md)
 - [ ] Every `pressesBegan` and `pressesEnded` override passes the keys it does not handle on to `super`. [@ux-keyboards pp.889-890] → [UIKeyCommand and the menu builder](uikeycommand.md)
-- [ ] No `UIKeyCommand` sets `wantsPriorityOverSystemBehavior`. [@ux-keyboards p.891] → [Hardware keyboard support](hardware-keyboard-support.md)
+- [ ] **Consider:** No `UIKeyCommand` sets `wantsPriorityOverSystemBehavior`; the author can't think of a great reason to override the system's keys and would look for another way. [@ux-keyboards p.891] → [Hardware keyboard support](hardware-keyboard-support.md)
 - [ ] **Run:** With a hardware keyboard, holding Command shows every shortcut under a category, with a title people understand; unavailable ones are dimmed. [@ux-keyboards pp.879-880; @ux-keyboards pp.892-893] → [Hardware keyboard support](hardware-keyboard-support.md)
 - [ ] **Run:** Tab moves between groups of the interface, the arrow keys move within the focused area, and Return or Space selects. [@ux-keyboards p.890] → [Hardware keyboard support](hardware-keyboard-support.md)
 
 ### Keyboard focus
 
-- [ ] Table and collection views that people move through with the arrow keys set `allowsFocus` and `selectionFollowsFocus`. [@ux-keyboards p.886] → [Keyboard focus and selection](keyboard-focus-navigation.md)
+- [ ] **Consider:** Table and collection views that people move through with the arrow keys set `allowsFocus` and `selectionFollowsFocus`, one way the book shows to support the arrow keys. [@ux-keyboards p.886] → [Keyboard focus and selection](keyboard-focus-navigation.md)
 - [ ] Where selection follows focus, the code that opens an item sits in `tableView(_:performPrimaryActionForRowAt:)`, not in `didSelectRowAt`. **Not in the book:** the collection view counterpart; see the bullet on the linked page. [@ux-keyboards pp.886-887] → [Keyboard focus and selection](keyboard-focus-navigation.md)
 - [ ] **Run:** Arrowing through a list moves the selection without opening anything; the enter key opens the selected row. [@ux-keyboards pp.886-887] → [Keyboard focus and selection](keyboard-focus-navigation.md)
 - [ ] **Run:** The focus halo fits the shape of each focused view, such as one with a 20-point corner radius. [@ux-keyboards p.893] → [Keyboard focus and selection](keyboard-focus-navigation.md)
@@ -58,10 +58,10 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Run:** With a pointer (in Simulator, the circle button at the top right), bar button items, segmented controls and menus have comfortable padding around their effect. [@ux-pointer p.901; @ux-pointer pp.911-912] → [Pointer support](pointer-support.md)
 - [ ] **Run:** No pointer effect is wider than what the control shows, such as a full-width text control with centered text. [@ux-pointer pp.900-901] → [Pointer support](pointer-support.md)
 - [ ] **Run:** With a trackpad, scroll views respond to a two-finger pinch and table rows respond to two-finger swipes. [@ux-pointer pp.901-902] → [Pointer support](pointer-support.md)
-- [ ] Each custom control has the pointer effect that fits it, or none: highlight for small elements on a transparent background, lift for small opaque ones, hover for larger ones. [@ux-pointer pp.902-904] → [Pointer support](pointer-support.md)
+- [ ] Each custom control has the right pointer effect, if it should have any: lift for controls that already have a background, hover for larger elements; the p.904 slide adds highlight for small elements on a transparent background. [@ux-pointer pp.902-904] → [Pointer support](pointer-support.md)
 - [ ] UIKit custom views get their effect from a `UIPointerInteraction` and its delegate; buttons opt in with `isPointerInteractionEnabled` and `pointerStyleProvider`. [@ux-pointer pp.904-905] → [UIPointerInteraction](uipointerinteraction.md)
 - [ ] SwiftUI controls use `.hoverEffect(.highlight)` or `.hoverEffect(.lift)`, and `.onHover` where a hover effect is needed. [@ux-pointer pp.907-908] → [Pointer support](pointer-support.md)
-- [ ] Table rows and large buttons have no added pointer effect. [@ux-pointer p.911] → [Pointer support](pointer-support.md)
+- [ ] Hover effects are not added to every table row or every button; the book says large buttons and rows don't really need one. [@ux-pointer p.911] → [Pointer support](pointer-support.md)
 - [ ] Grids that allow multiple selection support band selection: a collection view without a list configuration implements `shouldBeginMultipleSelectionInteractionAt`, a custom grid adds a `UIBandSelectionInteraction`. [@ux-pointer pp.908-909] → [Band selection](band-selection.md)
 
 ### Windows and drag and drop

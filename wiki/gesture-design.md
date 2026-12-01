@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-gestures pp.563-572]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Gesture design
@@ -19,12 +19,12 @@ The iPhone has no buttons on its front, so gestures carry every interaction on i
 ## Rules
 
 - Never make a core interaction available only through a gesture. The book's example: a shopping list whose only way to add an item is a swipe on a button-like "New Item" cell. [@design-gestures pp.563-564]
-- Don't invent obscure gestures, and don't make people relearn the familiar ones. [@design-gestures p.563]
+- Avoid obscure gestures and gestures that make people relearn the familiar ones: the book says that direction rarely works on iOS. [@design-gestures p.563]
 - Avoid gestures near the screen edges as much as you can, unless the app is a game. An override there almost certainly takes a system capability away. [@design-gestures p.564]
-- Leave the system gestures alone: Notifications from the top left, Control Center from the top right, the Home Screen from the bottom center. [@design-gestures p.565]
-- If a new interaction does not match one of the established gestures in the table below → treat that as a clear sign to design it another way. [@design-gestures pp.565-566]
+- Leave the system gestures alone, such as Control Center and the swipe up to go home; the p.565 figure marks their zones (see Examples). [@design-gestures p.565]
+- If a new interaction does not match one of the established gestures in the table below → the book calls it a clear sign to probably go another route. [@design-gestures pp.565-566]
 - Use shake only for Undo and Redo; the book calls it exclusively reserved for them ([Undo and redo](undo-and-redo.md)). [@design-gestures p.567]
-- Add gestures only to flows that already work through a visible control: a gesture may supplement a flow, never be its only path. [@design-gestures p.568; @design-gestures p.570]
+- A gesture can supplement a flow that already works through a visible control; it should never be the flow's only path. [@design-gestures p.568; @design-gestures p.570]
 - If an action is easy to reach through an obvious control → add a gesture for it anyway, even one few people will find. It is often much faster. [@design-gestures p.570]
 - Coaching people toward a complementary gesture with a tool tip is welcome, but not required. [@design-gestures p.570]
 

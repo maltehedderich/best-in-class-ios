@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-transitions pp.764-768]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIPresentationController
@@ -93,7 +93,7 @@ override func presentationTransitionDidEnd(_ completed: Bool) {
 ## Gotchas
 
 - The final frame comes from here, not from the animator. The animator reads it from the transitioning context. [@ux-transitions pp.765-766]
-- The dimming view animation runs through the transition coordinator, so it shares the transition's timing, and its completion closure resets the alpha if the transition was cancelled. [@ux-transitions p.765]
+- The dimming view animation runs through the transition coordinator, so it shares the transition's timing, and its completion closure resets the alpha if the transition was cancelled. [@ux-transitions p.765; @ux-transitions p.767]
 - As printed, the sample calls `presentedViewController.transitionCoordinator.animate(…)` with no `?` after `transitionCoordinator`, while the transition coordinator section writes `transitionCoordinator?.animate(…)`. The Example keeps the first form. Not compiled here. [@ux-transitions p.765; @ux-transitions pp.767-768]
 - The delegate method is printed with a comment "Truncated for clarity", and the sample's `dimmingView`, `panGesture` and `transitioningDelegateWantsInteractiveDismissal` are not declared on the cited pages. The first sample's closing brace falls on the next page. **Not in the book:** where they are declared. [@ux-transitions pp.764-766]
 - **Not in the book:** `handleSwipeToDismiss(pan:)`. p.767 says the handler is at the bottom of the sample's file and updates the interactive transition's progress by how far the user dragged; it is not printed. [@ux-transitions pp.766-767]

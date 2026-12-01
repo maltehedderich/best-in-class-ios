@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Keeping the selected row highlighted
-summary: "Keep the tapped row selected while its detail is on screen and deselect it alongside the pop transition, reselecting if the pop is cancelled."
+summary: "Keep the tapped row selected while its detail is on screen and deselect it as the user pops back; the book's sample also reselects it if the pop is cancelled."
 aliases: [persist selection, deselect row on pop, breadcrumb selection, interactive pop]
 domains: [design]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-navigation pp.464-466]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Keeping the selected row highlighted
@@ -21,7 +21,7 @@ When a tap on a table row, collection view cell or `List` item pushes a view, th
 - Don't deselect the row when its view is pushed. Removing the highlight right after the tap erases the breadcrumb. [@design-navigation p.465]
 - Deselect it when the user pops the pushed view off the stack, so the highlight fades during the way back. [@design-navigation pp.464-465]
 - If the list is a table view controller, a collection view controller or a SwiftUI `List` → this should happen for you. [@design-navigation p.465]
-- If you added the table or collection view to the hierarchy yourself → manage it: deselect the row in an animation that runs alongside the pop, and select it again if the transition is cancelled. [@design-navigation pp.465-466]
+- If you added the table or collection view to the hierarchy yourself → you have to manage it. The book's table view sample deselects the row in an animation that runs alongside the pop, and selects it again if the transition is cancelled. [@design-navigation pp.465-466]
 - Look for similar places where people need to know where they came from, not only where they are going. [@design-navigation p.466]
 
 ## How it works

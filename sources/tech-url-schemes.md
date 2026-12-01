@@ -46,7 +46,7 @@ Custom URL schemes are app-specific URLs (such as `twitter://status?id=...` or t
 - [Custom URL schemes](../wiki/custom-url-schemes.md) · topic · pp.1406-1411, pp.1414-1415
 - [Universal Links and the site association file](../wiki/universal-links.md) · topic · pp.1417-1419
 - [Handling incoming URLs](../wiki/url-scheme-handling.md) · api · p.1408, pp.1411-1418
-- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1412-1414
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1412-1414, p.1416
 - [Choose and build a deep-link strategy](../wiki/deep-linking.md) · playbook · pp.1406-1419
 - [Route every entry point through one function](../wiki/route-user-activities.md) · playbook · pp.1412-1416
 - [Privacy and security checklist](../wiki/privacy-and-security-checklist.md) · checklist · pp.1414-1415

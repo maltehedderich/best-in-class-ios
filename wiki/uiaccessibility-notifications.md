@@ -1,7 +1,7 @@
 ---
 type: api
 title: UIAccessibility notifications
-summary: "The notifications UIKit posts or accepts for accessibility, grouped by purpose, each with its status property and whether you post or observe it."
+summary: "The notifications UIKit posts or accepts for accessibility, grouped by purpose: whether you post or observe each one, and the status property an observed one pairs with."
 aliases: [UIAccessibility.post, accessibility notification catalog, elementFocusedNotification, closed captioning, Speak Screen, Speak Selection, mono audio, Shake to Undo status]
 domains: [accessibility]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-notifications pp.246-270]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIAccessibility notifications
@@ -99,7 +99,7 @@ let closedCaptioningChanged = axPublisher.closedCaptioningStatusChanged
 - The `AXPublisher` sample on p.250 and every sample after it assign the subscription to a local `let`; the Combine sample on p.249 keeps its subscription with `.store(in: &subs)`. [@a11y-notifications pp.249-250]
 - p.256 says that after an announcement you can focus an element with `elementFocusedNotification`, but p.254 lists that notification as one UIKit posts and you observe. To move focus from code, see [Screen and layout change notifications](screen-change-notifications.md). [@a11y-notifications p.254; @a11y-notifications p.256]
 - The Shake to Undo sample offers other undo and redo controls when `isShakeToUndoEnabled` is true, and relies on shaking when it is false. That reads inverted; the book does not comment on it. [@a11y-notifications pp.268-269]
-- Speak Screen and Speak Selection differ from VoiceOver: each has a control panel for speed and playback, and they suit users with low vision who still find their way by sight. Speak Selection reads only the highlighted text. Unlike VoiceOver, they usually need no interface changes. [@a11y-notifications pp.265-266]
+- Speak Screen and Speak Selection differ from VoiceOver: each has a control panel for speed and playback, and they suit users with low vision who still find their way by sight. Speak Selection reads only the highlighted text. The sample comments add that, unlike VoiceOver, they typically need no interface elements hidden or shown. [@a11y-notifications pp.265-266]
 - The Speak Selection text calls the two features "Screen Selection" and "Screen Speak"; the headings and the properties say Speak Screen and Speak Selection. [@a11y-notifications p.266]
 - Two samples keep a variable name from the sample before them: the grayscale sample's `darkerSystemColorsChanged` (p.260) and the cursor sample's `closedCaptioningChanged` (p.259). The publishers they read are the right ones. [@a11y-notifications pp.259-260]
 - The cursor sample reads `AccessibilitySettings`, not `UIAccessibility` like the other samples. See [AccessibilitySettings](accessibilitysettings.md). [@a11y-notifications p.259]

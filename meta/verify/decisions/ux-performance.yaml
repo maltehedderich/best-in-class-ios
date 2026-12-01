@@ -1,0 +1,33 @@
+cluster: ux-performance
+decisions:
+  - id: scrolling-performance-1
+    decision: fixed
+    note: "Confirmed against pp.658-659 and pp.664-665: offloading is 'consider', in response to a bottleneck, and heavy computed properties are to be avoided, not moved. Summary (manifest first): 'Each frame must be ready before the render loop's deadline, 8.33 ms at 120 Hz. When I/O is a proven bottleneck, consider a background queue. Avoid heavy computed properties.'"
+  - id: scrolling-performance-2
+    decision: fixed
+    note: "'you can also give the work a quality of service' (p.659). The checklist's QoS item is now a **Consider:** item of its own."
+  - id: scrolling-performance-3
+    decision: fixed
+    note: "The events sentence cites pp.656-657; the notification example is on p.657."
+  - id: scrolling-performance-4
+    decision: fixed
+    note: "A late frame is now 'a common cause of a hitch', and the render server 'may lack' a frame to commit (p.657); reworded once more to clear a 12-word copy warning."
+  - id: list-prefetching-and-lazy-stacks-1
+    decision: fixed
+    note: "'Even better, when you can, do the prefetch work off the main queue' (p.660). Same hedge restored on performance-checklist (a separate **Consider:** item) and polish-a-list-screen step 8 ('when you can'; the lazy stack swap now carries p.663's 'if scrolling falls short' condition)."
+  - id: list-prefetching-and-lazy-stacks-2
+    decision: fixed
+    note: "Display row now gives p.661's wording (your work needs to be done by this point, which makes prefetching valuable) instead of 'Nowhere'; the sentence above the table adds that you can tweak what happens in either phase."
+  - id: list-prefetching-and-lazy-stacks-3
+    decision: fixed
+    note: "Row renamed 'Find where body invocations come from, and slow frames', as p.663 describes the SwiftUI template."
+  - id: cell-layout-and-blending-1
+    decision: fixed
+    note: "'If Auto Layout falls short and the available width is known → you can calculate each cell's height yourself and cache it' (pp.667-668)."
+  - id: performance-checklist-1
+    decision: fixed
+    note: "How to use has the Consider sentence. **Consider:** on DLOpen/NSBundleLoad (p.631), the first screen's hierarchy (p.633), the XCTest metric (p.636, 'you can use'), the three devices and Airplane Mode ('Run: Consider: If possible', p.635), offloading, QoS and off-main prefetch (pp.658-660). Cold launch item now 'Cold launches were timed, and no resume counted' (p.629); the lazy stack item carries p.663's condition. The same 'cold launches only' wording on launch-time How to test was changed in ux-first-run."
+  - id: performance-checklist-2
+    decision: fixed
+    note: "The 'was considered' and 'came after that proof' items are rewritten as states a reviewer can see: offloaded work on a background queue, the hop back to main (firm, p.659, its own item), background queues not the default (**Consider:**, the author's recommendation), Auto Layout with manual frames only where the solver was profiled (**Consider:**, the author's advice, pp.666 and 668)."
+notes: "All ten findings held against the raw pages. The DispatchQueue.global.main.async line on scrolling-performance stays as printed and is flagged under Pitfalls, as AGENTS.md now says."

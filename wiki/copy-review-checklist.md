@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-copy pp.541-551, design-voice pp.447-449]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Copy review checklist
@@ -18,7 +18,7 @@ Run this against the strings of a screen or a flow (labels, buttons, alerts, err
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the strings, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the strings, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -47,24 +47,23 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Dates
 
 - [ ] Each date is formatted for the context it appears in. [@design-copy p.547] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
-- [ ] Where people pick a date, "Today", "Tomorrow" or "Yesterday" were considered in place of the date. [@design-copy p.547] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
-- [ ] A date that belongs to creating an event shows the time too. [@design-copy pp.547-548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
-- [ ] A view that spans a long stretch of time shows the weekday and the day of the month and leaves the time out. [@design-copy p.548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Consider:** Where people pick a date, words such as "Today", "Tomorrow" or "Yesterday" stand in for the date, which the book finds may be more useful. [@design-copy p.547] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Consider:** A date that belongs to creating an event shows the time too, as the author thinks it should. [@design-copy pp.547-548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Consider:** A view that spans a long stretch of time puts the weekday and the day of the month first; there the time is not the issue, and they are probably more important. [@design-copy p.548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 - [ ] Time zones were considered for every date. **Not in the book:** how to handle them; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy p.548]
 - [ ] **Run:** Read each screen with dates as a user would: the dates are understandable and show neither too little nor too much. [@design-copy p.548] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 
 ### Numbers and currency
 
-- [ ] Numbers and amounts use one of the styles iOS has built in (decimal, currency, percent, spell out and others) rather than a format of their own. **Not in the book:** which API produces each style; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy pp.548-549]
+- [ ] **Consider:** Numbers and amounts start from the styles iOS has built in (decimal, currency, percent, spell out and others), which designers can rely on; the book leaves the final format to whoever knows the context. **Not in the book:** which API produces each style; see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy pp.548-549]
 - [ ] For each amount, rounding, the currency symbol and the granularity were decided for its context. [@design-copy p.549] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 - [ ] No amount can be misread by an order of magnitude, as $1.2 and $1.2k can. [@design-copy p.549] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 
 ### Plurals
 
 - [ ] Every string that depends on a count has a singular and a plural form. [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
-- [ ] **Run:** With one, two and three items, the text adapts each time, as a browser's tab menu reads "Close This Tab", "Close Both Tabs" and "Close All 3 Tabs". [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+- [ ] **Run:** With one, two and three items, the text adapts each time, as a browser's tab menu adds "Close Both Tabs" or "Close All 3 Tabs" next to "Close This Tab". [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 - [ ] **Run:** Every countdown or timer, run down to its last unit, never reads "One Minutes Remaining". [@design-copy p.550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
-- [ ] Plural forms in languages other than English were checked. **Not in the book:** how; the chapter shows English forms only. See [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@design-copy p.550]
 
 ## Related
 

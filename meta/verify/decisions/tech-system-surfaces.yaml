@@ -1,0 +1,39 @@
+cluster: tech-system-surfaces
+decisions:
+  - id: app-shortcuts-1
+    decision: fixed
+    note: "Pointer now sends the reader to AppIntent for the whole ShortcutsFig1View and to Interactive widgets only for a widget's Button(intent:); a new Not-in-the-book bullet says p.1304 promises a widget copy of the button but the book prints none (rg SayPhraseIntent: tech-siri-shortcuts only)."
+  - id: app-shortcuts-2
+    decision: fixed
+    note: "Rules keep the book's strength: Apple recommends benchmarking by three criteria (p.1305), a new shortcut 'probably' belongs first (p.1305), 'consider' a shared framework (p.1303), the author thinks it wise, not dogmatic, to centralize in intents (pp.1303-1304), and you'll 'likely' need the WidgetBundle registration (p.1306, also in the Pitfall). The same drift on appintent's Button(intent:) bullet is now the author's practice."
+  - id: appintent-1
+    decision: fixed
+    note: "Added a // … line after the Form where .navigationTitle and .navigationBarTitleDisplayMode were cut (p.1304)."
+  - id: appintent-2
+    decision: fixed
+    note: "'declare each in the return type and include IntentResult; the samples list it first' (pp.1299-1300)."
+  - id: appintent-3
+    decision: fixed
+    note: "The Gotcha now gives the clash with all three pages: p.1294's some ProvidesDialog sample, p.1298's requirement to return some IntentResult, and p.1300's multi-type warning; the book does not settle it."
+  - id: appintent-4
+    decision: fixed
+    note: "needsValueError bullet adds that the same prompt can enforce a value or disambiguate between existing values (p.1301)."
+  - id: appshortcutsprovider-1
+    decision: fixed
+    note: "'The book thinks it is probably a good idea to return a new shortcut first' (p.1305)."
+  - id: spotlight-1
+    decision: fixed
+    note: "Rule now leads with the takeaway's 'consider which API, or whether both' (p.1338) and says it is fine to use both in most cases (pp.1327, 1331)."
+  - id: spotlight-2
+    decision: fixed
+    note: "The linking rule adds p.1332's order: index with Core Spotlight first, make the activity current later (userActivity or becomeCurrent())."
+  - id: cssearchableindex-1
+    decision: fixed
+    note: "Restored the printed `let attributeSet = CSSearchableItemAttributeSet(contentType: .bestInClassChapter)` line at the top of the thumbnail snippet (p.1334)."
+  - id: surface-app-content-1
+    decision: fixed
+    note: "Step 9 now says user activities power Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting as well as Handoff (p.916); 'one activity type' dropped. The Before-you-start paragraph's 'share one user activity or one intent' was the same overclaim and now says they reach the app through a user activity or an intent."
+  - id: surface-app-content-2
+    decision: fixed
+    note: "Step 9 names the printed call: the scene delegate passes every other activity to openBookChapter(with:) (p.1329); 'the routing function Handoff uses' dropped, so no widening of ux-handoff."
+notes: "All 12 findings held against the raw pages. No manifest change. Not acted on, since no finding names it: the checker's remark that cssearchableindex's Not-in-the-book bullet on indexing many items could mention p.1332's array call (outside that page's sources)."

@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [design-learning pp.395-398, design-home pp.585-586]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Design
 
-Book Two is about how an app looks and how that look backs up the app's goal; how the app feels and works is user experience, which gets a book of its own [@design-learning pp.395-396]. It moves from starting the design process, through shaping an idea into something buildable, to designing for iOS in particular: navigation, the platform's rules, and when to break them [@design-learning p.397]. The yardstick throughout is an app that feels at home on iOS [@design-home pp.585-586].
+Book Two is about how an app looks and how that look backs up the app's goal; how the app feels and works is user experience, which gets a book of its own [@design-learning pp.395-396]. It moves from starting the design process, through shaping an idea into something buildable, to designing for iOS in particular: navigation, the platform's rules, and when to break them [@design-learning p.397]. Near its end, the book brings this together under one idea, an app that feels at home on iOS [@design-home pp.585-586].
 
 ## Start here
 
@@ -37,7 +37,7 @@ Book Two is about how an app looks and how that look backs up the app's goal; ho
 
 ### From idea to design
 
-- [Learning design](learning-design.md): design can be learned; read the HIG, study apps you like, revise often
+- [Learning design](learning-design.md): design can be learned like programming; the author's route via the HIG and apps he liked; revise often
 - [App mission statement](app-mission-statement.md): one sentence for the one thing the app does
 - [Target audience and positioning](target-audience.md): who the app is for, how it stands out, which apps to learn from
 - [Scoping version one](version-one-scope.md): now, later and never; cut features, never quality
@@ -107,7 +107,7 @@ Book Two is about how an app looks and how that look backs up the app's goal; ho
 
 ## Principles
 
-- Treat design and user experience as separate, closely related topics, and give the app both: design is how it looks and how that look serves its goal, user experience is how it feels and works. [@design-learning pp.395-396]
+- For its purposes, the book treats design and user experience as separate, closely related topics, and says an app needs both: design is how it looks and how that look serves its goal, user experience is how it feels and works. People see the relationship differently, and the book says that's okay. [@design-learning pp.395-396]
 - A splash screen shows the split: its layout, fonts, colors and behavior on rotation are design; staying snappy and not stalling on a network request are user experience. [@design-learning p.396]
 - The advice is opinionated, a mix of Apple designers and evangelists, the Human Interface Guidelines and the author's own views; the pages state it as rules, and the book invites you to put your own spin on it. [@design-learning p.397]
 - Work in the book's order: define what you are designing, shape it into something tangible, then design it for iOS. [@design-learning p.397]

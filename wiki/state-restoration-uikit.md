@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.737-743, ux-state-restoration pp.747-750]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # State restoration in UIKit
@@ -19,7 +19,7 @@ In a scene-based UIKit app, restoration takes four steps: register the activity 
 ## When to use
 
 - If the app is UIKit with scene delegates → use these four steps. [@ux-state-restoration pp.742-743]
-- If each scene type has its own window → correlate one activity type to each. [@ux-state-restoration p.742]
+- If each scene type has its own window → usually you correlate one activity type to each. [@ux-state-restoration p.742]
 - If restoring takes more than a second or two → request an extension in `scene(_:restoreInteractionStateWith:)`. [@ux-state-restoration pp.749-750]
 - If the app is SwiftUI → see [State restoration in SwiftUI](state-restoration-swiftui.md); the steps run in parallel. [@ux-state-restoration p.743]
 
@@ -91,7 +91,7 @@ func scene(_ scene: UIScene, restoreInteractionStateWith stateRestorationActivit
 ## Gotchas
 
 - With several scene delegates, a new scene type delivers its activity in `connectionOptions.userActivities`; a restored scene has it in `session.stateRestorationActivity`. The combined lookup is on [State restoration](state-restoration.md). [@ux-state-restoration pp.747-748]
-- Do not force quit to test: the system deletes the preserved state. Trigger the activity, go to the Home Screen, then stop the debugger and run again. [@ux-state-restoration p.749]
+- Do not force quit to test: the system deletes the preserved state. Trigger the activity and go to the Home Screen; if you are on the simulator, then stop debugging and run again. [@ux-state-restoration p.749]
 - While the extension runs, the launch image stays visible and the main run loop still executes; call `completeStateRestoration()` when done. [@ux-state-restoration pp.749-750]
 - **Not in the book:** the extension sample's work is only a comment. Also missing: how this callback is ordered against `scene(_:willConnectTo:options:)`, and what happens if the work never signals completion. [@ux-state-restoration pp.749-750]
 - **Not in the book:** `GlossaryViewController`, `BookChapter`, `InterfaceFramework` and `pushBookChapter(chapter:with:)` come from the sample project and are not printed. [@ux-state-restoration pp.741-742]

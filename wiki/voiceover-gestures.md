@@ -6,22 +6,22 @@ aliases: [VoiceOver gesture list, double tap to activate, swipe to next element,
 domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [a11y-voiceover pp.36-37, a11y-voiceover p.48, a11y-rotor pp.50-52, a11y-actions p.78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-navigation pp.177-178, a11y-navigation pp.180-184]
+sources: [a11y-voiceover pp.36-37, a11y-voiceover p.46, a11y-voiceover p.48, a11y-rotor pp.50-52, a11y-actions p.78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-navigation pp.177-178, a11y-navigation pp.180-184]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # VoiceOver gestures
 
-VoiceOver users work the device with gestures and taps instead of looking at it. Knowing the gestures yourself makes testing faster and shows how people actually use VoiceOver [@a11y-voiceover p.36]. Several gestures call into your app: activate, escape, the three-finger scroll and Magic Tap each map to an override the app may have to implement [@a11y-voiceover p.48; @a11y-actions p.78]. The book describes the activate and Magic Tap gestures in two ways each; see Pitfalls.
+VoiceOver users work the device with gestures and taps instead of looking at it. Knowing the gestures yourself makes testing faster and shows how people actually use VoiceOver [@a11y-voiceover p.36]. Several gestures call into your app: activate, escape, the three-finger scroll and Magic Tap each map to an override the app may have to implement [@a11y-voiceover p.46; @a11y-voiceover p.48; @a11y-actions p.78]. The book describes the activate and Magic Tap gestures in two ways each; see Pitfalls.
 
 ## Rules
 
 - Learn the gestures before you test a screen with VoiceOver. [@a11y-voiceover p.36]
 - If a control works only by a drag or slide → VoiceOver's activate gesture has to do the same thing: override `accessibilityActivate()`. See [Gesture-driven controls and navigation](accessible-gesture-controls.md). [@a11y-voiceover p.48]
 - If the app presents a popup, sheet or custom modal → the escape gesture must close it. See [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). [@a11y-voiceover p.36; @a11y-navigation pp.177-178]
-- If a custom view scrolls or pages its content → a three-finger swipe must page it. Table and collection views handle this already. See [Accessibility scrolling and page turns](accessibility-scrolling.md). [@a11y-navigation pp.180-181]
+- If a custom view scrolls or pages its content → you may need to implement the three-finger swipe yourself with `accessibilityScroll(_:)`. Table and collection views handle it already. See [Accessibility scrolling and page turns](accessibility-scrolling.md). [@a11y-navigation pp.180-181]
 - If the screen has one action that matters most (the Phone app answers or ends a call) → let Magic Tap run it through `accessibilityPerformMagicTap()`. See [Magic Tap](magic-tap.md). [@a11y-actions p.78]
 - If users should jump between headings or another category with the rotor → set the right traits, or add a custom rotor. See [The VoiceOver rotor](voiceover-rotor.md). [@a11y-rotor p.52]
 
@@ -56,7 +56,7 @@ The gestures that reach your code:
 | Gesture | What the app implements | Page | See |
 |---|---|---|---|
 | Activate (double tap; a11y-actions p.85 says two-finger tap) | `accessibilityActivate()` | [@a11y-voiceover p.48; @a11y-actions p.85] | [Gesture-driven controls](accessible-gesture-controls.md) |
-| Escape, the two-finger Z | `accessibilityPerformEscape()` | [@a11y-actions p.78; @a11y-navigation p.177] | [Dismissing modals](accessible-modal-dismissal.md) |
+| Escape, the two-finger Z | `accessibilityPerformEscape()` | [@a11y-voiceover p.46; @a11y-actions p.78; @a11y-navigation p.177] | [Dismissing modals](accessible-modal-dismissal.md) |
 | Three-finger swipe | `accessibilityScroll(_:)` | [@a11y-actions p.78; @a11y-navigation pp.180-181] | [Accessibility scrolling](accessibility-scrolling.md) |
 | Magic Tap (two fingers; see Pitfalls) | `accessibilityPerformMagicTap()` | [@a11y-actions p.78; @a11y-actions p.87] | [Magic Tap](magic-tap.md) |
 | Rotor, the two-finger twist | Traits and custom rotors | [@a11y-rotor p.52] | [The VoiceOver rotor](voiceover-rotor.md) |

@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [tech-security pp.1266-1268]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Keychain storage
 
-Keychain Services is the book's choice for storing sensitive user data on the device: an encrypted database, which makes it a very secure option from an API perspective. Notes, cryptographic keys, certificates and identifiers are good candidates [@tech-security p.1266]. The call is plain Security framework code with no UI framework in it; the book wraps it in a SwiftUI form [@tech-security pp.1266-1267].
+Keychain Services is the book's choice for storing sensitive user data on the device: an encrypted database, which makes it a very secure option from an API perspective. Notes, cryptographic keys, certificates and identifiers are good candidates [@tech-security p.1266]. The sample's keychain calls (`SecItemAdd` and the `kSec…` keys) use no UI framework; the book wraps them in a SwiftUI form [@tech-security pp.1266-1268].
 
 ## When to use
 
@@ -74,10 +74,11 @@ private func addToKeychain() throws {
     guard keychainAdditionStatus == errSecSuccess else {
         throw KeychainAdditionError.osError(status: keychainAdditionStatus)
     }
+    result = "Credentials added to keychain!"
 }
 ```
 
-The view calls the function in a `do`/`catch` and shows `error.localizedDescription` in a status row; on success it sets the text "Credentials added to keychain!" [@tech-security pp.1267-1268].
+The view calls the function in a `do`/`catch` and shows `error.localizedDescription` in a status row; on success the function sets that row's `result` text [@tech-security pp.1267-1268].
 
 ## Gotchas
 

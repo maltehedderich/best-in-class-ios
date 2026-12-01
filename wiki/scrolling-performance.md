@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Scrolling performance
-summary: "Each frame must finish inside the render loop's deadline, 8.33 ms at 120 Hz. Keep I/O, decoding and heavy computed properties off the main thread."
+summary: "Each frame must be ready before the render loop's deadline, 8.33 ms at 120 Hz. When I/O is a proven bottleneck, consider a background queue. Avoid heavy computed properties."
 aliases: [hitch, dropped frames, jank, render loop, frame deadline, main queue, DispatchQueue, CFRunLoop, Animation Hitches, text measurement]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-scrolling pp.653-660, ux-scrolling pp.664-666, ux-scrolling pp.670-671]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Scrolling performance
@@ -22,14 +22,14 @@ Smooth scrolling is central to the iOS experience, and a hitch is jarring enough
 - Create and update SwiftUI and UIKit interface only on the main thread. It is unsafe on a background thread, and the console warns you. [@ux-scrolling p.657]
 - If network loads, file I/O or other work that needs no user input slows scrolling → consider moving it to a background queue, then update the interface back on the main queue. [@ux-scrolling pp.658-659]
 - Don't offload work by default. Concurrency is easy to get wrong, so use background queues in response to a performance bottleneck, not up front. [@ux-scrolling p.659]
-- When you offload, give the work a quality of service that tells the system what kind of work it is (table below). [@ux-scrolling p.659]
+- When you offload, you can also give the work a quality of service that tells the system what kind of work it is (table below). [@ux-scrolling p.659]
 - In SwiftUI, avoid computed model properties that do heavy work, such as downloading and decoding images, when `body` reads them. Rethink the architecture instead. [@ux-scrolling pp.664-665]
 - The book avoids costly computed properties outside SwiftUI too, because they bite someone sooner or later. [@ux-scrolling p.665]
 - Don't put a large amount of text into one view in a scroll view (a whole book in one text view). Split the text into parts as far as the interface allows. [@ux-scrolling p.665]
 
 ## How it works
 
-`CFRunLoop`, in Core Foundation, monitors input sources and gets the resulting tasks processed. The book calls this the render loop, the counterpart of a game loop. User actions, external events (a notification) and system events all make the display refresh. [@ux-scrolling p.656]
+`CFRunLoop`, in Core Foundation, monitors input sources and gets the resulting tasks processed. The book calls this the render loop, the counterpart of a game loop. User actions, external events (a notification) and system events all make the display refresh. [@ux-scrolling pp.656-657]
 
 Each frame goes through three phases, with more in between [@ux-scrolling p.657]:
 
@@ -39,7 +39,7 @@ Each frame goes through three phases, with more in between [@ux-scrolling p.657]
 | Render server | The render server builds what the interface should look like |
 | Display | The frame is ready and shown on the device |
 
-A hitch is a frame that appears later than expected: the render server has no frame ready to commit, and the deadline passes [@ux-scrolling p.657]. On top of the deadline, UI work must run on one thread, and some devices need it twice as fast [@ux-scrolling p.657].
+A common cause of a hitch is a late frame: when a frame shows up after it was expected, the render server may lack one ready to commit, and the deadline is missed [@ux-scrolling p.657]. On top of the deadline, UI work must run on one thread, and some devices need it twice as fast [@ux-scrolling p.657].
 
 The quality of service classes of Grand Central Dispatch, highest priority first [@ux-scrolling p.659]:
 

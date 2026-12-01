@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Dismissing modals with VoiceOver
-summary: "Every modal needs a visible close button or an accessibilityPerformEscape handler, and a view that only imitates a modal must set accessibilityViewIsModal."
+summary: "Every modal needs a visible close button or an accessibilityPerformEscape handler, and a view that only imitates a modal should set accessibilityViewIsModal to true."
 aliases: [accessibilityPerformEscape, accessibilityViewIsModal, escape gesture, two-finger Z gesture, two-finger scrub, implied modality, VoiceOver trap]
 domains: [accessibility]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.45-47, a11y-navigation pp.177-180]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Dismissing modals with VoiceOver

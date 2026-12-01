@@ -1,0 +1,48 @@
+cluster: ux-business
+decisions:
+  - id: paywall-design-1
+    decision: fixed
+    note: "'take extra care that the copy holds up in several flows', as p.705. The same rule on add-a-paywall step 8 now says 'take extra care … across the states'; the checklist's Run item is scoped by the listed states and stays."
+  - id: paywall-design-2
+    decision: fixed
+    note: "'a state mistake that customers forgive less readily than developers do' (p.705). Also restored the hedges of the neighbouring rules from the same pages: 'You can keep tabs on that state with StoreKit' (p.705) and 'Try to win people over' (p.706)."
+  - id: paywall-timing-1
+    decision: fixed
+    note: "Rules 1 and 2 say 'try to avoid' a pitch right after launch (pp.693-694); summary (manifest first) now opens 'Try to avoid a pitch at launch. Consider …'. Same defect fixed on add-a-paywall step 1 and first-run-experience step 9."
+  - id: paywall-timing-2
+    decision: fixed
+    note: "'The author thinks it a good idea to mark each paid feature clearly as paid, perhaps with a lock icon or a pro label' (p.695). The touch-points rule now opens 'Consider', as p.695 does."
+  - id: subscription-management-1
+    decision: fixed
+    note: "Confirmed: tech-notifications prints requestAuthorization with its result closure (p.1226) and local scheduling with triggers, a Date trigger included (pp.1229-1233). The bullet keeps only the remainder (checking later whether notifications are still allowed; rg finds no getNotificationSettings or authorizationStatus for notifications); a navigation paragraph and two Related lines link local-notifications and unusernotificationcenter."
+  - id: subscription-management-2
+    decision: fixed
+    note: "Rule and summary (manifest first) say 'keep it there if you can', with p.702's reason (it feels easier, no needless friction)."
+  - id: add-a-paywall-1
+    decision: fixed
+    note: "Step 1 'Try to avoid a pitch right after launch'; step 2 'Consider marking each clearly as paid, … the author thinks it a good idea'. Done when: 'does not open with a sales pitch; the book says to try to avoid one' and 'If paid features appear …, they are clearly marked, as the author suggests'."
+  - id: add-a-paywall-2
+    decision: fixed
+    note: "Step 4 cites p.694 (locally) with p.699 (key actions, days)."
+  - id: add-a-paywall-3
+    decision: fixed
+    note: "Before you start no longer excludes step 3 or 4 for freemium apps: they pick steps 2, 3, 4 or a mix, and only discoverability is tied to the free tier (p.694). Subscription-required apps skip step 2 and do step 3, where p.697 places their paywall. Step 3's bold now names the technique, not the app type."
+  - id: add-a-paywall-4
+    decision: fixed
+    note: "Step 7's gap is now 'checking later whether notifications are still allowed', and the step links local-notifications and unusernotificationcenter for scheduling and the permission request, as in subscription-management-1."
+  - id: paywall-checklist-1
+    decision: fixed
+    note: "Added the Consider sentence to How to use, and **Consider:** to the items for hedged advice: launch pitch (try to avoid, pp.693-694), paid-feature marking (p.695), touch points (p.695), demo mode (p.698), banner instead of modal (p.699), trial timeframe and its three junctures (pp.703-704), reminder and email (pp.703-704), StoreKit state (p.705), reacting to the refund result (p.701). The two 'has been considered' items now state what a reviewer can see."
+  - id: paywall-checklist-2
+    decision: fixed
+    note: "The metered item cites p.694 with p.699."
+  - id: paywall-checklist-3
+    decision: fixed
+    note: "Gap clause now 'checking later whether notifications are still allowed'; the linked subscription-management page links the scheduling and permission pages."
+  - id: app-website-1
+    decision: rejected
+    note: "The p.1007 comment reads 'Just in case, JavaScript isn't run when generating rich links - so the value needs to be in the source', then states flatly that the tags can't be created dynamically. With its comma and 'so', 'Just in case' is a by-the-way, not a condition; the page's rule and reason follow the printed comment."
+  - id: app-website-2
+    decision: fixed
+    note: "Implementation now says its samples are HTML and links Universal Links for the site association JSON printed on pp.1004 and 1006."
+notes: "14 of 15 findings held; app-website-1 rejected on the reading of the p.1007 comment."

@@ -1,7 +1,7 @@
 ---
 type: api
 title: Biometric authentication with LAContext
-summary: "Check canEvaluatePolicy, then evaluatePolicy to gate a screen behind Face ID, Touch ID or the passcode. Cover the content until it succeeds and again in the background."
+summary: "Gate a sensitive screen behind Face ID, Touch ID or the passcode with LAContext's evaluatePolicy. Cover the content until it succeeds and again in the background."
 aliases: [LAContext, evaluatePolicy, canEvaluatePolicy, NSFaceIDUsageDescription, Local Authentication, Face ID, Touch ID, Optic ID, biometric authentication, blur until authenticated]
 domains: [technologies]
 frameworks: [swiftui]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-security pp.1268-1273]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Biometric authentication with LAContext
@@ -19,7 +19,7 @@ The Local Authentication framework asks the user for Touch ID, Face ID, Optic ID
 ## When to use
 
 - If a screen shows data the user would not want in plain view, such as bank transactions → cover it, run the authentication when the screen appears, and uncover it on success. [@tech-security p.1270]
-- If the device only has Face ID → start the authentication from a button. A scan that starts by itself takes the decision away from the user, while with Touch ID the user always decides by touching the sensor. [@tech-security p.1273]
+- If the app uses Face ID exclusively → it helps to start the authentication from a button. A scan that starts by itself takes the decision away from the user, while with Touch ID the user decides by scanning a finger. [@tech-security p.1273]
 - If the app goes to the background → cover the content again so the app switcher does not reveal it. [@tech-security p.1273]
 - If the app needs to store a secret rather than gate a screen → use [Keychain storage](keychain.md); Local Authentication only gates access. [@tech-security p.1268]
 
@@ -88,6 +88,7 @@ The view covers its content with a material until `isAuthenticated` is true, and
 Form {
     // …
 }
+// …
 .overlay {
     if !isAuthenticated {
         Rectangle()

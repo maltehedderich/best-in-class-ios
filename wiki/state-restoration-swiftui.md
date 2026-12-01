@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.743-747, ux-state-restoration pp.750-752]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # State restoration in SwiftUI
@@ -19,7 +19,7 @@ SwiftUI apps with scene-based navigation follow the UIKit pattern: register the 
 ## When to use
 
 - If a screen reflects "what the user is looking at" → vend an activity with `.userActivity` and handle it with `.onContinueUserActivity` where the `WindowGroup` content is defined. [@ux-state-restoration pp.744-745]
-- If the value is a selected tab, a picker value or something similar → use `@SceneStorage` instead of an activity; it is much easier than user activities. [@ux-state-restoration p.745; @ux-state-restoration p.750]
+- If the value is a selected tab, a picker value or something similar → `@SceneStorage` suits it; the book calls it much easier than dealing with user activities. [@ux-state-restoration p.745; @ux-state-restoration p.750]
 - If your model is `Codable` and you use SwiftUI with user activities → use the typed payload functions; the book recommends them. [@ux-state-restoration p.750]
 - If the app is UIKit → see [State restoration in UIKit](state-restoration-uikit.md); the steps run in parallel. [@ux-state-restoration p.743]
 
@@ -43,6 +43,8 @@ Vend the activity [@ux-state-restoration p.744]; the sample's `userInfo` keys an
 
 ```swift
 // Adapted from [@ux-state-restoration p.744]
+@State private var book: BookChapter = .StateRestoration
+
 Text("All about \(book.rawValue)")
     .userActivity(BookChapterActivityPListString) { userActivity in
         userActivity.addUserInfoEntries(from: [MainActivityKeys.SelectedChapter.rawValue: book.rawValue])
@@ -71,6 +73,8 @@ WindowGroup {
 
 ```swift
 // Adapted from [@ux-state-restoration p.746]
+// …
+private let levels: [Difficulty] = Difficulty.allCases
 @SceneStorage("GameView.difficulty") private var selectedDifficultyLevel: Difficulty = .Easy
 // …
 Picker("Choose Difficulty Level", selection: $selectedDifficultyLevel) {
@@ -98,7 +102,7 @@ try? userActivity.typedPayload(Book.self)
 - You can store anything that can go in a property list in `@SceneStorage`. Keep it light: large models or data risk performance issues, and the system manages the storage, so keep sensitive information out. [@ux-state-restoration p.745; @ux-state-restoration p.750]
 - The sample project is UIKit, so it cannot run the SwiftUI restoration code; the book wrote it as if it ran in a SwiftUI app. [@ux-state-restoration p.744]
 - The book's `onContinueUserActivity` sample only prints the chapter and interface; navigation is not shown. [@ux-state-restoration p.745]
-- The chapter first says no model belongs in `userInfo` (the app crashes), then makes the typed payload an exception for `Codable` models. The sample says `Book`; the earlier samples declare `BookChapter`. [@ux-state-restoration p.744; @ux-state-restoration p.750]
+- p.750 makes the typed payload an exception, for `Codable` models, to the chapter's earlier advice that models don't belong in user activities; the full clash is on [State restoration](state-restoration.md#pitfalls). The sample says `Book`; the earlier samples declare `BookChapter`. [@ux-state-restoration p.744; @ux-state-restoration p.750]
 - **Not in the book:** a SwiftUI counterpart of the UIKit opt-in (`stateRestorationActivity(for:)`); p.743 says only that you vend the activity with a modifier. [@ux-state-restoration p.743]
 - **Not in the book:** the typed payload lines are printed as bare expressions, with no surrounding closure, and neither `book` nor `Book` is declared as `Codable`. [@ux-state-restoration p.750]
 - Restoration matters most on iPadOS, where several windows are part of everyday work. [@ux-state-restoration p.752]

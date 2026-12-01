@@ -111,3 +111,45 @@ def test_unsupported_findings_need_no_citation_in_book_says():
 def test_finding_ids_are_unique():
     r = report(findings=[finding(), finding()])
     assert any("repeated" in e for e in fa.check_report("c", r, ["a"]))
+
+
+def decisions(**kw) -> dict:
+    d = {"cluster": "c", "decisions": [{"id": "a-1", "decision": "fixed", "note": "Cut the clause."}]}
+    d.update(kw)
+    return d
+
+
+def test_valid_decisions_pass_and_cover_the_report():
+    assert fa.check_decisions("c", decisions(), ["a-1"], {"a"}, complete=True) == []
+
+
+def test_a_decision_names_a_finding_of_the_report_once_with_a_known_kind_and_a_note():
+    d = decisions(decisions=[{"id": "zz-9", "decision": "maybe", "note": ""},
+                             {"id": "a-1", "decision": "fixed", "note": "x"},
+                             {"id": "a-1", "decision": "rejected", "note": "y"}])
+    text = "\n".join(fa.check_decisions("c", d, ["a-1"], {"a"}))
+    assert "not a finding of the report" in text and "decision must be one of" in text
+    assert "note is required" in text and "decided twice" in text
+
+
+def test_an_open_finding_is_an_error_only_when_complete():
+    d = decisions(decisions=[])
+    assert fa.check_decisions("c", d, ["a-1"], {"a"}) == []
+    assert any("without a decision" in e for e in fa.check_decisions("c", d, ["a-1"], {"a"}, complete=True))
+
+
+def test_a_backlog_decision_needs_a_backlog_item_and_handoffs_name_manifest_pages():
+    d = decisions(decisions=[{"id": "a-1", "decision": "backlog", "note": "Open question."}],
+                  handoffs=[{"page": "nowhere", "change": "x"}])
+    text = "\n".join(fa.check_decisions("c", d, ["a-1"], {"a"}))
+    assert "backlog list is empty" in text and "not a manifest page" in text
+    d = decisions(decisions=[{"id": "a-1", "decision": "backlog", "note": "Open question."}],
+                  backlog=[{"section": "Open questions", "text": "Does X hold?"}],
+                  handoffs=[{"page": "a", "change": "Cut the duplicate line."}])
+    assert fa.check_decisions("c", d, ["a-1"], {"a"}) == []
+
+
+def test_digest_pages_are_a_range_not_a_list():
+    assert fa.digest_range([340, 342]) == (340, 342)
+    assert fa.digest_range([1293]) == (1293, 1293)
+    assert fa.span(*fa.digest_range([340, 342])) == "pp.340-342"

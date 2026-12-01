@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194, ux-reloading-data pp.866-867, ux-search p.718]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Stress-test a design against real data
@@ -18,37 +18,37 @@ Run this against a high fidelity design file before anyone builds from it, and a
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; items that start with **Mockup:** need the design file or a mockup. If you have only the code, mark both kinds not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; items that start with **Mockup:** need the design file or a mockup. If you have only the code, mark both kinds not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
 ### The design file
 
 - [ ] **Mockup:** The screens show realistic data, not only the golden path. [@design-fidelity pp.433-434] → [High or low fidelity](high-or-low-fidelity.md)
-- [ ] **Mockup:** Each screen is drawn with names longer and shorter than the sample data. [@design-fidelity p.433] → [High or low fidelity](high-or-low-fidelity.md); text length per language is on [Text direction and length across languages](text-direction-and-length.md)
-- [ ] **Mockup:** Each screen is drawn with text that runs right to left. [@design-fidelity p.433] → [High or low fidelity](high-or-low-fidelity.md); alignment that follows the language direction is on [Text direction and length across languages](text-direction-and-length.md)
-- [ ] **Mockup:** Each screen is drawn at large Dynamic Type sizes, not only at the default. [@design-fidelity pp.433-434] → [High or low fidelity](high-or-low-fidelity.md)
-- [ ] **Mockup:** Each screen has a Dark Mode version. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md); designing it is on [Dark Mode](dark-mode.md)
+- [ ] **Mockup:** The design accounts for names longer and shorter than the sample data. [@design-fidelity p.433] → [High or low fidelity](high-or-low-fidelity.md); text length per language is on [Text direction and length across languages](text-direction-and-length.md)
+- [ ] **Mockup:** The design accounts for text that runs right to left. [@design-fidelity p.433] → [High or low fidelity](high-or-low-fidelity.md); alignment that follows the language direction is on [Text direction and length across languages](text-direction-and-length.md)
+- [ ] **Mockup:** The design accounts for large Dynamic Type sizes, not only the default. [@design-fidelity pp.433-434] → [High or low fidelity](high-or-low-fidelity.md)
+- [ ] **Mockup:** The design accounts for Dark Mode. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md); designing it is on [Dark Mode](dark-mode.md)
 - [ ] **Mockup:** The file shows where images clip, where elements have to stack and where a row changes its axis. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md)
 - [ ] Where someone else's design file leaves these cases out, they went back to its designer as questions, or you worked them out yourself. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md)
 
 ### No data
 
-- [ ] **Mockup:** Each list or collection screen has an empty state for no data, a network error, and a first launch. [@ux-reloading-data pp.866-867; @ux-search p.718] → [Empty states](empty-states.md)
-- [ ] **Mockup:** Each empty state hints at what will appear once there is data and offers a clear call to action to get it. [@ux-reloading-data p.866] → [Empty states](empty-states.md)
-- [ ] **Mockup:** A search screen shows an empty state in the middle of the view before anything is searched and when nothing matched. [@ux-search p.718] → [Empty states](empty-states.md)
+- [ ] **Mockup:** **Consider:** A screen that can be empty shows an empty state when no data is returned, a network error occurred, or the app opens for the first time; the book says it can help. [@ux-reloading-data pp.866-867; @ux-search p.718] → [Empty states](empty-states.md)
+- [ ] **Mockup:** **Consider:** Each empty state hints at what will appear once there is data, and can offer a clear call to action to get it. [@ux-reloading-data p.866] → [Empty states](empty-states.md)
+- [ ] **Mockup:** **Consider:** A search screen uses the middle of the view for an empty state before anything is searched and when nothing matched, a common pattern the author thinks is worth the work. [@ux-search p.718] → [Empty states](empty-states.md)
 
 ### Text size
 
 - [ ] All text responds to Dynamic Type. [@a11y-dynamic-type p.192] → [Dynamic Type](dynamic-type.md)
 - [ ] Layouts adapt to small and large text, and can flip from a horizontal to a vertical axis. [@a11y-dynamic-type pp.193-194] → [Layouts that survive large text](dynamic-type-layout.md)
-- [ ] Text does not truncate or clip; only text whose meaning survives a cut, such as a News headline, may truncate. [@a11y-dynamic-type pp.192-193] → [Wrap text instead of truncating it](text-truncation-and-wrapping.md)
+- [ ] For the most part, text does not truncate or clip; the book allows exceptions such as a News-style headline, whose intent survives the cut. [@a11y-dynamic-type pp.192-193] → [Wrap text instead of truncating it](text-truncation-and-wrapping.md)
 - [ ] **Run:** At the largest text size, no text that showed at a smaller size is cut off, such as a feature explanation. [@a11y-dynamic-type p.193] → [Wrap text instead of truncating it](text-truncation-and-wrapping.md)
-- [ ] **Run:** At the largest text size, content laid out side by side at the default size switches to a vertical stack, as in Apple's stock apps. [@a11y-dynamic-type pp.193-194] → [Layouts that survive large text](dynamic-type-layout.md)
+- [ ] **Run:** At the largest text size, content laid out side by side at the default size switches to a vertical stack where it needs to, as most of Apple's stock apps do. [@a11y-dynamic-type pp.193-194] → [Layouts that survive large text](dynamic-type-layout.md)
 
 ### Rotation and view sizes
 
-The book asks these questions of its simplest onboarding screen, a page with three features [@ux-onboarding p.618].
+The book asks these questions of Apple's "rule of three" onboarding, arguably the simplest of its onboarding examples [@ux-onboarding p.618].
 
 - [ ] **Run:** Rotated while it is on screen, each screen still reads and works. [@ux-onboarding p.618] → [Onboarding](onboarding.md)
 - [ ] **Run:** Launched in landscape, the first screen still reads and works. [@ux-onboarding p.618] → [Onboarding](onboarding.md)

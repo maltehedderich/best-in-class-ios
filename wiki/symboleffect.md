@@ -1,7 +1,7 @@
 ---
 type: api
 title: symbolEffect and magic replace
-summary: "symbolEffect animates a symbol while a flag is active or when a value changes. A magic replace transition animates only the parts that differ between two symbols."
+summary: "symbolEffect animates a symbol, with an on/off form for one-off effects and a value-and-options form for others. Magic replace animates only the parts that differ between two related symbols."
 aliases: [symbolEffect, ".replace.magic", contentTransition, magic replace, symbol animation]
 domains: [ux]
 frameworks: [swiftui]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.964-968]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # symbolEffect and magic replace
@@ -18,8 +18,8 @@ SwiftUI's `symbolEffect` modifier animates an SF Symbol. Effects can repeat or p
 
 ## When to use
 
-- If an effect is a one-off that is either on or off → `symbolEffect(_:isActive:)` with a Boolean. [@ux-sf-symbols p.966]
-- If an effect should play when a value changes, repeating if you like → `symbolEffect(_:options:value:)`. [@ux-sf-symbols p.966]
+- If an effect is a one-off → the book calls its API an on/off situation; the sample passes an `isActive:` argument to `symbolEffect(_:isActive:)`. [@ux-sf-symbols p.966]
+- For other effects, a value and options suffice: the sample passes `.repeat(.continuous)` and a `value` to `symbolEffect(_:options:value:)`. [@ux-sf-symbols p.966]
 - If an image switches between two related symbols, such as `pencil` and `pencil.slash` for a disabled state → `.contentTransition(.symbolEffect)`. [@ux-sf-symbols p.966]
 - If the two symbols aren't related → you still get the classic down-to-up replace, not the magic one. [@ux-sf-symbols pp.966-967]
 
@@ -29,8 +29,8 @@ The modifiers first, then the effects in the book's three groups: transition and
 
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
-| `symbolEffect(_:isActive:)` | modifier | Runs the effect while the flag is on; the sample passes `.disappear` | [@ux-sf-symbols p.966] |
-| `symbolEffect(_:options:value:)` | modifier | Runs the effect when the value changes; the sample passes `.breathe` | [@ux-sf-symbols p.966] |
+| `symbolEffect(_:isActive:)` | modifier | The on/off form for one-off effects; the sample passes `.disappear` | [@ux-sf-symbols p.966] |
+| `symbolEffect(_:options:value:)` | modifier | The form where a value and options suffice; the sample passes `.breathe` | [@ux-sf-symbols p.966] |
 | `.repeat(.continuous)` | option | Keeps the effect repeating | [@ux-sf-symbols p.966] |
 | `contentTransition(.symbolEffect)` | modifier | Magic replace when the symbol's name changes | [@ux-sf-symbols p.966] |
 | `.appear` | transition effect | Brings the symbol in, whole or layer by layer | [@ux-sf-symbols p.964] |
@@ -71,7 +71,7 @@ Image(systemName: showSmartReplace ? "pencil.slash" : "pencil")
 - Magic replace needs two symbols with a similar structure, such as slash or badge variants: the slash draws itself on or off, the badge appears or disappears. [@ux-sf-symbols pp.966-967]
 - To preview magic replace, turn on "Prefer Magic Replace" while previewing animations in the SF Symbols app on macOS. [@ux-sf-symbols p.966]
 - The list is the book's "as of now", the effects available when it was written. [@ux-sf-symbols p.964]
-- **Not in the book:** the declarations of `disappear`, `breathe` and `showSmartReplace`, and what changes them. The demo of every effect is in `SFSymbolsFig4View.swift`, which is named but not printed. [@ux-sf-symbols p.966]
+- **Not in the book:** the declarations of `disappear`, `breathe` and `showSmartReplace`, what changes them, and what `isActive` and `value` do beyond the book's "on/off" and "a value and options suffice". The demo of every effect is in `SFSymbolsFig4View.swift`, which is named but not printed. [@ux-sf-symbols p.966]
 - **Not in the book:** how to choose the layers an effect animates; p.964 says effects can, and prints no API for it. [@ux-sf-symbols p.964]
 - **Not in the book:** code for `.variableColor` or its options; p.965 only lists them. [@ux-sf-symbols p.965]
 

@@ -57,7 +57,7 @@
   {"term": "size class", "also": ["compact width", "regular width"]}
 ],
 "version_sensitive": [
-  {"claim": "Navigation bars, tab bars and toolbars are described and pictured in their iOS 15 era form; navigation is said to have barely changed since iOS 1.", "ios": "iOS 15", "why": "Liquid Glass in iOS 26 redesigned navigation bars, tab bars and toolbars.", "risk": "high", "pages": [450, 469]},
+  {"claim": "Navigation is said to have barely changed since iOS 1; the chapter's screenshots show iOS 15 (the Home Screen, News on iOS 15.3).", "ios": "iOS 15", "why": "Liquid Glass in iOS 26 redesigned navigation bars, tab bars and toolbars.", "risk": "high", "pages": [450, 454]},
   {"claim": "On iPad, flat navigation is a sidebar split view at regular width and a bottom tab bar at compact width (Photos example).", "ios": null, "why": "iPad tab bar and sidebar chrome and adaptive behavior may have changed.", "risk": "high", "pages": [462, 463]},
   {"claim": "Example apps (News with five tabs on iOS 15.3, Photos, Podcasts, Books, Settings) reflect their iOS 15-era structure.", "ios": "iOS 15", "why": "Stock app structure and navigation chrome have been redesigned since.", "risk": "medium", "pages": [454, 459]},
   {"claim": "setViewController(_:for:) with .primary, .supplementary, .secondary and .compact is presented as a recent way to adapt split views to size classes.", "ios": null, "why": "The API and its recommended use may have been superseded or extended.", "risk": "medium", "pages": [462]}

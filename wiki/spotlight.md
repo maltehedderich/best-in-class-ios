@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1325-1327, tech-spotlight pp.1329-1334, tech-spotlight pp.1336-1338]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Spotlight search
@@ -18,11 +18,11 @@ Spotlight is the main way people search on iOS, and an app can feed its own data
 
 ## Rules
 
-- Use both APIs for the same content in most cases; together they give you the benefits of each. [@tech-spotlight p.1327; @tech-spotlight p.1331]
+- Consider which of the two APIs fits, or whether both do. In most cases it is fine to use both for the same content, and together they give you the benefits of each. [@tech-spotlight p.1327; @tech-spotlight p.1331; @tech-spotlight p.1338]
 - If content should be searchable whether or not the user has opened it → index it with Core Spotlight, which can index anything at any point in the app's lifecycle. [@tech-spotlight p.1331]
 - If the user views content and may want to go straight back to it → make that screen's user activity searchable. [@tech-spotlight p.1331]
 - If content must be indexed publicly on Apple's servers → you have to use `NSUserActivity`; Core Spotlight indexes locally only. [@tech-spotlight p.1331]
-- Link the two entries: set the attribute set's `relatedUniqueIdentifier` to the identifier of the searchable item. [@tech-spotlight p.1332]
+- Link the two entries. Index the content with Core Spotlight first; make the activity current later, through a view controller's `userActivity` or `becomeCurrent()`. Set the attribute set's `relatedUniqueIdentifier` to the identifier of the searchable item. [@tech-spotlight p.1332]
 - Build the attribute set in one place and reuse it for the item and the activity; both APIs take their metadata from `CSSearchableItemAttributeSet`. [@tech-spotlight p.1330; @tech-spotlight p.1333]
 - Make the activity current: assign it to the view controller's `userActivity`, or, where there is no view controller (SwiftUI), call `becomeCurrent()` on it. [@tech-spotlight p.1330]
 - If an activity arrives with the type `CSSearchableItemActionType` → it came from a Core Spotlight result: open that content. It is handled like Handoff and other user activities; the code is on [Core Spotlight indexing](cssearchableindex.md). [@tech-spotlight p.1329]

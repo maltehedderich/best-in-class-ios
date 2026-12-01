@@ -9,18 +9,19 @@ platforms: [iphone, ipad]
 sources: [design-your-app pp.398-407, design-keep-or-cut p.598]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App mission statement
 
-A mission statement is one sentence that defines the one thing an app sets out to do [@design-your-app pp.403-404]. The book writes it before any design work, as the answer to the first of three questions, and from then on judges every feature and design item against it [@design-your-app pp.400-401; @design-your-app p.405; @design-keep-or-cut p.598]. Write one when an app starts; check against it when someone proposes a feature.
+A mission statement is one sentence that defines the one thing an app sets out to do [@design-your-app pp.403-404]. The book writes it before any design work, as the answer to the first of three questions, and from then on judges every feature and design item against it [@design-your-app pp.400-401; @design-your-app p.405; @design-keep-or-cut p.598]. Write one once an app gets serious; check against it when someone proposes a feature.
 
 ## Rules
 
 - Before you open Sketch, Figma or even pen and paper, answer three questions: what problem the app solves, who is most likely to use it, and what its smallest version looks like. [@design-your-app pp.400-401]
 - Give the three questions thirty minutes to an hour. Longer drifts into analysis paralysis. [@design-your-app p.401]
 - Leave details and edge cases for later; they come up anyway once you place elements in the interface. [@design-your-app pp.401-402]
+- Learning a new API or hacking on an app "just because" needs no statement; the book encourages both. Once an app starts to get serious, side project or day job alike, decide what it is, or you waste a lot of time. [@design-your-app p.402]
 - Define what the app is before you ship it. If users tell you what it is after release, and that is not what you meant, you have a problem. [@design-your-app p.403]
 - Keep the statement to one sentence. If it runs longer, narrow it. [@design-your-app p.404]
 - It need not be grand or ambitious. Aim for short, easy to take in, and one core responsibility. [@design-your-app p.404]
@@ -56,7 +57,7 @@ MiniStocks, the book's running example, gets its statement in three drafts [@des
 | "MiniStocks shows three stocks quickly while allowing users to view more historical data." | The second half is a feature, not the core |
 | "MiniStocks is a stocks ticker built for quick, short-burst viewing of three stocks." | Final: short, one core responsibility |
 
-- **Spend Stack** never defined its "what": finance app, shopping-list companion or running expense calculator. It was all three, and its users ended up deciding what it was. [@design-your-app p.403]
+- **Spend Stack** never defined its "what": finance app, shopping-list companion or running expense calculator. It was all three, and its users ended up greatly influencing what it was and should be. [@design-your-app p.403]
 - **Four overlapping circles** (place a trade, view a few stocks quickly, how-to guides, dig into stock data) show what too many ideas fighting for attention look like. [@design-your-app p.407]
 - **A photo editor for beginners who want quick edits:** an advanced slider for an obscure setting is cut material for an early version, perhaps for good. [@design-keep-or-cut p.598]
 

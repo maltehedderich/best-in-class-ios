@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.39-41, a11y-rotor pp.52-53, a11y-inspector pp.363-365]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility traits
@@ -69,7 +69,11 @@ The same folder title as a `UILabel` with a tap gesture [@a11y-voiceover p.40] (
 
 ```swift
 // Adapted from [@a11y-voiceover p.40]
+let myTappableLabel = UILabel(frame: .zero)
+myTappableLabel.text = "Change Folder"
 myTappableLabel.isUserInteractionEnabled = true
+
+let tapGesture = UITapGestureRecognizer(target: self, action: #selector(testFunc))
 myTappableLabel.addGestureRecognizer(tapGesture)
 myTappableLabel.accessibilityTraits = [.button, .header]
 ```

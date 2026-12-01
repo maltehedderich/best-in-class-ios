@@ -1,0 +1,21 @@
+cluster: a11y-settings-core
+decisions:
+  - id: accessibility-preferences-1
+    decision: fixed
+    note: "The bullet now opens with 'any of three observer routes works; pick what your codebase can maintain' and marks Combine as the route the author favors (pp.249-250); the selector and block remarks keep the book's wording."
+  - id: reduce-transparency-1
+    decision: fixed
+    note: "'remove the blur, as the book's fixes do, or consider making blurred views from background materials more opaque or using a solid color', the 'consider' of p.275; the blur removal of pp.235-236 stays."
+  - id: swiftui-conditional-modifiers-1
+    decision: fixed
+    note: "The Pitfall now says the p.239 sample opens two closures and prints one closing brace, without naming which one is left open (syntax and indentation give opposite readings; the book says neither)."
+  - id: swiftui-conditional-modifiers-2
+    decision: fixed
+    note: "Summary (page and manifest): 'In most cases, don't branch with if …: an .if extension changes the view's identity and breaks animations' (pp.239-241)."
+  - id: bold-text-and-button-shapes-1
+    decision: fixed
+    note: "Summary (page and manifest): 'With Bold Text on, SwiftUI text styles likely get bolder on their own', as p.283 and the page body say."
+  - id: accessibility-environment-values-1
+    decision: fixed
+    note: "Widened sources to a11y-preferences pp.270-286 (manifest first); the bullet cites pp.285-286 and keeps the book's 'consider'. Same hardened 'consider' fixed in environmentkey When to use, first bullet ('consider a custom key')."
+notes: "All six findings held against the raw pages. environmentkey's summary ('Wrap a check you repeat … in an EnvironmentKey') still reads as an imperative; left as the page's description of the technique, since its first When-to-use bullet now carries the hedge."

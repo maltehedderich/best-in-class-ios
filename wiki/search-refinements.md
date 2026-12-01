@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-search pp.713-714, ux-search pp.716-722, design-bars pp.489-492]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Search tokens, scopes, suggestions and filters
@@ -18,20 +18,20 @@ Once the search field is in place, these patterns make search faster: common sea
 
 ## Rules
 
-- When the field gets focus, show what people commonly search for, as Messages does with recently shared links and contacts. Done well, it can save the search altogether. [@ux-search p.717; @ux-search p.722]
+- When the field gets focus, it can help to show what people commonly search for, as Messages does with recently shared links and contacts. Done well, it can save the search altogether. [@ux-search p.717; @ux-search p.722]
 - Let people combine criteria with search tokens, such as a year and a place in Photos, instead of typing one long query. [@ux-search pp.716-717; @design-bars pp.489-490]
 - Make tokens from terms people commonly search for. Tokens combine, and each can be undone with one tap. [@design-bars p.490]
 - Add a scope bar when results fall into a few known categories, such as note types (.pdf, .txt) in a notes app. [@ux-search pp.713-714]
 - If a scope bar would need more than three options → the filtering has probably outgrown it, or you offer too much that may not be relevant. [@ux-search p.714]
 - Don't add much more than a segmented control to the search bar; a crowded search bar overwhelms. [@design-bars p.490]
 - If the scope bar is too limiting → add a filter button with a filter icon; most people know it refines the search. [@ux-search p.719]
-- If there are four or five filter options → put them in a context menu, which can also nest a submenu. [@ux-search pp.719-720]
+- If there are four or five filter options → a context menu probably makes sense; it can also nest a submenu. [@ux-search pp.719-720]
 - If filtering takes more than that → consider presenting every option in a sheet or a modal view. [@ux-search p.720]
 - Show where the search stands, whether results update as people type or after they submit. If the data comes from an API, show a progress view, a spinner or anything else. [@ux-search p.719]
-- If a search takes more than about four or five seconds → update the feedback to say you are still fetching. [@ux-search p.719]
+- If a search runs past about four or five seconds → a refreshed message saying you are still fetching can be a nice touch. [@ux-search p.719]
 - Write a placeholder that names what can be found ("Find bookings, flights and more…" in a travel app), not a bare "Search…". [@ux-search p.719]
 - Stick to the platform's search patterns unless you have a compelling reason not to. [@ux-search p.722]
-- If you build custom search UI anyway → keep the standard conventions: a search button brings up search, and a text field narrows the results. Keep it understandable, easy to find and accessible. [@ux-search pp.720-721]
+- If you build custom search UI anyway → try to design it so it reinforces the standard conventions: a search button brings up search, and a text field narrows the results. Things 3's custom search stays functional because it is easy to understand. [@ux-search pp.720-721]
 - In UIKit, change the search bar's fonts, colors and padding through its text label, which is public. [@ux-search p.721]
 
 ## How it works
@@ -54,7 +54,7 @@ How far to go when narrowing results, as the book scales it [@ux-search pp.713-7
 - **Mail:** a two-part scope bar, All Mailboxes or Current Mailbox, above suggested searches. [@ux-search pp.713-714; @design-bars p.490]
 - **Messages:** tapping the search field shows recent contacts and shared links. [@ux-search p.717]
 - **A video game app:** filters for the games themselves, plus a submenu that filters them by platform. [@ux-search pp.719-720]
-- **Things 3:** a gesture opens a card-style Quick Find with recent lists. Apart from the card, it works like any other search. [@ux-search pp.720-721]
+- **Things 3:** a gesture opens a card-style Quick Find with recent lists. Apart from the card, it works like any other search. The slide's caption asks that custom search stay understandable, easy to find and accessible. [@ux-search pp.720-721]
 
 ## Pitfalls
 

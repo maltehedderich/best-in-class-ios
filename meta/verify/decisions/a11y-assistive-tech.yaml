@@ -1,0 +1,24 @@
+cluster: a11y-assistive-tech
+decisions:
+  - id: switch-control-1
+    decision: fixed
+    note: "Rule now 'consider a toggle to show or hide it, so switch users control whether it appears', as p.98 says."
+  - id: accessibilitynavigationstyle-1
+    decision: fixed
+    note: "Intro, Symbols row and Gotcha no longer call UIAccessibilityNavigationStyle the property's type; they give it as the name the p.91 heading and footnote use for this API, with the code's accessibilityNavigationStyle beside it, and say the book does not relate the two names."
+  - id: actions-on-accessibility-focus-1
+    decision: fixed
+    note: "Cut the 'Undo the action when focus leaves' Rule; How it works already says what the p.97 sample does (focus forces the details shown, losing focus forces them hidden)."
+  - id: accessibility-input-labels-1
+    decision: fixed
+    note: "Merged the .combine Rule into the next one: expect to spend time on traits, container strategy and labels in SwiftUI lists, run them through Voice Control a few times, and the book's row needs .combine (p.109); the Pitfalls bullet stays."
+  - id: accessibility-focus-1
+    decision: fixed
+    note: "Rule now 'The code for VoiceOver and switch users is usually the same. If you need to tell them apart during focus changes → …', as p.132 says."
+  - id: accessibility-focus-2
+    decision: fixed
+    note: "Added a `// …` marker for the cut super.viewDidLoad() above the identifier line; the existing marker now stands for the cut super.viewDidAppear(animated) between the two samples."
+  - id: accessibilityfocusstate-1
+    decision: fixed
+    note: "Now written as what the book's sample does: it assigns the state in onAppear after a 0.35-second delay it does not explain (pointing to the existing Gotchas bullet)."
+notes: "All 7 findings held; no echoes in other pages."

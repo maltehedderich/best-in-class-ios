@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1163-1172, tech-machine-learning p.1176, tech-machine-learning p.1179, tech-machine-learning p.1188]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Apple's machine learning frameworks
@@ -28,7 +28,6 @@ Machine learning on iOS is not one framework to import but several, some alike i
 | Sound Analysis | You recognize sounds, such as a baby crying or an audience laughing | not shown |
 | Create ML | No ready-made model fits and you have the data to train one | You supply the training data |
 
-- Start with the task framework. It usually hides the model from you, so you rarely deal with Core ML directly. [@tech-machine-learning p.1167]
 - If none of Apple's models fits your case and you have training data → build a custom model with Create ML, which exports it in a format Core ML understands. [@tech-machine-learning p.1168]
 - Get a broad picture of what is available before you go deep on one API: knowing what you can do comes before how. [@tech-machine-learning p.1171; @tech-machine-learning p.1188]
 - Don't force machine learning into an app; look for use cases that fit what the app does. [@tech-machine-learning p.1188]
@@ -39,7 +38,7 @@ Machine learning on iOS is not one framework to import but several, some alike i
 - The stack, from top to bottom: your app; Vision, Natural Language, Speech and Sound Analysis; Core ML; Accelerate and BNNS next to Metal Performance Shaders. [@tech-machine-learning p.1166]
 - Core ML runs trained models inside apps and converts models from other formats into its own. It powers nearly all machine learning on Apple platforms. [@tech-machine-learning pp.1164-1165]
 - Apple runs most of its models on the device, though not all. That keeps the user's data private, avoids the wait for a network call, and removes a point of failure on a poor connection. [@tech-machine-learning pp.1166-1167]
-- Apple offers ready-made models, for images among them depth prediction, handwritten digit classification and an updatable drawing classifier. Each one generates a Swift or Objective-C interface for your app. [@tech-machine-learning p.1167]
+- Apple offers ready-made models, for images among them depth prediction, handwritten digit classification and an updatable drawing classifier. Each one generates a Swift or Objective-C interface for your app. Usually you don't have to worry about the model at all: the API often abstracts it away. [@tech-machine-learning p.1167]
 - Xcode supports Core ML with sample data files, model encryption, performance reports and profiling in Instruments. [@tech-machine-learning p.1167]
 - Create ML is both a macOS app and a framework. The app trains models from templates, takes video or audio from an iPhone over Continuity as training data, and lets you pause and resume training. [@tech-machine-learning pp.1168-1169]
 

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.37-39, a11y-navigation pp.186-188, a11y-notifications pp.251-252]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Screen and layout change notifications
@@ -22,8 +22,8 @@ When a modal closes or part of the interface changes, sighted users see it at on
 - If a new view takes over nearly the whole screen → post `.screenChanged`, even when no view controller was dismissed, as when a browser switches tabs. [@a11y-voiceover p.39; @a11y-notifications p.251]
 - Post them with `UIAccessibility.post(notification:argument:)`; the default `NotificationCenter` post cannot send accessibility notifications. [@a11y-voiceover p.38; @a11y-notifications p.251]
 - Pass `nil`, a string that describes the change, or the element VoiceOver should focus. [@a11y-voiceover pp.38-39]
-- Move focus to a particular element only when nearly every user would go there next. Choosing for users, above all in navigation, can be jarring. [@a11y-voiceover p.38]
-- When a screen appears, ask whether the element VoiceOver focuses first (often the back button) helps the user orient. If not → post `.screenChanged` in `viewDidAppear` with the element that helps most. [@a11y-navigation p.187]
+- Move focus to a particular element sparingly: only when it is nearly certain that most users would go there next. Choosing for users, above all in navigation, can be jarring. [@a11y-voiceover p.38]
+- When a screen appears, ask whether the element VoiceOver focuses first (it may be the back button, depending on the screen) helps the user orient. If not → post `.screenChanged` in `viewDidAppear` with the element that helps most. [@a11y-navigation p.187]
 - Don't pass a SwiftUI view as the argument. The parameter is typed `Any`, but the notification is not meant for SwiftUI, and the app will likely crash. [@a11y-navigation pp.187-188] For moving focus in SwiftUI, see [AccessibilityFocusState](accessibilityfocusstate.md).
 
 ## How it works
@@ -40,7 +40,7 @@ Your code posts both notifications; the book's catalog marks them "manually post
 
 ## Implementation
 
-The cited pages show no working SwiftUI code: their only SwiftUI sample crashes (see Pitfalls). For SwiftUI focus, see [AccessibilityFocusState](accessibilityfocusstate.md).
+The cited pages show no working SwiftUI code for these notifications: their only SwiftUI notification sample crashes (see Pitfalls). For SwiftUI focus, see [AccessibilityFocusState](accessibilityfocusstate.md).
 
 ### UIKit
 

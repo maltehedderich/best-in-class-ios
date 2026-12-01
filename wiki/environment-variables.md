@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-environment pp.1422-1430", "ux-launch-time pp.639-641"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Environment variables
@@ -18,7 +18,7 @@ An environment variable is a name and a string value that you set per scheme in 
 
 ## When to use
 
-- If you need a developer toggle you can check at any point while the app runs → use an environment variable, not a launch argument. [@journal-environment p.1427]
+- If you need a developer toggle you can check at any point while the app runs → the author prefers an environment variable to a launch argument; in his opinion it serves the Pro toggle better. [@journal-environment p.1427]
 - If you want to unlock paid features while developing → add `ForcePro` with the value `true` and check it before the entitlement check. [@journal-environment pp.1427-1428]
 - If you need demo data or a demo team → add a flag and read it from one small config struct. [@journal-environment p.1428]
 - If you need to override a system setting for one run (language, string length) → use a [launch argument](launch-arguments.md). [@journal-environment pp.1425-1426]
@@ -92,7 +92,7 @@ For the dynamic linker, `man dyld` in Terminal lists the variables, and you add 
 
 - "Environment variable" means something else in SwiftUI: values the framework propagates through the view tree. This page is about the scheme setting. [@journal-environment p.1424]
 - Metal and other Apple frameworks document debugging variables; the book says they are easy to miss, so look in the docs of each API. [@journal-environment p.1429]
-- A launch argument is something you check at launch; an environment variable is something you reach into at any time. [@journal-environment p.1427]
+- The author thinks of an environment variable as something to reach into at any point while the app runs, and of a launch argument as something to check at launch. The book says the two can do similar things but should be thought of separately. [@journal-environment p.1427]
 - The book names its Pro flag two ways: `ForcePro` with `true` in the prose and `checkIsPro()`, and `SHOULD_FORCE_PLUS` with `1` in `EnvironmentConfig`. Use the name you set in the scheme. [@journal-environment pp.1427-1428]
 - The struct reads `SHOLD_CREATE_DEMO_DATA`, with a missing U, while the next property reads `SHOULD_CREATE_DEMO_TEAM`. The name in code must match the scheme exactly. [@journal-environment p.1428]
 - Earlier the book shows the Pro toggle as the launch argument `-EnablePro YES`, then says it is better as an environment variable. [@journal-environment p.1424; @journal-environment p.1427]

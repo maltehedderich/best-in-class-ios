@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-convenience pp.292-295, a11y-notifications p.267]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AXMFiHearingDevice
@@ -35,7 +35,7 @@ The app needs the `hearing.aid.app` entitlement, or the paired-device functions 
 | `AXMFiHearingDevice.streamingEarDidChangeNotification` | notification name | Posted when `streamingEar()` changes | [@a11y-convenience p.293] |
 | `AXMFiHearingDevice.pairedDeviceIdentifiers()` | static function | Unique identifiers of devices that match the app's entitlements | [@a11y-convenience p.294] |
 | `AXMFiHearingDevice.pairedUUIDsDidChangeNotification` | notification name | Posted when device identifiers change, such as a new device connecting | [@a11y-convenience p.294] |
-| `AXMFiHearingDevice.supportsBidirectionalStreaming()` | static function | Whether the device supports two-way streaming | [@a11y-convenience pp.294-295] |
+| `AXMFiHearingDevice.supportsBidirectionalStreaming()` | static function | Whether the iOS device supports bidirectional streaming | [@a11y-convenience pp.294-295] |
 | `UIAccessibility.hearingDevicePairedEarDidChangeNotification` | notification name, consumed | A hearing device connected or disconnected | [@a11y-notifications p.267] |
 | `UIAccessibility.hearingDevicePairedEar` | property | Which ear a device is in, or whether one is connected | [@a11y-notifications p.267] |
 
@@ -82,7 +82,7 @@ let hasBidirectionalStreaming = AXMFiHearingDevice.supportsBidirectionalStreamin
 
 ## Gotchas
 
-- Both change notifications are posted by the accessibility engine; react by updating the UI or by calling the function again. [@a11y-convenience p.293]
+- The accessibility engine posts `streamingEarDidChangeNotification` when `streamingEar()` changes; the sample's comment says to update the UI or call the function again [@a11y-convenience p.293]. For `pairedUUIDsDidChangeNotification`, the book only says it exists to tell you that device identifiers changed [@a11y-convenience p.294].
 - The identifiers only cover devices that match your app's entitlements. [@a11y-convenience p.294]
 - The `UIAccessibility` sample on p.267 compares `hearingDevicePairedEar` with `.both` and reads its publisher from `axPublisher.hearingDeviceConnectionStatusChanged`, a name the book does not declare there. [@a11y-notifications p.267]
 - **Not in the book:** the values `streamingEar()` returns besides `.both`, `.left` and `.right`, the return type of `pairedDeviceIdentifiers()`, and the frameworks to import (the sample uses `CBCentralManager`). [@a11y-convenience pp.293-294]

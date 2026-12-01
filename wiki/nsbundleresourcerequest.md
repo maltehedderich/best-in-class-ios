@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-on-demand-resources pp.646-652]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # NSBundleResourceRequest
@@ -20,7 +20,7 @@ The class that does all the work for on-demand resources: you create it with a s
 
 - If code needs assets that carry an ODR tag → create a request with their tags before you load them. [@ux-on-demand-resources pp.647-648]
 - If the assets may already be on the device → check with `conditionallyBeginAccessingResources()` first, and request only when that returns `false`. [@ux-on-demand-resources p.648]
-- If someone is waiting for the asset → raise `loadingPriority` so the system gives it precedence. [@ux-on-demand-resources p.650]
+- If an asset should take precedence over others → raise `loadingPriority`; the book's sample does. [@ux-on-demand-resources p.650]
 - If you show a download indicator or progress bar → observe the request's `progress`. [@ux-on-demand-resources p.651]
 - If one tag should outlive the others when space runs low → set its preservation priority on `Bundle.main`. [@ux-on-demand-resources p.651]
 

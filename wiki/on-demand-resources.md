@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-on-demand-resources pp.641-646, ux-on-demand-resources pp.649-653]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # On-demand resources
@@ -25,7 +25,7 @@ On-demand resources (ODR) let you tag assets that the app fetches later, from Ap
 - Never write code that relies on an ODR asset still being there. [@ux-on-demand-resources p.653]
 - Choose the tag type by when the asset is needed (table below). [@ux-on-demand-resources pp.643-644]
 - Put a set of images or media into one asset catalog, tag the catalog, and request it all at once, instead of setting up one tag per file. [@ux-on-demand-resources p.649]
-- If assets serve something used once, such as onboarding → tag them Initial Install. They arrive with the app, and once onboarding is done the system can purge them, so they no longer count against the app's space. [@ux-on-demand-resources pp.649-650]
+- If assets serve something used once, such as onboarding → consider tagging them Initial Install; the book thinks this tag type may be great for it. They arrive with the app, and once onboarding is done they could be purged, so they no longer count against the app's space. [@ux-on-demand-resources pp.649-650]
 - Stay under the limits: 512 MB per tag after app slicing, and 20 GB for all stored ODR assets. [@ux-on-demand-resources p.650]
 - If some assets must stay around longer than others → give their tag a higher preservation priority. With one tag for everything it does nothing. The call is on [NSBundleResourceRequest](nsbundleresourcerequest.md). [@ux-on-demand-resources p.651]
 - Expect a request to fail without a network connection, and handle the size, tag and space errors as well. [@ux-on-demand-resources pp.651-652]
@@ -42,7 +42,7 @@ The tag types [@ux-on-demand-resources pp.643-644; @ux-on-demand-resources pp.64
 
 The flow runs end to end in three steps [@ux-on-demand-resources p.643]:
 
-1. Create tags in Xcode. A tag is a plain string. Open the project settings, choose the Resource Tags tab and click "+". [@ux-on-demand-resources pp.643-644]
+1. Create tags in Xcode. A tag is a plain string. Open the project settings, choose the Resource Tags tab and click "+"; the overview on p.643 places this Resource Tags section "within the project navigator". [@ux-on-demand-resources pp.643-644]
 2. Assign assets to a tag, either from the Resource Tags tab or in the asset's inspector under "On Demand Resource Tags". [@ux-on-demand-resources pp.644-646]
 3. In code, fetch the assets by tag with `NSBundleResourceRequest`; the steps are on [NSBundleResourceRequest](nsbundleresourcerequest.md). [@ux-on-demand-resources p.643]
 

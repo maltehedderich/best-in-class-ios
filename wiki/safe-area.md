@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-devices pp.572-575, ux-text pp.942-943]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Safe areas
@@ -59,9 +59,9 @@ NSLayoutConstraint.activate([
 
 ## Pitfalls
 
-- **Not in the book:** the SwiftUI opt-out is mentioned, but the page does not name the API for it or say when to use it. [@ux-text p.943]
+- **Not in the book:** p.943 mentions the SwiftUI opt-out but neither names its API nor says when to use it. Samples in other chapters call `.ignoresSafeArea()` without explaining it (one is on [Safari view controller](safari-view-controller.md)). [@ux-text p.943]
 - **Not in the book:** the margin values of each device; the figures show the safe area only as a colored fill. [@design-devices pp.573-575]
-- **Not in the book:** the pages name "safe area margins" next to the layout guide, but print no API for the margins. [@design-devices p.573; @ux-text p.942]
+- **Not in the book:** the cited pages name "safe area margins" next to the layout guide, but print no API for the margins. Elsewhere the book reads `view.safeAreaInsets.left` once, unexplained, in a label sample ([a11y-basics p.22](../raw/chapters/a11y-basics.md#p22)). [@design-devices p.573; @ux-text p.942]
 
 ## Related
 

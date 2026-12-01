@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1291-1293, tech-siri-shortcuts pp.1303-1308]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App Shortcuts
@@ -21,12 +21,12 @@ App Shortcuts are small, contained tasks that your app offers to the system. The
 - Build your own shortcuts with the App Intents framework. [@tech-siri-shortcuts p.1292; @tech-siri-shortcuts p.1308]
 - If the action belongs to a SiriKit domain (media, messaging, payments, car commands, lists and notes, workouts, VoIP calls) → use SiriKit's predefined intents; for some of them that is the only way. [@tech-siri-shortcuts p.1293]
 - Offer at most 10 App Shortcuts. [@tech-siri-shortcuts p.1305]
-- Make an action a shortcut only if it passes Apple's three tests: it stands on its own, it works without opening the app, and it is quick and uncomplicated. [@tech-siri-shortcuts p.1305]
+- Not everything should be a shortcut. Apple recommends benchmarking each candidate by three criteria: it stands on its own, it works without opening the app, and it is quick and uncomplicated. [@tech-siri-shortcuts p.1305]
 - Give each intent a single responsibility, so the same intent can serve other places too, such as Live Activity code. [@tech-siri-shortcuts p.1305]
-- Order the shortcuts on purpose: the order the provider returns them in is the order Spotlight and the Shortcuts app show. Put a new shortcut first, unless the existing ones stay more relevant. [@tech-siri-shortcuts p.1305]
-- Move the model layer, API utilities and data fetching into a framework that the app, widget and intent targets share, so no target needs shims or copied models. [@tech-siri-shortcuts p.1303]
-- Make the intent the single code path for a common action: the app's button, the widget's button and Siri all run the same intent. [@tech-siri-shortcuts pp.1303-1304]
-- If an intent needs an object from the app, such as a data access layer → register it when the app initializes and inject it into the intent; if the intents also run in a widget, register it in the `WidgetBundle` too. The API is on [AppIntent](appintent.md). [@tech-siri-shortcuts p.1306]
+- Order the shortcuts on purpose: the order the provider returns them in is the order Spotlight and the Shortcuts app show. A new shortcut probably belongs first, unless the existing ones stay more relevant. [@tech-siri-shortcuts p.1305]
+- Consider moving the model layer, API utilities and data fetching into their own framework that the app, widget and intent targets share; then no target needs shims or copied models. [@tech-siri-shortcuts p.1303]
+- The author thinks it wise, without being dogmatic about architecture, to make the intent the single entry point for a common action: the app's button, the widget's button and Siri all run the same intent. [@tech-siri-shortcuts pp.1303-1304]
+- If an intent needs an object from the app, such as a data access layer → register it when the app initializes and inject it into the intent; if the intents also run in a widget, you'll likely need to register it in the `WidgetBundle` too. The API is on [AppIntent](appintent.md). [@tech-siri-shortcuts p.1306]
 - Tell users the shortcuts exist: show a `SiriTipView`, and link to the app's actions in the Shortcuts app with `ShortcutsLink()`. Both are on [AppShortcutsProvider](appshortcutsprovider.md). [@tech-siri-shortcuts pp.1306-1307]
 - If an intent only makes sense inside one widget (a quote toggle) → set `isDiscoverable` to false, so the system stops surfacing it in Core Spotlight, suggestions and elsewhere. [@tech-siri-shortcuts p.1307]
 
@@ -63,7 +63,7 @@ The cited pages show no UIKit code; p.1307 only names `SiriTipUIView` and `Short
 
 ### SwiftUI
 
-With App Intents imported, `Button` takes an intent in its initializer, so the app runs the same intent that the widget and Siri run [@tech-siri-shortcuts p.1304]. The whole view, and the same button in a widget, are on [Interactive widgets](interactive-widgets.md).
+With App Intents imported, `Button` takes an intent in its initializer, so the app runs the same intent that the widget and Siri run [@tech-siri-shortcuts p.1304]. The whole view is on [AppIntent](appintent.md); a widget's `Button(intent:)` is on [Interactive widgets](interactive-widgets.md).
 
 ```swift
 // Adapted from [@tech-siri-shortcuts p.1304]
@@ -84,7 +84,8 @@ struct ToggleQuoteIntent: AppIntent {
 ## Pitfalls
 
 - **Not in the book:** p.1293 names the SiriKit domains, but the chapter shows no SiriKit code and does not say how to adopt a predefined intent. [@tech-siri-shortcuts p.1293]
-- **Not in the book:** p.1306 says to register dependencies in the `WidgetBundle` as well, but prints no widget-side registration. [@tech-siri-shortcuts p.1306]
+- **Not in the book:** p.1306 says you'll likely need to register dependencies in the `WidgetBundle` as well, but prints no widget-side registration. [@tech-siri-shortcuts p.1306]
+- **Not in the book:** p.1304 says this button is copied into a widget later, but prints no widget version of it. [@tech-siri-shortcuts p.1304]
 
 ## How to test
 

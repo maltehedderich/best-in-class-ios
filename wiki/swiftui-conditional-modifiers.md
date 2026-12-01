@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Conditional modifiers and view identity in SwiftUI
-summary: "Do not branch with if to apply a modifier: it changes the view's identity and breaks animations. Keep one modifier chain and feed it an inert value."
+summary: "In most cases, don't branch with if to apply a modifier: an .if extension changes the view's identity and breaks animations. Keep one modifier chain and feed it an inert value."
 aliases: [conditional modifier, view identity, if modifier extension, inert modifier value, ternary in modifier]
 domains: [accessibility]
 frameworks: [swiftui]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.238-242]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Conditional modifiers and view identity in SwiftUI
@@ -70,7 +70,7 @@ extension View {
 
 ## Pitfalls
 
-- The p.239 fix closes the `asyncAfter` closure but not `.onAppear`; the snippet keeps the brace count as printed. [@a11y-adaptable p.239]
+- The p.239 fix opens two closures, `.onAppear` and `asyncAfter`, but prints only one closing brace; the snippet keeps the brace count as printed. [@a11y-adaptable p.239]
 - The `.if` extension takes no `else` closure, yet the `showRed` sample passes one, and its `Text("Test)` lacks the closing quote, as do the two good samples on p.241. Read those samples as pseudocode. [@a11y-adaptable pp.239-241]
 - The two-view sample names its state `hidden` (p.238), the fix names it `isHidden` (p.239), and the fix uses `WhatsNewView2()` where the other samples use `WhatsNewView()`. [@a11y-adaptable pp.238-240]
 - These samples call `.animation(_:)` with an animation only, no `value:`. The form with `value:` is on [Reduce Motion](reduce-motion.md#swiftui). [@a11y-adaptable pp.238-240]

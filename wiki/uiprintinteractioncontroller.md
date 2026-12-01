@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-airprint pp.1033-1038, tech-airprint pp.1039-1041]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIPrintInteractionController
@@ -29,8 +29,8 @@ The UIKit view controller that runs a print job from start to finish. You config
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
 | `UIPrintInteractionController.shared` | class property | The controller you configure and present | [@tech-airprint p.1033] |
-| `present(animated:completionHandler:)` | method | Slides the print UI up from the bottom on iPhone; the completion handler gets `controller`, `completed` and `error` | [@tech-airprint p.1033; @tech-airprint pp.1039-1040] |
-| `present(from:in:animated:completionHandler:)` | method | The variant for iPad, which also covers popovers | [@tech-airprint pp.1039-1040] |
+| `present(animated:completionHandler:)` | method | Slides the print UI up from the bottom on iPhone. Most samples pass a trailing closure that gets `controller`, `completed` and `error`; the SwiftUI sample passes `completionHandler: nil` | [@tech-airprint p.1033; @tech-airprint pp.1039-1041] |
+| `present(from:in:animated:)` | method | The variant for iPad, which also covers popovers; printed with a trailing closure only | [@tech-airprint pp.1039-1040] |
 | `printingItem` | property | One "ready-to-print" item: a URL, `Data` or `UIImage` | [@tech-airprint p.1033] |
 | `printingItems` | property | An array of the same kinds of items | [@tech-airprint p.1034] |
 | `printPageRenderer`, `printFormatter` | properties | Set to nil when you assign printing items; use either those or a renderer or formatter, not both | [@tech-airprint p.1034] |

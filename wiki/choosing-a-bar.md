@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-bars pp.469-470, design-bars p.475, design-bars p.477, design-bars pp.480-481, design-bars p.483, design-bars pp.485-486, design-bars p.488]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Choosing the right bar
@@ -28,7 +28,7 @@ Whatever kind of bar a screen needs, iOS probably has one: navigation bars, tab 
 - Keep navigation bars and toolbars uncrowded: with too many items they become unwieldy and distracting. [@design-bars p.485]
 - If a navigation bar shows a back button → add no other leading item. If you need that item, consider a toolbar for it. [@design-bars p.485]
 - Trailing items in a navigation bar: the author stays at three or fewer in a compact horizontal size class, and four in a regular one. [@design-bars p.485]
-- Use glyph items or text items in one bar, not a mix of both. [@design-bars p.485]
+- Strive for glyph items or text items in one bar, not a mix: mixing them typically doesn't work visually. [@design-bars p.485] The toolbar version of this rule is on [Toolbars](toolbars.md).
 - Use glyphs with some caution: they command more attention than text. [@design-bars p.485]
 
 ## How it works

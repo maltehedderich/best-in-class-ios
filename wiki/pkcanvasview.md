@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1243-1249]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # PKCanvasView and PKToolPicker
@@ -18,7 +18,7 @@ last_reviewed: 2026-11-30
 
 ## When to use
 
-- If the app needs a drawing surface → add a `PKCanvasView` and attach a tool picker as its observer. Finger and Apple Pencil both draw. [@tech-pencilkit pp.1243-1244]
+- If the app needs a drawing surface → add a `PKCanvasView` and register it as an observer of a tool picker (`toolPicker.addObserver(canvas)`). Finger and Apple Pencil both draw. [@tech-pencilkit pp.1243-1244]
 - If the screen is SwiftUI → wrap the canvas view controller in a representable. The book's `CanvasView` is a different, Core Graphics-oriented view. [@tech-pencilkit p.1245]
 - If the picker must show or hide → change the canvas's first responder status; the picker is not a view. [@tech-pencilkit p.1246]
 - If the app runs in compact size classes → add your own undo and redo buttons; the compact picker hides them. [@tech-pencilkit p.1247]

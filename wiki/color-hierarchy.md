@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-color pp.520-530]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Color starts with typography
@@ -22,11 +22,11 @@ The book sums up color on iOS in three rules: get the colors of your text right,
 2. Settle four text colors before anything else: headings, subheadings, body text, and description or callout text. [@design-color p.529]
 3. Pick the background color early too, since it shapes how the chunks of content on it should look. [@design-color pp.528-529]
 4. Black works for the boldest, most eye-catching text, the heading. [@design-color p.524]
-5. Make subheadings a few shades lighter than their heading to show that they rank lower. A lighter weight or a smaller size would also work; on a page about color, the book picks color. [@design-color p.524]
-6. If rows lead somewhere (they are actionable, not just information) → give them the app's tint, your brand color, so they read as tappable. [@design-color pp.524-525]
-7. If the screen has a gray background → put the rows on a soft white, which can make the grouping clearer. [@design-color pp.525-526]
-8. If the screen needs a white background → put the rows on a soft gray, less harsh than the default gray. [@design-color pp.526-527]
-9. Expect fewer colors than on the web, and don't bring a web-sized palette to iOS. Managing only a few colors is a sign you are on the right path. [@design-color pp.522-523]
+5. To show that subheadings rank lower, the author likes to make them a few shades lighter than their heading. A smaller weight or size would also work; on a page about color, the book picks color. [@design-color p.524]
+6. If rows lead somewhere (they are actionable, not just information) → you can give them the app's tint, your brand color, so they read better as tappable. [@design-color pp.524-525]
+7. If the screen has a gray background → that opens up a soft white for the rows, which can make the grouping clearer. [@design-color pp.525-526]
+8. If the screen needs a white background → the author still typically leans toward rows on a soft gray, less harsh than the default gray. [@design-color pp.526-527]
+9. Expect fewer colors than on the web: rules learned on other platforms may not apply as much. Managing fewer colors is a sign you are probably on the right path. [@design-color pp.522-523]
 10. Keep applying color theory and balance from other platforms; what changes is the amount of color. [@design-color p.523]
 
 ## How it works
@@ -52,12 +52,12 @@ The book walks one screen ("Chapter Two", "All About Color", three "Code Sample"
 
 - **Spend Stack, before and after:** the author's first app had clashing colors and contrasts (white text on a saturated magenta-to-pink background); years later, mostly white screens with dark text and blue accents. [@design-color pp.520-522]
 - **GitHub and Flighty:** GitHub uses a grouped gray background with white rows, Flighty a white background with soft gray rows. [@design-color pp.528-529]
-- **A web palette generator:** the large palettes common on the web, which iOS does not need. [@design-color p.522]
+- **A web palette generator:** the large palettes common on the web; designing for iOS typically means fewer colors. [@design-color p.522]
 
 ## Pitfalls
 
-- A web habit of large palettes carries over badly; on iOS you will usually have fewer colors to manage. [@design-color pp.522-523]
-- The default gray behind rows on a white screen looks harsh; soften it. [@design-color pp.526-527]
+- The author thinks the web's large palettes can make sense there, but iOS is different: you will typically have fewer colors to manage. [@design-color pp.522-523]
+- The default gray behind rows on a white screen is harsher than the soft gray the author leans toward. [@design-color pp.526-527]
 - **Not in the book:** how many colors is too few or too many. The book mentions upper and lower bounds to "less" but gives no numbers. [@design-color p.523]
 - **Not in the book:** values for "a few shades lighter", "soft white" and "soft gray"; the steps exist only as screenshots. [@design-color pp.524-527]
 

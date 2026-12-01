@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Bold Text and Button Shapes
-summary: "Text styles get bolder on their own, so thicken your custom borders too. Give custom text buttons an outline when Button Shapes is on."
+summary: "With Bold Text on, SwiftUI text styles likely get bolder on their own, so thicken your custom borders too. Give custom text buttons an outline when Button Shapes is on."
 aliases: [legibilityWeight, accessibilityShowButtonShapes, Bold Text, Button Shapes, Bolder Text, button borders]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-preferences pp.282-285, a11y-notifications pp.257-258]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Bold Text and Button Shapes

@@ -53,5 +53,5 @@ Dynamic Type lets users choose their text size, and the chapter shows how to mak
 - [Support Dynamic Type on a screen](../wiki/support-dynamic-type.md) · playbook · pp.191-227
 - [Dynamic Type and text checklist](../wiki/dynamic-type-checklist.md) · checklist · pp.191-227
 - [Stress-test a design against real data](../wiki/design-robustness-checklist.md) · checklist · pp.192-194
-- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) · tool · pp.222-227
+- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) · tool · p.197, p.207, pp.222-227
 <!-- /generated:derived -->

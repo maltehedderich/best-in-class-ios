@@ -6,10 +6,10 @@ aliases: [EnvironmentValues, "@Environment", accessibilityEnabled, accessibility
 domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
-sources: [a11y-preferences pp.270-285]
+sources: [a11y-preferences pp.270-286]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility environment values in SwiftUI
@@ -20,7 +20,7 @@ SwiftUI hands the user's accessibility settings to your views as values of the `
 
 - If a SwiftUI view must adapt to an accessibility setting → read its value here and express both states in the modifiers. How to respond to each setting is on the page in the table. [@a11y-preferences pp.270-271]
 - If you need to know which assistive technology is on → see [Detecting assistive technologies](assistive-technology-status.md); `accessibilityEnabled` only says that one is. [@a11y-preferences pp.272-273]
-- If the same combination of values keeps coming back → wrap it in a [custom environment key](environmentkey.md). [@a11y-preferences p.285]
+- If the same combination of values keeps coming back → consider wrapping it in a [custom environment key](environmentkey.md). [@a11y-preferences pp.285-286]
 - If the code is UIKit → respond to notifications instead; see [UIAccessibility notifications](uiaccessibility-notifications.md). [@a11y-preferences p.270]
 
 ## Symbols

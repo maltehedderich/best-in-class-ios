@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-textual-context pp.162-172]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Textual context
@@ -21,7 +21,7 @@ People read a line of Swift differently from a line of a novel, and VoiceOver ca
 - If an element shows text that a person would not read aloud as plain prose (source code, a file path, a console command, a chat message) → give it the matching textual context. [@a11y-textual-context pp.162-164]
 - In UIKit, assign `accessibilityTextualContext`. It is an extension on `NSObject`, so it works on any control or custom view, not only on text controls. [@a11y-textual-context p.163; @a11y-textual-context pp.166-167]
 - In SwiftUI, apply the `.accessibilityTextContentType(_:)` modifier; it works on any view. [@a11y-textual-context p.163; @a11y-textual-context pp.166-167]
-- If only part of a string has a context (a code sample inside prose, in a `UITextView` or a TextKit view) → mark that range through an attributed string. Don't split the text across several controls to get two contexts. [@a11y-textual-context pp.168-170]
+- If only part of a string has a context (a code sample inside prose, in a `UITextView` or a TextKit view) → mark that range through an attributed string. You don't need to split the text across several controls to get two contexts. [@a11y-textual-context pp.168-170]
 - Use the attributed-string route only with controls that take attributed text: `UILabel`, `UITextView`, `UITextField`, or an `AttributedString` shown in a SwiftUI text view. [@a11y-textual-context p.168]
 - If a control's text can change (paging, an update from a server) → set a context that fits the new text. If it fits none of the seven contexts, set `nil` in UIKit or `.plain` in SwiftUI. [@a11y-textual-context p.170]
 - If a container or custom control houses text of one context → set the context on the container as well. [@a11y-textual-context pp.170-171]
@@ -94,6 +94,9 @@ The property goes on a label, a text view or a custom view alike [@a11y-textual-
 // Adapted from [@a11y-textual-context pp.166-167]
 let messagingLabel = UILabel(frame: .zero)
 messagingLabel.accessibilityTextualContext = .messaging
+
+let pathsTextView = UITextView()
+pathsTextView.accessibilityTextualContext = .fileSystem
 
 let terminalOutput = CustomTerminalView()
 terminalOutput.accessibilityTextualContext = .console

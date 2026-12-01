@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, design-bars p.475]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # SF Symbols
@@ -19,8 +19,7 @@ SF Symbols is Apple's set of over 4,000 vector icons. It ships with iOS, so usin
 ## Rules
 
 - Size a symbol with a font (a text style such as `.headline`, or a point size), not with a frame, so it matches the text beside it and follows Dynamic Type. [@ux-sf-symbols p.945; @ux-sf-symbols pp.960-961]
-- Set a symbol's stroke weight with a font weight, from ultralight to heavy. [@ux-sf-symbols pp.947-948]
-- If a symbol points somewhere → use a direction-aware name such as `chevron.backward`, so it flips for right-to-left languages. [@ux-sf-symbols p.947]
+- Set a symbol's stroke weight with a font weight, from a thin one such as ultralight to a thick one such as bold or semibold; the book's figure shows the full range (table below). [@ux-sf-symbols pp.947-948]
 - Ask for a variant (circle, fill, slash and so on) by its name in UIKit, such as `"heart.circle"`; in SwiftUI, by name or with `.symbolVariant(_:)`. [@ux-sf-symbols p.959]
 - In SwiftUI, put `.symbolVariant(_:)` on a container to give every symbol inside it the same variant; it is an environment value. UIKit needs each variant spelled out in the name. [@ux-sf-symbols p.964]
 - Give each tab bar item an image as well as a title; SF Symbols suit tab titles well. [@design-bars p.475]
@@ -32,8 +31,8 @@ SF Symbols is Apple's set of over 4,000 vector icons. It ships with iOS, so usin
 
 - Next to San Francisco text, a symbol centers itself optically, so it can sit a little above or below the baseline, and adjusts its stroke thickness to match the text. [@ux-sf-symbols p.946]
 - A symbol has up to three layers, primary, secondary and tertiary, and the rendering mode decides how they are colored: [SF Symbols rendering modes](sf-symbols-rendering-modes.md). [@ux-sf-symbols p.946]
-- The system prefers a variant by context: filled in tab bars and swipe actions, outlined in navigation bars. [@ux-sf-symbols p.948]
-- Many symbols cover localization: direction-aware symbols, symbols for Devanagari, Hebrew and Arabic, and variants for Thai, Chinese, Korean and other locales. [@ux-sf-symbols p.947]
+- The system sometimes prefers one variant: tab bars and swipe actions use a filled one. In other places, such as navigation bars, the book calls an outlined variant the better option. [@ux-sf-symbols p.948]
+- Many symbols support localization out of the box: `chevron.backward` adapts its direction for right-to-left languages, and there are symbols for Devanagari, Hebrew and Arabic and variants for Thai, Chinese, Korean and other locales. [@ux-sf-symbols p.947]
 - Names come from Xcode's symbol browser (⌘⇧L), which shows tags and OS availability, or from the SF Symbols app. The app is downloaded from Apple's design website, not the App Store. [@ux-sf-symbols pp.953-954]
 - SwiftUI can also give a symbol a material as its style, `.foregroundStyle(.thickMaterial)`. [@ux-sf-symbols p.963]
 
@@ -101,7 +100,7 @@ UIImage(systemName: "heart.circle")
 - A name that doesn't exist gives a nil image, with no crash or exception; most Xcode versions log a message to the console. [@ux-sf-symbols p.953]
 - The SwiftUI modifier sample on p.959 applies `.symbolVariant(.circle)` to `"heart.circle"`, a name that already has the circle, although the prose offers the name and the modifier as alternatives. The book doesn't say what the doubled variant renders. Not run here. [@ux-sf-symbols p.959]
 - The book prints the symbol browser shortcut as `⌘ + ⇧ +. L`; the keys are ⌘⇧L. [@ux-sf-symbols p.953]
-- **Not in the book:** code for weights and variants. The figures come from `SFSymbolsFig3View.swift` and `SFSymbolsFig2View.swift`, which are named but not printed. A font weight in code appears in the combined-configuration recipe on [SF Symbols rendering modes](sf-symbols-rendering-modes.md). [@ux-sf-symbols pp.947-949]
+- **Not in the book:** the listings behind the weight and variant figures, `SFSymbolsFig3View.swift` and `SFSymbolsFig2View.swift`, which are named but not printed. [@ux-sf-symbols pp.947-949] The variant recipe is printed (Implementation, p.959), and a font weight in code appears in the combined-configuration recipe on [SF Symbols rendering modes](sf-symbols-rendering-modes.md).
 
 ## How to test
 

@@ -1,0 +1,63 @@
+cluster: tech-ml
+decisions:
+  - id: machine-learning-frameworks-1
+    decision: fixed
+    note: "Dropped the Rules bullet 'Start with the task framework … rarely deal with Core ML directly'; the ready-made-models bullet under How it works now adds p.1167's claim: usually you don't have to worry about the model, since the API often abstracts it away."
+  - id: vnimagerequesthandler-1
+    decision: fixed
+    note: "Restored the printed guard that unwraps `imageView.image` to `liftAssetCGImage`; folded the `catch` onto one line (layout) to keep the block at 20 lines. [@tech-machine-learning p.1173]"
+  - id: vnimagerequesthandler-2
+    decision: fixed
+    note: "Widened sources by tech-visionkit pp.1357-1358 (manifest first). The bullet now says VisionKit's ready-made interfaces do these common tasks faster, citing pp.1357-1358, where p.1358 names the three controls."
+  - id: vnimagerequesthandler-3
+    decision: fixed
+    note: "Confirmed with rg that only tech-visionkit prints `VNRecognizeTextRequest` (p.1372). The gap now covers the other requests of pp.1169-1171 and names the exception in one line, linking vndocumentcameraviewcontroller."
+  - id: nllanguagerecognizer-1
+    decision: fixed
+    note: "Widened sources by tech-machine-learning pp.1171-1172 (manifest first), as the contradiction concerns the page's own framework; the bullet cites pp.1171-1172 for the seven capabilities and p.1176 for 'small'."
+  - id: sfspeechrecognizer-1
+    decision: fixed
+    note: "Restored `private var task: SFSpeechRecognitionTask! = nil` between the recognizer and the request, as p.1180 prints. Also added the missing comma in the cut marker's wording."
+  - id: sfspeechrecognizer-2
+    decision: fixed
+    note: "Citation now pp.1179-1180: p.1180 names `SFSpeechAudioBufferRecognitionRequest` as suited to live feeds, p.1179 says to run it on a device."
+  - id: visionkit-1
+    decision: fixed
+    note: "Rule keeps 'use VisionKit, which does these common tasks faster' (p.1357) and now says 'For advanced use cases → consider looking into Vision', the hedge of the third takeaway (p.1378)."
+  - id: datascannerviewcontroller-1
+    decision: fixed
+    note: "Gotcha now says the else branch holds only the comment 'Delegate callback will fire' and names no callback; `becameUnavailableWithError` on p.1366 is given as probably the one meant."
+  - id: datascannerviewcontroller-2
+    decision: fixed
+    note: "Added the printed `dataScanner(_:didAdd:allItems:)` method with its 'Items discovered' comment at the top of the delegate snippet (now 19 lines). [@tech-visionkit pp.1365-1366]"
+  - id: datascannerviewcontroller-3
+    decision: fixed
+    note: "Dropped 'Treat the tip as data scanner advice'. The bullet gives both versions (the tip's 'document scanner' on p.1376, `qualityLevel` on the data scanner initializer on p.1363), says the book does not settle which scanner it means, and keeps the test-on-device advice. visionkit already gives both versions; the contradiction is in backlog.md."
+  - id: datascannerviewcontroller-4
+    decision: fixed
+    note: "The isHighlightingEnabled row now adds the author's opinion: unless you give your own feedback for matches, he thinks it a good call to leave it on. [@tech-visionkit p.1364]"
+  - id: imageanalysisinteraction-1
+    decision: fixed
+    note: "Restored both printed lines (the guard's 'Image isn't present within image view.' and 'Text detected.'); dropped the three book comments to stay at 20 lines, which needs no marker."
+  - id: imageanalysisinteraction-2
+    decision: fixed
+    note: "Gotcha now states what the sample does: `analyze(_:configuration:)` is async, and the sample calls `scanImage()` in a `Task` from `viewDidAppear` while the image displays (pp.1368-1369). No rule about a Task."
+  - id: imageanalysisinteraction-3
+    decision: fixed
+    note: "Intro reworded to p.1367 (step 2: add the interaction to an existing image view; step 5: VisionKit presents the visual chrome). The p.1358 sentence is gone; no source change."
+  - id: vndocumentcameraviewcontroller-1
+    decision: fixed
+    note: "Restored both guards with their printed messages; folded the `catch` onto one line (layout) to keep the block at 20 lines. [@tech-visionkit pp.1373-1374]"
+  - id: vndocumentcameraviewcontroller-2
+    decision: fixed
+    note: "Added the `private var textRequest = VNRecognizeTextRequest()` declaration and restored the guard that casts `request.results` to `[VNRecognizedTextObservation]` and checks it is not empty (its two conditions joined on one line, layout). The marker now covers only the error check. The intro names `setupTextDectionRequest()` as printed and cites pp.1371-1373."
+  - id: vndocumentcameraviewcontroller-3
+    decision: fixed
+    note: "Confirmed with rg: the chapter's only deferral is 'See full code sample for error callbacks...' (p.1374). Cut the sentence about the sample project; kept 'probably does not type-check … not compiled'. The source card's Notes make the same wrong claim; backlog item."
+  - id: vndocumentcameraviewcontroller-4
+    decision: fixed
+    note: "Bullet now says that on the author's pamphlet, with no natural reading order, Vision returned the text top to bottom and left to right, and his first scan had only a few misreads (pp.1375-1376)."
+backlog:
+  - section: Faithfulness findings (6.2)
+    text: "sources/tech-visionkit.md Notes (the topCandidates bullet) say the book defers to its sample project for the full text-recognition code. It does not: the only deferral is the comment about error callbacks at the end of the delegate (p.1374); p.1372 has no pointer. Fix the card's note. [@tech-visionkit pp.1372-1374]"
+notes: "All 19 findings held; the checkers' book_says matched the raw pages. Manifest: sources widened for vnimagerequesthandler (tech-visionkit pp.1357-1358) and nllanguagerecognizer (tech-machine-learning pp.1171-1172). Three snippets now sit at exactly 20 lines after restoring printed lines (vnimagerequesthandler, imageanalysisinteraction, vndocumentcameraviewcontroller delegate)."

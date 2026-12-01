@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Dates, numbers and plurals in copy
-summary: "Choose relative or full dates by context, use the system's number and currency styles, and make the wording agree with the count."
+summary: "Choose relative or full dates by context, start from the system's number and currency styles, and make the wording agree with the count."
 aliases: [date formatting, currency formatting, pluralization, plural forms, relative dates, human-readable counts]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-copy pp.547-551, ux-loading-states pp.732-733]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Dates, numbers and plurals in copy
@@ -21,14 +21,14 @@ Apps are full of data, and the book calls formatting it correctly paramount [@de
 - Format a date for the context it appears in. [@design-copy p.547]
 - Where people select a date → consider words such as "Today", "Tomorrow" or "Yesterday" instead of the date itself. [@design-copy p.547]
 - If the date belongs to creating an event → show the time as well, as Calendar's New Event sheet does. [@design-copy pp.547-548]
-- If the view spans a long stretch of time → leave the time out; the weekday and the day of the month matter more. [@design-copy p.548]
+- If the view spans a long stretch of time → the time itself is not the issue; the weekday and the day of the month are probably more important. [@design-copy p.548]
 - Watch time zones: the book says they make dates especially tricky to get right. [@design-copy p.548]
 - For numbers and currency, start from the styles iOS has built in; designers can rely on them. [@design-copy p.548]
 - Decide per context whether to round up or down, whether to show the currency symbol, and how much granularity the amount needs. [@design-copy p.549]
 - Stop and think before you display money. A wrong format can hurt users badly: $1.2 and $1.2k are very different amounts. [@design-copy p.549]
 - Use units and words people understand: "860 kilobytes fetched of 23,434 kilobytes" is lingo to many people. [@ux-loading-states pp.732-733]
 - If a long load cannot show determinate progress → a count in the user's terms, such as "2 of 6 Workouts", still helps ([Loading states](loading-states.md)). [@ux-loading-states p.732]
-- Adapt the copy to the count. A browser's tab menu reads "Close This Tab" with one tab open, "Close Both Tabs" with two and "Close All 3 Tabs" with three. [@design-copy pp.549-550]
+- Adapt the copy to the count: when you show a plural set of items, include a pluralized version of the copy, as the browser's tab menu under Examples does. [@design-copy pp.549-550]
 - Make singular items singular and plural items plural: never "One Minutes Remaining" or "1 items left". [@design-copy p.550; @ux-loading-states p.733]
 - Let iOS APIs and Foundation's formatters produce the wording, so that labels read "1 item left" or "3 mb". [@ux-loading-states p.733]
 

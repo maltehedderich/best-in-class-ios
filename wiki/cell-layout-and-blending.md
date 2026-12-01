@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-scrolling pp.666-670]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Cell layout cost and blended layers
@@ -22,7 +22,7 @@ In UIKit lists where performance becomes an issue, two choices weigh on scrollin
 - Don't *start* with manual frames and cached heights, but don't shy away from them when Auto Layout does not give you the performance you need. [@ux-scrolling p.668]
 - With manual layout, override `viewWillLayoutSubviews` or a similar method to calculate positions and sizes when the available size changes. [@ux-scrolling p.666]
 - If a view only has to fill its container → set its frame to the container's bounds and let `autoresizingMask` (`.flexibleWidth`, `.flexibleHeight`) handle resizing. [@ux-scrolling pp.666-667]
-- If the available width is known (any table view, some collection view layouts) → calculate each cell's height yourself and cache it. For text, `boundingRect(with:options:attributes:context:)` gives the height from the string, its font and the width. [@ux-scrolling p.667]
+- If Auto Layout falls short and the available width is known (any table view, some collection view layouts) → you can calculate each cell's height yourself and cache it. For text, `boundingRect(with:options:attributes:context:)` gives the height from the string, its font and the width. [@ux-scrolling p.667]
 - Return the cached heights from the table view delegate's `heightForRowAt`, or from a collection view layout (a flow layout or `UICollectionViewCompositionalLayout`). [@ux-scrolling p.668]
 - Make views opaque whenever you can. [@ux-scrolling p.668]
 - Don't give cells a `.clear` background to match the list. Set the background color the containing control actually has. [@ux-scrolling pp.668-669]

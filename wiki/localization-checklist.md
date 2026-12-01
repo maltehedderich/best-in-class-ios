@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-localization pp.774-791]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Localization checklist
@@ -18,7 +18,7 @@ Run this against the app, or the one area you localized first, before you ship i
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app with a launch argument, a scheme or a preview; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app with a launch argument, a scheme or a preview; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -32,12 +32,11 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 ### Text direction and length
 
-- [ ] No UIKit label sets `textAlignment = .left`; text that should follow the language uses `.natural`. [@ux-localization p.777; @ux-localization pp.787-788] → [Text direction and length across languages](text-direction-and-length.md)
-- [ ] A view that picks a directional glyph itself (a back arrow) chooses it from the layout direction; in SwiftUI it reads `layoutDirection` from the environment. **Not in the book:** a UIKit way to read the direction. [@ux-localization pp.779-780] → [Text direction and length across languages](text-direction-and-length.md)
+- [ ] No UIKit label sets `textAlignment = .left` without a reason (the book sees almost never one); text that should follow the language uses `.natural`. [@ux-localization p.777; @ux-localization pp.787-788] → [Text direction and length across languages](text-direction-and-length.md)
 - [ ] Icons next to text use the system's alignment APIs and SF Symbols wherever possible. [@ux-localization pp.778-779] → [Text direction and length across languages](text-direction-and-length.md)
 - [ ] What each icon means was checked for the territories you ship to; alignment APIs and SF Symbols do not settle that. **Not in the book:** which icons need another version. [@ux-localization pp.778-779] → [Internationalization](internationalization.md)
 - [ ] Text can grow instead of truncating: scroll views, Auto Layout and the trait collection in UIKit; `ViewThatFits` or an `HStack` that becomes a `VStack` in SwiftUI. [@ux-localization p.788] → [Text direction and length across languages](text-direction-and-length.md)
-- [ ] Long text is held to a readable width: `readableContentGuide` in UIKit, about 70% of the container's width in SwiftUI. **Not in the book:** SwiftUI code for the 70%. [@ux-localization pp.788-789] → [Text direction and length across languages](text-direction-and-length.md)
+- [ ] Long text is held to a readable width: `readableContentGuide` in UIKit; in SwiftUI, which has no such API, about 70% of the container's width gets close. **Not in the book:** SwiftUI code for the 70%. [@ux-localization pp.788-789] → [Text direction and length across languages](text-direction-and-length.md)
 - [ ] **Run:** With `-NSDoubleLocalizedString`, no title, label or button is cut off. [@ux-localization p.782] → [Launch arguments](launch-arguments.md), [Text direction and length across languages](text-direction-and-length.md)
 - [ ] **Run:** With `-NSForceRightToLeftWritingDirection`, text reads right to left and lines up on the right. [@ux-localization p.782; @ux-localization p.788] → [Launch arguments](launch-arguments.md), [Text direction and length across languages](text-direction-and-length.md)
 - [ ] **Run:** SwiftUI previews show each view in both layout directions, and directional glyphs flip. **Not in the book:** a UIKit preview for both directions. [@ux-localization pp.779-780] → [Testing other languages and regions](testing-localization.md)
@@ -45,7 +44,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 ### Units
 
-- [ ] Distances and other measured values are kept as `Measurement` and formatted with `MeasurementFormatter`, never as a number in front of a fixed unit name ("miles remain."). **Not in the book:** units other than length. [@ux-localization p.775; @ux-localization pp.784-785] → [Measurement and MeasurementFormatter](measurement.md)
+- [ ] Distances and other measured values are kept as `Measurement` and formatted with `MeasurementFormatter`, not as a number in front of a fixed unit name ("miles remain."), which the book marks wrong except in the United States. **Not in the book:** units other than length. [@ux-localization p.775; @ux-localization pp.784-785] → [Measurement and MeasurementFormatter](measurement.md)
 - [ ] The formatter's `locale` stays at its default, the device's locale, unless a screen must show one locale on purpose. [@ux-localization p.785] → [Measurement and MeasurementFormatter](measurement.md)
 - [ ] Where only the number in another unit is needed, the code calls `converted(to:)`. [@ux-localization p.786] → [Measurement and MeasurementFormatter](measurement.md)
 - [ ] **Run:** With a metric region (`-AppleLocale` or a scheme's Application Region), distances show in kilometers. [@ux-localization pp.781-785] → [Measurement and MeasurementFormatter](measurement.md), [Testing other languages and regions](testing-localization.md)
@@ -53,7 +52,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Color
 
 - [ ] Every color that stands for a result (green for success, red for deletion) was checked for what it means in each territory you ship to. **Not in the book:** a list of color meanings by territory. [@ux-localization p.778] → [Color meaning across cultures](cultural-color-meaning.md)
-- [ ] A color whose meaning changes by territory is named for that meaning in code and chosen by locale in one place, as the book's `success` color is. [@ux-localization pp.789-790] → [Color meaning across cultures](cultural-color-meaning.md)
+- [ ] **Consider:** A color whose meaning changes by territory is named for that meaning in code and chosen by locale in one place, as the book's `success` color is. [@ux-localization pp.789-790] → [Color meaning across cultures](cultural-color-meaning.md)
 
 ### Speech
 

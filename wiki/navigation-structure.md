@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-navigation pp.450-461, design-navigation pp.466-469]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Navigation structure
@@ -65,7 +65,7 @@ Stock controls also bring later system features for free. When iOS added a long 
 - The push direction is stated twice, and the second time unclearly. p.461 says that where people read left to right, navigation bars "push the opposite way, too", without saying opposite to what; read as opposite to p.459, it contradicts it. Only p.459 names the direction: from the right edge in left-to-right locales. [@design-navigation p.459; @design-navigation p.461]
 - The heading on p.467 says right chevrons, but its sentence calls the glyph the "leading arrow chevron icon". [@design-navigation p.467]
 - The toolbar rule walks a thin line, the book admits: a toolbar action can present a modal view, which is a form of navigation. The book accepts it, because the modal comes from an action of the current view. [@design-navigation pp.467-468]
-- **Not in the book:** which SwiftUI views build each structure. The cited pages name navigation controllers, tab bars and a page control, but print no code and name no SwiftUI container. [@design-navigation pp.452-458]
+- **Not in the book:** which SwiftUI views build each structure. The cited pages name navigation controllers, tab bars and a page control, but print no code and name no SwiftUI container. [@design-navigation pp.452-458] The chapter's size-class sample, with `TabView()` for compact width, is on [Adapt with size classes](size-classes.md).
 
 ## How to test
 

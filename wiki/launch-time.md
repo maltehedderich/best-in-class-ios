@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-launch-time pp.627-629, ux-launch-time pp.632-635, ux-launch-time p.637]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Launch time
@@ -21,7 +21,7 @@ The book defines launch as the time from the tap on the app's icon to the first 
 - Aim for Apple's standard of 400 milliseconds, about half a second, from icon tap to the first interactive view. [@ux-launch-time pp.627-628]
 - Optimize the cold launch: that is the launch you improve. [@ux-launch-time p.629]
 - Never time a resume from the app switcher as a launch; the number would not represent one. [@ux-launch-time p.629]
-- In the launch callbacks, do the bare minimum: set up the critical objects and interface, then return as fast as you can. The book names application initialization, where these callbacks run, as the phase where you can gain the most. [@ux-launch-time p.632]
+- In the launch callbacks, do the bare minimum: set up the critical objects and interface, then return as fast as you can. The book names application initialization, where these callbacks run, as the phase where you can most likely gain the most. [@ux-launch-time p.632]
 - Prefer scenes over the app delegate's launch callbacks. In a scene-based app, share resources between scenes, since several windows may be created. [@ux-launch-time pp.632-633]
 - For the first frame, flatten the view hierarchy, avoid complex layout calculations and create as few views as you can. [@ux-launch-time p.633]
 - Between the first frame commit and the moment the app shows, stay responsive: load costly data off the main queue and don't let network loads block the user. [@ux-launch-time p.633]
@@ -30,7 +30,7 @@ The book defines launch as the time from the tap on the app's icon to the first 
 - Get every location from `FileManager` and choose the search path directory on purpose: caches, temporary files and backed-up data each have their own. [@ux-launch-time p.634]
 - If some launches get a little faster with no code change → suspect prewarming before you credit your work. [@ux-launch-time p.634]
 - Preserve the app's state; the book counts it as a help for launch time as well ([State restoration](state-restoration.md)). [@ux-launch-time p.637]
-- Measure on Release builds, on an old, a common and a Pro device, in Airplane Mode; the tools are on [Measuring launch time](measuring-launch-time.md). [@ux-launch-time p.635]
+- Measure on Release builds; if you can, on three devices (the oldest, the most common and a Pro model), and in Airplane Mode if possible. The tools are on [Measuring launch time](measuring-launch-time.md). [@ux-launch-time p.635]
 
 ## How it works
 
@@ -71,7 +71,7 @@ FileManager.default.urls(for:
 ## How to test
 
 - Launch a few apps from your Home Screen and get a feel for which come close to half a second; some will feel snappy and some will not. [@ux-launch-time p.628]
-- Time cold launches only, of a Release build, with the methods on [Measuring launch time](measuring-launch-time.md). [@ux-launch-time p.629; @ux-launch-time p.635]
+- Time cold launches, never resumes, of a Release build, with the methods on [Measuring launch time](measuring-launch-time.md). [@ux-launch-time p.629; @ux-launch-time p.635]
 
 ## Related
 

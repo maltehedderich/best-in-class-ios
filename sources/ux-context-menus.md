@@ -56,6 +56,6 @@ Context menus and pull-down buttons are the system menus that expose extra actio
 - [Context menus](../wiki/context-menus.md) · topic · pp.831-836, pp.840-841, pp.843-850
 - [Pull-down buttons](../wiki/pull-down-buttons.md) · topic · pp.832-835, pp.854-856
 - [Context menu previews](../wiki/context-menu-previews.md) · api · pp.836-840, pp.841-843, pp.850-851
-- [UIMenu and UIAction](../wiki/uimenu.md) · api · pp.837-839, pp.846-849, pp.851-854
+- [UIMenu and UIAction](../wiki/uimenu.md) · api · p.833, pp.837-839, pp.846-849, pp.851-854
 - [Polish a list screen](../wiki/polish-a-list-screen.md) · playbook · pp.840-849
 <!-- /generated:derived -->

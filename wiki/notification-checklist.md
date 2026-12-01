@@ -1,7 +1,7 @@
 ---
 type: checklist
 title: Notification checklist
-summary: "Checks for notifications: permission asked in context, taps routed from the payload, foreground behavior chosen, correct interruption level, a settings link, payloads tested."
+summary: "Checks for notifications: permission asked in context, taps routed from the payload, the banner allowed in willPresent, correct interruption level, a settings link, payloads tested."
 aliases: [notification review, push notification QA, notification audit]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-notifications pp.1222-1239]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Notification checklist
@@ -18,7 +18,7 @@ Run this against the code that asks for permission, schedules and handles notifi
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -31,8 +31,9 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Permission
 
 - [ ] The app requests authorization before it shows any alert notification, local or remote. [@tech-notifications p.1224; @tech-notifications pp.1225-1226] → [Notifications](notifications.md) · [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
-- [ ] The request does not fire the moment onboarding starts; the app first says what the user gains, in the book's pattern "Allow notifications so (benefit)". [@tech-notifications p.1233] → [Notifications](notifications.md)
-- [ ] The requested options include `.alert`, which the book expects you to want on every request. [@tech-notifications p.1227] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
+- [ ] The request does not fire the moment onboarding starts; the app first says what the user gains. [@tech-notifications p.1233] → [Notifications](notifications.md)
+- [ ] **Consider:** The reason follows the author's "Allow notifications so (benefit)" pattern, which the book calls a starting point for copy, not a hard rule. [@tech-notifications p.1233] → [Notifications](notifications.md)
+- [ ] **Consider:** The requested options include `.alert`, which the book says you will likely want each time you request permission. [@tech-notifications p.1227] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 - [ ] If the app has its own notification settings, the request includes `.providesAppNotificationSettings`, and the delegate presents those settings from `userNotificationCenter(_:openSettingsFor:)`. [@tech-notifications pp.1235-1237] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 - [ ] **Run:** In the Settings app, the app's notification page shows a button that opens the app's own settings. [@tech-notifications pp.1235-1236] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 
@@ -41,9 +42,9 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The `UNUserNotificationCenter` delegate is set at launch: in `didFinishLaunchingWithOptions` in UIKit; in SwiftUI through `@UIApplicationDelegateAdaptor` or an object that does the setup when the app launches. [@tech-notifications p.1225] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 - [ ] An app that uses remote notifications calls `registerForRemoteNotifications()` at launch. **Not in the book:** the capability and `Info.plist` settings remote notifications need, and the server side of APNS; see [UNUserNotificationCenter and its delegate](unusernotificationcenter.md). [@tech-notifications p.1225] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 - [ ] Payloads keep Apple's keys (`alert`, `sound`, `badge`) inside `aps`, and the app's own metadata outside it. [@tech-notifications pp.1227-1228] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
-- [ ] `didReceive` reads the app's keys from `userInfo` and opens the content they name. **Not in the book:** the routing past reading `userInfo`; see [UNUserNotificationCenter and its delegate](unusernotificationcenter.md). [@tech-notifications pp.1228-1229] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
+- [ ] `didReceive` reads the app's keys from `userInfo` and opens the content they name; the book's routing sample is on pp.1231-1232. **Not in the book:** the controllers that sample uses; see [Local notifications and triggers](local-notifications.md). [@tech-notifications pp.1228-1229; @tech-notifications pp.1231-1232] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md) · [Local notifications and triggers](local-notifications.md)
 - [ ] `didReceive` calls `completionHandler()` on every path, including when the payload can't be parsed. [@tech-notifications p.1229] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
-- [ ] `willPresent` is implemented and passes the presentation options the app wants while it is in the foreground; without it, no banner shows. [@tech-notifications pp.1228-1229] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
+- [ ] `willPresent` is implemented and passes the presentation options the app wants; the book says without it nothing shows. **Not in the book:** whether that holds in the foreground, the background or both; see [UNUserNotificationCenter and its delegate](unusernotificationcenter.md). [@tech-notifications pp.1228-1229] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 
 ### Local notifications
 
@@ -56,7 +57,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 - [ ] Every local notification gets an interruption level that matches its urgency. **Not in the book:** the Swift spelling of the levels other than `.passive`, and how a server sets the level of a remote notification; see [Notifications](notifications.md). [@tech-notifications p.1234] → [Notifications](notifications.md)
 - [ ] A Time Sensitive notification affects the person directly and needs action right away, as a package delivery does. [@tech-notifications p.1234] → [Notifications](notifications.md)
-- [ ] Critical is used only for health and safety information. [@tech-notifications p.1234] → [Notifications](notifications.md)
+- [ ] Critical is reserved for information that is absolutely critical, such as health and safety or alerts from governmental and public agencies. [@tech-notifications p.1234] → [Notifications](notifications.md)
 - [ ] **Run:** With a Focus on, each notification is still delivered, and where it shows up matches its interruption level in the table on [Notifications](notifications.md). [@tech-notifications pp.1234-1235] → [Notifications](notifications.md)
 
 ### Testing
@@ -64,12 +65,12 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Run:** A sample payload sent with `xcrun simctl push booted`, the bundle identifier and the JSON file shows its banner in the Simulator. [@tech-notifications p.1237] → [simctl](simctl.md)
 - [ ] **Run:** The same payload with a `Simulator Target Bundle` key, saved with the `.apns` extension and dropped on the Simulator, shows its banner. [@tech-notifications pp.1237-1238] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md) · [simctl](simctl.md)
 - [ ] **Run:** Tapping a delivered notification opens the content its metadata names. [@tech-notifications p.1231] → [Local notifications and triggers](local-notifications.md)
-- [ ] **Run:** With the app in the foreground, an arriving notification shows the banner, badge and sound the app chose in `willPresent`. [@tech-notifications pp.1228-1229] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
+- [ ] **Run:** With permission granted, a notification that fires shows its banner, with the options the app passes in `willPresent`. [@tech-notifications pp.1228-1229; @tech-notifications p.1231] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
 
 ## Related
 
 - [Notifications](notifications.md): what to send, when to ask, interruption levels and Focus
-- [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): delegate setup, the permission request, payloads, taps, foreground banners, the settings link
+- [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): delegate setup, the permission request, payloads, taps, the banner `willPresent` allows, the settings link
 - [Local notifications and triggers](local-notifications.md): content, triggers and requests
 - [simctl](simctl.md): sending payloads to the Simulator
 - [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): background notifications that signal changed data

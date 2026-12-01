@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1117-1119, tech-extensions pp.1315-1316, tech-live-photos pp.1153-1156]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # NSItemProvider
@@ -19,7 +19,7 @@ An item provider represents the "what" of an item that moves between apps, and i
 ## When to use
 
 - If you start a drag in UIKit → wrap an item provider in a `UIDragItem`. [@tech-drag-and-drop pp.1118-1119]
-- If you drag in SwiftUI → prefer `Transferable`; use `.onDrag` and an item provider only where you need one. See [Drag and drop in SwiftUI](drag-and-drop-swiftui.md). [@tech-drag-and-drop p.1117; @tech-live-photos p.1153]
+- If you drag in SwiftUI → you typically use `Transferable` instead. [@tech-live-photos p.1153] The book's preference, and when `.onDrag` with an item provider still fits, are on [Drag and drop in SwiftUI](drag-and-drop-swiftui.md).
 - If you write an extension that reads input → find item providers on the extension item, then load by type identifier. See [Extension activation rules and input handling](nsextensioncontext.md). [@tech-extensions pp.1315-1316]
 - If a photo picker hands you a result in UIKit → load from its item provider; in SwiftUI the picker item uses `Transferable`. See [PHLivePhotoView](phlivephotoview.md). [@tech-live-photos p.1153]
 - If you drag a custom model in UIKit → implement at least `NSItemProviderWriting`, and possibly `NSItemProviderReading`. [@tech-drag-and-drop p.1118]
@@ -30,12 +30,12 @@ An item provider represents the "what" of an item that moves between apps, and i
 |---|---|---|---|
 | `NSItemProvider(object:)` | initializer | Makes a provider from an object that supports it, such as an `NSString` | [@tech-drag-and-drop p.1119] |
 | `NSItemProviderWriting` | protocol | Needed on a custom model so it can act as a provider | [@tech-drag-and-drop p.1118] |
-| `NSItemProviderReading` | protocol | Possibly needed on the receiving side | [@tech-drag-and-drop p.1118] |
+| `NSItemProviderReading` | protocol | Possibly needed on a custom model as well; the book does not say when | [@tech-drag-and-drop p.1118] |
 | `hasItemConformingToTypeIdentifier(_:)` | method | Checks whether the provider offers a type, for example `UTType.image.identifier` | [@tech-extensions p.1315] |
 | `loadItem(forTypeIdentifier:options:completionHandler:)` | method | Loads the data for a type; the handler delivers a URL and an error | [@tech-extensions p.1315] |
 | `canLoadObject(ofClass:)` | method | Checks that the provider can deliver an object of a class, e.g. `PHLivePhoto` | [@tech-live-photos pp.1153-1156] |
 | `loadObject(ofClass:)` | method | Loads that object; the samples hop to the main queue inside the completion | [@tech-live-photos pp.1153-1156] |
-| `loadTransferable(type:)` | method | Loads a `Transferable` value from the provider or picker item | [@tech-live-photos p.1154] |
+| `loadTransferable(type:)` | method | Loads a `Transferable` value; the Live Photos sample calls it on the SwiftUI picker item | [@tech-live-photos p.1154] |
 
 Types that already work as providers: `NSString`, `NSURL`, `UIColor`, `UIImage` and `NSAttributedString` [@tech-drag-and-drop p.1118].
 
@@ -50,11 +50,11 @@ private let itemProvider: NSItemProvider = .init(object: textNumber as NSString)
 return [UIDragItem(itemProvider: itemProvider)]
 ```
 
-The loading calls have their own samples: `loadItem(forTypeIdentifier:…)` on [Extension activation rules and input handling](nsextensioncontext.md) [@tech-extensions p.1315], and `canLoadObject(ofClass:)` plus `loadObject(ofClass:)` on [PHLivePhotoView](phlivephotoview.md) [@tech-live-photos p.1153].
+The loading calls have their own samples: `loadItem(forTypeIdentifier:…)` on [Extension activation rules and input handling](nsextensioncontext.md) [@tech-extensions p.1315], and `canLoadObject(ofClass:)` plus `loadObject(ofClass:)` on [PHLivePhotoView](phlivephotoview.md) [@tech-live-photos p.1153]. A `loadTransferable(type:)` call on an item provider is on [Drag and drop in SwiftUI](drag-and-drop-swiftui.md).
 
 ## Gotchas
 
-- List several type identifiers where you can: a photo editor may want .raw, Messages is fine with .png or .jpeg, and each receiver picks. [@tech-drag-and-drop p.1117]
+- The identifiers are hierarchical, so one item can be offered in several formats: in the book's example a photo editor may want .raw, Messages is fine with .png or .jpeg, and each receiver picks. [@tech-drag-and-drop p.1117]
 - Assigning the identifiers only promises them; the data is produced when the receiver asks. [@tech-drag-and-drop p.1117]
 - The prose spells `NSString` as `NSSting`. [@tech-drag-and-drop p.1118]
 - The `loadItem` and `loadObject` samples both hop with `DispatchQueue.main.async` inside the completion before touching UI. [@tech-extensions p.1315; @tech-live-photos p.1156]

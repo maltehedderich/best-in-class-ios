@@ -1,0 +1,53 @@
+cluster: ux-menus-text
+decisions:
+  - id: context-menu-previews-1
+    decision: fixed
+    note: "pp.842-843 print the delay in both frameworks. Added the SwiftUI 'Open Delay' button (adapted, the no-delay button cut with // …) and the UIKit open/openNoDelay actions as printed; the gap bullet now keeps only the half that holds: no way to detect the dismissal, the samples wait a fixed 0.33 s."
+  - id: context-menu-previews-2
+    decision: fixed
+    note: "Summary (manifest first), the When to use bullet and the Gotchas bullet now say the author recommends considering a delay, prefers it, and says to try both; his demo offers Open Delay and Open No Delay. Same defect fixed in the Related line on context-menus ('the optional delay before you navigate')."
+  - id: context-menus-1
+    decision: fixed
+    note: "Rule now reads: don't default to menu-only actions, items should be shortcuts to actions reachable by other means, try not to hide things away; Mail's toolbar has 'most of' the actions. Summary (manifest first) and How to test softened the same way. The hub user-experience echoes 'never the only route': handoff."
+  - id: context-menus-2
+    decision: fixed
+    note: "'→ a title can help', as p.849 says, instead of 'add a title'."
+  - id: uimenu-1
+    decision: fixed
+    note: "Dropped 'keyboard shortcut menus' from the summary (manifest first); the body only links uikeycommand under Related."
+  - id: uimenu-2
+    decision: fixed
+    note: "Widened sources by ux-context-menus p.833 (manifest first), which says Apple uses the same API for both; the intro now cites p.833 and p.838 instead of pp.853-854."
+  - id: pull-down-buttons-1
+    decision: fixed
+    note: "Summary (manifest first) now says to consider a pull-down button instead of a new view for lightweight choices tied to the showing view (p.854). The more-button 'rule' moved to How it works as the book's passing observation that it is a common pattern."
+  - id: pull-down-buttons-2
+    decision: fixed
+    note: "Gap limited to the context menu chapter; one added line points to the SwiftUI Menu in a .toolbar on tech-pencilkit p.1251 (via pencilkit.md and the raw anchor), which the book calls the top menu in the navigation bar, not a pull-down button."
+  - id: text-principles-1
+    decision: fixed
+    note: "Rule says text should 'typically' wrap rather than clip, as belief 2 on p.926; summary (manifest first) carries 'typically' too."
+  - id: text-principles-2
+    decision: fixed
+    note: "Dropped the never-rule; the hierarchy rule now says the book faults its bad example for having no hierarchy, with a header smaller than its text (pp.925-926). dynamic-type-checklist echoes the never-rule: handoff."
+  - id: text-principles-3
+    decision: fixed
+    note: "Summary (manifest first) now paraphrases belief 4: use platform features so people use text their way; no order between platform and custom features. Same wording fixed in the Related line on edit-menu-custom-actions."
+  - id: edit-menu-custom-actions-1
+    decision: fixed
+    note: "Summary (manifest first): 'add selection-only actions only for a selection'; the body already offers Add Divider at all times."
+  - id: edit-menu-custom-actions-2
+    decision: fixed
+    note: "Widened sources by ux-text p.927 (manifest first); the bullet cites p.936 for the 24 pt font and p.927 for the advice that a new font should typically use a text style; 'treat it as a demo' cut."
+  - id: viewthatfits-1
+    decision: fixed
+    note: "Widened sources by ux-text p.927 (manifest first); the bullet cites pp.940-941 for the fixed size and p.927 for the text-style advice; the 'chapter's notes treat it as a demo' clause cut."
+  - id: text-content-types-1
+    decision: fixed
+    note: "Password AutoFill moved out of the gap: one line points to the webcredentials key on universal-links.md, which cites ux-website p.1006. Hide My Email and one-time codes stay as the gap."
+handoffs:
+  - page: user-experience
+    change: "Line 84, the Context menus entry: replace 'never the only route' with 'as shortcuts to actions people can also reach elsewhere', as on context-menus (the book says don't default to menu-only actions and try not to hide things away). [@ux-context-menus pp.844-845]"
+  - page: dynamic-type-checklist
+    change: "Line 72: drop 'no header is smaller than the text below it' as a rule; say size, weight and color give the text a hierarchy, and that the book faults its bad example for a header smaller than its body text, as on text-principles. [@ux-text pp.925-926]"
+notes: "All 15 findings held against the raw pages; the checker's book_says matched in every case. Manifest: summaries of context-menus, context-menu-previews, uimenu, pull-down-buttons, text-principles and edit-menu-custom-actions; sources of uimenu (+ux-context-menus p.833), edit-menu-custom-actions and viewthatfits (+ux-text p.927)."

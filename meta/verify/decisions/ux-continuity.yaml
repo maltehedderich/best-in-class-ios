@@ -1,0 +1,60 @@
+cluster: ux-continuity
+decisions:
+  - id: state-restoration-1
+    decision: fixed
+    note: "Rule now says to think high level and that you don't have to go as deep as a scroll view's offset, as p.737 puts it; no longer forbids restoring it."
+  - id: state-restoration-2
+    decision: fixed
+    note: "How to test now says 'if you are on the simulator, then stop debugging and run again' (p.749); same condition added to the matching Gotcha on state-restoration-uikit."
+  - id: state-restoration-uikit-1
+    decision: fixed
+    note: "'usually you correlate one activity type to each', as the recap on p.742 says."
+  - id: state-restoration-swiftui-1
+    decision: fixed
+    note: "Dropped 'instead of an activity': @SceneStorage suits tabs and picker values (p.750), and the book calls it much easier than user activities (p.745)."
+  - id: state-restoration-swiftui-2
+    decision: fixed
+    note: "Restored the printed `@State private var book: BookChapter = .StateRestoration` line in book order. Same defect in the @SceneStorage snippet: restored the `levels` declaration and added a `// …` for the cut Difficulty enum."
+  - id: state-restoration-swiftui-3
+    decision: fixed
+    note: "Dropped '(the app crashes)', which only p.748 says; the Gotcha now rests on p.750's own reference to the earlier advice and points to the full clash on state-restoration Pitfalls."
+  - id: nsuseractivity-1
+    decision: fixed
+    note: "'primitive types, such as …' as p.748 says, instead of 'property-list values'; same wording fixed in state-restoration Rules."
+  - id: nsuseractivity-2
+    decision: fixed
+    note: "Row now says the properties are set in the Spotlight sample, that attributeSet takes the same CSSearchableItemAttributeSet as a Core Spotlight item (p.1330), and that the book does not explain the others."
+  - id: handoff-1
+    decision: fixed
+    note: "'Consider a version number', as the p.922 tip says. Same hardening fixed in nsuseractivity: the Example lead-in ('The book suggests you consider versioning') and the summary ('consider a version number'; manifest first)."
+  - id: handoff-2
+    decision: fixed
+    note: "Rule now reads 'You might be able to reuse your state restoration routing', with the shared function as what the sample does (p.920); the p.917 reuse bullet and the summary (manifest first) hedged the same way. Echoes fixed on scene-entry-points (When to use, Gotchas) and route-user-activities step 3."
+  - id: handoff-3
+    decision: fixed
+    note: "Gap kept for this chapter, but the bullet now says the website chapter ties Handoff to the site association file and associated domains without Handoff steps, and links universal-links, which cites ux-website p.1005."
+  - id: scene-entry-points-1
+    decision: fixed
+    note: "Widened sources by ux-state-restoration pp.747-748 (manifest first) and cited them on the connectionOptions.userActivities Gotcha and in the launch gap bullet."
+  - id: scene-entry-points-2
+    decision: fixed
+    note: "Custom URL scheme row now names 'the `openURL` modifier' as p.1416 prints it (prose only, no call), cited there; sources widened by tech-url-schemes p.1416 (manifest first). A Gotcha names the AirDrop spelling `.onOpenURL { url in … }` (tech-airdrop pp.1049-1050) without picking one; the AirDrop row keeps `.onOpenURL`. Agrees with url-scheme-handling and route-user-activities. Suspected book error in backlog."
+  - id: scene-entry-points-3
+    decision: fixed
+    note: "Restored the printed `var window` and `executedQuickAction` property declarations above willConnectTo, in book order (p.1348)."
+  - id: scene-entry-points-4
+    decision: fixed
+    note: "Now says the book's AirDrop handlers guard on the call before reading the file (pp.1050, 1052) and points to Handoff, which owns the file URL rule, instead of widening sources."
+  - id: scene-entry-points-5
+    decision: fixed
+    note: "Gap kept (no sample, no order of callbacks), but it now says the scenes chapter hints that connection options can carry activities and URLContexts and links multiple-windows-uikit, which cites tech-scenes p.1213."
+  - id: route-user-activities-1
+    decision: fixed
+    note: "Step 6's gap now adds that the book only hints that connection options can carry URL contexts, and keeps the link to scene-entry-points, whose bullet holds the tech-scenes pointer."
+  - id: route-user-activities-2
+    decision: fixed
+    note: "Done when: 'No activity carries a whole model, only just enough to route: an identifier, plus a version number if you chose one', citing p.748 and pp.922-923."
+backlog:
+  - section: Suspected book errors
+    text: "tech-url-schemes p.1416 says the author calls his URL handler 'from the `openURL` modifier' at the App level and prints no call; tech-airdrop pp.1049-1050 receives URLs with `.onOpenURL { url in … }`. Probably the same modifier misnamed on p.1416; confirm with a compiler. The wiki keeps both printed forms (scene-entry-points Gotchas, url-scheme-handling Gotchas). [@tech-url-schemes p.1416; @tech-airdrop pp.1049-1050]"
+notes: "All 18 findings held against the raw pages. Manifest: summaries of nsuseractivity and handoff rewritten; scene-entry-points sources widened by ux-state-restoration pp.747-748 and tech-url-schemes p.1416."

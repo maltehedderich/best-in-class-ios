@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Playfulness
-summary: "Add small, optional delights only where they are not critical, stay out of the way and have a conventional alternative."
+summary: "Add small, optional delights only where they are not critical and stay out of the way, and offer a conventional route to what they reveal."
 aliases: [delight, whimsy, physical metaphors, surprise and delight, novelty, Easter eggs, UIKitDynamics, UIKit Dynamics, playful copy]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-playfulness pp.551-563]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Playfulness
@@ -21,18 +21,18 @@ Playfulness is a small dose of fun: a micro animation here, an unexpected intera
 - Add playfulness where it feels right for the context, and don't force it where it makes no sense. [@design-playfulness p.551]
 - Follow the book's rule: "Use as much as needed, but as little as possible." [@design-playfulness p.561]
 - Keep it rare. Seen too often, playfulness saturates and stops adding to the experience; a little now and then is the sweet spot. [@design-playfulness pp.561-562]
-- Before you add a playful touch, check the author's three boxes: it is not a critical feature, so nothing is lost if nobody discovers it; it does not get in the way and is not annoying; there is another way to get its effect. [@design-playfulness p.557]
+- Before you add a playful touch, check the author's three boxes: it is not a critical feature, so nothing is lost if nobody discovers it; it does not get in the way and is not annoying; there is probably another way to get its effect. [@design-playfulness p.557]
 - If the playful interaction reveals something people may want → also offer the conventional route. For a clipped image, let people swipe left or right; showing more of it only when they tilt the device would be a mistake. [@design-playfulness p.557]
 - Play off physical expectations: something pushed with force should slide, something dropped should gain speed and fall. [@design-playfulness p.553]
 - Consider small physical responses, such as a button that scales down while pressed and back on release. Feedback like that often helps usability as much as it adds fun. [@design-playfulness p.554]
 - Let elements settle like objects: a Picture-in-Picture window swiped across the screen sticks to a corner. [@design-playfulness pp.554-555]
-- If a developer builds such physics-style interactions → refer them to UIKit Dynamics (printed "UIKitDynamics"). [@design-playfulness p.555]
+- If a developer builds such physics-style interactions → you can refer them to UIKit Dynamics (printed "UIKitDynamics"). [@design-playfulness p.555]
 - Surprise people: give them a little punch of fun when they are not looking for it, best of all one they stumble upon. [@design-playfulness p.555]
 - Build novelty on the UI you already have and on the moment: a Christmas greeting as the first row of an existing notifications feed, balloons on the profile on the user's birthday. [@design-playfulness pp.558-559]
 - Keep novelty ignorable and scarce. People open the app to get something done, and too many novel touches turn annoying, then into a roadblock. [@design-playfulness p.559]
 - Consider Easter eggs and small rewards, such as an extra app icon to unlock. People like to share them, and done right they can build community. [@design-playfulness p.559]
-- Don't be playful or patronizing in copy when an error occurred; it upsets people who are already upset. [@design-playfulness p.560]
-- Keep playful copy to lighter tones and low-impact moments, such as "Happy Birthday!" on a sign-up form when the birth date entered is today. [@design-playfulness pp.560-561]
+- Don't come off as patronizing when an error occurred; it only upsets people who are already upset. [@design-playfulness p.560]
+- Try lighter tones and low-impact moments for playful copy instead, such as "Happy Birthday!" on a sign-up form when the birth date entered is today. [@design-playfulness pp.560-561]
 - Think twice before committing to playful copy; the author has seen many attempts that did not land. [@design-playfulness p.561]
 
 ## How it works

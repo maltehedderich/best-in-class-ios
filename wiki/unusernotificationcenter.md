@@ -1,7 +1,7 @@
 ---
 type: api
 title: UNUserNotificationCenter and its delegate
-summary: "Set the delegate at launch, request authorization, read the payload when a notification is tapped, and decide what shows while the app is in the foreground."
+summary: "Set the delegate at launch, request authorization, read the payload when a notification is tapped, and implement willPresent: without it, the book says, nothing shows."
 aliases: [UNUserNotificationCenter, UNUserNotificationCenterDelegate, requestAuthorization, aps, didReceive, willPresent, providesAppNotificationSettings, openSettingsFor, notification payload, .apns file]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,19 +9,19 @@ platforms: [iphone, ipad]
 sources: [tech-notifications pp.1225-1229, tech-notifications pp.1235-1239]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UNUserNotificationCenter and its delegate
 
-`UNUserNotificationCenter.current()` is where an app asks for permission, schedules local notifications and, through its delegate, handles notifications that arrive [@tech-notifications pp.1225-1226]. The book has no server, so its remote-push samples cover only the app side [@tech-notifications p.1225]. When and what to send is on [Notifications](notifications.md).
+`UNUserNotificationCenter.current()` is where an app asks for permission and, through its delegate, handles notifications that arrive [@tech-notifications pp.1225-1226]. Scheduling a local notification with it is on [Local notifications and triggers](local-notifications.md). The book has no server, so its remote-push samples cover only the app side [@tech-notifications p.1225]. When and what to send is on [Notifications](notifications.md).
 
 ## When to use
 
 - If the app handles any notification → conform to `UNUserNotificationCenterDelegate` and assign it as the delegate at launch. [@tech-notifications p.1225]
 - If the app shows alerts, local or remote → call `requestAuthorization(options:)` first. [@tech-notifications pp.1225-1226]
 - If a tap should open content → read `userInfo` in `didReceive`. [@tech-notifications pp.1228-1229]
-- If the app should show a banner while it is in the foreground → implement `willPresent`; without it nothing shows. [@tech-notifications p.1228]
+- If the app shows banners → implement `willPresent` and pass the presentation options; the book says it lets the banner show at all, and without it nothing shows once the notification fires. [@tech-notifications pp.1228-1229]
 - If the app has its own notification settings → add `.providesAppNotificationSettings` and implement `openSettingsFor`. [@tech-notifications p.1235]
 - If you only need to test a payload → use [simctl](simctl.md) or an `.apns` file. [@tech-notifications pp.1237-1238]
 
@@ -36,12 +36,12 @@ last_reviewed: 2026-11-30
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
 | `UNUserNotificationCenter.current()` | class method | The center for permission requests and, with `delegate`, handling | [@tech-notifications p.1226] |
-| `requestAuthorization(options:completionHandler:)` | method | Shows the permission alert and reports success or an error | [@tech-notifications p.1226] |
-| `.alert`, `.sound` | options | The alert itself, which you will want on each request, and a sound; the book's sample requests these two | [@tech-notifications p.1226; @tech-notifications p.1227] |
+| `requestAuthorization(options:)` | method | Shows the permission alert; the trailing closure reports success or an error | [@tech-notifications p.1226] |
+| `.alert`, `.sound` | options | The alert itself, which you will likely want on each request, and a sound; the book's sample requests these two | [@tech-notifications p.1226; @tech-notifications p.1227] |
 | Badge, Critical Alert, Provisional | permission types | The red badge number; the rare alerts users must see; a non-interrupting alert that goes to Notification Center. Swift spelling not shown | [@tech-notifications p.1227] |
 | `.providesAppNotificationSettings` | option | Adds a button in Settings that leads to the app's own notification settings | [@tech-notifications p.1235] |
 | `didReceive response:withCompletionHandler:` | delegate method | Runs on a tap; read `response.notification.request.content.userInfo` | [@tech-notifications pp.1228-1229] |
-| `willPresent notification:withCompletionHandler:` | delegate method | Decides what shows in the foreground | [@tech-notifications p.1229] |
+| `willPresent notification:withCompletionHandler:` | delegate method | Lets the banner show at all; the sample passes `[.banner, .badge, .sound]` | [@tech-notifications pp.1228-1229] |
 | `openSettingsFor notification:` | delegate method | Show your own settings view | [@tech-notifications p.1235; @tech-notifications p.1237] |
 | `aps` | payload key | Apple's format: `alert` (`title`, `subtitle`, `body`), `sound`, `badge` | [@tech-notifications pp.1227-1228] |
 
@@ -87,7 +87,7 @@ The payload the book sends to APNS. Keys inside `aps` follow Apple's format; key
 }
 ```
 
-Handle the tap, and allow the banner in the foreground [@tech-notifications pp.1228-1229] ([full listing](../raw/chapters/tech-notifications.md#p1228)):
+Handle the tap, and allow the banner to show [@tech-notifications pp.1228-1229] ([full listing](../raw/chapters/tech-notifications.md#p1228)):
 
 ```swift
 // Adapted from [@tech-notifications pp.1228-1229]
@@ -125,7 +125,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, openSettingsFor 
 ## Gotchas
 
 - Call `completionHandler()` in `didReceive` whether or not you could parse the data; it tells iOS you are done. [@tech-notifications p.1229]
-- Skip `willPresent` and no banner appears while the app is in the foreground. [@tech-notifications p.1228]
+- **Not in the book:** when iOS calls `willPresent`. p.1228 says only that without it nothing shows once the notification fires; it does not say whether that holds while the app is in the foreground, in the background, or both. [@tech-notifications p.1228]
 - Usually you need the metadata, not the push body: the keys outside `aps` carry whatever your app needs to act on. [@tech-notifications p.1229]
 - The settings link is for settings you build inside your app, not the system's Push Notifications options. [@tech-notifications p.1235]
 - The book prints the option with a space after the dot, `. providesAppNotificationSettings`; the name has none. [@tech-notifications p.1235]

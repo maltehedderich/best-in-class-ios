@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415, tech-safari p.1290]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Privacy and security checklist
@@ -18,7 +18,7 @@ Run this against an app's code and its settings screens before a release, and ag
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -34,11 +34,12 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 - [ ] Every use of a protected API (location, health data, contacts, photos, camera, microphone and the rest) checks the authorization state first, even when access was granted before. [@tech-security p.1260; @tech-security p.1262] → [Privacy principles and permissions](privacy-principles.md)
 - [ ] The authorization state is checked again on every read and write of the data. [@tech-security pp.1263-1264] → [Privacy principles and permissions](privacy-principles.md)
-- [ ] The permission request sits in one function, and the app checks the state at launch without prompting right away. [@tech-security pp.1262-1263] → [Privacy principles and permissions](privacy-principles.md)
+- [ ] The app checks the permission during launch without prompting right away. [@tech-security pp.1262-1263] → [Privacy principles and permissions](privacy-principles.md)
+- [ ] **Consider:** The authorization check sits in its own function, since the app uses it often; the author finds that helps. [@tech-security p.1262] → [Privacy principles and permissions](privacy-principles.md)
 - [ ] The prompt appears where the feature needs the data, together with the reason. [@tech-security p.1263] → [Privacy principles and permissions](privacy-principles.md)
-- [ ] The prompt's wording fits the case: it says so when access was lost, and on a first request it names the data and says where it goes. [@tech-security p.1263] → [Privacy principles and permissions](privacy-principles.md)
+- [ ] Each prompt gives its context, as in the book's examples: it says so when access was lost, and on a first request it names the data and says where it stays. [@tech-security p.1263] → [Privacy principles and permissions](privacy-principles.md)
 - [ ] **Run:** After a permission is turned off in Settings under Privacy and Security, the app notices it on return and explains the lost access in context. [@tech-security p.1260; @tech-security p.1263] → [Privacy principles and permissions](privacy-principles.md)
-- [ ] If the app needs the user's location only for a moment, it uses the location button, `LocationButton` in SwiftUI or `CLLocationButton` in UIKit, which the book presents as the easy, private way. **Not in the book:** a sample; see [Privacy principles and permissions](privacy-principles.md). [@tech-security p.1259] → [Privacy principles and permissions](privacy-principles.md)
+- [ ] **Consider:** If the app needs the user's location only for a moment, it uses the location button, `LocationButton` in SwiftUI or `CLLocationButton` in UIKit, which the book names as an easy, private way to get it. **Not in the book:** a sample; see [Privacy principles and permissions](privacy-principles.md). [@tech-security p.1259] → [Privacy principles and permissions](privacy-principles.md)
 
 ### Tracking
 
@@ -61,9 +62,9 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 ### Sensitive screens
 
-- [ ] A screen with data people would not want in plain view, such as bank transactions or a locked note, stays covered until Local Authentication succeeds. [@tech-security p.1268; @tech-security p.1270] → [Biometric authentication with LAContext](lacontext.md)
+- [ ] **Consider:** A screen with data people would not want in plain view, such as bank transactions or a locked note, stays covered until Local Authentication succeeds; the book's sample suggests a blur view. [@tech-security p.1268; @tech-security p.1270] → [Biometric authentication with LAContext](lacontext.md)
 - [ ] `Info.plist` has `NSFaceIDUsageDescription` with the reason the app uses Face ID. [@tech-security p.1269] → [Biometric authentication with LAContext](lacontext.md)
-- [ ] If the app relies on Face ID alone, a button starts the scan, so the user decides when it happens; the book says a button helps. [@tech-security p.1273] → [Biometric authentication with LAContext](lacontext.md)
+- [ ] **Consider:** If the app uses Face ID exclusively, a button starts the scan, so the user decides when it happens; the book says a button helps. [@tech-security p.1273] → [Biometric authentication with LAContext](lacontext.md)
 - [ ] When the app goes to the background, the cover goes back up, so the app switcher does not reveal the content. **Not in the book:** the code for it; see [Biometric authentication with LAContext](lacontext.md). [@tech-security p.1273] → [Biometric authentication with LAContext](lacontext.md)
 - [ ] **Run:** Opening the screen shows the cover and the authentication prompt (a passcode prompt in the Simulator), and the content appears only after success. **Not in the book:** what to show after a failed attempt; see [Biometric authentication with LAContext](lacontext.md). [@tech-security pp.1272-1273] → [Biometric authentication with LAContext](lacontext.md)
 - [ ] **Run:** With the screen open, send the app to the background and open the app switcher: it shows the cover, not the content. [@tech-security p.1273] → [Biometric authentication with LAContext](lacontext.md)
@@ -72,7 +73,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 - [ ] Every URL the app handles is checked for malformation, and each of its parameters is validated before the app acts on it. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md) · [Handling incoming URLs](url-scheme-handling.md)
 - [ ] No URL, including ones the app never documented, can do damage or reach user data. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md)
-- [ ] No URL scheme performs a destructive action, such as deleting an account. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md)
+- [ ] No URL scheme deletes or removes an account; the book advises against such schemes, since anyone could call them. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md)
 
 ## Related
 

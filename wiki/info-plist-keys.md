@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-plist-keys pp.1430-1435"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Info.plist keys
@@ -72,7 +72,7 @@ A key can apply to one platform or device. The book's example is `UISupportedInt
 - The platform syntax has a hyphen and a platform part, but the only example, `UISupportedInterfaceOrientations~ipad`, has none. The printed syntax also has the typo "propety". [@journal-plist-keys pp.1434-1435]
 - The book says "Array or strings" for `UIDocumentPickerModes`; read it as an array of strings. [@journal-plist-keys p.1434]
 - The book calls it a bad idea to limit the iPad app to portrait; its example is only an example. [@journal-plist-keys pp.1434-1435]
-- **Not in the book:** the keys' behavior beyond one line each; there is no sample for any of them, and the book does not say which iOS version introduced them. [@journal-plist-keys pp.1431-1434]
+- **Not in the book:** on these pages, more than one line per key, a sample for any of them, or the iOS version that introduced them. [@journal-plist-keys pp.1431-1434] Other chapters go further for three keys: `NSExtensionActivationRule` on [Extension activation rules and input handling](nsextensioncontext.md), `NSExtensionPrincipalClass` on [Share and action extensions](share-and-action-extensions.md), and `CoreSpotlightContinuation` on [Spotlight search](spotlight.md).
 
 ## Related
 

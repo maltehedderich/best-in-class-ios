@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1293-1295, tech-siri-shortcuts pp.1298-1301, tech-siri-shortcuts p.1304, tech-siri-shortcuts p.1306]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AppIntent
@@ -19,9 +19,9 @@ last_reviewed: 2026-11-30
 ## When to use
 
 - If you want a custom shortcut → adopt `AppIntent`; the three jobs are the title and description, the parameters and `perform()`. [@tech-siri-shortcuts pp.1293-1294]
-- If the intent needs a value the user may not have given → throw `needsValueError` from `perform()` to prompt for it. [@tech-siri-shortcuts p.1301]
-- If `perform()` returns a value, a spoken dialog or both → declare each in the return type, with `IntentResult` first. [@tech-siri-shortcuts pp.1298-1300]
-- If the app, a widget and Siri run the same action → call the intent from `Button(intent:)` instead of writing a second code path. [@tech-siri-shortcuts p.1304]
+- If the intent needs a value the user may not have given → throw `needsValueError` from `perform()` to prompt for it. The same prompt can enforce that a value is supplied, or disambiguate between existing values. [@tech-siri-shortcuts p.1301]
+- If `perform()` returns a value, a spoken dialog or both → declare each in the return type and include `IntentResult`; the samples list it first. [@tech-siri-shortcuts pp.1298-1300]
+- If the app, a widget and Siri run the same action → the author leans on the intent and calls it from `Button(intent:)` rather than keep a second code path. [@tech-siri-shortcuts p.1304]
 - If the intent needs an object from the app → register it with `AppDependencyManager` and inject it with `@Dependency`. [@tech-siri-shortcuts p.1306]
 - If the system should know the intent exists → list it in an `AppShortcutsProvider`; see [AppShortcutsProvider](appshortcutsprovider.md). [@tech-siri-shortcuts p.1295]
 
@@ -92,6 +92,7 @@ struct ShortcutsFig1View: View {
                 Text("Speak Phrase")
             })
         }
+        // …
     }
 }
 ```
@@ -115,7 +116,7 @@ struct MyIntent: AppIntent {
 
 - Give the intent a default initializer and one that takes its parameters. Without them it may not work in other targets or never run; the compiler and framework cannot synthesize them. [@tech-siri-shortcuts p.1300]
 - Keep `IntentResult` in a return type that combines several result types. Without it the code still compiles, but `perform()` never runs. [@tech-siri-shortcuts p.1300]
-- The first sample returns `some ProvidesDialog` with no `IntentResult`, while the Tips say a return type that combines several result types must include it. The first sample returns one type, and the book does not say whether the single-type form needs `IntentResult`. [@tech-siri-shortcuts p.1294; @tech-siri-shortcuts p.1300]
+- The first sample returns `some ProvidesDialog` with no `IntentResult` (p.1294), while p.1298 says `perform()` must return `some IntentResult`, and p.1300 says a return type that combines several result types without it compiles but never runs `perform()`. The book does not settle which applies to the single-type form. [@tech-siri-shortcuts p.1294; @tech-siri-shortcuts p.1298; @tech-siri-shortcuts p.1300]
 - To debug, add the intent to a new shortcut in the Shortcuts app on the Simulator, run it, and break on `perform()` with LLDB. [@tech-siri-shortcuts p.1298]
 - The same dependency pattern works for `AppIntent` and `EntityQuery` conformers. [@tech-siri-shortcuts p.1306]
 - If intents run in a widget as well as the app → expect to register the dependencies in the `WidgetBundle` too. [@tech-siri-shortcuts p.1306]

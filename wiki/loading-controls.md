@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-loading-states pp.725-728]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Loading controls
@@ -19,11 +19,11 @@ UIKit and SwiftUI both ship controls for determinate and indeterminate loading, 
 ## Rules
 
 - If you can measure the load (work done and work left) → use a progress bar. [@ux-loading-states p.725]
-- Don't use a progress bar for a quick load. It feels heavy there, because people expect a bar to mean a few seconds at least, and possibly much longer, like an hour-long photo backup. [@ux-loading-states pp.725-726]
+- A progress bar can feel heavy and somewhat out of place for a quick load, because people expect a bar to mean a few seconds at least, and possibly much longer, like an hour-long photo backup. [@ux-loading-states pp.725-726]
 - If data already on screen can change → offer a refresh control, which people pull down on a scrolling view such as a table view. [@ux-loading-states p.726]
 - Don't use a refresh control for the initial load. It needs the user's action and only updates what is already there. [@ux-loading-states p.726]
 - If you cannot measure the load → use an activity indicator. [@ux-loading-states p.727]
-- Give an activity indicator a label that says what is loading; leave the text out only when the context is completely clear. [@ux-loading-states p.727]
+- Activity indicators often come with text that says what is loading; if the context is crystal clear, you can leave it out. [@ux-loading-states p.727]
 - If a spinner runs long and determinate loading is not possible → consider adding text while it runs, such as "Loading Workouts..." after five seconds or so. [@ux-loading-states pp.727-728]
 - Prefer these controls to a custom loading screen. Custom experiences fit long loads in other genres, such as games. [@ux-loading-states p.728]
 
@@ -31,9 +31,9 @@ UIKit and SwiftUI both ship controls for determinate and indeterminate loading, 
 
 | Control | Loading style | Use it for | Not for | Page |
 |---|---|---|---|---|
-| Progress bar | Determinate | Measurable work, from a few seconds to an hour | Quick loads | [@ux-loading-states pp.725-726] |
+| Progress bar | Determinate | Measurable work, from a few seconds to an hour | Quick loads, where it can feel heavy | [@ux-loading-states pp.725-726] |
 | Refresh control | A reload of existing data, started by the user | Content already on screen that can change | The initial load | [@ux-loading-states p.726] |
-| Activity indicator | Indeterminate | Loads you cannot measure; the most common kind | Long loads without a text update | [@ux-loading-states pp.727-728] |
+| Activity indicator | Indeterminate | Loads you cannot measure; the most common kind | not stated; if it runs long, consider adding text | [@ux-loading-states pp.727-728] |
 | Custom loading experience | not stated | Long loads in games and similar genres | Most apps | [@ux-loading-states p.728] |
 
 The refresh control is a known pattern on iOS, which makes it easy to fit into many designs. [@ux-loading-states p.726]

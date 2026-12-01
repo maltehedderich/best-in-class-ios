@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Empty states
-summary: "When there is no data, use the space to hint at what will appear and offer an action. ContentUnavailableView and its UIKit configuration cover most cases."
+summary: "When there is no data, use the space to hint at what will appear and offer an action. ContentUnavailableView and its UIKit configuration are built for this."
 aliases: [ContentUnavailableView, ContentUnavailableView.search, UIContentUnavailableConfiguration, contentUnavailableConfiguration, updateContentUnavailableConfiguration, overlay, empty data view, zero state, no results view]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [ux-reloading-data pp.866-874, ux-search p.718, ux-loading-states pp.728-729]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Empty states
 
-Every app starts with no data, or has none at some point. The "empty data" view fills that gap: it hints at what will show once there is data and offers a clear way to get it [@ux-reloading-data p.866]. SwiftUI's `ContentUnavailableView` and UIKit's content-unavailable configurations are built for it, and a custom view is not hard in either framework [@ux-reloading-data p.866; @ux-reloading-data p.872].
+Every app starts with no data, or has none at some point. The "empty data" view fills that gap: it hints at what will show once there is data and offers a clear way to get it [@ux-reloading-data p.866]. SwiftUI's `ContentUnavailableView` and UIKit's content-unavailable configurations are built for it. A custom view is effortless in SwiftUI and a bit harder in UIKit [@ux-reloading-data p.866; @ux-reloading-data pp.872-873].
 
 ## Rules
 
@@ -23,12 +23,12 @@ Every app starts with no data, or has none at some point. The "empty data" view 
 - In search, use the middle of the view for it when nothing has been searched yet or nothing matched. [@ux-search p.718]
 - On a first launch, use it to tell people what to do next, such as "Create Your First Post" in a social app. [@ux-search p.718]
 - Reach for the system views first: `ContentUnavailableView` in SwiftUI, a `UIContentUnavailableConfiguration` in UIKit. [@ux-reloading-data pp.866-867; @ux-reloading-data p.870]
-- In SwiftUI, show and hide `ContentUnavailableView` from your own condition, like any other view; nothing presents it for you. Transition it in and out. [@ux-reloading-data pp.867-868]
+- In SwiftUI, show and hide `ContentUnavailableView` from your own condition, like any other view; nothing presents it for you. The book's sample transitions it in and out. [@ux-reloading-data pp.867-868]
 - If a search found nothing → use `ContentUnavailableView.search(text:)`; it is localized and adds the searched string to its text. [@ux-reloading-data pp.868-869]
 - If the empty view needs a call to action ("Add a Favorite" for an empty favorites list) → put the button in the `actions` closure. [@ux-reloading-data pp.869-870]
 - In UIKit, assign a configuration to the view controller's `contentUnavailableConfiguration`. Rebuild it in `updateContentUnavailableConfiguration(using:)`, and assign `nil` when no empty view should show. [@ux-reloading-data pp.870-871]
 - If a custom SwiftUI empty view is needed → the book prefers testing for emptiness inside `.overlay` to a `ZStack` with opacity or an `if/else`: the overlay's only job is the empty view, and it centers content over a greedy `List` or `ScrollView`. [@ux-reloading-data pp.872-873]
-- If a custom UIKit empty view sits over a diffable data source → route every reload through one function that applies the snapshot, then adds the empty view when the snapshot has no item identifiers and removes it otherwise. [@ux-reloading-data pp.873-874]
+- If a custom UIKit empty view sits over a diffable data source → the author abstracts the reloading function so it can check for empty data after a reload: the sample's one function applies the snapshot, then adds the empty view when the snapshot has no item identifiers and removes it otherwise. [@ux-reloading-data pp.873-874]
 - If UIKit data lives outside a diffable data source → observe its changes (the book prefers Combine) and change the view hierarchy when it empties. [@ux-reloading-data p.873]
 
 ## How it works

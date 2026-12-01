@@ -6,10 +6,10 @@ aliases: [VNImageRequestHandler, VNDetectFaceRectanglesRequest, boundingBox, VNI
 domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
-sources: [tech-machine-learning pp.1172-1176, tech-visionkit pp.1376-1378]
+sources: [tech-machine-learning pp.1172-1176, tech-visionkit pp.1357-1358, tech-visionkit pp.1376-1378]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Vision requests and bounding boxes
@@ -19,7 +19,7 @@ Most Vision work has the same setup: create a `VNImageRequestHandler`, load it w
 ## When to use
 
 - If you need a Vision capability that no VisionKit control covers (faces, contours, poses and so on) → create a handler and requests yourself. [@tech-machine-learning p.1173; @tech-visionkit p.1378]
-- If you only need text or barcodes from a live camera, Live Text on an image, or a scanned document → start with [VisionKit](visionkit.md). [@tech-visionkit p.1378]
+- If you only need text or barcodes from a live camera, Live Text on an image, or a scanned document → [VisionKit](visionkit.md)'s ready-made interfaces do these common tasks faster. [@tech-visionkit pp.1357-1358]
 - If a request returns a `boundingBox` → convert it to view coordinates before you draw. [@tech-machine-learning p.1175]
 
 ## Symbols
@@ -43,6 +43,7 @@ The cited pages show no SwiftUI code for Vision requests.
 
 ```swift
 // Adapted from [@tech-machine-learning pp.1173-1174]
+guard let img = imageView.image, let liftAssetCGImage = img.cgImage else { return }
 let imageRequestHandler = VNImageRequestHandler(cgImage: liftAssetCGImage)
 let imageViewRect = imageView.bounds
 let faceDetectRequest = VNDetectFaceRectanglesRequest { req, error in
@@ -59,9 +60,7 @@ let faceDetectRequest = VNDetectFaceRectanglesRequest { req, error in
 }
 do {
     try imageRequestHandler.perform([faceDetectRequest])
-} catch {
-    print(error.localizedDescription)
-}
+} catch { print(error.localizedDescription) }
 ```
 
 ## Gotchas
@@ -73,7 +72,7 @@ do {
 - Request options trade accuracy for speed. Experiment, start from the most accurate setting and test on a device each time. [@tech-visionkit pp.1376-1377]
 - The sample's guard prints `error!` when `error == nil` but the results hold no face (the guard's other condition fails), which would force-unwrap `nil`. Not compiled here; kept as printed. [@tech-machine-learning p.1173]
 - The sample takes only `req.results?.first`, so it marks one face. [@tech-machine-learning p.1173]
-- **Not in the book:** the face sample sets no image orientation and prints no code for the Vision requests listed on pp.1169-1171, only this one. See [Apple's machine learning frameworks](machine-learning-frameworks.md). [@tech-machine-learning pp.1173-1176]
+- **Not in the book:** the face sample sets no image orientation, and the chapter prints no code for the other Vision requests listed on pp.1169-1171. See [Apple's machine learning frameworks](machine-learning-frameworks.md). The VisionKit chapter prints one more, a text recognition request; see [Document scanning and text recognition](vndocumentcameraviewcontroller.md). [@tech-machine-learning pp.1173-1176]
 
 ## Related
 

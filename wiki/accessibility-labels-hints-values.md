@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-basics pp.23-34, a11y-voiceover pp.42-43, a11y-swiftui pp.342-343, a11y-inspector pp.361-363]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Labels, hints and values
@@ -54,6 +54,8 @@ Image(systemName: "play.fill")
     .accessibility(hint: Text("Start streaming the broadcast"))
     .accessibility(label: Text("Start Stream"))
 
+@State private var chatMessage: String = "Let's chat accessibility!"
+
 TextField("Tap to enter a message", text: $chatMessage)
     .accessibility(value: Text(chatMessage))
 ```
@@ -78,6 +80,7 @@ A label that applies only while a demo can be played [@a11y-swiftui p.343] ([ful
 
 ```swift
 // Adapted from [@a11y-swiftui p.343]
+// …
 Button {
     playSelectedDemo()
 } label: {

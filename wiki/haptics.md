@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-haptics pp.802-805, ux-haptics pp.807-809, ux-haptics pp.810-812, design-feedback pp.517-518]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Haptics
@@ -80,7 +80,7 @@ static func hapticsSelectionFeedback() {
 
 ## How to test
 
-- Try every stock pattern in the `HapticsFig1View` playground of the book's demo project before you pick one. [@ux-haptics p.807]
+- To get a feel for the stock patterns, play them in `HapticsFig1View`, the playground the author included in the book's demo project. [@ux-haptics p.807]
 
 ## Related
 

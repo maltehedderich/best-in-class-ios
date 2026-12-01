@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-maps pp.1193-1197]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Map search and marker selection
@@ -64,6 +64,7 @@ private func showParking() {
 The markers, with a selection binding on the map [@tech-maps p.1196]; [full listing](../raw/chapters/tech-maps.md#p1196).
 
 ```swift
+// Adapted from [@tech-maps p.1196]
 @State private var selection: MKMapItem? = nil
 
 Map(selection: $selection) {
@@ -73,6 +74,7 @@ Map(selection: $selection) {
         Marker(item: parking)
     }
 }
+// …
 ```
 
 When the selection is not the map item itself, tag the markers [@tech-maps p.1197]:
@@ -93,12 +95,12 @@ Map(selection: $selection) {
 
 ## Gotchas
 
-- Start the search inside a `Task`, since `start()` is awaited. The book uses `try?`, so a failed search leaves the list empty. [@tech-maps pp.1194-1195]
+- The book's sample starts the search in a `Task` and awaits `start()` with `try?`, so in the sample a failed search leaves the list empty. [@tech-maps pp.1194-1195]
 - MapKit infers what you are looking for and may restyle the markers on its own: the parking search gets blue pins with a "P". [@tech-maps p.1195]
 - With `MKMapItem` as the selection type, the selection changes to the tapped parking spot. [@tech-maps p.1197]
 - In the tag sample, `.tag(0)` marks Apple Park and the results are tagged by their index in `parking`, so a result at index 0 shares a tag with Apple Park. As printed, the first result and Apple Park both use 0. [@tech-maps p.1197]
 - **Not in the book:** `.applePark` and `.searchSpan` are used but never defined. [@tech-maps pp.1194-1195]
-- **Not in the book:** the book shows no code that reacts to the selection changing beyond the binding itself; the Look Around page adds one. [@tech-maps pp.1196-1197]
+- **Not in the book:** code that reacts to the selection changing, beyond the binding itself. The Look Around page's fetch runs when the selection changes, but its trigger is not printed either; see [Look Around previews](lookaroundpreview.md). [@tech-maps pp.1196-1197]
 
 ## Related
 

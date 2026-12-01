@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Custom view controller transitions
-summary: "Write a custom transition only when a stock style or sheet detents cannot do the job, build only the objects the effect needs, and keep it as short as the stock ones."
+summary: "Write a custom transition only when a stock style or sheet detents cannot do the job, build only the objects the effect needs, and keep it from getting in the way."
 aliases: [custom transition, view controller transition, matchedGeometryEffect, transitioning context]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-transitions pp.752-756, ux-transitions pp.758-761, ux-transitions pp.767-774]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom view controller transitions
@@ -22,13 +22,13 @@ In UIKit, every time one view controller presents another, a view controller tra
 - If you want a bottom sheet → use sheet detents, not a custom transition. [@ux-transitions p.771]
 - If the content under a full-screen presentation must stay visible (a blur, transparency) → use `overFullScreen`, not a custom transition. [@ux-transitions p.772]
 - Start from the effect you want and work backwards to the objects it needs. Build only those: extra pieces are work for little payoff. [@ux-transitions pp.768-769; @ux-transitions p.771]
-- Give the transition the same duration as UIKit's own, so it never feels longer than the stock one. [@ux-transitions p.756]
+- Keep it from getting in the way. The author's Spend Stack transition took the same time as UIKit's own, so it felt no longer than the stock one; the book counts that among the reasons it worked. [@ux-transitions p.756]
 - Aim for a transition that people hardly notice and still enjoy. A gratuitous one gets in the way. [@ux-transitions p.752; @ux-transitions p.755]
 - If users may open the wrong item by accident → consider an interactive transition, so a swipe can cancel it before it finishes, as in Photos. Being in control simply feels better, the book argues. [@ux-transitions p.754]
 - Consider a custom transition in onboarding or early in the app, where it can impress people, but keep it light: a weighty one there can lose them for good. [@ux-transitions p.771]
 - Start the transition in two steps: set the presented controller's `modalPresentationStyle` to `.custom`, then assign your delegate to its `transitioningDelegate`. [@ux-transitions p.768]
-- Keep a strong reference to the transitioning delegate; where the author keeps it is on [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md). [@ux-transitions p.760]
-- You don't create or subclass the transition coordinator or the transitioning contexts; UIKit hands them to you when you need them. [@ux-transitions p.767]
+- You typically need a strong reference to the transitioning delegate; where the author keeps it is on [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md). [@ux-transitions p.760]
+- You typically don't create or subclass the transition coordinator or the transitioning contexts; UIKit hands them to you when you need them. [@ux-transitions p.767]
 - In SwiftUI → link the outgoing and incoming views through a namespace with `.matchedGeometryEffect`. SwiftUI presentations work differently, but this is the closest match. [@ux-transitions pp.772-773]
 
 ## How it works
@@ -62,7 +62,7 @@ The cited pages show no SwiftUI code: pp.772-773 name `.matchedGeometryEffect` a
 
 ### UIKit
 
-The delegate lives on the presenting controller, and two assignments start the transition [@ux-transitions p.760; @ux-transitions p.768]. What the delegate vends is on [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md).
+The author typically keeps the delegate on the presenting controller, and two assignments start the transition [@ux-transitions p.760; @ux-transitions p.768]. What the delegate vends is on [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md).
 
 ```swift
 // Adapted from [@ux-transitions p.760; @ux-transitions p.768]
@@ -86,7 +86,7 @@ VoiceOver dismissal of a custom-transition sheet is on [Dismissing modals with V
 ## How to test
 
 - Start the transition and swipe it back before it finishes: an interactive transition should cancel, as tapping the wrong photo in Photos does. [@ux-transitions p.754]
-- Compare the custom transition with the stock one it replaces: it should take no longer. [@ux-transitions p.756]
+- Compare the custom transition with the stock one it replaces: does it get in the way? The book's Spend Stack transition worked partly because it took no longer than UIKit's. [@ux-transitions p.756]
 
 ## Related
 

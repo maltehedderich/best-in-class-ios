@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-color p.533, design-color pp.537-538, a11y-inspector pp.367-369, a11y-inspector pp.375-376, tech-dark-mode p.1109]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Color contrast
@@ -46,7 +46,7 @@ The Color Contrast Calculator, as the book's screenshot shows it [@a11y-inspecto
 
 ## Pitfalls
 
-- A cleared audit warning does not mean 7:1. The fix suggestion in the book's screenshot only aims for a ratio above 3.0. [@a11y-inspector p.367; @design-color p.537]
+- The fix suggestion in the book's screenshot aims for a ratio above 3.0, short of the 7:1 the book calls the gold standard; the book never says which ratio clears an audit warning. [@a11y-inspector p.367; @design-color p.537]
 - **Not in the book:** which threshold the Calculator applies, and how it depends on the text size. The text speaks only of the "recommended" threshold, and the fields appear only in a screenshot. [@a11y-inspector pp.375-376]
 - **Not in the book:** a way to open the Calculator other than the link in a fix suggestion. [@a11y-inspector p.367; @a11y-inspector p.375]
 

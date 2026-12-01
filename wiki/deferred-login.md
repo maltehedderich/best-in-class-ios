@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-onboarding p.625, design-scattering pp.421-422]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Deferring sign-up and login
@@ -21,8 +21,8 @@ Many apps have accounts, and many make people sign up before they can see anythi
 - If you can, don't make people sign in before they have seen what the app does well. [@ux-onboarding p.625]
 - Let people into the app, or let them try parts of it, without first committing to one more login they must create, remember and maintain. [@ux-onboarding p.625]
 - If the app has any sign-up at all → defer it, so people can use the app without one. The book advises this path in general. [@design-scattering p.422]
-- Decide this early, while you sketch the opening flow: draw the splash, the sign-up and the subscription screens side by side and picture each in the finished app. [@design-scattering p.421]
-- Choose the opening flow that brings the app's main value to people fastest. For MiniStocks that means no sign-up up front, a splash that shows as little as possible, and monetization only once the app has proven its value. [@design-scattering pp.421-422]
+- Once you have sketched competing opening flows side by side (the book's sketches are a splash, a sign-up and a subscription screen), it pays to picture each one in the finished app and ask which works better. [@design-scattering p.421]
+- Look for the opening flow that fits the app best. MiniStocks wants to promote its main value as quickly as possible, so the book defers its sign-up, shows as little as possible on the splash, and monetizes only once the app has proven its value. [@design-scattering pp.421-422]
 
 ## How it works
 

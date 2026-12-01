@@ -6,19 +6,19 @@ aliases: [CKSyncEngine, CKSyncEngine.Configuration, CKSyncEngineDelegate, stateS
 domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [tech-cksyncengine pp.1080-1087, tech-cksyncengine pp.1093-1094, tech-cksyncengine p.1098]
+sources: [tech-cksyncengine pp.1078-1087, tech-cksyncengine pp.1093-1094, tech-cksyncengine p.1098]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # CKSyncEngine
 
-`CKSyncEngine` is CloudKit's high-level sync API from iOS 17. You build it from a configuration, tell it what changed locally, and answer its delegate: send records when it asks, apply changes when they arrive [@tech-cksyncengine pp.1080-1082]. The calls belong to neither SwiftUI nor UIKit. The rules around it are on [Syncing with CKSyncEngine](cksyncengine-rules.md).
+`CKSyncEngine` is CloudKit's high-level sync API from iOS 17 [@tech-cksyncengine p.1079]. You build it from a configuration, tell it what changed locally, and answer its delegate: send records when it asks, apply changes when they arrive [@tech-cksyncengine pp.1080-1082]. The calls belong to neither SwiftUI nor UIKit. The rules around it are on [Syncing with CKSyncEngine](cksyncengine-rules.md).
 
 ## When to use
 
-- If you sync CloudKit data on iOS 17 or later → use the engine instead of change tokens, subscriptions and operations by hand. [@tech-cksyncengine p.1080]
+- If you sync CloudKit data on iOS 17 or later → use the engine instead of change tokens, subscriptions and operations by hand. [@tech-cksyncengine p.1078; @tech-cksyncengine p.1080]
 - If you create the engine → do it early, at app launch, from a configuration with a database, a cached state token and a delegate. [@tech-cksyncengine pp.1080-1081]
 - If something changed locally → add it to the engine's pending changes; the engine syncs when its heuristics say so, not at once. [@tech-cksyncengine p.1082]
 - If the engine asks for data → return a batch of `CKRecord`s from `nextRecordZoneChangeBatch`. [@tech-cksyncengine pp.1082-1084]
@@ -93,7 +93,7 @@ func nextRecordZoneChangeBatch(
 }
 ```
 
-Handle the events that matter [@tech-cksyncengine p.1084]; [full listing](../raw/chapters/tech-cksyncengine.md#p1084). Applying the fetched changes (p.1085) is in [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md).
+Handle the events that matter [@tech-cksyncengine p.1084]. The `apply(changes:)` that the fetched-changes case calls updates the model whose id matches each modified record's `recordName` or adds a new one, removes the deletions and saves the store [@tech-cksyncengine p.1085]. Full listings: [p.1084](../raw/chapters/tech-cksyncengine.md#p1084), [p.1085](../raw/chapters/tech-cksyncengine.md#p1085).
 
 ```swift
 func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
@@ -112,25 +112,33 @@ func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
 }
 ```
 
-Queue the zone, the way the book creates it on an account change [@tech-cksyncengine p.1086], and save the token the tip's way [@tech-cksyncengine p.1098]:
-
 ```swift
-mySyncEngine.state.add(pendingDatabaseChanges: [ .saveZone(CKRecordZone(zoneName: MyZone))])
-
-case .stateUpdate(let state):
-    let data = state.stateSerialization
-    try? data.write(to: syncTokenURL)
+// Adapted from [@tech-cksyncengine p.1085]
+func apply(changes: CKSyncEngine.Event.FetchedRecordZoneChanges) {
+  var parks = store.load()
+  for mod in changes.modifications {
+    if let i = parks.firstIndex(where: { $0.id == mod.record.recordID.recordName }) {
+      parks[i].updateWith(record: mod.record)
+    } else {
+      parks.append(Park(record: mod.record))
+    }
+  }
+  for deletion in changes.deletions {
+    parks.removeAll { $0.id == deletion.recordID.recordName }
+  }
+  store.save(parks)
+}
 ```
+
+Queue the zone on an account change, as the book does: `mySyncEngine.state.add(pendingDatabaseChanges: [ .saveZone(CKRecordZone(zoneName: MyZone))])` [@tech-cksyncengine p.1086].
 
 ## Gotchas
 
-- Persist the `stateSerialization` of every `.stateUpdate`; without it the engine fetches the whole record zone at the next launch. Read the saved token back into the configuration. [@tech-cksyncengine p.1081; @tech-cksyncengine p.1098]
-- The book stores the token two ways: the tip writes `stateSerialization` straight to a file (`write(to:)`), and the example JSON-encodes the token into `UserDefaults`. It does not say which is right or whether the type supports the first. [@tech-cksyncengine p.1098; @tech-cksyncengine p.1094]
+- Persist the `stateSerialization` of every `.stateUpdate` and read it back into the configuration; without it the engine fetches the whole record zone at the next launch. The book stores it two ways: the tip writes it straight to a file (`let data = state.stateSerialization`, then `try? data.write(to: syncTokenURL)`), and the example JSON-encodes it into `UserDefaults`. It does not say which is right or whether the type supports the first. [@tech-cksyncengine p.1081; @tech-cksyncengine p.1098; @tech-cksyncengine p.1094]
 - The setup snippet types the token `ChangeToken?` and reads it with `cachedToken()`. The example types it `CKSyncEngine.State.Serialization?`. Neither `ChangeToken` nor `cachedToken()` is defined. [@tech-cksyncengine p.1080; @tech-cksyncengine p.1093]
-- **Not in the book:** the bodies of `cachedToken()`, `store.saveSyncToken`, `handleAccountChange` and `store.park(for:)`. The listings call them without printing them. [@tech-cksyncengine pp.1083-1085]
-- The zone snippet calls the engine `mySyncEngine` with `MyZone`, where other samples use `engine`. [@tech-cksyncengine p.1086]
-- The book prints the model's update method as `updateWith(record:)` in the apply example (p.1085); the full example names it differently, see the linked page. [@tech-cksyncengine p.1085]
-- Queuing does not sync. The system picks the moment. [@tech-cksyncengine p.1082]
+- **Not in the book:** the bodies of `cachedToken()`, `store.saveSyncToken`, `handleAccountChange`, `store.park(for:)`, `store.load()` and `store.save(_:)`. The listings call them without printing them. [@tech-cksyncengine pp.1083-1085]
+- The zone call names the engine `mySyncEngine` and passes `MyZone`, where other samples use `engine`. [@tech-cksyncengine p.1086]
+- The apply loop calls the model's update method `updateWith(record:)`; the full example names it differently, see [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md#gotchas). [@tech-cksyncengine p.1085]
 
 ## Related
 

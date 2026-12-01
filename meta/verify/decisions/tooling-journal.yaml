@@ -1,0 +1,33 @@
+cluster: tooling-journal
+decisions:
+  - id: launch-arguments-1
+    decision: fixed
+    note: "Split into two bullets with the book's purposes (p.1426): the focus debugger overlay shows which view has focus (Journal spelling, Usage has the other); -UITraitCollectionChangeLoggingEnabled shows exactly when a trait collection changes and the details."
+  - id: launch-arguments-2
+    decision: fixed
+    note: "Now the author's opinion: an environment variable serves a toggle such as forcing Pro better; he thinks of launch arguments as checks at launch (p.1427)."
+  - id: environment-variables-1
+    decision: fixed
+    note: "When to use: the author prefers an environment variable, in his opinion better for the Pro toggle. Tips: the at-any-point versus at-launch split is how he thinks of the two, and the book says to think of them separately (p.1427)."
+  - id: info-plist-keys-1
+    decision: fixed
+    note: "Gap limited to the Journal's pages; one navigation line says other chapters go further for NSExtensionActivationRule (nsextensioncontext), NSExtensionPrincipalClass (share-and-action-extensions, which cites tech-extensions p.1318) and CoreSpotlightContinuation (spotlight). No citation needed, so sources unchanged."
+  - id: vmmap-1
+    decision: fixed
+    note: "'in some cases', as p.1443 says, instead of 'often'."
+  - id: plutil-1
+    decision: fixed
+    note: "When to use and the Usage lead-in now present JSON editing as the author's habit (pp.1447-1448)."
+  - id: plutil-2
+    decision: fixed
+    note: "Split the two joined blocks into the four snippets the book prints, each introduced with its own page: json (p.1447), xm1 (p.1448), -insert/-replace/-remove (p.1448), -lint with its output (p.1448). xm1 stays as printed; the Tips bullet already flags it."
+  - id: xcode-schemes-1
+    decision: fixed
+    note: "Summary (manifest first) and intro drop 'debugging setup' and 'region': the uses are now p.1453's (larger organizations streamline development, indies keep one per store, the author passes launch arguments and changes the simulator language) plus p.1448's language scheme. The region route stays a navigation line to testing-localization. Same wording fixed in the echoes on developer-tooling (Pages list) and development-assets (Related), both in this cluster."
+  - id: xcode-schemes-2
+    decision: fixed
+    note: "Restated from pp.1448-1450 (a scheme can manage one target or several, every scheme can do different things); 'a configuration of a target' and the unsupported 'as many as you need' cut, so no journal-environment range was added."
+  - id: book-scope-1
+    decision: fixed
+    note: "Now: the author calls design likely the most important thing, though not the only one, and the book primarily about design in a broad sense, a lesson from his early apps (p.7)."
+notes: "All 10 findings held against the raw pages. Manifest: summary of xcode-schemes only."

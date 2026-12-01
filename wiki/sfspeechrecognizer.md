@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1179-1181]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Speech recognition
@@ -19,7 +19,7 @@ The Speech framework mostly revolves around one class, `SFSpeechRecognizer`. It 
 ## When to use
 
 - If you need live or recorded audio as text → create a recognizer, a request and a task. [@tech-machine-learning pp.1179-1181]
-- If you transcribe live audio → use `SFSpeechAudioBufferRecognitionRequest` and test on a device. [@tech-machine-learning p.1179]
+- If you transcribe live audio → use `SFSpeechAudioBufferRecognitionRequest` and test on a device. [@tech-machine-learning pp.1179-1180]
 - If you want caption generators or video transcription → the book lists them as fitting uses. [@tech-machine-learning p.1181]
 
 ## Setup
@@ -47,6 +47,7 @@ Create the request and give it a task; the closure publishes the text and tears 
 ```swift
 // Adapted from [@tech-machine-learning p.1180]
 private let recognizer = SFSpeechRecognizer()
+private var task: SFSpeechRecognitionTask! = nil
 private lazy var request: SFSpeechAudioBufferRecognitionRequest = {
     let req = SFSpeechAudioBufferRecognitionRequest()
     req.shouldReportPartialResults = true
@@ -60,7 +61,7 @@ task = recognizer.recognitionTask(with: request) { result, error in
         finished = analyzedResult.isFinal
     }
     if error != nil || finished {
-        // … stops the engine, removes the tap builds `reason` from the error, or "Finished."
+        // … stops the engine, removes the tap, builds `reason` from the error, or "Finished."
         self.tearDown(with: reason)
     }
 }

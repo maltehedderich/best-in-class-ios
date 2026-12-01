@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-switch-control pp.88-91, a11y-switch-control pp.94-96, a11y-switch-control pp.98-99, a11y-preferences pp.274-275, a11y-voice-control p.111]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Switch Control
@@ -30,7 +30,7 @@ Switch Control lets people with limited mobility use an iPhone or iPad through s
 - If a task takes an accessibility user five steps where a touch user needs one swipe → shorten it; the fix is usually a few lines of code. [@a11y-switch-control pp.95-96]
 - If a cheap action, such as revealing a photo's caption, would help each time an element is reached → run it on focus; see [Running actions when an element gains focus](actions-on-accessibility-focus.md). [@a11y-switch-control p.96]
 - If Switch Control is on → relax timeouts, such as the time allowed to enter a two-factor code. [@a11y-switch-control p.98]
-- If the screen shows sensitive information → offer a toggle to show or hide it. Switch hardware is often mounted on a wheelchair, so people nearby can see the screen. [@a11y-switch-control p.98]
+- If the screen shows sensitive information → consider a toggle to show or hide it, so switch users control whether it appears. Switch hardware is often mounted on a wheelchair, so people nearby can see the screen. [@a11y-switch-control p.98]
 
 ## How it works
 

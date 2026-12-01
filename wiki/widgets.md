@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1387, tech-widgetkit p.1391, tech-widgetkit pp.1396-1398, tech-widgetkit pp.1400-1402, ux-loading-states p.731]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Widgets
@@ -20,22 +20,23 @@ WidgetKit (iOS 14 and later) puts small, glanceable pieces of an app on the Home
 
 - Show information that is useful and timely enough to act on; that is what a widget is for. [@tech-widgetkit p.1381]
 - Start with one widget and get it right. Ask three questions: what quick, useful information can it show, should the user act on it (an interactive widget), and which sizes fit. Ship that, then add sizes, options and places. [@tech-widgetkit p.1400]
+- For a fuller plan, the book relays the questions Apple's article on getting started with WidgetKit proposes: which features each platform has, other frameworks to use, the required appearances and sizes, what powers content updates, animation, interactivity (deep links, buttons, toggles), configuration options, Smart Stack visibility and functional constraints. [@tech-widgetkit p.1387]
 - Limit the sizes on offer with `.supportedFamilies`; the book's first widget passes `[.systemSmall]`. Without it the widget offers every size. [@tech-widgetkit p.1391]
-- Add the widget as a WidgetKit extension target. Keep models in a framework or Swift package, and share data with the app through an app group. [@tech-widgetkit p.1381]
+- Add the widget as a WidgetKit extension target, where the usual extension rules apply: data or models in a framework or Swift package will help, and you will want shared app groups. [@tech-widgetkit p.1381]
 - Ask for the fewest updates that keep the widget useful: once a day for some apps, once a minute for others. The system decides, and no update is guaranteed. [@tech-widgetkit pp.1381-1382]
-- Before you lay out content, check for a signed-out user and for empty data, and show a sign-in or empty view instead. [@tech-widgetkit p.1397]
+- Expect production questions such as a user who is not signed in. The book's adapted production view answers them before it lays out content: it checks for a signed-out user, then for empty data, and shows a sign-in or empty view instead. [@tech-widgetkit p.1397]
 - Read `widgetFamily` from the environment and give each size its own view where the content needs it. [@tech-widgetkit p.1385; @tech-widgetkit pp.1397-1398]
 - If users should act from the widget → use a `Button` or `Toggle` driven by an App Intent (iOS 17 and later); the details are on [Interactive widgets](interactive-widgets.md). [@tech-widgetkit pp.1384-1385]
-- Tell people the app has widgets and how to add them, with a callout, a tip or a guide screen; many still find widgets tricky to set up. Up Ahead has a widget guide in its settings; Buffer lists its widgets, like the system gallery, with the steps to add one. [@tech-widgetkit pp.1400-1402]
+- Widgets can still be tricky to set up, so the author thinks it a good idea to tell people the app has widgets, and even how to add them, with a callout, a tip or something similar. Up Ahead has a widget guide in its settings; Buffer lists its widgets, like the system gallery, with the steps to add one. [@tech-widgetkit pp.1400-1402]
 
 ## How it works
 
 - WidgetKit renders the widget's views in a separate process, so the system knows ahead of time what each widget will show. [@tech-widgetkit p.1381]
 - A `TimelineProvider` vends dated entries plus a policy that says what to do when the entries run out: `atEnd`, `.after(Date)` or `.never`. The provider, entry and reload calls are on [TimelineProvider and the widget building blocks](timelineprovider.md). [@tech-widgetkit pp.1382-1383]
 - Every requested update spends from a budget. The system weighs whether the app is in the foreground, the last reload and how often the widget is viewed, and keeps retuning from the last 24 hours of use. [@tech-widgetkit pp.1381-1382]
-- A widget can always open its app; on iOS 17 and later its buttons and toggles can also change data and reload with animation. [@tech-widgetkit p.1384]
+- Widgets have always been able to open their app through a link; on iOS 17 and later its buttons and toggles can also change data and reload with animation. [@tech-widgetkit p.1384]
 - Some reloads cost no budget, as Apple documents: while the app is in the foreground or has an active audio or navigation session, when the widget runs an app intent (a tapped button, a flipped toggle) or an animation, and when the locale, Dynamic Type or accessibility settings change. [@tech-widgetkit p.1382]
-- The placeholder a widget shows while loading masks private data, and its shapes match the finished layout almost one to one. That is why the book accepts it while it warns against skeleton screens in apps. [@ux-loading-states p.731]
+- A widget's placeholder looks like a skeleton screen, but the book says the two are not the same, for two reasons: its placement promises the finished interface, which it always matches one to one, and it masks sensitive data. [@ux-loading-states p.731]
 
 Where each family can appear, as the book's table lists it (accessory corner is watchOS only) [@tech-widgetkit pp.1385-1387]:
 

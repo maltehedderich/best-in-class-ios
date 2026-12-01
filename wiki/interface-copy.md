@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-copy pp.541-547, design-voice p.439]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Interface copy
@@ -23,7 +23,7 @@ Copy, the text an app shows, is part of its design, and the book wants it treate
 - If you are not sure who the audience is → assume a general one, and be very direct, polite and simple. [@design-copy p.542]
 - Word the same situation for the audience at hand: a grocery list app and an app that mimics API calls for developers should not report a failure the same way. [@design-copy pp.542-543]
 - Don't talk like a programmer. "Initiate Avatar Upload Request" on an avatar placeholder is verbose, confusing and plain weird to most people. [@design-copy pp.543-544]
-- Never let the errors themselves do the talking: no raw exception text in an alert. [@design-copy p.544]
+- Worse than programmer wording is letting the errors themselves do the talking, such as raw exception text in an alert; avoid it. [@design-copy p.544]
 - Avoid jargon unless your target market is other developers, and even then go easy on it. [@design-copy p.544]
 - Keep in mind who you are talking to, so that people never notice who is talking to them: a programmer or a designer. [@design-copy p.544]
 - Choose error wording on purpose, because it carries the voice: two alerts that report the same network error feel miles apart when one is silly and the other serious ([App voice](app-voice.md)). [@design-voice p.439]
@@ -53,7 +53,7 @@ Short labels let people get a feel for an interface by scanning it [@design-copy
 ## Pitfalls
 
 - Writing for yourself: developers write comments and notes to fix things later, and then ship copy that reads the same way. [@design-copy p.544]
-- An explanation of how a feature works instead of why to use it: the first Clear Cache draft explains where the cache lives and what it holds, and people skip it. [@design-copy pp.546-547]
+- A first draft that runs long: the first Clear Cache draft is a technical paragraph on the local cache and what it holds, and people won't read it. The fix is a sentence or two on why to use the option. [@design-copy pp.546-547]
 - **Not in the book:** what the tech-savvy version of the failed-feed copy looks like; the slide names three audiences but shows copy for two. [@design-copy pp.542-543]
 
 ## How to test

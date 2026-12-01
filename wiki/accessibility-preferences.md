@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.227-236, a11y-adaptable pp.244-246, a11y-notifications pp.246-250, a11y-preferences pp.270-272, a11y-settings pp.353-355]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Reacting to accessibility settings
@@ -23,7 +23,7 @@ An adaptable interface follows the user's accessibility settings, not only the d
 - If the user changes a setting in Settings while your screen is loaded → the screen shows the change when they come back, without a reload or a relaunch. [@a11y-adaptable p.230]
 - In UIKit, keep the reads and the publishers in one shared object and reuse it; the book subscribes to the same publisher in a blur subview and in its view controller. [@a11y-adaptable p.231; @a11y-adaptable p.236]
 - If reading the values directly suits your architecture better → do that. The shared object pays off because the same accessibility logic recurs across an app. [@a11y-adaptable p.236]
-- In UIKit, observe with a Combine publisher from `NotificationCenter` and keep the subscription. Selector observers are an Objective-C carryover, and block observers invite retain cycles. Any of the three works; pick what your codebase can maintain. [@a11y-notifications pp.248-250]
+- In UIKit, any of three observer routes works; pick what your codebase can maintain. The author favors a Combine publisher from `NotificationCenter`, with the subscription stored; selector observers are an Objective-C carryover, and block observers are prone to retain cycles. [@a11y-notifications pp.248-250]
 - In the subscriber, read the matching `UIAccessibility` property to learn the new state, as the book's samples do. [@a11y-notifications p.250]
 - In SwiftUI, read the setting with `@Environment` and a key path and declare the view for both states. No observer code is needed: the value updates and SwiftUI re-renders `body`. [@a11y-preferences pp.270-271; @a11y-adaptable p.235]
 - The properties of the system's `AccessibilitySettings` struct have change notifications too; observe them with the same pattern. [@a11y-settings p.353; @a11y-settings p.355]

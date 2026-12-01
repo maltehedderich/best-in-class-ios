@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1406]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Add a widget
@@ -27,21 +27,22 @@ When this playbook is done, the app ships one widget that shows timely informati
 
 ## Steps
 
-1. **Add a WidgetKit extension target.** A widget is its own extension, so the usual extension rules apply: keep models and data code in a framework or Swift package that the app and the extension both use. [@tech-widgetkit p.1381] See [Widgets](widgets.md).
+1. **Add a WidgetKit extension target.** A widget is its own extension, so the usual extension rules apply: models and data code in a framework or Swift package that the app and the extension both use will help. [@tech-widgetkit p.1381] See [Widgets](widgets.md).
 2. **Share data through an app group.** Enable App Groups on the app target and on the widget extension target, then read and write the shared values through `UserDefaults(suiteName:)`. [@tech-widgetkit pp.1393-1394] **Not in the book:** how to create and name the group identifier; see [App Groups](app-groups.md).
 3. **Model an entry.** Define a struct that adopts `TimelineEntry`. The protocol requires a `date`, which tells WidgetKit when to show the entry; the rest is your own data. [@tech-widgetkit p.1388] See [TimelineProvider and the widget building blocks](timelineprovider.md).
 4. **Write the provider and pick a reload policy.** A `TimelineProvider` supplies a placeholder entry for the widget gallery, a snapshot, and the timeline: dated entries plus a policy for what happens after the last one, `atEnd`, `.after(Date)` or `.never`. [@tech-widgetkit pp.1382-1383; @tech-widgetkit p.1388] Ask for the fewest updates that keep the widget useful: every update spends from a budget, and the system has the final say. [@tech-widgetkit pp.1381-1382] See [TimelineProvider and the widget building blocks](timelineprovider.md) and [Widgets](widgets.md).
 5. **Declare the widget.** A `Widget` struct with a `kind` string returns a `StaticConfiguration(kind:provider:)` that builds the view, and sets `.supportedFamilies`, `.configurationDisplayName` and `.description`. Without `.supportedFamilies`, every size is on offer. [@tech-widgetkit p.1391] Several widgets go in a `WidgetBundle`. [@tech-widgetkit p.1388] **Not in the book:** how a `WidgetBundle` is declared; see [TimelineProvider and the widget building blocks](timelineprovider.md).
 6. **Build a view per size, with the signed-out and empty states first.** Before it lays out content, the view checks for a signed-out user and for empty data and shows a view for each; then it switches on `widgetFamily` from the environment. [@tech-widgetkit pp.1397-1398] Only `Button` and `Toggle` are interactive and lists don't work at all; an unsupported view shows a giant red X. [@tech-widgetkit pp.1383-1384] See [Widgets](widgets.md). **Not in the book:** the case names of the families other than small, medium and large; see [Widgets](widgets.md).
-7. **Make it interactive (iOS 17 and later).** Give a `Button` or `Toggle` an App Intent; the widget runs it, and the timeline reloads with an animation. [@tech-widgetkit pp.1384-1385] Keep the state the intent changes in the app group, and end the timeline with `.never` so it reloads when the intent fires. The book's sample uses the same intent in the app target and in the widget. [@tech-widgetkit pp.1393-1396] See [Interactive widgets](interactive-widgets.md). **Not in the book:** a `Toggle` sample; see [Interactive widgets](interactive-widgets.md).
-8. **Reload only the widget that changed.** When the app changes data a widget shows, reload that widget by its kind with `WidgetCenter.shared.reloadTimelines(ofKind:)`. `reloadAllTimelines()` can drain the budget, and reloads past it risk being ignored. An Objective-C app calls `WidgetCenter` through a Swift shim, because those APIs exist only in Swift. [@tech-widgetkit pp.1398-1399] See [TimelineProvider and the widget building blocks](timelineprovider.md).
+7. **Make it interactive (iOS 17 and later).** Give a `Button` or `Toggle` an App Intent; the widget runs it, and the timeline reloads with an animation. [@tech-widgetkit pp.1384-1385] If the content only changes when the user acts, end the timeline with `.never`, as the book's counter sample does: the app or the button tap reloads it. The sample keeps the count in the app group's shared defaults and uses the same intent in the app target and in the widget. [@tech-widgetkit pp.1382-1383; @tech-widgetkit pp.1393-1396] See [Interactive widgets](interactive-widgets.md). **Not in the book:** a `Toggle` sample; see [Interactive widgets](interactive-widgets.md).
+8. **Consider reloading only the widget that changed.** When the app changes data a widget shows, consider reloading just that widget by its kind with `WidgetCenter.shared.reloadTimelines(ofKind:)`. `reloadAllTimelines()` is not always wise: it can deplete the budget, and reloads past it risk being ignored. An Objective-C app calls `WidgetCenter` through a Swift shim, because those APIs exist only in Swift. [@tech-widgetkit pp.1398-1399] See [TimelineProvider and the widget building blocks](timelineprovider.md).
 9. **Help it rise in Smart Stacks.** Optional. Donate the intent that powers the widget when people run it often, declare a `RelevantIntent` for a time that matters later, or give entries a `TimelineEntryRelevance` score. [@tech-widgetkit pp.1402-1405] See [Smart Stack relevance](smart-stack-relevance.md).
-10. **Tell people the widget exists.** Many still find widgets tricky to set up, so add a callout, a tip or a guide screen that says the app has widgets and how to add one. [@tech-widgetkit pp.1400-1402] See [Widgets](widgets.md).
+10. **Consider telling people the widget exists.** Widgets can still be tricky to set up, so the author thinks a callout, a tip or something similar that says the app has widgets, and even how to add one, is a good idea. [@tech-widgetkit pp.1400-1402] See [Widgets](widgets.md).
 11. **Grow it later.** Once the first widget works, add sizes, more or less information, configuration options, and places such as StandBy. [@tech-widgetkit p.1400] See [Widgets](widgets.md).
 
 ## Done when
 
-- The widget shows in the gallery under its display name and description, and can be added the way a user would: press and hold the Home Screen, tap +, find the app, choose the widget. [@tech-widgetkit p.1391; @tech-widgetkit p.1402]
+- The widget shows in the gallery under its display name and description. [@tech-widgetkit p.1391]
+- It can be added with the steps Buffer's in-app widget guide lists: press and hold the Home Screen, tap +, scroll to the app and choose a widget. [@tech-widgetkit p.1402]
 - No size it offers shows the red X. [@tech-widgetkit p.1384]
 - A signed-out user and empty data each get their own view. [@tech-widgetkit p.1397]
 - Data the app changes reaches the widget after a reload of its kind, and an interactive widget shows the new value after its button runs. [@tech-widgetkit p.1396; @tech-widgetkit p.1399]

@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [tech-scenes pp.1205-1210, tech-scenes pp.1216-1222]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Multiple windows
@@ -19,13 +19,13 @@ Since iOS 13, an app can open several windows of itself so people can multitask.
 ## Rules
 
 - Support multiple windows in every iPadOS app. Only very specialized apps have a reason to opt out, such as a medical app that fills the screen with a 3D model of the body. [@tech-scenes p.1205; @tech-scenes p.1210; @tech-scenes p.1222]
-- Make architecture choices the way a macOS app would, not a single-window iOS app. [@tech-scenes p.1222]
+- When you weigh architecture choices, it helps to think in terms of macOS rather than iOS. [@tech-scenes p.1222]
 - Don't branch on `UIDevice.current.userInterfaceIdiom == .pad`: an iPad window can be small. Build adaptive views instead: Auto Layout rather than hard frame math in UIKit, `ViewThatFits` and size classes in SwiftUI. The code is on [Adapt with size classes](size-classes.md). [@tech-scenes pp.1216-1217]
 - Keep state that belongs to one window off singletons. A singleton fits settings that every window honors, such as accessibility settings. [@tech-scenes p.1218]
 - If the data a window shows is deleted or changed a lot in another window → notice it (Combine or any other way) and, if the view is on screen, offer to restore the data or close the view automatically. The author shows an alert with a restore option. [@tech-scenes pp.1217-1218]
 - Offer "Open in a New Window" in context menus, as Apple's own apps do. In SwiftUI, use `openWindow` and pass the model's identifier, not the model; the sample is on [Scenes in SwiftUI](multiple-windows-swiftui.md). [@tech-scenes p.1219]
 - Accept drags and drops on any control that holds user-editable data, such as a profile photo, text or a URL, so people can move data between windows. [@tech-scenes p.1220]
-- In UIKit, offer pinch to open: implement `collectionView(_:sceneActivationConfigurationForItemAt:point:)` and return an activation configuration, or install `UIWindowScene.ActivationInteraction` on any other view. A pinch out then opens the window in the prominent style. [@tech-scenes p.1221]
+- If you want pinch to open in UIKit → implement `collectionView(_:sceneActivationConfigurationForItemAt:point:)` and return an activation configuration, or install `UIWindowScene.ActivationInteraction` on any other view. A pinch out then opens the window in the prominent style. [@tech-scenes p.1221]
 
 ## How it works
 
@@ -38,7 +38,7 @@ The multitasking modes that put your app in a window, and they can combine (Spli
 | Split View | Two apps share the screen, with a divider that sets their widths |
 | Picture in Picture | Video only: a small window keeps playing after the user leaves the app |
 
-- A window plays one of two roles: the primary window reaches every part of the app; an auxiliary window serves one task, such as editing a photo. [@tech-scenes p.1209]
+- You can think of a window as playing one of two roles. There is always a primary window, from which every part of the app is reachable; there may be an auxiliary window, likely more specialized, perhaps for one task such as editing a photo. [@tech-scenes p.1209]
 - UIKit manages windows as scene sessions (`UISceneSession`), each vended through a `UISceneDelegate` and a `UISceneConfiguration`. This departs from the app delegate, which used to manage much of the app's lifecycle. The setup is on [Scenes in UIKit](multiple-windows-uikit.md). [@tech-scenes p.1210]
 
 You can suggest a presentation style for a window [@tech-scenes pp.1209-1210]:
@@ -71,14 +71,14 @@ A multiplatform SwiftUI app can ask whether multiple windows are supported. The 
 
 ### UIKit
 
-The cited pages show no UIKit code for pinch to open; the scene manifest, configuration and activation request are on [Scenes in UIKit](multiple-windows-uikit.md).
+The cited pages show no UIKit code for pinch to open (the Quick Look chapter's interaction sample is on [QLPreviewController and quickLookPreview](qlpreviewcontroller.md)); the scene manifest, configuration and activation request are on [Scenes in UIKit](multiple-windows-uikit.md).
 
 ## Pitfalls
 
 - Depending on the architecture, a change in one window may or may not show in the other. [@tech-scenes p.1206]
 - The book prints the key path as `.\supportsMultipleWindows`; the correct form is `\.supportsMultipleWindows`. [@tech-scenes p.1216]
 - The author could not confirm whether `supportsMultipleWindows` is true on visionOS. [@tech-scenes p.1216]
-- **Not in the book:** p.1221 names the collection view method and `UIWindowScene.ActivationInteraction` but prints no code for either, nor the activation configuration they return. [@tech-scenes p.1221]
+- **Not in the book:** p.1221 names the collection view method but prints no code for it, nor the activation configuration it returns. The Quick Look chapter prints `UIWindowScene.ActivationInteraction` returning a Quick Look activation configuration; see [QLPreviewController and quickLookPreview](qlpreviewcontroller.md). [@tech-scenes p.1221]
 - **Not in the book:** pp.1209-1210 say you can suggest a presentation style but name no API for it, apart from Quick Look's `QLPreviewSceneActivationConfiguration`. [@tech-scenes pp.1209-1210]
 - **Not in the book:** pp.1217-1218 print no code for noticing that another window deleted or changed the data. [@tech-scenes pp.1217-1218]
 

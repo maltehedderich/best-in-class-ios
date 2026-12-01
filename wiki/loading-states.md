@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-loading-states pp.722-725, ux-loading-states pp.728-733]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Loading states
@@ -24,7 +24,7 @@ Apps fetch from the network and load large data sets, so loading will happen, an
 - Prefer determinate loading, which shows what is done and what is left. If the load may take longer than 10 seconds → determinate is the only way, or the app seems broken or frozen. [@ux-loading-states pp.723-724]
 - If the load takes only a few seconds (a feed or list fetched when the app opens) → an indeterminate spinner is fine; determinate detail, and the text that usually comes with it, can distract. [@ux-loading-states p.729]
 - If a longer load cannot measure bytes → chunk the work into countable operations. Four data sets to fetch give four steps, each a quarter of the progress. [@ux-loading-states p.729]
-- Pair chunked progress with a label that updates as each chunk finishes ("2 of 4 workouts loaded"), move the bar in step, and animate it so it does not jump. [@ux-loading-states p.729]
+- Pair chunked progress with a label that updates as each chunk finishes ("2 of 4 workouts loaded"), move the bar in step. You can animate it too, so it moves smoothly instead of jumping. [@ux-loading-states p.729]
 - If a load runs past about five seconds → tell people it is still moving, with text or a count such as "2 of 6 Workouts". Plan for this even when you do not expect slow loads. [@ux-loading-states p.732]
 - Word loading labels for people, not programmers: "860 kilobytes fetched of 23,434 kilobytes" means little to most. Use Foundation's formatters so counts and sizes read right ("1 item left", "3 mb"); see [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md). [@ux-loading-states pp.732-733]
 - Avoid the load altogether where you can: fetch updates in the background with iOS's background APIs, so people return to content and not to a spinner. [@ux-loading-states p.733]

@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [tech-scenes pp.1210-1214]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Scenes in UIKit
@@ -44,7 +44,7 @@ UIKit manages windows as scene sessions (`UISceneSession`). A scene delegate ven
 | `session.stateRestorationActivity` | property | The activity saved for scene restoration | [@tech-scenes p.1212] |
 | `UISceneSessionActivationRequest(role:userActivity:options:)` | initializer | A request to open a scene, here with `.windowApplication` | [@tech-scenes pp.1213-1214] |
 | `UIWindowScene.ActivationRequestOptions` | type | Options of the request; `placement = nil` lets UIKit decide | [@tech-scenes p.1213] |
-| `UIApplication.shared.activateSceneSession(for:errorHandler:)` | method | Sends the request; the closure receives an error | [@tech-scenes p.1214] |
+| `UIApplication.shared.activateSceneSession(for:) { … }` | method with a trailing closure | Sends the request; the closure receives an error | [@tech-scenes p.1214] |
 | `NSUserActivityTypes` | Info.plist key | Registers the activity types a scene may be opened with | [@tech-scenes p.1214] |
 
 ## Example

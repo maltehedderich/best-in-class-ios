@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-notifications pp.1229-1233]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Local notifications and triggers
@@ -33,12 +33,12 @@ A local notification is scheduled on the device with three parts: content, a tri
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
 | `UNMutableNotificationContent` | class | The content: `title`, `body`, `userInfo`, `categoryIdentifier` and `sound` | [@tech-notifications p.1230] |
-| `UNNotificationTrigger` | class | The base of the three triggers below | [@tech-notifications p.1232] |
+| `UNNotificationTrigger` | type | The book introduces the three triggers below as the ways to use it | [@tech-notifications p.1232] |
 | `UNTimeIntervalNotificationTrigger(timeInterval:repeats:)` | initializer | Fires after a set amount of time | [@tech-notifications p.1230; @tech-notifications p.1233] |
 | `UNCalendarNotificationTrigger` | class | Fires at a time or day given as `Date` structures | [@tech-notifications p.1233] |
 | `UNLocationNotificationTrigger` | class | A geofence: it takes a `CLRegion` and fires on entering or leaving it | [@tech-notifications p.1233] |
 | `UNNotificationRequest(identifier:content:trigger:)` | initializer | Bundles content and trigger under an identifier | [@tech-notifications p.1230] |
-| `add(_:withCompletionHandler:)` | method of the center | Schedules the request and reports an error | [@tech-notifications p.1231] |
+| `add(_:)` | method of the center | Schedules the request; the trailing closure reports an error | [@tech-notifications p.1231] |
 | `removeAllPendingNotificationRequests()` | method of the center | Clears scheduled requests; the sample calls it before `add` | [@tech-notifications p.1231] |
 
 ## Example

@@ -1,20 +1,20 @@
 ---
 type: tool
 title: Auditing a screen with Accessibility Inspector
-summary: "Run Audit on each screen and fix what it lists: missing labels, low contrast, text that does not scale. Narrow the categories when you test one concern."
+summary: "Run Audit on each screen and fix what it lists, such as missing Big Three values, low contrast and text that does not scale. Narrow the categories when you test one concern."
 aliases: [Run Audit, Audit mode, accessibility scan, audit options]
 domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-inspector pp.365-369, a11y-inspector pp.374-375]
+sources: [a11y-inspector p.359, a11y-inspector pp.365-369, a11y-inspector pp.374-375]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Auditing a screen with Accessibility Inspector
 
-Audit is the second mode of [Accessibility Inspector](accessibility-inspector.md). It scans the interface of the chosen process and lists potential accessibility issues, where they are, and how to fix them. [@a11y-inspector pp.365-367]
+Audit is the second mode of [Accessibility Inspector](accessibility-inspector.md). It scans the interface of the chosen process and lists potential accessibility issues, for example elements that lack some of their "Big Three" values [@a11y-inspector p.359], where they are, and how to fix them [@a11y-inspector pp.365-367].
 
 ## When to use
 
@@ -24,7 +24,7 @@ Audit is the second mode of [Accessibility Inspector](accessibility-inspector.md
 
 ## Setup
 
-Choose the process first, as described on [Accessibility Inspector](accessibility-inspector.md), then switch to the Audit mode. The audit covers the whole chosen process. [@a11y-inspector pp.365-366]
+Choose the process first; which one to pick is on [Accessibility Inspector](accessibility-inspector.md). Then switch to the Audit mode. [@a11y-inspector pp.365-366]
 
 ## Usage
 

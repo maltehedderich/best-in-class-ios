@@ -1,0 +1,33 @@
+cluster: a11y-settings-apis
+decisions:
+  - id: uiaccessibility-notifications-1
+    decision: fixed
+    note: "'The sample comments add that, unlike VoiceOver, they typically need no interface elements hidden or shown', as the comments of pp.265-266 say."
+  - id: uiaccessibility-notifications-2
+    decision: fixed
+    note: "Summary (page and manifest): 'whether you post or observe each one, and the status property an observed one pairs with'; the posted ones have none in the table either."
+  - id: voiceover-announcements-1
+    decision: fixed
+    note: "Summary (page and manifest): 'a change that updates the interface or the experience' (p.256) and 'when you must act once it is over', as the body says; the observer fires whether or not the announcement succeeded."
+  - id: voiceover-announcements-2
+    decision: fixed
+    note: "The rule now says 'post an AccessibilityNotification of the zoom quantity', as p.340 does, and points to the Pitfall on which level the sample speaks."
+  - id: assistive-technology-status-1
+    decision: fixed
+    note: "Rule and summary (page and manifest) name an animation where scanning might not make sense, the only case of pp.261-262; 'interaction' is cut. Also weighed the checker's note on line 24: the rule now keeps the comment's 'perhaps a bottom custom modal and a default UIKit presentation' (p.255)."
+  - id: accessibilitysettings-1
+    decision: fixed
+    note: "Widened sources by a11y-settings p.355 (manifest first), whose first takeaway calls it a struct; the intro and the Symbols row cite it."
+  - id: accessibilitysettings-2
+    decision: fixed
+    note: "'the book calls the deep link openSettings(for:) useful there; its sample builds one button per Settings screen' (pp.348-349)."
+  - id: accessibilitysettings-3
+    decision: fixed
+    note: "Added a // … marker before the ForEach for the dropped Form and Section lines of p.349, and a full-listing link."
+  - id: animated-images-preference-1
+    decision: fixed
+    note: "Summary (page and manifest): 'Play animated images such as GIFs only when …', with no rule for other content."
+  - id: assistive-access-1
+    decision: fixed
+    note: "'The mode does not necessarily ask you to rework your app into something entirely different', the hedge of p.352; the next rule still offers the streamlined interface of pp.352-353."
+notes: "All ten findings held against the raw pages."

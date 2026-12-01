@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-pointer pp.904-907, ux-pointer pp.909-911]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIPointerInteraction
@@ -46,6 +46,10 @@ A lift effect on a plain view [@ux-pointer pp.904-905]; [full listing](../raw/ch
 
 ```swift
 // Adapted from [@ux-pointer pp.904-905]
+let boxView = UIView(frame: .zero)
+// Add box view to hierarchy, see code sample in
+// Demo project for complete setup...
+
 let pointerInteraction = UIPointerInteraction(delegate: self)
 boxView.addInteraction(pointerInteraction)
 
@@ -100,7 +104,7 @@ region: UIPointerRegion, animator: UIPointerInteractionAnimating) {
 - **Not in the book:** the reveal sample uses `dynamicView` and shows no code for creating it or for setting its first `alpha`. [@ux-pointer p.910]
 - **Not in the book:** the sample's `styleFor` returns a beam, so the page does not show how `UIPointerRegion` limits where the style applies. [@ux-pointer p.910]
 - **Not in the book:** the hover effect (tint, scale, shadow) is described on p.904, but no UIKit code for it is printed. [@ux-pointer p.904]
-- SwiftUI has no matching API; track hover with `.onHover`. [@ux-pointer p.910]
+- For revealing elements on hover, SwiftUI has no specific API; track hover with `.onHover`. [@ux-pointer p.910]
 
 ## Related
 

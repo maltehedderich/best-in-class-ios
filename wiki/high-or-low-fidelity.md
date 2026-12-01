@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-fidelity pp.428-438]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # High or low fidelity
@@ -25,9 +25,9 @@ After the flow sketches comes a fork: invest in a pixel-accurate design in Sketc
 - If you go high fidelity → budget plenty of time. A good one should take a while, because it settles colors, active and inactive states, flows and more. [@design-fidelity p.433]
 - If you go high fidelity → define components once (buttons and their subtypes, colors, font weights) and build new screens from them. [@design-fidelity pp.432-433]
 - Check a high fidelity design against real data before you build it; if someone else made it, challenge them to cover the gaps. [@design-fidelity pp.433-434]
-- If you design mostly in code → keep a loose design system somewhere outside the code, so you need not run the app to learn what color a section header is. [@design-fidelity p.436]
+- If you design mostly in code → set up a loose design system somewhere, so you need not run the app to learn what color a section header is. [@design-fidelity p.436]
 - If a screen sits deep in the app (several taps away, with no shortcut you can add) → consider a high fidelity design for that flow even if you otherwise work in code. [@design-fidelity p.436]
-- Mixing is fine: a half-finished design file can serve as a guideline while you find the final look during development. [@design-fidelity p.437]
+- If you want a middle path → the author mixes both methods: a half-finished design file serves as a guideline while he finds the final look during development. It works for some people and not for others (see Pitfalls). [@design-fidelity p.437]
 - Consider designing directly in SwiftUI; the book argues it can be nearly as fast as a design tool, or faster, depending on your skill. [@design-fidelity p.437]
 - Try the approach you expect not to suit you. Even if you drop it, you take lessons back to your own design flow. [@design-fidelity p.437]
 

@@ -1,7 +1,7 @@
 ---
 type: api
 title: Band selection
-summary: "Dragging a rectangle to select many items is free in collection views that allow multiple selection. Elsewhere, add UIBandSelectionInteraction."
+summary: "Dragging a rectangle to select many items is free in collection views that are not lists and support the bulk selection gesture. For a custom view, add UIBandSelectionInteraction."
 aliases: [UIBandSelectionInteraction, shouldBeginMultipleSelectionInteractionAt, multi band selection, drag to select, rubber band selection]
 domains: [ux]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-pointer pp.908-909]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Band selection

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1295-1298, tech-siri-shortcuts pp.1301-1303, tech-siri-shortcuts pp.1305-1307]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AppShortcutsProvider
@@ -86,7 +86,7 @@ static var appShortcuts: [AppShortcut] {
 - The book says `appShortcuts` is not an array but a result builder that supplies `AppShortcut` instances, while its p.1305 recap returns an array literal from it with `return`. Both are printed; the book does not choose. [@tech-siri-shortcuts p.1297; @tech-siri-shortcuts p.1305]
 - The first sample on p.1295 lists the `AppShortcut` with no `return` and no brackets, the form that fits a result builder. [@tech-siri-shortcuts pp.1295-1296]
 - The tile color has to be a `ShortcutTileColor` case. A color from your asset catalog does not work. [@tech-siri-shortcuts p.1302]
-- Add a new shortcut first in the list unless the existing ones stay more relevant. [@tech-siri-shortcuts p.1305]
+- The book thinks it is probably a good idea to return a new shortcut first, unless the existing ones stay more relevant. [@tech-siri-shortcuts p.1305]
 - A shortcut shows up in Spotlight by its phrase or by the app's name. [@tech-siri-shortcuts p.1297]
 - The tip's automatic style adapts to light and dark mode; you can also fix one. [@tech-siri-shortcuts p.1307]
 - Users can open the app and ask Siri "what can I do here?"; it lists the provided App Shortcuts. [@tech-siri-shortcuts p.1307]

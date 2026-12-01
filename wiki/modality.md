@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-modality pp.492-495, design-modality pp.498-501, design-modality p.505]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Modality
@@ -23,7 +23,7 @@ Presenting modally means putting content on top of other content, so the user's 
 - Ask two questions: does the user need to get a focused task done, and is that task different enough from the current context? If both answers are yes, modality likely fits. [@design-modality pp.498-499]
 - If the app is universal → also ask whether the iPad has room to inline or flatten the content. If it does, the book would not use a modal there; see [Reducing modality on iPad](reducing-modality-on-ipad.md). [@design-modality p.499]
 - Make the modal self-sufficient: it holds all the information the user needs to finish the task. [@design-modality p.493]
-- If the screen you cover matters to the task (the existing events while the user creates a new one) → show that information inside the modal, or don't present modally. [@design-modality p.494]
+- If the screen you cover matters to the task (the existing events while the user creates a new one) → the book names two ways out: show that information inside the modal somehow, or don't present modally. Either way, make sure the modal has all the task needs. [@design-modality p.494]
 - Give a modal one contained task with a beginning and an end, and dismiss it when the task ends. [@design-modality pp.499-500]
 - Don't build a modal that stays up for a long time and offers several paths; the author considers that a wrong use. [@design-modality p.492]
 - Weigh focus against context for each modal: decide where you present it and why. [@design-modality pp.500-501]

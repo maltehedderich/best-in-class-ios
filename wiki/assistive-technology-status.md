@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Detecting assistive technologies
-summary: "Read whether VoiceOver, Switch Control, AssistiveTouch or Guided Access is running, observe the change, and pause Switch Control around interactions it would disrupt."
+summary: "Read whether VoiceOver, Switch Control, AssistiveTouch or Guided Access is running, observe the change, and pause Switch Control during an animation where its scanning makes no sense."
 aliases: [UIAccessibility.isVoiceOverRunning, pauseAssistiveTechnology, resumeAssistiveTechnology, AssistiveTouch, Guided Access, is VoiceOver running]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-notifications pp.253-255, a11y-notifications pp.261-264, a11y-preferences pp.272-274]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Detecting assistive technologies
@@ -21,9 +21,9 @@ UIKit reports each assistive technology through a status property on `UIAccessib
 - If you need to know which technology is on → check that technology's own status. `accessibilityEnabled` only says that some assistive technology is active. [@a11y-preferences pp.272-273]
 - In the change handler, read the status property: apply the adaptation when the technology runs, undo it when it stops. [@a11y-notifications p.253; @a11y-notifications p.255]
 - If VoiceOver is on → reconsider elements that clutter the screen or get in the way of navigation. The book's game list hides its favorite star and keeps favoriting as an accessibility action. [@a11y-preferences pp.273-274]
-- If VoiceOver is on and the screen uses custom navigation → the book's UIKit sample hints, in comments only, at a default UIKit presentation instead. [@a11y-notifications p.255]
+- If VoiceOver is on and the screen uses custom navigation → the book's UIKit sample hints, in comments only, at perhaps a bottom custom modal and a default UIKit presentation instead. [@a11y-notifications p.255]
 - If Switch Control is on → strip away flows that could get in the user's way; animations are a common one. The SwiftUI sample is on [Switch Control](switch-control.md). [@a11y-preferences p.274]
-- If an animation or interaction plays where Switch Control scanning makes no sense → post `pauseAssistiveTechnology` before it and `resumeAssistiveTechnology` after it, both with the Switch Control identifier. [@a11y-notifications pp.261-263]
+- If an animation plays where Switch Control scanning might not make sense → post `pauseAssistiveTechnology` before it and `resumeAssistiveTechnology` after it, both with the Switch Control identifier. [@a11y-notifications pp.261-263]
 - Balance every pause with a resume; the two are always used as a pair. [@a11y-notifications pp.262-263]
 - Pause and resume affect only Switch Control for now. [@a11y-notifications pp.262-263]
 - If AssistiveTouch or Guided Access is running → the samples hide chrome the user may not need in that mode, and restore it when the mode ends. [@a11y-notifications pp.263-264]

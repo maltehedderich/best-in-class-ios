@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-undo pp.812-817, ux-undo pp.823-831, design-feedback pp.515-517, tech-drag-and-drop pp.1139-1140]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Undo and redo
@@ -28,8 +28,8 @@ Every user changes their mind or makes a mistake at some point; undo and redo le
 - Point out what an undo or redo changed: highlight the row, scroll to the text, pop the photo. [@ux-undo p.825]
 - For the shake alert, let the view controller become first responder: on a shake, the first object in the responder chain that can become first responder handles it. In SwiftUI, wrap the view in a view controller representable that overrides the same property. [@ux-undo p.826]
 - Tell people undo exists after an action they may want to reverse. Few people outside the tech industry know the shake and the gestures. Options: a coaching overlay for the gestures, as in Procreate; an alert such as "You can shake to undo actions."; or buttons that stay on screen, as in the Apple Pencil tool picker. [@design-feedback pp.515-517]
-- Consider undo and redo buttons, especially when the actions have high impact. Apple says to show them only when necessary; photo editors and PencilKit show them anyway, because many people don't know the gestures. [@ux-undo pp.827-828]
-- If you add buttons → use the SF Symbols for undo and redo, nothing fancy, and put them in a navigation bar or toolbar. [@ux-undo p.828]
+- Consider undo and redo buttons, especially when the actions have high impact. Apple says to include them only when necessary, while photo editors show them front and center and PencilKit by default. The book's own case for them: many people don't know the gestures or the shake. [@ux-undo pp.827-828]
+- If you add buttons → use the SF Symbols for undo and redo, nothing fancy, and put them in familiar spots, ideally a navigation bar or toolbar. [@ux-undo p.828]
 - Enable the buttons from the undo manager's `canUndo` and `canRedo`, not from your data model; an enabled button that does nothing confuses people. Details on [UndoManager](undomanager.md#gotchas). [@ux-undo pp.828-829]
 - Also give people a way back from deletion, however you build it: an archive, a list of recently deleted items, or a grace period before items are gone for good, as Photos does. The other kinds of reversible feedback are on [Feedback and reinforcement](feedback-and-reinforcement.md). [@design-feedback p.517]
 - After a drag and drop → consider a banner such as "X moved to Y" with an undo button, because how to undo a drop is not obvious. Keep supporting system undo as well; see [Drag and drop](drag-and-drop.md). [@tech-drag-and-drop p.1139]

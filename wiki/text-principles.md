@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Text that works
-summary: "Accessibility beats design preference, wrapping beats clipping, hierarchy comes from size, weight and color, and platform text features come before custom ones."
+summary: "Text should put accessibility before design preference, typically wrap rather than clip, show hierarchy by size, weight and color, and use platform features so people use it their way."
 aliases: [UILabel, UITextField, UITextView, TextKit2, fontWidth, variable system fonts, text hierarchy, text controls]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-text pp.924-927, ux-text pp.941-942]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Text that works
@@ -19,8 +19,8 @@ Text that works responds to accessibility preferences, shows hierarchy through i
 ## Rules
 
 - Let text respond to accessibility needs before design preferences. Above all, use [Dynamic Type](dynamic-type.md). [@ux-text p.926; @ux-text p.927]
-- Let text wrap rather than clip its contents: [Wrap text instead of truncating it](text-truncation-and-wrapping.md). [@ux-text p.926]
-- Show hierarchy and meaning through font size, weight and color. A header must never be smaller than the text below it. [@ux-text pp.925-926]
+- Text should typically wrap rather than clip its contents: [Wrap text instead of truncating it](text-truncation-and-wrapping.md). [@ux-text p.926]
+- Show hierarchy and meaning through font size, weight and color. The book faults its bad example for having no hierarchy at all, with a header smaller than the text below it (How it works). [@ux-text pp.925-926]
 - Use the platform's text features so people can handle text the way they want, not the way you expect: [text content types](text-content-types.md) and [custom actions in the edit menu](edit-menu-custom-actions.md). [@ux-text p.926]
 - Pick the control by its job: display, a single editable line, or long-form editing (table below). [@ux-text pp.926-927]
 - If you need TextKit 2 in a SwiftUI app → bridge it with a representable; SwiftUI does not offer it directly. [@ux-text p.927]

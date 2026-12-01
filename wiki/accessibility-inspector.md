@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-inspector pp.356-365, a11y-inspector pp.372-374, a11y-inspector pp.376-378, a11y-swiftui pp.335-336]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility Inspector
@@ -58,7 +58,7 @@ Then choose a process in the field at the top: the Simulator, or your device. No
 
 | What you see | What it means | What to do | Page |
 |---|---|---|---|
-| Auto navigation skips an element | The accessibility engine does not see it, as with an image view that only has a tap gesture | Mark it as an element, give it the button trait and a label; the Inspector then reads the label. See [Labels, hints and values](accessibility-labels-hints-values.md) | [@a11y-inspector pp.362-364] |
+| Auto navigation skips an element | The accessibility engine does not see it, as with an image view that only has a tap gesture | Give it the button trait and a label, and in UIKit also mark it as an element; the Inspector then reads the label. See [Labels, hints and values](accessibility-labels-hints-values.md) | [@a11y-inspector pp.362-364] |
 | Traits shows Static Text on a section title | The element has no header trait | Add the header trait; this also puts it on the header rotor. See [Accessibility traits](accessibility-traits.md) | [@a11y-inspector pp.364-365] |
 | Traits shows Header after the fix | The trait is set | Nothing more to do | [@a11y-inspector pp.364-365] |
 

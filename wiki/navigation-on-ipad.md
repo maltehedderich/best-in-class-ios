@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Navigation on iPad
-summary: "Rethink the iPhone structure for iPad: a split view with a sidebar at regular width, falling back to a tab bar at compact width."
+summary: "Consider rethinking the iPhone structure for iPad: a split view with a sidebar at regular width, falling back to a tab bar at compact width."
 aliases: [UISplitViewController, setViewController, split view controller, master-detail, three-column layout]
 domains: [design]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [design-navigation pp.461-464]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Navigation on iPad
@@ -18,7 +18,7 @@ A structure that works on iPhone may not work as well on iPad, because the scree
 
 ## Rules
 
-- Revisit the iPhone navigation structure for iPad instead of keeping it. An app stretched to fill the space is only the baseline effort. [@design-navigation pp.461-462; @design-navigation p.464]
+- Consider revisiting the iPhone navigation structure for iPad; it may not work quite as well there. An app stretched to fill the space is only the baseline effort. [@design-navigation pp.461-462; @design-navigation p.464]
 - Design for iPad the way websites follow responsive design: adapt to the space you get. [@design-navigation p.464]
 - If the app uses flat navigation → show a split view at regular width, which keeps the same flat structure, and a tab bar at compact width, where it works better. [@design-navigation pp.462-463]
 - In UIKit, give a `UISplitViewController` one view controller per column for regular size (`.primary`, `.supplementary`, `.secondary`) and a tab bar controller for `.compact`, each with `setViewController(_:for:)`. [@design-navigation p.462]

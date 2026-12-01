@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [tech-url-schemes pp.1406-1411, tech-url-schemes pp.1414-1415]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom URL schemes
 
-A custom URL scheme is an app-specific URL, such as `twitter://` or the demo's `bic://`, that deep links into an app, from your own app or from other apps [@tech-url-schemes p.1406]. An app that documents its scheme lets others open its content without an SDK or any third-party code, which is why the book thinks of a scheme as an extension point [@tech-url-schemes p.1406]. "Deep linking", "URL schemes" and "custom URL schemes" are often used for the same thing [@tech-url-schemes p.1407].
+A custom URL scheme is an app-specific URL, such as `twitter://` or the demo's `bic://`, that deep links into an app, from your own app or from other apps [@tech-url-schemes p.1406; @tech-url-schemes p.1410]. An app that documents its scheme lets others open its content without an SDK or any third-party code, which is why the book thinks of a scheme as an extension point [@tech-url-schemes p.1406]. "Deep linking", "URL schemes" and "custom URL schemes" are often used for the same thing [@tech-url-schemes p.1407].
 
 ## Rules
 
@@ -24,7 +24,7 @@ A custom URL scheme is an app-specific URL, such as `twitter://` or the demo's `
 - Make the identifier a reverse DNS string with your company's domain and the app's name. [@tech-url-schemes p.1408]
 - Set the role to Editor for a scheme you create. Viewer is the role for consuming a scheme that exists already. [@tech-url-schemes p.1407]
 - Shape scheme URLs like web links: a path after the scheme, parameters after `?`, further parameters joined with `&`. [@tech-url-schemes p.1406]
-- Don't rely on owning a scheme. When several apps register the same one, the result can be undefined, and there is no API to rank your app above the others. [@tech-url-schemes pp.1408-1409]
+- If several apps register the same scheme → the result can be undefined, and there is no API to rank your app above the others. The book adds that hijacking is rare and generally not an issue. [@tech-url-schemes pp.1408-1409]
 - If the scheme is meant for others → document it on the app's website, or inside the app. [@tech-url-schemes p.1410]
 - Assume anyone can call your scheme, including URLs you never documented. Reject malformed URLs and validate every parameter. [@tech-url-schemes p.1414]
 - Make the handling foolproof: no URL may do damage or reach user data. [@tech-url-schemes p.1414]
@@ -80,6 +80,7 @@ The demo's form builds a `bic://` URL for the chapter the picker selects and ope
 
 ```swift
 // Adapted from [@tech-url-schemes pp.1410-1411]
+// …
 @State private var chapter: BookChapter = .AXNotifications
 // …
 Section("Opening our own custom URL Scheme") {

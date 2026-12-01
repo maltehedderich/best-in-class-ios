@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-localization p.778, ux-localization pp.789-790, design-color pp.537-538]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Color meaning across cultures
@@ -20,7 +20,7 @@ What a color stands for depends on the territory. In Western cultures red usuall
 
 - For each color that stands for a result (green for success, red for deletion), work out why you use it, then check that it means the same in each territory you support. [@ux-localization p.778]
 - Don't let color carry a meaning on its own; pair it with an icon, such as a trash can on a delete action. [@design-color p.538]
-- If a meaning maps to different colors by territory → name the meaning in code and return the territory's color from a computed property that checks the device's locale. [@ux-localization pp.789-790]
+- If a meaning maps to different colors by territory → you can name the meaning in code and return the territory's color from a computed property that checks the device's locale, as the book's `success` color does. [@ux-localization pp.789-790]
 
 ## How it works
 

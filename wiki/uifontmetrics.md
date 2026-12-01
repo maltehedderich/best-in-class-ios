@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.201-207, ux-text pp.934-935]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIFontMetrics
@@ -34,7 +34,7 @@ last_reviewed: 2026-11-30
 | `scaledValue(for:)` | method | Returns the number scaled for the user's setting; the sample passes `2`, `8`, `120` and `52` and returns the results as `CGFloat` | [@a11y-dynamic-type p.204] |
 | `UIFont.labelFontSize` | class property, `CGFloat` | A base size for a label, which the sample scales from | [@a11y-dynamic-type pp.201-202] |
 | `UIFont.buttonFontSize`, `smallSystemFontSize`, `systemFontSize` | class properties, `CGFloat` | The other base sizes UIKit supplies | [@a11y-dynamic-type pp.201-202] |
-| `adjustsFontForContentSizeCategory` | property of the text control | Must be true on the label, or the scaled font stays at the size it had when assigned | [@a11y-dynamic-type pp.202-203] |
+| `adjustsFontForContentSizeCategory` | property of the text control | Set to true right after the scaled font in every sample; the ux-text sample's comment calls it the opt-in to Dynamic Type | [@a11y-dynamic-type pp.202-203; @ux-text p.935] |
 
 ## Example
 
@@ -71,30 +71,32 @@ enum ScaleElement {
 }
 ```
 
-Use it in the initializer, then repeat the same assignments when the size changes. The book does that with the Combine pipeline from [Dynamic Type in UIKit text controls](dynamic-type-uikit.md), because a control that sizes itself once keeps the first size [@a11y-dynamic-type pp.205-207]:
+Use it in the initializer, then repeat the same assignments when the size changes. The book does that in the sink closure (the part from "Apply the new dynamic sizing" on) of the Combine pipeline from [Dynamic Type in UIKit text controls](dynamic-type-uikit.md), because a control that sizes itself once keeps the first size [@a11y-dynamic-type pp.205-207]:
 
 ```swift
 // Adapted from [@a11y-dynamic-type pp.205-207]
-// In the initializer
+// Dynamic corner radius and border width
 layer.cornerRadius = ScaleElement.cornerRadius.scaledElementSize()
 layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
+// …
 widthConstraint = widthAnchor.constraint(equalToConstant: ScaleElement.controlWidth.scaledElementSize())
 // …
-// In the notification's sink closure
+// Apply the new dynamic sizing
 self.widthConstraint.constant = ScaleElement.controlWidth.scaledElementSize()
+// …
 self.layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
 // …
 ```
 
 ## Gotchas
 
-- Scaling the font does not make the control dynamic. Without `adjustsFontForContentSizeCategory` the size is right at load and stale after a change. [@a11y-dynamic-type pp.202-203]
+- Set `adjustsFontForContentSizeCategory` with the scaled font, as every sample does. The book makes the point on a preferred font: without the flag the size is right at load and stale after a change. It does not repeat it for a scaled font. [@a11y-dynamic-type pp.202-203; @a11y-dynamic-type p.206]
 - The same is true of scaled numbers: `scaledValue(for:)` runs once, so repeat it in a size-change handler. [@a11y-dynamic-type pp.206-207]
 - The two font samples are equivalent; the first scales with the `body` style through `UIFontMetrics.default`, the second names the style. [@a11y-dynamic-type p.203]
 - p.203 says the metrics can "return a scaled font from any `CGFloat` value", but `scaledValue(for:)` as printed on p.204 returns a `CGFloat`, not a font. [@a11y-dynamic-type pp.203-204]
 - The book says the control's font adapts too, but the printed `ScaledControl` code sets no font. [@a11y-dynamic-type pp.205-207]
 - **Not in the book:** the control's declarations (`widthConstraint`, `heightConstraint`, `textLabel`, `subs`) are not printed. [@a11y-dynamic-type pp.205-207]
-- **Not in the book:** how the font file `alarmclock` or `Futuro-Bold` gets into the app. [@a11y-dynamic-type p.202; @ux-text p.934]
+- **Not in the book:** how the font file `alarmclock` or `Futuro-Bold` gets into the app; no chapter explains it. [@a11y-dynamic-type p.202; @ux-text p.934] The sample project's Info.plist, converted to Swift on [plutil](plutil.md), lists `alarmclock.ttf` under `UIAppFonts` without comment.
 - **Not in the book:** which text style suits a border width or a corner radius; every `scaledValue` sample uses `UIFontMetrics.default`. [@a11y-dynamic-type pp.204-205]
 
 ## Related

@@ -1,20 +1,20 @@
 ---
 type: api
 title: UIMenu and UIAction
-summary: "The menu building blocks behind context menus, pull-down buttons and keyboard shortcut menus: inline groups, element sizes and deferred items."
+summary: "The menu building blocks behind context menus and pull-down buttons: inline groups, element sizes and deferred items."
 aliases: [UIMenu, UIAction, .displayInline, UIMenu.ElementSize, UIDeferredMenuElement, Divider, inline menu, menu element size, deferred menu]
 domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [ux-context-menus pp.837-839, ux-context-menus pp.846-849, ux-context-menus pp.851-854]
+sources: [ux-context-menus p.833, ux-context-menus pp.837-839, ux-context-menus pp.846-849, ux-context-menus pp.851-854]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIMenu and UIAction
 
-`UIMenu` holds children, and each `UIAction` is one row; context menus and pull-down buttons are built from the same API [@ux-context-menus p.838; @ux-context-menus pp.853-854]. This page covers the three things the book builds with them in UIKit: inline groups, element sizes and deferred items. What belongs in a menu is on [Context menus](context-menus.md).
+`UIMenu` holds children, and each `UIAction` is one row; context menus and pull-down buttons are built from the same API [@ux-context-menus p.833; @ux-context-menus p.838]. This page covers the three things the book builds with them in UIKit: inline groups, element sizes and deferred items. What belongs in a menu is on [Context menus](context-menus.md).
 
 ## When to use
 

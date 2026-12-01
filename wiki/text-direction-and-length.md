@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-localization pp.776-778, ux-localization pp.779-780, ux-localization pp.787-789, ux-sf-symbols pp.947-948]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Text direction and length across languages
@@ -20,11 +20,9 @@ Two properties of text change from one territory to the next: the direction it r
 
 - In UIKit, set `textAlignment` to `.natural`, not to `.left`; the book sees almost no reason ever to use `.left`. [@ux-localization p.777; @ux-localization pp.787-788]
 - In SwiftUI, leave alignment alone: text follows the language direction out of the box. [@ux-localization p.787]
-- Symbols that point in a direction need direction-aware names, which flip for right-to-left languages; the rule is on [SF Symbols](sf-symbols.md). [@ux-sf-symbols p.947]
-- If a SwiftUI view picks a directional glyph itself → read `layoutDirection` from the environment and choose the symbol from it. [@ux-localization pp.779-780]
 - Let text grow instead of truncating it. A title like "Tap here to complete your purchase" with no room to grow may lose its last word in Indonesian. [@ux-localization p.788]
 - Give long text a comfortable line width. In UIKit, constrain the label's width to the view's `readableContentGuide`. [@ux-localization pp.788-789]
-- In SwiftUI, the book knows no equivalent of the guide: give the text about 70% of the container's width. [@ux-localization p.789]
+- In SwiftUI, the book knows no equivalent of the guide, but says you can get close with about 70% of the container's width. [@ux-localization p.789]
 - Place icons next to text with the system's alignment APIs and SF Symbols; they handle most of the differences between scripts. [@ux-localization pp.778-779]
 
 ## How it works
@@ -33,7 +31,7 @@ Two properties of text change from one territory to the next: the direction it r
 - Text has to grow for Dynamic Type anyway. At the largest accessibility size a label's point size can grow fourfold, so a design spec is exact only at its default size. [@ux-localization p.788]
 - Arabic is a cursive script with no upper and lower case, which makes lining up icons with it tricky. [@ux-localization pp.778-779]
 - A readable width matters most on iPad, where there is more width to fill, and in landscape. [@ux-localization pp.788-789]
-- Many SF Symbols cover other scripts: symbols for Devanagari, Hebrew and Arabic, and variants for Thai, Chinese, Korean and other locales. [@ux-sf-symbols p.947]
+- Many SF Symbols support localization out of the box: `chevron.backward` adapts its direction for right-to-left languages, and there are symbols for Devanagari, Hebrew and Arabic and variants for Thai, Chinese, Korean and other locales. More on [SF Symbols](sf-symbols.md). [@ux-sf-symbols p.947]
 
 The tools for each principle, by framework:
 
@@ -41,14 +39,14 @@ The tools for each principle, by framework:
 |---|---|---|---|
 | Alignment that follows the language | `textAlignment = .natural` | automatic | [@ux-localization pp.787-788] |
 | Text that grows | Scroll views, Auto Layout, the trait collection | `ViewThatFits`, or an `HStack` that becomes a `VStack` | [@ux-localization p.788] |
-| Readable width | `readableContentGuide` | no API; about 70% of the container's width | [@ux-localization pp.788-789] |
+| Readable width | `readableContentGuide` | no API; about 70% of the container's width gets close | [@ux-localization pp.788-789] |
 | Reading the layout direction | not shown | `@Environment(\.layoutDirection)` | [@ux-localization pp.779-780] |
 
 ## Implementation
 
 ### SwiftUI
 
-The view reads the layout direction and picks a backward or a forward arrow for its "Go Back" row [@ux-localization pp.779-780]; [full listing](../raw/chapters/ux-localization.md#p779). Its previews in both directions are on [Testing other languages and regions](testing-localization.md).
+The book's preview sample reads the layout direction and picks a backward or a forward arrow for its "Go Back" row, to show the arrow following the injected direction [@ux-localization pp.779-780]; [full listing](../raw/chapters/ux-localization.md#p779). It is a sample, not a rule; Pitfalls has the possible double flip. Its previews in both directions are on [Testing other languages and regions](testing-localization.md).
 
 ```swift
 // Adapted from [@ux-localization pp.779-780]

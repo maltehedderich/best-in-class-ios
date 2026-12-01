@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Gesture-driven controls and navigation
-summary: "Anything that needs a drag, slide or custom gesture also needs accessibilityActivate, a custom action or a visible control that does the same thing."
+summary: "A view or flow that relies only on a drag, slide or custom gesture almost always needs an accessible route: accessibilityActivate, Magic Tap or a visible control that does the same."
 aliases: [gesture-only control, slide to confirm, audit gesture recognizers, custom gesture navigation, missing accessibilityActivate]
 domains: [accessibility]
 frameworks: [uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.47-49, a11y-actions pp.84-85, a11y-navigation pp.189-191]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Gesture-driven controls and navigation
@@ -24,7 +24,7 @@ Some controls finish a task with a gesture, in the way the first iPhone's slide 
 - If the action is critical to the screen as a whole rather than to the element → `accessibilityPerformMagicTap()` may be the better choice. [@a11y-actions p.85]
 - If a gesture is the only way to navigate → while VoiceOver is active, add a control for the same move, such as a button that presents or dismisses the current view. [@a11y-navigation p.189]
 - Support the escape gesture for custom alerts, modal views and any screen without an obvious way out. See [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). [@a11y-navigation p.189]
-- If the navigation relies on visual cues or grouping (a cover flow whose side cards suggest a swipe) → write fuller labels and hints that tell VoiceOver users how to move around. [@a11y-navigation p.190]
+- If the navigation leans heavily on visual cues or grouping (a cover flow whose side cards suggest a swipe) → consider more verbose labels or hints that tell VoiceOver users how to move around. [@a11y-navigation p.190]
 - Never make navigation exclusively gesture based. Assume a VoiceOver user will use the app. [@a11y-navigation p.190]
 - Keep navigation predictable and dependable; it is usually not the place to experiment. [@a11y-navigation p.191]
 
@@ -39,7 +39,7 @@ Gestures can give power users a fast route, but most people skip past them or ne
 | Functions of subviews hidden by flattening a cell | Custom actions, `accessibilityActivate` or another accessibility API | [@a11y-actions p.84] |
 | Navigation only by gesture | A button for the same move while VoiceOver runs | [@a11y-navigation p.189] |
 | A popup or modal with no visible exit | The escape gesture | [@a11y-navigation p.189] |
-| A layout that implies swiping, such as a cover flow | Fuller labels and hints | [@a11y-navigation p.190] |
+| A layout that implies swiping, such as a cover flow | Consider more verbose labels or hints | [@a11y-navigation p.190] |
 
 ## Implementation
 

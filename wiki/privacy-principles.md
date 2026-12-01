@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-security pp.1257-1265, tech-security pp.1273-1275]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Privacy principles and permissions
@@ -22,8 +22,8 @@ People expect security and privacy from every iOS app; Apple advertises both, an
 - Ask only for what you need, and take it only once you have permission. [@tech-security p.1261]
 - Process data on the device rather than sending it to a server whenever you can. [@tech-security pp.1260-1261]
 - Check the authorization state every time before you use a protected API, even if the user granted access before: any permission can be turned off in Settings at any time. [@tech-security p.1260; @tech-security p.1262]
-- Put the permission request in one function and check it at launch, but don't prompt right away. Ask where it makes sense, with the reason. [@tech-security pp.1262-1263]
-- Word the prompt for the situation: say when access was lost, and on a first request name the data and say that it stays on the device. [@tech-security p.1263]
+- Check the permission during launch, but don't prompt right away: ask where it makes the most sense, and say why. The author finds it helps to put the authorization check in its own function, since you use it often. [@tech-security pp.1262-1263]
+- Give each prompt its context; the book says contextualized prompts always work better. Its examples, for a caffeine app: one says access was lost, and a first request names the data and says it stays on the device. [@tech-security p.1263]
 - Check the authorization status again on every read and write; HealthKit can check each data type on its own. [@tech-security pp.1263-1264]
 - If the app tracks anything → ask the user, say clearly what you collect, link a privacy policy people can read, and make opting out easy. [@tech-security p.1262]
 - Explain exactly what you track, beyond the App Store privacy details, and offer a tracking screen in settings: a toggle per field and a button that turns all tracking off. [@tech-security pp.1264-1265]

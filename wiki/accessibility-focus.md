@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-focus pp.126-128, a11y-focus pp.130-133]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility focus
@@ -23,7 +23,7 @@ Accessibility focus is the element that VoiceOver, Voice Control or another assi
 - In SwiftUI, bind an `AccessibilityFocusState` property with the `accessibilityFocused(_:equals:)` modifier; see [AccessibilityFocusState](accessibilityfocusstate.md). [@a11y-focus p.128]
 - Leave the routine moves to iOS, which focuses elements on its own. Your part is to save steps for users who need extra ones to activate things. [@a11y-focus p.130]
 - If a low-cost action would help on every focus → run it automatically; see [Running actions when an element gains focus](actions-on-accessibility-focus.md). [@a11y-focus pp.130-131]
-- Write one code path for VoiceOver and switch users. If the two must behave differently → ask which technology holds focus with `accessibilityAssistiveTechnologyFocusedIdentifiers()`. [@a11y-focus p.132]
+- The code for VoiceOver and switch users is usually the same. If you need to tell them apart during focus changes → ask which technology holds focus with `accessibilityAssistiveTechnologyFocusedIdentifiers()`. [@a11y-focus p.132]
 - If you need the element that has focus → call `UIAccessibility.focusedElement(using:)` with an `AssistiveTechnologyIdentifier` for one technology, or `nil` for the latest focus from either. [@a11y-focus p.133]
 
 ## How it works
@@ -69,6 +69,7 @@ A view controller asks which technology is active (in `viewDidLoad()`) and which
 
 ```swift
 // Adapted from [@a11y-focus pp.132-133]
+// …
 let identifier: String = accessibilityAssistiveTechnologyFocusedIdentifiers()?.first.debugDescription ?? "Identifier Unavailable"
 // …
 let currentVoiceOverFocus = UIAccessibility.focusedElement(using: .notificationVoiceOver)

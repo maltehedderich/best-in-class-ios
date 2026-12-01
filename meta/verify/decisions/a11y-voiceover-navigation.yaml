@@ -1,0 +1,47 @@
+cluster: a11y-voiceover-navigation
+decisions:
+  - id: screen-change-notifications-1
+    decision: fixed
+    note: "Rule now uses p.38's threshold: move focus sparingly, only when it is nearly certain that most users would go there next."
+  - id: screen-change-notifications-2
+    decision: fixed
+    note: "'it may be the back button, depending on the screen', as p.187 says, instead of 'often'."
+  - id: flattening-accessibility-hierarchy-1
+    decision: fixed
+    note: "Rule now says 'custom actions or any other applicable accessibility API' (p.84 text); accessibilityActivate came from the figure only. The same Rule on custom-accessibility-actions is fixed with a11y-rotor-actions; make-a-list-cell-accessible step 2 is a handoff. The figure-backed table row on accessible-gesture-controls stays (a table row may rest on a figure)."
+  - id: flattening-accessibility-hierarchy-2
+    decision: fixed
+    note: "The string is now presented as what the UIKit sample would read for the first row of the p.43 figure; the book prints only the template."
+  - id: accessibilityelement-children-1
+    decision: fixed
+    note: "Added to the combine bullet that it eases navigation and is typically the choice to consider with a depth-heavy view tree (p.325, p.329), and to the contain bullet 'useful for depth-heavy controls like lists' (p.329)."
+  - id: accessible-modal-dismissal-1
+    decision: fixed
+    note: "Summary says 'should set accessibilityViewIsModal to true' (p.47: it will help VoiceOver, it would make sense); manifest entry changed first."
+  - id: accessible-gesture-controls-1
+    decision: fixed
+    note: "Rule and the How it works row now say 'consider more verbose labels or hints' as the p.190 text does; the slide's and caption's firmer wording stays out. The audit checklist item (other cluster) gets **Consider:** as a handoff."
+  - id: accessible-gesture-controls-2
+    decision: fixed
+    note: "Summary now 'almost always needs an accessible route: accessibilityActivate, Magic Tap or a visible control' (p.85 'almost guaranteed', several options; p.189 button); manifest entry changed first."
+  - id: accessible-navigation-1
+    decision: fixed
+    note: "Rule now says to set up the correct values for the book's 'Big Three' and that you'll be off and running (p.176), with a navigation line to Labels, hints and values for what the three are; 'every element' and 'first' are gone. No source widened."
+  - id: accessible-navigation-2
+    decision: fixed
+    note: "Cut the Rule; p.175 only states the force-quit consequence, which the Pitfalls bullet already carries. That bullet now links Dismissing modals with VoiceOver, which owns the p.179 instruction. Summary's 'get back out: no dead ends' dropped with it (manifest first)."
+  - id: accessible-navigation-3
+    decision: fixed
+    note: "The three don'ts now keep the book's strength: avoid needless steps (p.173 caption), obscure gestures are rarely a good choice (p.174), out-of-place controls make an app stand out, not in a good way (p.175), each marked as the book's example. Summary reworded to match (manifest first)."
+  - id: voiceover-reading-order-1
+    decision: fixed
+    note: "Dropped 'without one': 'If you do need the same effect in SwiftUI, the book points to .accessibilityElement(children: .contain)' (p.186)."
+  - id: voiceover-reading-order-2
+    decision: fixed
+    note: "Dropped the preview condition (p.335, owned by accessibility-inspector); the bullet keeps p.336's claim (label, value, traits, sort order, real time) and links Accessibility Inspector for how to open it from a preview. No source widened."
+handoffs:
+  - page: make-a-list-cell-accessible
+    change: "Step 2: 'as a custom action, through accessibilityActivate or another accessibility API' becomes 'as a custom action or through any other applicable accessibility API'; accessibilityActivate is in the p.84 figure only, not the text, as on flattening-accessibility-hierarchy. [@a11y-actions p.84]"
+  - page: accessibility-audit-checklist
+    change: "Line 60 (cover flow labels or hints): start the item with **Consider:** and say 'consider more verbose labels or hints'; p.190's text hedges ('Consider more verbose accessibility labels or hints'), as on accessible-gesture-controls. Add the Consider line to How to use if missing. [@a11y-navigation p.190]"
+notes: "All 13 findings held. Not filed by the checker but fixed as a one-phrase correction: screen-change-notifications Implementation intro now says the cited pages' only SwiftUI sample *for these notifications* crashes (p.186 also prints a working SwiftUI ordering sample)."

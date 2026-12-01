@@ -6,10 +6,10 @@ aliases: [accessibility review, accessibility code review, a11y audit]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
+sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility audit checklist
@@ -18,7 +18,7 @@ Run this against one screen, in code review or in the running app, before it shi
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -28,13 +28,14 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Image views and custom views that should be read are accessibility elements; image views are not elements by default. [@a11y-basics pp.29-30] → [Accessibility elements](accessibility-elements.md)
 - [ ] Purely decorative images and icons are hidden: `isAccessibilityElement = false` in UIKit, `.accessibility(hidden: true)` in SwiftUI. [@a11y-navigation pp.176-177] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
 - [ ] Every control whose current state matters (a field's text, a slider's level) reports it as its value, and the value updates with the UI. [@a11y-basics pp.32-33] → [Labels, hints and values](accessibility-labels-hints-values.md)
-- [ ] Labels hold no value or hint text; hints exist only where the result of an action isn't obvious. [@a11y-basics pp.30-33] → [Labels, hints and values](accessibility-labels-hints-values.md)
+- [ ] Labels hold no value or hint text. [@a11y-basics p.33] → [Labels, hints and values](accessibility-labels-hints-values.md)
+- [ ] **Consider:** A control whose result isn't obvious from its label has a hint; the book calls the hint less used than the label and says it can help there. [@a11y-basics pp.30-31] → [Labels, hints and values](accessibility-labels-hints-values.md)
 - [ ] Rows and cards that show several labels about one item are read as one element. [@a11y-voiceover pp.43-45] → [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md)
 
 ### Traits
 
 - [ ] Everything that acts like a button but isn't a stock button has the button trait. [@a11y-voiceover p.40] → [Accessibility traits](accessibility-traits.md)
-- [ ] Every visual section heading has the header trait. [@a11y-inspector p.365] → [Accessibility traits](accessibility-traits.md)
+- [ ] Every custom header-like element has the header trait, so the system rotors behave as VoiceOver users expect. [@a11y-rotor pp.52-53; @a11y-inspector p.365] → [Accessibility traits](accessibility-traits.md)
 - [ ] Traits are added, not assigned over, wherever the existing ones must stay: `insert` or `formUnion` in UIKit, `.accessibility(addTraits:)` in SwiftUI. [@a11y-voiceover pp.40-41] → [Accessibility traits](accessibility-traits.md)
 
 ### Reading order and focus
@@ -58,7 +59,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Every task done by a gesture alone also works through an accessibility action, such as `accessibilityActivate` or Magic Tap. [@a11y-actions pp.84-85; @a11y-voiceover pp.48-49] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
 - [ ] If a gesture is the only way to navigate, a button for the same move appears while VoiceOver runs. [@a11y-navigation p.189] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
 - [ ] Gesture-based layouts such as a cover flow explain how to move around in their labels or hints. [@a11y-navigation p.190] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
-- [ ] Everything the children of a flattened row could do is available as a custom action. [@a11y-actions pp.83-84] → [Custom accessibility actions](custom-accessibility-actions.md)
+- [ ] Everything the children of a flattened row could do is available as a custom action or through another accessibility API that applies. [@a11y-actions pp.83-84] → [Custom accessibility actions](custom-accessibility-actions.md)
 - [ ] Accessibility overrides call the same method the UI calls; the logic is not duplicated. [@a11y-actions pp.85-87] → [UIAccessibilityAction](uiaccessibilityaction.md)
 - [ ] Magic Tap, if implemented, runs the screen's single most important action. [@a11y-actions p.87] → [Magic Tap](magic-tap.md)
 

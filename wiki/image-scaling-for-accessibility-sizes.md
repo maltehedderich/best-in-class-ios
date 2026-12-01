@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-images pp.152-162, a11y-dynamic-type p.203]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Scaling images at accessibility sizes
@@ -18,9 +18,9 @@ Text is not the only thing that should grow with the user's size setting: glyphs
 
 ## Rules
 
-- Scale glyphs and icons that help users navigate or orient themselves, not imagery in general. [@a11y-images p.155; @a11y-images p.160]
-- If users could not see an icon well unscaled and it shows how something is done or where a tap leads → scale it. [@a11y-images p.161]
-- If Apple scales a similar glyph in its own apps → follow its example. [@a11y-images p.161]
+- The protocol is meant mainly for glyphs and icons: imagery that helps users navigate or orient themselves is a candidate. Even then it may not fit; the book says there is no cut-and-dried rule. [@a11y-images p.155; @a11y-images p.160]
+- If users could not see an icon well unscaled and it shows how something is done or where a tap leads → the author would probably scale it. [@a11y-images p.161]
+- If Apple scales a similar glyph in its own apps → the author would probably follow its example. [@a11y-images p.161]
 - Set `adjustsImageSizeForAccessibilityContentSizeCategory` to true on the image view or button. With scalable artwork, that is all the API needs. [@a11y-images p.157]
 - Ship the image as a vector asset: export it with vector data (a PDF, for example), add it to the asset catalog, check Preserve Vector Data and pick a single scale. [@a11y-images pp.156-157]
 - Constrain the image view with `greaterThanOrEqualToConstant`; `equalToConstant` keeps it at that size at every setting. [@a11y-images p.160]
@@ -31,7 +31,7 @@ Text is not the only thing that should grow with the user's size setting: glyphs
 
 ## How it works
 
-- Despite its name, the protocol does not follow every step of the size setting. Images change when the content size category moves into or out of the accessibility sizes, which `isAccessibilityCategory` on the trait collection's `preferredContentSizeCategory` reports. [@a11y-images p.154]
+- Despite its name, the protocol does not follow every step of the size setting. The book's sentence on when images update is hard to parse; its code comment says the image is resized when `isAccessibilityCategory` on the trait collection's `preferredContentSizeCategory` is true, and in the demo the image grows with each larger accessibility size. [@a11y-images p.154; @a11y-images p.158]
 - The book uses image adjusting for vector images and `UIFontMetrics` for the size of arbitrary custom controls. [@a11y-dynamic-type p.203]
 
 What scales, per control [@a11y-images pp.153-159]:
@@ -71,7 +71,7 @@ imgView.heightAnchor.constraint(greaterThanOrEqualToConstant: 64).isActive = tru
 
 - Fixed width and height constraints win: with `equalToConstant: 64` the image view stays 64 by 64 points at an accessibility size. [@a11y-images p.160]
 - Image edge insets on a button stay in place when the image grows. [@a11y-images p.159]
-- Below the accessibility sizes nothing changes, so testing at the larger standard sizes shows no effect. [@a11y-images p.154]
+- Going by the code comment, the image probably does not change below the accessibility sizes, so test at an accessibility size. The sentence on p.154 is hard to parse; not verified on a device. [@a11y-images p.154]
 - A footnote on p.153 calls `NSTextAttachment` a macOS control, while the header on p.154 lists it among the classes that adopt this UIKit protocol. [@a11y-images pp.153-154]
 - p.159 prints the background image as `UIImage(imageNamed:)`, where the line above uses `UIImage(systemName:)`. Not compiled. [@a11y-images pp.158-159]
 - **Not in the book:** no listing sets `adjustsImageSizeForAccessibilityContentSizeCategory` to true. The demo file `ImageAdjustingFig1ViewController.swift` is not printed beyond its constraints. [@a11y-images pp.157-160]

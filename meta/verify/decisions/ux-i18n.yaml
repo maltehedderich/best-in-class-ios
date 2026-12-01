@@ -1,0 +1,45 @@
+cluster: ux-i18n
+decisions:
+  - id: internationalization-1
+    decision: fixed
+    note: "Intro: localizing is the most common part and, the book says, may be the highest-impact one (p.776). Same hedge restored in the localize-an-app intro."
+  - id: internationalization-2
+    decision: fixed
+    note: "Rule now says the book marks a number plus a fixed unit name wrong except in the United States (p.775); 'never' cut. Same fix on the localization-checklist Units item."
+  - id: text-direction-and-length-1
+    decision: fixed
+    note: "Dropped the 'need direction-aware names' rule; How it works now says many symbols support localization out of the box, chevron.backward adapting for right-to-left, with a link to sf-symbols (p.947). The same rule on sf-symbols is finding sf-symbols-2 in ux-symbols."
+  - id: text-direction-and-length-2
+    decision: fixed
+    note: "Dropped the layoutDirection rule; the Implementation sentence now presents the sample as the book's preview demo of an arrow following the injected direction, not a rule, and points to the double-flip Pitfall."
+  - id: text-direction-and-length-3
+    decision: fixed
+    note: "'the book knows no equivalent of the guide, but says you can get close with about 70%' (p.789); the table cell reads 'gets close' too. Same wording on the localization-checklist readable-width item."
+  - id: measurement-1
+    decision: fixed
+    note: "'rather than the tempting number followed by a fixed unit name', as p.784 frames it; 'never' cut. p.775's US exception stays on internationalization and the checklist, outside this page's sources."
+  - id: cultural-color-meaning-1
+    decision: fixed
+    note: "'you can name the meaning in code and return the territory's color from a computed property', as the book's success color does (pp.789-790). Same hedge in localize-an-app step 7 ('consider') and on the localization-checklist item, now **Consider:**, with the How to use sentence added."
+  - id: localize-an-app-1
+    decision: fixed
+    note: "Step 3: 'the book sees almost no reason ever to use .left' (p.777). Same on the localization-checklist item: no .left 'without a reason'."
+  - id: localize-an-app-2
+    decision: fixed
+    note: "Widened sources by ux-sf-symbols p.947 (manifest first). Step 3 now says chevron.backward-style symbols flip on their own, and presents the arrow.uturn swap as the book's preview sample, warning that the book does not say whether that symbol flips, so a manual swap may flip it twice; links text-direction-and-length, which carries the Pitfall."
+  - id: localize-an-app-3
+    decision: fixed
+    note: "Step 6: 'try' Today/Tomorrow/Yesterday; include the time for an event; over a long span the weekday and the date within the month probably matter more than the time (pp.547-548)."
+  - id: localize-an-app-4
+    decision: fixed
+    note: "Summary (manifest first) now starts 'In a mature app, start with one area.', matching Before you start; 'per territory' dropped to stay under 200 characters."
+  - id: localization-checklist-1
+    decision: fixed
+    note: "'No UIKit label sets textAlignment = .left without a reason (the book sees almost never one)'."
+  - id: localization-checklist-2
+    decision: fixed
+    note: "Dropped the glyph item: the book never asks for it, and the existing **Run:** item (SwiftUI previews in both directions, directional glyphs flip) already catches the outcome, including a double flip."
+  - id: localization-checklist-3
+    decision: fixed
+    note: "Units item: 'not as a number in front of a fixed unit name, which the book marks wrong except in the United States' (p.775)."
+notes: "All 14 findings held against the raw pages. Manifest: localize-an-app summary, and its sources (+ux-sf-symbols p.947)."

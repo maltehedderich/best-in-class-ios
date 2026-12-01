@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-pointer pp.897-904, ux-pointer pp.907-913]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Pointer support
@@ -23,7 +23,7 @@ The iPadOS pointer is a circle about the size of a fingertip, around 19 points, 
 - If a button-like control is wider than what it shows (a text control stretched to the container's width to center its text) → give the pointer a narrower width so the effect hugs the text. [@ux-pointer pp.900-901]
 - Check the trackpad gestures: scroll views take a two-finger pinch, table views take two-finger swipes on rows. They usually work unless the views are heavily customized. [@ux-pointer pp.901-902]
 - Decide whether controls that get no effect automatically, such as buttons, should have one, and give custom controls the right effect, or none. [@ux-pointer p.902]
-- Pick the effect by the element's size and background: highlight for small elements on a transparent background, lift for small opaque ones, hover for larger elements (table below). [@ux-pointer pp.903-904]
+- Pick the effect that fits the element: lift suits controls that already have a background, hover suits larger elements where morphing into their shape would feel jarring. The book's slide adds size and transparency criteria for each effect (table below). [@ux-pointer pp.903-904]
 - Don't add pointer effects to every table row or button. Rows and large buttons already have generous tap targets, which is why they show no effect by default. [@ux-pointer p.911]
 - Reach for custom pointer shapes or hover responses where they make an element's purpose clearer, such as an arrow accessory that says the selection will rotate. [@ux-pointer pp.899-900; @ux-pointer p.902; @ux-pointer p.913]
 - In SwiftUI, use `.hoverEffect(.highlight)` or `.hoverEffect(.lift)`. There is no hover case; build that effect with `.onHover`. [@ux-pointer pp.907-908]

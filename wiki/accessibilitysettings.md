@@ -6,20 +6,20 @@ aliases: [AccessibilitySettings, AccessibilitySettings.Feature, openSettings, al
 domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-settings pp.344-345, a11y-settings pp.347-353, a11y-notifications pp.258-259]
+sources: [a11y-settings pp.344-345, a11y-settings pp.347-353, a11y-settings p.355, a11y-notifications pp.258-259]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # AccessibilitySettings
 
-A struct that reports system-wide accessibility preferences (animated images, text layout, the blinking cursor, whether Assistive Access runs) and opens Settings at an accessibility screen [@a11y-settings pp.344-345]. It adds to the other accessibility APIs and does not replace them [@a11y-settings p.344].
+A struct that reports system-wide accessibility preferences (animated images, text layout, the blinking cursor, whether Assistive Access runs) and opens Settings at an accessibility screen [@a11y-settings pp.344-345; @a11y-settings p.355]. It adds to the other accessibility APIs and does not replace them [@a11y-settings p.344].
 
 ## When to use
 
 - If you need one of the preferences it exposes → read the property directly. Every value is read-only. [@a11y-settings p.345; @a11y-settings p.350]
-- If the app speaks with the user's custom voice or uses the audio calling APIs → offer a button that opens the matching Settings screen with `openSettings(for:)`. [@a11y-settings p.348]
+- If the app speaks with the user's custom voice or uses the audio calling APIs → the book calls the deep link `openSettings(for:)` useful there; its sample builds one button per Settings screen. [@a11y-settings pp.348-349]
 - If you render or edit text yourself → respect `prefersNonBlinkingTextInsertionIndicator`. [@a11y-notifications p.259; @a11y-settings p.350]
 - If a preference may change while the app runs → observe its change notification and read the property again. [@a11y-settings p.350; @a11y-settings p.353]
 
@@ -31,7 +31,7 @@ The samples read every property on the type itself, as `AccessibilitySettings.an
 
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
-| `AccessibilitySettings` | struct | Read-only accessibility preferences and a Settings deep link | [@a11y-settings pp.344-345] |
+| `AccessibilitySettings` | struct | Read-only accessibility preferences and a Settings deep link | [@a11y-settings pp.344-345; @a11y-settings p.355] |
 | `animatedImagesEnabled` | `Bool` property | Whether animated images may play. Use: [Animated images preference](animated-images-preference.md) | [@a11y-settings p.345] |
 | `animatedImagesEnabledDidChangeNotification` | notification name | Tells you the Animated Images setting changed | [@a11y-settings p.353] |
 | `prefersHorizontalTextLayout` | `Bool` property | The user prefers horizontal text in languages that can run both horizontally and vertically | [@a11y-settings p.350] |
@@ -68,10 +68,11 @@ extension AccessibilitySettings.Feature: @retroactive CaseIterable,
 }
 ```
 
-Each button opens its screen from a `Task`, because the call is asynchronous and can throw [@a11y-settings pp.349-350]:
+Each button opens its screen from a `Task`, because the call is asynchronous and can throw [@a11y-settings pp.349-350]; [full listing](../raw/chapters/a11y-settings.md#p349):
 
 ```swift
 // Adapted from [@a11y-settings pp.349-350]
+// …
 ForEach(AccessibilitySettings.Feature.allCases) { axCase in
     Button("Open \(axCase.description)") {
         Task {

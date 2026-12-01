@@ -50,7 +50,7 @@
   {"term": "Siri Suggestions", "also": ["prediction"]}
 ],
 "version_sensitive": [
-  {"claim": "isEligibleForPrediction on an activity feeds Siri Suggestions.", "ios": null, "why": "Siri, Shortcuts and App Intents changed.", "risk": "high", "pages": [1330, 1331]},
+  {"claim": "The sample sets isEligibleForPrediction = true on the activity; Siri Suggestions draw on the user activity.", "ios": null, "why": "Siri, Shortcuts and App Intents changed.", "risk": "high", "pages": [1330, 1331]},
   {"claim": "Public indexing on Apple's servers needs NSUserActivity plus the app's website, so content is searchable without the app installed.", "ios": null, "why": "Server-side indexing may have changed.", "risk": "medium", "pages": [1325, 1331]},
   {"claim": "Combining both APIs boosts search weight.", "ios": null, "why": "Ranking behavior is undocumented.", "risk": "medium", "pages": [1331]},
   {"claim": "Settings > Developer > Corespotlight Testing offers Reindex All Items, with or without identifiers.", "ios": null, "why": "Settings paths and names change.", "risk": "medium", "pages": [1335, 1336]},

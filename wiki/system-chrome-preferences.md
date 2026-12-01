@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-controllers pp.987-999, journal-plist-keys pp.1431-1432]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Status bar and home indicator preferences
@@ -18,16 +18,17 @@ A UIKit view controller can state preferences for system chrome: the status bar'
 
 ## When to use
 
-- If the app is immersive and full screen (photo, movie, game) → hide the home indicator or status bar. Otherwise leave them. [@ux-controllers pp.995-996]
+- If the app is immersive and full screen (photo, movie, game) → it is likely fine to hide the home indicator or status bar. Otherwise it rarely makes sense; earn the right to override. [@ux-controllers pp.995-996; @ux-controllers p.999]
+- If the app is a game with touch controls → you likely want system gestures deferred at the screen edges, so a swipe up does not go home when the player meant an action. The book names no API for it (Gotchas). [@ux-controllers p.996]
 - If the controller whose preference should count sits inside a navigation or tab bar controller → the container must forward the question with a `childFor…` override. [@ux-controllers pp.990-993]
-- If the controller is presented modally → also override `modalPresentationCapturesStatusBarAppearance`. [@ux-controllers p.994]
+- If the controller is presented modally and changes the status bar → also override `modalPresentationCapturesStatusBarAppearance`. [@ux-controllers p.994]
 - If the controller is the root → the overrides in the controller are enough. [@ux-controllers p.994]
 - If you use SwiftUI → `.persistentSystemOverlays` on the view. [@ux-controllers pp.997-998]
 
 ## Setup
 
 - For status bar changes, set the "View controller-based status bar appearance" key in `info.plist` to `YES`. It is the one exception to the general flow. [@ux-controllers p.988]
-- The key's raw name is `UIViewControllerBasedStatusBarAppearance`, a Boolean that decides whether the view controller sets the status bar style. [@journal-plist-keys p.1431] See [Info.plist keys](info-plist-keys.md).
+- The journal lists `UIViewControllerBasedStatusBarAppearance`, a Boolean that decides whether the view controller sets the status bar style [@journal-plist-keys p.1431]; the book does not tie it to the Xcode row by name. See [Info.plist keys](info-plist-keys.md).
 
 ## Symbols
 
@@ -36,7 +37,7 @@ A UIKit view controller can state preferences for system chrome: the status bar'
 | `prefersStatusBarHidden` | `Bool` property to override | Your preference for hiding the status bar | [@ux-controllers pp.989-990] |
 | `setNeedsStatusBarAppearanceUpdate()` | method | Tells UIKit to ask again; call it after the preference changes | [@ux-controllers p.990] |
 | `childForStatusBarStyle`, `childForStatusBarHidden` | `UIViewController?` properties to override on a container | Name the controller that decides; a navigation controller returns `viewControllers.last` | [@ux-controllers pp.991-992] |
-| `modalPresentationCapturesStatusBarAppearance` | property to override | Needed on a controller presented modally | [@ux-controllers p.994] |
+| `modalPresentationCapturesStatusBarAppearance` | property to override | Needed on a modally presented controller that changes the status bar | [@ux-controllers p.994] |
 | `preferredStatusBarUpdateAnimation` | `UIStatusBarAnimation` property to override | Hide and show with `.fade`, `.slide` or `.none` | [@ux-controllers p.997] |
 | `prefersHomeIndicatorAutoHidden` | `Bool` property to override | Your preference for hiding the home indicator | [@ux-controllers p.996] |
 | `setNeedsUpdateOfHomeIndicatorAutoHidden()` | method | Says the home indicator preference changed | [@ux-controllers p.996] |
@@ -47,7 +48,7 @@ A UIKit view controller can state preferences for system chrome: the status bar'
 
 ### SwiftUI
 
-The modifier takes `.visible` or `.hidden`; here a button toggles it, and on a phone that shows and hides the home indicator [@ux-controllers pp.997-998]; [full listing](../raw/chapters/ux-controllers.md#p997).
+The modifier takes `.visible` or `.hidden`; here a button toggles it, which hides and shows the home indicator when SharePlay, Picture in Picture and the multitasking indicator are not in play [@ux-controllers pp.997-998]; [full listing](../raw/chapters/ux-controllers.md#p997).
 
 ```swift
 // Adapted from [@ux-controllers pp.997-998]
@@ -102,12 +103,13 @@ The home indicator follows the same flow: call the update in `viewDidLoad()` and
 
 ```swift
 // Adapted from [@ux-controllers pp.995-996]
+// …
 override func viewDidLoad() {
     super.viewDidLoad()
     // …
     setNeedsUpdateOfHomeIndicatorAutoHidden()
 }
-
+// …
 override var prefersHomeIndicatorAutoHidden: Bool {
     return true
 }

@@ -9,16 +9,17 @@ platforms: [iphone, ipad]
 sources: [ux-transitions pp.767-771, design-navigation pp.465-466]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Transition coordinator
 
-UIKit makes the transition coordinator and hands it to you; you don't create or subclass it. A view controller has one during any presentation or dismissal, on its `transitionCoordinator` property [@ux-transitions p.767]. It runs your animations in the same animation group as the transition, for stock transitions and custom ones, so you do not manage the timing [@ux-transitions p.767; @ux-transitions pp.769-770].
+UIKit makes the transition coordinator and hands it to you; you typically don't create or subclass it. A view controller has one during any presentation or dismissal, on its `transitionCoordinator` property [@ux-transitions p.767]. It runs your animations in the same animation group as the transition, for stock transitions and custom ones, so you do not manage the timing [@ux-transitions p.767; @ux-transitions pp.769-770].
 
 ## When to use
 
-- If you want to change something while a transition runs (the presenting view's background, a dimming view) → animate it through the coordinator. No custom transition or presentation controller is needed. [@ux-transitions p.770]
+- If you want to change the presenting controller's view while a transition runs (the book's sample turns its background red) → animate it through the coordinator. No custom transition or presentation controller is needed. [@ux-transitions p.770]
+- If you want custom chrome during the transition → that is the presentation controller's job, and it can animate that chrome. The book's dimming view example is on [UIPresentationController](uipresentationcontroller.md). [@ux-transitions p.767; @ux-transitions p.769]
 - If a gesture-driven transition can be cancelled → undo your change in the completion closure when `context.isCancelled` is true. [@ux-transitions p.770; @design-navigation p.466]
 - If the animation is the presented view's own motion → that belongs to the [animator](uiviewcontrolleranimatedtransitioning.md), not the coordinator. [@ux-transitions p.767; @ux-transitions pp.770-771]
 
@@ -70,7 +71,7 @@ The book's deselect-on-pop helper uses the same call to fade a table row's highl
 - Two spellings: pp.767-768 and p.770 print `animate(alongsideTransition:completion:)` with its labels; the helper on p.466 calls `coordinator.animate { … } completion: { … }` with the first label left out. [@ux-transitions pp.767-768; @ux-transitions p.770; @design-navigation p.466]
 - The closures receive a `UIViewControllerTransitionCoordinatorContext`; the animator's context is a different type, `UIViewControllerContextTransitioning`, with a similar job. [@ux-transitions p.768]
 - The red-background sample's `tv` is not declared on the cited pages (the text says "presenting controller's view"). **Not in the book:** what `tv` is. [@ux-transitions p.770]
-- **Not in the book:** where to call it. pp.767-768 and p.770 do not say in which method of the presenting or presented controller the call goes. [@ux-transitions pp.767-768; @ux-transitions p.770]
+- **Not in the book:** a rule for where to call it. pp.767-768 and p.770 do not say in which method the call goes, and the call site of the helper on pp.465-466 is not printed. One printed call site, inside a presentation controller, is on [UIPresentationController](uipresentationcontroller.md). [@ux-transitions pp.767-768; @ux-transitions p.770; @design-navigation pp.465-466]
 - The book's helper reads `self.transitionCoordinator` in a `guard` and returns when it is `nil`. [@design-navigation pp.465-466]
 
 ## Related

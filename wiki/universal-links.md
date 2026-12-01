@@ -6,22 +6,22 @@ aliases: [apple-app-site-association, AASA, Associated Domains, applinks, webcre
 domains: [technologies, ux]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [ux-website pp.1004-1006, tech-url-schemes pp.1417-1419, tech-app-clips p.1027]
+sources: [ux-website pp.1004-1006, tech-url-schemes pp.1417-1419, tech-app-clips p.1025, tech-app-clips p.1027]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Universal Links and the site association file
 
-Universal Links are ordinary HTTP or HTTPS links that you create and that, through associated domains, point to your website and your app at the same time [@tech-url-schemes p.1417]. Two halves make them work: a JSON file hosted on your server and the Associated Domains capability in the app. With both in place, links to the site open in the app instead of the browser [@ux-website pp.1004-1006].
+Universal Links are ordinary HTTP or HTTPS links that you create and that, through associated domains, point to your website and your app at the same time [@tech-url-schemes p.1417]. Two halves make them work: a JSON file hosted on your server and the Associated Domains capability in the app. With both in place, links to the site open in the app instead of the browser [@ux-website pp.1004-1006]. The App Clips chapter names the file `apple-app-site-association` [@tech-app-clips p.1025].
 
 ## Rules
 
 - If a link has to do more than deep link (work on the web, fall back to the website's content when the app is not installed, help SEO, support App Clips) → use a Universal Link instead of a custom scheme. [@tech-url-schemes pp.1417-1418]
 - If the app has a web counterpart, such as a SaaS product or a feature-rich web app → host a site association file, so links and QR codes to the site open the app. [@ux-website pp.1004-1005]
 - Route site links with the `applinks` key: its `details` hold one dictionary per app, each with an `appID` and `paths`. [@ux-website pp.1004-1005]
-- Write `appID` as the team ID, a period, then the app's bundle ID. [@ux-website p.1005]
+- Write `appID` as the team ID or app ID, a period, then the app's bundle ID. [@ux-website p.1005]
 - List in `paths` the parts of the site the app supports; `paths` can also say which parts it does not. [@ux-website p.1005]
 - Order `details` on purpose. iOS looks up links in array order, which lets you give one part of the site to a particular app. [@ux-website p.1005]
 - Enable Associated Domains under Signing & Capabilities in Xcode. The signed entitlement this generates tells iOS which sites the app wants to be associated with. [@ux-website pp.1005-1006]
@@ -71,11 +71,11 @@ The first sample has only `applinks`, with `"paths": ["*"]` and the team ID plac
 ## Pitfalls
 
 - The key list on p.1005 prints the app key as `details[appid]`; both JSON samples spell it `appID`. [@ux-website p.1005; @ux-website p.1006]
-- **Not in the book:** the Website chapter never names the file or says where on the server it goes; it calls it a simple `.json` file. The App Clips chapter calls it the AASA (Apple app site association) file. [@ux-website pp.1004-1005; @tech-app-clips p.1027]
+- **Not in the book:** where on the server the file goes. The Website chapter never names the file and calls it a simple `.json` file; the App Clips chapter names it the `apple-app-site-association` file and the AASA (Apple app site association) file. [@ux-website pp.1004-1005; @tech-app-clips p.1025; @tech-app-clips p.1027]
 - **Not in the book:** p.1005 says `paths` can exclude parts of the site, but no sample shows an exclusion. [@ux-website p.1005]
 - **Not in the book:** pp.1005-1006 say to enable Associated Domains, but do not show which domain entries the capability needs. [@ux-website pp.1005-1006]
 - **Not in the book:** what the empty `apps` array under `applinks` is for. [@ux-website pp.1004-1006]
-- **Not in the book:** none of the cited pages shows how the app receives a Universal Link: which callback runs or what it is handed. The App Clip launch on [App Clips](app-clips.md) reads its URL from a user activity; the book does not say whether a full app gets Universal Links the same way. [@ux-website pp.1004-1006; @tech-url-schemes pp.1417-1418]
+- **Not in the book:** none of the cited pages shows how the app receives a Universal Link: which callback runs or what it is handed. The App Clip launch on [App Clips](app-clips.md) reads its URL from a user activity; the book does not say whether a full app gets Universal Links the same way. The Handoff chapter only lists Universal Links among the features user activities power, with no code; see [NSUserActivity](nsuseractivity.md). [@ux-website pp.1004-1006; @tech-url-schemes pp.1417-1418]
 
 ## How to test
 

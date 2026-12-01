@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.34-39, a11y-voiceover pp.45-50]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # VoiceOver
@@ -18,7 +18,7 @@ VoiceOver is the iOS screen reader: people navigate the device and its apps with
 
 ## Rules
 
-- Start an accessibility pass with VoiceOver. [@a11y-voiceover p.50]
+- VoiceOver is usually the first stop of an accessibility pass. [@a11y-voiceover p.34; @a11y-voiceover p.50]
 - Get the label, value and hint right first ([Labels, hints and values](accessibility-labels-hints-values.md)). [@a11y-voiceover p.50]
 - Then look for navigation problems, and for screens so dense that VoiceOver use becomes tedious. [@a11y-voiceover p.50]
 - Give every element enough context that users know what activating it will do; VoiceOver users should not meet surprises. [@a11y-voiceover p.35]

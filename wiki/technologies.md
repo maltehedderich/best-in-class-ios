@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-heart pp.1012-1018, tech-epilogue pp.1419-1420]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # iOS technologies and frameworks
@@ -38,7 +38,7 @@ Book Four covers the frameworks Apple announces at WWDC each year, plus lesser-k
 ### Sharing, export and extensions
 
 - [Data import and export](data-import-and-export.md): people own their data; where export goes · [Transferable](transferable.md) · [Content types and custom UTTypes](uttype.md)
-- [The share sheet](share-sheet.md): the system sheet behind the standard glyph, never a rebuilt one
+- [The share sheet](share-sheet.md): the system sheet behind the standard glyph, and the case against rebuilding it
 - [AirDrop](airdrop.md): free for simple types, five steps for a custom model · [UIActivityItemSource](uiactivityitemsource.md)
 - [AirPrint](airprint.md): printing items or a formatter, presented per device · [UIPrintInteractionController](uiprintinteractioncontroller.md)
 - [Share and action extensions](share-and-action-extensions.md): one share extension per app, in a tight process · [Extension activation rules and input handling](nsextensioncontext.md) · [App Groups](app-groups.md)

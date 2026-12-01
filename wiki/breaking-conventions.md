@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Breaking conventions tactfully
-summary: "Depart from a standard iOS pattern only when the result is still understandable and fits the app's context. Otherwise the plain platform control wins."
+summary: "An app can break iOS conventions and still feel at home, but not by being different only to feel different. Design sense, built on the three themes, tells them apart."
 aliases: [custom versus platform controls, inline data on rows, paper cuts, break iOS conventions]
 domains: [design, ux]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-home pp.594-597, ux-epilogue pp.1010-1011]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Breaking conventions tactfully
@@ -20,7 +20,7 @@ An app can break iOS design conventions and still feel at home, but the book dra
 
 - Build the foundation first: follow the three iOS themes, clarity, deference and depth. With practice you will know when leaving the beaten path feels right. [@design-home p.594]
 - Don't be different only to feel different; the book draws the line there. [@design-home p.594]
-- If you depart from a convention → the result must be understandable, feel great and make sense in the app's context, as Things 3's custom drag and drop does. [@design-home p.594]
+- If you depart from a convention → aim for what the book praises in Things 3's custom drag and drop: it is understandable, feels great and makes sense in the app's context. [@design-home p.594]
 - Develop the design sense to tell a justified departure from an unjustified one; the book holds that there is a correct and an incorrect way to be different. [@design-home p.594]
 - If people skim a screen for quick shots of data → consider showing that data inline on taller list rows, instead of a list that leads to a detail view. [@design-home pp.594-595]
 - If you take such a different route, execute it well; the idea alone does not carry it. [@design-home p.595]
@@ -50,7 +50,7 @@ The work is never finished: the book calls finding this balance a constant pursu
 ## Pitfalls
 
 - The text praises Apple Health's "details of sleep patterns", but the screenshot shows no sleep data, only Activity, Caffeine, Cardio Fitness and Dietary Energy. [@design-home p.595]
-- **Not in the book:** a test for whether a departure is justified, beyond understandable, feels great and fits the context; the book leaves the rest to design sense built with practice. [@design-home p.594]
+- **Not in the book:** a test for whether a departure is justified; the book shows what works in Things 3 and leaves the rest to design sense built with practice. [@design-home p.594]
 
 ## How to test
 

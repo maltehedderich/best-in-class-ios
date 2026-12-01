@@ -1,7 +1,7 @@
 ---
 type: topic
 title: PencilKit
-summary: "PencilKit gives you the canvas and the tool picker. You still handle left-handed layouts, Dark Mode, obscured content and what to do with the strokes."
+summary: "PencilKit gives you the canvas and the tool picker, and adapts inks to Dark Mode. You still handle obscured content and what to do with the strokes; consider a left-handed layout."
 aliases: [Apple Pencil, drawing canvas, PKCanvasViewDelegate, overrideUserInterfaceStyle, interpolatedPoints, left-handed layout, stroke data]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1239-1243, tech-pencilkit pp.1248-1253, tech-pencilkit p.1254, tech-pencilkit pp.1255-1257]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # PencilKit
@@ -20,7 +20,7 @@ PencilKit powers drawing, markup and document signing on iOS. It has two parts: 
 
 - Use PencilKit for any drawing need: sketching, markup, signatures, handwriting. [@tech-pencilkit p.1239; @tech-pencilkit p.1257]
 - Make every interface respond the moment the Pencil touches it. Users know how pencils work, and keeping that illusion is what spares them a learning curve. [@tech-pencilkit p.1241]
-- If you target iOS 16 or later → don't copy the navigation bar background or blur toggling found in older PencilKit samples. PencilKit now handles blur and visual effect views without the latency cost. [@tech-pencilkit p.1241; @tech-pencilkit pp.1252-1253]
+- If you target iOS 16 or later → the navigation bar blur toggling found in older PencilKit samples is no longer necessary. PencilKit's own optimizations account for it, so blur and visual effect views need no performance worry. [@tech-pencilkit p.1241; @tech-pencilkit pp.1252-1253]
 - Keep content clear of the tool picker: its frame can change, so adopt `PKToolPickerObserver` and adjust insets, a control's frame or the drawing when it does. The code is on [PKCanvasView and PKToolPicker](pkcanvasview.md). [@tech-pencilkit pp.1248-1249]
 - Adopt `PKCanvasViewDelegate` to learn when the drawing changes, a tool starts or stops, and rendering finishes. [@tech-pencilkit p.1249]
 - If you offer custom tools next to the tool picker → use the tool callbacks to give feedback. [@tech-pencilkit pp.1249-1250]

@@ -1,7 +1,7 @@
 ---
 type: topic
 title: When to show the paywall
-summary: "Do not pitch at launch. Show paid features in place and open the paywall on interaction, after an onboarding that proves value, or after a metered number of actions."
+summary: "Try to avoid a pitch at launch. Consider paid features shown in place that open the paywall on tap, an onboarding that proves value before the offer, or a paywall after metered actions."
 aliases: [time to paywall, action-based paywall, discoverable paid features, paywall in onboarding, demo mode, freemium, metered paywall, Explore Pro banner]
 domains: [ux]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-purchases pp.693-700, design-scattering pp.421-422]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # When to show the paywall
@@ -18,16 +18,16 @@ last_reviewed: 2026-11-30
 
 ## Rules
 
-- Don't pitch right after launch, however good the paywall is. People feel bad about an app that opens with a sales pitch. [@ux-purchases pp.693-694]
-- If paying is the only option (no free trial, no freemium version) → there is still a way to sell. Avoid the pitch at launch all the same. [@ux-purchases pp.693-694]
+- Try to avoid a pitch right after launch: even a well-made paywall is received worse there, and people feel bad about an app that opens with a sales pitch. [@ux-purchases pp.693-694]
+- If paying is the only option (no free trial, no freemium version) → there is still a way to sell. Try to avoid the pitch at launch all the same. [@ux-purchases pp.693-694]
 - Pick the time to paywall for your app's experience, starting from the three techniques below. Others exist. [@ux-purchases p.694]
 
 **Discoverability** (the app has a free tier or freemium parts):
 
 - Show paid options in the interface next to the free ones, and present the paywall when people interact with one. [@ux-purchases pp.694-695]
-- Mark each paid feature as paid, with a lock icon or a "pro" label, so it stays discoverable and nobody feels tricked. [@ux-purchases p.695]
+- The author thinks it a good idea to mark each paid feature clearly as paid, perhaps with a lock icon or a "pro" label, so it stays discoverable and nobody feels tricked. [@ux-purchases p.695]
 - To go further, offer a setting that hides paid features altogether. [@ux-purchases p.695]
-- Put paid offerings at natural touch points: a Settings view, or the end of the release notes for a large update. [@ux-purchases pp.695-696]
+- Consider natural touch points for paid offerings: a Settings view, or the end of the release notes for a large update. [@ux-purchases pp.695-696]
 - Keep it tasteful: prominent without being plainly front and center. Remind people who use the app a lot that it can be even better. [@ux-purchases p.697]
 
 **Onboarding** (the app needs a subscription to work, such as a SaaS product with no free option):

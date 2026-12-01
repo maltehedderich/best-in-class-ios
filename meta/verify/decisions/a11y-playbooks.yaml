@@ -1,0 +1,66 @@
+cluster: a11y-playbooks
+decisions:
+  - id: make-a-custom-control-accessible-1
+    decision: fixed
+    note: "Done when now says VoiceOver speaks the label and value (a11y-basics pp.28-32), and a second sentence says the traits reflect the role of the imitated control, cited to a11y-voiceover p.40 (a UIButton's trait reflects that it is a button)."
+  - id: make-a-custom-control-accessible-2
+    decision: fixed
+    note: "Step 9 is now 'Tell the accessibility engine it is interactive (UIKit)': the property can help the engine know a label with a gesture recognizer is interactive, and the button trait has a similar outcome (p.94-95). The step says the book does not say what Switch Control does with it. The Done-when bullet now checks the property or the button trait."
+  - id: make-a-list-cell-accessible-1
+    decision: fixed
+    note: "Step 2 now reads 'as a custom action or through another accessibility API that applies' (p.84 text); accessibilityActivate, named only in the figure, is dropped. Same fix in the Done-when bullet, which no longer requires every function to be in the Actions list."
+  - id: make-a-list-cell-accessible-2
+    decision: fixed
+    note: "Step 5 now follows p.119: little reason for .high when the label already describes the row, each important item lengthens the speech, and if one detail must be heard every time, by all means use it."
+  - id: make-a-list-cell-accessible-3
+    decision: fixed
+    note: "Summary (page and manifest) now says to expose its small controls' functions such as a favorite star as custom actions; swipes are gone, since p.79 says system swipe actions come for free."
+  - id: make-a-list-cell-accessible-4
+    decision: fixed
+    note: "The gap now says the cell class that holds setData(from:) is not printed, and that a11y-actions p.80 calls it on a FlattenCell."
+  - id: adapt-to-accessibility-settings-1
+    decision: fixed
+    note: "Before you start now limits the dependency to the blur and animation steps and says the author keeps the logic in one object out of habit, and that p.236 says to check values directly if your style or architecture suits it. Step 2's 'in one object you reuse' now reads as the book's choice."
+  - id: support-dynamic-type-1
+    decision: fixed
+    note: "Step 1 says a fixed .font(.system(size:)) stays at its size and ignores Dynamic Type (p.207), and 'typically' pass a style to system(_:design:weight:) (ux-text p.927). Its bold title and the SwiftUI Before-you-start bullet lose 'every'/'each' for text that should scale, and Done when allows a cap the design needs (step 8, p.219)."
+  - id: support-dynamic-type-2
+    decision: fixed
+    note: "Step 3: 'if you keep one, consider limiting it to a few uses, such as only headers or titles, as the author suggests' (ux-text p.934)."
+  - id: support-dynamic-type-3
+    decision: fixed
+    note: "Step 5: avoid cutting off text in a larger body of information, above all text that confirms an action; the book grants a few design reasons to clip (ux-text p.932). The Done-when bullet stays a target; the book calls the case doubly true."
+  - id: support-dynamic-type-4
+    decision: fixed
+    note: "Narrowed to 'a Dynamic Type preview written with the #Preview macro or dynamicTypeSize; other chapters print #Preview, but none sets a size', the wording of dynamic-type-testing."
+  - id: accessibility-audit-checklist-1
+    decision: fixed
+    note: "Re-scoped to 'every custom header-like element has the header trait, so the system rotors behave as VoiceOver users expect', the unhedged statement of a11y-rotor pp.52-53. Widened sources by a11y-rotor pp.52-53 (manifest first); p.365 stays for the fix code. accessibility-traits already cites both ranges."
+  - id: accessibility-audit-checklist-2
+    decision: fixed
+    note: "Split in two: 'Labels hold no value or hint text' (p.33, don't merge them into the label), and a **Consider:** item that a control whose result isn't obvious has a hint, which the book says can help (pp.30-31). 'only' is gone. Added the Consider sentence to How to use."
+  - id: accessibility-audit-checklist-3
+    decision: rejected
+    note: "The book says it in text, not only in the slide: the italic caption under the p.190 figure says to ensure accessibility properties tell the full story on how to get around. That caption is printed text, not the transcription. The item follows it."
+  - id: accessibility-audit-checklist-4
+    decision: fixed
+    note: "'available as a custom action or through another accessibility API that applies', as p.84 says."
+  - id: dynamic-type-checklist-1
+    decision: fixed
+    note: "Line 27 drops 'Every' and 'never' ('rather than to hit a point size'). Line 28 calls a style the book's typical route and says any .font(.system(size:)) is deliberate, because a fixed size ignores Dynamic Type (p.207, ux-text p.927)."
+  - id: dynamic-type-checklist-2
+    decision: fixed
+    note: "Now a **Consider:** item: the custom font was questioned and is limited to a few uses; only headers or titles is the author's example (ux-text p.934). Added the Consider sentence to How to use."
+  - id: dynamic-type-checklist-3
+    decision: fixed
+    note: "'For the most part' text readable small stays readable large, text that explains a feature never clips, and a headline that hints at more is the book's example of text that perhaps could truncate (p.193)."
+  - id: dynamic-type-checklist-4
+    decision: fixed
+    note: "Split: a **Consider:** item for ranges over point caps, which the book calls much more ideal (pp.219-221), and an unhedged item that every limit still allows the largest size the design can take (p.222, 'be sure to allow the largest font size possible')."
+  - id: dynamic-type-checklist-5
+    decision: fixed
+    note: "Now a **Consider:** item that names the two tests as the author's, each a 'probably', with no hard rule (a11y-images pp.160-161)."
+  - id: dynamic-type-checklist-6
+    decision: fixed
+    note: "Narrowed to 'a Dynamic Type preview written with the #Preview macro; other chapters print #Preview, but none sets a size category'."
+notes: "20 of 21 findings held; accessibility-audit-checklist-3 missed the p.190 caption. The 'confirms an action' Run item of dynamic-type-checklist and the Done-when bullet of support-dynamic-type stay as checks (the book calls avoiding the cut doubly true for that text). make-a-custom-control-accessible's summary still ends 'then check Voice Control and Switch Control'; step 9 still sits in the Switch Control chapter, so left as is."

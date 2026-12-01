@@ -1,7 +1,7 @@
 ---
 type: tool
 title: Measuring launch time
-summary: "Measure Release builds on an old, a common and a Pro device in Airplane Mode, with the XCTest launch metric, Organizer, the App Launch template and MetricKit."
+summary: "Measure Release builds, if you can on an old, a common and a Pro device and in Airplane Mode, with the XCTest launch metric, Organizer, the App Launch template and MetricKit."
 aliases: [XCTOSSignpostMetric.applicationLaunch, App Launch, Organizer, MXMetricManagerSubscriber, MetricKit, DYLD diagnostics, man dyld, launch benchmark]
 domains: [ux, tooling]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-launch-time pp.635-641]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Measuring launch time
@@ -27,7 +27,7 @@ Launch times vary with conditions, so the book measures them the same way across
 ## Setup
 
 1. Set the scheme's build configuration to Release; most schemes are on Debug. The book's figure sets it in the scheme editor under Run → Info → Build Configuration. [@ux-launch-time p.635; @ux-launch-time p.637]
-2. Pick three devices, min-mid-max: the oldest (slowest) device the app runs on, the most common one, and a high-end Pro model if you can. [@ux-launch-time p.635]
+2. If you can, pick three devices, min-mid-max: the oldest (slowest) device the app runs on, the most common one, and a high-end Pro model if you can. [@ux-launch-time p.635]
 3. Turn on Airplane Mode if you can, so network conditions you don't control stay out of the numbers. [@ux-launch-time p.635]
 
 The scheme editor and its actions are on [Xcode schemes](xcode-schemes.md).
@@ -63,14 +63,14 @@ The variables the book lists, as of its writing: `DYLD_FRAMEWORK_PATH`, `DYLD_FA
 |---|---|---|---|
 | XCTest launch timestamps | How the launch performs in this build | Audit them as the app grows, in the delivery pipeline or by hand | [@ux-launch-time p.636] |
 | Organizer's Launch Time bars, one per version | The typical (50th percentile) time to first frame of each release | Compare versions once enough data has come in; a rise is a regression | [@ux-launch-time pp.636-637] |
-| Work on the main thread in the App Launch trace | The main thread is blocked; UIKit and SwiftUI run on it, so users notice | Minimize, prioritize, optimize (below) | [@ux-launch-time p.638] |
+| Work on the main thread that may take too much time | It blocks the main thread, usually the first spot to check; UIKit and SwiftUI run on it, so users notice a long block | Minimize, prioritize, optimize (below) | [@ux-launch-time p.638] |
 | MetricKit launch data | In theory the same data Organizer shows | Handle it in the app as you need | [@ux-launch-time p.639] |
 | dyld output in Xcode's console | How dynamic linking behaves during the launch | not shown | [@ux-launch-time p.640] |
 
 The App Launch template has three goals [@ux-launch-time pp.638-639]:
 
 1. **Minimize work:** defer anything that does not help push the app's first frame.
-2. **Prioritize work:** if critical data or network calls load on the main thread, move them to a background queue, or audit the quality of service of the queues you already use.
+2. **Prioritize work:** if critical data or network calls load on the main thread, consider a background queue, or audit the quality of service of the queues you already use.
 3. **Optimize work:** look for the remaining wins, such as less data needed only for the launch, better data structures, or objects computed lazily.
 
 ## Tips

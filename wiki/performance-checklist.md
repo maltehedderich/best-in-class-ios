@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-launch-time pp.627-641, ux-scrolling pp.653-675]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Launch and scrolling performance checklist
@@ -18,7 +18,7 @@ Run this against an app's launch path and its scrolling lists, in code review an
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app, a device or Instruments; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app, a device or Instruments; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -29,18 +29,18 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] A scene-based app shares resources between its scenes, since several windows may be created. [@ux-launch-time pp.632-633] → [Launch time](launch-time.md)
 - [ ] There is no `UIApplication` subclass and no significant work in a `UIApplicationDelegate` initializer; if there must be, it makes no heavy network request, does not block the main thread and loads no huge assets. [@ux-launch-time p.632] → [The phases of a cold launch](cold-launch-phases.md)
 - [ ] The target links no framework the app no longer uses. [@ux-launch-time p.631] → [The phases of a cold launch](cold-launch-phases.md)
-- [ ] Dependencies are hard linked; nothing loads libraries dynamically with `DLOpen` or `NSBundleLoad`. [@ux-launch-time p.631] → [The phases of a cold launch](cold-launch-phases.md)
+- [ ] **Consider:** Dependencies are hard linked, and nothing loads libraries dynamically with `DLOpen` or `NSBundleLoad`, which the book says to avoid if you can. [@ux-launch-time p.631] → [The phases of a cold launch](cold-launch-phases.md)
 - [ ] No class, in the app or a third-party dependency, uses a static `+load` initializer where lazy `+initialize` would do. **Not in the book:** the Swift counterpart; see the page. [@ux-launch-time pp.631-632] → [The phases of a cold launch](cold-launch-phases.md)
-- [ ] The first screen has a flat view hierarchy, few views and no complex layout calculation. [@ux-launch-time p.633] → [Launch time](launch-time.md)
+- [ ] **Consider:** The first screen's view hierarchy is flattened where possible, avoids complex layout calculations and needs as few views as it can. [@ux-launch-time p.633] → [Launch time](launch-time.md)
 - [ ] After the first frame, costly data loads off the main queue and no network load blocks the user. [@ux-launch-time p.633] → [Launch time](launch-time.md)
 - [ ] Files written during launch go into subdirectories of the app's `~/Library`, and data that must be backed up into the application support directory, located through `FileManager`. [@ux-launch-time pp.633-634] → [Launch time](launch-time.md)
-- [ ] A test measures launch with `XCTOSSignpostMetric.applicationLaunch`, in the delivery pipeline or run by hand, so launch time is checked as the app grows. [@ux-launch-time p.636] → [Measuring launch time](measuring-launch-time.md)
+- [ ] **Consider:** A test measures launch with `XCTOSSignpostMetric.applicationLaunch`, in the delivery pipeline or run by hand, so launch time is checked as the app grows. [@ux-launch-time p.636] → [Measuring launch time](measuring-launch-time.md)
 
 ### Launch: measurement
 
 - [ ] **Run:** Launch times come from a Release build, not Debug. [@ux-launch-time p.635; @ux-launch-time p.637] → [Measuring launch time](measuring-launch-time.md)
-- [ ] **Run:** They were taken on the oldest device the app supports, the most common one and a Pro model, in Airplane Mode. [@ux-launch-time p.635] → [Measuring launch time](measuring-launch-time.md)
-- [ ] **Run:** Only cold launches were timed; no resume from the app switcher counts as a launch. [@ux-launch-time p.629] → [Launch time](launch-time.md)
+- [ ] **Run:** **Consider:** If possible, they were taken on three devices (the oldest the app supports, the most common one and a Pro model) and in Airplane Mode. [@ux-launch-time p.635] → [Measuring launch time](measuring-launch-time.md)
+- [ ] **Run:** Cold launches were timed, and no resume from the app switcher counted as a launch. [@ux-launch-time p.629] → [Launch time](launch-time.md)
 - [ ] **Run:** A cold launch reaches the first interactive view in about 400 ms. [@ux-launch-time pp.627-628] → [Launch time](launch-time.md)
 - [ ] **Run:** A launch that got a little faster with no code change is read as possible prewarming, not as a win. [@ux-launch-time p.634] → [Launch time](launch-time.md)
 - [ ] **Run:** The App Launch template in Instruments shows no main-thread work that takes too long during launch. **Not in the book:** how to read the trace; see the page. [@ux-launch-time pp.637-638] → [Measuring launch time](measuring-launch-time.md)
@@ -49,17 +49,20 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Main thread
 
 - [ ] SwiftUI and UIKit interface is created and updated on the main thread only. [@ux-scrolling p.657] → [Scrolling performance](scrolling-performance.md)
-- [ ] Where network loads, file I/O or other work that needs no input slowed scrolling, moving it to a background queue was considered, and any interface update from there hops back to the main queue. [@ux-scrolling pp.658-659] → [Scrolling performance](scrolling-performance.md)
-- [ ] Work was moved off the main thread in response to a bottleneck, not by default, and its quality of service class was chosen for the kind of work. [@ux-scrolling p.659] → [Scrolling performance](scrolling-performance.md)
+- [ ] **Consider:** Network loads, file I/O and other work that needs no input run on a background queue where they slowed scrolling. [@ux-scrolling pp.658-659] → [Scrolling performance](scrolling-performance.md)
+- [ ] Any interface update from a background queue hops back to the main queue. [@ux-scrolling p.659] → [Scrolling performance](scrolling-performance.md)
+- [ ] **Consider:** Background queues answer a performance bottleneck; they are not the default for every load. [@ux-scrolling p.659] → [Scrolling performance](scrolling-performance.md)
+- [ ] **Consider:** Offloaded work has a quality of service class that fits the kind of work. [@ux-scrolling p.659] → [Scrolling performance](scrolling-performance.md)
 - [ ] No SwiftUI model has a computed property that `body` reads and that does heavy work, such as downloading and decoding images. [@ux-scrolling pp.664-665] → [Scrolling performance](scrolling-performance.md)
 - [ ] Long text is split into parts as far as the interface allows, not put into one view inside a scroll view. [@ux-scrolling p.665] → [Scrolling performance](scrolling-performance.md)
 
 ### Lists
 
-- [ ] A collection or table view that loads content per item adopts prefetching (`UICollectionViewDataSourcePrefetching`, set as `prefetchDataSource`), fetches off the main queue and caches the result for the cell. **Not in the book:** a body for the cancel method; see the page. [@ux-scrolling pp.660-661] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
+- [ ] A collection or table view that loads content per item adopts prefetching (`UICollectionViewDataSourcePrefetching`, set as `prefetchDataSource`) and caches the result for the cell. **Not in the book:** a body for the cancel method; see the page. [@ux-scrolling pp.660-661] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
+- [ ] **Consider:** The prefetch work runs off the main queue, where it can. [@ux-scrolling p.660] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
 - [ ] A cell's work is done before its display phase. [@ux-scrolling pp.661-662] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
-- [ ] A SwiftUI list in a `ScrollView` uses a lazy stack (`LazyVStack`) instead of `VStack`; it is the first fix when scrolling falls short. [@ux-scrolling pp.662-663] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
-- [ ] UIKit lists use Auto Layout, unless Instruments proved the solver slow; manual frames and cached heights came after that proof. [@ux-scrolling p.666; @ux-scrolling p.668] → [Cell layout cost and blended layers](cell-layout-and-blending.md)
+- [ ] If a SwiftUI list in a `ScrollView` does not scroll as well as you want, it uses a lazy stack (`LazyVStack`) instead of `VStack`, the book's first stop. [@ux-scrolling pp.662-663] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
+- [ ] **Consider:** UIKit lists use Auto Layout; manual frames and cached heights appear only where Instruments showed the solver taking noticeable time. [@ux-scrolling p.666; @ux-scrolling p.668] → [Cell layout cost and blended layers](cell-layout-and-blending.md)
 - [ ] Where cell heights are calculated, they are cached and returned from `heightForRowAt` or the collection view layout. [@ux-scrolling pp.667-668] → [Cell layout cost and blended layers](cell-layout-and-blending.md)
 - [ ] Cells and their views are opaque wherever they can be: a cell takes its container's background color instead of `.clear`. [@ux-scrolling pp.668-669] → [Cell layout cost and blended layers](cell-layout-and-blending.md)
 

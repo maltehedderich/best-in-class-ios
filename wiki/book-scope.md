@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15, a11y-voiceover p.50, design-color p.541]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # What the book covers and what it leaves out
@@ -39,7 +39,7 @@ The five parts, as p.8 lists them, with the goal the author gives each on p.10, 
 | General Tips | Toolbelt Know-How | Being ready for roadblocks; the book also calls it the tips journal | [Developer tooling](developer-tooling.md) |
 
 - Nearly 40% of the series is about design and user experience. [@intro-how-to-use p.13]
-- The author puts design first because of his own early apps: they solved real problems but fell flat after launch, with hidden gestures as the only navigation, colors that felt off and features users expect from an iOS app missing. [@intro-welcome p.7]
+- The author calls design likely the most important thing, though not the only one, and the book primarily about design, in a broad sense. He learned it from his own early apps: they solved real problems but fell flat after launch, with hidden gestures as the only navigation, colors that felt off and features users expect from an iOS app missing. [@intro-welcome p.7]
 - The book treats an app as more than an iPhone app: the same binary may run on iOS, iPadOS, tvOS, macOS, visionOS and watchOS. [@intro-welcome p.6]
 
 Almost every chapter has the same three parts; some topics, design topics among them, are long-form chapters instead [@intro-how-to-use pp.8-9; @intro-how-to-use p.12]:

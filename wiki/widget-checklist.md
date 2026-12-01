@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1406]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Widget checklist
@@ -18,7 +18,7 @@ Run this against a widget extension and the app code that feeds it, in code revi
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the widget running on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the widget running on a device or in the Simulator; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
@@ -36,13 +36,13 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The provider supplies a placeholder, a snapshot and a timeline. [@tech-widgetkit p.1388] → [TimelineProvider and the widget building blocks](timelineprovider.md)
 - [ ] The reload policy fits how the data changes: `atEnd` or `.after(Date)` for data on a schedule, `.never` when only the app or an intent changes it. [@tech-widgetkit pp.1382-1383; @tech-widgetkit p.1396] → [TimelineProvider and the widget building blocks](timelineprovider.md)
 - [ ] The timeline asks for the fewest updates that keep the widget useful, whether that is once a day or once a minute. [@tech-widgetkit pp.1381-1382] → [Widgets](widgets.md)
-- [ ] The app reloads one widget by its kind with `reloadTimelines(ofKind:)`, not every widget with `reloadAllTimelines()`. [@tech-widgetkit p.1399] → [TimelineProvider and the widget building blocks](timelineprovider.md)
+- [ ] **Consider:** The app reloads one widget by its kind with `reloadTimelines(ofKind:)` rather than every widget with `reloadAllTimelines()`, which can deplete the budget. [@tech-widgetkit p.1399] → [TimelineProvider and the widget building blocks](timelineprovider.md)
 - [ ] An Objective-C app reaches `WidgetCenter` through a Swift shim. [@tech-widgetkit p.1398] → [TimelineProvider and the widget building blocks](timelineprovider.md)
 
 ### Shared data
 
 - [ ] The app target and the widget extension both have App Groups enabled and read the same `UserDefaults(suiteName:)` suite. [@tech-widgetkit pp.1393-1394] → [App Groups](app-groups.md)
-- [ ] Models and data code live in a framework or Swift package that the app and the extension share. [@tech-widgetkit p.1381] → [Widgets](widgets.md)
+- [ ] **Consider:** Models and data code live in a framework or Swift package that the app and the extension share; the book says that will help. [@tech-widgetkit p.1381] → [Widgets](widgets.md)
 
 ### Layout and states
 
@@ -51,22 +51,22 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The view reads `widgetFamily` from the environment and gives each supported size a layout that fits it. [@tech-widgetkit p.1385; @tech-widgetkit pp.1397-1398] → [Widgets](widgets.md)
 - [ ] The only interactive views are `Button` and `Toggle`, and the widget uses no list. [@tech-widgetkit pp.1383-1384] → [Widgets](widgets.md)
 - [ ] **Run:** No supported size shows the giant red X that marks an unsupported view. [@tech-widgetkit p.1384] → [Widgets](widgets.md)
-- [ ] **Run:** Tapping the widget opens the app. **Not in the book:** how a tap leads to a particular screen; see [Widgets](widgets.md). [@tech-widgetkit p.1384] → [Widgets](widgets.md)
+- [ ] **Run:** If the widget links to the app, tapping it opens the app. **Not in the book:** how a tap leads to a particular screen; see [Widgets](widgets.md). [@tech-widgetkit p.1384] → [Widgets](widgets.md)
 
 ### Interactivity
 
 - [ ] Every button or toggle in the widget runs an App Intent; this interactivity needs iOS 17 or later. [@tech-widgetkit pp.1384-1385] → [Interactive widgets](interactive-widgets.md)
-- [ ] The state an intent changes lives in the app group's shared defaults, where both the app and the widget read it. [@tech-widgetkit pp.1393-1394] → [Interactive widgets](interactive-widgets.md)
+- [ ] **Consider:** The state an intent changes lives where both the app and the widget read it; the book's sample keeps it in the app group's shared defaults. [@tech-widgetkit pp.1393-1394] → [Interactive widgets](interactive-widgets.md)
 - [ ] The tasks the widget offers are useful and self-contained. [@tech-widgetkit p.1406] → [Interactive widgets](interactive-widgets.md)
 - [ ] **Run:** Tapping the widget's button changes the data, and the widget reloads with the new value. [@tech-widgetkit p.1384; @tech-widgetkit p.1396] → [Interactive widgets](interactive-widgets.md)
 
 ### Discovery and Smart Stacks
 
-- [ ] The app tells people it has widgets and how to add them, with a callout, a tip or a guide screen. [@tech-widgetkit pp.1400-1402] → [Widgets](widgets.md)
-- [ ] **Run:** The widget can be added the way a user would: press and hold the Home Screen, tap +, find the app, choose the widget. [@tech-widgetkit p.1402] → [Widgets](widgets.md)
+- [ ] **Consider:** The app tells people it has widgets, and even how to add them, with a callout, a tip or something similar; the author thinks it a good idea. [@tech-widgetkit pp.1400-1402] → [Widgets](widgets.md)
+- [ ] **Run:** The widget can be added with the steps Buffer's in-app widget guide lists: press and hold the Home Screen, tap +, scroll to the app and choose a widget. [@tech-widgetkit p.1402] → [Widgets](widgets.md)
 - [ ] An intent that people run over and over and that powers the widget is donated, through `IntentDonationManager` or `donate()` on the intent. [@tech-widgetkit pp.1402-1403] → [Smart Stack relevance](smart-stack-relevance.md)
-- [ ] An intent that will matter at a known later time is declared as a `RelevantIntent` with that date range. [@tech-widgetkit pp.1403-1404] → [Smart Stack relevance](smart-stack-relevance.md)
-- [ ] Entries whose importance changes over time carry a `TimelineEntryRelevance` score. [@tech-widgetkit p.1405] → [Smart Stack relevance](smart-stack-relevance.md)
+- [ ] **Consider:** An intent that will matter at a known later time is declared as a `RelevantIntent` with that date range. [@tech-widgetkit pp.1403-1404] → [Smart Stack relevance](smart-stack-relevance.md)
+- [ ] **Consider:** Entries whose importance changes over time carry a `TimelineEntryRelevance` score. [@tech-widgetkit p.1405] → [Smart Stack relevance](smart-stack-relevance.md)
 
 ## Related
 

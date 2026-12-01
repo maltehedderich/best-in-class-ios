@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-text pp.937-940, tech-security pp.1265-1266, tech-safari pp.1287-1289]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Text content types
@@ -81,7 +81,7 @@ For a URL field, the book lists `.textContentType` and `.keyboardType` set to `U
 - The security chapter's SwiftUI line has an extra closing parenthesis as printed: `TextField("Email", text: $email))`. [@tech-security p.1265]
 - With autocapitalization on, a typed URL can come out as `Http` or `Bestinclassiosapp.com`. That probably won't break loading, but it feels wrong. [@tech-safari p.1288]
 - **Not in the book:** p.938 says a content type also makes iOS choose the best keyboard, yet the URL samples set `keyboardType` as well. The pages do not say whether the content type alone is enough. [@ux-text p.938; @tech-safari pp.1288-1289]
-- **Not in the book:** what Password AutoFill, Hide My Email or one-time code filling need beyond the content type; the pages only name the features. [@ux-text pp.937-938; @tech-security p.1265]
+- **Not in the book:** what Hide My Email or one-time code filling need beyond the content type; the pages only name the features. [@ux-text pp.937-938; @tech-security p.1265] For Password AutoFill, the website chapter adds a `webcredentials` key to the site association file; see [Universal Links and the site association file](universal-links.md).
 
 ## Related
 

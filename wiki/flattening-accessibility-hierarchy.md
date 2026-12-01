@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.43-45, a11y-actions pp.83-84, a11y-swiftui pp.324-326]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Flattening the accessibility hierarchy
@@ -20,8 +20,8 @@ Flattening gathers several pieces of information, such as the labels of a table 
 
 - If a row shows several labels about one item → hide the labels from accessibility and give the row one label that covers them. [@a11y-voiceover p.44]
 - Rebuild the combined label each time the row's data changes, in the method that sets the data. [@a11y-voiceover p.44]
-- Put every fact about the item into that label, so no value is read apart from the item it belongs to. The book's label runs title, platform, rating, then favorite state: "Mass Effect, on Xbox. Rated 4.5/5 - favorited." [@a11y-voiceover pp.43-44]
-- After flattening, expose what the hidden children could do (the favorite star) through custom actions, `accessibilityActivate` or another accessibility API. [@a11y-actions pp.83-84]
+- Put every fact about the item into that label, so no value is read apart from the item it belongs to. The book's label template runs title, platform, rating, then favorite state; for the first row of its figure, the UIKit sample would read "Mass Effect, on Xbox. Rated 4.5/5 - favorited." [@a11y-voiceover pp.43-44]
+- After flattening, expose what the hidden children could do (the favorite star) through custom actions or any other applicable accessibility API. [@a11y-actions pp.83-84]
 - In SwiftUI, flatten with `.accessibilityElement(children: .combine)`, or set one `accessibilityLabel` on the row view as the book's game list does. [@a11y-swiftui p.325; @a11y-voiceover p.44]
 - If the children are custom interactive controls → check on a device what `.combine` keeps; see [accessibilityElement(children:)](accessibilityelement-children.md#gotchas). [@a11y-swiftui p.326]
 

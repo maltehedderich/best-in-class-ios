@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-search pp.706-716, design-bars pp.481-483]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Search
@@ -19,7 +19,7 @@ Whatever the amount of data, people will want to find part of it quickly, and iO
 ## Rules
 
 - If anything in the app needs searching → use a search bar. A plain text field would feel out of place, and you would have to rebuild what the search bar provides or go without it. [@design-bars p.482]
-- Put search in the navigation bar unless there is a reason not to: it has the most system support and people know it. [@ux-search p.709]
+- Search in the navigation bar is probably the option to use most of the time: it is by far the most common approach on iOS, has a lot of system support and is well understood. [@ux-search p.709]
 - If the app is built on a tab bar → consider a dedicated search tab, for near-immediate access. Once it is tapped, the usual search patterns apply. [@ux-search p.709]
 - If the interface is immersive, with no navigation bar at the top and no tab bar (Maps) → consider a bottom sheet for search. [@ux-search pp.710-711]
 - Make search obvious: use the well-known patterns, copy and icons that signal search, and no surprises. [@ux-search p.711]

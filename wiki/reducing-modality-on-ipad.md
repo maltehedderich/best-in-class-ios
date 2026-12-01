@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Reducing modality on iPad
-summary: "With iPad's space, prefer inline editing and information that stays on screen over the modal or popover the iPhone layout uses."
+summary: "On iPad, prefer inline editing and information that stays on screen to modals and popovers; designs that start on iPhone bring modals the iPad does not need."
 aliases: [inline editing, edit in place, persistent information, fewer popovers]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [design-modality pp.501-502, design-devices pp.579-580]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Reducing modality on iPad
@@ -19,9 +19,9 @@ iPad has more room, so a design should lean on modals less: a modal covers a lot
 ## Rules
 
 - On iPad, prefer inline content to a modal wherever the space lets you keep the context. [@design-modality p.501]
-- If a sidebar can hold what a modal used to show → keep it there, always visible, and fall back to the modal at compact sizes. [@design-modality pp.501-502]
-- Let people rename items, change quantities and edit other text in place instead of presenting a view to edit them. This holds on iPhone too. [@design-modality p.502; @design-devices p.579]
-- Move information to a place where it stays on screen, to use the extra room. If you can show more information tactfully, the book recommends doing it. [@design-devices p.579]
+- If a sidebar can hold what a modal used to show → consider inlining it there, as many of Apple's apps did once iPadOS 14 brought the sidebar. In the book's Calendar example the calendars show persistently in a sidebar from a toggle button, and at compact sizes it falls back to the modal. [@design-modality pp.501-502]
+- Consider letting people rename items, change quantities and edit other text in place instead of presenting a view to edit them; where you can edit inline, the book says do it. This holds on iPhone too. [@design-modality p.502; @design-devices p.579]
+- Consider moving information to a place where it stays on screen, to use the extra room. If you can show more information tactfully, the book recommends doing it. [@design-devices p.579]
 - Design for how iPad is used, as [Designing for iPad](ipad-design.md) describes: people there want to see and do more. [@design-devices p.580]
 
 ## How it works

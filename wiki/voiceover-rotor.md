@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-rotor pp.50-56, a11y-rotor pp.59-60, a11y-rotor pp.68-70, a11y-rotor pp.73-74]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # The VoiceOver rotor
@@ -20,7 +20,7 @@ The rotor (the book's "Rotor Control") is VoiceOver's dial for moving by categor
 
 - Give heading-like elements the header trait, and other elements the trait that matches their role, so the system rotors find them. [@a11y-rotor pp.52-53; @a11y-rotor p.68]
 - If users would scan the screen by a category that no system rotor covers (the rows of a grid, the favorites in a list) → add a custom rotor. [@a11y-rotor p.52; @a11y-rotor p.54; @a11y-rotor p.60]
-- Shape custom rotors after the way a sighted user scans the screen. [@a11y-rotor p.56]
+- How you build a custom rotor is up to you, but try to make it navigate the way a sighted user would scan and use the screen. [@a11y-rotor p.56]
 - If the category exists in `SystemRotorType` but the system doesn't offer it on your screen (images) → create the rotor with that system type instead of a name. It then appears under the system's name ("Images"). [@a11y-rotor pp.69-70]
 - Assign rotors to the view whose content they navigate; they are offered while that view has focus. Collecting children's rotors on a parent: see [UIAccessibilityCustomRotor](uiaccessibilitycustomrotor.md#gotchas). [@a11y-rotor p.68]
 - If a custom rotor doesn't appear → check that the items you return are accessibility elements with a navigational trait; static text does nothing for a rotor. [@a11y-rotor pp.73-74]
@@ -50,6 +50,7 @@ A rotor over the favorites in a list is one modifier; `favorited` is an `Array` 
 
 ```swift
 // Adapted from [@a11y-rotor pp.59-60]
+private let games: [VideoGame] = VideoGame.data
 List(games){ game in VideoGameCell(game: game) }
     .accessibilityRotor("Favorited Games", entries: games.favorited, entryLabel: \.name)
 ```

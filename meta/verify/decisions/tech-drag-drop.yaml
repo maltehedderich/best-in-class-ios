@@ -1,0 +1,51 @@
+cluster: tech-drag-drop
+decisions:
+  - id: drag-and-drop-1
+    decision: fixed
+    note: "Cut the two Rules; How it works already gives p.1117's description (identifiers are a promise, the receiver picks, nothing happens to the file at drag start). The nsitemprovider Gotcha now says the identifiers are hierarchical so one item can be offered in several formats, as the book's example."
+  - id: drag-and-drop-2
+    decision: fixed
+    note: "'make drop destinations obvious and lenient, and have them give feedback' (p.1116); share-content step 9 was fixed the same way (share-content-3)."
+  - id: uidraginteraction-1
+    decision: fixed
+    note: "UIDragPreviewParameters row cites pp.1137-1138, the performDrop snippet label pp.1121-1122, and the first Gotcha adds p.1117 for the promise."
+  - id: drag-and-drop-swiftui-1
+    decision: fixed
+    note: "Row is now `loadTransferable(type:)`, whose trailing closure gets a Result, as printed on p.1127."
+  - id: drag-and-drop-swiftui-2
+    decision: fixed
+    note: "Rows now read `draggable(_:) { … }` and `onDrop(of:isTargeted:)` with a trailing closure; neither preview: nor perform: is printed (pp.1124-1126)."
+  - id: drag-and-drop-swiftui-3
+    decision: fixed
+    note: "isTargeted row: the sample passes `$targeted`, a @State Bool, and never reads it; the book does not say what it reports (rg isTargeted: p.1126 only)."
+  - id: drag-and-drop-swiftui-4
+    decision: fixed
+    note: "Gotcha now says the book calls method one the simplest and method two the most flexible, with animating the zone as its example; 'cannot' dropped."
+  - id: table-view-drag-and-drop-1
+    decision: fixed
+    note: "UITableViewDropDelegate row: the sample implements dropSessionDidUpdate and performDropWith; p.1132 says to implement the required methods without naming them."
+  - id: nsitemprovider-1
+    decision: fixed
+    note: "Bullet keeps only what p.1153 says (SwiftUI typically uses Transferable) and sends the reader to drag-and-drop-swiftui for the preference and the .onDrag case (p.1122 is cited there); no widening needed."
+  - id: nsitemprovider-2
+    decision: fixed
+    note: "'Possibly needed on a custom model as well; the book does not say when' (p.1118)."
+  - id: nsitemprovider-3
+    decision: fixed
+    note: "Row says the Live Photos sample calls it on the SwiftUI picker item (p.1154); a navigation line after the loading samples points to drag-and-drop-swiftui for the item-provider call (p.1127)."
+  - id: uiviewcontrollerrepresentable-1
+    decision: fixed
+    note: "Dropped 'once' and 'Required'; the update row says it is empty in the Safari, PencilKit and cloud sharing wrappers and that the Quick Look wrapper prints none."
+  - id: uiviewcontrollerrepresentable-2
+    decision: fixed
+    note: "Example intro now calls Live Photos the pattern and names the cloud sharing coordinator (`Coordinator()`, no parent, p.1071) as the exception; the Coordinator symbol row says the same."
+  - id: uiviewcontrollerrepresentable-3
+    decision: fixed
+    note: "Gap narrowed to the containing UIView of a11y-custom-content p.123; a navigation line says UIHostingController is printed for extensions and links share-and-action-extensions, which owns that alias."
+  - id: uiviewcontrollerrepresentable-4
+    decision: fixed
+    note: "The bullet keeps ShareLink (p.985) and names quickLookPreview only in a navigation line to the qlpreviewcontroller page."
+  - id: uiviewcontrollerrepresentable-5
+    decision: fixed
+    note: "'the Quick Look sample uses a sheet, the Safari sample a full-screen cover'; 'in the hierarchy' dropped. The push warning of p.1280 is already on safari-view-controller ('never pushed'), linked here and in Related."
+notes: "All 16 findings held against the raw pages. No manifest change. The checker's note that sfsafariviewcontroller lacks the p.1280 push warning is covered by safari-view-controller, so no handoff."

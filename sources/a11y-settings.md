@@ -45,5 +45,5 @@ Raw text: [raw/chapters/a11y-settings.md](../raw/chapters/a11y-settings.md) · D
 - [Animated images preference](../wiki/animated-images-preference.md) · topic · pp.345-347, pp.353-354
 - [Assistive Access](../wiki/assistive-access.md) · topic · pp.351-353
 - [Reacting to accessibility settings](../wiki/accessibility-preferences.md) · topic · pp.353-355
-- [AccessibilitySettings](../wiki/accessibilitysettings.md) · api · pp.344-345, pp.347-353
+- [AccessibilitySettings](../wiki/accessibilitysettings.md) · api · pp.344-345, pp.347-353, p.355
 <!-- /generated:derived -->

@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-keyboards pp.881-886]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # keyboardShortcut
@@ -47,13 +47,19 @@ A button that toggles the background with the space bar alone [@ux-keyboards p.8
 
 ```swift
 // Adapted from [@ux-keyboards p.882]
-VStack {
-    Text("Bring up keyboard shortcuts to change the background color.")
-        .padding()
-    Button("Toggle Background") {
-        toggleBackgroundColor()
+@State private var showGreenBackground: Bool = false
+@State private var bgColor: Color = Color(uiColor: .systemBackground)
+
+ZStack {
+    bgColor
+    VStack {
+        Text("Bring up keyboard shortcuts to change the background color.")
+            .padding()
+        Button("Toggle Background") {
+            toggleBackgroundColor()
+        }
+        .keyboardShortcut(.space, modifiers: [])
     }
-    .keyboardShortcut(.space, modifiers: [])
 }
 // …
 ```
@@ -73,7 +79,7 @@ The first is Command-Return; the second is Return on an American keyboard setup,
 - Without `modifiers:` SwiftUI pairs the key with Command. A bare space becomes Command-Space, which is already the system search shortcut. [@ux-keyboards p.883]
 - The overlay title is the button's text. [@ux-keyboards p.883]
 - The prose on p.883 calls the modifier `.keyboardModifier` where it means `.keyboardShortcut`. [@ux-keyboards p.883]
-- The sample's `toggleBackgroundColor()` and its `@State` properties are in the same listing, cut from the Example above. [@ux-keyboards p.882]
+- The sample's `toggleBackgroundColor()`, which toggles `showGreenBackground` and sets `bgColor` with animation, is in the same listing, cut from the Example above. [@ux-keyboards p.882]
 - **Not in the book:** pp.881-885 print no SwiftUI way to put a shortcut in a named overlay category, to dim it when unavailable, or to give it a title other than the button's text. [@ux-keyboards pp.881-885]
 - **Not in the book:** the pages do not list the modifier values (such as which constants `modifiers:` accepts beyond the empty array). [@ux-keyboards pp.882-883]
 - **Not in the book:** `.defaultAction` is reported only for American localizations; other localizations and keyboards are not shown. [@ux-keyboards p.885]

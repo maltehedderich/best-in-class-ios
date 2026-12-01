@@ -1,0 +1,18 @@
+cluster: a11y-tools
+decisions:
+  - id: accessibility-inspector-1
+    decision: fixed
+    note: "Row now reads 'Give it the button trait and a label, and in UIKit also mark it as an element'; only the UIKit Fix 1 on p.363 sets isAccessibilityElement."
+  - id: accessibility-inspector-audit-1
+    decision: fixed
+    note: "Manifest first: sources gain a11y-inspector p.359, and the summary now names missing Big Three values instead of 'missing labels'. The intro paraphrases p.359's example of what Audit finds, with its citation."
+  - id: accessibility-inspector-audit-2
+    decision: fixed
+    note: "Dropped 'The audit covers the whole chosen process' (p.361, outside the page's sources). Setup now links accessibility-inspector, which says this on Usage step 1 [pp.359-361]."
+  - id: accessibility-shortcuts-1
+    decision: fixed
+    note: "Control Center row now says to long press the control's icon in Control Center to view its options, as p.381 says for 'these' controls, and that the book's figure shows the Accessibility Shortcuts menu (p.382). 'Tap Accessibility Shortcuts' is gone, and the gesture is no longer tied to Text Size alone."
+  - id: accessibility-shortcuts-2
+    decision: fixed
+    note: "The intro's list of three routes now cites pp.378-383, which covers Control Center (pp.380-382) and Siri Shortcuts (p.383)."
+notes: "All 5 findings held. Searched the other pages for the same defects: test-accessibility step 1 already says to long press a control, and dynamic-type-testing's 'long press the Text Size icon' matches p.381, so no handoffs."

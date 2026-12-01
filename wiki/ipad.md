@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [design-devices pp.578-583, design-your-app pp.414-415]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # iPad
@@ -37,7 +37,7 @@ The book has no iPad volume: its iPad advice is spread over the design, user exp
 
 ### Design and layout
 
-- [Designing for iPad](ipad-design.md): iPad as its own design, multitasking and narrow windows · [Polish an app for iPad](polish-for-ipad.md) · [iPad readiness checklist](ipad-readiness-checklist.md)
+- [Designing for iPad](ipad-design.md): iPad as its own design, multitasking and limited space · [Polish an app for iPad](polish-for-ipad.md) · [iPad readiness checklist](ipad-readiness-checklist.md)
 - [Adapt with size classes, not device checks](size-classes.md): branching on the room the app has · [ViewThatFits](viewthatfits.md)
 - [Reducing modality on iPad](reducing-modality-on-ipad.md): inline editing and information that stays on screen · [Modal presentation styles](modal-presentation-styles.md): popovers and form sheets, which differ on iPad
 - [Text direction and length across languages](text-direction-and-length.md): a readable line width, which matters most on iPad
@@ -83,10 +83,10 @@ The book has no iPad volume: its iPad advice is spread over the design, user exp
 ## Principles
 
 - Ship on iPad, nearly always: if not in the first version, then shortly after. Auto Layout, SwiftUI and UIKit make iPadOS support easier than it has ever been. [@design-your-app p.414]
-- Hold off the iPadOS release until its design is intentional; a universal app on its own is only the baseline. [@design-devices p.578]
-- Use the room: edit data inline instead of presenting a view, and keep information on screen instead of in a popover. [@design-devices pp.579-580]
+- The author encourages holding off the iPadOS release until its design is intentional; a universal app on its own is only the baseline. [@design-devices p.578]
+- Use the room: consider editing data inline instead of presenting a view, and consider keeping information on screen instead of in a popover, which the author recommends where it can be done tactfully. [@design-devices pp.579-580]
 - On iPhone people want to see or do something quickly; on iPad they want to see and do more, often with a keyboard, a mouse or Apple Pencil. Optimize for that. [@design-devices p.580]
-- Design for "a lot of space" and "limited space", not for iPhone and iPad: multitasking brings the iPhone-sized design to iPad, and size classes express the same idea in code. [@design-devices pp.581-583]
+- Design for "a lot of space" and "limited space", not for iPhone and iPad: multitasking brings the "iPhone" design to iPad, and size classes express the same idea in code. [@design-devices pp.581-583]
 - Flatten navigation: saving taps is one of the highest-impact changes a design can make. [@design-devices p.583]
 
 ## Related

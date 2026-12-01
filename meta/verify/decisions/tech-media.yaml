@@ -1,0 +1,57 @@
+cluster: tech-media
+decisions:
+  - id: live-photos-1
+    decision: fixed
+    note: "Badge rule now starts 'Consider' and calls it one way to make support more robust (p.1158), with `.liveOff` as 'you can' (p.1159); the hint is 'If you want the playback hint Photos shows' (p.1160, 'we could'). The summary (manifest first) now says 'Consider the LIVE badge and a playback hint'."
+  - id: live-photos-2
+    decision: fixed
+    note: "Delegate sentence uses p.1160's list: about to start, has started, has stopped, plus the longer press; 'can begin' is gone (p.1157 lies outside the page's sources)."
+  - id: live-photos-3
+    decision: fixed
+    note: "Picker rule says it is the quick route for display since iOS 14, citing pp.1151-1152."
+  - id: phlivephotoview-1
+    decision: fixed
+    note: "Restored the printed `print(\"Live Photo can begin\")` line; the intro now says the method keeps the book's missing return type. The `// In Coordinator…` placement stays: nesting the method in its class would take the snippet past 20 lines."
+  - id: phlivephotoview-2
+    decision: fixed
+    note: "Gotcha now states what the sample does: it assigns `livePhoto` and dismisses the picker inside `DispatchQueue.main.async`, in the item provider's completion handler; the text states no queue rule. [@tech-live-photos p.1156]"
+  - id: phlivephotoview-3
+    decision: fixed
+    note: "Condition now reads 'If you don't want the new picker, for whatever reason', as p.1154 puts it."
+  - id: mklocalsearch-1
+    decision: fixed
+    note: "Added `// Adapted from [@tech-maps p.1196]` and a `// …` marker after the Map for the cut `.toolbar` modifier."
+  - id: mklocalsearch-2
+    decision: fixed
+    note: "Gotcha now says what the sample does: it starts the search in a `Task` and awaits `start()` with `try?`, so in the sample a failed search leaves the list empty."
+  - id: mklocalsearch-3
+    decision: fixed
+    note: "Gap bullet now says the Look Around page's fetch runs when the selection changes, but its trigger is not printed either; it links lookaroundpreview."
+  - id: lookaroundpreview-1
+    decision: fixed
+    note: "When to use keeps p.1199's hedge: the preview matches the size you give it and does its best to adapt; the strip and square are named as the book's examples. Did not add the checker's 'check the result at your sizes', which the book does not say."
+  - id: lookaroundpreview-2
+    decision: fixed
+    note: "Gap bullet: type `MKLookAroundScene` per the prose; the code treats it as optional (`look = nil`, `if let _ = look`)."
+  - id: pencilkit-1
+    decision: rejected
+    note: "p.1243 uses `PKTools` as the prose plural of the type ('PKTools are found within that tool picker. This object represents…'), not as a second API name; the chapter prints the singular `PKTool` on p.1246. Like the prose-shorthand rule in AGENTS.md, the page uses the printed type name; no slip to flag."
+  - id: pencilkit-2
+    decision: fixed
+    note: "Summary (manifest first): PencilKit gives you the canvas and the tool picker and adapts inks to Dark Mode; you still handle obscured content and the strokes; consider a left-handed layout (p.1250 says 'you might consider'). Matches p.1254 and the page's rules."
+  - id: pkcanvasview-1
+    decision: fixed
+    note: "When to use now says to register the canvas as an observer of a tool picker (`toolPicker.addObserver(canvas)`), as p.1244 prints."
+  - id: apple-pencil-interactions-1
+    decision: fixed
+    note: "Gap bullet narrowed: p.1252 says to assign to `drawingPolicy` but prints no code and no Swift names for the three policies; confirmed no other chapter prints them."
+  - id: apple-pencil-interactions-2
+    decision: fixed
+    note: "Gotcha now quotes the printed comment ('bottom left, not top right like view') and calls 'top right' probably a slip, not verified; the book holds no statement of a view's origin to settle it. Backlog item under Suspected book errors."
+  - id: apple-pencil-interactions-3
+    decision: fixed
+    note: "Gotcha now says the toggle is no longer necessary because PencilKit's own optimizations account for the latency (p.1253), not that PencilKit toggles the bar itself. The matching pencilkit rule was softened from 'don't copy' to 'no longer necessary' in the same words."
+backlog:
+  - section: Suspected book errors
+    text: "tech-pencilkit p.1255: the screenshot sample's comment says the PDF rectangle is 'bottom left, not top right like view'; a UIKit view's origin is probably the top left. Not verified; apple-pencil-interactions keeps the printed wording and flags it. [@tech-pencilkit p.1255]"
+notes: "16 of 17 findings held; pencilkit-1 rejected (prose plural). Summaries changed for live-photos and pencilkit (manifest and frontmatter). All checker book_says matched the raw pages."

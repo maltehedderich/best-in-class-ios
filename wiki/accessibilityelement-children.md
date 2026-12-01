@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-swiftui pp.324-329, a11y-rotor p.74]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # accessibilityElement(children:)
@@ -18,8 +18,8 @@ The SwiftUI modifier that creates a custom accessibility element and tells Swift
 
 ## When to use
 
-- If the children describe one thing and the user should hear them in one stop → `.combine`, SwiftUI's version of flattening. [@a11y-swiftui p.325; @a11y-swiftui p.329]
-- If the children are a list of data the user should step through in order before moving on → `.contain`. [@a11y-swiftui pp.326-327; @a11y-swiftui p.329]
+- If the children describe one thing and the user should hear them in one stop → `.combine`, SwiftUI's version of flattening. It eases navigation, and with a depth-heavy view tree it is typically the choice to consider. [@a11y-swiftui p.325; @a11y-swiftui p.329]
+- If the children are a list of data the user should step through in order before moving on → `.contain`. The book calls it useful for depth-heavy controls like lists. [@a11y-swiftui pp.326-327; @a11y-swiftui p.329]
 - If the children are decorative, or too complex or verbose to read as they are → `.ignore`, then describe the element yourself. [@a11y-swiftui pp.327-329]
 - If a view doesn't show up in a rotor → the book applies `.combine` so the rotor can pick it up. [@a11y-rotor p.74]
 

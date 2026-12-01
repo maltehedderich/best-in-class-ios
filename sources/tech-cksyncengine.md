@@ -64,7 +64,7 @@ Raw text: [raw/chapters/tech-cksyncengine.md](../raw/chapters/tech-cksyncengine.
 - [CloudKit](../wiki/cloudkit.md) · topic · p.1078
 - [Syncing with CKSyncEngine](../wiki/cksyncengine-rules.md) · topic · pp.1078-1080, pp.1085-1086, pp.1097-1102
 - [A CKSyncEngine sync layer, end to end](../wiki/cksyncengine-sync-layer.md) · api · pp.1087-1097
-- [CKSyncEngine](../wiki/cksyncengine.md) · api · pp.1080-1087, pp.1093-1094, p.1098
+- [CKSyncEngine](../wiki/cksyncengine.md) · api · pp.1078-1087, pp.1093-1094, p.1098
 - [iCloud account status and changes](../wiki/cloudkit-account-status.md) · api · p.1086, p.1096, pp.1099-1100
 - [Sync data with CloudKit](../wiki/sync-data-with-cloudkit.md) · playbook · pp.1078-1102
 - [CloudKit sync checklist](../wiki/cloudkit-sync-checklist.md) · checklist · pp.1097-1102

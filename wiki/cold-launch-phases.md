@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-launch-time pp.629-633]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # The phases of a cold launch
@@ -21,7 +21,7 @@ A cold launch, where the app is read from disk into memory, is the launch worth 
 - Do less, and do it in the right place: the more work, the slower the launch, and loading data synchronously in the app delegate is asking for trouble. [@ux-launch-time p.630]
 - Remove linked frameworks the app no longer uses. Nobody keeps them on purpose; libraries added over the years are simply forgotten once they stop being relevant. [@ux-launch-time p.631]
 - Avoid `DLOpen` and `NSBundleLoad` if you can: loading libraries dynamically probably undoes the gains of dyld's caching. Hard link all dependencies instead. [@ux-launch-time p.631]
-- If code follows the static initialization pattern `+[MyAmazingClass load]` → switch to lazy initialization with `+[Class initialize]`. A load method runs on every launch. [@ux-launch-time p.631]
+- If code follows the static initialization pattern `+[MyAmazingClass load]` → in most cases you can sidestep it with lazy initialization, `+[Class initialize]`. A load method runs on every launch. [@ux-launch-time p.631]
 - Look for load methods in third-party dependencies too, not only in your own code. [@ux-launch-time p.632]
 - Try not to subclass `UIApplication` or do significant work in a `UIApplicationDelegate` initializer. If you must → no heavy network requests, no blocking the main thread, no huge assets in memory; do that work later, on a background queue. [@ux-launch-time p.632]
 - In phases 4 to 6 your own code runs: keep the launch callbacks to the bare minimum, the first view hierarchy flat and simple, and costly loads off the main queue. The callbacks and these rules in full are on [Launch time](launch-time.md). [@ux-launch-time pp.632-633]
@@ -36,7 +36,7 @@ You can affect nearly all six phases; a few, such as `libSystemInit`, have fixed
 | 1. System interface initialization | Two parts: `dyld`, the dynamic linker, loads the shared libraries and frameworks; then `libSystemInit` creates the app's low-level components | Linked frameworks and dynamic loading; `libSystemInit` is a fixed system cost | [@ux-launch-time pp.629-631] |
 | 2. Static runtime initialization | The Objective-C and Swift runtimes are initialized | Static initializers (`load` methods); otherwise nothing | [@ux-launch-time pp.630-632] |
 | 3. Interface initialization | Interface elements are prepared, and `UIApplication` and `UIApplicationDelegate` are created | A `UIApplication` subclass or a heavy delegate initializer | [@ux-launch-time p.630; @ux-launch-time p.632] |
-| 4. Application initialization | Delegate callbacks run, and scene delegate methods in scene-based apps; your own code starts to matter | Everything in the launch callbacks; the biggest gains | [@ux-launch-time p.630; @ux-launch-time p.632] |
+| 4. Application initialization | Delegate callbacks run, and scene delegate methods in scene-based apps; your own code starts to matter | Everything in the launch callbacks; most likely the biggest gains | [@ux-launch-time p.630; @ux-launch-time p.632] |
 | 5. Initial frame rendering | The first views are created, laid out and drawn; the usual view lifecycle callbacks run | Number of views, depth of the hierarchy, layout cost | [@ux-launch-time p.630; @ux-launch-time p.633] |
 | 6. Extended phase | Optional: app-specific logic between the first frame commit and what the user sees | Main-queue loads, blocking network calls | [@ux-launch-time p.630; @ux-launch-time p.633] |
 

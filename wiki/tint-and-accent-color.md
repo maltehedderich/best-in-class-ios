@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Tint and accent color
-summary: "iOS applies the app's tint in several places, such as the back button. Make it the brand color and reuse it for the fill or text of primary buttons."
+summary: "iOS applies the app's tint in several places, such as the back button. The brand's primary color is likely a good fit; consider reusing it for primary buttons."
 aliases: [tint color, accent color, brand color, primary button color]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-color pp.536-537]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Tint and accent color
@@ -18,7 +18,7 @@ iOS apps have a tint color, and the system applies it in several places; the bac
 
 ## Rules
 
-- Make the brand's primary color the app's tint; whatever it is, it is likely a good fit. [@design-color p.536]
+- The book calls the tint a great place for your brand: the brand's primary color, whatever it is, likely suits it. [@design-color p.536]
 - If the tint gets separate values for light and dark mode → keep the two close; they should not drift apart too far. [@design-color p.536]
 - If accessibility settings or dark mode need other values → give the tint separate values, as for any [semantic color](semantic-colors.md). [@design-color p.536]
 - If the tint is your brand color → consider reusing it as the fill or the text color of primary buttons; the author likes to. [@design-color pp.536-537]

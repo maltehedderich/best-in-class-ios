@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Animated images preference
-summary: "Play GIFs and other animated images only when animatedImagesEnabled is true. Otherwise show the first frame, and update when the setting changes."
+summary: "Play animated images such as GIFs only when animatedImagesEnabled is true. Otherwise show the first frame, and update when the setting changes."
 aliases: [animatedImagesEnabled, animatedImagesEnabledDidChangeNotification, GIF playback, auto-play animated images]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-settings pp.345-347, a11y-settings pp.353-354]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Animated images preference

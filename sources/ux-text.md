@@ -56,9 +56,9 @@ Text handling in iOS apps: respect accessibility settings, wrap instead of clip,
 - [Text content types](../wiki/text-content-types.md) · topic · pp.937-940
 - [Text that works](../wiki/text-principles.md) · topic · pp.924-927, pp.941-942
 - [Wrap text instead of truncating it](../wiki/text-truncation-and-wrapping.md) · topic · p.928, pp.932-934
-- [Custom actions in the text edit menu](../wiki/edit-menu-custom-actions.md) · api · pp.935-937
+- [Custom actions in the text edit menu](../wiki/edit-menu-custom-actions.md) · api · p.927, pp.935-937
 - [UIFontMetrics](../wiki/uifontmetrics.md) · api · pp.934-935
-- [ViewThatFits](../wiki/viewthatfits.md) · api · pp.940-941
+- [ViewThatFits](../wiki/viewthatfits.md) · api · p.927, pp.940-941
 - [Support Dynamic Type on a screen](../wiki/support-dynamic-type.md) · playbook · pp.927-935
 - [Dynamic Type and text checklist](../wiki/dynamic-type-checklist.md) · checklist · pp.924-945
 - [Testing Dynamic Type](../wiki/dynamic-type-testing.md) · tool · pp.943-945

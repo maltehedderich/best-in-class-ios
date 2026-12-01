@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [a11y-shortcuts pp.378-384]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility shortcuts for testing
 
-iOS can switch accessibility technologies on and off without a trip to Settings, a feature flip or hard-coded paths. Three routes exist: the triple-press Accessibility Shortcut, Control Center buttons and Siri Shortcuts. [@a11y-shortcuts pp.378-379] The book calls the first its most used testing technique. [@a11y-shortcuts p.380]
+iOS can switch accessibility technologies on and off without a trip to Settings, a feature flip or hard-coded paths. Three routes exist: the triple-press Accessibility Shortcut, Control Center buttons and Siri Shortcuts. [@a11y-shortcuts pp.378-383] The book calls the first its most used testing technique. [@a11y-shortcuts p.380]
 
 ## When to use
 
@@ -33,7 +33,7 @@ iOS can switch accessibility technologies on and off without a trip to Settings,
 | Route | How to trigger it | What it offers | Page |
 |---|---|---|---|
 | Accessibility Shortcut | Triple press of the sleep/wake button; on a device with a home button, triple press that button | A menu of the ticked features, in the book's screenshot Background Sounds, VoiceOver, Switch Control and Voice Control | [@a11y-shortcuts pp.379-380] |
-| Control Center | Tap Accessibility Shortcuts; long press the Text Size icon to see its options | The same shortcut features, and the Text Size control for Dynamic Type | [@a11y-shortcuts pp.380-382] |
+| Control Center | Long press the control's icon in Control Center to view its options; the book's figure shows the Accessibility Shortcuts menu | The same shortcut features, and the Text Size control for Dynamic Type | [@a11y-shortcuts pp.380-382] |
 | Siri Shortcuts | Say, for example, "Hey Siri - toggle increase contrast" | The Gallery has toggles such as Toggle VoiceOver, Toggle Voice Control, Toggle AssistiveTouch and Toggle Increase Contrast | [@a11y-shortcuts p.383] |
 
 - Make your own Shortcut for a combination you test often. The book's "Test Type" turns on a large Dynamic Type setting with bold text. [@a11y-shortcuts p.383]

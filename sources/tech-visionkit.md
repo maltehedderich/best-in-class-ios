@@ -35,7 +35,7 @@ VisionKit is the high-level companion to the Vision framework: ready-made UIKit 
 ## Notes
 
 - The tip on p.1376 says to vary the quality level of the "document scanner" between `.balanced`, `.fast` and `.accurate`, but `qualityLevel` is an argument of the data scanner initializer (p.1363) and the document scanner sample (pp.1371-1374) has no such setting. The digest files the advice under the data scanner. [@tech-visionkit pp.1363-1376]
-- The text-recognition listing appends the first candidate from `topCandidates(1)` straight to a `String` (p.1372); the book defers to its sample project for the full code, so check that file before copying the listing. [@tech-visionkit p.1372]
+- The text-recognition listing appends the first candidate from `topCandidates(1)` straight to a `String` (p.1372). Its only pointer to the sample project is the comment on error callbacks at the end of the delegate (p.1374). [@tech-visionkit pp.1372-1374]
 
 ## Derived pages
 
@@ -44,5 +44,5 @@ VisionKit is the high-level companion to the Vision framework: ready-made UIKit 
 - [DataScannerViewController](../wiki/datascannerviewcontroller.md) · api · pp.1358-1366, pp.1376-1377
 - [Document scanning and text recognition](../wiki/vndocumentcameraviewcontroller.md) · api · pp.1370-1376
 - [Live Text with ImageAnalysisInteraction](../wiki/imageanalysisinteraction.md) · api · pp.1366-1370
-- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) · api · pp.1376-1378
+- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) · api · pp.1357-1358, pp.1376-1378
 <!-- /generated:derived -->

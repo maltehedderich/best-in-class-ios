@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-rotor pp.53-58, a11y-rotor pp.68-73]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIAccessibilityCustomRotor
@@ -20,7 +20,7 @@ The UIKit class for a custom VoiceOver rotor. You assign rotors to a view's `acc
 
 - If a UIKit screen has a category users would jump between and no system rotor covers it → create a named rotor and return elements. [@a11y-rotor pp.53-55]
 - If users scan long text by section (release notes by version) → return the text view plus a text range; [full listing](../raw/chapters/a11y-rotor.md#p57). [@a11y-rotor pp.57-58]
-- If you can split that text so each section is its own element → do that and return elements instead; text ranges take more care. [@a11y-rotor p.58]
+- If you can reconfigure the view setup to support the element rotor above → the book says to do so; the text-range rotor needs more tact. [@a11y-rotor p.58]
 - If the category is a `SystemRotorType` (images) → create the rotor with `systemType:` instead of a name. [@a11y-rotor pp.69-70]
 
 ## Symbols
@@ -34,7 +34,7 @@ The UIKit class for a custom VoiceOver rotor. You assign rotors to a view's `acc
 | `UIAccessibilityCustomRotorSearchPredicate` | class | What was focused last and which way the user swiped | [@a11y-rotor pp.53-54] |
 | `predicate.currentItem.targetElement` | property | The element focused before this swipe | [@a11y-rotor p.72] |
 | `predicate.searchDirection` | property, `.next` or `.previous` | Swipe down is `.next`, swipe up is `.previous` (the samples' code disagrees; see Gotchas) | [@a11y-rotor pp.53-54; @a11y-rotor p.72] |
-| `UIAccessibilityCustomRotorItemResult(targetElement:targetRange:)` | initializer | The element to focus, plus a `UITextRange` for text or `nil` | [@a11y-rotor p.56; @a11y-rotor p.58] |
+| `UIAccessibilityCustomRotorItemResult(targetElement:targetRange:)` | initializer | The element to focus, plus a `UITextRange` for text or `nil` | [@a11y-rotor p.56; @a11y-rotor p.58; @a11y-rotor p.73] |
 | `NSAttributedString.Key` | extension | A custom attribute that marks the text a rotor jumps to | [@a11y-rotor pp.72-73] |
 | `enumerateAttribute(_:in:options:) { … }` | method of `NSAttributedString` | Finds the ranges carrying that attribute | [@a11y-rotor p.73] |
 
@@ -92,7 +92,7 @@ textView.attributedText.enumerateAttribute(.versionHeader, in: NSMakeRange(0, te
 - In the same samples, a focused element that is not in the stack makes both directions land on index 0. [@a11y-rotor pp.55-56; @a11y-rotor p.70]
 - The result always needs an element; the text range is the optional part. [@a11y-rotor p.58; @a11y-rotor p.71]
 - **Not in the book:** the text rotor calls `versionTextPosition(in:)` (p.58) and the attribute sample calls `rangeOfVersion(in:)` (p.73). Neither body is printed, and neither is the step from `matchedRange` to the text range the rotor returns. [@a11y-rotor p.58; @a11y-rotor p.73]
-- The search predicate has nothing to do with `NSPredicate`; read it as "the previous rotor item". [@a11y-rotor pp.71-72]
+- Comparing the search predicate with `NSPredicate` is not accurate here. The author finds it helps to think of it as "Previous Rotor Item", since that is what it often represents. [@a11y-rotor pp.71-72]
 - Rotors sit on a view and are offered while that view is focused, so attach them where the content is. [@a11y-rotor p.68]
 - p.68 says a parent can collect its children's rotors into its own array, and prints `[view1.accessibilityCustomRotors, view2.accessibilityCustomRotors, view3.accessibilityCustomRotors].flatMap { $0 }`. On an array of optional arrays, `flatMap { $0 }` drops the nils but does not flatten, so as printed the line probably does not type-check against `[UIAccessibilityCustomRotor]?`. Not compiled here. [@a11y-rotor p.68]
 - A rotor that never shows up usually returns elements that aren't accessible. See [The VoiceOver rotor](voiceover-rotor.md). [@a11y-rotor p.73]

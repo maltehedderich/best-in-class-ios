@@ -1,0 +1,60 @@
+cluster: tech-entry-points
+decisions:
+  - id: app-clips-1
+    decision: fixed
+    note: "Rule now states the book's fact: people don't manage clips, and iOS eventually deletes an unused one with its keychain data and shared container (p.1023); the 'don't rely on' inference is gone."
+  - id: custom-url-schemes-1
+    decision: fixed
+    note: "Rule now gives the book's two facts ('If several apps register the same scheme → the result can be undefined, no API ranks your app') and adds that the book calls hijacking rare and generally not an issue (pp.1408-1409)."
+  - id: custom-url-schemes-2
+    decision: fixed
+    note: "Intro citation widened to p.1406 and p.1410, where the bic scheme is registered."
+  - id: custom-url-schemes-3
+    decision: fixed
+    note: "Added a `// …` marker before the @State line for the cut bicAnnounceTweet property, whose only use the snippet also cuts."
+  - id: url-scheme-handling-1
+    decision: fixed
+    note: "Gap now says the cited pages print no code that calls handle(_:) and no modifier, that the AirDrop chapter prints `.onOpenURL { url in … }` for AirDropped files, and links scene-entry-points, which names both forms with their pages (tech-airdrop pp.1049-1050, tech-url-schemes p.1416) without picking one. The Symbols row keeps the printed `openURL` and says it is prose only. Suspected book error filed under ux-continuity."
+  - id: url-scheme-handling-2
+    decision: fixed
+    note: "Summary (manifest first) uses the printed `openURL` modifier, as the book's SwiftUI app's route; the body already did."
+  - id: url-scheme-handling-3
+    decision: fixed
+    note: "The untrusted-URL rule now cites p.1414; pp.1412 and 1416 stay on the sentence about what the samples do."
+  - id: url-scheme-handling-4
+    decision: fixed
+    note: "Restored the printed `let requestingApp = …` line in openURLContextIfPossible; added `// …` markers for the cut stringURL and info-log lines in handle(_:) and for the DeepLinks enum above DeepLinker."
+  - id: url-scheme-handling-5
+    decision: fixed
+    note: "Split the UIKit snippet into two blocks in book order: openURLContextIfPossible (pp.1412-1413), then scene(_:openURLContexts:) (p.1413), each with its own lead-in."
+  - id: url-scheme-handling-6
+    decision: fixed
+    note: "When to use and the intro now say SwiftUI apps use the URL open modifiers (p.1408) and that the book's app calls handle(_:) from 'the openURL modifier' at the App level (p.1416). Same framing applied to deep-linking step 5 and route-user-activities (Before you start, step 9)."
+  - id: universal-links-1
+    decision: fixed
+    note: "Widened sources by tech-app-clips p.1025 (manifest first); the intro and the file-name gap now cite it for `apple-app-site-association`, so the summary is backed. The gap keeps only where the file goes on the server."
+  - id: universal-links-2
+    decision: fixed
+    note: "Rule now says 'team ID or app ID', as p.1005 and the page's own table do; same fix in deep-linking step 3."
+  - id: universal-links-3
+    decision: fixed
+    note: "Gap keeps the missing callback and adds that the Handoff chapter only lists Universal Links among the features user activities power, with no code, linking nsuseractivity (which cites ux-handoff p.916)."
+  - id: deep-linking-1
+    decision: fixed
+    note: "Gap limited to where the file goes and how a path is excluded; it says the file's name appears only in the App Clips chapter and links universal-links, which now cites p.1025."
+  - id: deep-linking-2
+    decision: fixed
+    note: "Partly held: the gap now names code that calls handle(_:) from the modifier, not the modifier's call site in general; the linked url-scheme-handling bullet names the AirDrop chapter's `.onOpenURL`."
+  - id: deep-linking-3
+    decision: fixed
+    note: "'To share logins with the site, add webcredentials, as the book's second sample does'; 'only' dropped (p.1006)."
+  - id: deep-linking-4
+    decision: fixed
+    note: "Step 6 SwiftUI clause cites pp.1416-1417, step 7 UIKit clause cites pp.1412-1413."
+  - id: deep-linking-5
+    decision: fixed
+    note: "Partly held: the step now says what the book shows (a web URL, another app's scheme with and without parameters) and that it offers simctl for testing URL schemes as a consumer and as a provider (p.1439); 'provider' covers your own scheme, so Done when keeps its simctl check."
+backlog:
+  - section: Suspected book errors
+    text: "tech-app-clips p.1025 names `scene(_:willContinueUserActivityWithType:)` as the UIKit scene callback for an App Clip launch, while ux-handoff p.919 prints it as the optional 'about to receive' notice and handles the activity in `scene(_:continue:)`. Confirm which callback receives the invocation URL; scene-entry-points and app-clips follow p.1025 as printed. [@tech-app-clips p.1025; @ux-handoff p.919]"
+notes: "All 18 findings held at least in part (deep-linking-2 and deep-linking-5 partly). Manifest: url-scheme-handling summary rewritten; universal-links sources widened by tech-app-clips p.1025. The openURL/onOpenURL treatment is the same on scene-entry-points, url-scheme-handling, route-user-activities and deep-linking: each cites the printed form of the page it rests on, and scene-entry-points (which owns the `onOpenURL` alias) names both."

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [journal-intro pp.1421-1422]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Developer tooling
@@ -37,7 +37,7 @@ The Journal, the book's closing part, is a set of short entries, each one tip th
 
 ### Schemes and run-time switches
 
-- [Xcode schemes](xcode-schemes.md): settings per action, and extra schemes for a region, a store or a debugging setup
+- [Xcode schemes](xcode-schemes.md): settings per action, and extra schemes for a language, a store or a team's setup
 - [Launch arguments](launch-arguments.md): dash-prefixed arguments that override user defaults for one run
 - [Environment variables](environment-variables.md): Apple's diagnostic variables and your own developer flags
 

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-safari pp.1276-1280, tech-safari pp.1282-1289]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # SFSafariViewController
@@ -85,6 +85,7 @@ For delegate callbacks, add a coordinator to the wrapper [@tech-safari pp.1286-1
 
 ```swift
 // Adapted from [@tech-safari pp.1286-1287]
+// …
 func makeCoordinator() -> Coordinator {
     Coordinator(parent: self)
 }

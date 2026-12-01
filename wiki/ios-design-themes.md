@@ -1,7 +1,7 @@
 ---
 type: topic
 title: "Clarity, deference and depth"
-summary: "An app feels at home on iOS when it follows three themes, in this order: clear text and icons, content ahead of chrome, and layers that show hierarchy."
+summary: "An app feels at home on iOS when it follows Apple's three themes: clear text and icons, content ahead of chrome, and layers that show hierarchy. Clarity comes first."
 aliases: [clarity, deference, depth, feeling at home, negative space, content first, iOS design themes]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-home pp.585-594]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Clarity, deference and depth
@@ -18,7 +18,7 @@ The book sums up its design advice in one phrase: an app should feel at home on 
 
 ## Rules
 
-- Use the three themes as the compass for design decisions, and keep them in this order: clarity, deference, depth. That is also the order Apple presents them in. [@design-home p.586; @design-home p.593]
+- Use the three themes as the compass for design decisions. The book finds it helps to remember them in the order clarity, deference, depth, which is also the order Apple presents them in. [@design-home p.586; @design-home p.593]
 - Put clarity first. Without it, following deference and depth will not save the design. The ranking is the book's; the author doubts Apple would ever rank the themes. [@design-home p.589]
 - **Clarity:** keep text legible at every size, so type still works when it is set larger. [@design-home pp.586-587]
 - **Clarity:** ship crisp icons at the right size. Blurry icons show that design was an afterthought. [@design-home pp.587-588]

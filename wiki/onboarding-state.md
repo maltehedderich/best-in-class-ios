@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Showing onboarding once
-summary: "Store a viewed flag, pick the root interface from it at launch, sync the flag through iCloud so reinstalls skip onboarding, and never block on downloads."
+summary: "Store a viewed flag, pick the root interface from it at launch, in CloudKit apps sync it with NSUbiquitousKeyValueStore so reinstalls can skip onboarding, and don't block on downloads."
 aliases: [UserDefaults, "@AppStorage", NSUbiquitousKeyValueStore, UIWindow, onboarding flag, skip onboarding on reinstall, didViewOnboarding]
 domains: [ux]
 frameworks: [swiftui, uikit]
@@ -9,19 +9,19 @@ platforms: [iphone, ipad]
 sources: [ux-onboarding pp.620-624]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Showing onboarding once
 
-Onboarding is for new users on a fresh install, so the app has to remember that it was shown and choose its first screen from that [@ux-onboarding p.620]. The book stores a Bool in user defaults, reads it where the window or scene is built, and syncs it through iCloud so a second device can skip the tour [@ux-onboarding pp.620-623]. What the onboarding itself should show is on [Onboarding](onboarding.md).
+Onboarding is for new users on a fresh install, so the app has to remember that it was shown and choose its first screen from that [@ux-onboarding p.620]. The book stores a Bool in user defaults, reads it where the window or scene is built, and, if the app uses CloudKit, syncs it with `NSUbiquitousKeyValueStore` so a reinstall or a second device can skip the tour [@ux-onboarding pp.620-623]. What the onboarding itself should show is on [Onboarding](onboarding.md).
 
 ## Rules
 
 - Show onboarding to new users on fresh installs; time it by that. [@ux-onboarding p.620]
 - Cache a Bool in `UserDefaults` that records whether onboarding has been shown. [@ux-onboarding pp.620-621]
-- UIKit: decide in the scene delegate. In `scene(_:willConnectTo:options:)`, create the `UIWindow`, set its root view controller to the main or the onboarding controller from the flag, then make it key and visible. [@ux-onboarding p.621]
-- SwiftUI: decide in the `App` struct. Branch inside `WindowGroup` on an `@AppStorage` flag, which user defaults back. [@ux-onboarding p.622]
+- UIKit: a great place to decide is the scene delegate. In `scene(_:willConnectTo:options:)`, create the `UIWindow`, set its root view controller to the main or the onboarding controller from the flag, then make it key and visible. [@ux-onboarding p.621]
+- SwiftUI: look at the `App` struct. Branch inside `WindowGroup` on an `@AppStorage` flag, which user defaults back. [@ux-onboarding p.622]
 - Don't make people wait for onboarding videos or media to download. An app that opens to a loading indicator before anything else loses many potential customers right there. [@ux-onboarding pp.622-623]
 - Consider moving such media out of onboarding to a place people visit at their own pace, such as a settings or configuration screen. [@ux-onboarding p.623]
 - Fetch material that onboarding depends on in the background, where people never notice it. Apple's [on-demand resources](on-demand-resources.md) are built for this, and your own networking works too. [@ux-onboarding p.623]

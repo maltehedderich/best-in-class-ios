@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016, tech-notifications p.1222]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Surface app content across the system
@@ -18,7 +18,7 @@ When this playbook is done, people meet the app's content and actions without op
 
 ## Before you start
 
-Pick the surface by what the content is. One piece of content can use several surfaces; most of them share one user activity or one intent, and step 9 handles their arrival in one place.
+Pick the surface by what the content is. One piece of content can use several surfaces; most of them reach the app through a user activity or an intent, and step 9 handles the activities in one place.
 
 - If people should find the content by searching (a document, a chapter) → Spotlight: steps 1 to 3. The same indexing can also surface it in Safari search results, Siri, Handoff and Reminders. [@tech-spotlight p.1325]
 - If it is a small, contained task that people run quickly or chain into automations → an App Shortcut: steps 4 and 5. Shortcuts are available from Siri's suggestions, the Shortcuts app, Spotlight and widgets as soon as the app is installed. [@tech-siri-shortcuts pp.1291-1292]
@@ -39,7 +39,7 @@ Pick the surface by what the content is. One piece of content can use several su
 6. **Put timely information in a widget.** A widget lives in its own WidgetKit extension, is built with SwiftUI only, and updates from a timeline that spends from a budget the system controls; ask for the fewest updates that keep it useful. [@tech-widgetkit pp.1381-1382] Widgets can also run the actions from step 4. [@tech-siri-shortcuts p.1292] See [Widgets](widgets.md) and [App Shortcuts](app-shortcuts.md); the full route is [Add a widget](add-a-widget.md).
 7. **Offer quick actions on the app icon.** Each action is a `UIApplicationShortcutItem`: a title, a subtitle, an icon, a type string you define, and a `userInfo` dictionary. Put always-relevant actions in `Info.plist` as static actions, and create the ones that follow from what the user did at runtime; plan for four at most, both kinds together. [@tech-quick-actions pp.1339-1340] See [Home Screen quick actions](quick-actions.md). Receiving them, in UIKit and in SwiftUI, is on [UIApplicationShortcutItem](uiapplicationshortcutitem.md).
 8. **Publish a user activity for Handoff.** Represent each main flow with an `NSUserActivity` whose type is listed in `Info.plist` under `NSUserActivityTypes`. Carry identifiers or the least data needed to resume, never whole data graphs: past 3 KB an activity needs other APIs. [@ux-handoff p.916] Handoff needs the same developer Team ID on every app, and the same Apple ID with Bluetooth and Wi-Fi on every device. [@ux-handoff p.915] See [Handoff](handoff.md).
-9. **Handle every arrival in one place.** A Spotlight tap is handled the way Handoff and other user activities are; the book's scene delegate sends every activity that isn't a Spotlight tap to the routing function Handoff uses. [@tech-spotlight p.1329] One activity type can serve Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting as well as Handoff. [@ux-handoff p.916] See [Where launches and hand-ins arrive](scene-entry-points.md) and [Handoff](handoff.md); building the shared router is [Route every entry point through one function](route-user-activities.md).
+9. **Handle every arrival in one place.** A Spotlight tap is handled the way Handoff and other user activities are: the book's scene delegate opens the Spotlight result itself and passes every other activity to `openBookChapter(with:)`. [@tech-spotlight p.1329] User activities power Spotlight search, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting as well as Handoff. [@ux-handoff p.916] See [Where launches and hand-ins arrive](scene-entry-points.md) and [Handoff](handoff.md); building the shared router is [Route every entry point through one function](route-user-activities.md).
 
 ## Done when
 

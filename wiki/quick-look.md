@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-quick-look pp.675-678, ux-quick-look pp.683-685]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Quick Look
@@ -63,11 +63,13 @@ Button("Street Corner") {
 
 ### UIKit
 
-Create the controller and present it; it still needs a data source to have anything to show [@ux-quick-look p.678]:
+Create the controller and present it; it still needs a data source to have anything to show [@ux-quick-look p.678] ([full listing](../raw/chapters/ux-quick-look.md#p678)). The book also pushes it on a navigation controller; that line is on [QLPreviewController](qlpreviewcontroller.md#gotchas).
 
 ```swift
+// Adapted from [@ux-quick-look p.678]
 let quickLookController = QLPreviewController()
 present(quickLookController, animated: true)
+// …
 ```
 
 ## Pitfalls

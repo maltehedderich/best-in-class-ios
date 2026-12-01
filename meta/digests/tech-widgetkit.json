@@ -85,7 +85,7 @@
   {"claim": "iOS tunes update patterns from the previous 24-hour usage window; frequency is not a hard rule.", "ios": null, "why": "System scheduling heuristics may change.", "risk": "medium", "pages": [1381, 1382]},
   {"claim": "Size-by-platform table covers small to extra large and four accessory families (for example, extra large not on iPhone).", "ios": null, "why": "Families and placements may differ now.", "risk": "medium", "pages": [1386, 1387]},
   {"claim": "Samples use .containerBackground(.fill.tertiary, for: .widget) and completion-handler TimelineProvider from the Xcode template.", "ios": "iOS 17", "why": "Widget backgrounds, iOS 26 visuals and template style may have changed.", "risk": "medium", "pages": [1383, 1396]},
-  {"claim": "Intent donation, RelevantIntentManager and TimelineEntryRelevance raise Smart Stack visibility and also reach Spotlight, Lock Screen and the Siri watch face.", "ios": null, "why": "App Intents, Siri and suggestion surfaces changed.", "risk": "high", "pages": [1402, 1405]},
+  {"claim": "IntentDonationManager, RelevantIntentManager and TimelineEntryRelevance raise Smart Stack visibility; a donation may also surface in Spotlight, the Lock Screen and the Siri watch face.", "ios": null, "why": "App Intents, Siri and suggestion surfaces changed.", "risk": "high", "pages": [1402, 1405]},
   {"claim": "Widget buttons run App Intents shared with the app target, as in the earlier App Shortcuts chapter.", "ios": null, "why": "App Intents and Shortcuts API may have changed.", "risk": "high", "pages": [1385, 1396]},
   {"claim": "Buffer's guide: press and hold the Home Screen, tap +, then choose a widget.", "ios": null, "why": "System UI steps may differ in iOS 26.", "risk": "low", "pages": [1402]}
 ]

@@ -6,10 +6,10 @@ aliases: [ViewThatFits, long and short string variants, adaptive text]
 domains: [ux]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
-sources: [ux-text pp.940-941]
+sources: [ux-text p.927, ux-text pp.940-941]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # ViewThatFits
@@ -57,7 +57,7 @@ VStack {
 
 ## Gotchas
 
-- The sample sets a fixed point size with `.system(size:)`, although the chapter says to avoid hard-coded sizes. The chapter's notes treat it as a demo. [@ux-text pp.940-941]
+- The sample sets a fixed point size with `.system(size:)` [@ux-text pp.940-941], although the chapter says a new font should typically use a text style rather than a hardcoded size, so that it scales with Dynamic Type [@ux-text p.927].
 - **Not in the book:** how `ViewThatFits` behaves with Dynamic Type text styles, or when no alternative fits. The sample shows only two strings. [@ux-text pp.940-941]
 - **Not in the book:** the argument that selects the axis; the text says only that it is horizontal by default. [@ux-text p.940]
 

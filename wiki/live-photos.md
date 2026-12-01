@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Live Photos
-summary: "Show a Live Photo in a Live Photo view so it plays, add the LIVE badge, hint at playback when it scrolls into view, and read its resources for uploads."
+summary: "Show a Live Photo in a Live Photo view so it plays. Consider the LIVE badge and a playback hint when it scrolls into view. Read its resources for uploads."
 aliases: [PHLivePhoto, PHAssetResource, PHLivePhotoBadgeOptions, LIVE badge, LivePhotosKit JS, playback hint, startPlayback]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-live-photos pp.1149-1152, tech-live-photos pp.1158-1163]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Live Photos
@@ -20,12 +20,12 @@ A Live Photo is a still picture plus a short video and matching audio, captured 
 
 - If the app shows photos the user brings in (an import flow, your own small media picker) → display Live Photos so they play. Shown as a static image, they confuse or disappoint users who expected a Live Photo. [@tech-live-photos p.1150]
 - Prefer Apple's own photo picker interfaces where they fit; they already show Live Photos properly. [@tech-live-photos p.1150]
-- To load one, start with the system picker filtered to Live Photos: `PhotosPicker` in SwiftUI, `PHPickerViewController` in UIKit. It runs out of process, so the app needs no photo library access. [@tech-live-photos p.1152]
+- To load one, start with the system picker filtered to Live Photos, the quick route for display since iOS 14: `PhotosPicker` in SwiftUI, `PHPickerViewController` in UIKit. It runs out of process, so the app needs no photo library access. [@tech-live-photos pp.1151-1152]
 - Treat `PHLivePhoto` as display data only. Like a `UIImage`, it does not hold the files it was made from. [@tech-live-photos p.1151]
 - If you need those files (to upload, export or edit them) → ask `PHAssetResource.assetResources(for:)` for the resources of the `PHLivePhoto` you already show, and read each one through `PHAssetResourceManager`. [@tech-live-photos pp.1151-1152; @tech-live-photos pp.1160-1161]
 - If a server or another app must show it as a Live Photo later → upload all of its parts; without them it ends up a static image. [@tech-live-photos pp.1160-1161]
-- Add the LIVE badge over the photo so users know that pressing it plays it; `PHLivePhotoView` does not draw the badge. If playback is turned off, use the `.liveOff` badge instead. [@tech-live-photos pp.1158-1159]
-- When a Live Photo scrolls into view → call `startPlayback(with: .hint)` to play a little of its motion without sound, as Photos does. Photos' hint is not built in; you start it yourself. [@tech-live-photos pp.1159-1160]
+- Consider the LIVE badge over the photo: the book calls it one way to make Live Photo support more robust, and it tells users that pressing plays the photo. `PHLivePhotoView` does not draw it. If playback is off, you can pass `.liveOff` for a badge that says so. [@tech-live-photos pp.1158-1159]
+- If you want the playback hint Photos shows → call `startPlayback(with: .hint)` when a Live Photo scrolls into view; it plays a little of the motion without sound. The hint is not built in; you start it yourself. [@tech-live-photos pp.1159-1160]
 - At the very least, support proper playback wherever Live Photos appear; then look for new ways to use them. [@tech-live-photos p.1163]
 
 ## How it works
@@ -39,7 +39,7 @@ A Live Photo is a still picture plus a short video and matching audio, captured 
 | Playback styles | `.hint`: some motion, no sound; `.full`: all of it | [@tech-live-photos p.1160] |
 | Web | LivePhotosKit JS, from Apple's CDN in a `<script>` tag or with `npm install --save livephotoskit` | [@tech-live-photos pp.1161-1162] |
 
-The view's delegate reports when playback can begin, is about to begin and has ended, and can make the press that starts playback longer. The delegate and the SwiftUI wrapper are on [Loading and showing Live Photos](phlivephotoview.md). [@tech-live-photos p.1160]
+The view's delegate tells you when playback is about to start, has started and has stopped, and can make the press that starts playback longer. The delegate and the SwiftUI wrapper are on [Loading and showing Live Photos](phlivephotoview.md). [@tech-live-photos p.1160]
 
 ## Implementation
 

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-custom-content pp.122-123, ux-quick-look pp.681-683, ux-data-io pp.984-985, tech-cloudkit pp.1070-1071, tech-live-photos pp.1156-1158, tech-safari pp.1278-1280, tech-pencilkit pp.1243-1245]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Wrapping UIKit controllers and views for SwiftUI
@@ -21,7 +21,7 @@ A representable is how a SwiftUI app uses a UIKit view or controller that has no
 - If a UIKit view controller has no SwiftUI view (cloud sharing, Safari, the activity controller, the PencilKit canvas) → wrap it in `UIViewControllerRepresentable`. [@tech-cloudkit p.1070; @tech-safari p.1278; @ux-data-io p.984; @tech-pencilkit p.1245]
 - If it is a `UIView` (`PHLivePhotoView`, a custom image view) → wrap it in `UIViewRepresentable`. [@tech-live-photos pp.1156-1157; @a11y-custom-content p.122]
 - If you need the delegate callbacks and SwiftUI exposes none → give the wrapper a coordinator and set it as the delegate. [@ux-quick-look p.681; @tech-live-photos p.1157]
-- If SwiftUI already has a modifier (`quickLookPreview`, `ShareLink`) and you need nothing more → skip the wrapper. [@ux-quick-look p.681; @ux-data-io p.985]
+- If SwiftUI already has a view for the job and you need nothing more → skip the wrapper: `ShareLink` brings up the share sheet without wrapped UIKit code. [@ux-data-io p.985] Quick Look's SwiftUI modifier is on [QLPreviewController and quickLookPreview](qlpreviewcontroller.md).
 - If a SwiftUI view must be seen by a UIKit-only API → the book also describes the other direction, wrapping the view in a containing `UIView`, without a sample. [@a11y-custom-content p.123]
 
 ## Symbols
@@ -31,11 +31,11 @@ A representable is how a SwiftUI app uses a UIKit view or controller that has no
 | `UIViewControllerRepresentable` | protocol | Hosts a `UIViewController` as a SwiftUI view | [@ux-quick-look p.681; @tech-safari p.1279] |
 | `UIViewRepresentable` | protocol | Hosts a `UIView` as a SwiftUI view | [@a11y-custom-content p.123; @tech-live-photos p.1157] |
 | `UIViewControllerType`, `UIViewType` | typealias | The wrapped class; the book sets it in some wrappers and relies on inference in others | [@ux-quick-look p.681; @a11y-custom-content p.123] |
-| `makeUIViewController(context:)` | method | Creates the controller once; set `delegate = context.coordinator` here | [@ux-quick-look p.681] |
-| `updateUIViewController(_:context:)` | method | Required; empty in the book's wrappers | [@tech-safari p.1279; @tech-pencilkit p.1245] |
+| `makeUIViewController(context:)` | method | Creates and returns the controller; set `delegate = context.coordinator` here | [@ux-quick-look p.681] |
+| `updateUIViewController(_:context:)` | method | Empty in the Safari, PencilKit and cloud sharing wrappers; the Quick Look wrapper prints none | [@tech-safari p.1279; @tech-pencilkit p.1245; @tech-cloudkit p.1070; @ux-quick-look pp.681-682] |
 | `makeUIView(context:)`, `updateUIView(_:context:)` | methods | The view versions; the update pushes the binding into the view | [@tech-live-photos p.1157] |
 | `makeCoordinator()` | method | Returns the `Coordinator` that receives delegate calls | [@ux-quick-look p.681; @tech-live-photos p.1157] |
-| `Coordinator` | nested class | An `NSObject` that adopts the delegate protocols and keeps its parent wrapper | [@ux-quick-look pp.681-682; @tech-live-photos p.1157] |
+| `Coordinator` | nested class | An `NSObject` that adopts the delegate protocols; the Quick Look and Live Photos ones keep their parent wrapper, the cloud sharing one keeps none | [@ux-quick-look pp.681-682; @tech-live-photos p.1157; @tech-cloudkit p.1071] |
 
 The wrappers the book prints, and where each is described:
 
@@ -51,7 +51,7 @@ The wrappers the book prints, and where each is described:
 
 ## Example
 
-The shape every wrapper with callbacks shares: `makeUIView` sets the coordinator as delegate, `updateUIView` copies the state into the view, and the coordinator keeps its parent and adopts the delegate protocol [@tech-live-photos pp.1157-1158]. The wrapper's first half is on [PHLivePhotoView](phlivephotoview.md); this is the coordinator side. [full listing](../raw/chapters/tech-live-photos.md#p1157)
+The Live Photos wrapper shows the pattern: `makeUIView` sets the coordinator as delegate, `updateUIView` copies the state into the view, and the coordinator keeps its parent and adopts the delegate protocol [@tech-live-photos pp.1157-1158]. The Quick Look coordinator keeps its parent too; the cloud sharing one is created with `Coordinator()` and keeps none [@ux-quick-look pp.681-682; @tech-cloudkit p.1071]. The wrapper's first half is on [PHLivePhotoView](phlivephotoview.md); this is the coordinator side. [full listing](../raw/chapters/tech-live-photos.md#p1157)
 
 ```swift
 // Adapted from [@tech-live-photos pp.1157-1158]
@@ -80,12 +80,12 @@ For a controller wrapper whose coordinator is both data source and delegate, see
 
 ## Gotchas
 
-- Present the wrapper like any other `View`: in a sheet, a full-screen cover, or in the hierarchy. [@ux-quick-look pp.682-683; @tech-safari p.1280]
+- Present the wrapper like any other `View`: the Quick Look sample uses a sheet, the Safari sample a full-screen cover. [@ux-quick-look pp.682-683; @tech-safari p.1280] Why the Safari controller must not be pushed is on [In-app browsing with Safari](safari-view-controller.md).
 - Use the controller wrapper for controllers; the one for PencilKit wraps a view controller class from the sample project, not `PKCanvasView` itself. [@tech-pencilkit p.1245]
 - The `ShareSheetView` declares `excludedActivityTypes` as a constant with a default and no initializer parameter, so as printed it probably cannot exclude anything. Not compiled here. [@ux-data-io pp.984-985]
 - The Quick Look coordinator comment prints `Cooridnator`. [@ux-quick-look p.681]
 - **Not in the book:** a general explanation of when `updateUIViewController` runs, or of how the coordinator is created and kept. Each wrapper just implements the methods. [@ux-quick-look pp.681-682; @tech-live-photos p.1157]
-- **Not in the book:** a sample of the reverse direction, a UIKit container for a SwiftUI view. [@a11y-custom-content p.123]
+- **Not in the book:** a sample of the containing `UIView` that p.123 describes, which wraps a SwiftUI view to reach the custom content API. [@a11y-custom-content p.123] A SwiftUI view hosted in UIKit with `UIHostingController` is printed for extensions: see [Share and action extensions](share-and-action-extensions.md).
 - The cloud sharing wrapper's delegate callbacks sit in a coordinator; its accepted-share callback is handled in a scene delegate, not the wrapper. [@tech-cloudkit p.1071]
 
 ## Related
@@ -95,6 +95,8 @@ For a controller wrapper whose coordinator is both data source and delegate, see
 - [Sharing CloudKit data](cloudkit-sharing.md): `CloudSharingView`
 - [Loading and showing Live Photos](phlivephotoview.md): `LivePhotoView`, a `UIViewRepresentable`
 - [SFSafariViewController](sfsafariviewcontroller.md): the minimal wrapper and its coordinator
+- [In-app browsing with Safari](safari-view-controller.md): presenting the Safari controller modally, never pushed
+- [Share and action extensions](share-and-action-extensions.md): the other direction, a SwiftUI view in a `UIHostingController`
 - [PKCanvasView and PKToolPicker](pkcanvasview.md): wrapping the PencilKit canvas
 - [AXCustomContent and accessibilityCustomContent](axcustomcontent.md): a representable used to reach a UIKit-only API
 - [DataScannerViewController](datascannerviewcontroller.md): scanning text and barcodes in the live camera feed

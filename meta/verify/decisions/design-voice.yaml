@@ -1,0 +1,45 @@
+cluster: design-voice
+decisions:
+  - id: app-voice-1
+    decision: fixed
+    note: "'Try to avoid two different tones competing for attention', as p.448 says; the summary now says the same (manifest first)."
+  - id: app-voice-2
+    decision: fixed
+    note: "Dropped icons and labels from the rule and the summary (manifest first); the rule now lists what the text of pp.438-442 names: error messages and other text, colors, fonts, navigation and corner radius. The icons stay in Examples as part of the p.440 figure."
+  - id: app-voice-3
+    decision: fixed
+    note: "The gap now says the chapter gives no rule for which values fit which voice, keeps both corner effects of p.441, and sends the reader to Voice types for the lively voice's colors, fonts and corners (p.446, outside this page's sources)."
+  - id: voice-types-1
+    decision: fixed
+    note: "'The list is not exhaustive, only demonstrative', as p.447 says."
+  - id: interface-copy-1
+    decision: fixed
+    note: "Rule now says letting the errors do the talking is worse than programmer wording, and to avoid it; 'never' is gone. The checklist's matching item stays a plain check, since the book presents it as the worse of two bad examples."
+  - id: interface-copy-2
+    decision: fixed
+    note: "Pitfall now faults the first Clear Cache draft for running long and technical, which people won't read, with a sentence or two on why as the fix (p.546); 'instead of why' is gone."
+  - id: formatting-dates-numbers-plurals-1
+    decision: fixed
+    note: "'The time itself is not the issue; the weekday and the day of the month are probably more important', as p.548 says."
+  - id: formatting-dates-numbers-plurals-2
+    decision: fixed
+    note: "Rule now follows the p.549 text (include a pluralized version of the copy) and points to the Examples bullet, which already describes the menu as the p.550 figure shows it."
+  - id: playfulness-1
+    decision: fixed
+    note: "Third box keeps 'probably'; the summary now says to offer a conventional route to what a delight reveals (manifest first), matching the rule built on p.557."
+  - id: playfulness-2
+    decision: rejected
+    note: "UIKit Dynamics is a technology name in prose, not a symbol, like 'AutoLayout', which AGENTS.md ('Writing a page') lets a page spell the usual way without comment; the page also names the printed 'UIKitDynamics' once. Kept the book's 'can' in the same rule ('you can refer them')."
+  - id: playfulness-3
+    decision: fixed
+    note: "'Don't come off as patronizing when an error occurred' (p.560); the next rule now reads 'try lighter tones and low-impact moments for playful copy instead'."
+  - id: copy-review-checklist-1
+    decision: fixed
+    note: "Item now starts with **Consider:** and says to start from the built-in styles, which designers can rely on, while the book leaves the final format to whoever knows the context (pp.548-549); How to use gained the Consider sentence. Same hedge fixed in the formatting page's summary ('start from', manifest first)."
+  - id: copy-review-checklist-2
+    decision: fixed
+    note: "Item now **Consider:** with 'the time is not the issue … probably more important' (p.548). The two hedged date items before it also took **Consider:**: 'Today' and friends 'may be more useful' (p.547), and the time on event dates is the author's view ('I think so', p.548)."
+  - id: copy-review-checklist-3
+    decision: fixed
+    note: "Item now says the tab menu adds 'Close Both Tabs' or 'Close All 3 Tabs' next to 'Close This Tab', as the p.550 figure shows."
+notes: "13 of 14 findings held; playfulness-2 was rejected under the product-name clause. Not flagged and left as is: copy-review-checklist's item on plural forms in other languages cites p.550, which shows English forms only and never asks for that check; the orchestrator may want to drop it or move it to the localization checklist."

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-switch-control pp.96-98, a11y-focus pp.130-131]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Running actions when an element gains focus
@@ -21,7 +21,6 @@ Users of assistive technologies often need extra steps to activate an element. W
 - Before you automate an action, check that it is low cost: it deletes nothing and doesn't open a new screen. [@a11y-switch-control p.98; @a11y-focus p.131]
 - Then ask whether it would help or annoy if it ran on every focus. Only if it helps → run it on focus. [@a11y-switch-control p.98; @a11y-focus p.131]
 - Look for candidates in every new interface or design: actions most users take anyway and that change little, such as tapping an image to see more. [@a11y-switch-control pp.96-97]
-- Undo the action when focus leaves. The book's sample shows the details on focus and hides them again on loss of focus. [@a11y-switch-control p.97]
 - The more such elements users scan, the more it pays: over ten or even hundreds of images, the book says one saved action each could save hours. [@a11y-switch-control p.97]
 
 ## How it works

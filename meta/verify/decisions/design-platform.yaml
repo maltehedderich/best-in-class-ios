@@ -1,0 +1,72 @@
+cluster: design-platform
+decisions:
+  - id: gesture-design-1
+    decision: fixed
+    note: "Rules keep the book's hedges: obscure or relearned gestures 'rarely work' (p.563), a clear sign to 'probably go another route' (pp.565-566), and a gesture 'can supplement' a flow with a visible control but is never its only path (pp.568, 570). Same hedges carried into design-review-checklist (finding design-review-checklist-1)."
+  - id: gesture-design-2
+    decision: fixed
+    note: "The Rule now rests on the text and caption of p.565 (Control Center, the swipe home, leave the system gestures alone); the three screen positions stay in the Examples bullet, which cites the figure."
+  - id: safe-area-1
+    decision: fixed
+    note: "Bullet scoped to p.943 and adds one line that other chapters' samples call .ignoresSafeArea() without explaining it, linking safari-view-controller, which prints one (tech-safari p.1280)."
+  - id: safe-area-2
+    decision: fixed
+    note: "Bullet scoped to the cited pages and adds that the book reads view.safeAreaInsets.left once, unexplained, in a label sample, with a link to the raw anchor a11y-basics p.22 (no page shows that sample)."
+  - id: ipad-design-1
+    decision: fixed
+    note: "'The author encourages holding off the iPadOS release …', as p.578 says. The same hedge added to the popover rule ('consider … the author recommends it where tactful', p.579), and on the ipad hub (ipad-1) and polish-for-ipad step 5."
+  - id: ipad-design-2
+    decision: fixed
+    note: "Summary (manifest first) and the pitfall now say 'limited space' and that the 'iPhone' design will come up on iPad (p.583); 'narrow' and 'iPhone-sized' dropped. The figure-based 'narrow' stays only in the Slide Over table row and the Examples, which may rest on figures. Same wording fixed on the ipad hub (Principles, and the ipad-design line) and polish-for-ipad step 2."
+  - id: size-classes-1
+    decision: fixed
+    note: "Summary (manifest first): 'An iPad window can be small, so an idiom check can pick the layout meant for a large screen', backed by p.464 ('small slide over app') and p.1217."
+  - id: size-classes-2
+    decision: fixed
+    note: "The gap now keeps only where the UIKit check runs, and says the update-on-change sample with registerForTraitChanges is in the PencilKit chapter, linking pkcanvasview (tech-pencilkit pp.1247-1248). Same change in polish-for-ipad step 2 (polish-for-ipad-3)."
+  - id: ios-design-themes-1
+    decision: fixed
+    note: "Summary (manifest first) drops 'in this order' and adds 'Clarity comes first'; the Rule says the book finds the order helps to remember the themes and that Apple presents them so (p.593). Only clarity is ranked (p.589), as the next Rule already said."
+  - id: breaking-conventions-1
+    decision: fixed
+    note: "Summary (manifest first) now states p.594's line (different only to feel different) and design sense; 'Otherwise the plain platform control wins' dropped (p.1011 allows flair). The Rule presents understandable, feels great and fits the context as what the book praises in Things 3; the Not-in-the-book bullet no longer treats them as a test. Same in design-review-checklist (Consider)."
+  - id: design-review-checklist-1
+    decision: fixed
+    note: "Added **Consider:** and the book's hedge to the clarity, departure, regular-width bar, obscure-gesture, edge-gesture, subheading shade, tint, row-background and 7:1 items; the 7:1 item is split into a pass/fail 'contrast is checked' item ('Be sure to check', p.537) and a Consider item for the gold standard. Same defect fixed in two unflagged items: trailing-item limits (the author's own, p.485) and palette size ('probably on the right path', p.523). How to use carries the Consider sentence."
+  - id: design-review-checklist-2
+    decision: fixed
+    note: "Dropped 'navigation bar' from the navigation list; pp.480-481 name a tab bar or sidebar."
+  - id: design-review-checklist-3
+    decision: fixed
+    note: "Both departure items now start with **Mockup:** (the first also **Consider:**, see design-review-checklist-1)."
+  - id: design-review-checklist-4
+    decision: fixed
+    note: "Added two Bars items: search uses a search bar (p.482, links search, which owns that rule) and, as a Mockup item, a blur or opaque color under the status bar where content scrolls under it (pp.484-485, links status-bar). Both pages lie inside the checklist's sources."
+  - id: design-robustness-checklist-1
+    decision: fixed
+    note: "Design-file items now read 'the design accounts for …' (p.434); the empty-state and search empty-state items take **Consider:** with 'can help'/'can offer' (p.866, p.718); truncation keeps 'for the most part' (p.193) and the axis flip 'where it needs to, as most of Apple's stock apps do' (pp.193-194). How to use carries the Consider sentence."
+  - id: design-robustness-checklist-2
+    decision: fixed
+    note: "Intro line now says 'Apple's \"rule of three\" onboarding, arguably the simplest of its onboarding examples', as p.618 says; 'a page with three features' dropped."
+  - id: ipad-1
+    decision: fixed
+    note: "'The author encourages holding off …' and 'consider editing data inline … consider keeping information on screen …, which the author recommends where it can be done tactfully' (pp.578-579)."
+  - id: polish-for-ipad-1
+    decision: fixed
+    note: "Step 2: 'don't branch on … which the book calls almost never what you want'; step 6: the keyCommands override 'still works, but the author would move away from it' (p.879). Also step 5 now says 'consider' (p.579) and step 7 'one way the book shows' (p.886), the same hedges as in ipad-readiness-checklist-1."
+  - id: polish-for-ipad-2
+    decision: fixed
+    note: "Step 8 states the text (lift for controls with a background, hover for larger elements, p.903) and attributes the small/transparent split to the p.904 slide."
+  - id: polish-for-ipad-3
+    decision: fixed
+    note: "Step 2's gap keeps where the check runs and the per-window size class, and points to pkcanvasview for the update-on-change sample (tech-pencilkit pp.1247-1248), as on size-classes."
+  - id: ipad-readiness-checklist-1
+    decision: fixed
+    note: "**Consider:** on inline editing (p.579), the keyCommands item (p.879), wantsPriorityOverSystemBehavior (p.891) and allowsFocus/selectionFollowsFocus (p.886); the pointer item now follows p.911 ('not on every row or button; large ones don't really need one'). Rejected for the idiom item: p.1216's tip is headed 'Don't Use Idiom Checks', an imperative, so it stays pass/fail."
+  - id: ipad-readiness-checklist-2
+    decision: fixed
+    note: "'Information that a popover shows on iPad moves to a place that stays on screen, wherever it fits tactfully', with the Calendar example and **Consider:** (pp.579-580)."
+  - id: ipad-readiness-checklist-3
+    decision: fixed
+    note: "The item states p.902's rule (the right effect, if any) and p.903's conditions; the small/transparent split is attributed to the p.904 slide."
+notes: "Every finding held after reading the raw pages, except the idiom-check part of ipad-readiness-checklist-1. Manifest summaries changed for ipad-design, size-classes, ios-design-themes and breaking-conventions."

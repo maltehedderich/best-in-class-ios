@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-reloading-data pp.856-861, ux-reloading-data pp.864-866, ux-reloading-data pp.876-877]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Reloading data
@@ -24,7 +24,7 @@ How an app loads, shows and then reloads its data is one of its most important i
 - Animate additions and removals in data already on screen too, so people can see what was added or removed and where. [@ux-reloading-data pp.860-861]
 - Design for repetition: people see a reload animation many times, and one that goes overboard is novel once and annoying after that. [@ux-reloading-data p.860]
 - If the data is ready before the interface appears (a local cache read from disk, the app returning to the foreground) → show it at once, without animation. The sooner people reach content, the better. [@ux-reloading-data p.864]
-- If the reload changes the view hierarchy a lot (a row of items becomes several rows plus a new section) → swap the views without animation. Animate small changes, such as showing or hiding a log in button. [@ux-reloading-data pp.864-865]
+- If the reload changes the view hierarchy a lot (a row of items becomes several rows plus a new section) → you likely want to skip the animation; the author finds it better to swap the views. A small change, such as adding or removing a log in button, probably looks nice animated. [@ux-reloading-data pp.864-865]
 - On interface elements, such as a like count, an animation may carry the app's voice, but only if it adds to the experience and would not annoy after hundreds of repeats. A little goes a long way. [@ux-reloading-data p.876]
 - If there is no data to show → show an empty data view; see [Empty states](empty-states.md). [@ux-reloading-data p.866]
 

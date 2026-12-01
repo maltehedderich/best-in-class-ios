@@ -6,10 +6,10 @@ aliases: [wireframing, low-fidelity sketch, sketching flows, splash screen sketc
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [design-scattering pp.416-426]
+sources: [design-scattering pp.416-427]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Sketching flows at low fidelity
@@ -20,20 +20,19 @@ Once the problem, the audience and the smallest version are clear, the book sket
 
 - Draw on a sheet of paper or in any iPad app that lets you draw; keep everything low fidelity. [@design-scattering p.417]
 - Aim at the flow, not the look: how people move through the app's functions, and which screens that takes. [@design-scattering p.417]
-- If more than one navigation pattern could fit (a tab bar, a navigation stack, something else) → sketch each as a short sequence of screens before you choose. You cannot tell which one works until you draw it. [@design-scattering pp.417-419]
+- If more than one navigation pattern could fit (a tab bar, a navigation stack, something else) → sketch them out before you choose, to get a feel for where each might lead. The author cannot tell which one works until he thinks them through that way. [@design-scattering pp.417-418]
 - Start at the splash page and decide three things: how much to tell people up front, whether there is a sign-up flow, and whether to show subscription pricing. [@design-scattering pp.419-420]
-- Sketch competing options side by side. [@design-scattering pp.420-421]
-- Stay shallow. If a flow will exist (a subscription), note that it is there; write none of its copy and design none of its screens. [@design-scattering p.420]
-- Pick the options that bring the mission statement's main value to people fastest. [@design-scattering pp.421-422]
+- Quickly jot down each option to see how it feels; the low-effort medium is what makes that possible. [@design-scattering p.420]
+- Stay shallow. If a flow will exist (a subscription), note that it is part of the flow; do not write out all of its copy or designs here. [@design-scattering p.420]
+- For MiniStocks, the author makes the next choices to promote the main value proposition as quickly as possible. [@design-scattering pp.421-422]
 - If the app has any sign-up → defer it so people can use the app without one ([Deferring sign-up and login](deferred-login.md)). [@design-scattering p.422]
 - Keep the splash page minimal and bring in monetization only after the app has proven its value; the book makes both choices for MiniStocks to get people into the app fast ([When to show the paywall](paywall-timing.md)). [@design-scattering p.422]
-- Do not write copy or line up components yet. A few scribbled lines mark where text will go. [@design-scattering p.423]
-- Write as many notes on a sketch as you draw components: open questions such as how Dynamic Type will work on the screen, or how to make a graph accessible. [@design-scattering pp.423-425]
+- Don't worry about copy yet: a few scribbled lines mark where text will go. Don't try to line up components perfectly either. [@design-scattering p.423]
 - Then walk through the rest of the app, every place people could go, until all main screens are sketched. [@design-scattering p.424; @design-scattering p.426]
 - If a decision is open (pick stocks during onboarding, or show some right away) → draw several scenarios, keep the one that feels right and drop the rest. That costs no time. [@design-scattering pp.425-426]
-- Let the audience settle such decisions. For novices, MiniStocks preselects high-impact stocks, sparing them a stressful first choice that might keep them from using the app; the version-one plan had the user pick the three stocks. [@design-scattering p.424; @design-scattering p.426]
+- For MiniStocks, the author settles this one by the audience: for novices he opts to preselect high-impact stocks, sparing them a stressful first choice that might keep them from using the app. The version-one plan had the user pick the three stocks. [@design-scattering p.424; @design-scattering p.426]
 - Time-box decisions about data access and API providers: take a good compromise between value and utility and move on, instead of comparing prices for days. [@design-scattering p.426]
-- Add no screens or features beyond version one; the low-friction medium makes it tempting ([Scoping version one](version-one-scope.md)). [@design-scattering p.426]
+- Add no screens or features beyond version one; the low-friction medium makes it tempting ([Scoping version one](version-one-scope.md)). [@design-scattering pp.426-427]
 
 ## How it works
 
@@ -41,12 +40,12 @@ The stages the book goes through for MiniStocks:
 
 | Stage | What gets sketched | Page |
 |---|---|---|
-| Navigation | A tab bar, a navigation bar with a search field, or something else, each as a short flow | [@design-scattering pp.417-419] |
+| Navigation | A tab bar, a navigation bar with a search field, or something else; the tab bar explored as a three-screen flow | [@design-scattering pp.417-419] |
 | Opening flow | Splash, sign-up and subscription options side by side | [@design-scattering pp.419-421] |
 | First screen | The chosen splash, with notes on the features it names | [@design-scattering p.423] |
 | Main screens | Each main screen with notes on open questions, then where it leads | [@design-scattering pp.424-426] |
 
-Pen and paper or a drawing app make options cheap, which is why the book insists on being nimble at this stage [@design-scattering p.420]. It counts momentum among the most important parts of app development; sketching an option and leaving it behind costs nothing [@design-scattering pp.425-426]. At larger companies many of these choices are made before design starts, though they can still change; for indie developers they come up everywhere [@design-scattering p.425].
+Pen and paper or a drawing app make options cheap, which is why the book insists on being nimble at this stage [@design-scattering p.420]. The author tends to write as many notes in his sketches as components, a caption says; the main-screen sketch notes open questions on Dynamic Type and graph accessibility [@design-scattering p.423; @design-scattering p.425]. The book counts momentum among the most important parts of app development; sketching an option and leaving it behind costs nothing [@design-scattering pp.425-426]. At larger companies many of these choices are made before design starts, though they can still change; for indie developers they come up everywhere [@design-scattering p.425].
 
 ## Examples
 

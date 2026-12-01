@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-transitions pp.759-764, ux-transitions pp.768-771]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Transitioning delegate and animators
@@ -88,13 +88,13 @@ func interactionControllerForDismissal(using animator: UIViewControllerAnimatedT
 
 ## Gotchas
 
-- Keep a strong reference to the delegate; the author keeps it on the presenting controller. [@ux-transitions p.760]
+- You typically need a strong reference to the delegate; the author typically keeps it on the presenting controller. [@ux-transitions p.760]
 - The animator does not choose the final frame. The presentation controller does, and the frame reaches the animator through the context. [@ux-transitions p.761; @ux-transitions pp.769-770]
 - Style: p.761's sample sets `.overFullScreen` and p.768 says a custom transition starts with `.custom`. The book does not reconcile them. See [Modal presentation styles](modal-presentation-styles.md). [@ux-transitions p.761; @ux-transitions p.768]
 - Start frame: the text says the view comes up from the bottom right (pp.759-760), but the printed starting origin uses the container's width for both x and y (p.762). The listing is not changed here. [@ux-transitions pp.759-762]
 - The animation block uses `toViewEndingFrame`, `containerFrame` and `fromViewEndingFrame`, and the starting-frame code uses `toViewBeginningFrame`. The pages print no declaration for them. **Not in the book:** where they come from (the text only says the final frame arrives by way of the presentation controller). [@ux-transitions pp.762-763; @ux-transitions pp.769-770]
 - `interactiveAnimator` in that sample is a property the pages never declare. The text only says to keep a `UIPercentDrivenInteractiveTransition` on the delegate and vend it later. [@ux-transitions pp.763-764]
-- **Not in the book:** the interactive controller's setup and the pan handler that updates its progress. p.767 says the handler sits at the bottom of the sample's presentation controller file. [@ux-transitions pp.763-764; @ux-transitions pp.768-769]
+- **Not in the book:** the interactive controller's setup and the pan handler that updates its progress. p.764 says the sample does this in the presentation controller, whose page lists what it leaves out: [UIPresentationController](uipresentationcontroller.md). [@ux-transitions pp.763-764]
 - The animator's context is `UIViewControllerContextTransitioning`; the coordinator's closures get a `UIViewControllerTransitionCoordinatorContext`. They are two types with similar jobs. [@ux-transitions p.768]
 - Use only the objects the effect needs; a presentation controller is superfluous for custom motion alone. [@ux-transitions pp.768-769; @ux-transitions pp.770-771]
 

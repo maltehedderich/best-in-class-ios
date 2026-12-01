@@ -55,4 +55,5 @@ SF Symbols are Apple's bundled vector icon set, which is sized and styled throug
 - [Text direction and length across languages](../wiki/text-direction-and-length.md) · topic · pp.947-948
 - [Variable-value symbols](../wiki/sf-symbols-variable-value.md) · topic · pp.951-953, pp.958-959, pp.961-963
 - [symbolEffect and magic replace](../wiki/symboleffect.md) · api · pp.964-968
+- [Localize an app](../wiki/localize-an-app.md) · playbook · p.947
 <!-- /generated:derived -->

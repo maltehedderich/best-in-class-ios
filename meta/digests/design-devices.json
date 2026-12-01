@@ -42,7 +42,7 @@
   {"term": "sidebar", "also": ["flatten navigation", "flat hierarchy"]}
 ],
 "version_sensitive": [
-  {"claim": "Status bar can be hidden and set to light or dark content; scrolling content under it is fixed with a blur material view.", "ios": null, "why": "Liquid Glass changed system chrome, materials and blur behavior in iOS 26.", "risk": "high", "pages": [575, 578]},
+  {"claim": "Status bar can be hidden (the book advises against it as a design choice) and set to light or dark content; content scrolling under it is fixed with a blur material view.", "ios": null, "why": "Liquid Glass changed system chrome, materials and blur behavior in iOS 26.", "risk": "high", "pages": [575, 578]},
   {"claim": "Apple Calendar on iPad moved from a popover to a persistent sidebar; Apple apps use sidebars extensively on iPadOS.", "ios": null, "why": "Apple app navigation and sidebar styling may have been redesigned since the screenshots.", "risk": "medium", "pages": [579, 584]},
   {"claim": "iPad multitasking is described as Slide Over, resizable side-by-side apps, and multiple windows of one app.", "ios": null, "why": "iPadOS multitasking modes and windowing may have been reworked.", "risk": "medium", "pages": [581, 582]}
 ]

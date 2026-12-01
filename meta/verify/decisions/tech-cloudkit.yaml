@@ -1,0 +1,60 @@
+cluster: tech-cloudkit
+decisions:
+  - id: cloudkit-1
+    decision: fixed
+    note: "Kept as a Rule under the AGENTS.md exception: p.1066 introduces the p.1067 diagram as the steps a sync layer should work in. The rule now says it comes from that diagram and cites pp.1066-1067; the move to How it works is rejected. Same attribution added to the checklist's signed-out Run item and to playbook step 4 ('data-flow diagram'); the playbook's intro and Done when rest on that step."
+  - id: cloudkit-2
+    decision: fixed
+    note: "Summary (manifest first) and the first Rule now carry the book's hedge: likely the best choice (p.1055), you should probably go with it (p.1057)."
+  - id: cloudkit-data-model-1
+    decision: fixed
+    note: "Split the bullet: the user's own data goes in the private database; data someone else shares lives in their private database and shows up in the user's shared database (p.1060)."
+  - id: cloudkit-data-model-2
+    decision: fixed
+    note: "Gap narrowed to saving a new zone to the server with plain CloudKit calls (confirmed: no saveZone or CKModifyRecordZonesOperation outside the engine chapter); a navigation line points to cloudkit-sharing for the p.1069 CKRecordZone(zoneName:) and to cksyncengine for .saveZone. Playbook step 7's gap narrowed the same way."
+  - id: cloudkit-subscriptions-1
+    decision: fixed
+    note: "Gap kept for capabilities such as background modes (rg finds none in the book); registration for remote notifications is now a navigation line to unusernotificationcenter, which cites tech-notifications p.1225. Playbook step 8's gap says 'the capabilities the push needs'."
+  - id: cloudkit-subscriptions-2
+    decision: fixed
+    note: "The record zone subscription is now tied to apps that do not support sharing only ('mostly', pp.1076-1077); the default-zone-only case became a Not in the book bullet, since p.1076 names no alternative. The database-subscription bullet also carries the author's 'for most apps' hedge."
+  - id: cloudkit-subscriptions-3
+    decision: fixed
+    note: "Dropped the app-delegate and UIApplicationDelegate claims; the intro and the Kind cell now say only what p.1065 prints, a UIKit application(_:didReceiveRemoteNotification:fetchCompletionHandler:) method that takes a UIApplication."
+  - id: cloudkit-account-status-1
+    decision: fixed
+    note: "Bullet now says to subscribe to CKAccountChanged and that the observer calls a handleStatus selector whose body is not printed (Gotchas already flags it); the 're-check the status' inference is gone. The startup check stays on the first bullet."
+  - id: cksyncengine-rules-1
+    decision: fixed
+    note: "Gain cell now reads 'In the author's opinion, sync logic gets simpler' (p.1100)."
+  - id: cksyncengine-1
+    decision: fixed
+    note: "Widened sources from pp.1080-1087 to pp.1078-1087 (manifest first); the intro cites p.1079 for the iOS 17 high-level API and the When to use bullet cites p.1078 and p.1080."
+  - id: cksyncengine-2
+    decision: fixed
+    note: "The joined block is gone. The p.1086 zone call stands alone as inline code with its citation; the 3-line p.1098 token tip moved into the token Gotcha, which already described it (merged with the persist-the-token bullet to stay within 150 lines)."
+  - id: cksyncengine-3
+    decision: fixed
+    note: "Settled: the p.1085 apply(changes:) loop lives on cksyncengine, the api page that owns handleEvent and CKSyncEngine.Event and whose p.1084 sample calls it; printed in full (blank lines dropped, Adapted label) right after handleEvent, with a sentence that says what it does. Its Gotcha on updateWith(record:) now refers to the printed loop and links the sync-layer Gotchas. The sync-layer page keeps its p.1096 case cut with // … and now says its batch method and apply loop follow cksyncengine's but read from ParkLocalStore.lastCachedParks(), call update(with:) and save through ParkLocalStore.save(_:) (pp.1095-1096). To fit, the duplicate 'Queuing does not sync' Gotcha (same rule as When to use, p.1082) was dropped; the page is at 149 lines."
+  - id: cksyncengine-sync-layer-1
+    decision: fixed
+    note: "Added // … after self.syncRecord = record for the dropped zoneID and recordID assignments. Same defect fixed in two more snippets: a // … now marks the cut loadToken() between saveToken and queueSaves (p.1094), and the cut default: break at the end of the p.1096 excerpt."
+  - id: cksyncengine-sync-layer-2
+    decision: fixed
+    note: "Resolved with cksyncengine-3: cksyncengine now prints the p.1085 loop, so the pointer and the Gotcha's 'apply sample on CKSyncEngine' are true; the pointer now names how p.1095-1096 differ."
+  - id: cksyncengine-sync-layer-3
+    decision: fixed
+    note: "Dropped 'synced between iPhone and iPad' (p.1080, outside sources); the intro now says the app saves the names of favorite parks, as p.1087 does."
+  - id: cksyncengine-sync-layer-4
+    decision: fixed
+    note: "'Copy the split' became 'the book's example uses what it calls the minimal parts: a model, a store and a sync actor' (p.1087); the coupling bullet already says the split is the app's choice."
+  - id: sync-data-with-cloudkit-1
+    decision: fixed
+    note: "The Core Data bullet now says the book points to NSPersistentCloudKitContainer, which the author has not used, gives no detail and does not say whether the steps apply; 'this playbook does not apply' is gone."
+  - id: cloudkit-sync-checklist-1
+    decision: fixed
+    note: "Item starts with **Consider:**, calls CKDatabaseSubscription the author's choice for most apps and adds the no-sharing exception; How to use gained the Consider sentence. Same hedge restored on cloudkit.md (Rules) and playbook step 8. Two more hedged items got **Consider:**: the quality-of-service item ('it'll help', p.1073) and the CKReference .deleteSelf item ('if you'd like, you can', p.1069)."
+backlog:
+  - section: Suspected book errors
+    text: "tech-cksyncengine p.1087 lists the example's parts as `LocalStore` and `SyncEngine`, while the code declares `ParkLocalStore` (p.1090) and `ParkSyncEngine` (p.1093); the source card's Notes do not list it. cksyncengine-sync-layer names the declared types and cites p.1087. [@tech-cksyncengine p.1087; @tech-cksyncengine p.1090; @tech-cksyncengine p.1093]"
+notes: "All 18 findings held; the checker's book_says matched the raw pages each time (its checklist line numbers were off, the items were right). Manifest: cloudkit summary, cksyncengine sources (pp.1080-1087 to pp.1078-1087). cksyncengine is at 149 of 150 lines, cksyncengine-sync-layer at 140: either one is a split candidate if another rule has to go on it."

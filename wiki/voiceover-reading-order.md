@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339, a11y-custom-content p.118]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # VoiceOver reading order and grouping
@@ -20,7 +20,7 @@ VoiceOver reads elements left to right (depending on the locale), then top to bo
 
 - Hide purely decorative elements, such as decorative icons, from VoiceOver. Keep every element that helps navigation. [@a11y-navigation pp.176-177]
 - If related controls end up apart in reading order (two stacked buttons beside a text: VoiceOver reads the top button, the text, then the bottom button) → in UIKit, put them in a container view and set its `shouldGroupAccessibilityChildren` to `true`. VoiceOver then follows the container's subview order. [@a11y-navigation pp.184-185]
-- In SwiftUI, a `VStack` of the controls already reads them in order. Where you need the same effect without one, use `.accessibilityElement(children: .contain)`. [@a11y-navigation p.186]
+- In SwiftUI, the book's `VStack` of the controls already reads them in order. If you do need the same effect in SwiftUI, the book points to `.accessibilityElement(children: .contain)`. [@a11y-navigation p.186]
 - If SwiftUI reads an action before the item it acts on (the "Add to Order" text before the item's name) → give the element that should come first a higher `accessibilitySortPriority`. [@a11y-swiftui pp.336-339]
 - Audit every container for a sensible order, whatever the layout looks like. [@a11y-swiftui p.339]
 - Fix the order in code; the design doesn't have to change for it. [@a11y-swiftui p.339]
@@ -93,7 +93,7 @@ containerView.shouldGroupAccessibilityChildren = true
 ## How to test
 
 - With VoiceOver on, swipe through the screen and compare the order with how the elements relate. Before grouping, the sample reads "Favorite", the text, then "Bookmark"; after, both buttons, then the text. [@a11y-navigation p.185]
-- In a SwiftUI preview, open the accessibility tab of Xcode's inspector: it lists each element's label, value, traits and sort priority, and updates as you edit the code. [@a11y-swiftui p.336] See [Accessibility Inspector](accessibility-inspector.md).
+- Xcode's accessibility inspector for SwiftUI shows each element's label, value, traits and sort order, and reflects code changes in real time. [@a11y-swiftui p.336] How to open it from a preview is on [Accessibility Inspector](accessibility-inspector.md).
 
 ## Related
 

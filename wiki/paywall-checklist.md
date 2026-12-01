@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-purchases pp.688-706]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Paywall checklist
@@ -18,21 +18,21 @@ Run this against an app's purchase flow, from the first place a paid feature sho
 
 ## How to use
 
-Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation.
+Go through the items in order. Mark each one pass, fail, not applicable or not verified. Items that start with **Run:** need the running app; if you have only the code, mark them not verified, never pass. For a fail, follow the link to the page with the fix. Report failed and not verified items with their citation. Items that start with **Consider:** are advice the book hedges; report a miss as a suggestion, never as a fail.
 
 ## Checks
 
 ### When and where the paywall appears
 
-- [ ] The paywall is not presented at launch, before the app has shown any of its value. [@ux-purchases pp.693-694] → [When to show the paywall](paywall-timing.md)
-- [ ] Every paid feature shown in the interface is marked as paid, with a lock icon or a "pro" label. [@ux-purchases p.695] → [When to show the paywall](paywall-timing.md)
+- [ ] **Consider:** The paywall is not presented right after launch, before the app has shown any of its value; the book says to try to avoid that. [@ux-purchases pp.693-694] → [When to show the paywall](paywall-timing.md)
+- [ ] **Consider:** Paid features shown in the interface are clearly marked as paid, perhaps with a lock icon or a "pro" label. [@ux-purchases p.695] → [When to show the paywall](paywall-timing.md)
 - [ ] A marked paid feature opens the paywall when people interact with it. [@ux-purchases pp.694-695] → [When to show the paywall](paywall-timing.md)
-- [ ] Natural touch points for the paid offer, such as a Settings view or the end of a large update's release notes, have been considered. [@ux-purchases pp.695-696] → [When to show the paywall](paywall-timing.md)
+- [ ] **Consider:** The paid offer also appears at natural touch points, such as a Settings view or the end of a large update's release notes. [@ux-purchases pp.695-696] → [When to show the paywall](paywall-timing.md)
 - [ ] An onboarding paywall comes after the welcome and feature screens, not right at the start. [@ux-purchases pp.697-698] → [When to show the paywall](paywall-timing.md)
-- [ ] An onboarding paywall offers a read-only demo or tour, where you can build one. [@ux-purchases p.698] → [When to show the paywall](paywall-timing.md)
+- [ ] **Consider:** An onboarding paywall offers a read-only demo or tour, if you can swing one. [@ux-purchases p.698] → [When to show the paywall](paywall-timing.md)
 - [ ] An onboarding paywall also works for people who found the app on their own and have no account from a web app. [@ux-purchases p.699] → [When to show the paywall](paywall-timing.md)
-- [ ] A metered paywall counts key actions or days of use locally and appears only once the threshold is reached. **Not in the book:** the threshold values; see the page. [@ux-purchases p.699] → [When to show the paywall](paywall-timing.md)
-- [ ] A metered prompt that opens as a modal nobody asked for has been weighed against a subtle banner such as "Explore Pro", since such a modal can frustrate. [@ux-purchases p.699] → [When to show the paywall](paywall-timing.md)
+- [ ] A metered paywall counts key actions or days of use locally and appears only once the threshold is reached. **Not in the book:** the threshold values; see the page. [@ux-purchases p.694; @ux-purchases p.699] → [When to show the paywall](paywall-timing.md)
+- [ ] **Consider:** A metered prompt is a subtle banner or call to action, such as "Explore Pro", rather than a modal nobody asked for, since such a modal can frustrate. [@ux-purchases p.699] → [When to show the paywall](paywall-timing.md)
 
 ### The paywall screen
 
@@ -45,17 +45,17 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 ### Trials and purchase state
 
-- [ ] Before someone signs up or starts a trial, the app states the timeframe, the price and what will happen. [@ux-purchases p.703] → [Refunds, subscription status and trial timelines](subscription-management.md)
-- [ ] The trial is explained in three steps: today, the payment reminder date and the charge date. [@ux-purchases pp.703-704] → [Refunds, subscription status and trial timelines](subscription-management.md)
-- [ ] A reminder goes out as a push notification before the charge date; if the app has a backend, email has been considered too, for people who did not grant notification permission. **Not in the book:** scheduling the reminder and checking permission; see the page. [@ux-purchases pp.703-704] → [Refunds, subscription status and trial timelines](subscription-management.md)
+- [ ] **Consider:** Before someone signs up or starts a trial, the app states the timeframe, the price and what will happen. [@ux-purchases p.703] → [Refunds, subscription status and trial timelines](subscription-management.md)
+- [ ] **Consider:** The trial is broken down into three junctures: today, the payment reminder date and the charge date. [@ux-purchases pp.703-704] → [Refunds, subscription status and trial timelines](subscription-management.md)
+- [ ] **Consider:** A reminder goes out as a push notification before the charge date and, if the app has a backend, by email too, for people who did not grant notification permission. **Not in the book:** checking later whether notifications are still allowed; the page links the scheduling and permission pages. [@ux-purchases pp.703-704] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] A free-trial offer ("Try it Free for 7 Days") is shown only to people who are still eligible for it. [@ux-purchases p.705] → [Paywall design](paywall-design.md)
-- [ ] The purchase state comes from StoreKit's APIs and notifications. **Not in the book:** code that reads it; see the page. [@ux-purchases p.705] → [Paywall design](paywall-design.md)
+- [ ] **Consider:** The app keeps tabs on the purchase state with StoreKit's APIs and notifications. **Not in the book:** code that reads it; see the page. [@ux-purchases p.705] → [Paywall design](paywall-design.md)
 - [ ] **Run:** With StoreKit testing, the purchase copy holds up in every state the app tracks: eligible for a trial, in a trial, trial used, up for reactivation. [@ux-purchases pp.704-705] → [Paywall design](paywall-design.md)
 
 ### Refunds and subscription status
 
 - [ ] People can request a refund inside the app through `Transaction.beginRefundRequest`, not only through a support ticket or a link to Apple's refund page. [@ux-purchases p.701] → [Refunds, subscription status and trial timelines](subscription-management.md)
-- [ ] The app reacts to the refund result, `Transaction.RefundRequestStatus.userCancelled` or `.success`, with fitting copy or an offer of help. **Not in the book:** how the status comes back; the printed line discards it with `try?`. [@ux-purchases p.701] → [Refunds, subscription status and trial timelines](subscription-management.md)
+- [ ] **Consider:** The app reacts to the refund result, `Transaction.RefundRequestStatus.userCancelled` or `.success`, with fitting copy or an offer of help. **Not in the book:** how the status comes back; the printed line discards it with `try?`. [@ux-purchases p.701] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] **Run:** The refund entry in the app opens the system refund interface. [@ux-purchases p.701] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] The app shows when the subscription renews. [@ux-purchases p.702] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] The app shows which subscription tier people are on. [@ux-purchases p.702] → [Refunds, subscription status and trial timelines](subscription-management.md)

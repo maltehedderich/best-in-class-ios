@@ -1,7 +1,7 @@
 ---
 type: tool
 title: "Xcode schemes"
-summary: "A scheme stores settings per action: build, run, test, profile, analyze, archive. Keep extra schemes for a region, a store or a debugging setup."
+summary: "A scheme stores settings per action: build, run, test, profile, analyze, archive. Extra schemes can cover a language you test, each store you ship to, or a team's streamlined setup."
 aliases: ["build scheme", "scheme editor", "Edit Scheme", "Find Implicit Dependencies", "main thread checker", "test plans", "default Instruments template", "Wait for the executable to be launched"]
 domains: [tooling]
 frameworks: []
@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: ["journal-schemes pp.1448-1453", "journal-intro p.1421", "tech-quick-actions pp.1354-1355"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Xcode schemes
 
-A scheme is a configuration of a target: it holds one set of settings per action (Build, Run, Test, Profile, Analyze, Archive), and you can create as many as you need [@journal-schemes pp.1448-1450]. The book's advice is to keep extra schemes for what you do often: another language or region, a different store, a debugging setup [@journal-schemes p.1448; @journal-schemes p.1453].
+A scheme can manage one target or several, and every scheme can do different things: it holds one set of settings per action (Build, Run, Test, Profile, Analyze, Archive) [@journal-schemes pp.1448-1450]. The book's uses for extra schemes: larger organizations set them up to streamline development, indies keep one per store, and the author most often uses one to pass launch arguments and change the simulator's language [@journal-schemes p.1448; @journal-schemes p.1453].
 
 ## When to use
 

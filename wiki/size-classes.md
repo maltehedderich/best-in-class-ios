@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Adapt with size classes, not device checks
-summary: "Branch layout and navigation on the horizontal size class. An iPad window can be as narrow as an iPhone, so an idiom check picks the wrong layout."
+summary: "Branch layout and navigation on the horizontal size class. An iPad window can be small, so an idiom check can pick the layout meant for a large screen."
 aliases: [horizontalSizeClass, userInterfaceIdiom, compact width, regular width, idiom check, adaptive layout]
 domains: [design, technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-navigation pp.463-464, tech-scenes pp.1216-1217]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Adapt with size classes, not device checks
@@ -81,7 +81,7 @@ if traitCollection.horizontalSizeClass == .regular {
 ## Pitfalls
 
 - `SplitView()` in the SwiftUI sample is never introduced; the chapter does not say how that view is built. Split view navigation is on [Navigation on iPad](navigation-on-ipad.md). [@design-navigation pp.463-464]
-- **Not in the book:** where the UIKit check runs, and how the screen updates when the size class changes while the app is open (for example when it moves into Slide Over). The pages print only the condition. [@design-navigation pp.463-464]
+- **Not in the book:** where the UIKit check runs; the cited pages print only the condition. A sample that updates the screen when the size class changes, with `registerForTraitChanges`, is in the PencilKit chapter: see [PKCanvasView and PKToolPicker](pkcanvasview.md). [@design-navigation pp.463-464]
 - **Not in the book:** which size class each multitasking window (Slide Over, a split, a narrow window) reports. [@design-navigation pp.463-464; @tech-scenes pp.1216-1217]
 
 ## How to test

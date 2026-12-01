@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-convenience pp.295-302, a11y-swiftui pp.339-340]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Supporting Zoom
@@ -18,7 +18,7 @@ Zoom is the system magnifier: a window the user moves around the screen to enlar
 
 ## Rules
 
-- If one of your gestures matches Zoom's (two taps with three fingers) → change your gesture. Keep it only when it has become muscle memory for your users. [@a11y-convenience p.295; @a11y-convenience p.298]
+- If one of your gestures matches Zoom's (two taps with three fingers) → the author suggests avoiding the clash: unless the gesture has become muscle memory for your users, it is best to shift to another one. [@a11y-convenience p.295; @a11y-convenience p.298]
 - If you keep the clashing gesture → call `UIAccessibility.registerGestureConflictWithZoom()` once, when the view loads. The system then asks the user whether the gesture should go to Zoom or to your app. No matching unregister call is needed. [@a11y-convenience pp.295-297]
 - Rely on Zoom's own focus following where it works: a form whose fields take first responder in turn needs no call. [@a11y-convenience p.298]
 - If a custom text control doesn't get Zoom's focus when it should, or something important appears that a Zoom user could miss (an error banner after a failed send) → call `UIAccessibility.zoomFocusChanged(zoomType:toFrame:in:)` with that element's frame. [@a11y-convenience pp.298-301]
@@ -107,8 +107,8 @@ let sendButton = UIButton(configuration: config, primaryAction: UIAction() { [we
 - p.295 names Zoom's reserved gesture a `UITapGesture`; the sample's class is `UITapGestureRecognizer`. [@a11y-convenience pp.295-297]
 - The book prints `.accessibilityZoonAction` in the prose and `AccessibilityNotificatio` in the code; the names are `accessibilityZoomAction` and `AccessibilityNotification`. [@a11y-swiftui p.340]
 - The zoom sample builds `zoomQuantity` before it changes `zoomValue`, so as printed the announcement probably states the level from before the step. It also lowers `zoomValue` without a floor. Not run here. [@a11y-swiftui pp.339-340]
-- **Not in the book:** which coordinate space `toFrame:` takes. p.298 says the rect is scoped to the screen's coordinates; both samples pass the banner's `frame` together with `in: self.view`. [@a11y-convenience p.298; @a11y-convenience p.301]
-- **Not in the book:** the UIKit representable view that p.301 recommends for Zoom support in a SwiftUI app; no sample is printed. [@a11y-convenience p.301]
+- **Not in the book:** what the `in:` argument does. p.298 says the rect is scoped to the screen's coordinates, yet both samples pass the banner's `frame` together with `in: self.view`. [@a11y-convenience p.298; @a11y-convenience p.301]
+- **Not in the book:** a Zoom sample for the UIKit representable view that p.301 recommends for a SwiftUI app. [@a11y-convenience p.301] Wrapping a UIKit view in a `UIViewRepresentable` in general is shown on [AXCustomContent and accessibilityCustomContent](axcustomcontent.md).
 
 ## How to test
 

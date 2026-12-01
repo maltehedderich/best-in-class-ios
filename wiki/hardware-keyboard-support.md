@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [ux-keyboards pp.877-885, ux-keyboards pp.890-893]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Hardware keyboard support
@@ -27,7 +27,7 @@ Apple made the hardware keyboard a first-class input on iPadOS around iOS 13.4, 
 - Write the title people read in the overlay. In UIKit, `discoverabilityTitle` replaces the command's title there; in SwiftUI the overlay shows the button's text. [@ux-keyboards p.883; @ux-keyboards p.892]
 - If an action is unavailable in the current state → dim its shortcut instead of removing it, by returning `false` from `canPerformAction(_:withSender:)`; people still learn that it exists. To retitle a command from app state, override `validate(_:)`. [@ux-keyboards pp.892-893]
 - If you handle key presses yourself → keep the platform conventions in the table below, and pass every key you don't handle on to `super` so system behavior keeps working. [@ux-keyboards p.890]
-- Don't take keys away from the system with `wantsPriorityOverSystemBehavior` on a `UIKeyCommand`. The author can't think of a good reason to, and would offer the feature another way. [@ux-keyboards p.891]
+- If you think you need `wantsPriorityOverSystemBehavior` on a `UIKeyCommand` to take a key from the system → the author can't think of a great reason to, and would try to offer the feature another way. [@ux-keyboards p.891]
 - Make elements focusable: focus is what lets them take part in keyboard shortcuts and keyboard navigation. List and focus specifics: [Keyboard focus and selection](keyboard-focus-navigation.md). [@ux-keyboards p.885]
 
 ## How it works

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-cloudkit p.1059, tech-cloudkit pp.1074-1075, tech-cksyncengine p.1086, tech-cksyncengine p.1096, tech-cksyncengine pp.1099-1100]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # iCloud account status and changes
@@ -21,7 +21,7 @@ CloudKit works for one user at a time: the Apple ID the device is signed in with
 - If you sync with the private database → read the status when the sync stack starts, and begin only on `available`. [@tech-cloudkit p.1059; @tech-cloudkit p.1074]
 - If the status is not `available` → do not sync, unless it is to a public database. [@tech-cloudkit p.1059]
 - If the status is `temporarilyUnavailable` → the user has to finish setup in iOS. You can only hint, in your interface, that they visit Settings. [@tech-cloudkit p.1075]
-- If the account changes while the app runs → observe `CKAccountChanged` and check the status again. [@tech-cloudkit pp.1074-1075]
+- If you use the private database → subscribe to `CKAccountChanged`; the book's observer calls a `handleStatus` selector whose body is not printed (see Gotchas). [@tech-cloudkit pp.1074-1075]
 - If you use `CKSyncEngine` and the user signs out or switches accounts → set the engine to nil, and clear caches and the store. [@tech-cksyncengine p.1099]
 - If you use `CKSyncEngine` and the account becomes signed in → create your zone. [@tech-cksyncengine p.1096; @tech-cksyncengine p.1086]
 

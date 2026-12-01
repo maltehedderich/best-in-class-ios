@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Handoff
-summary: "Publish a user activity for the main flow and rebuild that flow on the receiving device with the routing code you use for state restoration."
+summary: "Publish a user activity for the main flow and rebuild that flow on the receiving device; you may be able to reuse your state restoration routing code."
 aliases: [continue on another device, hand off, Continuity, Handoff prerequisites, stopAccessingSecurityScopedResource, security-scoped file URL]
 domains: [ux, technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-handoff pp.913-924, ux-state-restoration p.742]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Handoff
@@ -20,14 +20,14 @@ Handoff lets a person start something on one Apple device and pick it up on anot
 
 - Support Handoff. There is little to design, the system handles the interaction, and the book says every app gains from it. [@ux-handoff pp.914-915]
 - Represent each main flow with an `NSUserActivity`, and list its type in Info.plist under `NSUserActivityTypes` as a reverse-DNS string (`com.yourDomain.appName.activity`). [@ux-handoff pp.916-917]
-- Reuse the activity type and helper you built for [state restoration](state-restoration.md) when they describe the same flow; the book's sample does. [@ux-handoff p.917]
+- The book's sample reuses the activity type and helper it built for [state restoration](state-restoration.md); you can do the same when they describe the same flow. [@ux-handoff p.917]
 - In UIKit, update the window scene's `userActivity` each time the user picks a new item. That alone makes the Handoff prompt appear on the user's other devices. [@ux-handoff pp.917-918]
 - Send identifiers, or the minimum needed to resume, never whole data models. An activity carries at most 3 KB before you need other APIs. Messages hands off the thread, not the message being written. [@ux-handoff p.916; @ux-handoff p.923]
 - On the receiving side, act in the scene delegate's `scene(_:continue:)`. The two callbacks for "about to continue" and "failed to continue" are optional. [@ux-handoff pp.919-920]
-- Route through one function that checks `activityType`, unwraps `userInfo` and navigates. Call it from Handoff, from state restoration and when a scene connects with an activity to resume. [@ux-handoff p.920]
+- You might be able to reuse your state restoration routing for Handoff. The book's sample does: one function checks `activityType`, unwraps `userInfo` and navigates, and runs for Handoff and when a scene connects with an activity to resume. [@ux-handoff p.920]
 - Plan routing and navigation early; push notifications and state restoration need it as well as Handoff. [@ux-handoff p.922]
 - If the app uses the SwiftUI lifecycle → advertise with `.userActivity` and handle with `.onContinueUserActivity`. [@ux-handoff p.921]
-- Put a version number in the payload, so an activity that reaches an older or newer build of the app can be handled without crashes. Code: [NSUserActivity](nsuseractivity.md). [@ux-handoff pp.922-923]
+- Consider a version number in the payload, so an activity that reaches an older or newer build of the app can be handled without crashes or odd behavior. Code: [NSUserActivity](nsuseractivity.md). [@ux-handoff pp.922-923]
 - Support only the activities that fit each platform; a mature Mac app may support more than its iPhone or iPad version. On watchOS an app can only send activities, never receive them. [@ux-handoff p.922]
 - If the activity carries a file URL → call `startAccessingSecurityScopedResource()` and go ahead only when it returns `true`. Balance it with `stopAccessingSecurityScopedResource()` when you are done. [@ux-handoff p.923]
 
@@ -112,7 +112,7 @@ private func openBookChapter(with activity:NSUserActivity) {
 - The prose calls the routing function `openBookChapter(activity:)`; the listing declares `openBookChapter(with:)`. [@ux-handoff p.920]
 - `openBookChapter(with:)` returns early unless the window's root view controller is a `GlossaryViewController` [@ux-handoff p.920]. The state restoration chapter's connect code, which p.920 says shares this logic, makes the root a `UINavigationController` that holds the `GlossaryViewController` [@ux-state-restoration p.742]. With that root, the guard would probably return before routing; the book does not reconcile the two, and nobody has compiled them.
 - **Not in the book:** the UIKit samples rely on the sample project's `BookChapter`, `InterfaceFramework`, `GlossaryViewController` and `pushBookChapter(chapter:with:)`, which the chapter does not print. [@ux-handoff pp.917-920]
-- **Not in the book:** p.914 says Handoff can also send users to the app's website or web app, but the chapter shows no setup for it. For links between site and app, see [Universal Links and the site association file](universal-links.md). [@ux-handoff p.914]
+- **Not in the book:** p.914 says Handoff can also send users to the app's website or web app, and this chapter shows no setup for it. The website chapter only says the site association file and associated domains can aid it, with no Handoff steps; see [Universal Links and the site association file](universal-links.md). [@ux-handoff p.914]
 
 ## How to test
 

@@ -1,0 +1,21 @@
+cluster: ux-symbols
+decisions:
+  - id: sf-symbols-1
+    decision: fixed
+    note: "Rule now follows the text of p.947: a thin weight such as ultralight to a thick one such as bold or semibold; the full range including Heavy stays in the table, attributed to the figure."
+  - id: sf-symbols-2
+    decision: fixed
+    note: "Dropped the instruction; How it works now says many symbols support localization out of the box, chevron.backward adapting for right-to-left (p.947). Same fix as text-direction-and-length-1 in ux-i18n."
+  - id: sf-symbols-3
+    decision: fixed
+    note: "Split: tab bars and swipe actions use a filled variant; for navigation bars the book calls an outlined variant the better option (p.948)."
+  - id: sf-symbols-4
+    decision: fixed
+    note: "Gap narrowed to the unprinted listings behind the two figures; one line says the variant recipe is printed (p.959, in Implementation) and keeps the pointer to the font weight on sf-symbols-rendering-modes."
+  - id: sf-symbols-variable-value-1
+    decision: fixed
+    note: "The checkmark swap is now what the book's recipe does, not part of the rule; summary (manifest first) drops 'then swap in a completion symbol'."
+  - id: symboleffect-1
+    decision: fixed
+    note: "When to use, the two Symbols rows and the summary (manifest first) now use the book's words: an on/off API for one-off effects, and a value and options that suffice for others; what isActive and value do joins the existing Not in the book bullet."
+notes: "All 6 findings held against the raw pages. The checker's aside (p.949 calls monochrome 'usually the default', p.950 calls Automatic 'the default') belongs to sf-symbols-rendering-modes, which had no finding. Not a clash: p.950 says the Automatic default often ends up monochrome, which fits 'usually the default'. Not acted on. Manifest: summaries of sf-symbols-variable-value and symboleffect."

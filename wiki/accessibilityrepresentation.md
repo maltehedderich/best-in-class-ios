@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-swiftui pp.329-335]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # accessibilityRepresentation
@@ -63,6 +63,7 @@ A `Canvas` chart: one stand-in item per data point, using the data that draws th
 Canvas { ctx, size in
     // …
 }
+// … .padding and .background modifiers
 .accessibilityRepresentation {
     VStack {
         ForEach(caloricIntake.indices, id: \.self) { index in

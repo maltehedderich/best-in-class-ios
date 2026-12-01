@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-low-power pp.1143-1149, journal-environment pp.1427-1428]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # ProcessInfo
@@ -35,7 +35,7 @@ last_reviewed: 2026-11-30
 | `hostName` | `String` property | The machine name, for example `jordans-macbook-pro.local` | [@tech-low-power pp.1145-1146] |
 | `environment` | `[String:String]` property | Every environment variable of the process | [@journal-environment p.1427] |
 | `ProcessUtil` | the book's `ObservableObject` | Publishes `lowPowerModeOn` and `thermalState`, and exposes the two notification publishers | [@tech-low-power pp.1143-1144; @tech-low-power p.1147] |
-| `onReceive(_:)` | SwiftUI view modifier | Runs a closure for each notification a publisher delivers | [@tech-low-power p.1144] |
+| `onReceive(_:) { … }` | SwiftUI view modifier with a trailing closure | Runs the closure for each notification the publisher delivers | [@tech-low-power p.1144] |
 | `_suddenTerminationDisablingCount` | private property | Read in LLDB to find the cause of a sudden termination | [@tech-low-power p.1147] |
 
 ## Example

@@ -47,7 +47,7 @@ App Clips are small slices of an app that download on demand to do one focused t
 
 <!-- generated:derived -->
 - [App Clips](../wiki/app-clips.md) · topic · pp.1018-1025, pp.1030-1031
-- [Universal Links and the site association file](../wiki/universal-links.md) · topic · p.1027
+- [Universal Links and the site association file](../wiki/universal-links.md) · topic · p.1025, p.1027
 - [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1024-1025
 - [Testing App Clips and their size](../wiki/app-clip-testing-and-size.md) · tool · pp.1025-1030
 <!-- /generated:derived -->

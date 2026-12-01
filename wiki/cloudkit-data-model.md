@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1060-1064]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # CloudKit databases, zones, records and change tokens
@@ -18,7 +18,7 @@ CloudKit stores data as records (`CKRecord`) in zones (`CKRecordZone`), and zone
 
 ## When to use
 
-- If the data belongs to the signed-in user, or to what others shared with them → pick the private database; shared data shows up through the shared database. [@tech-cloudkit p.1060]
+- If the data belongs to the signed-in user → pick the private database. Data that someone else shares with the user lives in their private database and shows up in the user's shared database. [@tech-cloudkit p.1060]
 - If everyone who uses the app should see the data → use the public database. It has no per-user scope and only the default zone. [@tech-cloudkit pp.1060-1061]
 - If you want to delete or share a group of records at once, or fetch only part of a large data set → give the group its own zone in the private database. [@tech-cloudkit p.1061]
 - If the model already has an identifier → use it as the record's `recordName`. [@tech-cloudkit pp.1061-1062]
@@ -81,7 +81,7 @@ let _ = try await database.modifyRecordZones(saving: [someRecord], deleting: [])
 - The book spells the identifier type `CKRecordID`, as printed. [@tech-cloudkit p.1062]
 - Zones help only if you plan for them: whether to use one zone per list or the default zone for all of them depends on how you will manipulate the data later. [@tech-cloudkit p.1061]
 - **Not in the book:** how to pass a change token to a fetch. The pages explain the token and `nil`, but print no fetch call or operation. [@tech-cloudkit pp.1062-1063]
-- **Not in the book:** how to create or save a zone. The only sample on these pages that touches zones is the `modifyRecordZones` call above. [@tech-cloudkit p.1064]
+- **Not in the book:** how to save a new zone to the server with plain CloudKit calls; these pages print no zone sample but the `modifyRecordZones` call above. [@tech-cloudkit p.1064] A `CKRecordZone(zoneName:)` built for a zone share is on [Sharing CloudKit data](cloudkit-sharing.md), and queuing `.saveZone` for the engine is on [CKSyncEngine](cksyncengine.md).
 - **Not in the book:** how to store the token between launches. [@tech-cloudkit p.1063]
 
 ## Related

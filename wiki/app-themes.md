@@ -1,7 +1,7 @@
 ---
 type: topic
 title: App themes
-summary: "A light, dark or system picker is not a theme. Real app-wide themes are costly to build, so decide early and tell the developers."
+summary: "A light, dark or system picker is not a theme. Real app-wide themes are costly to build; if one is critical to the app, tell the developers early."
 aliases: [theme, custom theme, appearance picker, light dark system picker]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-color pp.534-536]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App themes

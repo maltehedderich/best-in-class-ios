@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-rotor pp.59-67, a11y-rotor pp.74-76]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # accessibilityRotor
@@ -44,6 +44,7 @@ From data, with the view builder: one `AccessibilityRotorEntry` per favorite gam
 
 ```swift
 // Adapted from [@a11y-rotor p.61]
+private let games: [VideoGame] = VideoGame.data
 List(games){ game in
     VideoGameCell(game: game)
 }
@@ -60,6 +61,7 @@ From views without identity: one rotor that jumps between color rows. Each `HSta
 
 ```swift
 // Adapted from [@a11y-rotor p.63; @a11y-rotor p.75]
+// … the redColors, blueColors and greenColors properties
 @Namespace private var customRotorNamespace
 var body: some View {
     VStack {
@@ -83,6 +85,7 @@ From text: phone numbers found with a regular expression [@a11y-rotor p.67]; [fu
 
 ```swift
 // Adapted from [@a11y-rotor p.67]
+// … @State private var welcomeText, the directory text (pp.66-67)
 TextEditor(text: $welcomeText)
     .font(.system(size: 22, weight: .medium, design: .rounded))
     .padding()

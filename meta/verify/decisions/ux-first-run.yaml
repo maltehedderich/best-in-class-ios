@@ -1,0 +1,54 @@
+cluster: ux-first-run
+decisions:
+  - id: user-experience-1
+    decision: fixed
+    note: "Principle now gives both sides of p.1011: sometimes a simple platform control feels much better, sometimes a little flair is what part of the app needs; no 'prefer' default."
+  - id: onboarding-1
+    decision: fixed
+    note: "'Onboarding is not an ideal time for … ; avoid them', as p.613. Same wording fixed in first-run-experience step 3."
+  - id: onboarding-state-1
+    decision: fixed
+    note: "UIKit: 'a great place to decide is the scene delegate'; SwiftUI: 'look at the App struct', as pp.621-622 word it."
+  - id: onboarding-state-2
+    decision: fixed
+    note: "Summary (manifest first) and intro now say CloudKit apps sync the flag with NSUbiquitousKeyValueStore (p.623); the book never says iCloud. The Related lines on onboarding and first-run-experience that said 'iCloud sync' now say 'syncing it for reinstalls'."
+  - id: deferred-login-1
+    decision: fixed
+    note: "Rule is now 'look for the opening flow that fits the app best' (p.422); promoting the main value fast is MiniStocks' goal, with the book's three choices for it."
+  - id: deferred-login-2
+    decision: fixed
+    note: "Dropped 'Decide this early'; the rule keeps only what p.421's text says: once competing flows are sketched side by side, it pays to picture each in the finished app."
+  - id: launch-time-1
+    decision: fixed
+    note: "'where you can most likely gain the most', as p.632."
+  - id: launch-time-2
+    decision: fixed
+    note: "Release stays firm; three devices 'if you can' and Airplane Mode 'if possible' (p.635). How to test now says 'cold launches, never resumes' instead of 'cold launches only', since p.629 excludes resumes but says nothing against warm launches."
+  - id: cold-launch-phases-1
+    decision: fixed
+    note: "'in most cases you can sidestep it with lazy initialization', as p.631."
+  - id: cold-launch-phases-2
+    decision: fixed
+    note: "Phase 4 cell: 'most likely the biggest gains' (p.632)."
+  - id: measuring-launch-time-1
+    decision: fixed
+    note: "Summary (manifest first): 'Measure Release builds, if you can on an old, a common and a Pro device and in Airplane Mode, …'. Setup step 2 now also opens with 'If you can', as p.635."
+  - id: measuring-launch-time-2
+    decision: fixed
+    note: "Row now reads 'Work on the main thread that may take too much time': it blocks main, usually the first spot to check, users notice a long block (p.638). The Prioritize goal below it was hardened the same way ('move them'); it now says 'consider a background queue', as p.638."
+  - id: on-demand-resources-1
+    decision: fixed
+    note: "'consider tagging them Initial Install; the book thinks this tag type may be great for it', and 'could be purged', as pp.649-650."
+  - id: on-demand-resources-2
+    decision: fixed
+    note: "How it works step 1 keeps p.644's project settings and adds that p.643's overview places the Resource Tags section 'within the project navigator'."
+  - id: nsbundleresourcerequest-1
+    decision: fixed
+    note: "'If an asset should take precedence over others → raise loadingPriority; the book's sample does' (p.650); the 'someone is waiting' condition is gone."
+  - id: first-run-experience-1
+    decision: fixed
+    note: "Before you start: a separate bullet says step 10 applies wherever people are about to sign up for or trial a subscription, most of all with an onboarding paywall (p.703); the freemium route 'can' keep the paywall out of the first run. Step 10's bold no longer limits it to onboarding. Step 9 now says 'try to avoid a sales pitch right after launch' (pp.693-694) and 'consider' for discoverability and metering (p.694), the same defect as paywall-timing-1."
+  - id: first-run-experience-2
+    decision: fixed
+    note: "Done when: 'measured on a Release build, ideally on an old, a common and a Pro device' (p.635)."
+notes: "Every finding held against the raw pages; none rejected. The dropped 'if you can / if possible' of p.635 was fixed on launch-time, measuring-launch-time and first-run-experience together."

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-your-app pp.409-413, design-scattering pp.426-428]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Scoping version one
@@ -23,7 +23,7 @@ The third question before design asks what the smallest version of the app looks
 - Cut features, never design: a 1.0 leaves features for later releases, not design considerations. [@design-your-app p.411]
 - Make version one solid in accessibility, design and user experience. [@design-your-app pp.412-413]
 - Do a few things well rather than many things passably. Fewer tasks per release leave time to design each one properly. [@design-your-app p.412]
-- Keep a short planning document: a one-liner, a timeline checklist from mission statement to shipping, and the MVP feature list. [@design-your-app p.412]
+- If you want to keep yourself to task and out of "development hell" → the author usually keeps a short planning document: a one-liner, a timeline checklist from mission statement to shipping, and the MVP feature list. [@design-your-app p.412]
 - Settle open questions now. The book calls ambiguity the biggest enemy of great iOS design, and this step the last chance to stop it. [@design-your-app p.413]
 - While sketching, keep to the screens of version one, and remind yourself that everything else comes later. [@design-scattering pp.426-427]
 - Keep moving: ambiguity and indecision kill a product's momentum, so work fast and iteratively. [@design-scattering pp.427-428]

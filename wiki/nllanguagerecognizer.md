@@ -6,10 +6,10 @@ aliases: [NLLanguageRecognizer, language identification, NLP, detect language]
 domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
-sources: [tech-machine-learning pp.1176-1179]
+sources: [tech-machine-learning pp.1171-1172, tech-machine-learning pp.1176-1179]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Language identification with Natural Language
@@ -66,7 +66,7 @@ recognizer.languageConstraints = [.korean, .polish]
 
 - `dominantLanguage` is optional; the sample falls back to an empty identifier and then to "N/A". [@tech-machine-learning p.1178]
 - The prose says to constrain the `processString()` function, but the sample sets `languageConstraints` on the recognizer. The book does not say where in the loop it goes. [@tech-machine-learning p.1178]
-- The book calls Natural Language small, with only what you need to identify a language, while its overview lists seven capabilities. See [Apple's machine learning frameworks](machine-learning-frameworks.md). [@tech-machine-learning p.1176]
+- The book calls Natural Language small, with only what you need to identify a language, while its overview lists seven capabilities. See [Apple's machine learning frameworks](machine-learning-frameworks.md). [@tech-machine-learning pp.1171-1172; @tech-machine-learning p.1176]
 - **Not in the book:** the declarations of `resOne`, `resTwo` and `resThree` are not printed. Neither is why `reset()` is needed between strings. [@tech-machine-learning pp.1177-1178]
 
 ## Related

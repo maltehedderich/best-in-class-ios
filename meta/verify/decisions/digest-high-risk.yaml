@@ -1,0 +1,42 @@
+cluster: digest-high-risk
+decisions:
+  - id: a11y-swiftui#1
+    decision: fixed
+    note: "pages is a [first, last] range, so [340, 342] already held p.341; digest-prep showed the checker only the two end pages (fixed in the tool). p.340 is another sample's code: narrowed to [341, 342]."
+  - id: design-bars#1
+    decision: rejected
+    note: "[470, 475] is a range and holds pp.471-472, where the trailing slot and the large title are. The checker read it as two pages because digest-prep listed only the ends."
+  - id: design-bars#3
+    decision: rejected
+    note: "[480, 482] is a range and holds p.481 (toolbars in compact size classes, search bars under the navigation bar)."
+  - id: design-devices#1
+    decision: fixed
+    note: "The range [575, 578] already held the pages. The claim now adds the book's advice against hiding the status bar as a design choice (p.577)."
+  - id: design-navigation#1
+    decision: fixed
+    note: "Claim cut to what the chapter says: navigation has barely changed since iOS 1 (p.450), and its screenshots show iOS 15 (pp.451, 454). The bars are design-bars'. Pages [450, 454]."
+  - id: tech-scenes#1
+    decision: fixed
+    note: "Narrowed to [1207, 1209], where the four modes and 'macOS-like' are."
+  - id: tech-siri-shortcuts#2
+    decision: fixed
+    note: "Dropped 'still required': the book says to use SiriKit for these domains and that it is, for some intents, the only way. [@tech-siri-shortcuts p.1293]"
+  - id: tech-siri-shortcuts#5
+    decision: fixed
+    note: "Widget bundles 'likely' register the dependencies, as p.1306 hedges it."
+  - id: tech-spotlight#1
+    decision: fixed
+    note: "The claim now says what the pages print: the sample sets isEligibleForPrediction, and Siri Suggestions draw on the user activity."
+  - id: tech-widgetkit#2
+    decision: fixed
+    note: "Spotlight, the Lock Screen and the Siri watch face are tied to a donation only (p.1403); the range [1402, 1405] already held RelevantIntentManager on p.1404."
+  - id: ux-context-menus#1
+    decision: fixed
+    note: "The range [832, 835] already held the p.834 figure; the claim now says the appearance is as pictured."
+  - id: ux-quick-look#1
+    decision: fixed
+    note: "Split by device, as pictured: the iPhone top bar (Done, file name, markup; share at the bottom) and the iPad sheet (Done, file name, share)."
+  - id: ux-search#1
+    decision: rejected
+    note: "[706, 709] is a range and holds pp.707-708 (hidden at first, revealed by a swipe down)."
+notes: "Four of the seven 'pages' verdicts came from a tool bug: digest-prep printed a [first, last] range as two pages and gave the checker only the end pages. tools/faithfulness.py now expands the range (test added)."

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-plutil pp.1445-1448"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # plutil
@@ -20,7 +20,7 @@ last_reviewed: 2026-11-30
 
 - If you want an app's `Info.plist` in code → convert it to a Swift dictionary. [@journal-plutil pp.1445-1446]
 - If a third-party tool needs another format → convert to XML, binary or JSON. [@journal-plutil p.1447]
-- If you want to edit a plist by hand → convert it to JSON, edit, then convert back to XML. [@journal-plutil pp.1447-1448]
+- If you want to edit a plist by hand → the author likes to convert it to JSON for easier editing, then put it back to XML. [@journal-plutil pp.1447-1448]
 - If you changed a plist and need to know it is still valid → lint it. [@journal-plutil p.1448]
 
 ## Usage
@@ -37,17 +37,27 @@ The same for Objective-C, which gives an `NSDictionary` constant. Add `-header` 
 $plutil -convert objc info.plist
 ```
 
-Convert to JSON for easier editing, then back to XML [@journal-plutil pp.1447-1448]:
+The author's habit: convert to JSON for easier editing [@journal-plutil p.1447]:
 
 ```bash
 $plutil -convert json info.plist -r
+```
+
+Then, after the edits, back to XML [@journal-plutil p.1448]:
+
+```bash
 $plutil -convert xm1 info.plist
 ```
 
-Add, replace or remove keys, then check the file [@journal-plutil p.1448]:
+Add, replace or remove keys [@journal-plutil p.1448]:
 
 ```bash
 $plutil -insert/-replace/-remove
+```
+
+Check that the file is still valid after an edit [@journal-plutil p.1448]:
+
+```bash
 $plutil -lint info.plist
 info.plist OK
 ```

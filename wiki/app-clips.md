@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-app-clips pp.1018-1025, tech-app-clips pp.1030-1031]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # App Clips
@@ -23,7 +23,7 @@ An App Clip is a slice of your app that people download on the fly to do one tas
 - If the clip shows different content per context (the book's example: one per book in the series) → build one clip target and pick the content from a parameter of the invocation URL in the user activity. Don't create a target per variant. [@tech-app-clips p.1024]
 - If the clip needs no parameters → ship the code and interface for its task; there is no launch handling to add. [@tech-app-clips p.1025]
 - Handle the launch in the lifecycle callback your app already uses (table below). [@tech-app-clips p.1025]
-- Don't rely on anything the clip stores: iOS deletes a clip that has gone unused for some time, along with its keychain data and its shared container. [@tech-app-clips p.1023]
+- Expect the clip to go away: people don't manage clips, and iOS eventually deletes one that has gone unused for some time, along with its keychain data and its shared container. [@tech-app-clips p.1023]
 - If data or sign-in state should carry over to the full app → migrate it with care. Sign-in status can be persisted with `ASAuthorizationAppleIDProvider`. [@tech-app-clips p.1023; @tech-app-clips p.1031]
 - Don't build the clip on Health or Fitness frameworks; they do not work in a clip, though nearly all other frameworks do. CloudKit's public container is read-only there. Sign in with Apple and Apple Pay are available. [@tech-app-clips p.1023]
 - Once the user has done the main task (ordered a coffee), consider offering the full app with StoreKit: `appStoreOverlay` with an `SKOverlay.AppClipConfiguration`. [@tech-app-clips p.1030]

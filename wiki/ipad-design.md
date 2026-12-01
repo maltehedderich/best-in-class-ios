@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Designing for iPad
-summary: "iPad needs its own design, not an enlarged iPhone layout. Expect narrow windows from Slide Over and Split View, and ship iPad support early."
+summary: "iPad needs its own design, not an enlarged iPhone layout. Multitasking gives it limited space, so the iPhone design shows up on iPad too. Ship iPad support early."
 aliases: [iPhone versus iPad, universal app, Slide Over, Split View, iPad multitasking, iPad support]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [ipad]
 sources: [design-devices p.572, design-devices pp.578-583, design-your-app pp.414-415]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Designing for iPad
@@ -18,13 +18,13 @@ A universal app runs on both iOS and iPadOS, and the book finds iPad design ofte
 
 ## Rules
 
-- Plan to ship on iPad. If iPad is not in the first version, it should follow shortly after. [@design-your-app p.414]
+- Plan to ship on iPad: the author thinks the answer should nearly always be yes, and that if iPad is not in the first version, it should follow shortly after. [@design-your-app p.414]
 - Don't just enlarge the iPhone design for iPad; use the extra space the iPad gives you. [@design-devices p.572]
-- Hold off the iPadOS release until you have designed for iPad on purpose. [@design-devices p.578]
+- The author encourages holding off the iPadOS release until you have designed for iPad on purpose. [@design-devices p.578]
 - Design for what people do on iPad: on iPhone they want to see or do something quickly, on iPad they want to see and do more, and they likely have more time. [@design-devices p.580]
 - Expect a keyboard, a mouse or Apple Pencil as input on iPad. [@design-devices p.580]
 - Reduce modality: consider letting people edit a name or a quantity inline instead of presenting another view. This holds on iPhone too ([Reducing modality on iPad](reducing-modality-on-ipad.md)). [@design-devices p.579]
-- Use the extra space to keep information on screen where you can do it tactfully, instead of in a popover. It speeds up workflows and adds clarity. [@design-devices pp.579-580]
+- Consider using the extra space to keep information on screen instead of in a popover; where it can be done tactfully, the author recommends it. It speeds up workflows and adds clarity. [@design-devices pp.579-580]
 - Design for multitasking: the app may run in Slide Over, side by side with another app in a resizable split, or as several windows of its own. [@design-devices pp.581-582]
 - Specify layouts as "lots of space" and "limited space", not "iPhone" and "iPad". The iPhone-sized layout will show up on iPad too ([Adapt with size classes, not device checks](size-classes.md)). [@design-devices p.583]
 - Flatten navigation, for example with a sidebar: saving taps is among the highest-impact changes a design can make ([Sidebars](sidebars.md)). [@design-devices p.583]
@@ -61,7 +61,7 @@ Auto Layout, SwiftUI and UIKit make iPadOS support easier than it has ever been 
 ## Pitfalls
 
 - The two chapters stress different halves of the release question: ship on iPad nearly always, in version one or soon after (design-your-app p.414), and hold off the iPadOS release until its design is intentional (design-devices p.578). Page 414 itself promises a lean route that does not skip quality design. [@design-your-app p.414; @design-devices p.578]
-- A design planned only for the full iPad screen has no answer for the Slide Over or side-by-side window, where the app gets iPhone-sized space. [@design-devices pp.581-583]
+- A design planned only for the full iPad screen has no answer for the Slide Over or side-by-side window, where the app has limited space and the "iPhone" design will come up on iPad. [@design-devices pp.581-583]
 - Using space well does not mean filling the screen with information; the aim is that the highest-impact flows need no extra work. [@design-devices p.583]
 - **Not in the book:** window widths for Slide Over and the side-by-side split, or which size class each one gets. [@design-devices pp.581-583]
 - **Not in the book:** the chapter names keyboard, mouse and Pencil input but gives no design rules for them here; they are on [Hardware keyboard support](hardware-keyboard-support.md), [Pointer support](pointer-support.md) and [PencilKit](pencilkit.md). [@design-devices p.580]

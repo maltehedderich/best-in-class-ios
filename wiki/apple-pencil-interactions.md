@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1252-1255]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Apple Pencil interactions
@@ -90,11 +90,11 @@ func screenshotService( UIScreenshotService, generatePDFRepresentationWithComple
 - Prefer the user's configured double-tap action; Apple has default uses for the tap and the user can change them in Settings. [@tech-pencilkit p.1253]
 - If you cannot follow the preference, switch modes non-destructively. [@tech-pencilkit p.1253]
 - `.prefersPencilOnlyDrawing` is global; `drawingPolicy` sets the choice on one canvas. [@tech-pencilkit p.1252]
-- The screenshot sample's `.pdf` page rectangle uses PDF coordinates, whose origin is the bottom left, not the top as in a view. [@tech-pencilkit pp.1254-1255]
+- The screenshot sample's comment puts the `.pdf` page rectangle in PDF coordinates, "bottom left, not top right like view". The "top right" for a view is probably a slip; not verified here. [@tech-pencilkit pp.1254-1255]
 - The screenshot sample is printed with typos: `viewwillAppear()` in lowercase, `class DrawingViewController: UIScreenshotServiceDelegate` without a superclass, a method signature with an unnamed first parameter, and `view.window.windowScene` without optional chaining. Kept as printed, not compiled here. [@tech-pencilkit p.1254]
-- If you target iOS 16 or later, older PencilKit samples toggle a blurred navigation bar for latency (`updateNavigationBarBackground()`); PencilKit now does this internally, so the code is no longer needed. [@tech-pencilkit pp.1252-1253]
+- If you target iOS 16 or later, the blurred navigation bar toggle of older PencilKit samples (`updateNavigationBarBackground()`) is no longer necessary: PencilKit's own optimizations account for the latency, so blur and visual effect views need no performance worry. [@tech-pencilkit pp.1252-1253]
 - **Not in the book:** `UIIndirectScribbleInteraction` has no sample and the book does not name its delegate methods. [@tech-pencilkit p.1255]
-- **Not in the book:** the helper calls `switchEraser()`, `enablePreviousTool()`, `toggleColorPallete()` and `presentInkingMetadata()` are not printed, and neither is how to read or set `drawingPolicy`. [@tech-pencilkit pp.1252-1253]
+- **Not in the book:** the helper calls `switchEraser()`, `enablePreviousTool()`, `toggleColorPallete()` and `presentInkingMetadata()` are not printed. p.1252 says to assign to `drawingPolicy` but prints no code for it and no Swift names for the three policies. [@tech-pencilkit pp.1252-1253]
 
 ## Related
 

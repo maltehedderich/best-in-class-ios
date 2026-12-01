@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-your-app pp.407-409, design-your-app pp.413-416]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Target audience and positioning
@@ -27,7 +27,7 @@ Who the app is for is the second question to answer before design; it works toge
 - Use the audience to find pain points sooner, and to see what not to build as clearly as what to build. [@design-your-app p.409]
 - Keep the mission statement and change the execution for the audience (table below). [@design-your-app pp.408-409]
 - If the reason for the app is "this exists already, but I can do it better" → go ahead; the book counts that as a good reason. Respect the saturation, be realistic about your chances, and make up in execution what you lack in originality. [@design-your-app p.413]
-- Plan to ship on iPad, in version one or shortly after. How to do it lean is on [Designing for iPad](ipad-design.md). [@design-your-app p.414]
+- Plan for iPad: the author thinks the answer to shipping on iPad should nearly always be yes, in version one or shortly after. The book defers a lean way to do it, without skimping on design, to its Device Considerations chapter; the iPad design rules are on [Designing for iPad](ipad-design.md). [@design-your-app p.414]
 - Pick a few North Star apps that you look up to, keep them on your Home Screen, and go back to them early and whenever you are stuck. [@design-your-app p.415]
 
 ## How it works
@@ -40,7 +40,7 @@ The same MiniStocks mission statement, carried out for three audiences [@design-
 | Established traders or novice investors | Higher information density in places, trusting that users already understand stocks and trading |
 | Highly experienced traders | Power-user features that help them judge whether to trade that day |
 
-What looked like a general audience for MiniStocks was really an audience of finance beginners [@design-your-app p.409].
+What looked like a general audience for MiniStocks was really an audience who might be beginners in the finance world [@design-your-app p.409].
 
 The bonus questions supplement the three main ones and never replace them; the author keeps asking them throughout the process [@design-your-app p.413]. The book's reason to plan for iPad: Auto Layout, SwiftUI and UIKit make it easier than ever, and adapting to many form factors is part of good iOS design even on iPhone alone [@design-your-app p.414].
 
@@ -51,7 +51,7 @@ The bonus questions supplement the three main ones and never replace them; the a
 
 ## Pitfalls
 
-- An "I can do it better" app is the hardest kind to make succeed, and several of the author's close colleagues disagree that it is a good reason at all. The book's answer: timeless design can overcome market saturation. [@design-your-app p.413]
+- An "I can do it better" app is probably the hardest kind to make succeed, and several of the author's close colleagues disagree that it is a good reason at all. The book's answer: timeless design can overcome market saturation. [@design-your-app p.413]
 - **Not in the book:** how to find out who the users are, or how to check the guess (research, interviews, data). The chapter only asks you to think it through. [@design-your-app pp.407-409]
 - **Not in the book:** the chapter names no North Star apps and gives no criteria for choosing them. [@design-your-app p.415]
 

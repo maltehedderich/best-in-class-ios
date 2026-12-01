@@ -9,19 +9,19 @@ platforms: [iphone, ipad]
 sources: [tech-dark-mode pp.1104-1106, tech-dark-mode p.1113]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Reading the interface style
 
-Whether Dark Mode is on is a *user interface style*. UIKit exposes it as `UIUserInterfaceStyle` on the trait collection; SwiftUI puts the same information in the environment as the color scheme [@tech-dark-mode pp.1104-1105]. Read it only for what semantic colors cannot do: with semantic colors in place, Dark Mode support is practically done [@tech-dark-mode p.1104].
+Whether Dark Mode is on is a *user interface style*. UIKit exposes it as `UIUserInterfaceStyle` on the trait collection; SwiftUI puts the same information in the environment as the color scheme [@tech-dark-mode pp.1104-1105]. With semantic colors in place, the book says, Dark Mode support is practically done; reading the style is where it goes a bit deeper [@tech-dark-mode p.1104].
 
 ## When to use
 
-- If only colors need to change with the style → use [semantic colors](semantic-colors.md) and skip this API. [@tech-dark-mode p.1104]
+- If only colors need to change with the style → start with [semantic colors](semantic-colors.md); the book says that with them you are practically done with Dark Mode. [@tech-dark-mode p.1104]
 - If UIKit code depends on the style → read `traitCollection.userInterfaceStyle`, and override `traitCollectionDidChange(_:)` to refresh when it changes. [@tech-dark-mode pp.1104-1105]
 - If a SwiftUI view depends on the style → read `@Environment(\.colorScheme)`. [@tech-dark-mode pp.1105-1106]
-- If SwiftUI code must force light or dark → use `preferredColorScheme(_:)`; don't set `colorScheme` yourself. [@tech-dark-mode p.1106]
+- If SwiftUI code must force light or dark → use `preferredColorScheme(_:)`. Setting `colorScheme` yourself is possible, but typically not the route you want (Gotchas). [@tech-dark-mode p.1106]
 
 ## Symbols
 

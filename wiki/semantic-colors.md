@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-color pp.530-532, tech-dark-mode p.1104, tech-dark-mode pp.1106-1109]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Semantic colors
@@ -18,11 +18,11 @@ A semantic color says what it is for ("label", "secondaryLabel") instead of what
 
 ## Rules
 
-- Name every color by its role, never by its value. That holds for a specific gray you like too: package it as a semantic color. [@design-color pp.530-531]
+- When you design, opt to keep colors in terms of semantic colors, named by role rather than by value. Even a specific gray you like can be packaged as a semantic color. [@design-color pp.530-531]
 - Start from the semantic colors iOS ships; there are many, and they adapt to the color scheme and to accessibility settings without extra work. [@design-color p.530]
 - Prefer the colors whose names begin with `system`, in `UIColor` and `Color` alike. They follow Dark Mode, basic ones such as `.systemRed` included. [@tech-dark-mode p.1107]
-- On custom controls, set semantic colors yourself, each chosen for its purpose. System controls adapt to the interface style on their own; custom ones do not. [@tech-dark-mode p.1107]
-- Pick a text color as "the best color for text whether Dark Mode is on or off", not as "black". [@tech-dark-mode p.1107]
+- On custom controls, you likely have to set semantic colors yourself, each chosen for its purpose. System controls always adapt to the interface style on their own. [@tech-dark-mode p.1107]
+- Think of a text color less as black and more as the best color for typography, whether Dark Mode is on or off. [@tech-dark-mode p.1107]
 - Define your own colors in Xcode's asset catalog, the preferred way: one name carries the semantic meaning, a light and a dark value, and values for accessibility settings. [@design-color pp.530-531; @tech-dark-mode p.1107]
 - Don't make one color per mode (`labelLightMode`, `labelDarkMode`, `labelHighContrastLightMode`, `labelHighContrastDarkMode`); that does not scale and is hard to reason about. [@design-color p.531]
 - If a color must be computed in code → in UIKit, create it with `UIColor.init(dynamicProvider:)`, which returns a color for each trait collection; in SwiftUI, branch on `colorScheme`, or pass a `UIColor` into `Color`. [@tech-dark-mode pp.1108-1109]

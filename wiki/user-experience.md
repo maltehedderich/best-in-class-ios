@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-easy-flying pp.606-612, ux-epilogue pp.1010-1011]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # User experience
@@ -81,7 +81,7 @@ Book Three treats user experience as how an app feels rather than how it looks: 
 
 ### Menus and text
 
-- [Context menus](context-menus.md): a few high-value actions, never the only route · [Context menu previews](context-menu-previews.md) · [UIMenu and UIAction](uimenu.md)
+- [Context menus](context-menus.md): a few high-value actions, as shortcuts to actions people can also reach elsewhere · [Context menu previews](context-menu-previews.md) · [UIMenu and UIAction](uimenu.md)
 - [Pull-down buttons](pull-down-buttons.md): actions behind a button
 - [Text that works](text-principles.md): wrap, scale and use platform text features · [ViewThatFits](viewthatfits.md) · [Custom actions in the text edit menu](edit-menu-custom-actions.md)
 - [Text content types](text-content-types.md): autofill, one-time codes and the right keyboard
@@ -123,7 +123,7 @@ Book Three treats user experience as how an app feels rather than how it looks: 
 - Design and user experience are separate topics that are closely related, and an app needs both. For a splash screen, design decides the layout, fonts and colors; user experience keeps it snappy, informative and out of the way. [@ux-easy-flying p.608]
 - Good experience comes from the right APIs used the right way at the right time: making a screen snappy or deferring its network request is quickly a technical question. [@ux-easy-flying pp.609-610]
 - People sense a good experience even when they cannot say why, and a poor one stands out. [@ux-easy-flying p.612]
-- Watch for small "paper cut" flaws, and prefer a plain platform control to a customized one unless a bit of flair is what that part of the app needs. [@ux-epilogue p.1011]
+- Watch for small "paper cut" flaws. Sometimes a simple platform control feels much better than a customized one; sometimes a little flair is exactly what part of the app needs. [@ux-epilogue p.1011]
 - Keep the person using the app at the center: learn who they are and what they are after, and let their feedback guide decisions. [@ux-epilogue p.1011]
 
 ## Related

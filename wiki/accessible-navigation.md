@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Accessible navigation
-summary: "A VoiceOver user must be able to reach every part of the app and get back out: no dead ends, no hidden gestures, no controls in unexpected places."
+summary: "Every part of the app must be reachable with VoiceOver; keep navigation clear and concise, without needless steps, obscure gestures or controls where the platform doesn't put them."
 aliases: [dead end, VoiceOver cursor, predictable navigation]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-navigation pp.172-177]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessible navigation
@@ -19,12 +19,11 @@ Good navigation goes unnoticed; bad navigation is nearly all a user can see [@a1
 ## Rules
 
 - Make every part of the app reachable with VoiceOver. Custom elements, gestures and custom navigation can stay, as long as VoiceOver users have a route to the same things. [@a11y-navigation p.177]
-- Give every screen a way back that works without sight; a user without one may have to force quit the app. See [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). [@a11y-navigation p.175]
 - Keep navigation clear, concise and out of the way. [@a11y-navigation p.175]
-- Don't put extra confirmation steps in front of simple navigation, such as an action sheet and then an alert before Settings opens. [@a11y-navigation p.173]
-- Don't hide a destination behind an obscure gesture, such as a two-finger swipe down to open settings. See [Gesture-driven controls and navigation](accessible-gesture-controls.md). [@a11y-navigation p.174]
-- Don't place navigation controls where iOS doesn't normally put them. [@a11y-navigation p.175]
-- Set label, value and hint on every element first; much of good VoiceOver navigation follows from them. [@a11y-navigation p.176]
+- Avoid needless steps between views; the book's example puts an action sheet and then an alert before Settings opens. [@a11y-navigation pp.172-173]
+- Obscure gestures are rarely a good choice for navigation; the book's example hides settings behind a two-finger swipe down. See [Gesture-driven controls and navigation](accessible-gesture-controls.md). [@a11y-navigation pp.173-174]
+- Controls placed where they don't normally reside on the platform make an app stand out, but not in a good way. [@a11y-navigation pp.174-175]
+- Set up the correct values for the book's "Big Three"; with those, the book says, you'll be off and running. The three are on [Labels, hints and values](accessibility-labels-hints-values.md). [@a11y-navigation p.176]
 - Hide only what is purely decorative, such as decorative icons; every element that helps navigation must report to VoiceOver. See [VoiceOver reading order and grouping](voiceover-reading-order.md). [@a11y-navigation pp.176-177]
 - Group elements logically. VoiceOver reads left to right (depending on the locale), then top to bottom. [@a11y-navigation p.177]
 - Add custom rotors and set the right traits, so users can jump to parts of the screen instead of swiping through every element. See [The VoiceOver rotor](voiceover-rotor.md). [@a11y-navigation p.177]
@@ -53,7 +52,7 @@ The book shows three kinds of bad navigation, as screenshots only [@a11y-navigat
 
 ## Pitfalls
 
-- Navigation that only costs you some patience can leave a user of assistive technologies no way forward except to force quit. [@a11y-navigation p.175]
+- Navigation that only costs you some patience can leave a user of assistive technologies no way forward except to force quit. A way out of popups and sheets is on [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). [@a11y-navigation p.175]
 - Grouping and spacing that carry meaning on screen may say nothing to a VoiceOver user, who doesn't get the visual cues. [@a11y-navigation p.177]
 
 ## How to test

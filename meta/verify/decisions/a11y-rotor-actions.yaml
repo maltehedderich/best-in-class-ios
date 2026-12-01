@@ -1,0 +1,33 @@
+cluster: a11y-rotor-actions
+decisions:
+  - id: voiceover-rotor-1
+    decision: fixed
+    note: "Now 'How you build a custom rotor is up to you, but try to make it navigate the way a sighted user would scan and use the screen', as p.56 says."
+  - id: uiaccessibilitycustomrotor-1
+    decision: fixed
+    note: "Gotcha now says the NSPredicate comparison is not accurate here, and marks 'Previous Rotor Item' as the author's way of thinking about it (pp.71-72)."
+  - id: uiaccessibilitycustomrotor-2
+    decision: fixed
+    note: "Dropped 'split that text so each section is its own element'; the bullet now says what p.58 says: if you can reconfigure the view setup to support the element rotor, the book says to do so, since the text-range rotor needs more tact."
+  - id: uiaccessibilitycustomrotor-3
+    decision: fixed
+    note: "Added p.73 (inside sources), which names UITextRange, to the row's citation. The p.59 'UITextPostition' wording lies outside the page's sources and was not added."
+  - id: accessibilityrotor-1
+    decision: fixed
+    note: "Restored the printed `private let games` line in the p.61 snippet; added `// …` markers for the cut redColors/blueColors/greenColors properties (p.63) and the cut @State welcomeText (pp.66-67). Same defect fixed in the voiceover-rotor snippet (restored `private let games`)."
+  - id: custom-accessibility-actions-1
+    decision: fixed
+    note: "Rule now 'a custom action or any other applicable accessibility API' (p.84 text); accessibilityActivate is in the figure only. Same fix as flattening-accessibility-hierarchy-1."
+  - id: custom-accessibility-actions-2
+    decision: fixed
+    note: "Rule now 'Consider giving a UIKit custom action an image … Switch Control can benefit, and can show the action with it', as p.83's tip says."
+  - id: custom-accessibility-actions-3
+    decision: fixed
+    note: "Rule now says to reconsider inline controls that may clutter or hinder navigation while VoiceOver is on, and gives the hidden star plus row action as the book's game-list example (pp.273-274)."
+  - id: accessibility-custom-content-1
+    decision: fixed
+    note: "Rule now 'there is little reason to mark any custom content as important; if you do need it, use it' (p.119)."
+  - id: axcustomcontent-1
+    decision: fixed
+    note: "Summary now 'consider typed keys for a key you reuse' (p.121 'consider extending', p.122 more than one or two places); manifest entry changed first."
+notes: "All 10 findings held. Also acted on the checker's judgment call (3) under today's AGENTS.md rule on Notes-licensed corrections: custom-accessibility-actions Pitfalls no longer supplies `UISwipeActionsConfiguration`, which the book never prints; it keeps the footnote's printed `UISwipeConfiguration` and flags it (the source card Notes record it as printed). The `UIAccessbilityCustomAction` correction stays, now citing p.83, which prints the correct name. Judgment calls (1) and (2) left as they are: the paraphrased comment at uiaccessibilitycustomrotor.md:57 and the derived index-0 Gotcha, which is written as what the samples do."

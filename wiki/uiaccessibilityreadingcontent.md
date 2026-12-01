@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-reading pp.136-147, a11y-reading pp.149-152]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # UIAccessibilityReadingContent
@@ -19,7 +19,7 @@ The UIKit protocol for a view that shows long-form content through TextKit, Core
 ## When to use
 
 - If VoiceOver reads your custom reading view all at once, not at all or out of order → adopt the protocol. [@a11y-reading p.136]
-- If the view should support both read-all and finger scrubbing → implement all four required functions; the focus frame then follows the line under the finger. [@a11y-reading pp.138-139]
+- If the view should support both read-all and finger scrubbing → implement all four required functions; the focus frame then follows the line under the finger. [@a11y-reading pp.138-140]
 - If one text view can hold all the content (no images, no rich media) → use a single TextKit view; the implementation shrinks to tracking text and frames per line in one view. [@a11y-reading p.150]
 - If the content has foreign words or code → also return attributed strings; see [Speech attributes](accessibility-speech-attributes.md). [@a11y-reading p.152]
 - If the reader pages forward on its own → see [Scrolling](accessibility-scrolling.md) for `accessibilityScroll`. [@a11y-reading p.147]
@@ -107,7 +107,7 @@ func accessibilityPageContent() -> String? {
 - Without the protocol the view may give VoiceOver nothing to focus: the book's recipe view plays the "no more elements" sound. [@a11y-reading p.138]
 - Return `NSNotFound` when no subview contains the point. [@a11y-reading pp.141-142]
 - Scan `subviews` instead of calling `hitTest`: hit testing returns the furthest descendant, which here is often the container view. [@a11y-reading pp.142-143]
-- The engine passes a global line number. Subtract the text view's first line number to index its own lines, and keep that in a named helper. [@a11y-reading pp.143-144]
+- The engine passes a global line number. Subtract the text view's first line number to index its own lines; the author keeps this in a named helper that documents why the offset happens. [@a11y-reading pp.143-144]
 - Return a frame per line for the text view, not one for the whole view, or the focus frame will not match the scrubbing. Convert with `convert(_:to: nil)` to reach screen coordinates. [@a11y-reading pp.145-146]
 - Build `accessibilityPageContent()` in the same order as the line numbers; otherwise read-all differs from scrubbing. [@a11y-reading p.146]
 - Name line numbers with an enum such as `DisplayType` instead of magic numbers; the book credits a 2019 WWDC session for the idea. [@a11y-reading pp.149-150]

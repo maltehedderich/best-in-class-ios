@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-basics pp.21-30, a11y-swiftui pp.321-324]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility elements
@@ -25,7 +25,7 @@ An accessibility element is an object that the accessibility APIs recognize and 
 - If content is drawn and has no `UIView` behind it (a custom-drawn icon) → create a `UIAccessibilityElement` for it. [@a11y-basics pp.27-28]
 - Tell assistive technologies where a custom element sits. The book's sample sets `accessibilityFrameInContainerSpace` to the union of the frames of the views the element replaces. [@a11y-basics pp.26-27]
 - In SwiftUI, create custom elements with `.accessibilityElement(children:)` and pick how the children are treated. [@a11y-swiftui p.324]
-- Don't worry much about the size of the SwiftUI view tree. Fewer views do make accessibility simpler, but testing on a device decides. [@a11y-swiftui pp.323-324]
+- Fewer views in the SwiftUI view tree make accessibility simpler, but the author does not worry much about the tree's size; nothing replaces trying it on a device. [@a11y-swiftui pp.323-324]
 
 ## How it works
 

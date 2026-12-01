@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1128-1133]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Drag and drop in table and collection views
@@ -38,7 +38,7 @@ Table and collection views expose the same drag and drop concepts as [UIDragInte
 | `dragDelegate`, `dropDelegate` | properties of `UITableView` | Where the two delegates plug in | [@tech-drag-and-drop p.1131] |
 | `dragInteractionEnabled` | property of `UITableView` | Must be `true` | [@tech-drag-and-drop p.1131] |
 | `UITableViewDragDelegate` | protocol | `tableView(_:itemsForBeginning:at:)` returns the `UIDragItem`s for a row | [@tech-drag-and-drop p.1131] |
-| `UITableViewDropDelegate` | protocol | `dropSessionDidUpdate` and `performDropWith`, both required | [@tech-drag-and-drop p.1132] |
+| `UITableViewDropDelegate` | protocol | The sample implements `dropSessionDidUpdate` and `performDropWith`; the book says to implement the required methods but does not name them | [@tech-drag-and-drop p.1132] |
 | `UITableViewDropProposal(operation:intent:)` | class | The proposal: `.move` with `.insertAtDestinationIndexPath` for reordering | [@tech-drag-and-drop p.1132] |
 | `UITableViewDropCoordinator` | class | Passed to `performDropWith` | [@tech-drag-and-drop p.1132] |
 

@@ -1,7 +1,7 @@
 ---
 type: topic
 title: VoiceOver announcements
-summary: "Post an announcement for a change the user cannot see, and observe the finished notification when you need to know it was spoken."
+summary: "Post an announcement for a change that updates the interface or the experience, and observe the finished notification when you must act once it is over."
 aliases: [announcement, announcementDidFinishNotification, AccessibilityNotification, spoken announcement, announce a change]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-notifications pp.254-257, a11y-swiftui pp.339-340]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # VoiceOver announcements
@@ -21,7 +21,7 @@ An announcement is a string you hand to the accessibility engine so VoiceOver sp
 - If something updates the interface or changes the experience, such as a modal loading indicator during a network request → post an announcement whose argument is the text to speak. [@a11y-notifications p.256]
 - When that work finishes → post another announcement, or move VoiceOver focus to an element. Moving focus is on [Screen and layout change notifications](screen-change-notifications.md). [@a11y-notifications p.256]
 - If you must act once the announcement is over → observe `announcementDidFinishNotification`. UIKit posts it whether or not the announcement succeeded, so read the success flag before you act. [@a11y-notifications pp.256-257]
-- In SwiftUI, after a zoom action changes the zoom level → announce the new level; the book calls this best practice even with the zoom action in place. [@a11y-swiftui p.340]
+- In SwiftUI, when a zoom action zooms → post an `AccessibilityNotification` of the zoom quantity; the book calls this best practice even with the zoom action in place. Which level the sample speaks is under Pitfalls. [@a11y-swiftui p.340]
 
 ## How it works
 

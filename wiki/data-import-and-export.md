@@ -9,25 +9,25 @@ platforms: [iphone, ipad]
 sources: [ux-data-io pp.968-970, ux-data-io pp.976-983, ux-data-io pp.986-987, tech-cloudkit p.1076]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Data import and export
 
-Data I/O is everything that gets people's data into the app and out of it again. The book frames it as ownership: people trust an app with what they enter, and a way to take that data elsewhere (when the app shuts down, when they switch, when they want to share what they made) strengthens that trust [@ux-data-io pp.968-969]. The question users ask first when an app ends is "How do I get my data out?" [@ux-data-io p.968].
+Data I/O is everything that gets people's data into the app and out of it again. The book frames it as ownership: people trust an app with what they enter, and a way to take that data elsewhere (when the app shuts down, when they switch, when they want to share what they made) strengthens that trust [@ux-data-io pp.968-969]. When one of the author's apps came to an end, the first question people asked him was "How do I get my data out?" [@ux-data-io p.968].
 
 ## Rules
 
 - Offer import and export. It is convenient, and the book calls it the right thing to do, because people should own their data. [@ux-data-io p.968; @ux-data-io p.987]
 - Don't count sync as data loss prevention: even with CloudKit sync, give people a way to get their data out. [@tech-cloudkit p.1076]
 - Give every model you export two abilities: turning itself into binary data and back, and telling other apps what kind of data it is. [@ux-data-io p.969]
-- If you share basic types (text, images, media) → let iOS do the work. If you share a custom model → create a custom content type for it. [@ux-data-io p.970]
-- Put import and export where people look first: a settings view, or the screen where they are editing or creating the data. [@ux-data-io p.976]
-- If export applies to selected items → reveal the export action once something is selected. [@ux-data-io p.978]
+- If you share basic types (text, images, media) → iOS does most of the work. If you want to share a custom model wholesale → you can create a custom content type for it. [@ux-data-io p.970]
+- Put import and export in obvious places. A settings view is probably where most people look first; while people edit or create data, it may make sense to offer it in that view. The book adds that it depends. [@ux-data-io p.976]
+- If export applies to selected items → it may make sense to make the action contextual and reveal it once something is selected. [@ux-data-io p.978]
 - If an export takes long to gather (years of data in a social app) → consider building it on the server, and tell people it will finish later and how it will reach them. [@ux-data-io p.978]
 - If a client-side import or export is slow and not asynchronous → show progress or status updates; the book calls keeping people informed during long tasks critical. More on [Loading states](loading-states.md). [@ux-data-io pp.979-980]
 - If you offer several formats → make it obvious that there are several, and make picking one just as clear, for instance by naming the formats up front. [@ux-data-io pp.980-981]
-- Run export through the system share sheet, but keep your app's colors and fonts on the screens around it. [@ux-data-io pp.981-982]
+- In the author's estimate, nine exports in ten go through the system share sheet, and he thinks they should; you can still carry your app's colors and fonts into the screens around it. [@ux-data-io pp.981-982]
 - Don't rebuild the share sheet; the case against it is on [The share sheet](share-sheet.md). [@ux-data-io pp.982-983]
 - Pick the export route that makes the most sense in the context of your app. [@ux-data-io p.987]
 

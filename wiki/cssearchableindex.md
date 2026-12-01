@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1327-1329, tech-spotlight pp.1333-1336]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Core Spotlight indexing
@@ -69,6 +69,8 @@ func index(chapter: BookChapter) async throws {
 Thumbnails are set on the attribute set by URL, by data, and with a dark mode URL [@tech-spotlight p.1334]:
 
 ```swift
+let attributeSet = CSSearchableItemAttributeSet(contentType: .bestInClassChapter)
+
 // Use a url
 attributeSet.thumbnailURL = thumbnailURL()
 
@@ -126,7 +128,7 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 - Without a custom thumbnail, Spotlight uses the app icon. [@tech-spotlight p.1334]
 - The book's UIKit sample only prints the activity for a Core Spotlight tap; the open-the-chapter code is not shown. [@tech-spotlight p.1329]
 - **Not in the book:** how to read the item's identifier from the incoming activity; the sample prints the activity's description only. [@tech-spotlight p.1329]
-- **Not in the book:** how to index many items at once, or what happens to items when the app is deleted. [@tech-spotlight pp.1327-1329; @tech-spotlight pp.1333-1335]
+- **Not in the book:** indexing many items at once (the sample passes `indexSearchableItems(_:)` an array of one item and says nothing about batches), or what happens to items when the app is deleted. [@tech-spotlight pp.1327-1329; @tech-spotlight pp.1333-1335]
 - **Not in the book:** the text never names the two reindex actions; they appear only in a partly cut-off Settings screenshot. [@tech-spotlight p.1336]
 
 ## Related

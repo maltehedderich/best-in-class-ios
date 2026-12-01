@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1122-1128]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Drag and drop in SwiftUI
@@ -31,15 +31,15 @@ SwiftUI sets drag and drop up with modifiers, so it takes far less code than UIK
 | Symbol | Kind | What it does | Page |
 |---|---|---|---|
 | `draggable(_:)` | modifier | Makes the view a drag source for a `Transferable` value | [@tech-drag-and-drop pp.1123-1124] |
-| `draggable(_:preview:)` | modifier | Same, with a trailing closure that returns a custom preview view | [@tech-drag-and-drop pp.1124-1125] |
+| `draggable(_:) { â€¦ }` | modifier | Same, with a trailing closure that returns a custom preview view | [@tech-drag-and-drop pp.1124-1125] |
 | `onDrag(_:)` | modifier | A closure that returns an `NSItemProvider` | [@tech-drag-and-drop p.1124] |
-| `onDrop(of:isTargeted:perform:)` | modifier | Accepts the listed `UTType`s; the closure gets the item providers and returns whether it handled them | [@tech-drag-and-drop p.1126] |
-| `isTargeted` | `Binding<Bool>` parameter | Tells you whether a drag is over the view | [@tech-drag-and-drop pp.1125-1126] |
+| `onDrop(of:isTargeted:)` | modifier | Accepts the listed `UTType`s; the trailing closure gets the item providers and returns whether it handled them | [@tech-drag-and-drop p.1126] |
+| `isTargeted` | `Binding<Bool>` parameter | The sample passes `$targeted`, a `@State` `Bool`, and never reads it; the book does not say what it reports | [@tech-drag-and-drop pp.1125-1126] |
 | `onDrop(of:delegate:)` | modifier | Hands the drop to a `DropDelegate` | [@tech-drag-and-drop pp.1126-1127] |
 | `DropDelegate` | protocol | `validateDrop`, `performDrop`, `dropEntered`, `dropUpdated`, `dropExited`; takes a `DropInfo` | [@tech-drag-and-drop p.1127] |
 | `DropInfo` | type | `hasItemsConforming(to:)` and `itemProviders(for:)` | [@tech-drag-and-drop p.1127] |
 | `DropProposal(operation:)` | type | Returned from `dropUpdated`, e.g. `.copy` | [@tech-drag-and-drop p.1127] |
-| `loadTransferable(type:completion)` | method of `NSItemProvider` | Loads a `Transferable` value from the provider; completes with a `Result` | [@tech-drag-and-drop p.1127] |
+| `loadTransferable(type:)` | method of `NSItemProvider` | Loads a `Transferable` value from the provider; its trailing closure gets a `Result` | [@tech-drag-and-drop p.1127] |
 | `canLoadObject(ofClass:)` | method of `NSItemProvider` | Checks that a provider can deliver a class, e.g. `String` | [@tech-drag-and-drop p.1126] |
 | `dropDestination(for:)` | modifier | Takes the type to accept; the closure gets the decoded items and a location | [@tech-drag-and-drop p.1128] |
 
@@ -133,7 +133,7 @@ Method one is `onDrop(of: [UTType.text], isTargeted: $targeted) { providers in â
 - In method one the book's loading step is only a comment (`// Load a String from the firstProvider`), so the sample shows the type check alone. **Not in the book:** the loading code for that closure. [@tech-drag-and-drop p.1126]
 - Method two shows the loading in the `performDrop` of the delegate; the success and failure branches only print. [@tech-drag-and-drop p.1127]
 - Method three's closure ignores `items` beyond the first and returns `true` without doing anything with it; the book prints no model update. **Not in the book:** what to do with `location`. [@tech-drag-and-drop p.1128]
-- Drop-zone animation lives in `dropEntered` and `dropExited`, which method one cannot do. The book says method two offers the most flexibility. [@tech-drag-and-drop p.1126]
+- The book calls method one the simplest and method two the most flexible, with more callbacks during the drop; its example of that flexibility is animating the zone in `dropEntered` and `dropExited`. [@tech-drag-and-drop pp.1125-1126]
 
 ## Related
 

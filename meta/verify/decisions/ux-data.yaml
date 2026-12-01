@@ -1,0 +1,45 @@
+cluster: ux-data
+decisions:
+  - id: quick-look-1
+    decision: fixed
+    note: "Added the Adapted label, a `// …` for the cut navigation-controller push line and a full-listing link; the lead-in points to qlpreviewcontroller Gotchas, which flags that line."
+  - id: qlpreviewcontroller-1
+    decision: fixed
+    note: "Bullet now says to adopt QLPreviewControllerDelegate as the author highly recommends, for the transition from the tapped view and the dismiss, present and in-place edit callbacks (p.680)."
+  - id: data-import-and-export-1
+    decision: fixed
+    note: "Intro now tells it as the author's experience: when one of his apps came to an end, the first question people asked him was how to get their data out (p.968)."
+  - id: data-import-and-export-2
+    decision: fixed
+    note: "Hedges restored on all four Rules: custom types 'you can create' (p.970); settings 'probably' first, editing view 'may make sense', 'it depends' (p.976); contextual export 'may make sense' (p.978); share sheet as the author's nine-in-ten estimate, app voice as 'you can still' (p.981)."
+  - id: transferable-1
+    decision: fixed
+    note: "Summary (manifest first), the transferRepresentation row and the Gotcha now say order is a preference list; the book's example goes from its custom type to text and allows starting general or specific (pp.974-975). Same hardening fixed on uttype Gotchas; share-content echo handed off."
+  - id: transferable-2
+    decision: fixed
+    note: "Intro now says 'a protocol, introduced in iOS 16 … billed as Swift-first, with a declarative API' (p.972); the NSItemProvider bullet says only that the book's UIKit drag and drop uses it (p.1122). frameworks: [swiftui] left as the manifest plans it."
+  - id: transferable-3
+    decision: fixed
+    note: "Transferable row cites pp.972-973; the custom content type bullet is reworded to 'you can create a custom content type' and cites p.970 and p.974."
+  - id: transferable-4
+    decision: fixed
+    note: "Pointer now says what the target states: a String dragged from SwiftUI is accepted by a UIKit drop view that looks for any text type (p.1123)."
+  - id: transferable-5
+    decision: fixed
+    note: "Written as the author's rule of thumb for his model layer, citing ux-data-io p.971 and tech-airdrop pp.1053-1054."
+  - id: uttype-1
+    decision: fixed
+    note: "Exported Type Identifiers fields, public.data/public.json and the three-letter note now cite p.1046 (rows pp.1046-1047 with the screenshot); Document Types text cites p.1047 (rows pp.1047-1048); the Setup lead-in says text explains and screenshots show values; the snippet cites pp.1048-1049."
+  - id: uttype-2
+    decision: fixed
+    note: "'(AirDrop, Files)' replaced by '(the book's AirDrop example)'; cited p.1047, where the step is explained."
+  - id: uttype-3
+    decision: fixed
+    note: "Summary (manifest first) and the When to use bullet say you can give a custom model its own type when you share it wholesale (p.970); the Gotcha presents custom-first as the book's example (pp.974-975); the Related line to data-import-and-export no longer says 'need'."
+  - id: share-sheet-1
+    decision: fixed
+    note: "Dropped the 'Don't query the pasteboard' prohibition; the rule now says the book calls the editing menu a wonderful way to avoid the alert iOS shows on pasteboard reads at launch (p.983)."
+handoffs:
+  - page: share-content
+    change: "Step 3: 'List representations from the most specific type down to a fallback such as `.text`' hardens the book's example; write 'List representations in order of preference (the book's example: its custom type, then `.text`)', as on transferable Gotchas. [@ux-data-io pp.974-975]"
+notes: "All 13 findings held against the raw pages. Manifest: summaries of transferable and uttype rewritten."

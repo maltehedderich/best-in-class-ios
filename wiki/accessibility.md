@@ -9,12 +9,12 @@ platforms: [iphone, ipad]
 sources: [a11y-behaviors pp.124-125, a11y-swiftui pp.318-323, a11y-assistive-access p.356]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Accessibility
 
-Book One covers the assistive technologies of iOS (VoiceOver, Switch Control, Voice Control), Dynamic Type, the accessibility settings an app should react to, and the tools that test all of them. UIKit and SwiftUI share most of these APIs, and both make much of an app accessible by default; the pages here cover the rest of the work [@a11y-swiftui p.319; @a11y-swiftui p.323; @a11y-assistive-access p.356].
+The pages below cover Book One: the assistive technologies of iOS (VoiceOver, Switch Control, Voice Control), Dynamic Type, the accessibility settings an app should react to, and the tools that test them. UIKit and SwiftUI share most accessibility APIs, and both make much of an app accessible by default, though there is nearly always more work to do [@a11y-swiftui p.319; @a11y-swiftui p.323; @a11y-assistive-access p.356].
 
 ## Start here
 

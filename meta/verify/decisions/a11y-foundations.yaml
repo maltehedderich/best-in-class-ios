@@ -1,0 +1,42 @@
+cluster: a11y-foundations
+decisions:
+  - id: accessibility-1
+    decision: fixed
+    note: "The scope list is now navigation ('The pages below cover Book One: …'); the cited sentence keeps only what pp.319, 323 and 356 say (shared APIs, accessible by default, more work to do)."
+  - id: accessibility-mindset-1
+    decision: fixed
+    note: "Merged the first two Rules into one from the text of p.18 (weigh the impact before code, design or specification); the chart's 'propose changes' path is attributed to the flow chart in How it works."
+  - id: accessibility-mindset-2
+    decision: fixed
+    note: "'such as Screen Curtain, VoiceOver or Voice Control' and 'one of the best ways'; citation narrowed to p.19."
+  - id: accessibility-mindset-3
+    decision: fixed
+    note: "Cut the separate command; the milestone bullet before it already lists feedback from people with disabilities as one step of p.386."
+  - id: accessibility-elements-1
+    decision: fixed
+    note: "Written as the author's stance: fewer views make it simpler, the author does not worry much, a device test decides."
+  - id: accessibility-labels-hints-values-1
+    decision: fixed
+    note: "Restored the printed @State chatMessage declaration in book order."
+  - id: accessibility-labels-hints-values-2
+    decision: fixed
+    note: "Added a // … marker for the cut DemoPickerView() line."
+  - id: accessibility-traits-1
+    decision: fixed
+    note: "Restored the printed declarations of myTappableLabel and tapGesture; the snippet is now the whole UIKit sample of p.40 without its comments."
+  - id: voiceover-1
+    decision: fixed
+    note: "'VoiceOver is usually the first stop of an accessibility pass', citing p.34 and p.50."
+  - id: voiceover-gestures-1
+    decision: fixed
+    note: "'you may need to implement the three-finger swipe yourself with accessibilityScroll(_:)', as p.181 says."
+  - id: voiceover-gestures-2
+    decision: fixed
+    note: "Widened sources by a11y-voiceover p.46 (manifest first), which says the two-finger escape gesture invokes accessibilityPerformEscape; cited in the Escape row and the intro."
+  - id: screen-curtain-1
+    decision: fixed
+    note: "'one of the best ways'; citation narrowed to p.19."
+  - id: screen-curtain-2
+    decision: fixed
+    note: "The row now names the p.189 tip for custom alerts and modals with no obvious way out, instead of stating a meaning of its own."
+notes: "Pilot cluster, decided by the orchestrator. All 13 findings held; the checker's book_says matched the raw pages in every case."

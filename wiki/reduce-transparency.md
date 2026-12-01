@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.232-236, a11y-preferences pp.275-277, a11y-notifications pp.254-255]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Reduce Transparency
@@ -18,7 +18,7 @@ Users who prefer opaque backgrounds turn on Reduce Transparency, under Settings 
 
 ## Rules
 
-- If Reduce Transparency is on → remove the blur or make it opaque. Blurred views made from background materials become more opaque or a solid color. [@a11y-adaptable pp.235-236; @a11y-preferences p.275]
+- If Reduce Transparency is on → remove the blur, as the book's fixes do, or consider making blurred views from background materials more opaque or using a solid color in their place. [@a11y-adaptable pp.235-236; @a11y-preferences p.275]
 - In UIKit, don't count on `UIVisualEffectView`: it ignores the setting. Wrap it in a view that sets its `effect` to `nil` while the setting is on and restores the effect when it is off. [@a11y-adaptable pp.233-234]
 - Update the blur live: subscribe to `UIAccessibility.reduceTransparencyStatusDidChangeNotification` and read `UIAccessibility.isReduceTransparencyEnabled` in the handler. [@a11y-adaptable pp.233-234; @a11y-notifications pp.254-255]
 - When the blur goes, re-check what sat on it. Without the blur the book's text lacks contrast, so the view controller subscribes to the same publisher and switches the label colors. [@a11y-adaptable pp.234-235]

@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-bars pp.475-477, design-bars p.488, design-navigation pp.454-455]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Tab bars
@@ -20,7 +20,7 @@ A tab bar drives navigation, as a navigation bar or a sidebar does. Each tab sta
 
 - Use tabs when the app has distinct content categories that would make little sense bunched together (flat navigation). If the app has one central kind of content, hierarchical navigation fits better ([Navigation structure](navigation-structure.md)). [@design-navigation pp.454-455]
 - Give every tab bar item an image and a title. Items with only a title do not use the space well. [@design-bars p.475]
-- Take the images from SF Symbols ([SF Symbols](sf-symbols.md)). [@design-bars p.475]
+- Consider SF Symbols for the images: the book calls them a perfect complement to tab bar titles ([SF Symbols](sf-symbols.md)). [@design-bars p.475]
 - Aim for fewer than five items. Past the limit a More button appears, which usually means you should rethink what matters most at the top level, or restructure the navigation. [@design-bars pp.475-476]
 - On iPadOS a sidebar probably makes more sense. Swap the tab bar and the sidebar as the size class changes: with multitasking, an iPad can be compact ([Sidebars](sidebars.md), [Navigation on iPad](navigation-on-ipad.md)). [@design-bars p.476]
 - Once you commit to a tab bar, keep its modes stable: no tabs that disappear, change or move between sessions. That disorients people. [@design-bars p.476]

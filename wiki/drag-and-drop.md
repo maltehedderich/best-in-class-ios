@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1115-1118, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1135-1137, tech-drag-and-drop pp.1139-1140, tech-scenes pp.1220-1221]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Drag and drop
@@ -20,11 +20,9 @@ Drag and drop gives people three flows: move a thing from here to there, copy da
 
 - Look at every design for places where move, copy or reorder fit, and support as many drag and drop interactions as you can. [@tech-drag-and-drop p.1140]
 - Make the outcome of a drop obvious: it should never surprise. [@tech-drag-and-drop p.1140]
-- Make drag sources reliable, informative and smooth; make drop destinations obvious, quick to give feedback, and lenient. [@tech-drag-and-drop p.1116]
+- Make drag sources reliable, informative and smooth; make drop destinations obvious and lenient, and have them give feedback. [@tech-drag-and-drop p.1116]
 - Allow drops, and drags, on any control that holds data people can edit: a profile photo control accepts a dropped photo, a text control accepts text, and so on for URLs. [@tech-scenes p.1220]
 - On iPad, expect people to drag data between two windows of your app, or from another app onto your interface. [@tech-scenes p.1220; @tech-drag-and-drop p.1116]
-- Offer several type identifiers in the item provider, so each receiver can pick the format it handles best. [@tech-drag-and-drop p.1117]
-- Don't produce the data when the drag starts: the item provider only promises it until the drop. [@tech-drag-and-drop p.1117]
 - If a drag carries a custom model in UIKit → it needs the item provider protocols on [NSItemProvider](nsitemprovider.md). Strings, URLs, colors, images and attributed strings work without them. [@tech-drag-and-drop p.1118]
 - Support multi-item drags (flocking): let people tap more items with a free finger to add them to a running drag. There is no limit on the count. [@tech-drag-and-drop p.1133]
 - Make drop zones obvious, above all outside lists: change the view when a drag enters, undo it when the drag leaves, and reset it as the drop lands. [@tech-drag-and-drop pp.1135-1137]

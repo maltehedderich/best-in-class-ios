@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.197-201, a11y-dynamic-type pp.208-209, a11y-inspector pp.368-369]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Dynamic Type in UIKit text controls
@@ -20,7 +20,7 @@ UIKit's three main text controls, `UILabel`, `UITextView` and `UITextField`, nee
 
 - If a UIKit label, text view or text field shows text → opt in with both steps below. [@a11y-dynamic-type p.197]
 - If you repeat the two steps on many controls → wrap them in a small extension. [@a11y-dynamic-type p.208]
-- If you need to run your own code when the size changes (resize a control, log, load other assets) → observe the change. [@a11y-dynamic-type pp.199-201]
+- If you need to apply logic to things other than the text size when the size changes → observe the change; the trait route also hands you the previous trait collection. [@a11y-dynamic-type pp.199-201]
 - If the font is custom, or a number or glyph should scale → use [UIFontMetrics](uifontmetrics.md). [@a11y-dynamic-type p.201]
 - If the screen is SwiftUI and you only need the current size → read the `dynamicTypeSize` environment value. [@a11y-dynamic-type p.201]
 
@@ -62,7 +62,7 @@ registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (self: Sel
 }
 ```
 
-Or subscribe to the notification with Combine, which also works for a view hosted in SwiftUI [@a11y-dynamic-type p.200]:
+Or subscribe to the notification with Combine, a route the book calls fine to use in SwiftUI too [@a11y-dynamic-type p.200]:
 
 ```swift
 NotificationCenter.default

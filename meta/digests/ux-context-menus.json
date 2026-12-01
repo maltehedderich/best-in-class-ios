@@ -61,7 +61,7 @@
 "version_sensitive": [
   {"claim": "UIMenu.ElementSize and preferredElementSize arrived in iOS 16; small holds four items, medium three.", "ios": "iOS 16", "why": "Item caps and sizes may have changed.", "risk": "medium", "pages": [851]},
   {"claim": "One context menu for several selected items is exclusive to collection view as of iOS 16.", "ios": "iOS 16", "why": "Support may have widened to other controls.", "risk": "medium", "pages": [839]},
-  {"claim": "Appearance of context menus and pull-down menus: blurred backdrop, preview lifted above rows, three-dot buttons.", "ios": null, "why": "iOS 26 Liquid Glass changed system menus and chrome.", "risk": "high", "pages": [832, 835]},
+  {"claim": "Context menus and pull-down menus as pictured: a blurred backdrop, the preview lifted above the menu, three-dot buttons.", "ios": null, "why": "iOS 26 Liquid Glass changed system menus and chrome.", "risk": "high", "pages": [832, 835]},
   {"claim": "The system takes about 0.33 seconds to dismiss a context menu.", "ios": null, "why": "Animation timing may change.", "risk": "low", "pages": [842]}
 ]
 }

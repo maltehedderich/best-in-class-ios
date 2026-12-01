@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Share and action extensions
-summary: "A share extension sends data to your app or service, an action extension transforms it in place. Both run in a tight, separate process, and an app gets one share extension."
+summary: "A share extension sends data to your app or service, an action extension transforms it and can hand it back. Both run in a tight, separate process, and an app gets one share extension."
 aliases: [share extension, action extension, ShareViewController, ActionViewController, SLComposeServiceViewController, NSExtensionPrincipalClass, UIHostingController, extension memory limit, SwiftUI in extensions]
 domains: [technologies]
 frameworks: [swiftui, uikit]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-extensions pp.1308-1312, tech-extensions pp.1316-1320, tech-extensions pp.1321-1325]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Share and action extensions
@@ -32,7 +32,7 @@ Share and action extensions are extra targets in your project that put your app 
 - If the SwiftUI view must end the extension → pass it the extension context, or signal through Combine or a similar mechanism. [@tech-extensions p.1320]
 - If you process the items before showing the view → show an activity indicator while that takes time. [@tech-extensions p.1320]
 - Enable App Groups on the extension targets to share user defaults with the app. [@tech-extensions p.1320]
-- Tell people the extension exists, with TipKit or a modal view that gives short setup steps. [@tech-extensions pp.1323-1324]
+- Consider telling people the extension exists, with TipKit or another modal view; a short set of setup steps is not a bad idea either. [@tech-extensions pp.1323-1324]
 
 ## How it works
 

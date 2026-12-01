@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Micro animations
-summary: "A micro animation should inform, reinforce an action, direct attention or delight, last well under a second, and be tied to an event."
+summary: "Consider a micro animation when it informs, reinforces an action, directs attention or delights. Try to keep it under a second, and typically tie it to an event."
 aliases: [micro-interactions, little animations, toaster banner, animation duration, animation timing]
 domains: [ux]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-micro-animations pp.791-802]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Micro animations
@@ -18,13 +18,13 @@ last_reviewed: 2026-11-30
 
 ## Rules
 
-- Add a micro animation when it does at least one of four jobs: it informs, reinforces an action, directs attention to an element, or delights. [@ux-micro-animations p.795]
-- Keep each one under a second, and snappy. The book's warning: your animations are probably too long. [@ux-micro-animations pp.797-798]
-- If the animation answers a pointer hover on iPad → make it near instant. A hover that makes people wait two seconds for the animation does not work. [@ux-micro-animations p.797]
+- Consider a micro animation when it fits one of four jobs: it informs, reinforces an action, directs attention to an element, or delights. The book adds that their use goes beyond this list. [@ux-micro-animations p.795]
+- Try to keep each one under a second, and snappy. The book's warning: your animations are probably too long. [@ux-micro-animations pp.797-798]
+- If the animation answers a pointer hover on iPad → keep it quick. A hover that makes people wait two seconds for the animation does not work. [@ux-micro-animations p.797]
 - Don't animate everything. Each micro animation has to be earned and must not distract; an app where every element pops, scales and fades has become a toy. [@ux-micro-animations pp.795-796; @ux-micro-animations p.802]
 - Keep the tap fade of stock `UIButton` and `Button`. A button that gives no feedback makes people wonder whether the tap registered, or whether the app froze or broke. [@ux-micro-animations p.796]
 - Treat micro animations as additive: the interaction must work without the animation, which only makes it better. [@ux-micro-animations p.797; @ux-micro-animations p.799]
-- Tie a micro animation to something that happened. If it is not tied to an event, make sure it still helps the user along. [@ux-micro-animations p.800]
+- Typically tie a micro animation to something that happened. If it is not tied to an event, make sure it still helps the user along. [@ux-micro-animations p.800]
 - Let one animation do several jobs where it fits, such as a banner that confirms what the user did and reports the result. [@ux-micro-animations pp.798-799]
 - Let the [app's voice](app-voice.md) decide how micro animations look and feel, never whether there are any. A serious, all-business app uses them too, styled to match, the way it styles its buttons. [@ux-micro-animations p.799]
 - When you look for places to add one, ask whether an animation would make something more informative, ease anxiety ("did I really delete this post?"), clarify navigation, or bring delight. [@ux-micro-animations p.800]

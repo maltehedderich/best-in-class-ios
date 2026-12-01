@@ -1,7 +1,7 @@
 ---
 type: topic
 title: Learning design
-summary: "Design can be learned like programming. Read the HIG, write down why apps you like feel the way they do, and expect many small revisions."
+summary: "Design can be learned like programming. The author learned it from the HIG and a journal of why apps he liked felt right; expect many small revisions."
 aliases: [Human Interface Guidelines, HIG, design is learnable, design iteration, tiny improvements]
 domains: [design]
 frameworks: []
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [design-learning pp.387-395, design-epilogue pp.603-605]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Learning design
@@ -19,10 +19,8 @@ Design is a skill like programming: it comes fast to some people and slowly to o
 ## Rules
 
 - Treat design as a deciding factor in the app's success; working features do not make up for it. [@design-learning p.389; @design-learning p.394]
-- Read Apple's Human Interface Guidelines. [@design-learning p.392]
-- Keep a journal about the apps you like: why you like them, and why they make you feel the way they do. [@design-learning p.392]
-- Keep your favorite apps on the Home Screen, even ones you rarely use, so you look at them and stay inspired. [@design-learning pp.392-393]
-- Keep up these habits for the long run; the author repeated them for a long time and still does. [@design-learning p.393]
+- If you want a way in → the book tells, as the author's story rather than as steps, what he did after the first Spend Stack failed: he read Apple's Human Interface Guidelines, wrote down in his journal why he liked some apps and why they made him feel the way they did, and kept his favorite apps on his Home Screen, even rarely used ones, to look at them and stay inspired. [@design-learning pp.392-393]
+- He repeated this process for a long time, and still does. [@design-learning p.393]
 - Plan for revision after revision: early design choices often do not survive, and the finished design may look nothing like the first one. [@design-epilogue p.604]
 - Improve in small steps, to your work or to how you think about it; do not wait for one big revelation. [@design-epilogue p.604]
 - Learn design as a skill of its own. Being able to write and ship working code did not make the author's apps look good; they looked amateur until he learned design. [@design-epilogue pp.603-604]
@@ -33,7 +31,7 @@ Why programming can feel easier: in the author's experience as a developer, by t
 
 Design also moves differently. In code, the main choices made early usually hold; in design you revise until you step back and think "this might work", and sometimes the whole approach changes on the way [@design-epilogue p.604].
 
-Where other pages pass on what the Human Interface Guidelines say: the text-style sizes on [SF Symbols](sf-symbols.md), the label colors on [Dark Mode](dark-mode.md), the advice against copying Safari on [In-app browsing with Safari](safari-view-controller.md), and where Done goes on [Navigation bars](navigation-bars.md).
+Where other pages pass on what the Human Interface Guidelines say: the text-style sizes on [SF Symbols](sf-symbols.md), the label colors on [Dark Mode](dark-mode.md), the advice against copying Safari on [In-app browsing with Safari](safari-view-controller.md), and, on [Navigation bars](navigation-bars.md), the author's doubt that they give firm advice on where Done goes.
 
 ## Examples
 

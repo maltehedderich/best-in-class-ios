@@ -1,7 +1,7 @@
 ---
 type: api
 title: TimelineProvider and the widget building blocks
-summary: "A widget is a configuration, a SwiftUI view, an entry model and a provider that returns dated entries with a reload policy. Reload only the kind that changed."
+summary: "A widget is a configuration, a SwiftUI view, an entry model and a provider that returns dated entries with a reload policy. Consider reloading only the kind that changed."
 aliases: [TimelineProvider, TimelineEntry, Timeline, getTimeline, Widget, StaticConfiguration, containerBackground, WidgetCenter, reloadTimelines, reloadAllTimelines, getCurrentConfigurations, reload policy, Objective-C shim]
 domains: [technologies]
 frameworks: [swiftui]
@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1382-1384, tech-widgetkit pp.1387-1392, tech-widgetkit p.1396, tech-widgetkit pp.1398-1400]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # TimelineProvider and the widget building blocks
@@ -19,7 +19,7 @@ A widget has four parts: a `Widget` struct that the app vends (several go in a `
 ## When to use
 
 - If a widget shows data that changes over time → return dated entries from the provider and end the timeline with a reload policy. [@tech-widgetkit pp.1382-1383]
-- If the app changes data the widget shows → reload that widget by its kind, not all of them, to protect the reload budget. [@tech-widgetkit p.1399]
+- If the app changes data a widget shows → consider reloading just that widget by its kind; reloading all of them is not always wise and can deplete the budget. [@tech-widgetkit p.1399]
 - If the content only changes when the user acts → return one entry with the `.never` policy and reload from the app or from the intent; see [Interactive widgets](interactive-widgets.md). [@tech-widgetkit p.1396]
 - If the app is Objective-C → wrap `WidgetCenter` in a Swift shim, because those APIs are Swift only. [@tech-widgetkit p.1398]
 
@@ -73,6 +73,8 @@ struct Provider: TimelineProvider {
 The loop that fills `entries`, one entry per hour with random data [@tech-widgetkit p.1390]:
 
 ```swift
+// Adapted from [@tech-widgetkit p.1390]
+let currentDate = Date()
 for hourOffset in 0 ..< 23 {
     let entryDate = Calendar.current.date(byAdding: .hour,
                                           value: hourOffset,
@@ -122,14 +124,14 @@ An Objective-C app calls `WidgetCenter` through a Swift class marked `@objc` who
 ## Gotchas
 
 - The prose says the timeline holds twenty-four entries, one per hour, but the loop runs `0 ..< 23` and builds 23. [@tech-widgetkit p.1388; @tech-widgetkit p.1390]
-- Reloads cost budget, and the system may ignore a request once the budget is spent. Calling `reloadAllTimelines()` wholesale is the quickest way to run out. [@tech-widgetkit p.1399]
+- Reloads cost budget: stay within it, or reloads run the risk of being ignored. Reloading every timeline wholesale with `reloadAllTimelines()` is not always the best idea, and it can deplete the budget. [@tech-widgetkit p.1399]
 - Some reloads are free: the app is in the foreground or has an active audio or navigation session, the widget runs an app intent or an animation, the locale changes, or Dynamic Type or accessibility settings change. [@tech-widgetkit p.1382]
 - A `.never` timeline only refreshes when the app or an intent reloads it. [@tech-widgetkit pp.1382-1383; @tech-widgetkit p.1396]
 - The book prints the Objective-C call `[SwiftShims reloadAllWidgets];` inside a `swift` code fence. [@tech-widgetkit pp.1398-1399]
 - A `StaticConfiguration` has no options the user can change. Letting them choose the book and chapter needs a dynamic configuration. [@tech-widgetkit p.1391]
 - **Not in the book:** the code for a dynamic configuration, and what a `Context` offers beyond being a parameter of the three provider methods. [@tech-widgetkit pp.1388-1391]
 - **Not in the book:** how `WidgetBundle` is declared; the page names it and prints no sample. [@tech-widgetkit p.1388]
-- **Not in the book:** the bodies of `Book`, `BookChapter` and `ChapterEntry.randomData()` past its first lines, and where the reload helper is called from. [@tech-widgetkit pp.1388-1389; @tech-widgetkit p.1399]
+- **Not in the book:** the declarations of `Book`, with the `allCases` and `chapters()` that `randomData()` calls, and of `BookChapter`, and where the reload helper is called from. [@tech-widgetkit pp.1388-1389; @tech-widgetkit p.1399]
 
 ## Related
 

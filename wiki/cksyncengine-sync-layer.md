@@ -9,16 +9,16 @@ platforms: [iphone, ipad]
 sources: [tech-cksyncengine pp.1087-1097]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # A CKSyncEngine sync layer, end to end
 
-The book's example app saves favorite national parks, synced between iPhone and iPad. Three parts make it work: `Park`, a model that is sync-aware and CloudKit-backed; `ParkLocalStore`, a local cache; and `ParkSyncEngine`, the engine setup with the delegate and the sync logic [@tech-cksyncengine p.1087]. The engine calls themselves are on [CKSyncEngine](cksyncengine.md); this page shows how the three parts connect.
+The book's example app saves the names of favorite national parks. Three parts make it work: `Park`, a model that is sync-aware and CloudKit-backed; `ParkLocalStore`, a local cache; and `ParkSyncEngine`, the engine setup with the delegate and the sync logic [@tech-cksyncengine p.1087]. The engine calls themselves are on [CKSyncEngine](cksyncengine.md); this page shows how the three parts connect.
 
 ## When to use
 
-- If you need a worked shape for a sync layer → copy the split: model, store, sync actor. [@tech-cksyncengine p.1087]
+- If you need a worked shape for a sync layer → the book's example uses what it calls the minimal parts: a model, a store and a sync actor. [@tech-cksyncengine p.1087]
 - If you hold the `CKRecord` in the model → archive its system fields on every record that arrives, and rebuild the record from them on decode. [@tech-cksyncengine pp.1088-1090]
 - If the store changes → queue saves after a save, and queue the deletion when a park is removed, then save without queuing saves. [@tech-cksyncengine pp.1091-1092]
 - If you are choosing how tightly the sync code is coupled to the cache → the book's choice is close coupling, with its disadvantages; the alternatives are a delegate, notifications or weak references. [@tech-cksyncengine pp.1096-1097]
@@ -72,6 +72,7 @@ init(name: String) {
     record.encryptedValues["textName"] = name
     // …
     self.syncRecord = record
+    // …
 }
 ```
 
@@ -96,14 +97,14 @@ private func saveToken(_ token: CKSyncEngine.State.Serialization) {
         UserDefaults.standard.set(data, forKey: "sync-token")
     }
 }
-
+// …
 func queueSaves(for parks: [Park]) {
     let changes = parks.compactMap { $0.syncRecord?.recordID }.map { CKSyncEngine.PendingRecordZoneChange.saveRecord($0) }
     engine.state.add(pendingRecordZoneChanges: changes)
 }
 ```
 
-On `.signIn` the delegate creates the zone [@tech-cksyncengine p.1096]; the batch method and the apply loop match those on [CKSyncEngine](cksyncengine.md); [full listing](../raw/chapters/tech-cksyncengine.md#p1096).
+On `.signIn` the delegate creates the zone [@tech-cksyncengine p.1096]. Its batch method and the loop that applies fetched changes follow the ones on [CKSyncEngine](cksyncengine.md), but read the parks from `ParkLocalStore.lastCachedParks()`, call `update(with:)` and save with `ParkLocalStore.save(_:)` [@tech-cksyncengine pp.1095-1096]; [full listing](../raw/chapters/tech-cksyncengine.md#p1095).
 
 ```swift
 // Adapted from [@tech-cksyncengine p.1096]
@@ -117,6 +118,7 @@ case .accountChange(let change):
     default:
         print("Account change: \(change.changeType))
     }
+// …
 ```
 
 ## Gotchas

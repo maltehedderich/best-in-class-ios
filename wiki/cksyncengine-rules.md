@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-cksyncengine pp.1078-1080, tech-cksyncengine pp.1085-1086, tech-cksyncengine pp.1097-1102]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Syncing with CKSyncEngine
@@ -47,7 +47,7 @@ How you connect records to models is your design decision, as is how tightly the
 | Gain | Cost | Page |
 |---|---|---|
 | The record can be archived with `NSKeyedArchiver` and cached, so a cold start needs no fetch | The model becomes very CloudKit-aware; the author finds that worth it for sync-focused apps | [@tech-cksyncengine p.1100] |
-| Sync logic gets simpler: no rebuilding full records on the fly when syncing | The model must keep the record's fields current itself | [@tech-cksyncengine pp.1100-1101] |
+| In the author's opinion, sync logic gets simpler: no rebuilding full records on the fly when syncing | The model must keep the record's fields current itself | [@tech-cksyncengine pp.1100-1101] |
 
 The engine's API (configuration, queued changes, record batches, events) is on [CKSyncEngine](cksyncengine.md). The whole National Parks example is on [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md).
 

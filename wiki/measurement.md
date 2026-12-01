@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-localization pp.784-787]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Measurement and MeasurementFormatter
@@ -18,7 +18,7 @@ last_reviewed: 2026-11-30
 
 ## When to use
 
-- If the app shows a distance or any other unit → keep it as a `Measurement` and format it with `MeasurementFormatter`, never a number followed by a fixed unit name; 100 miles are not 100 kilometers. [@ux-localization p.784]
+- If the app shows a distance or any other unit → keep it as a `Measurement` and format it with `MeasurementFormatter`, rather than the tempting number followed by a fixed unit name; 100 miles are not 100 kilometers. [@ux-localization p.784]
 - If you'd otherwise branch by country (kilometers for Canada; a translated unit for Chinese; translated unit, digits and direction for Arabic) → let the formatter do it. [@ux-localization p.785]
 - If you need only the number in another unit → `converted(to:)`. [@ux-localization p.786]
 - If you need control over the digits → give the formatter a `NumberFormatter`. [@ux-localization p.786]

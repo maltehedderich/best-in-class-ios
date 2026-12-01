@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-assets pp.1453-1456"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Development assets
@@ -66,4 +66,4 @@ The book's habit is to reference development assets only from preview code [@jou
 
 - [Developer tooling](developer-tooling.md): the other developer-facing tool pages
 - [Testing Dynamic Type](dynamic-type-testing.md): previews at other sizes
-- [Xcode schemes](xcode-schemes.md): schemes per action, and extra schemes for a region or a debugging setup
+- [Xcode schemes](xcode-schemes.md): schemes per action, and extra schemes for a language or a store

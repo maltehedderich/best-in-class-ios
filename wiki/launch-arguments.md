@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: ["journal-environment pp.1422-1427", "ux-localization pp.780-783", "ux-keyboards pp.894-895"]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Launch arguments
@@ -20,9 +20,10 @@ A launch argument is a dash-prefixed name, usually followed by a value, that you
 
 - If you need to test another language without opening Settings → pass `-AppleLanguages (code)`. [@journal-environment p.1426; @ux-localization pp.781-782]
 - If you need to test long strings → pass `-NSDoubleLocalizedString YES`. [@journal-environment pp.1425-1426; @ux-localization p.782]
-- If you need to find views that focus or trait changes do not explain → pass a focus debugger or trait logging argument. [@journal-environment p.1426; @ux-keyboards p.895]
+- If you need to see which view has focus → pass the focus debugger argument for an overlay while the app runs; the Journal spells it `-UIFocusLoopDebuggerEnabled YES` (Usage has the other spelling). [@journal-environment p.1426]
+- If you need to see exactly when a trait collection changes, and the details of the change → pass `-UITraitCollectionChangeLoggingEnabled YES`. [@journal-environment p.1426]
 - If you need a developer toggle your own code reads at launch (a debug flag, a profiling switch, a flag that jumps to a new screen) → add your own argument. [@journal-environment pp.1426-1427]
-- If the toggle must be readable at any point while the app runs, such as forcing Pro → use an [environment variable](environment-variables.md) instead. [@journal-environment p.1427]
+- If a toggle such as forcing Pro should be readable at any point while the app runs → in the author's opinion an [environment variable](environment-variables.md) serves it better; he thinks of launch arguments as things to check at launch. [@journal-environment p.1427]
 
 ## Setup
 

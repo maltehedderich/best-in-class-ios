@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.207-208, a11y-dynamic-type pp.210-214, ux-text pp.934-935]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Custom fonts and weights with Dynamic Type
@@ -19,7 +19,7 @@ Text styles fix both a size and a weight: a headline is heavier than a caption [
 ## Rules
 
 - Question every custom font. The system fonts bring many accessibility sizes, many weights and a match with SF Symbols, and they are built for every accessibility feature iOS has. [@ux-text p.934]
-- If you do use a custom font → keep it to a few places, such as headers or titles, so it adds personality with less risk. [@ux-text p.934]
+- If you do consider a custom font → the author suggests saving it for limited uses, perhaps only headers or titles, so it adds personality with less risk. [@ux-text p.934]
 - SwiftUI: scale a custom font with `.custom(_:size:relativeTo:)`, giving the font name, a base size and the text style it grows with. [@a11y-dynamic-type p.208]
 - UIKit: pass the custom font through `UIFontMetrics(forTextStyle:)` and its `scaledFont(for:)`, then set `adjustsFontForContentSizeCategory` to true. The API is on [UIFontMetrics](uifontmetrics.md). [@ux-text pp.934-935]
 - SwiftUI: for another weight, set a text style and add `fontWeight(_:)`; don't give a point size. The text keeps scaling. [@a11y-dynamic-type pp.213-214]
@@ -81,7 +81,7 @@ class CustomWeightLabel: UILabel {
 
 - p.208 calls `custom(_:size:relativeTo:)` a modifier, but the printed signature is a static function that returns `Font`; the sample passes it to `.font(...)`. [@a11y-dynamic-type p.208]
 - p.212 says the gap between the sizes stays consistent across settings. In the printed log the order holds, but the gaps grow: `caption1` to `headline` is 5, 8 and then 10 points. [@a11y-dynamic-type pp.212-213]
-- **Not in the book:** the samples load `alarmclock` and `Futuro-Bold` by name, but the pages do not show how the font file gets into the app. [@a11y-dynamic-type p.208; @ux-text p.934]
+- **Not in the book:** the samples load `alarmclock` and `Futuro-Bold` by name, but no chapter explains how the font file gets into the app. [@a11y-dynamic-type p.208; @ux-text p.934] The sample project's Info.plist, converted to Swift on [plutil](plutil.md), lists `alarmclock.ttf` under `UIAppFonts` without comment.
 - **Not in the book:** the weight technique builds a system font. The pages do not show a custom typeface with a custom weight in UIKit. [@a11y-dynamic-type pp.211-212]
 
 ## How to test

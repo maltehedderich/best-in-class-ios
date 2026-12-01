@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [ux-scrolling pp.660-664]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Prefetching, cell reuse and lazy stacks
@@ -19,7 +19,7 @@ Collection and table views scroll large data sets fast because they reuse cells 
 ## Rules
 
 - In a collection or table view, adopt the prefetching protocol to fetch models or assets before their cells are displayed. [@ux-scrolling pp.660-661]
-- Do the prefetch work off the main queue, so it does not block what UIKit needs. [@ux-scrolling p.660]
+- Even better, when you can, do the prefetch work off the main queue, so it does not block what UIKit needs. [@ux-scrolling p.660]
 - Store what you prefetched in a cache that the cell reads later. [@ux-scrolling p.661]
 - You can also cancel prefetch calls, in `collectionView(_:cancelPrefetchingForItemsAt:)`. [@ux-scrolling p.661]
 - Know the cell lifecycle: cells are not allocated and freed over and over, but go into a reuse pool and come back with the data for their new index. [@ux-scrolling p.661]
@@ -35,14 +35,14 @@ Collection and table views scroll large data sets fast because they reuse cells 
 | Create views only when needed | Cells go into a reuse pool and come back with new data | Lazy stacks | [@ux-scrolling pp.661-662] |
 | Prepare content before it is visible | `UICollectionViewDataSourcePrefetching`, set as the collection view's `prefetchDataSource` | not shown | [@ux-scrolling pp.660-661] |
 | Cancel prepared work | `collectionView(_:cancelPrefetchingForItemsAt:)` | not shown | [@ux-scrolling p.661] |
-| Find slow views | not shown | The SwiftUI template in Instruments | [@ux-scrolling p.663] |
+| Find where `body` invocations come from, and slow frames | not shown | The SwiftUI template in Instruments | [@ux-scrolling p.663] |
 
-A reused cell goes through two phases [@ux-scrolling pp.661-662]:
+A reused cell goes through two phases, and you can tweak what happens in either [@ux-scrolling pp.661-662]:
 
 | Phase | What happens | Where your work belongs |
 |---|---|---|
 | Preparation | The cell gets your data model (through a delegate or a configuration handler) and tries to size itself | Here, or earlier through prefetching |
-| Display | The content is on screen | Nowhere: it must already be done |
+| Display | The content is on screen | Your work needs to be done by this point, which is what makes prefetching valuable |
 
 Collection and table views now prepare cells much further ahead than in earlier iOS versions, which makes smooth scrolling easier [@ux-scrolling p.662]. Prefetching can shift the reuse timeline a little, for example when the user suddenly changes scroll direction [@ux-scrolling p.661]. For table views the API is very similar, since both controls work through protocols [@ux-scrolling p.660].
 

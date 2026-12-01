@@ -6,10 +6,10 @@ aliases: [Environment Overrides, Simulator Overrides, Control Center text size, 
 domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-dynamic-type pp.222-227, ux-text pp.943-945, a11y-shortcuts pp.380-382]
+sources: [a11y-dynamic-type p.197, a11y-dynamic-type p.207, a11y-dynamic-type pp.222-227, ux-text pp.943-945, a11y-shortcuts pp.380-382]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Testing Dynamic Type
@@ -55,13 +55,13 @@ TextThatWorksFig1View()
     .environment(\.sizeCategory, .accessibilityExtraExtraExtraLarge)
 ```
 
-6. **Accessibility Inspector.** Its Settings mode has a Dynamic Type slider, and its Audit flags text that ignores the setting. See [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md) and [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md).
+6. **Accessibility Inspector.** Its Dynamic Type slider and its audit are on [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md) and [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md).
 
 ## Reading the result
 
 | What you see | What it means | What to do | Page |
 |---|---|---|---|
-| Text stays the same size at the largest setting | It uses a fixed size or lacks the UIKit opt-in | See [Dynamic Type](dynamic-type.md) and [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) | [@a11y-dynamic-type pp.222-224] |
+| Text stays the same size at the largest setting | It uses a fixed size or lacks the UIKit opt-in | See [Dynamic Type](dynamic-type.md) and [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) | [@a11y-dynamic-type p.197; @a11y-dynamic-type p.207] |
 | Text does not change until the view reloads | The view does not react to size changes live | Observe the change; see [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) | [@a11y-dynamic-type p.224] |
 | Stack turns vertical and labels wrap at the AX sizes | The adaptable layout works | Nothing more; see [Layouts that survive large text](dynamic-type-layout.md) | [@a11y-dynamic-type pp.225-226] |
 
@@ -72,7 +72,7 @@ TextThatWorksFig1View()
 - The Environment Overrides screenshot shows a Text switch, but the page does not say what the other Accessibility checkboxes change. [@a11y-dynamic-type p.224]
 - The prose under the preview on p.225 says the `AdaptableStack` turns horizontal at an accessibility size. The printed code uses a `VStack` there, and the screenshot's stacked lines on p.226 agree with the code. [@a11y-dynamic-type pp.225-226]
 - The prose on p.380 says the Accessibility Shortcuts menu changes Dynamic Type, but the menu in the screenshot lists Background Sounds, VoiceOver, Switch Control and Voice Control. The Text Size control on p.381 is a separate button. [@a11y-shortcuts pp.380-381]
-- The previews use `PreviewProvider`, `ContentSizeCategory` and the `sizeCategory` key, as printed. **Not in the book:** previews written with the `#Preview` macro or `dynamicTypeSize`. [@a11y-dynamic-type p.225; @ux-text p.943]
+- The previews use `PreviewProvider`, `ContentSizeCategory` and the `sizeCategory` key, as printed. **Not in the book:** a Dynamic Type preview written with the `#Preview` macro or `dynamicTypeSize`; other chapters print `#Preview`, but none sets a size. [@a11y-dynamic-type p.225; @ux-text p.943]
 - **Not in the book:** the Preview Helpers code for UIKit views is not printed; only its location in the sample project. [@ux-text p.944]
 
 ## Related

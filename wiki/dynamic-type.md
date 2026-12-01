@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.191-197, a11y-dynamic-type pp.207-210, ux-text pp.927-929, a11y-adaptable pp.242-244, a11y-inspector pp.365-368]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Dynamic Type
@@ -97,7 +97,7 @@ textLabel.font = UIFont.preferredFont(forTextStyle: .title2)
 - UIKit: moving from a hardcoded font to a text style changes the weight too; the book's example goes from semibold to regular. [@a11y-adaptable pp.242-243]
 - The Adaptable Interfaces listings don't line up: the "before" sets a 32 pt heavy font on `whatsNewLabel`, the fix edits `textLabel`, and the prose speaks of semibold. [@a11y-adaptable pp.242-243]
 - p.927 of "Text that Works" calls `system(_:design:weight:)` a modifier, but the printed signature returns `Font`: pass it to `.font(...)`. [@ux-text p.927]
-- **Not in the book:** the size of each style at the other settings. The pages give the default (Large) table and the body range of 14 to 53 points only. [@a11y-adaptable p.243; @ux-text p.929]
+- **Not in the book:** a full table of each style's size at the other settings. The pages give the default (Large) table and the body range of 14 to 53 points only. [@a11y-adaptable p.243; @ux-text p.929] [Custom fonts and weights](dynamic-type-custom-fonts.md) has the book's log of three styles at a few other settings.
 
 ## How to test
 

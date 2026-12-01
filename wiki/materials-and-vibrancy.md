@@ -9,7 +9,7 @@ platforms: [iphone, ipad]
 sources: [tech-dark-mode pp.1109-1113, design-devices pp.577-578]
 currency: unchecked
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 ---
 
 # Materials and vibrancy
@@ -103,7 +103,7 @@ view.addSubview(fxView)
 ## Pitfalls
 
 - The SwiftUI material sample sets `.backgroundStyle(.thinMaterial)` on a `VStack`. That modifier probably only sets the style other views use for their background, so the stack may draw no material on its own. Not compiled here. [@tech-dark-mode p.1110]
-- **Not in the book:** how to size and place the blur view; the three-line UIKit sample adds it with no frame and no constraints. [@tech-dark-mode p.1110]
+- **Not in the book:** a frame or constraints for the three-line UIKit blur sample; only the vibrancy sample after it sets `fxView.frame = view.bounds`. [@tech-dark-mode p.1110] The Reduce Transparency chapter sizes its blur view with a frame and an autoresizing mask; its full listing is linked from [Reduce Transparency](reduce-transparency.md#uikit).
 - **Not in the book:** a blur view behind the vibrant label. The sample builds the vibrancy effect from a blur effect but adds only the vibrancy view, straight over the image view; the screenshot shows the result. [@tech-dark-mode pp.1110-1111]
 - **Not in the book:** which material sits under the status bar, how tall the blur view is, and how to pin it there; the pages show only before and after screenshots. [@design-devices pp.577-578]
 

@@ -1,0 +1,24 @@
+cluster: ux-ipad-input
+decisions:
+  - id: hardware-keyboard-support-1
+    decision: fixed
+    note: "Rule rewritten as the author's advice: if you think you need wantsPriorityOverSystemBehavior, he can't think of a great reason and would try another way (p.891). The uikeycommand Gotchas line and the ipad-readiness-checklist item already attribute it."
+  - id: uikeycommand-1
+    decision: fixed
+    note: "Gap narrowed to the unprinted KeyboardFig2ViewController listing; the bullet now says p.881 needs only the function and p.879 declares the action as @objc func changeBackground()."
+  - id: keyboardshortcut-1
+    decision: fixed
+    note: "Restored the printed @State declarations and the ZStack { bgColor … } around the VStack; the Gotchas bullet now names only toggleBackgroundColor() as cut."
+  - id: pointer-support-1
+    decision: fixed
+    note: "Rule keeps the text of p.903 (lift for controls with a background, hover for larger elements where morphing would feel jarring) and leaves the size and transparency criteria to the table, attributed to the slide. polish-for-ipad and ipad-readiness-checklist already word it this way."
+  - id: uipointerinteraction-1
+    decision: fixed
+    note: "Restored the printed let boxView = UIView(frame: .zero) and its hierarchy comment above the interaction."
+  - id: uipointerinteraction-2
+    decision: fixed
+    note: "Scoped to revealing elements on hover, as p.910 says; the hoverEffect cases stay on the intro and on pointer-support."
+  - id: band-selection-1
+    decision: fixed
+    note: "Summary (manifest first): free in collection views that are not lists and support the bulk selection gesture; for a custom view, add UIBandSelectionInteraction (p.909 says 'something more custom')."
+notes: "All 7 findings held against the raw pages. Manifest: summary of band-selection only."
