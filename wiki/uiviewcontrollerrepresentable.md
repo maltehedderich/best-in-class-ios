@@ -83,7 +83,6 @@ For a controller wrapper whose coordinator is both data source and delegate, see
 - Present the wrapper like any other `View`: in a sheet, a full-screen cover, or in the hierarchy. [@ux-quick-look pp.682-683; @tech-safari p.1280]
 - Use the controller wrapper for controllers; the one for PencilKit wraps a view controller class from the sample project, not `PKCanvasView` itself. [@tech-pencilkit p.1245]
 - The `ShareSheetView` declares `excludedActivityTypes` as a constant with a default and no initializer parameter, so as printed it probably cannot exclude anything. Not compiled here. [@ux-data-io pp.984-985]
-- The `canBeginPlaybackWith` method is printed with `-> {` and no return type. The book returns `true` from it. [@tech-live-photos p.1157]
 - The Quick Look coordinator comment prints `Cooridnator`. [@ux-quick-look p.681]
 - **Not in the book:** a general explanation of when `updateUIViewController` runs, or of how the coordinator is created and kept. Each wrapper just implements the methods. [@ux-quick-look pp.681-682; @tech-live-photos p.1157]
 - **Not in the book:** a sample of the reverse direction, a UIKit container for a SwiftUI view. [@a11y-custom-content p.123]
@@ -93,8 +92,12 @@ For a controller wrapper whose coordinator is both data source and delegate, see
 
 - [QLPreviewController and quickLookPreview](qlpreviewcontroller.md): a wrapper with a combined data source and delegate coordinator
 - [The share sheet](share-sheet.md): `ShareSheetView` and the native `ShareLink`
-- [CloudKit sharing](cloudkit-sharing.md): `CloudSharingView`
-- [PHLivePhotoView](phlivephotoview.md): `LivePhotoView`, a `UIViewRepresentable`
+- [Sharing CloudKit data](cloudkit-sharing.md): `CloudSharingView`
+- [Loading and showing Live Photos](phlivephotoview.md): `LivePhotoView`, a `UIViewRepresentable`
 - [SFSafariViewController](sfsafariviewcontroller.md): the minimal wrapper and its coordinator
-- [PKCanvasView](pkcanvasview.md): wrapping the PencilKit canvas
-- [Accessibility custom content](axcustomcontent.md): a representable used to reach a UIKit-only API
+- [PKCanvasView and PKToolPicker](pkcanvasview.md): wrapping the PencilKit canvas
+- [AXCustomContent and accessibilityCustomContent](axcustomcontent.md): a representable used to reach a UIKit-only API
+- [DataScannerViewController](datascannerviewcontroller.md): scanning text and barcodes in the live camera feed
+- [Live Photos](live-photos.md): showing and playing Live Photos
+- [VisionKit](visionkit.md): VisionKit's ready-made camera and image interfaces
+- [Document scanning and text recognition](vndocumentcameraviewcontroller.md): scanning documents and recognizing their text

@@ -73,3 +73,4 @@ MiniStocks, the book's running example, gets its statement in three drafts [@des
 - [Keep or cut](keep-or-cut.md): judging design items against the statement in later releases
 - [Start an app design from nothing](start-an-app-design.md): where the statement fits in the book's design process
 - [Learning design](learning-design.md): why answering "what am I making" is the hard part of design
+- [App voice](app-voice.md): picking one tone and applying it to copy, color and type

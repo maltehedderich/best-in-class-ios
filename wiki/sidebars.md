@@ -60,3 +60,5 @@ Nesting lets one sidebar use flat and hierarchical navigation together, as Mail 
 - [Choosing the right bar](choosing-a-bar.md): sidebars among the other bars
 - [Designing for iPad](ipad-design.md): iPad as its own design, not an enlarged iPhone
 - [Navigation structure](navigation-structure.md): hierarchical and flat navigation, which a nested sidebar combines
+- [Reducing modality on iPad](reducing-modality-on-ipad.md): inline editing instead of modals on iPad
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md), [Polish an app for iPad](polish-for-ipad.md)

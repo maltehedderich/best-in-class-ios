@@ -49,7 +49,7 @@ Elements read in the wrong order, or decorative elements read at all, are on [Vo
 
 ## Pitfalls
 
-- VoiceOver users may not be able to perform a control's gesture at all; without `accessibilityActivate()` the task stays out of reach. [@a11y-voiceover p.48]
+- VoiceOver users may not be able to perform a control's gesture at all; the fix is on [Gesture-driven controls and navigation](accessible-gesture-controls.md). [@a11y-voiceover p.48]
 - A sheet that closes only with a gesture can look obvious to a sighted user and still trap VoiceOver users; the author got such reports for one of his own apps. [@a11y-voiceover p.46]
 - None of the APIs is hard; the work fails when you don't know they exist. [@a11y-voiceover p.49]
 
@@ -72,3 +72,6 @@ Turn VoiceOver on and use the app with the [gestures](voiceover-gestures.md) [@a
 - [Screen Curtain](screen-curtain.md): testing with the display off
 - [Customized accessibility content](accessibility-custom-content.md): extra detail on demand
 - [The VoiceOver rotor](voiceover-rotor.md): jumping between categories of elements
+- [Accessibility mindset](accessibility-mindset.md): why accessibility is checked for every feature and never finished
+- [Detecting assistive technologies](assistive-technology-status.md): checking which assistive technology is running and observing the change
+- [Textual context](textual-context.md): telling VoiceOver what kind of text it reads

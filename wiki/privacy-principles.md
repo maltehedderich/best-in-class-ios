@@ -113,3 +113,7 @@ func getTodaysCaffeine() async throws -> Double {
 - [Privacy and security checklist](privacy-and-security-checklist.md): what to verify before you ship
 - [Notifications](notifications.md): another permission to ask for in context, with the benefit first
 - [In-app browsing with Safari](safari-view-controller.md): why tracking is no reason to build a custom browser or hide the Safari view
+- [What the book covers and what it leaves out](book-scope.md): what the book covers and the frameworks it leaves out
+- [Apple's machine learning frameworks](machine-learning-frameworks.md): which machine learning framework does what
+- [Speech recognition](sfspeechrecognizer.md): transcribing speech with the Speech framework
+- Checklists that use this page: [Notification checklist](notification-checklist.md)

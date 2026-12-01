@@ -34,7 +34,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 5.2 Fan out over all manifest clusters
     - [x] 5.3 Every manifest page exists as `draft`, lint reports 0 errors
 - [ ] **Phase 6: Integrate and verify**
-    - [ ] 6.1 Integration and `overview.md`
+    - [x] 6.1 Integration and `overview.md`
     - [ ] 6.2 Faithfulness check
     - [ ] 6.3 Adjudicate and fix
     - [ ] 6.4 Coverage check
@@ -257,6 +257,8 @@ The pages carry 652 `**Not in the book:**` bullets. Writers' open questions, sus
 
 **6.1 Integration** · Opus, one long-context session over the whole wiki
 Unify terminology, merge overlaps the manifest missed, make `## Related` links go both ways, write `overview.md` and finalize the hubs. Where the book contradicts itself across chapters, record both positions with page refs.
+
+**Result (6.1 done):** Terminology is unified on 15 pages. No page needed a merge; 26 pages that repeated another page's rule now point to it. Every cross-chapter contradiction has one owning page with both versions, and `overview.md` lists all 13. Related links rose from 1,547 to 1,948, and every one-way pair left involves a hub. `overview.md` maps the domains, page types, tasks, reviews and threads across the books. All 31 cross-page changes are settled, and each of the 42 rule-friction items has a status and an owner in `backlog.md`. `lint --complete` reports 0 errors and 0 warnings. Details are in `log.md` (`integrate | Phase 6.1`).
 
 **6.2 Faithfulness check** · Sonnet, parallel, fresh context per batch
 Compare each page with its cited raw pages. Flag unsupported claims, wrong API names or signatures, code that differs from the book without being labeled as adapted, and important rules from the cited sections that the page left out. The output is a report, not edits.

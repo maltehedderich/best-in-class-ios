@@ -104,3 +104,4 @@ func scene(_ scene: UIScene, restoreInteractionStateWith stateRestorationActivit
 - [Where launches and hand-ins arrive](scene-entry-points.md): `willConnectTo` next to every other entry point
 - [Scenes in UIKit](multiple-windows-uikit.md): scene sessions and several windows
 - [State restoration in SwiftUI](state-restoration-swiftui.md): the same flow with modifiers
+- Playbooks that use this page: [Route every entry point through one function](route-user-activities.md)

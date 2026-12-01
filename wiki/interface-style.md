@@ -95,3 +95,4 @@ class DarkModeFig1ViewController: BaseSampleViewController {
 - [Dark Mode](dark-mode.md): when the style matters, elevation, and how to switch it while testing
 - [Semantic colors](semantic-colors.md): colors that follow the style without reading it, and the dynamic provider
 - [App themes](app-themes.md): why a light, dark or system picker is cheap and an app-wide theme is not
+- Checklists that use this page: [Dark Mode checklist](dark-mode-checklist.md)

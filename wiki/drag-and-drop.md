@@ -25,7 +25,7 @@ Drag and drop gives people three flows: move a thing from here to there, copy da
 - On iPad, expect people to drag data between two windows of your app, or from another app onto your interface. [@tech-scenes p.1220; @tech-drag-and-drop p.1116]
 - Offer several type identifiers in the item provider, so each receiver can pick the format it handles best. [@tech-drag-and-drop p.1117]
 - Don't produce the data when the drag starts: the item provider only promises it until the drop. [@tech-drag-and-drop p.1117]
-- If a drag carries a custom model in UIKit → implement at least `NSItemProviderWriting`, and possibly `NSItemProviderReading`. Strings, URLs, colors, images and attributed strings work without that. [@tech-drag-and-drop p.1118]
+- If a drag carries a custom model in UIKit → it needs the item provider protocols on [NSItemProvider](nsitemprovider.md). Strings, URLs, colors, images and attributed strings work without them. [@tech-drag-and-drop p.1118]
 - Support multi-item drags (flocking): let people tap more items with a free finger to add them to a running drag. There is no limit on the count. [@tech-drag-and-drop p.1133]
 - Make drop zones obvious, above all outside lists: change the view when a drag enters, undo it when the drag leaves, and reset it as the drop lands. [@tech-drag-and-drop pp.1135-1137]
 - After a drop, consider a banner that says what happened ("X moved to Y") with an undo button: accidental drops happen, and how to undo one is not obvious. Keep the system's undo and redo working too. [@tech-drag-and-drop p.1139]
@@ -96,7 +96,6 @@ func dragInteraction(_ interaction: UIDragInteraction, itemsForAddingTo session:
 
 - The prose on p.1118 spells `NSSting` for `NSString`. [@tech-drag-and-drop p.1118]
 - **Not in the book:** the undo banner after a drop, and how the drop registers with the system's undo. No code is printed; [Undo and redo](undo-and-redo.md) covers undo in general. [@tech-drag-and-drop p.1139]
-- **Not in the book:** what the flocking method should return for a real model. The sample returns an empty string for every touch. [@tech-drag-and-drop p.1133]
 
 ## How to test
 
@@ -113,3 +112,8 @@ func dragInteraction(_ interaction: UIDragInteraction, itemsForAddingTo session:
 - [Spring loading](spring-loading.md): activating controls by holding a drag over them
 - [Accessible drag and drop](accessible-drag-and-drop.md): drag and drop for VoiceOver users
 - [Undo and redo](undo-and-redo.md): the system undo a drop should support
+- [Breaking conventions tactfully](breaking-conventions.md): when departing from a standard iOS pattern is acceptable
+- [Data import and export](data-import-and-export.md): where import and export go, progress and supported formats
+- [Gesture design](gesture-design.md): gestures as shortcuts, never as the only way to an action
+- [Multiple windows](multiple-windows.md): per-window state and adaptive layout when the app has several windows
+- Playbooks and checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md), [Polish an app for iPad](polish-for-ipad.md), [Let people share and export content](share-content.md)

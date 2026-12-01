@@ -57,4 +57,4 @@ let colorName: String = AXNameFromColor(blueColorRef)
 ## Related
 
 - [Labels, hints and values](accessibility-labels-hints-values.md): where the returned name goes on an element
-- [Color settings](accessibility-color-settings.md): other color-related accessibility concerns
+- [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md): other color-related accessibility concerns

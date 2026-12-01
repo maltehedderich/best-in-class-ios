@@ -57,3 +57,4 @@ Only the lively voice comes with a list of the elements that create it. For the 
 - [Interface copy](interface-copy.md): writing the copy that carries the voice
 - [Playfulness](playfulness.md): small delights, and where playful copy fails
 - [The app's website](app-website.md): Up Ahead again, as a website that matches its app's voice
+- Checklists that use this page: [Copy review checklist](copy-review-checklist.md)

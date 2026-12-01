@@ -27,7 +27,7 @@ An App Clip is a slice of your app that people download on the fly to do one tas
 - If data or sign-in state should carry over to the full app → migrate it with care. Sign-in status can be persisted with `ASAuthorizationAppleIDProvider`. [@tech-app-clips p.1023; @tech-app-clips p.1031]
 - Don't build the clip on Health or Fitness frameworks; they do not work in a clip, though nearly all other frameworks do. CloudKit's public container is read-only there. Sign in with Apple and Apple Pay are available. [@tech-app-clips p.1023]
 - Once the user has done the main task (ordered a coffee), consider offering the full app with StoreKit: `appStoreOverlay` with an `SKOverlay.AppClipConfiguration`. [@tech-app-clips p.1030]
-- Before launch, enter the clip's metadata in App Store Connect, optionally design an App Clip card, and update the `apple-app-site-association` file for universal link handling. [@tech-app-clips p.1025]
+- Before launch, enter the clip's metadata in App Store Connect, optionally design an App Clip card, and update the `apple-app-site-association` file for Universal Link handling. [@tech-app-clips p.1025]
 - App Clip Codes are the entry point Apple prefers. [@tech-app-clips pp.1020-1021]
 
 ## How it works
@@ -130,3 +130,4 @@ Test URLs through `_XCAppClipURL`, Local Experiences on a device, the `SWCutil` 
 - [Universal Links and the site association file](universal-links.md): the association file a clip's URLs rely on
 - [NSUserActivity](nsuseractivity.md): the object that carries the invocation URL
 - [Where launches and hand-ins arrive](scene-entry-points.md): the clip's launch callbacks next to every other entry point
+- Playbooks that use this page: [Choose and build a deep-link strategy](deep-linking.md)

@@ -47,6 +47,7 @@ Alert push notifications built on UserNotifications: requesting permission, sett
 - [Notifications](../wiki/notifications.md) · topic · pp.1222-1225, pp.1233-1235
 - [Local notifications and triggers](../wiki/local-notifications.md) · api · pp.1229-1233
 - [UNUserNotificationCenter and its delegate](../wiki/unusernotificationcenter.md) · api · pp.1225-1229, pp.1235-1239
+- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · p.1222
 - [Notification checklist](../wiki/notification-checklist.md) · checklist · pp.1222-1239
 - [simctl](../wiki/simctl.md) · tool · pp.1237-1238
 <!-- /generated:derived -->

@@ -94,3 +94,4 @@ Run the book's weight sample and change the text size while it runs: each label 
 - [Dynamic Type](dynamic-type.md): text styles and why fixed sizes fail
 - [Text that works](text-principles.md): the chapter's principles for text, accessibility before design preference
 - [Testing Dynamic Type](dynamic-type-testing.md): changing the size while the app runs
+- Playbooks and checklists that use this page: [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

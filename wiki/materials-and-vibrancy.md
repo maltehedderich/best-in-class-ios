@@ -105,7 +105,7 @@ view.addSubview(fxView)
 - The SwiftUI material sample sets `.backgroundStyle(.thinMaterial)` on a `VStack`. That modifier probably only sets the style other views use for their background, so the stack may draw no material on its own. Not compiled here. [@tech-dark-mode p.1110]
 - **Not in the book:** how to size and place the blur view; the three-line UIKit sample adds it with no frame and no constraints. [@tech-dark-mode p.1110]
 - **Not in the book:** a blur view behind the vibrant label. The sample builds the vibrancy effect from a blur effect but adds only the vibrancy view, straight over the image view; the screenshot shows the result. [@tech-dark-mode pp.1110-1111]
-- **Not in the book:** which material sits under the status bar, and how to pin it there; the pages show only before and after screenshots. [@design-devices pp.577-578]
+- **Not in the book:** which material sits under the status bar, how tall the blur view is, and how to pin it there; the pages show only before and after screenshots. [@design-devices pp.577-578]
 
 ## How to test
 
@@ -117,3 +117,5 @@ Turn on Reduce Transparency and check the fallback: see [Reduce Transparency](re
 - [Reduce Transparency](reduce-transparency.md): replacing the blur when the user asks for opaque backgrounds
 - [Bar materials and appearance](bar-material-appearance.md): when navigation and tab bars show their material
 - [The status bar and home indicator in design](status-bar.md): the rest of the status bar advice, including why not to hide it
+- [Biometric authentication with LAContext](lacontext.md): gating a screen behind Face ID, Touch ID or the passcode
+- Checklists that use this page: [Dark Mode checklist](dark-mode-checklist.md)

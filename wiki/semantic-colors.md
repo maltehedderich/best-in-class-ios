@@ -2,7 +2,7 @@
 type: topic
 title: Semantic colors
 summary: "Name colors by role, not by value. Use the system's semantic colors and define your own in an asset catalog with light, dark and high-contrast values."
-aliases: [labelColor, systemBackgroundColor, dynamicProvider, asset catalogs, color set, dynamic colors, system colors, named colors, custom colors for Dark Mode]
+aliases: [labelColor, systemBackgroundColor, dynamicProvider, asset catalogs, color set, dynamic colors, system colors, named colors, custom colors for Dark Mode, colorSchemeContrast]
 domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
@@ -111,3 +111,5 @@ Run the app and switch Dark Mode on and off while you watch the screen: backgrou
 - [Color contrast](color-contrast.md): checking each text and background pair
 - [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md): the accessibility settings these colors have to survive
 - [Color meaning across cultures](cultural-color-meaning.md): colors whose meaning changes from region to region
+- [Tint and accent color](tint-and-accent-color.md): the app's tint and where iOS applies it
+- Checklists that use this page: [Dark Mode checklist](dark-mode-checklist.md)

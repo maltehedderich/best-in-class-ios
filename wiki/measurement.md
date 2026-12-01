@@ -102,3 +102,4 @@ print("🇫🇷 -> \(frenchDistance.string(from: distance))")
 - [Internationalization](internationalization.md): why units are one of the touchpoints
 - [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md): the formatting of dates, numbers and counts in copy
 - [Testing other languages and regions](testing-localization.md): running the app in another locale to check the output
+- Playbooks and checklists that use this page: [Localization checklist](localization-checklist.md), [Localize an app](localize-an-app.md)

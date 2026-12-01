@@ -137,3 +137,4 @@ An Objective-C app calls `WidgetCenter` through a Swift class marked `@objc` who
 - [Interactive widgets](interactive-widgets.md): a provider with the `.never` policy and an intent that reloads it
 - [App Groups](app-groups.md): the shared container the app and the extension read data from
 - [Smart Stack relevance](smart-stack-relevance.md): scoring timeline entries with `TimelineEntryRelevance`
+- Playbooks and checklists that use this page: [Widget checklist](widget-checklist.md), [Add a widget](add-a-widget.md)

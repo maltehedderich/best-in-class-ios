@@ -22,7 +22,7 @@ A content type, driven by the Uniform Type Identifiers framework ("UT Types"), d
 - If you share a custom model as a whole → create a custom type for it. [@ux-data-io p.970; @tech-airdrop pp.1046-1047]
 - If the model is `Codable` and serialized to .json → declare that it conforms to `public.data` and `public.json`. [@tech-airdrop p.1047]
 - If your app should open its own type (AirDrop, Files) → also add the type under Document Types, with handler rank Owner. [@tech-airdrop p.1048]
-- If you index content for search and have no custom type → use `.content` for the attribute set. [@tech-spotlight p.1334]
+- Spotlight's attribute set takes a content type too; which one to pass without a custom type is on [Core Spotlight indexing](cssearchableindex.md). [@tech-spotlight p.1334]
 
 ## Setup
 
@@ -86,3 +86,8 @@ let attributeSet = CSSearchableItemAttributeSet(contentType: .bestInClassChapter
 - [AirDrop](airdrop.md): the whole flow from declaring the type to opening the file
 - [NSItemProvider](nsitemprovider.md): providers list their promised types as identifiers
 - [Core Spotlight indexing](cssearchableindex.md): where the book uses a content type for search metadata
+- [Custom URL schemes](custom-url-schemes.md): registering a scheme, opening other apps and validating incoming URLs
+- [Extension activation rules and input handling](nsextensioncontext.md): activation rules and reading an extension's input
+- [Quick Look](quick-look.md): previewing files the app cannot show itself
+- [UIActivityItemSource](uiactivityitemsource.md): sharing a custom model type from UIKit
+- Playbooks that use this page: [Let people share and export content](share-content.md)

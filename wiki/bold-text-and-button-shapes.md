@@ -99,3 +99,5 @@ let boldTextChanged = axPublisher.boldTextStatusChanged
 - [Dynamic Type](dynamic-type.md): text styles, which pick up Bold Text by themselves
 - [Accessibility traits](accessibility-traits.md): the button trait a custom text button still needs
 - [Conditional modifiers and view identity in SwiftUI](swiftui-conditional-modifiers.md): why the border is drawn with width 0 instead of added with an `if`
+- [UIAccessibility notifications](uiaccessibility-notifications.md): every UIKit accessibility notification
+- Playbooks that use this page: [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md)

@@ -135,3 +135,4 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 - [NSUserActivity](nsuseractivity.md): the activity side of Spotlight indexing
 - [Content types and custom UTTypes](uttype.md): the `.bestInClassChapter` content type the attribute set uses
 - [Where launches and hand-ins arrive](scene-entry-points.md): the callbacks that receive a Spotlight tap
+- Playbooks that use this page: [Route every entry point through one function](route-user-activities.md), [Surface app content across the system](surface-app-content.md)

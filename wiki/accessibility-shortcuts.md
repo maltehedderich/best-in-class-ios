@@ -52,3 +52,4 @@ iOS can switch accessibility technologies on and off without a trip to Settings,
 - [Screen Curtain](screen-curtain.md): the VoiceOver blackout test, which these shortcuts help start
 - [Testing Dynamic Type](dynamic-type-testing.md): which sizes to test once the Text Size control is in reach
 - [Test a screen with assistive technologies](test-accessibility.md): the full set of tests these shortcuts serve
+- [App Shortcuts](app-shortcuts.md): quick App Intents actions shared by the app, widgets and Siri

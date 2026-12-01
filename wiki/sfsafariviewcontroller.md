@@ -141,6 +141,6 @@ self.token = token
 ## Related
 
 - [In-app browsing with Safari](safari-view-controller.md): when to use it, modal presentation, and why not to build a browser
-- [UIViewControllerRepresentable](uiviewcontrollerrepresentable.md): the wrapper protocol (planned page)
-- [Text content types](text-content-types.md): `.URL` and the other content types for inputs (planned page)
+- [Wrapping UIKit controllers and views for SwiftUI](uiviewcontrollerrepresentable.md): the wrapper protocol
+- [Text content types](text-content-types.md): `.URL` and the other content types for inputs
 - [Tint and accent color](tint-and-accent-color.md): tinting in general

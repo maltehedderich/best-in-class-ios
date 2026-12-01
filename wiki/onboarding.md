@@ -78,3 +78,4 @@ Downloads that hold up onboarding are on [Showing onboarding once](onboarding-st
 - [Build the first-run experience](first-run-experience.md): onboarding in order with launch time, login and the paywall
 - [Stress-test a design against real data](design-robustness-checklist.md): rotation, landscape and the largest text size, checked screen by screen
 - [Sketching flows at low fidelity](flow-sketching.md): the rule of three applied to an early sketch
+- Playbooks that use this page: [Add a paywall](add-a-paywall.md)

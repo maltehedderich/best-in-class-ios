@@ -80,3 +80,4 @@ Image(systemName: showSmartReplace ? "pencil.slash" : "pencil")
 - [SF Symbols](sf-symbols.md): what symbols are and how to size, weight and vary them
 - [Micro animations](micro-animations.md): when a small animation earns its place
 - [Variable-value symbols](sf-symbols-variable-value.md): static partial fills, and the progress indicator that swaps to a checkmark
+- [SF Symbols rendering modes](sf-symbols-rendering-modes.md): the rendering modes, with SwiftUI and UIKit recipes

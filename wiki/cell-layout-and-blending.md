@@ -103,3 +103,4 @@ class TableViewDelegate: NSObject, UITableViewDelegate {
 
 - [Scrolling performance](scrolling-performance.md): the frame deadline, the main thread and the Animation Hitches template
 - [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md): the preparation phase in which a cell sizes itself, and prefetching
+- Checklists that use this page: [Launch and scrolling performance checklist](performance-checklist.md)

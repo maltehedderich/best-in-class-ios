@@ -92,3 +92,4 @@ The App Launch template has three goals [@ux-launch-time pp.638-639]:
 - [Environment variables](environment-variables.md): adding the dyld variables to a scheme
 - [Xcode schemes](xcode-schemes.md): the Run and Profile actions, and a default Instruments template
 - [Launch and scrolling performance checklist](performance-checklist.md): the measurement checks for a review
+- Playbooks that use this page: [Build the first-run experience](first-run-experience.md)

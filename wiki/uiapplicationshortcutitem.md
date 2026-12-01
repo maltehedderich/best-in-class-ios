@@ -128,4 +128,4 @@ func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UI
 
 - [Home Screen quick actions](quick-actions.md): static and dynamic actions, icons, titles and counts
 - [Where launches and hand-ins arrive](scene-entry-points.md): this callback next to the other entry points
-- [Route user activities](route-user-activities.md): one handler for launch and running cases across entry points
+- [Route every entry point through one function](route-user-activities.md): one handler for launch and running cases across entry points

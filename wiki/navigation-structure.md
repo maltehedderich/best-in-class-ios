@@ -49,7 +49,7 @@ Stock controls also bring later system features for free. When iOS added a long 
 
 ## Examples
 
-- **Home screen, iPhone OS 1 next to iOS 15:** the same icon grid and dock, to show how little navigation has changed. [@design-navigation pp.450-451]
+- **Home Screen, iPhone OS 1 next to iOS 15:** the same icon grid and dock, to show how little navigation has changed. [@design-navigation pp.450-451]
 - **Settings → General → About**, then the same screens with arrows pointing back: drilling down, and back buttons that name the screen you return to. [@design-navigation pp.452-453]
 - **Org charts:** Root View above View 1 for hierarchical; Tab A, Tab B and Tab 3 above a root view for flat. [@design-navigation p.454; @design-navigation p.455]
 - **News on iOS 15.3:** five distinct experiences (Today, News+, Audio, Following, Search) as flat navigation. [@design-navigation pp.454-455]
@@ -85,3 +85,6 @@ Stock controls also bring later system features for free. When iOS added a long 
 - [Modality](modality.md): when to present modally instead of pushing
 - [Accessible navigation](accessible-navigation.md): getting around and back out with VoiceOver
 - [Choose navigation and bars for an app](choose-navigation-and-bars.md): the whole decision, step by step
+- [Sketching flows at low fidelity](flow-sketching.md): sketching every screen on paper to find the flow
+- [Clarity, deference and depth](ios-design-themes.md): clarity, deference and depth
+- Playbooks that use this page: [Start an app design from nothing](start-an-app-design.md)

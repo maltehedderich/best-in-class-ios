@@ -90,4 +90,4 @@ let hasBidirectionalStreaming = AXMFiHearingDevice.supportsBidirectionalStreamin
 
 ## Related
 
-- [Accessibility notifications](uiaccessibility-notifications.md): the hearing device status notification and the others the engine posts
+- [UIAccessibility notifications](uiaccessibility-notifications.md): the hearing device status notification and the others the engine posts

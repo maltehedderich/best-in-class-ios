@@ -74,3 +74,4 @@ To try a payload without a server, send it to the Simulator with [simctl](simctl
 - [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): background notifications that signal data changes
 - [Privacy principles and permissions](privacy-principles.md): asking for permissions in context, and checking them again
 - [simctl](simctl.md): sending push payloads to the Simulator
+- Playbooks that use this page: [Surface app content across the system](surface-app-content.md)

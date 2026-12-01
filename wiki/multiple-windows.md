@@ -95,8 +95,9 @@ The book's review questions [@tech-scenes pp.1206-1207]:
 
 - [Scenes in UIKit](multiple-windows-uikit.md): the scene manifest, scene delegate and activation requests
 - [Scenes in SwiftUI](multiple-windows-swiftui.md): `WindowGroup`, `Window` and `openWindow`
-- [Adapt with size classes](size-classes.md): layout that adapts to the window instead of the device
+- [Adapt with size classes, not device checks](size-classes.md): layout that adapts to the window instead of the device
 - [Designing for iPad](ipad-design.md): narrow windows from Slide Over and Split View
 - [Drag and drop](drag-and-drop.md): moving data between windows
 - [Context menus](context-menus.md): where "Open in a New Window" goes
 - [QLPreviewController and quickLookPreview](qlpreviewcontroller.md): Quick Look, which opens previews in a prominent window
+- Playbooks and checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md), [Polish an app for iPad](polish-for-ipad.md)

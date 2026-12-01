@@ -82,3 +82,4 @@ When the notification is tapped, the app delegate reads `userInfo["chapter"]`, b
 
 - [Notifications](notifications.md): when to ask permission, what to send, interruption levels
 - [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): the delegate, the permission request and the `didReceive` handler
+- Checklists that use this page: [Notification checklist](notification-checklist.md)

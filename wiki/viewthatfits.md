@@ -66,3 +66,4 @@ VStack {
 - [Wrap text instead of truncating it](text-truncation-and-wrapping.md): the first choice when text is too long
 - [Layouts that survive large text](dynamic-type-layout.md): layouts that adapt to larger text
 - [Text that works](text-principles.md): the principles that make text hold up
+- [Adapt with size classes, not device checks](size-classes.md): branching layout on size class instead of device

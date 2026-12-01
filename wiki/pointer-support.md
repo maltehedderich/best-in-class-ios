@@ -108,3 +108,4 @@ Button("Hover") {
 - [Band selection](band-selection.md): drag-to-select across collection views and custom grids
 - [Hardware keyboard support](hardware-keyboard-support.md): shortcuts and keyboard navigation, the other iPad input
 - [Polish an app for iPad](polish-for-ipad.md): where pointer work fits in the iPad routine
+- Checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md)

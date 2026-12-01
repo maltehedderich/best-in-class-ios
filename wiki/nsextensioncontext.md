@@ -108,5 +108,5 @@ private func cancelExtension(error: BICExtensionError) {
 
 - [Share and action extensions](share-and-action-extensions.md): which extension to build, the hosting controller and memory limits
 - [Info.plist keys](info-plist-keys.md): the extension keys with their types
-- [Item providers](nsitemprovider.md): loading data from the providers you find
+- [NSItemProvider](nsitemprovider.md): loading data from the providers you find
 - [Content types and custom UTTypes](uttype.md): the type identifiers the rules and providers match on

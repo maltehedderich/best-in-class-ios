@@ -102,3 +102,4 @@ textView.attributedText.enumerateAttribute(.versionHeader, in: NSMakeRange(0, te
 - [The VoiceOver rotor](voiceover-rotor.md): when a custom rotor is worth it, and the system rotor types
 - [accessibilityRotor](accessibilityrotor.md): the SwiftUI equivalent
 - [Accessibility traits](accessibility-traits.md): traits the system rotors depend on
+- [Accessibility scrolling and page turns](accessibility-scrolling.md): custom paging views, page-scrolled notifications and page turns

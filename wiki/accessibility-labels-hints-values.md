@@ -124,3 +124,11 @@ In [Accessibility Inspector](accessibility-inspector.md), start auto navigation.
 - [Accessibility input labels](accessibility-input-labels.md): extra or shorter names for Voice Control
 - [Customized accessibility content](accessibility-custom-content.md): details that would make the label too long
 - [Accessibility Inspector](accessibility-inspector.md): checking the three values without running VoiceOver
+- [Gesture-driven controls and navigation](accessible-gesture-controls.md): alternatives for controls that need a drag, slide or custom gesture
+- [Accessible navigation](accessible-navigation.md): reaching every part of the app with VoiceOver and getting back out
+- [AXNameFromColor](axnamefromcolor.md): turning a color into a readable name
+- [Accessible custom tab bars](custom-tab-bar-accessibility.md): making a hand-built tab bar read as a tab bar
+- [Textual context](textual-context.md): telling VoiceOver what kind of text it reads
+- [Voice Control](voice-control.md): Voice Control, and its overlays as a quick label check
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen
+- Playbooks and checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md), [Make a custom control accessible](make-a-custom-control-accessible.md)

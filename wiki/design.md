@@ -119,6 +119,6 @@ Book Two is about how an app looks and how that look backs up the app's goal; ho
 - [What the book covers and what it leaves out](book-scope.md): the book's parts and the frameworks it does not cover
 - [Accessibility](accessibility.md): Dynamic Type, contrast and assistive technologies that the design must hold up to
 - [User experience](user-experience.md): how the app feels and works, the other half of the split
-- [Technologies](technologies.md): the frameworks behind Dark Mode, scenes and sharing
+- [iOS technologies and frameworks](technologies.md): the frameworks behind Dark Mode, scenes and sharing
 - [iPad](ipad.md): everything the book says about iPad in one place
-- [Developer tooling](developer-tooling.md): Xcode and simulator workflows for testing a design
+- [Developer tooling](developer-tooling.md): Xcode and Simulator workflows for testing a design

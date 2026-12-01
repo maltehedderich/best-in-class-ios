@@ -104,3 +104,4 @@ VStack {
 - [AppIntent](appintent.md): the protocol behind the intent the button runs
 - [App Shortcuts](app-shortcuts.md): the same intent used from Siri and Spotlight
 - [App Groups](app-groups.md): the shared defaults suite the counter reads and writes
+- Playbooks and checklists that use this page: [Widget checklist](widget-checklist.md), [Add a widget](add-a-widget.md)

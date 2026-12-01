@@ -87,3 +87,4 @@ for key in defaults.keys {
 - [Xcode schemes](xcode-schemes.md): where the Arguments tab lives and how to keep one scheme per scenario
 - [Testing other languages and regions](testing-localization.md): the localization test routine these arguments belong to
 - [Keyboard focus and selection](keyboard-focus-navigation.md): reading focus problems that the overlay shows
+- Playbooks and checklists that use this page: [Localization checklist](localization-checklist.md), [Localize an app](localize-an-app.md)

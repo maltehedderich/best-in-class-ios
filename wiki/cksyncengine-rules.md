@@ -85,7 +85,7 @@ Saving the state token on `.stateUpdate`, and reading it back into the engine's 
 - The book says both that the model "is always holding the source of truth" when it embeds the record (p.1100) and that the server is the source of truth (p.1101). The Source of Truth tip and the rule above are the second one. [@tech-cksyncengine pp.1100-1101]
 - The record-mapping tip points to an `.update(text:updateRecord:)` method in the park example to keep fields current; no listing in the book prints a method of that name. [@tech-cksyncengine p.1101]
 - `fetchChanges()` and `sendChanges()` are printed without `try` or `await`; the cited page does not say whether they are asynchronous or can throw. Not compiled. [@tech-cksyncengine p.1099]
-- **Not in the book:** the reset tip sets the engine to nil and says to clear caches and reset the store, but shows neither the clearing nor when to create the new engine. [@tech-cksyncengine p.1099]
+- **Not in the book:** the clearing after a reset, and when to create the new engine; see [iCloud account status and changes](cloudkit-account-status.md#gotchas). [@tech-cksyncengine p.1099]
 
 ## Related
 
@@ -94,3 +94,5 @@ Saving the state token on `.stateUpdate`, and reading it back into the engine's 
 - [CloudKit](cloudkit.md): containers, databases, zones and records, which the engine builds on
 - [iCloud account status and changes](cloudkit-account-status.md): account states and what to do on sign-out
 - [CloudKit sync checklist](cloudkit-sync-checklist.md): the review of a finished sync layer
+- [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): silent pushes from database subscriptions
+- Playbooks that use this page: [Sync data with CloudKit](sync-data-with-cloudkit.md)

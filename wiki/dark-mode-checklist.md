@@ -73,3 +73,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Materials and vibrancy](materials-and-vibrancy.md): blur materials and legible text on them
 - [Color contrast](color-contrast.md): checking each pair with the Color Contrast Calculator
 - [Design review checklist](design-review-checklist.md): the wider review of color and hierarchy
+- [Stress-test a design against real data](design-robustness-checklist.md): checks of a design against long text, no data, large text and other real conditions

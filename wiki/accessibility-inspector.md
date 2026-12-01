@@ -78,3 +78,5 @@ Then choose a process in the field at the top: the Simulator, or your device. No
 - [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md): the Settings mode
 - [Test a screen with assistive technologies](test-accessibility.md): where the Inspector fits among the other tests
 - [Labels, hints and values](accessibility-labels-hints-values.md): the "Big Three" values the Inspection view shows
+- [Accessibility traits](accessibility-traits.md): giving look-alike controls the trait of the stock control
+- [VoiceOver reading order and grouping](voiceover-reading-order.md): hiding, grouping and ordering elements for VoiceOver

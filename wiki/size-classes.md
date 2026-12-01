@@ -96,3 +96,7 @@ if traitCollection.horizontalSizeClass == .regular {
 - [Designing for iPad](ipad-design.md): thinking in "lots of space" and "limited space" instead of devices
 - [Layouts that survive large text](dynamic-type-layout.md): adapting a layout to the text size, the other axis of adaptive layout
 - [ViewThatFits](viewthatfits.md): letting SwiftUI pick the first layout that fits
+- [AirPrint](airprint.md): printing items and formatters on iPhone and iPad
+- [PKCanvasView and PKToolPicker](pkcanvasview.md): the canvas, the tool picker and undo buttons in code
+- [Reducing modality on iPad](reducing-modality-on-ipad.md): inline editing instead of modals on iPad
+- Playbooks and checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md), [Choose navigation and bars for an app](choose-navigation-and-bars.md), [Polish an app for iPad](polish-for-ipad.md)

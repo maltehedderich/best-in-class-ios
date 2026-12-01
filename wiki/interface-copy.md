@@ -70,3 +70,5 @@ The full review is [Copy review checklist](copy-review-checklist.md).
 - [Copy review checklist](copy-review-checklist.md): checks for interface text
 - [Internationalization](internationalization.md): writing for people in other languages and regions
 - [Playfulness](playfulness.md): when playful copy works and when it upsets people
+- [System modals](system-modals.md): alerts, action sheets and the share sheet
+- [Voice types](voice-types.md): five example voices and the apps that use them

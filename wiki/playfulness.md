@@ -2,7 +2,7 @@
 type: topic
 title: Playfulness
 summary: "Add small, optional delights only where they are not critical, stay out of the way and have a conventional alternative."
-aliases: [delight, whimsy, physical metaphors, surprise and delight, novelty, Easter eggs, UIKitDynamics, playful copy]
+aliases: [delight, whimsy, physical metaphors, surprise and delight, novelty, Easter eggs, UIKitDynamics, UIKit Dynamics, playful copy]
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
@@ -26,7 +26,7 @@ Playfulness is a small dose of fun: a micro animation here, an unexpected intera
 - Play off physical expectations: something pushed with force should slide, something dropped should gain speed and fall. [@design-playfulness p.553]
 - Consider small physical responses, such as a button that scales down while pressed and back on release. Feedback like that often helps usability as much as it adds fun. [@design-playfulness p.554]
 - Let elements settle like objects: a Picture-in-Picture window swiped across the screen sticks to a corner. [@design-playfulness pp.554-555]
-- If a developer builds such physics-style interactions → refer them to UIKitDynamics. [@design-playfulness p.555]
+- If a developer builds such physics-style interactions → refer them to UIKit Dynamics (printed "UIKitDynamics"). [@design-playfulness p.555]
 - Surprise people: give them a little punch of fun when they are not looking for it, best of all one they stumble upon. [@design-playfulness p.555]
 - Build novelty on the UI you already have and on the moment: a Christmas greeting as the first row of an existing notifications feed, balloons on the profile on the user's birthday. [@design-playfulness pp.558-559]
 - Keep novelty ignorable and scarce. People open the app to get something done, and too many novel touches turn annoying, then into a roadblock. [@design-playfulness p.559]
@@ -67,7 +67,7 @@ Most apps exist for a focused purpose, and people want the app to do its job far
 - Searching for the right places to be playful seldom pays off; the good ones tend to come from a feeling for the context. [@design-playfulness p.551]
 - Knowing when to be novel, and what people will see as novel, is hard and takes experience. [@design-playfulness p.560]
 - Playful copy is hard to get right and very easy to get wrong. [@design-playfulness p.560]
-- **Not in the book:** code for any of this. The chapter says it is not meant to show programming examples, and names only UIKitDynamics and the accelerometer, without an API. [@design-playfulness pp.555-556]
+- **Not in the book:** code for any of this. The chapter says it is not meant to show programming examples, and names only UIKit Dynamics and the accelerometer, without an API. [@design-playfulness pp.555-556]
 - **Not in the book:** how far to scale a pressed button, or how fast; the figure exaggerates on purpose. [@design-playfulness p.554]
 
 ## How to test
@@ -83,3 +83,5 @@ Most apps exist for a focused purpose, and people want the app to do its job far
 - [Gesture design](gesture-design.md): why a gesture should not be the only way to an action
 - [Interface copy](interface-copy.md): the copy rules playful copy builds on
 - [Feedback and reinforcement](feedback-and-reinforcement.md): highlight states and other cues that confirm a touch
+- [Breaking conventions tactfully](breaking-conventions.md): when departing from a standard iOS pattern is acceptable
+- [Voice types](voice-types.md): five example voices and the apps that use them

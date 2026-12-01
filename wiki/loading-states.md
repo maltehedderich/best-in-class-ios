@@ -82,3 +82,7 @@ DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { [weak self] in
 - [Variable-value symbols](sf-symbols-variable-value.md): symbols that fill with a value, another way to show progress
 - [Widgets](widgets.md): the widget placeholders the book contrasts with skeleton UI
 - [Polish a list screen](polish-a-list-screen.md): loading feedback as one step of finishing a list
+- [Data import and export](data-import-and-export.md): where import and export go, progress and supported formats
+- [Feedback and reinforcement](feedback-and-reinforcement.md): confirming actions, showing status and offering a way back
+- [NSBundleResourceRequest](nsbundleresourcerequest.md): requesting and releasing tagged on-demand assets
+- [On-demand resources](on-demand-resources.md): tagging assets that download after install

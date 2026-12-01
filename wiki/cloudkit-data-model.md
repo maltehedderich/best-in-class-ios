@@ -89,3 +89,5 @@ let _ = try await database.modifyRecordZones(saving: [someRecord], deleting: [])
 - [CloudKit](cloudkit.md): when to sync with CloudKit and how the pieces fit into one flow
 - [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): learn about changes without polling
 - [CKSyncEngine](cksyncengine.md): the engine that keeps tokens and operations for you
+- [Sharing CloudKit data](cloudkit-sharing.md): sharing records and zones through `CKShare`
+- Playbooks that use this page: [Sync data with CloudKit](sync-data-with-cloudkit.md)

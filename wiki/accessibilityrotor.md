@@ -104,7 +104,7 @@ private func phoneRanges() -> [Range<String.Index>] {
 - p.63 declares `customRotorNamespace`, but its modifiers print `customRotorNames` and its entries `customRotor`. The Example uses the declared name, as the scrolling sample on p.75 does. [@a11y-rotor p.63; @a11y-rotor p.75]
 - `entryLabel` only matters on macOS, according to the book. [@a11y-rotor p.60]
 - The first two approaches need a `List`, a `ForEach` or a `ScrollView` with explicit ids; a plain `VStack` needs the entry modifier and a namespace. [@a11y-rotor pp.61-62]
-- Rotors look for the container trait. `List` and `LazyVStack` have it; another custom view may need `.accessibilityElement(children: .combine)` before the rotor picks it up. [@a11y-rotor p.74]
+- Rotors look for the container trait. `List` and `LazyVStack` have it; another custom view may need `.accessibilityElement(children: .combine)` before the rotor picks it up. [@a11y-rotor p.74] Another chapter points to `.contain` for this; both versions are on [accessibilityElement(children:)](accessibilityelement-children.md#gotchas).
 - Inside a `ScrollViewReader`, an entry's content may be offscreen when the rotor reaches it. Give the entry a trailing closure that calls `reader.scrollTo(model)`; [full listing](../raw/chapters/a11y-rotor.md#p74). [@a11y-rotor pp.74-75]
 - Text ranges are simpler than in UIKit: plain `Range<String.Index>` values, no `UITextRange`. [@a11y-rotor p.65]
 

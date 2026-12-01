@@ -61,3 +61,4 @@ When this playbook is done, the app has a navigation structure that follows from
 - [The status bar and home indicator in design](status-bar.md): the bar you leave alone
 - [Bar materials and appearance](bar-material-appearance.md) and [Spring loading](spring-loading.md): refinements once the bars are chosen
 - [Start an app design from nothing](start-an-app-design.md): the steps before this one
+- [Polish an app for iPad](polish-for-ipad.md): turning a scaled-up iPhone app into an iPad app, step by step

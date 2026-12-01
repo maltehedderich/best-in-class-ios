@@ -113,3 +113,4 @@ return UITargetedPreview(view: cell.contentView,
 - [Context menus](context-menus.md): when to offer a menu, what goes in it, and how to group it
 - [UIMenu and UIAction](uimenu.md): the menu objects that the action provider returns
 - [QLPreviewController and quickLookPreview](qlpreviewcontroller.md): a different preview, of files
+- [UIPointerInteraction](uipointerinteraction.md): pointer effects and shapes for custom views

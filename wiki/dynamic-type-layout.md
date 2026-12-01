@@ -139,3 +139,8 @@ The other ways to change the size are on [Testing Dynamic Type](dynamic-type-tes
 - [Dynamic Type and text checklist](dynamic-type-checklist.md): the review for text and large sizes
 - [Testing Dynamic Type](dynamic-type-testing.md): changing sizes while the app runs
 - [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md): the Inspector's Dynamic type slider
+- [Limiting Dynamic Type sizes](dynamic-type-size-limits.md): capping the text size of views that cannot grow
+- [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): preferred fonts and size changes in UIKit text controls
+- [Safe areas](safe-area.md): keeping content clear of the notch, Dynamic Island and home indicator
+- [Text direction and length across languages](text-direction-and-length.md): natural alignment and room for longer translations
+- Playbooks and checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

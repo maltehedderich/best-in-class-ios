@@ -26,7 +26,7 @@ Universal Links are ordinary HTTP or HTTPS links that you create and that, throu
 - Order `details` on purpose. iOS looks up links in array order, which lets you give one part of the site to a particular app. [@ux-website p.1005]
 - Enable Associated Domains under Signing & Capabilities in Xcode. The signed entitlement this generates tells iOS which sites the app wants to be associated with. [@ux-website pp.1005-1006]
 - If the app should share logins with the site (password autofill, credentials) → add a `webcredentials` key with an `apps` array of app IDs. [@ux-website p.1006]
-- Add only the keys you need. Shared web logins, Handoff, universal links and App Clips all rely on associated domains in some way. [@ux-website p.1006]
+- Add only the keys you need. Shared web logins, Handoff, Universal Links and App Clips all rely on associated domains in some way. [@ux-website p.1006]
 - After a deploy, check what the domain really serves with `SWCutil`, for example to catch a wrong or missing bundle identifier. [@tech-app-clips p.1027]
 
 ## How it works

@@ -69,3 +69,4 @@ NSAttributedString(string: "let var = Baz()", attributes: [.accessibilitySpeechP
 - [Textual context](textual-context.md): a way to set a kind of text for a whole element
 - [VoiceOver announcements](voiceover-announcements.md): announcements, where the queue key applies
 - [Internationalization](internationalization.md): language and locale handling around the localization sample
+- Playbooks and checklists that use this page: [Localization checklist](localization-checklist.md), [Localize an app](localize-an-app.md)

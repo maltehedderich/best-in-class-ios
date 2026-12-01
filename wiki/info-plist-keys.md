@@ -83,3 +83,4 @@ A key can apply to one platform or device. The book's example is `UISupportedInt
 - [NSUserActivity](nsuseractivity.md): the activity types declared in `Info.plist`
 - [Home Screen quick actions](quick-actions.md): static quick actions in `Info.plist`
 - [Biometric authentication with LAContext](lacontext.md): the Face ID usage key
+- [Speech recognition](sfspeechrecognizer.md): transcribing speech with the Speech framework

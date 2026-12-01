@@ -24,7 +24,7 @@ Once a screen should be modal, its style decides how much of the screen it cover
 - Use `currentContext` only over a view controller whose `definesPresentationContext` is `true`; the new controller covers that one's content. [@ux-transitions p.757]
 - Use a popover for small modal content, mostly on iPad; the book calls it the "tool tip" of iOS. [@design-modality p.502]
 - Combine a transition style with a presentation style where it helps; many of them work together (a page sheet with a cross dissolve, for example). The partial page curl needs a full-screen presentation. [@ux-transitions p.758]
-- Try each stock style before you write a custom transition; build one only when you need full control over where the controller starts, where it ends and how it moves. [@ux-transitions p.758]
+- Try each stock style before you write a custom transition; when a custom one is worth it is on [Custom view controller transitions](custom-view-controller-transitions.md). [@ux-transitions p.758]
 - If you write a custom transition → set `.custom`; the setup is on [Custom view controller transitions](custom-view-controller-transitions.md). [@ux-transitions p.757; @ux-transitions p.768]
 
 ## How it works
@@ -74,3 +74,4 @@ The presentation style tells the system where the controller begins and where it
 - [Half-height sheets and detents](sheets-and-detents.md): a sheet that stops partway up the screen
 - [Custom view controller transitions](custom-view-controller-transitions.md): the objects behind `.custom`, and when a stock style is enough
 - [Reducing modality on iPad](reducing-modality-on-ipad.md): why the popover and the modal often give way to inline content on iPad
+- [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md): the transitioning delegate, animators and interactive transitions

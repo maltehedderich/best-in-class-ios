@@ -75,3 +75,4 @@ let info = myProduct.subscriptionInfo
 - [Paywall design](paywall-design.md): copy that matches the purchase state, including trial offers
 - [When to show the paywall](paywall-timing.md): the onboarding paywall, where a clear trial timeline matters most
 - [Add a paywall](add-a-paywall.md): where refunds and subscription status fit in the whole task
+- Checklists that use this page: [Paywall checklist](paywall-checklist.md)

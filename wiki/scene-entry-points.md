@@ -96,10 +96,9 @@ Handoff, Spotlight and CloudKit receive code is on its own page: [Handoff](hando
 - Quick actions in SwiftUI need an app delegate and a scene delegate together; the book wishes it were different and calls it the only way. [@tech-quick-actions pp.1350-1352]
 - The book's quick action prose says the app delegate must conform to `UIAppDelegateDelegate`; its sample uses `UIApplicationDelegate`. [@tech-quick-actions p.1350]
 - The Spotlight sample's tap handler only prints the activity's description; opening the chapter is a comment. [@tech-spotlight pp.1328-1329]
-- The prose on p.920 calls the routing function `openBookChapter(activity:)`; the listing declares `openBookChapter(with:)`. [@ux-handoff p.920]
 - The SwiftUI samples for restoration and Handoff cannot run in the UIKit sample project; the book wrote them as if they did. [@ux-state-restoration p.744; @ux-handoff p.921]
 - **Not in the book:** a SwiftUI route for the Handoff "about to continue" and "failed" callbacks, and a SwiftUI route for CloudKit shares beyond the author's "as far as I can tell". [@ux-handoff p.919; @tech-cloudkit p.1071]
-- **Not in the book:** the order in which these callbacks fire when one launch carries several entries (an activity and a URL, say); the quick action sample only handles activity and shortcut item in `willConnectTo`. [@tech-quick-actions p.1348]
+- **Not in the book:** where a URL or a Handoff that launches the app arrives, and the order in which the callbacks fire when one launch carries several entries (an activity and a URL, say). The connect code on these pages reads the restored activity and the quick action in `willConnectTo`, and no URL. [@tech-quick-actions p.1348; @ux-state-restoration pp.741-742]
 
 ## Related
 
@@ -108,8 +107,17 @@ Handoff, Spotlight and CloudKit receive code is on its own page: [Handoff](hando
 - [Route every entry point through one function](route-user-activities.md): one router for all of them
 - [Handoff](handoff.md): the receive code for `scene(_:continue:)`
 - [Handling incoming URLs](url-scheme-handling.md): parsing and validating the URL
+- [Custom URL schemes](custom-url-schemes.md): registering the scheme whose URLs arrive here
 - [UIApplicationShortcutItem](uiapplicationshortcutitem.md): defining quick actions
 - [State restoration in UIKit](state-restoration-uikit.md): the connect-time restoration walkthrough
 - [State restoration in SwiftUI](state-restoration-swiftui.md): the modifier route
 - [Scenes in UIKit](multiple-windows-uikit.md): scene sessions and windows
 - [Sharing CloudKit data](cloudkit-sharing.md): the share acceptance callback
+- [AirDrop](airdrop.md): sending text, images and custom models over AirDrop
+- [App Clips](app-clips.md): an App Clip that does one task from a URL
+- [Core Spotlight indexing](cssearchableindex.md): indexing items in Core Spotlight and keeping the index current
+- [Scenes in SwiftUI](multiple-windows-swiftui.md): `WindowGroup`, `Window` and `openWindow`
+- [Showing onboarding once](onboarding-state.md): showing onboarding once, with the flag synced through iCloud
+- [Home Screen quick actions](quick-actions.md): static and dynamic shortcuts on the app icon
+- [Spotlight search](spotlight.md): what to index with Core Spotlight and what with user activities
+- Playbooks that use this page: [Choose and build a deep-link strategy](deep-linking.md), [Surface app content across the system](surface-app-content.md)

@@ -81,3 +81,7 @@ VStack {
 - [Accessibility elements](accessibility-elements.md): the UIKit side, `UIAccessibilityElement` and `accessibilityElements`
 - [VoiceOver reading order and grouping](voiceover-reading-order.md): containers and sort priority for the reading order
 - [accessibilityRotor](accessibilityrotor.md): SwiftUI rotors, which need container views
+- [Accessibility input labels](accessibility-input-labels.md): short spoken names for elements with long or icon-only labels
+- [accessibilityRepresentation](accessibilityrepresentation.md): standing a stock control in for a custom-drawn view
+- [AXCustomContent and accessibilityCustomContent](axcustomcontent.md): the custom content APIs in UIKit and SwiftUI
+- Playbooks that use this page: [Make a list cell accessible](make-a-list-cell-accessible.md)

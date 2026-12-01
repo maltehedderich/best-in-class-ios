@@ -117,5 +117,6 @@ UIDeferredMenuElement({ completion in
 
 - [Context menus](context-menus.md): what to put in a menu, and the SwiftUI `Divider()` form
 - [Pull-down buttons](pull-down-buttons.md): the same menus shown from a button
-- [UIKeyCommand](uikeycommand.md): key commands in the menu bar, built with an inline `UIMenu`
+- [UIKeyCommand and the menu builder](uikeycommand.md): key commands in the menu bar, built with an inline `UIMenu`
 - [Context menu previews](context-menu-previews.md): the configuration that returns the menu, and previews
+- [Custom actions in the text edit menu](edit-menu-custom-actions.md): adding your own actions to the text edit menu

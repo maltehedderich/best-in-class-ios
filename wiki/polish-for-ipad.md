@@ -63,3 +63,4 @@ When this playbook is done, the iPad app is no longer the iPhone app stretched t
 - [Drag and drop](drag-and-drop.md): drop zones, multi-item drags and undo
 - [Choose navigation and bars for an app](choose-navigation-and-bars.md): the navigation decision this playbook builds on
 - [PencilKit](pencilkit.md): drawing with Apple Pencil
+- [Spring loading](spring-loading.md): activating controls while a drag hovers over them

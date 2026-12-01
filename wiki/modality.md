@@ -69,3 +69,6 @@ The VoiceOver side of the exit (the escape gesture and the close button) is on [
 - [Half-height sheets and detents](sheets-and-detents.md): a modal that leaves the content behind it in view
 - [Reducing modality on iPad](reducing-modality-on-ipad.md): inline editing and persistent information instead of modals
 - [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): the escape gesture and an exit that works without sight
+- [Navigation structure](navigation-structure.md): hierarchical, flat and experience-driven navigation
+- [In-app browsing with Safari](safari-view-controller.md): showing web pages in the Safari view controller
+- Playbooks and checklists that use this page: [Design review checklist](design-review-checklist.md), [Choose navigation and bars for an app](choose-navigation-and-bars.md)

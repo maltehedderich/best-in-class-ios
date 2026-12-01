@@ -65,3 +65,6 @@ Like different covers of one song, the same function can feel quite different de
 - [App mission statement](app-mission-statement.md): what the app does, the other input to the voice
 - [Copy review checklist](copy-review-checklist.md): checking interface text against the voice
 - [Start an app design from nothing](start-an-app-design.md): where the voice comes in the book's order of work
+- [High or low fidelity](high-or-low-fidelity.md): choosing between a detailed design file and designing in code
+- [Paywall design](paywall-design.md): what a paywall says and how it compares free and paid
+- [Reloading data](reloading-data.md): loading indicators and animated reloads

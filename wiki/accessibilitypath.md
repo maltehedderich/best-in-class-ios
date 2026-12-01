@@ -78,3 +78,4 @@ The getter calls it with `convertToScreenCoordinates: true` and returns the path
 - [Accessibility focus](accessibility-focus.md): the focus frame itself
 - [Accessible drag and drop](accessible-drag-and-drop.md): the chapter's other override that the engine computes on demand
 - [Make a custom control accessible](make-a-custom-control-accessible.md): where an optional path fits in the order of steps
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen

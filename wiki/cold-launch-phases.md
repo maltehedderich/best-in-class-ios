@@ -56,3 +56,4 @@ The dyld environment variables that show what the linker does during a launch ar
 
 - [Launch time](launch-time.md): the 400 ms goal, cold and warm launches, the launch callbacks, prewarming
 - [Measuring launch time](measuring-launch-time.md): the App Launch template and the dyld diagnostics that show where a phase spends its time
+- Playbooks and checklists that use this page: [Launch and scrolling performance checklist](performance-checklist.md), [Build the first-run experience](first-run-experience.md)

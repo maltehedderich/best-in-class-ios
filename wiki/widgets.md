@@ -81,7 +81,7 @@ var body: some View {
 
 ## Pitfalls
 
-- Only `Button` and `Toggle` are interactive, and lists do not work at all. A widget that uses an unsupported view shows a giant red X. [@tech-widgetkit pp.1383-1384]
+- Only `Button` and `Toggle` are interactive; the other limits are on [Interactive widgets](interactive-widgets.md). [@tech-widgetkit pp.1383-1384]
 - **Not in the book:** the sample reads `WidgetData.hasPasswordSet` and `entry.isShowingInPreview` but does not show where either value comes from, nor the bodies of `SignInView` and `NoForecastFoundView`. [@tech-widgetkit p.1397]
 - **Not in the book:** the pages name eight families, but print case names only for small, medium and large. [@tech-widgetkit p.1385; @tech-widgetkit pp.1397-1398]
 - **Not in the book:** p.1384 says widgets have always been able to open their app through a link, but no page prints how a tap on a widget leads to a screen in the app. [@tech-widgetkit p.1384]
@@ -102,3 +102,4 @@ var body: some View {
 - [App Shortcuts](app-shortcuts.md): the App Intents a widget button runs, which the book teaches in the Siri Shortcuts chapter
 - [App Groups](app-groups.md): sharing user defaults between the app and the widget extension
 - [Loading states](loading-states.md): why widget placeholders differ from skeleton screens
+- Playbooks that use this page: [Surface app content across the system](surface-app-content.md)

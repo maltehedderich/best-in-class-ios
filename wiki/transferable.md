@@ -94,7 +94,7 @@ The AirDrop version for one custom type, and the `ShareLink` that uses it, are o
 - The p.975 sample uses `.blogPost`, which the chapter never defines; it only says a custom type can be created. See [Content types and custom UTTypes](uttype.md) for how the book declares one. [@ux-data-io p.975]
 - **Not in the book:** the manual `init(to: Encoder)` is named on p.971 but no sample prints it, so the signature is unconfirmed. [@ux-data-io p.971]
 - **Not in the book:** samples for `DataRepresentation` and `FileRepresentation`. They are described, not shown. [@ux-data-io p.973]
-- A SwiftUI app and a UIKit app can exchange a drag: a `String` dragged from SwiftUI is accepted by UIKit code that accepts any text type. [@tech-drag-and-drop p.1123]
+- A SwiftUI app and a UIKit app can exchange a drag; see [Drag and drop in SwiftUI](drag-and-drop-swiftui.md#gotchas). [@tech-drag-and-drop p.1123]
 - The book also says custom types can adopt `Transferable`, and that links and images already do. [@tech-drag-and-drop p.1124]
 - Keep the model layer `Codable`: you will want to save it, send it as JSON or share it later. As a bonus, power users can open the shared .json file. [@tech-airdrop pp.1053-1054]
 
@@ -106,3 +106,6 @@ The AirDrop version for one custom type, and the `ShareLink` that uses it, are o
 - [AirDrop](airdrop.md): the full flow for a custom model
 - [Drag and drop in SwiftUI](drag-and-drop-swiftui.md): `draggable` and `dropDestination` with `Transferable`
 - [NSItemProvider](nsitemprovider.md): the UIKit and pre-`Transferable` way to promise data
+- [Drag and drop](drag-and-drop.md): move, copy and reorder, drop feedback and undo
+- [UIActivityItemSource](uiactivityitemsource.md): sharing a custom model type from UIKit
+- Playbooks that use this page: [Let people share and export content](share-content.md)

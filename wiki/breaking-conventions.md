@@ -63,3 +63,4 @@ The work is never finished: the book calls finding this balance a constant pursu
 - [Search tokens, scopes, suggestions and filters](search-refinements.md): ways to extend the standard search
 - [Drag and drop](drag-and-drop.md): the standard drag interactions that Things 3 departs from
 - [Playfulness](playfulness.md): small optional delights, the "splash of flair" done safely
+- Checklists that use this page: [Design review checklist](design-review-checklist.md)

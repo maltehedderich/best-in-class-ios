@@ -78,9 +78,10 @@ splitVc.setViewController(tabVC, for: .compact)
 
 ## Related
 
-- [Adapt with size classes](size-classes.md): the size-class checks in UIKit and SwiftUI, and why an idiom check fails
+- [Adapt with size classes, not device checks](size-classes.md): the size-class checks in UIKit and SwiftUI, and why an idiom check fails
 - [Sidebars](sidebars.md): what a sidebar holds, nesting, and the show and hide toggle
 - [Navigation structure](navigation-structure.md): hierarchical, flat or experience-driven, and why to use stock controls
 - [Tab bars](tab-bars.md): the compact-width fallback
 - [Designing for iPad](ipad-design.md): iPad as its own design, multitasking and narrow windows
 - [Polish an app for iPad](polish-for-ipad.md): the iPad work in order, navigation included
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

@@ -60,3 +60,4 @@ When this playbook is done, a new user gets from the tap on the icon to what the
 - [State restoration](state-restoration.md): reopening where people left off, on every launch after the first
 - [Stress-test a design against real data](design-robustness-checklist.md): rotation, landscape and the largest text size, screen by screen
 - [Launch and scrolling performance checklist](performance-checklist.md): the launch review
+- [Paywall checklist](paywall-checklist.md): the checks for a purchase flow

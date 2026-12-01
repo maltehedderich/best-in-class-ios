@@ -61,4 +61,6 @@ sharedDefaults.set(count, forKey: "count")
 
 - [Share and action extensions](share-and-action-extensions.md): the extensions that rely on shared defaults
 - [Interactive widgets](interactive-widgets.md): the full counter sample that reads and writes the shared count
-- [TimelineProvider](timelineprovider.md): the widget side that vends the count
+- [TimelineProvider and the widget building blocks](timelineprovider.md): the widget side that vends the count
+- [Widgets](widgets.md): timelines, the refresh budget and a first widget
+- Playbooks and checklists that use this page: [Widget checklist](widget-checklist.md), [Add a widget](add-a-widget.md)

@@ -108,5 +108,7 @@ private func openURLContextIfPossible(_ context: UIOpenURLContext) -> Bool {
 
 - [Custom URL schemes](custom-url-schemes.md): registering a scheme, opening other apps, and the security rules for incoming URLs
 - [Where launches and hand-ins arrive](scene-entry-points.md): the scene callbacks for URLs next to the other entry points
-- [Route user activities](route-user-activities.md): one router for URLs, activities and quick actions
+- [Route every entry point through one function](route-user-activities.md): one router for URLs, activities and quick actions
 - [simctl](simctl.md): `openurl` to send a URL to the Simulator
+- [Choose and build a deep-link strategy](deep-linking.md): when a custom scheme fits and when Universal Links do
+- Checklists that use this page: [Privacy and security checklist](privacy-and-security-checklist.md)

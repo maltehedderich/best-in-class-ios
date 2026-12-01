@@ -117,3 +117,7 @@ To change the text size while the app runs, see [Testing Dynamic Type](dynamic-t
 - [Testing Dynamic Type](dynamic-type-testing.md): Environment Overrides, Control Center and previews
 - [Support Dynamic Type on a screen](support-dynamic-type.md): the steps for a whole screen
 - [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md): the audit that flags unscaled text
+- [Bold Text and Button Shapes](bold-text-and-button-shapes.md): thicker custom borders and outlined text buttons
+- [Clarity, deference and depth](ios-design-themes.md): clarity, deference and depth
+- [Text that works](text-principles.md): the book's principles for text
+- Playbooks and checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md), [Dynamic Type and text checklist](dynamic-type-checklist.md), [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md)

@@ -120,5 +120,6 @@ func accessibilityPageContent() -> String? {
 ## Related
 
 - [Speech attributes for attributed strings](accessibility-speech-attributes.md): the optional attributed variants of the content functions and the keys they use
-- [Accessibility scrolling](accessibility-scrolling.md): automatic page turning
+- [Accessibility scrolling and page turns](accessibility-scrolling.md): automatic page turning
 - [Accessibility elements](accessibility-elements.md): how views become elements before line numbers matter
+- [Textual context](textual-context.md): telling VoiceOver what kind of text it reads

@@ -103,4 +103,4 @@ textRequest.usesLanguageCorrection = true
 
 - [VisionKit](visionkit.md): choosing between the three controls
 - [Vision requests and bounding boxes](vnimagerequesthandler.md): the handler and the main-queue rule
-- [UIViewControllerRepresentable](uiviewcontrollerrepresentable.md): wrapping the controller for SwiftUI
+- [Wrapping UIKit controllers and views for SwiftUI](uiviewcontrollerrepresentable.md): wrapping the controller for SwiftUI

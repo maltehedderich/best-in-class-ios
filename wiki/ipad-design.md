@@ -82,3 +82,5 @@ Auto Layout, SwiftUI and UIKit make iPadOS support easier than it has ever been 
 - [Multiple windows](multiple-windows.md): supporting several windows of one app
 - [iPad readiness checklist](ipad-readiness-checklist.md): the checks before an iPad release
 - [iPad](ipad.md): every iPad page in one place
+- [Safe areas](safe-area.md): keeping content clear of the notch, Dynamic Island and home indicator
+- [Target audience and positioning](target-audience.md): who the app is for, and how that shapes its features

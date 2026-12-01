@@ -2,11 +2,11 @@
 type: topic
 title: VoiceOver reading order and grouping
 summary: "Hide decorative elements, group related controls with shouldGroupAccessibilityChildren, and fix a wrong order in SwiftUI with accessibilitySortPriority."
-aliases: [shouldGroupAccessibilityChildren, accessibilitySortPriority, "accessibility(hidden:)", reading order, focus order, hide decorative elements, sort priority]
+aliases: [shouldGroupAccessibilityChildren, accessibilitySortPriority, "accessibility(hidden:)", accessibilityHidden, reading order, focus order, hide decorative elements, sort priority]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339]
+sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339, a11y-custom-content p.118]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -87,6 +87,7 @@ containerView.shouldGroupAccessibilityChildren = true
 
 - The same layout reads differently in the two frameworks: the UIKit screen needs the container, the SwiftUI one built with a `VStack` doesn't. [@a11y-navigation pp.185-186]
 - p.186 says the SwiftUI `VStack` already gives the wanted order, then points to `.accessibilityElement(children: .contain)` for the same effect. The book doesn't say when the stack is not enough. [@a11y-navigation p.186]
+- The book prints two spellings for hiding a SwiftUI view: `.accessibility(hidden: true)` [@a11y-navigation p.177] and `.accessibilityHidden(true)` [@a11y-custom-content p.118].
 - **Not in the book:** the cited pages give UIKit no counterpart of `accessibilitySortPriority`; their only UIKit tool for the order is the grouping container. [@a11y-navigation pp.184-185; @a11y-swiftui pp.336-338]
 
 ## How to test
@@ -103,3 +104,5 @@ containerView.shouldGroupAccessibilityChildren = true
 - [Accessibility elements](accessibility-elements.md): which views are elements in the first place
 - [The VoiceOver rotor](voiceover-rotor.md): jumping between categories instead of reading in order
 - [Accessibility Inspector](accessibility-inspector.md): checking elements and their order
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen
+- Playbooks and checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md), [Make a list cell accessible](make-a-list-cell-accessible.md)

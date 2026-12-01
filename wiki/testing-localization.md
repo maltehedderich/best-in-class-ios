@@ -21,7 +21,7 @@ Three ways to see an app in another territory without touching the device's sett
 - If you need a SwiftUI view in both reading directions → inject `layoutDirection` into the environment of its previews. [@ux-localization pp.779-780]
 - If you need the running app in another locale, in UIKit or SwiftUI → add a launch argument to the scheme. [@ux-localization pp.780-781]
 - If you test one territory often → make a dedicated scheme for it instead of juggling launch arguments. [@ux-localization pp.782-783]
-- If you would otherwise change the region in the simulator's Settings app → use one of these instead; that route also needs a reboot. [@ux-localization p.783]
+- If you would otherwise change the region in the Simulator's Settings app → use one of these instead; that route also needs a reboot. [@ux-localization p.783]
 
 ## Setup
 
@@ -82,3 +82,6 @@ For a territory you test often [@ux-localization pp.782-783]:
 - [Text direction and length across languages](text-direction-and-length.md): what to fix when a direction or length test fails
 - [Localization checklist](localization-checklist.md): the review these tests feed
 - [Internationalization](internationalization.md): what to test for, touchpoint by touchpoint
+- [Color meaning across cultures](cultural-color-meaning.md): how the meaning of a color changes across cultures
+- [Measurement and MeasurementFormatter](measurement.md): storing and formatting units with `Measurement`
+- Playbooks that use this page: [Localize an app](localize-an-app.md)

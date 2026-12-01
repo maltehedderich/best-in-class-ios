@@ -119,3 +119,4 @@ For SwiftUI, the SwiftUI template is on [Prefetching, cell reuse and lazy stacks
 - [Cell layout cost and blended layers](cell-layout-and-blending.md): Auto Layout versus manual frames, cached heights, opaque backgrounds
 - [Image decoding and downsampling](image-downsampling.md): why images cost memory and time, and how to shrink them
 - [Launch and scrolling performance checklist](performance-checklist.md): review items for launch and lists
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

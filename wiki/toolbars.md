@@ -26,7 +26,7 @@ A toolbar looks much like a tab bar, but its job is to bring the common actions 
 - At compact size classes → a toolbar is a good place for actions. [@design-bars p.481]
 - When people enter data in a text control → consider a toolbar with custom items right above the keyboard, to dismiss the keyboard or to work with the focused data. [@design-bars p.487]
 - A keyboard toolbar can be as small as one Done button that ends editing, or a button for the next step. [@design-bars p.488]
-- Don't show a toolbar in a view that has a tab bar, unless the toolbar is an input accessory ([Tab bars](tab-bars.md)). [@design-bars p.488]
+- Don't show a toolbar in a view that has a tab bar, unless the toolbar is an input accessory ([Choosing the right bar](choosing-a-bar.md)). [@design-bars p.488]
 
 ## How it works
 
@@ -60,3 +60,5 @@ The chapter's API names belong to the navigation bar: its leading and trailing i
 - [Tab bars](tab-bars.md): the other bar at the bottom of the screen, for navigation
 - [Navigation bars](navigation-bars.md): where actions go at regular size classes, and the trailing items
 - [Navigation structure](navigation-structure.md): the navigation chapter's version of the toolbar rule, and why a toolbar action may still present a modal view
+- [Pull-down buttons](pull-down-buttons.md): pull-down buttons for actions on an item or a screen
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

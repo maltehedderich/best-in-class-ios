@@ -74,3 +74,4 @@ When the system has to free space, it purges tags in order of their preservation
 - [Showing onboarding once](onboarding-state.md): why onboarding must not wait for downloads
 - [Loading states](loading-states.md): what to show while an asset downloads
 - [Testing App Clips and their size](app-clip-testing-and-size.md): another download that must stay small
+- Playbooks that use this page: [Build the first-run experience](first-run-experience.md)

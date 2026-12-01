@@ -144,7 +144,7 @@ return [dragItem]
 
 ## Related
 
-- [Drag and drop](drag-and-drop.md): move, copy and reorder, drop-zone feedback, undo
+- [Drag and drop](drag-and-drop.md): move, copy and reorder, drop-zone feedback, undo; [Accessible drag and drop](accessible-drag-and-drop.md) names drag sources and drop points for VoiceOver
 - [NSItemProvider](nsitemprovider.md): the promise inside every `UIDragItem`
 - [Drag and drop in table and collection views](table-view-drag-and-drop.md): the index-path versions of these delegates
 - [Drag and drop in SwiftUI](drag-and-drop-swiftui.md): the SwiftUI side

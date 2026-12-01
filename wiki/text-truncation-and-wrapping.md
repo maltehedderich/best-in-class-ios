@@ -74,3 +74,4 @@ Compare the screen at a small and at a large text size. Everything readable at t
 - [Text that works](text-principles.md): the principle "wrap, don't clip" among the chapter's text rules
 - [Dynamic Type](dynamic-type.md): the size setting that makes text outgrow its space
 - [Testing Dynamic Type](dynamic-type-testing.md): checking the smallest and largest sizes
+- Playbooks and checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md), [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

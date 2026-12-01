@@ -6,7 +6,7 @@ aliases: [out of scope frameworks, not covered, ARKit, CarPlay, HomeKit, Apple P
 domains: [general]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15]
+sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15, a11y-voiceover p.50, design-color p.541]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -50,6 +50,8 @@ Almost every chapter has the same three parts; some topics, design topics among 
 | How it Works | A refresher on the API or topic for readers who need one; in some chapters this is most of the content |
 | Tips | A bullet-list breakdown of APIs, properties and techniques, where the book shows how far an API can go |
 
+Many chapters then close with a recap: "Three Key Takeaways" in VoiceOver, three numbered lessons [@a11y-voiceover p.50], and "The TL;DR" in Color, a Design chapter [@design-color p.541]. Each chapter's source card restates its recap.
+
 - The series is not a tutorial, though it has plenty of code samples. [@intro-how-to-use p.9]
 - It expects programming knowledge and teaches how to use Apple's APIs well, not how to program. [@intro-how-to-use p.13]
 
@@ -76,7 +78,8 @@ The out-of-scope list, sorted here by name; the book prints it as one list of 17
 - [Accessibility](accessibility.md): Book One, from VoiceOver to Dynamic Type
 - [Design](design.md): Book Two, the design process and visual design
 - [User experience](user-experience.md): Book Three, flows, input and interaction
-- [Technologies](technologies.md): Book Four, the iOS frameworks the book does cover
+- [iOS technologies and frameworks](technologies.md): Book Four, the iOS frameworks the book does cover
 - [Developer tooling](developer-tooling.md): the Journal's tips and the testing tools from the other books
+- [iPad](ipad.md): the iPad advice from every part in one place
 - [Privacy principles and permissions](privacy-principles.md): where a HealthKit authorization question lands
 - [Hardware keyboard support](hardware-keyboard-support.md): keyboards the book covers, unlike keyboard extensions

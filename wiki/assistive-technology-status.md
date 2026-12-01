@@ -118,3 +118,6 @@ UIAccessibility.post(notification: .resumeAssistiveTechnology, argument: pauseID
 - [VoiceOver](voiceover.md): what the screen reader needs from every screen
 - [Accessibility environment values in SwiftUI](accessibility-environment-values.md): all the SwiftUI accessibility values in one table
 - [Reacting to accessibility settings](accessibility-preferences.md): observing notifications with Combine and the `AXPublisher` wrapper
+- [Custom accessibility actions](custom-accessibility-actions.md): naming the action that stands in for the hidden favorite star
+- [Gesture-driven controls and navigation](accessible-gesture-controls.md): alternatives for controls that need a drag, slide or custom gesture
+- [Search](search.md): where search goes and the parts it is built from

@@ -89,3 +89,4 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 - [The share sheet](share-sheet.md): `UIActivityViewController`, excluded activities and the SwiftUI `ShareLink`
 - [Content types and custom UTTypes](uttype.md): declaring the type the wrapper reports
 - [Transferable](transferable.md): the SwiftUI counterpart of this wrapper
+- Playbooks that use this page: [Let people share and export content](share-content.md)

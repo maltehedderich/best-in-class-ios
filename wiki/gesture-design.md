@@ -73,3 +73,4 @@ Why complementary gestures work: the visible control keeps the action discoverab
 - [Undo and redo](undo-and-redo.md): shake and the other system entry points for undo
 - [Drag and drop](drag-and-drop.md): designing what the drag gesture moves
 - [Breaking conventions tactfully](breaking-conventions.md): when a custom interaction such as Things 3's drag and drop still feels at home
+- Checklists that use this page: [Design review checklist](design-review-checklist.md)

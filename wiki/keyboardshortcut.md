@@ -82,3 +82,4 @@ The first is Command-Return; the second is Return on an American keyboard setup,
 
 - [Hardware keyboard support](hardware-keyboard-support.md): the rules and the UIKit-versus-SwiftUI table
 - [UIKeyCommand and the menu builder](uikeycommand.md): the UIKit route, with categories and dimming
+- [Polish an app for iPad](polish-for-ipad.md): the whole iPad pass, of which keyboard shortcuts are one step

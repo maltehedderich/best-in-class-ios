@@ -87,3 +87,5 @@ The UIKit fix sets each label's color to `.label` and turns on `adjustsFontForCo
 - [Dynamic Type](dynamic-type.md): the rule behind the text-style fix
 - [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): `adjustsFontForContentSizeCategory` and friends
 - [Accessibility audit checklist](accessibility-audit-checklist.md): the full review that uses the audit as one step
+- [Testing Dynamic Type](dynamic-type-testing.md): testing text sizes with overrides, Control Center and previews
+- Playbooks that use this page: [Test a screen with assistive technologies](test-accessibility.md)

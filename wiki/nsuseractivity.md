@@ -14,7 +14,7 @@ last_reviewed: 2026-11-30
 
 # NSUserActivity
 
-`NSUserActivity` describes what the user is doing. The system hands it back to the app for state restoration, Handoff, Spotlight results, Siri Shortcuts, universal links, Quick Notes and scene targeting, so one well-formed activity serves several features [@ux-state-restoration p.737; @ux-handoff p.916]. Both UIKit and SwiftUI use it [@ux-state-restoration p.737].
+`NSUserActivity` describes what the user is doing. The system hands it back to the app for state restoration, Handoff, Spotlight results, Siri Shortcuts, Universal Links, Quick Notes and scene targeting, so one well-formed activity serves several features [@ux-state-restoration p.737; @ux-handoff p.916]. Both UIKit and SwiftUI use it [@ux-state-restoration p.737].
 
 ## When to use
 
@@ -109,3 +109,5 @@ myActivity.addUserInfoEntries(from: data)
 - [App Clips](app-clips.md): the same object carries the invocation URL
 - [Route every entry point through one function](route-user-activities.md): validate an activity once, then navigate
 - [Info.plist keys](info-plist-keys.md): the other keys the app declares
+- [Core Spotlight indexing](cssearchableindex.md): indexing items in Core Spotlight and keeping the index current
+- Playbooks that use this page: [Surface app content across the system](surface-app-content.md)

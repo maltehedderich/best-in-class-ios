@@ -83,3 +83,5 @@ return mockMetadata.map {
 - [Accessibility input labels](accessibility-input-labels.md): short spoken names for Voice Control, another fix for dense elements
 - [The VoiceOver rotor](voiceover-rotor.md): how users turn the rotor to "More Content"
 - [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md): one element per row, another answer to a dense element
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen
+- Playbooks that use this page: [Make a list cell accessible](make-a-list-cell-accessible.md)

@@ -76,3 +76,4 @@ The book's examples are screenshots of shipping apps:
 - [CloudKit](cloudkit.md): sync, which does not replace a local export
 - [AirDrop](airdrop.md), [AirPrint](airprint.md), [Drag and drop](drag-and-drop.md): the other routes out of the app
 - [Quick Look](quick-look.md): previewing files that reach the app but that it cannot open itself
+- Playbooks and checklists that use this page: [CloudKit sync checklist](cloudkit-sync-checklist.md), [Sync data with CloudKit](sync-data-with-cloudkit.md)

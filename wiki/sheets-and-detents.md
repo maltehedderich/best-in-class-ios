@@ -22,7 +22,7 @@ A sheet can stop halfway up the screen. It is still modal, but it leaves the con
 - If editable controls don't fit inline in a list of data → put them in a half-height sheet. The book calls it a good compromise that still avoids full modality. [@design-modality pp.503-504]
 - Don't write a custom view controller transition for a bottom sheet; UIKit supports one out of the box. [@ux-transitions p.771]
 - Configure the sheet through the presented controller's `sheetPresentationController`, a `UISheetPresentationController`: set its `detents`, then present the controller. [@ux-transitions pp.771-772]
-- If the interface is immersive, with no navigation bar or tab bar at the top (Maps) → consider placing search in a bottom sheet. [@ux-search pp.710-711]
+- In an immersive interface such as Maps, a bottom sheet can hold search; when to choose it is on [Search](search.md). [@ux-search pp.710-711]
 
 ## How it works
 

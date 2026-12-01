@@ -24,7 +24,7 @@ The system share sheet is the control people use every day to send content to ot
 - In SwiftUI → use `ShareLink`; it brings up the share sheet without wrapped UIKit code. [@ux-data-io p.985]
 - In UIKit → present a `UIActivityViewController` with the items you share. [@ux-data-io pp.984-985; @tech-airdrop pp.1043-1044]
 - If SwiftUI needs the controller's full power (excluded activities, a completion handler) → wrap `UIActivityViewController` in a representable. [@ux-data-io pp.984-985]
-- If you share text, images or URLs → AirDrop is offered with no extra work, in `ShareLink` and in `UIActivityViewController`. [@tech-airdrop pp.1043-1045]
+- If you share text, images or URLs → AirDrop is offered with no extra work; when it needs more is on [AirDrop](airdrop.md). [@tech-airdrop pp.1043-1045]
 - If an activity should not be offered → list it in `excludedActivityTypes`. The book excludes Facebook and Twitter, and sees no reason to exclude AirDrop. [@tech-airdrop pp.1044-1045]
 - If you share a custom model with `ShareLink` → make it `Transferable`. The book also passes a `SharePreview` built from the item's name. [@tech-airdrop p.1049]
 - For copy and paste, use `UIPasteBoard`, `UIPasteButton` or items in the system's editing menu. Don't query the pasteboard at launch or similar lifecycle points: iOS keeps showing an alert. The editing menu avoids it. [@ux-data-io p.983]

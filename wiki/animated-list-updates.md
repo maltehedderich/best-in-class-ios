@@ -106,3 +106,5 @@ datasource.apply(snap, animatingDifferences: true)
 - [Reloading data](reloading-data.md): when to animate a reload, how quietly, and when to skip the animation
 - [Empty states](empty-states.md): transitioning an empty data view in and out, and checking a snapshot for items
 - [Drag and drop in table and collection views](table-view-drag-and-drop.md): reordering rows with a diffable data source
+- [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md): prefetching, cell reuse and lazy stacks for smooth lists
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

@@ -58,4 +58,5 @@ Search on iOS follows established conventions, and the chapter teaches where to 
 - [Search](../wiki/search.md) · topic · pp.706-716
 - [Search tokens, scopes, suggestions and filters](../wiki/search-refinements.md) · topic · pp.713-714, pp.716-722
 - [Polish a list screen](../wiki/polish-a-list-screen.md) · playbook · pp.706-722
+- [Stress-test a design against real data](../wiki/design-robustness-checklist.md) · checklist · p.718
 <!-- /generated:derived -->

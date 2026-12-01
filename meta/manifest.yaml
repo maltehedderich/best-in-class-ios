@@ -153,9 +153,9 @@ clusters:
     type: topic
     title: VoiceOver reading order and grouping
     summary: "Hide decorative elements, group related controls with shouldGroupAccessibilityChildren, and fix a wrong order in SwiftUI with accessibilitySortPriority."
-    aliases: [shouldGroupAccessibilityChildren, accessibilitySortPriority, "accessibility(hidden:)", reading order, focus order, hide decorative elements, sort priority]
+    aliases: [shouldGroupAccessibilityChildren, accessibilitySortPriority, "accessibility(hidden:)", accessibilityHidden, reading order, focus order, hide decorative elements, sort priority]
     frameworks: [swiftui, uikit]
-    sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339]
+    sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339, a11y-custom-content p.118]
     links: [accessibilityelement-children, accessibilitynavigationstyle, accessible-navigation, flattening-accessibility-hierarchy]
   - slug: accessibility-scrolling
     type: topic
@@ -216,7 +216,7 @@ clusters:
     summary: "A two-finger VoiceOver gesture that works anywhere and runs the current screen's single most important action. Implement it only where one action clearly is that."
     aliases: [accessibilityPerformMagicTap, ".magicTap", two-finger double tap]
     frameworks: [swiftui, uikit]
-    sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88]
+    sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88, a11y-voiceover p.36]
     links: [uiaccessibilityaction, custom-accessibility-actions, voiceover-gestures]
   - slug: accessibility-custom-content
     type: topic
@@ -787,7 +787,7 @@ clusters:
     type: topic
     title: Playfulness
     summary: "Add small, optional delights only where they are not critical, stay out of the way and have a conventional alternative."
-    aliases: [delight, whimsy, physical metaphors, surprise and delight, novelty, Easter eggs, UIKitDynamics, playful copy]
+    aliases: [delight, whimsy, physical metaphors, surprise and delight, novelty, Easter eggs, UIKitDynamics, UIKit Dynamics, playful copy]
     sources: [design-playfulness pp.551-563]
     links: [app-voice, micro-animations, haptics, gesture-design]
   - slug: feedback-and-reinforcement
@@ -845,9 +845,9 @@ clusters:
     type: topic
     title: Navigation bars
     summary: "A navigation bar says where the user is and holds leading items, a title and trailing items. Put few items in it and move them per size class if needed."
-    aliases: [UIBarButtonItem, navigation bar, nav bar, title view, bar button position, leading and trailing items]
+    aliases: [UIBarButtonItem, navigation bar, nav bar, title view, bar button position, leading and trailing items, large title]
     frameworks: [swiftui, uikit]
-    sources: [design-bars pp.470-475, design-bars pp.486-487]
+    sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.467]
     links: [choosing-a-bar, toolbars, spring-loading, bar-material-appearance, navigation-structure]
   - slug: tab-bars
     type: topic
@@ -948,7 +948,7 @@ clusters:
     aliases: [inline editing, edit in place, persistent information, fewer popovers]
     domains: [design]
     platforms: [ipad]
-    sources: [design-modality pp.501-502, design-devices pp.579-581]
+    sources: [design-modality pp.501-502, design-devices pp.579-580]
     links: [modality, ipad-design, sidebars]
   - slug: custom-view-controller-transitions
     type: topic
@@ -1011,7 +1011,7 @@ clusters:
     type: topic
     title: Semantic colors
     summary: "Name colors by role, not by value. Use the system's semantic colors and define your own in an asset catalog with light, dark and high-contrast values."
-    aliases: [labelColor, systemBackgroundColor, dynamicProvider, asset catalogs, color set, dynamic colors, system colors, named colors, custom colors for Dark Mode]
+    aliases: [labelColor, systemBackgroundColor, dynamicProvider, asset catalogs, color set, dynamic colors, system colors, named colors, custom colors for Dark Mode, colorSchemeContrast]
     domains: [design, technologies]
     frameworks: [swiftui, uikit]
     sources: [design-color pp.530-532, tech-dark-mode p.1104, tech-dark-mode pp.1106-1109]
@@ -1133,14 +1133,14 @@ clusters:
     title: Design review checklist
     summary: "Checks for a screen or a flow: the three iOS themes, tactful departures, the right bar for each job, justified modals, no gesture-only actions, restrained color and feedback."
     aliases: [design review, UI review, HIG compliance review]
-    sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-feedback pp.518-520]
+    sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-color p.537, design-feedback pp.518-520]
     links: [ios-design-themes, choosing-a-bar, modality, gesture-design, color-hierarchy, feedback-and-reinforcement, design-robustness-checklist, copy-review-checklist]
   - slug: design-robustness-checklist
     type: checklist
     title: Stress-test a design against real data
-    summary: "Mockups assume ideal data. Check each screen with long and short text, the largest text size, right-to-left layout, Dark Mode and rotation."
+    summary: "Mockups assume ideal data. Check each screen with long and short text, no data, the largest text size, right-to-left layout, Dark Mode and rotation."
     aliases: [golden path check, happy path mockup, ideal data design]
-    sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194]
+    sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194, ux-reloading-data pp.866-867, ux-search p.718]
     links: [high-or-low-fidelity, dynamic-type-layout, text-direction-and-length, dark-mode, empty-states, dynamic-type-checklist]
   - slug: ipad
     type: hub
@@ -1205,7 +1205,7 @@ clusters:
     title: Deferring sign-up and login
     summary: "Let people use the app, or part of it, before you ask them to create an account or sign in."
     aliases: [guest mode, login wall, defer sign-up, sign in later]
-    sources: [ux-onboarding pp.625-627, design-scattering pp.421-422]
+    sources: [ux-onboarding p.625, design-scattering pp.421-422]
     links: [onboarding, paywall-timing, flow-sketching]
   - slug: launch-time
     type: topic
@@ -1649,7 +1649,7 @@ clusters:
     aliases: [continue on another device, hand off, Continuity, Handoff prerequisites, stopAccessingSecurityScopedResource, security-scoped file URL]
     domains: [ux, technologies]
     frameworks: [swiftui, uikit]
-    sources: [ux-handoff pp.913-924]
+    sources: [ux-handoff pp.913-924, ux-state-restoration p.742]
     links: [nsuseractivity, state-restoration, scene-entry-points, route-user-activities, universal-links]
   - slug: scene-entry-points
     type: api
@@ -2161,7 +2161,7 @@ clusters:
     summary: "Match each kind of content to a surface: Spotlight for things to find, App Shortcuts for actions, widgets for glanceable state, quick actions for frequent tasks."
     aliases: [system integration, make app content discoverable, app content outside the app]
     frameworks: [swiftui, uikit]
-    sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016]
+    sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016, tech-notifications p.1222]
     links: [spotlight, app-shortcuts, widgets, quick-actions, handoff, notifications, route-user-activities]
 
 - id: tech-widgets-notifications
@@ -2342,7 +2342,7 @@ clusters:
     summary: "Checks: permissions re-checked on use, tracking explained and switchable, content types on inputs, secrets in the keychain, sensitive screens gated, URLs validated."
     aliases: [privacy review, security review, privacy audit]
     frameworks: [swiftui, uikit]
-    sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415]
+    sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415, tech-safari p.1290]
     links: [privacy-principles, keychain, lacontext, text-content-types, custom-url-schemes, safari-view-controller]
 
 - id: tech-media
@@ -2575,5 +2575,5 @@ clusters:
     summary: "The five parts, the standard chapter layout, and the frameworks the book does not cover at all (ARKit, CarPlay, HomeKit, Apple Pay and others). Say so when a question falls outside."
     aliases: [out of scope frameworks, not covered, ARKit, CarPlay, HomeKit, Apple Pay, Wallet, MusicKit, Catalyst, AirPlay, chapter layout, how to use these books]
     domains: [general]
-    sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15]
+    sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15, a11y-voiceover p.50, design-color p.541]
     links: [accessibility, design, user-experience, technologies, developer-tooling]

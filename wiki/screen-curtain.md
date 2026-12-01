@@ -56,3 +56,6 @@ VoiceOver must be running; Screen Curtain only works on top of it [@a11y-voiceov
 - [Accessibility shortcuts for testing](accessibility-shortcuts.md): turning VoiceOver on and off quickly
 - [VoiceOver](voiceover.md): what the app must provide for the curtain test to pass
 - [Accessibility mindset](accessibility-mindset.md): why to use your own app this way
+- [Accessibility elements](accessibility-elements.md): which views are elements, and grouping views with `UIAccessibilityElement`
+- [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): a close button or an escape handler for every modal
+- [Accessible navigation](accessible-navigation.md): reaching every part of the app with VoiceOver and getting back out

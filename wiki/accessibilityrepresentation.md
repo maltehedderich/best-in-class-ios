@@ -88,5 +88,5 @@ Canvas { ctx, size in
 ## Related
 
 - [Make a custom control accessible](make-a-custom-control-accessible.md): where the stand-in fits among the other steps
-- [Accessibility element children](accessibilityelement-children.md): contain, combine and ignore
+- [accessibilityElement(children:)](accessibilityelement-children.md): contain, combine and ignore
 - [Accessible custom tab bars](custom-tab-bar-accessibility.md): the tab bar alternative to a representation

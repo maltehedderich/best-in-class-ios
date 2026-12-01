@@ -55,3 +55,4 @@ When this playbook is done, every element of a screen follows the accessibility 
 - [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md): Accessibility Inspector's Settings mode
 - [Support Dynamic Type on a screen](support-dynamic-type.md): the full route for text
 - [Accessibility audit checklist](accessibility-audit-checklist.md): reviewing the finished screen
+- [Test a screen with assistive technologies](test-accessibility.md): a test pass with each assistive technology, in order

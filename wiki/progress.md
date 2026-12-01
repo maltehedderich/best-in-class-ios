@@ -128,3 +128,4 @@ loader.work.publisher(for: \.completedUnitCount).sink { completedWork in
 - [Loading states](loading-states.md): when determinate loading is worth it, chunking work, and labels
 - [Loading controls](loading-controls.md): progress bar against refresh control and activity indicator
 - [NSBundleResourceRequest](nsbundleresourcerequest.md): download progress for on-demand resources
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

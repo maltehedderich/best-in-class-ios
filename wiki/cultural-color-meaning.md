@@ -69,3 +69,4 @@ Running the app in another region without changing the device is on [Testing oth
 - [Semantic colors](semantic-colors.md): Apple's role-named colors and the asset catalog
 - [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md): non-color cues and the color settings users turn on
 - [Testing other languages and regions](testing-localization.md): seeing the app in another territory
+- Playbooks and checklists that use this page: [Localization checklist](localization-checklist.md), [Localize an app](localize-an-app.md)

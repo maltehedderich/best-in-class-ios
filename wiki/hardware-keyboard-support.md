@@ -59,7 +59,7 @@ Sidebars, text fields and text views follow these conventions without extra code
 - The `keyCommands` route still works, so nothing fails at runtime. The cost shows in the overlay: one long uncategorized list, which is the main place people find shortcuts. [@ux-keyboards pp.879-880]
 - `.keyboardShortcut(.return)` maps to Command-Return, not Return alone. For Return without Command the book uses `.defaultAction`, which it reports as Return for US English. [@ux-keyboards p.883; @ux-keyboards p.885]
 - A UIKit shortcut on the legacy route needs two extra steps before it works: report that the controller can become first responder, then make it first responder. [@ux-keyboards pp.878-879]
-- **Not in the book:** the SwiftUI pages print no way to group shortcuts into an overlay category, to dim one, or to give it a title other than the button's text. [@ux-keyboards pp.881-885]
+- **Not in the book:** a SwiftUI way to group, dim or retitle shortcuts in the overlay; see [keyboardShortcut](keyboardshortcut.md#gotchas). [@ux-keyboards pp.881-885]
 - **Not in the book:** the UIKit samples bind the bare space bar (`input: " "`) and pass no modifier flags, so the pages do not show how to bind Command plus a key. [@ux-keyboards pp.880-881]
 
 ## How to test
@@ -77,3 +77,6 @@ When focus lands in the wrong place, the focus debugger on [Keyboard focus and s
 - [Keyboard focus and selection](keyboard-focus-navigation.md): arrow-key navigation in lists, the focus halo and focus debugging
 - [Pointer support](pointer-support.md): the other half of iPad input with a Magic Keyboard or trackpad
 - [Polish an app for iPad](polish-for-ipad.md): where keyboard support fits in the iPad routine
+- [What the book covers and what it leaves out](book-scope.md): what the book covers and the frameworks it leaves out
+- [Undo and redo](undo-and-redo.md): the system's undo entry points, action names and undo history
+- Checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md)

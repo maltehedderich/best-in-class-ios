@@ -51,6 +51,7 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 <!-- generated:derived -->
 - [Adapt with size classes, not device checks](../wiki/size-classes.md) · topic · pp.463-464
 - [Keeping the selected row highlighted](../wiki/row-selection-on-pop.md) · topic · pp.464-466
+- [Navigation bars](../wiki/navigation-bars.md) · topic · p.467
 - [Navigation on iPad](../wiki/navigation-on-ipad.md) · topic · pp.461-464
 - [Navigation structure](../wiki/navigation-structure.md) · topic · pp.450-461, pp.466-469
 - [Tab bars](../wiki/tab-bars.md) · topic · pp.454-455

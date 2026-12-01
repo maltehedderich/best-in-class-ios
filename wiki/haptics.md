@@ -87,3 +87,4 @@ static func hapticsSelectionFeedback() {
 - [Feedback generators](haptic-feedback-generators.md): the three UIKit generator classes, their styles and outcomes, and the `Haptics` wrapper
 - [Feedback and reinforcement](feedback-and-reinforcement.md): tactile feedback among the four kinds, and the caution against too much feedback
 - [Micro animations](micro-animations.md): the visual counterpart, such as a disabled element that jiggles while a haptic plays
+- [Playfulness](playfulness.md): small optional delights that stay out of the way

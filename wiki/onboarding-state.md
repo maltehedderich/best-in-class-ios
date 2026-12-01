@@ -128,3 +128,4 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 - [On-demand resources](on-demand-resources.md): downloading onboarding media after install, and the tag type for one-time assets
 - [Where launches and hand-ins arrive](scene-entry-points.md): the scene and app callbacks that run at launch
 - [Launch time](launch-time.md): keeping the work in `scene(_:willConnectTo:options:)` small
+- Playbooks that use this page: [Build the first-run experience](first-run-experience.md)

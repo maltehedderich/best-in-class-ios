@@ -79,5 +79,5 @@ extension View {
 ## Related
 
 - [Reduce Motion](reduce-motion.md): the setting this pattern serves most, in UIKit and SwiftUI
-- [Accessibility environment values](accessibility-environment-values.md): the settings you feed into the modifiers
+- [Accessibility environment values in SwiftUI](accessibility-environment-values.md): the settings you feed into the modifiers
 - [Bold Text and Button Shapes](bold-text-and-button-shapes.md): a border whose width is 0 when the setting is off, another inert value

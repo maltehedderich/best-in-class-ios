@@ -62,3 +62,4 @@ When the tab bar shows its background material, and how to change it: [Bar mater
 - [Bar materials and appearance](bar-material-appearance.md): the tab bar's background material and how to restyle it
 - [Toolbars](toolbars.md): the other bar at the bottom, for actions
 - [Search](search.md): when a tab-based app should give search a tab of its own
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

@@ -94,3 +94,4 @@ print("Current focus is on: \(String(describing: currentVoiceOverFocus))")
 - [Screen and layout change notifications](screen-change-notifications.md): moving VoiceOver focus after the screen changes
 - [Keyboard focus and selection](keyboard-focus-navigation.md): the focus a hardware keyboard moves on iPad
 - [Switch Control](switch-control.md): the switch users this focus also serves
+- [accessibilityPath](accessibilitypath.md): giving the VoiceOver focus frame the element's real shape

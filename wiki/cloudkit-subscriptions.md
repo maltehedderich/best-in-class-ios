@@ -74,3 +74,4 @@ completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
 - [CloudKit databases, zones, records and change tokens](cloudkit-data-model.md): the databases, zones and tokens a subscription reports on
 - [Syncing with CKSyncEngine](cksyncengine-rules.md): the engine route, which manages subscriptions for you
 - [Notifications](notifications.md): permission-based alert pushes, which these silent pushes do not need
+- Playbooks and checklists that use this page: [Notification checklist](notification-checklist.md), [Sync data with CloudKit](sync-data-with-cloudkit.md)

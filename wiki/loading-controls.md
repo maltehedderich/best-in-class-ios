@@ -55,3 +55,5 @@ The refresh control is a known pattern on iOS, which makes it easy to fit into m
 
 - [Loading states](loading-states.md): determinate or indeterminate, thresholds, labels and skeleton UI
 - [Progress, ProgressView and UIProgressView](progress.md): a progress bar driven by a `Progress` object in SwiftUI and UIKit
+- [Search tokens, scopes, suggestions and filters](search-refinements.md): tokens, scopes, suggestions and filters
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

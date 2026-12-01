@@ -63,3 +63,6 @@ The full audit workflow is on [Auditing a screen with Accessibility Inspector](a
 - [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md): the settings that change your colors after you chose them
 - [Semantic colors](semantic-colors.md): system colors that start with good contrast, and the Dark Mode chapter's targets for custom colors
 - [Dark Mode](dark-mode.md): the appearance where contrast mistakes are easiest to make
+- [Color starts with typography](color-hierarchy.md): ranking content with text colors and their shades
+- [Reduce Transparency](reduce-transparency.md): opaque backgrounds instead of blur
+- Checklists that use this page: [Dark Mode checklist](dark-mode-checklist.md), [Design review checklist](design-review-checklist.md)

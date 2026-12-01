@@ -90,3 +90,4 @@ The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.m
 - [UIFontMetrics](uifontmetrics.md): scaling custom controls, borders and sizes that are not images
 - [SF Symbols](sf-symbols.md): system glyphs, sized like text
 - [Testing Dynamic Type](dynamic-type-testing.md): switching to accessibility sizes while the app runs
+- Playbooks and checklists that use this page: [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

@@ -135,3 +135,4 @@ case .accountChange(let change):
 - [CKSyncEngine](cksyncengine.md): the configuration, queueing, batch and event API this example uses
 - [Syncing with CKSyncEngine](cksyncengine-rules.md): the rules the example follows, such as zone creation and token saving
 - [iCloud account status and changes](cloudkit-account-status.md): the sign-out reset the example leaves out
+- Playbooks that use this page: [Sync data with CloudKit](sync-data-with-cloudkit.md)

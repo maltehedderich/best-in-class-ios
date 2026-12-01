@@ -66,8 +66,8 @@ class SlideControl: UIView {
 - The overrides return a `Bool` even where your own method has no notion of failing; wrap the call rather than changing the method. [@a11y-actions pp.85-86]
 - **Not in the book:** pp.77-78 list `accessibilityIncrement()` and `accessibilityDecrement()`, but print no sample and do not say what else an element needs before VoiceOver offers them. The `.adjustable` trait appears once, in a trait sample that does not mention these methods ([Accessibility traits](accessibility-traits.md)). [@a11y-actions pp.77-78; @a11y-voiceover p.41]
 - The activate gesture differs by page. a11y-voiceover p.48 says a double tap on the element, as does the one-finger gesture list on p.36. a11y-actions p.85 says a two-finger tap. [@a11y-voiceover p.36; @a11y-voiceover p.48; @a11y-actions p.85]
-- The Magic Tap gesture differs by page too. The text in the book's Magic Tap sample says "Double tap with two fingers" (pp.81-82), and the gesture list on a11y-voiceover p.36 has a two-finger double tap that starts or stops the current action. p.87 says a two-finger tap anywhere on the screen. [@a11y-actions pp.81-82; @a11y-actions p.87; @a11y-voiceover p.36]
-- Magic Tap stands for the whole view, not for one element: a messaging app sends, a VoIP app answers and hangs up, a podcast player plays and pauses. [@a11y-actions p.87]
+- The Magic Tap gesture is printed as a two-finger double tap and as a two-finger tap; both, with pages, are on [Magic Tap](magic-tap.md#pitfalls). [@a11y-actions pp.81-82; @a11y-actions p.87]
+- Magic Tap stands for the whole view, not for one element; which action to give it is on [Magic Tap](magic-tap.md). [@a11y-actions p.87]
 - Printed typos: `UIAccessibilitySCrollDirection` is `UIAccessibilityScrollDirection`, `UIAccessiblityAction` is `UIAccessibilityAction`, and `accessibilityMagicTap` is `accessibilityPerformMagicTap`. [@a11y-actions p.78; @a11y-actions p.81; @a11y-actions p.87]
 
 ## Related
@@ -79,3 +79,5 @@ class SlideControl: UIView {
 - [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): `accessibilityPerformEscape`
 - [Accessibility traits](accessibility-traits.md): the trait list, `.adjustable` included
 - [VoiceOver gestures](voiceover-gestures.md): every VoiceOver gesture the book lists
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen
+- Playbooks that use this page: [Make a custom control accessible](make-a-custom-control-accessible.md)

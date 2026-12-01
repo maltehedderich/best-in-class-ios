@@ -100,3 +100,4 @@ Breaking on `perform()` while an intent runs from the Shortcuts app is on [AppIn
 - [Interactive widgets](interactive-widgets.md): the same intent behind a widget's button or toggle
 - [Surface app content across the system](surface-app-content.md): App Shortcuts next to Spotlight, widgets and quick actions
 - [Accessibility shortcuts for testing](accessibility-shortcuts.md): ready-made Siri Shortcuts that toggle accessibility features
+- [Widgets](widgets.md): timelines, the refresh budget and a first widget

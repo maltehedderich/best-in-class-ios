@@ -74,3 +74,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [simctl](simctl.md): sending payloads to the Simulator
 - [CloudKit subscriptions and silent pushes](cloudkit-subscriptions.md): background notifications that signal changed data
 - [Privacy principles and permissions](privacy-principles.md): asking for any permission in context
+- [Privacy and security checklist](privacy-and-security-checklist.md): the privacy and security checks

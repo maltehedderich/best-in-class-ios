@@ -64,3 +64,4 @@ Wallet shows the sparse end of the scale: a title and one bold add item in the t
 - [Bar materials and appearance](bar-material-appearance.md): when a bar shows its background, and how to restyle it
 - [Navigation structure](navigation-structure.md): hierarchical, flat or experience-driven navigation, the choice that comes before the bars
 - [Choose navigation and bars for an app](choose-navigation-and-bars.md): the whole decision in order, from structure to bars to iPad
+- Checklists that use this page: [Design review checklist](design-review-checklist.md)

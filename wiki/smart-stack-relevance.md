@@ -110,3 +110,4 @@ struct FavoriteTeamEntry: TimelineEntry {
 - [Widgets](widgets.md): when a widget is worth building, and why one useful widget comes first
 - [TimelineProvider and the widget building blocks](timelineprovider.md): the entries and kinds that the relevance APIs refer to
 - [AppIntent](appintent.md): the intents that get donated
+- Playbooks and checklists that use this page: [Widget checklist](widget-checklist.md), [Add a widget](add-a-widget.md)

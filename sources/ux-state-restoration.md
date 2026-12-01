@@ -47,6 +47,7 @@ State restoration lets an app reopen at the last task the user was in, using a s
 ## Derived pages
 
 <!-- generated:derived -->
+- [Handoff](../wiki/handoff.md) · topic · p.742
 - [State restoration](../wiki/state-restoration.md) · topic · pp.736-745, pp.747-752
 - [NSUserActivity](../wiki/nsuseractivity.md) · api · pp.737-740, p.748
 - [State restoration in SwiftUI](../wiki/state-restoration-swiftui.md) · api · pp.743-747, pp.750-752

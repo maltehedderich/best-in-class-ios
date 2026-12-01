@@ -67,5 +67,6 @@ label.numberOfLines = 0
 
 - [Accessibility Inspector](accessibility-inspector.md): how to open the tool and choose a process
 - [Testing Dynamic Type](dynamic-type-testing.md): how to test every text size
-- [Accessibility preferences](accessibility-preferences.md): what to do for each toggled setting
-- [Dynamic Type layout](dynamic-type-layout.md): adapting layouts so large text does not clip
+- [Reacting to accessibility settings](accessibility-preferences.md): what to do for each toggled setting
+- [Layouts that survive large text](dynamic-type-layout.md): adapting layouts so large text does not clip
+- Playbooks that use this page: [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md), [Test a screen with assistive technologies](test-accessibility.md)

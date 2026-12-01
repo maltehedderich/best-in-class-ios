@@ -107,3 +107,7 @@ The Inspector chapter's header fix in UIKit is one assignment, `summaryLabel.acc
 - [Accessibility scrolling and page turns](accessibility-scrolling.md): the page-turn trait for custom paging views
 - [Switch Control](switch-control.md): the not-enabled trait and other ways to mark interactivity
 - [Accessibility Inspector](accessibility-inspector.md): reading an element's traits in a running app
+- [Bold Text and Button Shapes](bold-text-and-button-shapes.md): thicker custom borders and outlined text buttons
+- [UIAccessibilityCustomRotor](uiaccessibilitycustomrotor.md): rotor objects and the search predicate in UIKit
+- [VoiceOver](voiceover.md): what VoiceOver needs from every screen
+- Playbooks and checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md), [Make a custom control accessible](make-a-custom-control-accessible.md)

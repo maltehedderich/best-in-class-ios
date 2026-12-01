@@ -28,7 +28,7 @@ Who the app is for is the second question to answer before design; it works toge
 - Keep the mission statement and change the execution for the audience (table below). [@design-your-app pp.408-409]
 - If the reason for the app is "this exists already, but I can do it better" → go ahead; the book counts that as a good reason. Respect the saturation, be realistic about your chances, and make up in execution what you lack in originality. [@design-your-app p.413]
 - Plan to ship on iPad, in version one or shortly after. How to do it lean is on [Designing for iPad](ipad-design.md). [@design-your-app p.414]
-- Pick a few North Star apps that you look up to, keep them on your home screen, and go back to them early and whenever you are stuck. [@design-your-app p.415]
+- Pick a few North Star apps that you look up to, keep them on your Home Screen, and go back to them early and whenever you are stuck. [@design-your-app p.415]
 
 ## How it works
 
@@ -42,7 +42,7 @@ The same MiniStocks mission statement, carried out for three audiences [@design-
 
 What looked like a general audience for MiniStocks was really an audience of finance beginners [@design-your-app p.409].
 
-The bonus questions supplement the three main ones and never replace them; the author keeps asking them throughout the process [@design-your-app p.413]. The book's reason to plan for iPad: AutoLayout, SwiftUI and UIKit make it easier than ever, and adapting to many form factors is part of good iOS design even on iPhone alone [@design-your-app p.414].
+The bonus questions supplement the three main ones and never replace them; the author keeps asking them throughout the process [@design-your-app p.413]. The book's reason to plan for iPad: Auto Layout, SwiftUI and UIKit make it easier than ever, and adapting to many form factors is part of good iOS design even on iPhone alone [@design-your-app p.414].
 
 ## Examples
 

@@ -6,7 +6,7 @@ aliases: [inline editing, edit in place, persistent information, fewer popovers]
 domains: [design]
 frameworks: []
 platforms: [ipad]
-sources: [design-modality pp.501-502, design-devices pp.579-581]
+sources: [design-modality pp.501-502, design-devices pp.579-580]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -22,7 +22,7 @@ iPad has more room, so a design should lean on modals less: a modal covers a lot
 - If a sidebar can hold what a modal used to show → keep it there, always visible, and fall back to the modal at compact sizes. [@design-modality pp.501-502]
 - Let people rename items, change quantities and edit other text in place instead of presenting a view to edit them. This holds on iPhone too. [@design-modality p.502; @design-devices p.579]
 - Move information to a place where it stays on screen, to use the extra room. If you can show more information tactfully, the book recommends doing it. [@design-devices p.579]
-- Design for how iPad is used: people there want to see and do more and probably have more time, while on iPhone they want to see or do something quickly. [@design-devices p.580]
+- Design for how iPad is used, as [Designing for iPad](ipad-design.md) describes: people there want to see and do more. [@design-devices p.580]
 
 ## How it works
 
@@ -54,3 +54,5 @@ Branching the layout by size class is on [Adapt with size classes, not device ch
 - [Designing for iPad](ipad-design.md): the other iPad design principles, multitasking included
 - [Sidebars](sidebars.md): the persistent place where former modals can live
 - [Adapt with size classes, not device checks](size-classes.md): branching the layout on the horizontal size class
+- [Modal presentation styles](modal-presentation-styles.md): sheet, full-screen and popover styles, and how each is dismissed
+- Playbooks that use this page: [Polish an app for iPad](polish-for-ipad.md)

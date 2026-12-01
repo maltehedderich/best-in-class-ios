@@ -82,3 +82,5 @@ someLbl.font = .systemFont(ofSize: 20,
 - [Text content types](text-content-types.md): autofill and the right keyboard for text inputs
 - [Custom actions in the text edit menu](edit-menu-custom-actions.md): adding your own actions next to Cut, Copy and Paste
 - [ViewThatFits](viewthatfits.md): showing a shorter string when the longer one does not fit
+- [Safe areas](safe-area.md): keeping content clear of the notch, Dynamic Island and home indicator
+- Checklists that use this page: [Dynamic Type and text checklist](dynamic-type-checklist.md)

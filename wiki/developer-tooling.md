@@ -79,6 +79,6 @@ The Journal, the book's closing part, is a set of short entries, each one tip th
 - [What the book covers and what it leaves out](book-scope.md): the five parts, and the frameworks no page here can help with
 - [Accessibility](accessibility.md): the assistive technologies the Inspector and the shortcuts test, and [Screen Curtain](screen-curtain.md) for VoiceOver with the display off
 - [User experience](user-experience.md): [Launch time](launch-time.md) and localization, which the launch and language tools measure
-- [Technologies](technologies.md): App Clips, notifications and [ProcessInfo](processinfo.md), which the tools above exercise
+- [iOS technologies and frameworks](technologies.md): App Clips, notifications and [ProcessInfo](processinfo.md), which the tools above exercise
 - [Design](design.md): the design process, outside the toolbelt
 - [Image decoding and downsampling](image-downsampling.md): the fix behind the book's vmmap example

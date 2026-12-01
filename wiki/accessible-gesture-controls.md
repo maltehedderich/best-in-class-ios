@@ -59,8 +59,8 @@ The fix overrides `accessibilityActivate()` in the control, calls `fullSlidePerf
 ## Pitfalls
 
 - A VoiceOver user may not be able to complete a slide or a similar gesture at all; without the override, the task stays out of reach. [@a11y-voiceover p.48]
-- The book names two activate gestures: a double tap on the element (a11y-voiceover p.48) and a two-finger tap (a11y-actions p.85). See [VoiceOver gestures](voiceover-gestures.md#pitfalls). [@a11y-voiceover p.48; @a11y-actions p.85]
-- Flattening a cell takes its subviews out of the accessibility engine on purpose; their functions are lost unless you expose them again. [@a11y-actions p.84]
+- The book names two activate gestures: a double tap on the element (a11y-voiceover p.48) and a two-finger tap (a11y-actions p.85). See [UIAccessibilityAction](uiaccessibilityaction.md#gotchas). [@a11y-voiceover p.48; @a11y-actions p.85]
+- Flattening a cell hides its subviews' functions on purpose; see [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md#pitfalls). [@a11y-actions p.84]
 - **Not in the book:** the cited pages show the activate override in UIKit only and give no SwiftUI route for a drag or slide control. SwiftUI's action modifiers are on [Custom accessibility actions](custom-accessibility-actions.md). [@a11y-voiceover pp.48-49]
 - **Not in the book:** p.189 says to add a navigation button while VoiceOver is active, but shows no code for it. Checking whether VoiceOver runs is on [Detecting assistive technologies](assistive-technology-status.md). [@a11y-navigation p.189]
 
@@ -81,3 +81,5 @@ The fix overrides `accessibilityActivate()` in the control, calls `fullSlidePerf
 - [Labels, hints and values](accessibility-labels-hints-values.md): writing the fuller labels and hints
 - [Detecting assistive technologies](assistive-technology-status.md): knowing when VoiceOver is running
 - [VoiceOver gestures](voiceover-gestures.md): what VoiceOver users can do instead of your gesture
+- [Supporting Zoom](zoom-support.md): making custom gestures and content work with Zoom
+- Checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md)

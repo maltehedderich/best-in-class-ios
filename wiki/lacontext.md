@@ -118,3 +118,4 @@ Form {
 - [Keychain storage](keychain.md): storing secrets, the other half of protecting credentials
 - [Materials and vibrancy](materials-and-vibrancy.md): the material the sample uses for the cover
 - [Info.plist keys](info-plist-keys.md): the Face ID usage description among the other keys
+- Checklists that use this page: [Privacy and security checklist](privacy-and-security-checklist.md)

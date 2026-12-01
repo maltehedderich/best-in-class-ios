@@ -50,9 +50,11 @@ VoiceOver support means exposing accurate accessibility elements and keeping the
 - [Flattening the accessibility hierarchy](../wiki/flattening-accessibility-hierarchy.md) · topic · pp.43-45
 - [Gesture-driven controls and navigation](../wiki/accessible-gesture-controls.md) · topic · pp.47-49
 - [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.42-43
+- [Magic Tap](../wiki/magic-tap.md) · topic · p.36
 - [Screen and layout change notifications](../wiki/screen-change-notifications.md) · topic · pp.37-39
 - [VoiceOver](../wiki/voiceover.md) · topic · pp.34-39, pp.45-50
 - [VoiceOver gestures](../wiki/voiceover-gestures.md) · topic · pp.36-37, p.48
+- [What the book covers and what it leaves out](../wiki/book-scope.md) · topic · p.50
 - [UIAccessibilityAction](../wiki/uiaccessibilityaction.md) · api · p.36, p.41, pp.48-49
 - [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · p.40, pp.47-49
 - [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) · playbook · pp.43-45

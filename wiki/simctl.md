@@ -94,3 +94,7 @@ Video files can be .mov, .h264, .mp4 or .fmp4. Screenshots also work with CMD+S 
 - [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): the notification code and the payload shape
 - [Choose and build a deep-link strategy](deep-linking.md): where `openurl` fits in link testing
 - [Developer tooling](developer-tooling.md): the other command-line tools
+- [Custom URL schemes](custom-url-schemes.md): registering a scheme, opening other apps and validating incoming URLs
+- [Notifications](notifications.md): earning trust for notifications, the permission prompt and interruption levels
+- [Universal Links and the site association file](universal-links.md): the site association file, and when Universal Links beat schemes
+- Checklists that use this page: [Notification checklist](notification-checklist.md)

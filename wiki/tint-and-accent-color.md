@@ -40,3 +40,5 @@ iOS apps have a tint color, and the system applies it in several places; the bac
 - [Color starts with typography](color-hierarchy.md): the tint on rows that lead somewhere, so they read as tappable
 - [Semantic colors](semantic-colors.md): one named color with light, dark and accessibility values
 - [SFSafariViewController](sfsafariviewcontroller.md): matching the Safari view's bars to the app's tint
+- [App themes](app-themes.md): what an app-wide theme costs and when to decide on one
+- [SF Symbols rendering modes](sf-symbols-rendering-modes.md): the rendering modes, with SwiftUI and UIKit recipes

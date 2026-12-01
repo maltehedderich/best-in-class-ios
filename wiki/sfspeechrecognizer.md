@@ -27,7 +27,7 @@ The Speech framework mostly revolves around one class, `SFSpeechRecognizer`. It 
 - Add `NSSpeechRecognitionUsageDescription` to the Info.plist with a description that says plainly what you do with the audio. [@tech-machine-learning p.1179]
 - Get the user's consent first. Unlike the other ML APIs in the chapter, Speech needs it. [@tech-machine-learning p.1179]
 - Assume a network connection: some languages work locally, others do not, and the system alert says the text is processed on Apple's servers. [@tech-machine-learning p.1179]
-- Run live transcription on a device; the book says it does not work in the simulator. [@tech-machine-learning p.1179]
+- Run live transcription on a device; the book says it does not work in the Simulator. [@tech-machine-learning p.1179]
 
 ## Symbols
 
@@ -79,3 +79,4 @@ task = recognizer.recognitionTask(with: request) { result, error in
 - [Apple's machine learning frameworks](machine-learning-frameworks.md): the routing decision and why Speech differs from the other frameworks
 - [Privacy principles and permissions](privacy-principles.md): asking for consent and explaining it
 - [Info.plist keys](info-plist-keys.md): where usage description keys go
+- [Sound classification](snclassifysoundrequest.md): classifying sounds in a file or a live stream

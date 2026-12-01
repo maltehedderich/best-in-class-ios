@@ -119,3 +119,5 @@ Turning Voice Control on and reading its overlays is on [Voice Control](voice-co
 - [Voice Control](voice-control.md): the other technology for users with motor disabilities, and its overlays for a quick check
 - [Detecting assistive technologies](assistive-technology-status.md): which technologies are running, observing changes, and pausing Switch Control
 - [Accessibility traits](accessibility-traits.md): the button and not-enabled traits
+- [Accessibility focus](accessibility-focus.md): observing and moving the focus of assistive technologies
+- Playbooks that use this page: [Make a custom control accessible](make-a-custom-control-accessible.md)

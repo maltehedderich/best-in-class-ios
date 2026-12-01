@@ -115,3 +115,4 @@ override var editingInteractionConfiguration: UIEditingInteractionConfiguration 
 - [Feedback and reinforcement](feedback-and-reinforcement.md): reversible feedback, one of the four kinds of feedback
 - [Hardware keyboard support](hardware-keyboard-support.md): keyboard shortcuts beyond undo and redo
 - [Drag and drop](drag-and-drop.md): the drop flows that the undo banner covers
+- [Gesture design](gesture-design.md): gestures as shortcuts, never as the only way to an action

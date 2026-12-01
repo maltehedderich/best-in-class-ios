@@ -102,3 +102,5 @@ self.layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
 - [Custom fonts and weights with Dynamic Type](dynamic-type-custom-fonts.md): when a custom font is worth it, and the SwiftUI route
 - [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): the opt-in and the size-change notification
 - [Scaling images at accessibility sizes](image-scaling-for-accessibility-sizes.md): glyphs that grow with text, and arbitrary custom controls
+- [Dynamic Type](dynamic-type.md): text styles instead of fixed point sizes
+- Playbooks and checklists that use this page: [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

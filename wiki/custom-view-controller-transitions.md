@@ -27,7 +27,7 @@ In UIKit, every time one view controller presents another, a view controller tra
 - If users may open the wrong item by accident → consider an interactive transition, so a swipe can cancel it before it finishes, as in Photos. Being in control simply feels better, the book argues. [@ux-transitions p.754]
 - Consider a custom transition in onboarding or early in the app, where it can impress people, but keep it light: a weighty one there can lose them for good. [@ux-transitions p.771]
 - Start the transition in two steps: set the presented controller's `modalPresentationStyle` to `.custom`, then assign your delegate to its `transitioningDelegate`. [@ux-transitions p.768]
-- Keep a strong reference to the transitioning delegate; the author keeps it as a private constant on the presenting controller. [@ux-transitions p.760]
+- Keep a strong reference to the transitioning delegate; where the author keeps it is on [Transitioning delegate and animators](uiviewcontrolleranimatedtransitioning.md). [@ux-transitions p.760]
 - You don't create or subclass the transition coordinator or the transitioning contexts; UIKit hands them to you when you need them. [@ux-transitions p.767]
 - In SwiftUI → link the outgoing and incoming views through a namespace with `.matchedGeometryEffect`. SwiftUI presentations work differently, but this is the closest match. [@ux-transitions pp.772-773]
 
@@ -75,7 +75,7 @@ myViewController.transitioningDelegate = myCustomTransitioningDelegate
 ## Pitfalls
 
 - A common misconception: the animator does not decide where the presented view ends up. The presentation controller supplies the final frame, and the animator reads it from the transitioning context. [@ux-transitions p.761; @ux-transitions pp.769-770]
-- The book disagrees with itself on the style: p.768 says a custom transition starts with `.custom`, while the sample on p.761 sets `.overFullScreen` together with a custom `transitioningDelegate`. [@ux-transitions p.761; @ux-transitions p.768]
+- The book names two presentation styles to start a custom transition with, `.custom` and `.overFullScreen`; both are on [Modal presentation styles](modal-presentation-styles.md#pitfalls). [@ux-transitions p.761; @ux-transitions p.768]
 - There are two context types: the animator receives a `UIViewControllerContextTransitioning`, the coordinator's closures a `UIViewControllerTransitionCoordinatorContext`. They do much the same under different names. [@ux-transitions p.768]
 - The API is confusing at first: some objects are yours, some are UIKit's, and you need only some of them. The author suggests rereading the section and working through his sample project. [@ux-transitions pp.758-759; @ux-transitions p.769]
 - **Not in the book:** the code that turns the drag into the interactive transition's progress. p.767 says it sits at the bottom of the sample's presentation controller file, but does not print it. [@ux-transitions p.767]
@@ -97,3 +97,4 @@ VoiceOver dismissal of a custom-transition sheet is on [Dismissing modals with V
 - [Half-height sheets and detents](sheets-and-detents.md): the bottom sheet that needs no custom transition
 - [Micro animations](micro-animations.md): purpose and timing of smaller animations
 - [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): the exit a custom presentation owes VoiceOver users
+- [Navigation bars](navigation-bars.md): what goes in a navigation bar and how its items move per size class

@@ -77,3 +77,5 @@ Which style to use, and how to round, is a question the book leaves to the desig
 - [Measurement and MeasurementFormatter](measurement.md): units that follow the user's locale
 - [Loading states](loading-states.md): progress labels, and when to add text to a long load
 - [Copy review checklist](copy-review-checklist.md): checks for dates, numbers and plurals in a review
+- [Internationalization](internationalization.md): designing for a global audience from the start
+- Playbooks that use this page: [Localize an app](localize-an-app.md)

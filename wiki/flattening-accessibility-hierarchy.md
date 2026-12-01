@@ -23,7 +23,7 @@ Flattening gathers several pieces of information, such as the labels of a table 
 - Put every fact about the item into that label, so no value is read apart from the item it belongs to. The book's label runs title, platform, rating, then favorite state: "Mass Effect, on Xbox. Rated 4.5/5 - favorited." [@a11y-voiceover pp.43-44]
 - After flattening, expose what the hidden children could do (the favorite star) through custom actions, `accessibilityActivate` or another accessibility API. [@a11y-actions pp.83-84]
 - In SwiftUI, flatten with `.accessibilityElement(children: .combine)`, or set one `accessibilityLabel` on the row view as the book's game list does. [@a11y-swiftui p.325; @a11y-voiceover p.44]
-- If the children are custom interactive controls → try on a device what `.combine` keeps. Stock `Button`s become custom actions; more customized controls may not. [@a11y-swiftui p.326]
+- If the children are custom interactive controls → check on a device what `.combine` keeps; see [accessibilityElement(children:)](accessibilityelement-children.md#gotchas). [@a11y-swiftui p.326]
 
 ## How it works
 
@@ -84,3 +84,7 @@ With VoiceOver on, one swipe should move exactly one row and read all of it [@a1
 - [Make a list cell accessible](make-a-list-cell-accessible.md): the full procedure for a cell
 - [Accessibility elements](accessibility-elements.md): grouping with `UIAccessibilityElement` instead of the whole cell
 - [VoiceOver](voiceover.md): why information overload matters
+- [Customized accessibility content](accessibility-custom-content.md): secondary details that VoiceOver reads only on request
+- [Accessible drag and drop](accessible-drag-and-drop.md): naming drag sources and drop points for VoiceOver
+- [VoiceOver reading order and grouping](voiceover-reading-order.md): hiding, grouping and ordering elements for VoiceOver
+- Playbooks that use this page: [Make a custom control accessible](make-a-custom-control-accessible.md)

@@ -129,3 +129,5 @@ struct MyIntent: AppIntent {
 - [App Shortcuts](app-shortcuts.md): what makes a good shortcut, how many, and sharing code with widgets
 - [AppShortcutsProvider](appshortcutsprovider.md): the struct that hands intents to the system, with phrases and symbols
 - [Interactive widgets](interactive-widgets.md): the same intent behind a widget's button or toggle
+- [Smart Stack relevance](smart-stack-relevance.md): raising a widget's rank in Smart Stacks
+- Playbooks that use this page: [Add a widget](add-a-widget.md), [Surface app content across the system](surface-app-content.md)

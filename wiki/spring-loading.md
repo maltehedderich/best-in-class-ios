@@ -55,3 +55,5 @@ view.addInteraction(spring)
 - [Drag and drop](drag-and-drop.md): the drags that spring loading works with, drop zones and multi-item drags
 - [Navigation bars](navigation-bars.md): the bar items that can be spring-loaded
 - [Polish an app for iPad](polish-for-ipad.md): drag and drop among the other iPad work
+- [Navigation structure](navigation-structure.md): hierarchical, flat and experience-driven navigation
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

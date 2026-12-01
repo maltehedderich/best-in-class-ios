@@ -128,3 +128,4 @@ for stroke in canvas.drawing.strokes {
 - [Apple Pencil interactions](apple-pencil-interactions.md): drawing policy, double tap, the screenshot gesture and Scribble
 - [Dark Mode](dark-mode.md): how the rest of the app adapts to the dark appearance
 - [iPad](ipad.md): the other iPad features, Apple Pencil among them
+- Playbooks that use this page: [Polish an app for iPad](polish-for-ipad.md)

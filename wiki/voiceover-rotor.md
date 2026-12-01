@@ -24,7 +24,7 @@ The rotor (the book's "Rotor Control") is VoiceOver's dial for moving by categor
 - If the category exists in `SystemRotorType` but the system doesn't offer it on your screen (images) → create the rotor with that system type instead of a name. It then appears under the system's name ("Images"). [@a11y-rotor pp.69-70]
 - Assign rotors to the view whose content they navigate; they are offered while that view has focus. Collecting children's rotors on a parent: see [UIAccessibilityCustomRotor](uiaccessibilitycustomrotor.md#gotchas). [@a11y-rotor p.68]
 - If a custom rotor doesn't appear → check that the items you return are accessibility elements with a navigational trait; static text does nothing for a rotor. [@a11y-rotor pp.73-74]
-- In SwiftUI, if a view without the container trait should join a rotor → you may need `.accessibilityElement(children: .combine)` on it. `List` and `LazyVStack` have the trait already. [@a11y-rotor p.74]
+- In SwiftUI, a view without the container trait may need extra work to join a rotor; see [accessibilityRotor](accessibilityrotor.md#gotchas). [@a11y-rotor p.74]
 
 ## How it works
 
@@ -83,3 +83,8 @@ Turn VoiceOver on, twist two fingers to find your rotor in the dial, then swipe 
 - [Accessibility traits](accessibility-traits.md): the traits the system rotors rely on
 - [VoiceOver gestures](voiceover-gestures.md): the rotor twist and the other gestures
 - [VoiceOver](voiceover.md): the screen reader the rotor belongs to
+- [Customized accessibility content](accessibility-custom-content.md): secondary details that VoiceOver reads only on request
+- [Accessible navigation](accessible-navigation.md): reaching every part of the app with VoiceOver and getting back out
+- [Custom accessibility actions](custom-accessibility-actions.md): named actions for swipes, hidden buttons and shortcuts
+- [VoiceOver reading order and grouping](voiceover-reading-order.md): hiding, grouping and ordering elements for VoiceOver
+- [Supporting Zoom](zoom-support.md): making custom gestures and content work with Zoom

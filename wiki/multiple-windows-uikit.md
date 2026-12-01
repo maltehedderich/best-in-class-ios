@@ -116,6 +116,7 @@ The matching `Info.plist` entry lists `com.bic.demo.openWindow` as a string insi
 
 - [Multiple windows](multiple-windows.md): when to support windows, how to keep state per window, and ways to offer one
 - [Scenes in SwiftUI](multiple-windows-swiftui.md): the SwiftUI side of the same feature
-- [Scene entry points](scene-entry-points.md): planned page for how a scene starts
-- [NSUserActivity](nsuseractivity.md): planned page for the user activity that describes a window
-- [State restoration in UIKit](state-restoration-uikit.md): planned page for the saved activity read in the scene delegate
+- [Where launches and hand-ins arrive](scene-entry-points.md): how a scene starts, and every other way into the app
+- [NSUserActivity](nsuseractivity.md): the user activity that describes a window
+- [State restoration in UIKit](state-restoration-uikit.md): the saved activity read in the scene delegate
+- [Polish an app for iPad](polish-for-ipad.md): the whole iPad pass, of which windows are one step

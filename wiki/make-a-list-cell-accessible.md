@@ -50,3 +50,4 @@ When this playbook is done, a row that shows several facts about one item (a tit
 - [VoiceOver reading order and grouping](voiceover-reading-order.md): grouping controls that stay separate, and the reading order
 - [Make a custom control accessible](make-a-custom-control-accessible.md): when the row holds a control you built yourself
 - [Accessibility audit checklist](accessibility-audit-checklist.md): reviewing the finished screen
+- [Polish a list screen](polish-a-list-screen.md): taking a list screen from working to finished, step by step

@@ -93,7 +93,7 @@ The book has no iPad volume: its iPad advice is spread over the design, user exp
 
 - [Design](design.md): the design book, where layout, navigation and modality live
 - [User experience](user-experience.md): the user experience book, with the keyboard, pointer and context menu chapters
-- [Technologies](technologies.md): the technologies book, with windows, drag and drop and PencilKit
+- [iOS technologies and frameworks](technologies.md): the technologies book, with windows, drag and drop and PencilKit
 - [Accessibility](accessibility.md): keyboard and pointer input meet the accessibility behaviors
 - [Accessibility focus](accessibility-focus.md): the focus of assistive technologies, apart from keyboard focus
 - [What the book covers and what it leaves out](book-scope.md): the frameworks and topics the book does not cover

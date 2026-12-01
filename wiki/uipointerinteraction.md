@@ -107,3 +107,4 @@ region: UIPointerRegion, animator: UIPointerInteractionAnimating) {
 - [Pointer support](pointer-support.md): when to use which effect, auditing, testing in Simulator
 - [Band selection](band-selection.md): the other pointer feature on iPad
 - [Context menu previews](context-menu-previews.md): previews for context menus
+- [Polish an app for iPad](polish-for-ipad.md): the whole iPad pass, of which pointer effects are one step

@@ -124,3 +124,4 @@ func didUpdateFocus(in context: UIFocusUpdateContext, withAnimationCoordinator c
 - [Launch arguments](launch-arguments.md): the focus debugger argument, both spellings, and how to add it to a scheme
 - [Accessibility focus](accessibility-focus.md): the focus of VoiceOver and other assistive technologies, a separate system
 - [AccessibilityFocusState](accessibilityfocusstate.md): reading and moving accessibility focus in SwiftUI
+- Playbooks and checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md), [Polish an app for iPad](polish-for-ipad.md)

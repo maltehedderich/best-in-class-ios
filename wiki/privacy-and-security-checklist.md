@@ -6,7 +6,7 @@ aliases: [privacy review, security review, privacy audit]
 domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415]
+sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415, tech-safari p.1290]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -46,6 +46,10 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The app explains exactly what it tracks, beyond the App Store privacy details. [@tech-security pp.1264-1265] → [Privacy principles and permissions](privacy-principles.md)
 - [ ] The app's settings have a tracking screen that shows what is tracked, a switch per field, and one button that turns all tracking off. [@tech-security pp.1264-1265] → [Privacy principles and permissions](privacy-principles.md)
 
+### Web content
+
+- [ ] No `SFSafariViewController` is hidden or kept in the background to watch browsing events; the App Store Review Guidelines forbid it, and the app gets rejected. [@tech-safari p.1290] → [In-app browsing with Safari](safari-view-controller.md)
+
 ### Text input
 
 - [ ] Every text input whose content has a type sets it, `textContentType` in UIKit and `.textContentType(_:)` in SwiftUI, so privacy features such as Hide My Email and Password AutoFill work. [@tech-security p.1265] → [Text content types](text-content-types.md)
@@ -80,3 +84,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Handling incoming URLs](url-scheme-handling.md): where the parsing and validation code runs
 - [In-app browsing with Safari](safari-view-controller.md): showing web pages without building a browser of your own, and what the App Store forbids
 - [Notification checklist](notification-checklist.md): the notification permission, reviewed on its own
+- [Choose and build a deep-link strategy](deep-linking.md): choosing between URL schemes and Universal Links, step by step

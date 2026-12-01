@@ -49,3 +49,5 @@ What the appearance APIs can change, per the book: the blur, an opaque color ins
 - [Tab bars](tab-bars.md): the bar in the Photos example, and its items
 - [Materials and vibrancy](materials-and-vibrancy.md): blur materials in general, and text on top of them
 - [Reduce Transparency](reduce-transparency.md): the accessibility setting that replaces blur with an opaque background
+- [Choosing the right bar](choosing-a-bar.md): which bar holds navigation, actions or filtering
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

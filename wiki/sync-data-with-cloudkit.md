@@ -60,3 +60,4 @@ When this playbook is done, what someone enters on one Apple device shows up on 
 - [Sharing CloudKit data](cloudkit-sharing.md): shares, the sharing controller and accepting a share
 - [Data import and export](data-import-and-export.md): the export that sync does not replace
 - [CloudKit sync checklist](cloudkit-sync-checklist.md): reviewing the finished layer
+- [Let people share and export content](share-content.md): choosing a route for sharing and exporting content

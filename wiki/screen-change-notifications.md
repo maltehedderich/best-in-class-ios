@@ -44,7 +44,7 @@ The cited pages show no working SwiftUI code: their only SwiftUI sample crashes 
 
 ### UIKit
 
-A signup form shows a birthday picker once the user switches on "I am 18+ years old". Post `.layoutChanged` with nothing, with a description, or with the picker to focus [@a11y-voiceover p.38]:
+A sign-up form shows a birthday picker once the user switches on "I am 18+ years old". Post `.layoutChanged` with nothing, with a description, or with the picker to focus [@a11y-voiceover p.38]:
 
 ```swift
 // Adapted from [@a11y-voiceover p.38]
@@ -99,3 +99,4 @@ With VoiceOver on, trigger each change and listen. After a layout change, the ne
 - [VoiceOver](voiceover.md): how the VoiceOver cursor moves through a screen
 - [Accessible navigation](accessible-navigation.md): keeping users oriented as they move through the app
 - [Accessibility scrolling and page turns](accessibility-scrolling.md): `.pageScrolled`, the notification for custom paging views
+- Checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md)

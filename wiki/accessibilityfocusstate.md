@@ -105,3 +105,4 @@ To limit the same state to VoiceOver [@a11y-focus p.135]:
 - [Accessibility focus](accessibility-focus.md): what focus is, and UIKit's focus methods, identifiers and focused-element query
 - [Screen and layout change notifications](screen-change-notifications.md): moving VoiceOver focus after a screen change
 - [Running actions when an element gains focus](actions-on-accessibility-focus.md): which actions are worth running on focus
+- [Keyboard focus and selection](keyboard-focus-navigation.md): selection that follows focus, and the focus halo

@@ -6,7 +6,7 @@ aliases: [guest mode, login wall, defer sign-up, sign in later]
 domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [ux-onboarding pp.625-627, design-scattering pp.421-422]
+sources: [ux-onboarding p.625, design-scattering pp.421-422]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30

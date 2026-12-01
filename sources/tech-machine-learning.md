@@ -40,7 +40,7 @@ A survey of Apple's machine learning frameworks rather than a deep dive into one
 
 - The sound-analysis samples contain printed typos: `SNClassifySoundReques (` on p.1185 and `timeRange.star` on p.1186. The correct names are `SNClassifySoundRequest` and `start`. [@tech-machine-learning pp.1185-1186]
 - The applause sample reads `applause.confidence` directly from the result of `classification(forIdentifier:)`, which the earlier guard code treats as optional. [@tech-machine-learning p.1186]
-- The overview says Speech covers saliency features, but saliency is listed under Vision. [@tech-machine-learning p.1165; @tech-machine-learning p.1170]
+- The overview says Speech covers saliency features, but saliency is listed under Vision. [@tech-machine-learning p.1165; @tech-machine-learning p.1169]
 - The text calls Natural Language small and focused on language identification, yet its overview lists seven capabilities. [@tech-machine-learning pp.1171-1176]
 - The Create ML template screenshot shows Multi-Label Image Classification with a prohibited badge; the text does not mention it. [@tech-machine-learning p.1168]
 

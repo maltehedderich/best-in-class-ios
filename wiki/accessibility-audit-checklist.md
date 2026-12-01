@@ -92,3 +92,8 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Voice Control](voice-control.md): the overlays used as a quick check
 - [Reacting to accessibility settings](accessibility-preferences.md): Reduce Transparency, Reduce Motion and the other settings
 - [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): opting UIKit text into Dynamic Type
+- [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md): running an Accessibility Inspector audit and reading what it lists
+- [Accessibility mindset](accessibility-mindset.md): why accessibility is checked for every feature and never finished
+- [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md): the screen audit against each accessibility setting, step by step
+- [iPad readiness checklist](ipad-readiness-checklist.md): the checks before an iPad release
+- [Make a list cell accessible](make-a-list-cell-accessible.md): the steps for an accessible list cell

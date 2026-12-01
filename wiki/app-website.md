@@ -81,3 +81,4 @@ The Smart Banner tag, with the app's identifier [@ux-website p.1009]:
 
 - [Universal Links and the site association file](universal-links.md): links and QR codes that open the app, shared web credentials and Associated Domains
 - [App voice](app-voice.md): the tone the site should share with the app
+- [Voice types](voice-types.md): five example voices and the apps that use them

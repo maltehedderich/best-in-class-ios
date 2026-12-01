@@ -68,3 +68,4 @@ The planning document's timeline runs: define the mission statement, define the 
 - [Sketching flows at low fidelity](flow-sketching.md): the next step, drawing every screen of version one
 - [Focus for side projects](focus-for-side-projects.md): habits for actually finishing a project next to a job
 - [Start an app design from nothing](start-an-app-design.md): where scoping fits in the design process
+- [Target audience and positioning](target-audience.md): who the app is for, and how that shapes its features

@@ -110,3 +110,4 @@ try? userActivity.typedPayload(Book.self)
 - [State restoration in UIKit](state-restoration-uikit.md): the scene delegate route
 - [Where launches and hand-ins arrive](scene-entry-points.md): `onContinueUserActivity` next to the other entry points
 - [Scenes in SwiftUI](multiple-windows-swiftui.md): windows and scenes in SwiftUI
+- Playbooks that use this page: [Route every entry point through one function](route-user-activities.md)

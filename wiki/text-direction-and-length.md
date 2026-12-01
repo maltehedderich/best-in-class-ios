@@ -20,7 +20,7 @@ Two properties of text change from one territory to the next: the direction it r
 
 - In UIKit, set `textAlignment` to `.natural`, not to `.left`; the book sees almost no reason ever to use `.left`. [@ux-localization p.777; @ux-localization pp.787-788]
 - In SwiftUI, leave alignment alone: text follows the language direction out of the box. [@ux-localization p.787]
-- If a symbol points in a direction → use a direction-aware name such as `chevron.backward`, which flips for right-to-left languages. [@ux-sf-symbols p.947]
+- Symbols that point in a direction need direction-aware names, which flip for right-to-left languages; the rule is on [SF Symbols](sf-symbols.md). [@ux-sf-symbols p.947]
 - If a SwiftUI view picks a directional glyph itself → read `layoutDirection` from the environment and choose the symbol from it. [@ux-localization pp.779-780]
 - Let text grow instead of truncating it. A title like "Tap here to complete your purchase" with no room to grow may lose its last word in Indonesian. [@ux-localization p.788]
 - Give long text a comfortable line width. In UIKit, constrain the label's width to the view's `readableContentGuide`. [@ux-localization pp.788-789]
@@ -111,3 +111,4 @@ The launch arguments that force right-to-left text or double every string are on
 - [Layouts that survive large text](dynamic-type-layout.md): stacks that change axis, the same tools for Dynamic Type
 - [Testing other languages and regions](testing-localization.md): previews in both directions, locales and per-region schemes
 - [SF Symbols](sf-symbols.md): symbols that adapt to the language direction
+- Playbooks and checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md), [Localization checklist](localization-checklist.md), [Localize an app](localize-an-app.md)

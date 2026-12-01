@@ -63,3 +63,5 @@ Where this check fits in a full pass: [Test a screen with assistive technologies
 - [Labels, hints and values](accessibility-labels-hints-values.md): the label Voice Control shows by default
 - [Switch Control](switch-control.md): the other technology for limited mobility, and error tolerance
 - [Test a screen with assistive technologies](test-accessibility.md): the test pass the Voice Control check belongs to
+- [Accessibility mindset](accessibility-mindset.md): why accessibility is checked for every feature and never finished
+- Checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md)

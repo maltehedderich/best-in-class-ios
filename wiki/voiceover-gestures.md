@@ -69,8 +69,8 @@ The gestures that reach your code:
 
 ## Pitfalls
 
-- The activate gesture differs by chapter. The gesture list and the slide control say a double tap on the element; a11y-actions p.85 says `accessibilityActivate` fires on a two-finger tap. [@a11y-voiceover p.36; @a11y-voiceover p.48; @a11y-actions p.85]
-- The Magic Tap gesture differs too. The book's Magic Tap sample says to double tap with two fingers (pp.81-82), which matches the list's two-finger double tap that starts or stops the current action (the list does not name Magic Tap). p.87 says a two-finger tap anywhere. [@a11y-actions pp.81-82; @a11y-actions p.87; @a11y-voiceover p.36]
+- The book gives two activate gestures, a double tap on the element and a two-finger tap; both, with pages, are on [UIAccessibilityAction](uiaccessibilityaction.md#gotchas). [@a11y-voiceover p.36; @a11y-actions p.85]
+- The Magic Tap gesture is printed two ways as well, a two-finger double tap and a two-finger tap; both are on [Magic Tap](magic-tap.md#pitfalls). [@a11y-actions pp.81-82; @a11y-actions p.87; @a11y-voiceover p.36]
 - The list says a two-finger swipe down reads the screen "from the bottom" (p.37). The Navigation chapter has you swipe down with two fingers to hear a view read through to its end, after which the page turns (a11y-navigation pp.183-184). The book does not reconcile the two; not checked on a device. [@a11y-voiceover p.37; @a11y-navigation pp.183-184]
 - The book names the escape gesture three ways: a two-finger scrub, a Z motion and the two-finger Z gesture. [@a11y-voiceover p.36; @a11y-navigation p.177]
 
@@ -90,3 +90,4 @@ The gestures that reach your code:
 - [The VoiceOver rotor](voiceover-rotor.md): system and custom rotors
 - [Gesture-driven controls and navigation](accessible-gesture-controls.md): controls that only work by a drag or slide
 - [UIAccessibilityAction](uiaccessibilityaction.md): the overrides behind activate, escape, scroll and Magic Tap
+- Playbooks that use this page: [Test a screen with assistive technologies](test-accessibility.md)

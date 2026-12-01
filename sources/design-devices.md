@@ -43,7 +43,7 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 - [iPad](../wiki/ipad.md) · hub · pp.578-583
 - [Designing for iPad](../wiki/ipad-design.md) · topic · p.572, pp.578-583
 - [Materials and vibrancy](../wiki/materials-and-vibrancy.md) · topic · pp.577-578
-- [Reducing modality on iPad](../wiki/reducing-modality-on-ipad.md) · topic · pp.579-581
+- [Reducing modality on iPad](../wiki/reducing-modality-on-ipad.md) · topic · pp.579-580
 - [Safe areas](../wiki/safe-area.md) · topic · pp.572-575
 - [Sidebars](../wiki/sidebars.md) · topic · pp.583-585
 - [The status bar and home indicator in design](../wiki/status-bar.md) · topic · pp.575-578

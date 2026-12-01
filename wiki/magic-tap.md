@@ -6,7 +6,7 @@ aliases: [accessibilityPerformMagicTap, ".magicTap", two-finger double tap]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88]
+sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88, a11y-voiceover p.36]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -77,7 +77,7 @@ class CustomAndSystemActionsFig2ViewController: BaseSampleViewController {
 
 ## Pitfalls
 
-- The book describes the gesture in two ways. The sample screen's text says to double tap with two fingers (pp.81-82); p.87 says users two-finger tap anywhere. p.85 says a two-finger tap triggers `accessibilityActivate` too, so the chapter does not tell the two gestures apart. [@a11y-actions pp.81-82; @a11y-actions p.85; @a11y-actions p.87] The VoiceOver chapter's own version is on [UIAccessibilityAction](uiaccessibilityaction.md#gotchas) and [VoiceOver gestures](voiceover-gestures.md).
+- The book describes the gesture in two ways. The sample screen's text says to double tap with two fingers (pp.81-82), and so does the VoiceOver chapter's gesture list, as the gesture that starts or stops the current action, without the name Magic Tap (a11y-voiceover p.36). p.87 says users two-finger tap anywhere, and p.85 says a two-finger tap triggers `accessibilityActivate` too, so the actions chapter does not tell the two gestures apart. [@a11y-actions pp.81-82; @a11y-voiceover p.36; @a11y-actions p.85; @a11y-actions p.87]
 - Don't rewrite the action's logic inside the override. The book's counterexample toggles `thingToFavorite.isFavorited` in `accessibilityPerformMagicTap()` instead of calling `toggleFavorite()`; at the next change, one of the two copies gets forgotten. [@a11y-actions pp.86-87]
 - p.87 prints the method as `accessibilityMagicTap`; it is `accessibilityPerformMagicTap()`, as on p.78 and in the samples. [@a11y-actions p.78; @a11y-actions p.87]
 - **Not in the book:** the samples put the override on a view controller (pp.82-83) and on a type the D.R.Y. sample does not name (p.86). The book does not say which objects VoiceOver asks for Magic Tap, or in what order, when the focused element has no override. [@a11y-actions pp.82-83; @a11y-actions p.86]

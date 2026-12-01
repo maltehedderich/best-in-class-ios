@@ -138,3 +138,4 @@ case .stateUpdate(let state):
 - [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md): the National Parks example that wires these calls together
 - [CloudKit databases, zones, records and change tokens](cloudkit-data-model.md): the records, zones and tokens the engine hides
 - [iCloud account status and changes](cloudkit-account-status.md): account events and the reset on sign-out
+- Playbooks that use this page: [Sync data with CloudKit](sync-data-with-cloudkit.md)

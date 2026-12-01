@@ -69,3 +69,4 @@ NSLayoutConstraint.activate([
 - [Designing for iPad](ipad-design.md): multitasking windows, the other reason layouts must follow their space
 - [Text that works](text-principles.md): the other rules for text that holds up on every display
 - [Layouts that survive large text](dynamic-type-layout.md): scroll views and stacks for text that outgrows the screen
+- [Status bar and home indicator preferences](system-chrome-preferences.md): overriding the status bar and home indicator preferences

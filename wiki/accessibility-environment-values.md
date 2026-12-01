@@ -19,7 +19,7 @@ SwiftUI hands the user's accessibility settings to your views as values of the `
 ## When to use
 
 - If a SwiftUI view must adapt to an accessibility setting → read its value here and express both states in the modifiers. How to respond to each setting is on the page in the table. [@a11y-preferences pp.270-271]
-- If you need to know which assistive technology is on → read that technology's own value, or a `UIAccessibility` property; `accessibilityEnabled` only says that one is. [@a11y-preferences pp.272-273]
+- If you need to know which assistive technology is on → see [Detecting assistive technologies](assistive-technology-status.md); `accessibilityEnabled` only says that one is. [@a11y-preferences pp.272-273]
 - If the same combination of values keeps coming back → wrap it in a [custom environment key](environmentkey.md). [@a11y-preferences p.285]
 - If the code is UIKit → respond to notifications instead; see [UIAccessibility notifications](uiaccessibility-notifications.md). [@a11y-preferences p.270]
 
@@ -75,3 +75,7 @@ Each setting's own sample is on the page linked in the table.
 - [Custom environment keys](environmentkey.md): your own value built from several of these
 - [UIAccessibility notifications](uiaccessibility-notifications.md): the UIKit side, setting by setting
 - [Reduce Motion](reduce-motion.md), [Reduce Transparency](reduce-transparency.md), [Color settings](accessibility-color-settings.md): how to respond to the most common values
+- [Detecting assistive technologies](assistive-technology-status.md): checking which assistive technology is running and observing the change
+- [Custom accessibility actions](custom-accessibility-actions.md): named actions for swipes, hidden buttons and shortcuts
+- [Conditional modifiers and view identity in SwiftUI](swiftui-conditional-modifiers.md): why an `if` around a modifier breaks view identity
+- Playbooks that use this page: [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md)

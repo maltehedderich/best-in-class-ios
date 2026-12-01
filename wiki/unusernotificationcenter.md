@@ -140,3 +140,4 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, openSettingsFor 
 - [Notifications](notifications.md): when to ask, what to send, interruption levels
 - [Local notifications and triggers](local-notifications.md): scheduling a notification from the device
 - [simctl](simctl.md): `simctl push` and the commands for sending a payload to the Simulator
+- Checklists that use this page: [Notification checklist](notification-checklist.md)

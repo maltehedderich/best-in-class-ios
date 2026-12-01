@@ -69,4 +69,5 @@ The loading calls have their own samples: `loadItem(forTypeIdentifier:…)` on [
 - [Transferable](transferable.md): the SwiftUI replacement for hand-built providers
 - [Content types and custom UTTypes](uttype.md): the type identifiers a provider lists
 - [Extension activation rules and input handling](nsextensioncontext.md): reading providers in an extension
-- [PHLivePhotoView](phlivephotoview.md): loading a Live Photo from a picker result
+- [Loading and showing Live Photos](phlivephotoview.md): loading a Live Photo from a picker result
+- [Live Photos](live-photos.md): showing and playing Live Photos

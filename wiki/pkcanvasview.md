@@ -135,4 +135,4 @@ optional func toolPickerFramesObscuredDidChange(_ toolPicker: PKToolPicker) {
 - [Apple Pencil interactions](apple-pencil-interactions.md): drawing policy, double tap and Scribble
 - [Wrapping UIKit controllers and views for SwiftUI](uiviewcontrollerrepresentable.md): the representable pattern
 - [UndoManager](undomanager.md): the undo manager behind the canvas
-- [Size classes](size-classes.md): the compact and regular classes
+- [Adapt with size classes, not device checks](size-classes.md): the compact and regular classes

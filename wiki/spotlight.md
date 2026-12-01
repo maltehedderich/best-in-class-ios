@@ -111,3 +111,4 @@ Reindexing from the developer settings while you test, without code, is on [Core
 - [Surface app content across the system](surface-app-content.md): Spotlight next to App Shortcuts, widgets and quick actions
 - [Info.plist keys](info-plist-keys.md): `CoreSpotlightContinuation` among the Journal's keys
 - [Handoff](handoff.md): the user-activity handling that Spotlight taps share
+- Playbooks that use this page: [Route every entry point through one function](route-user-activities.md)

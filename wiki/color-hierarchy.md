@@ -68,3 +68,4 @@ The book walks one screen ("Chapter Two", "All About Color", three "Code Sample"
 - [Color contrast](color-contrast.md): check that each text color still reads on its background
 - [Dark Mode](dark-mode.md): the same hierarchy in the dark appearance
 - [Text that works](text-principles.md): hierarchy from size and weight as well as color
+- Checklists that use this page: [Design review checklist](design-review-checklist.md)

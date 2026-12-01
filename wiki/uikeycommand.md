@@ -123,3 +123,4 @@ The `cut(_:)` override is one method: `override func cut(_ sender: Any?)` that s
 - [keyboardShortcut](keyboardshortcut.md): the SwiftUI side
 - [UIMenu and UIAction](uimenu.md): the menu type the shortcuts live in
 - [Custom actions in the text edit menu](edit-menu-custom-actions.md): adding your own actions to the edit menu
+- [Polish an app for iPad](polish-for-ipad.md): the whole iPad pass, of which keyboard shortcuts are one step

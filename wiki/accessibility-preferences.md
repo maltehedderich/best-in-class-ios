@@ -109,11 +109,17 @@ Open the screen, switch to Settings, toggle the setting, and return: the screen 
 ## Related
 
 - [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md): the audit of a whole screen, step by step
-- [Accessibility environment values](accessibility-environment-values.md): every SwiftUI value, with what it reports
+- [Accessibility environment values in SwiftUI](accessibility-environment-values.md): every SwiftUI value, with what it reports
 - [UIAccessibility notifications](uiaccessibility-notifications.md): every UIKit notification, posted or observed
 - [Reduce Transparency](reduce-transparency.md): replacing blur with an opaque background
 - [Reduce Motion](reduce-motion.md): skipping animations and starting in the end state
-- [Color settings](accessibility-color-settings.md): Differentiate Without Color, Invert Colors, Increase Contrast
+- [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md): Differentiate Without Color, Invert Colors, Increase Contrast
 - [Bold Text and Button Shapes](bold-text-and-button-shapes.md): thicker borders and outlined text buttons
 - [Custom environment keys](environmentkey.md): one SwiftUI value for a check you repeat
 - [AccessibilitySettings](accessibilitysettings.md): the system struct with newer settings and their notifications
+- [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md): switching accessibility settings and text size from the Mac while the app runs
+- [Animated images preference](animated-images-preference.md): playing GIFs only when the user allows animated images
+- [Detecting assistive technologies](assistive-technology-status.md): checking which assistive technology is running and observing the change
+- [Low Power Mode](low-power-mode.md): what to cut while Low Power Mode is on
+- [VoiceOver announcements](voiceover-announcements.md): announcing changes the user cannot see
+- Checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md)

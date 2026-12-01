@@ -107,3 +107,4 @@ The gestures are on [VoiceOver gestures](voiceover-gestures.md).
 - [Accessibility traits](accessibility-traits.md): the trait list, and assigning versus adding traits
 - [UIAccessibilityCustomRotor](uiaccessibilitycustomrotor.md): the rotor search direction that the scroll direction resembles
 - [Accessible navigation](accessible-navigation.md): scrolling as one of the three navigation APIs
+- [Screen and layout change notifications](screen-change-notifications.md): telling VoiceOver that the screen or the layout changed

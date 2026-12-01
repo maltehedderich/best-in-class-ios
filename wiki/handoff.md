@@ -6,7 +6,7 @@ aliases: [continue on another device, hand off, Continuity, Handoff prerequisite
 domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [ux-handoff pp.913-924]
+sources: [ux-handoff pp.913-924, ux-state-restoration p.742]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -56,7 +56,7 @@ The scene delegate callbacks on the receiving device [@ux-handoff pp.919-920]:
 | `scene(_:didFailToContinueUserActivityWithType:error:)` | The Handoff failed | No |
 | `scene(_:continue:)` | The activity arrived; route from it | Yes, this is where you act |
 
-User activities also drive Spotlight, Siri Shortcuts, universal links, state restoration, Quick Notes and scene targeting, so one well-built activity serves several features [@ux-handoff p.916; @ux-handoff p.924].
+User activities also drive Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting, so one well-built activity serves several features [@ux-handoff p.916; @ux-handoff p.924].
 
 ## Implementation
 
@@ -110,8 +110,9 @@ private func openBookChapter(with activity:NSUserActivity) {
 - If Handoff does not appear after you implemented the APIs → check the prerequisites first: Team ID, Apple ID, Bluetooth and Wi-Fi. [@ux-handoff p.915]
 - If a file URL from an activity can't be opened → look for the missing `startAccessingSecurityScopedResource()` call; Xcode's log or the file manager's `Error` shows it. [@ux-handoff p.923]
 - The prose calls the routing function `openBookChapter(activity:)`; the listing declares `openBookChapter(with:)`. [@ux-handoff p.920]
+- `openBookChapter(with:)` returns early unless the window's root view controller is a `GlossaryViewController` [@ux-handoff p.920]. The state restoration chapter's connect code, which p.920 says shares this logic, makes the root a `UINavigationController` that holds the `GlossaryViewController` [@ux-state-restoration p.742]. With that root, the guard would probably return before routing; the book does not reconcile the two, and nobody has compiled them.
 - **Not in the book:** the UIKit samples rely on the sample project's `BookChapter`, `InterfaceFramework`, `GlossaryViewController` and `pushBookChapter(chapter:with:)`, which the chapter does not print. [@ux-handoff pp.917-920]
-- **Not in the book:** p.914 says Handoff can also send users to the app's website or web app, but the chapter shows no setup for it. For links between site and app, see [Universal links](universal-links.md). [@ux-handoff p.914]
+- **Not in the book:** p.914 says Handoff can also send users to the app's website or web app, but the chapter shows no setup for it. For links between site and app, see [Universal Links and the site association file](universal-links.md). [@ux-handoff p.914]
 
 ## How to test
 
@@ -124,4 +125,6 @@ private func openBookChapter(with activity:NSUserActivity) {
 - [State restoration](state-restoration.md): the same activity and routing code, used at the next launch
 - [Where launches and hand-ins arrive](scene-entry-points.md): `scene(_:continue:)` next to every other way into a scene
 - [Route every entry point through one function](route-user-activities.md): the routing function shared by Handoff, restoration and links
-- [Universal links](universal-links.md): opening the app from your website's links
+- [Universal Links and the site association file](universal-links.md): opening the app from your website's links
+- [Spotlight search](spotlight.md): what to index with Core Spotlight and what with user activities
+- Playbooks that use this page: [Surface app content across the system](surface-app-content.md)

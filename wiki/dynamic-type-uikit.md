@@ -108,3 +108,5 @@ The book then returns `self` and a `UILabel` from the same function, so calls ch
 - [UIFontMetrics](uifontmetrics.md): scaling custom fonts, glyphs and control sizes
 - [Layouts that survive large text](dynamic-type-layout.md): using the size change to flip a stack's axis
 - [Testing Dynamic Type](dynamic-type-testing.md): changing the size while the app runs
+- [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md): running an Accessibility Inspector audit and reading what it lists
+- Playbooks and checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md), [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

@@ -24,7 +24,7 @@ Images in scrolling data can cause hitches fast, and the problem starts with an 
 - If you need more control over the options → use the `CGImageSource` thumbnail functions, ending in `CGImageSourceCreateThumbnailAtIndex`. [@ux-scrolling pp.673-674]
 - Cache the images, the way you cache calculated cell heights. [@ux-scrolling p.674]
 - Take extra care with images from the app bundle or the network. Images in asset catalogs are generally optimized for you. [@ux-scrolling p.674]
-- In a share extension, downsample or otherwise shrink large assets from the extension context before you use them. [@tech-extensions p.1323]
+- Share extensions need the same fix for large assets; see [Share and action extensions](share-and-action-extensions.md). [@tech-extensions p.1323]
 - Confirm a saving by measuring memory before and after, for example with `vmmap` on two memory graphs. [@journal-vmmap p.1444]
 
 ## How it works
@@ -108,3 +108,4 @@ func downsampleImage(at URL:NSURL, maxSize:Float) -> UIImage {
 - [Scrolling performance](scrolling-performance.md): the frame deadline that decoding work can miss
 - [Share and action extensions](share-and-action-extensions.md): the extension process and its tight memory limit
 - [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md): loading images before their cells appear
+- Checklists that use this page: [Launch and scrolling performance checklist](performance-checklist.md)

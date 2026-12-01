@@ -14,7 +14,7 @@ last_reviewed: 2026-11-30
 
 # State restoration
 
-State restoration reopens the app the way the user left it: the app hands the system a little information, and gets it back at the next launch [@ux-state-restoration p.736]. iOS may eject an app when memory runs short (jetsam), and on iPad people also work in several windows at once, which makes restoration matter more there [@ux-state-restoration p.736; @ux-state-restoration p.752]. Both UIKit and SwiftUI build it on `NSUserActivity`, the object that also drives Spotlight, Handoff, universal links and Quick Notes [@ux-state-restoration p.737].
+State restoration reopens the app the way the user left it: the app hands the system a little information, and gets it back at the next launch [@ux-state-restoration p.736]. iOS may eject an app when memory runs short (jetsam), and on iPad people also work in several windows at once, which makes restoration matter more there [@ux-state-restoration p.736; @ux-state-restoration p.752]. Both UIKit and SwiftUI build it on `NSUserActivity`, the object that also drives Spotlight, Handoff, Universal Links and Quick Notes [@ux-state-restoration p.737].
 
 ## Rules
 
@@ -24,7 +24,7 @@ State restoration reopens the app the way the user left it: the app hands the sy
 - Register each activity type in Info.plist, in the `NSUserActivityTypes` array, as a reverse-DNS string, and use the same string as the activity's `activityType`. SwiftUI needs the entry too. [@ux-state-restoration pp.738-739; @ux-state-restoration pp.742-743]
 - Start with one activity type per scene delegate, which is usually enough. Add a type for a drastically different flow only when the `userInfo` grows unwieldy. [@ux-state-restoration p.747]
 - If the app has several scene types that open in their own windows → read the activity from `connectionOptions.userActivities.first`, and fall back to `session.stateRestorationActivity`. [@ux-state-restoration pp.747-748]
-- Put only property-list values into `userInfo`: numbers, strings, Booleans, arrays, data, dictionaries, sets or a URL. A model object crashes the app. Store the identifier or an enum's raw value and rebuild from it, as in `addUserInfoEntries(from: [MainActivityKeys.SelectedChapter.rawValue: book.rawValue])`. [@ux-state-restoration p.748]
+- Put only property-list values into `userInfo`, and rebuild model objects from an identifier or an enum's raw value; the allowed types and the crash are on [NSUserActivity](nsuseractivity.md#gotchas). [@ux-state-restoration p.748]
 - If restoring may take more than a second or two → request an extension and signal when you are done; the code is on [State restoration in UIKit](state-restoration-uikit.md). [@ux-state-restoration pp.749-750]
 - Count launch time among the reasons to preserve state: the launch-time chapter says it can help there too. [@ux-launch-time p.637]
 
@@ -58,7 +58,7 @@ guard let userActivity = connectionOptions.userActivities.first ?? session.state
 
 - The chapter contradicts itself on models. p.748 says a model in `userInfo` crashes the app; p.750 makes an exception for `Codable` models stored with typed payloads in SwiftUI, and recommends it. Typed payloads: [State restoration in SwiftUI](state-restoration-swiftui.md). [@ux-state-restoration p.748; @ux-state-restoration p.750]
 - p.748 calls the chapter enum `Book`; the samples declare it as `BookChapter` (a `book` property of that type on p.744). [@ux-state-restoration p.744; @ux-state-restoration p.748]
-- The SwiftUI restoration code was written as if the sample were a SwiftUI app; the UIKit sample project cannot run it. [@ux-state-restoration p.744]
+- The UIKit sample project cannot run the SwiftUI restoration code; see [State restoration in SwiftUI](state-restoration-swiftui.md#gotchas). [@ux-state-restoration p.744]
 - **Not in the book:** how to migrate from the view-controller-based restoration. p.737 leaves the old approach out, and p.752 only names `UIStateRestoration`. [@ux-state-restoration p.737; @ux-state-restoration p.752]
 
 ## How to test
@@ -75,3 +75,5 @@ guard let userActivity = connectionOptions.userActivities.first ?? session.state
 - [Where launches and hand-ins arrive](scene-entry-points.md): every callback that can bring an activity into a scene
 - [Route every entry point through one function](route-user-activities.md): one routing function for restoration, Handoff and links
 - [Launch time](launch-time.md): what else keeps the first screen fast
+- [Scenes in SwiftUI](multiple-windows-swiftui.md): `WindowGroup`, `Window` and `openWindow`
+- Playbooks that use this page: [Build the first-run experience](first-run-experience.md)

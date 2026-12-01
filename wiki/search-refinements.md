@@ -71,3 +71,4 @@ How far to go when narrowing results, as the book scales it [@ux-search pp.713-7
 - [Context menus](context-menus.md): building the menu behind a filter button
 - [Breaking conventions tactfully](breaking-conventions.md): when a custom pattern, such as a custom search, is worth it
 - [Loading controls](loading-controls.md): the spinner and progress bar for slow searches
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

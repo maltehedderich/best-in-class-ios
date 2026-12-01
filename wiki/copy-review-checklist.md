@@ -74,3 +74,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Voice types](voice-types.md): example voices and the apps that use them
 - [Localization checklist](localization-checklist.md): translated strings, text length and formats per locale
 - [Design review checklist](design-review-checklist.md): the visual review of the same screens
+- [Localize an app](localize-an-app.md): the order for localizing an app, from territory testing to formatting

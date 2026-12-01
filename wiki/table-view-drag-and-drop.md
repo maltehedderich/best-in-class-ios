@@ -120,4 +120,5 @@ extension DragDropFig1ViewController: UITableViewDropDelegate {
 
 - [Drag and drop](drag-and-drop.md): move, copy and reorder in general
 - [UIDragInteraction and UIDropInteraction](uidraginteraction.md): the building blocks these delegates express in index paths, and the preview parameters
-- [Animated list updates](animated-list-updates.md): applying snapshots with and without animation
+- [Animating list updates](animated-list-updates.md): applying snapshots with and without animation
+- [Accessible drag and drop](accessible-drag-and-drop.md): naming drag sources and drop points for VoiceOver

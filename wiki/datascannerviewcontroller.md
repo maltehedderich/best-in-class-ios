@@ -110,5 +110,5 @@ func dataScanner(_ dataScanner: DataScannerViewController,
 ## Related
 
 - [VisionKit](visionkit.md): choosing between the data scanner, image analysis and the document scanner
-- [ImageAnalysisInteraction](imageanalysisinteraction.md): Live Text and Visual Lookup on a still image
-- [UIViewControllerRepresentable](uiviewcontrollerrepresentable.md): wrapping the controller for SwiftUI
+- [Live Text with ImageAnalysisInteraction](imageanalysisinteraction.md): Live Text and Visual Lookup on a still image
+- [Wrapping UIKit controllers and views for SwiftUI](uiviewcontrollerrepresentable.md): wrapping the controller for SwiftUI

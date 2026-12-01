@@ -67,3 +67,6 @@ last_reviewed: 2026-11-30
 - [Reduce Motion](reduce-motion.md): toning animations down, or skipping them, for users who ask for less motion
 - [App voice](app-voice.md): the tone that decides how your micro animations look
 - [symbolEffect and magic replace](symboleffect.md): animating SF Symbols
+- [Custom view controller transitions](custom-view-controller-transitions.md): when to write a custom transition and which objects it needs
+- [Playfulness](playfulness.md): small optional delights that stay out of the way
+- [Reloading data](reloading-data.md): loading indicators and animated reloads

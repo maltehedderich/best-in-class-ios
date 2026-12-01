@@ -102,3 +102,7 @@ Getting stuck in a sheet with [Screen Curtain](screen-curtain.md) on is the same
 - [Gesture-driven controls and navigation](accessible-gesture-controls.md): other features that only work by a gesture
 - [Screen Curtain](screen-curtain.md): testing navigation with the display off
 - [VoiceOver](voiceover.md): the other common VoiceOver pitfalls
+- [Custom view controller transitions](custom-view-controller-transitions.md): the custom presentations that most often lack an exit
+- [Half-height sheets and detents](sheets-and-detents.md): the system bottom sheet
+- [System modals](system-modals.md): alerts, action sheets and the share sheet
+- Checklists that use this page: [Accessibility audit checklist](accessibility-audit-checklist.md)

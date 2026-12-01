@@ -6,7 +6,7 @@ aliases: [design review, UI review, HIG compliance review]
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-feedback pp.518-520]
+sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-color p.537, design-feedback pp.518-520]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -69,6 +69,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Mockup:** Rows that lead somewhere carry the app's tint, so they read as tappable. [@design-color pp.524-525] → [Color starts with typography](color-hierarchy.md)
 - [ ] **Mockup:** Rows and background work as a pair: soft white rows on a gray background, soft gray rows on a white one. [@design-color pp.525-527] → [Color starts with typography](color-hierarchy.md)
 - [ ] **Mockup:** The palette holds few colors, fewer than a web palette. **Not in the book:** how many is too many; see [Color starts with typography](color-hierarchy.md). [@design-color pp.522-523]
+- [ ] **Mockup:** Every text and background pair reaches 7:1, the ratio the book calls the gold standard on iOS; pairs of system colors are checked too, since some fall short. [@design-color p.537] → [Color contrast](color-contrast.md)
 
 ### Feedback
 

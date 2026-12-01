@@ -80,3 +80,4 @@ The author describes confidence as a line, not a spectrum: people love an app or
 - [Micro animations](micro-animations.md): animation that informs and reinforces, held to the same restraint
 - [Loading states](loading-states.md): status while content loads, a form of informational feedback
 - [Playfulness](playfulness.md): physical responses such as a button that scales down when pressed
+- Checklists that use this page: [Design review checklist](design-review-checklist.md)

@@ -87,3 +87,6 @@ UIKit builds the same groups from one `UIMenu` with the `.displayInline` option 
 - [Pull-down buttons](pull-down-buttons.md): the same menus shown from a button, for the button's element or the whole screen
 - [Gesture design](gesture-design.md): touch and hold, and gestures as shortcuts to actions that also have a visible control
 - [Multiple windows](multiple-windows.md): windows on iPad, and ways to open one
+- [Clarity, deference and depth](ios-design-themes.md): clarity, deference and depth
+- [Search tokens, scopes, suggestions and filters](search-refinements.md): tokens, scopes, suggestions and filters
+- Playbooks that use this page: [Polish a list screen](polish-a-list-screen.md)

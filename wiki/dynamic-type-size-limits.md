@@ -117,3 +117,4 @@ Test at a very small and at the largest size; if both work, the sizes between th
 - [Dynamic Type](dynamic-type.md): text styles, which every limit builds on
 - [Layouts that survive large text](dynamic-type-layout.md): flipping and scrolling, the fixes to try before a cap
 - [Testing Dynamic Type](dynamic-type-testing.md): checking the smallest and largest sizes
+- Playbooks and checklists that use this page: [Dynamic Type and text checklist](dynamic-type-checklist.md), [Support Dynamic Type on a screen](support-dynamic-type.md)

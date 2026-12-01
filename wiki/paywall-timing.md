@@ -84,4 +84,6 @@ The book's reasoning:
 - [Onboarding](onboarding.md): the onboarding flow a subscription offer would close
 - [Deferring sign-up and login](deferred-login.md): letting people in before asking for an account
 - [Add a paywall](add-a-paywall.md): the steps from placement to refunds, in order
-- [Flow sketching](flow-sketching.md): the MiniStocks sketches where the monetization choice is made
+- [Sketching flows at low fidelity](flow-sketching.md): the MiniStocks sketches where the monetization choice is made
+- [Refunds, subscription status and trial timelines](subscription-management.md): refunds, renewal status and trial timelines inside the app
+- Playbooks and checklists that use this page: [Paywall checklist](paywall-checklist.md), [Build the first-run experience](first-run-experience.md)

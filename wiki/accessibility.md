@@ -24,7 +24,7 @@ Book One covers the assistive technologies of iOS (VoiceOver, Switch Control, Vo
 | make a list or table cell accessible | [Make a list cell accessible](make-a-list-cell-accessible.md) |
 | review a screen before it ships | [Accessibility audit checklist](accessibility-audit-checklist.md) |
 | test a screen with VoiceOver, Voice Control and the Inspector | [Test a screen with assistive technologies](test-accessibility.md) |
-| support large text on a screen | [Support Dynamic Type on a screen](support-dynamic-type.md) |
+| support large text on a screen, or review it | [Support Dynamic Type on a screen](support-dynamic-type.md) · [Dynamic Type and text checklist](dynamic-type-checklist.md) |
 | react to Reduce Motion, Reduce Transparency and other settings | [Adapt a screen to accessibility settings](adapt-to-accessibility-settings.md) |
 | label an icon-only button | [Labels, hints and values](accessibility-labels-hints-values.md) |
 | cut the swipes per row in a list | [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md) |
@@ -119,7 +119,9 @@ Book One covers the assistive technologies of iOS (VoiceOver, Switch Control, Vo
 
 ## Related
 
-- [What the book covers and what it leaves out](book-scope.md): accessibility topics outside the book
+- [What the book covers and what it leaves out](book-scope.md): the frameworks the book leaves out, and which part holds a topic
 - [Design](design.md): color, typography and layout, which accessibility builds on
 - [User experience](user-experience.md): navigation and interaction design
-- [Developer tooling](developer-tooling.md): Xcode and simulator workflows
+- [iOS technologies and frameworks](technologies.md): the frameworks book, from widgets to CloudKit
+- [iPad](ipad.md): keyboard, pointer and focus on iPad, and every other iPad page
+- [Developer tooling](developer-tooling.md): Xcode and Simulator workflows

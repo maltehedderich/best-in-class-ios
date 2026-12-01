@@ -6,7 +6,7 @@ aliases: [system integration, make app content discoverable, app content outside
 domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016]
+sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016, tech-notifications p.1222]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -27,8 +27,7 @@ Pick the surface by what the content is. One piece of content can use several su
 - If it is a meaningful task people start from the app icon, either always relevant (Messages' "New Message") or tied to what they just did (recent threads) → a quick action: step 7. [@tech-quick-actions pp.1338-1339]
 - If people start a flow on one device and should finish it on another → Handoff: step 8. [@ux-handoff pp.913-914]
 - **Not in the book:** Live Activities. The WidgetKit chapter lists them among the places widgets now appear, but no chapter teaches them. [@tech-widgetkit p.1379]
-
-For notifications, see [Notifications](notifications.md).
+- If it is time-sensitive information, or an important event in the app that people should hear about while away from it → a notification, which no step here covers; never one for promotional sales or to pull people back in. See [Notifications](notifications.md). [@tech-notifications p.1222]
 
 ## Steps
 
@@ -40,7 +39,7 @@ For notifications, see [Notifications](notifications.md).
 6. **Put timely information in a widget.** A widget lives in its own WidgetKit extension, is built with SwiftUI only, and updates from a timeline that spends from a budget the system controls; ask for the fewest updates that keep it useful. [@tech-widgetkit pp.1381-1382] Widgets can also run the actions from step 4. [@tech-siri-shortcuts p.1292] See [Widgets](widgets.md) and [App Shortcuts](app-shortcuts.md); the full route is [Add a widget](add-a-widget.md).
 7. **Offer quick actions on the app icon.** Each action is a `UIApplicationShortcutItem`: a title, a subtitle, an icon, a type string you define, and a `userInfo` dictionary. Put always-relevant actions in `Info.plist` as static actions, and create the ones that follow from what the user did at runtime; plan for four at most, both kinds together. [@tech-quick-actions pp.1339-1340] See [Home Screen quick actions](quick-actions.md). Receiving them, in UIKit and in SwiftUI, is on [UIApplicationShortcutItem](uiapplicationshortcutitem.md).
 8. **Publish a user activity for Handoff.** Represent each main flow with an `NSUserActivity` whose type is listed in `Info.plist` under `NSUserActivityTypes`. Carry identifiers or the least data needed to resume, never whole data graphs: past 3 KB an activity needs other APIs. [@ux-handoff p.916] Handoff needs the same developer Team ID on every app, and the same Apple ID with Bluetooth and Wi-Fi on every device. [@ux-handoff p.915] See [Handoff](handoff.md).
-9. **Handle every arrival in one place.** A Spotlight tap is handled the way Handoff and other user activities are; the book's scene delegate sends every activity that isn't a Spotlight tap to the routing function Handoff uses. [@tech-spotlight p.1329] One activity type can serve Spotlight, Siri Shortcuts, universal links, state restoration, Quick Notes and scene targeting as well as Handoff. [@ux-handoff p.916] See [Where launches and hand-ins arrive](scene-entry-points.md) and [Handoff](handoff.md); building the shared router is [Route every entry point through one function](route-user-activities.md).
+9. **Handle every arrival in one place.** A Spotlight tap is handled the way Handoff and other user activities are; the book's scene delegate sends every activity that isn't a Spotlight tap to the routing function Handoff uses. [@tech-spotlight p.1329] One activity type can serve Spotlight, Siri Shortcuts, Universal Links, state restoration, Quick Notes and scene targeting as well as Handoff. [@ux-handoff p.916] See [Where launches and hand-ins arrive](scene-entry-points.md) and [Handoff](handoff.md); building the shared router is [Route every entry point through one function](route-user-activities.md).
 
 ## Done when
 

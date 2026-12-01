@@ -117,3 +117,4 @@ Hitches in either framework show up in the Animation Hitches template; see [Scro
 - [Image decoding and downsampling](image-downsampling.md): what to do with prefetched images before a cell shows them
 - [Cell layout cost and blended layers](cell-layout-and-blending.md): sizing cells in the preparation phase, with cached heights
 - [Animating list updates](animated-list-updates.md): diffable snapshots and animated changes to the same lists
+- Playbooks and checklists that use this page: [Launch and scrolling performance checklist](performance-checklist.md), [Polish a list screen](polish-a-list-screen.md)

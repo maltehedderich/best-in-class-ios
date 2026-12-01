@@ -94,5 +94,6 @@ WindowGroup("Recipe Detail", for: Recipe.ID.self) { $recipeID in
 
 - [Multiple windows](multiple-windows.md): the rules, the window roles and the `supportsMultipleWindows` check
 - [Scenes in UIKit](multiple-windows-uikit.md): the UIKit side of the same feature
-- [State restoration](state-restoration.md): the existing page on restoring state; the planned [SwiftUI page](state-restoration-swiftui.md) is not written yet
-- [Scene entry points](scene-entry-points.md): planned page for how a scene starts
+- [State restoration](state-restoration.md): restoring state per scene; the SwiftUI route is on [State restoration in SwiftUI](state-restoration-swiftui.md)
+- [Where launches and hand-ins arrive](scene-entry-points.md): how a scene starts, and every other way into the app
+- [Polish an app for iPad](polish-for-ipad.md): the whole iPad pass, of which windows are one step

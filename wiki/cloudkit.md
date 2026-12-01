@@ -119,3 +119,4 @@ Task {
 - [Sharing CloudKit data](cloudkit-sharing.md): hierarchical and zone shares, and the sharing interface
 - [Sync data with CloudKit](sync-data-with-cloudkit.md): the steps of a sync layer in order
 - [Data import and export](data-import-and-export.md): the local export the book asks for
+- Checklists that use this page: [CloudKit sync checklist](cloudkit-sync-checklist.md)

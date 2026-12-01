@@ -102,7 +102,7 @@ Section("Opening our own custom URL Scheme") {
 - The printed `mailto:` template with subject and body has an unbalanced bracket and a stray `?&` after the address, and the book gives no corrected form. [@tech-url-schemes p.1410]
 - The text suggests `com.bestinclassiosapp.codesamples` as the identifier; the screenshot registers `com.bestinclass.demoapp`. Both follow the reverse DNS pattern. [@tech-url-schemes p.1408; @tech-url-schemes p.1410]
 - **Not in the book:** p.1407 only covers the case where the other app is installed. The cited pages do not say what `open(_:)` does when no installed app handles the scheme, or how to check first. [@tech-url-schemes p.1407]
-- **Not in the book:** p.1408 says apps on the app delegate lifecycle get the app delegate's URL functions, but names none of them and prints no sample. [@tech-url-schemes p.1408]
+- **Not in the book:** the app delegate's URL functions for apps on that lifecycle; see [Handling incoming URLs](url-scheme-handling.md#gotchas). [@tech-url-schemes p.1408]
 
 ## How to test
 
@@ -118,3 +118,5 @@ To open a URL in the Simulator from Terminal, use `simctl openurl`, on [simctl](
 - [Privacy and security checklist](privacy-and-security-checklist.md): review items for incoming URLs
 - [simctl](simctl.md): opening a URL in the Simulator
 - [Content types and custom UTTypes](uttype.md): the registration the book compares a scheme's identifier with
+- [Where launches and hand-ins arrive](scene-entry-points.md): each way into the app and the callback that receives it
+- Playbooks that use this page: [Route every entry point through one function](route-user-activities.md)

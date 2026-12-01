@@ -115,3 +115,4 @@ searchController.showsSearchResultsController = true
 - [Half-height sheets and detents](sheets-and-detents.md): the bottom sheet for search in immersive apps
 - [Detecting assistive technologies](assistive-technology-status.md): `UIAccessibility.isVoiceOverRunning` and its notification
 - [Spotlight search](spotlight.md): making app content findable from system search
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md), [Polish a list screen](polish-a-list-screen.md)

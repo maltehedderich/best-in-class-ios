@@ -67,7 +67,7 @@ do {
 ## Gotchas
 
 - Vision's requests do not run on the main queue, because they can be expensive. Hop to main for any interface work, and read interface properties such as `bounds` into a variable before the request. Otherwise the main thread checker reports it. [@tech-machine-learning p.1174]
-- Nearly all of these APIs run on a background thread, so go back to the main queue when you have results. Forgetting rarely crashes, but can stall the app for seconds or hang it. [@tech-visionkit p.1377]
+- Results arrive on a background thread; go back to the main queue, as [VisionKit](visionkit.md) explains. [@tech-visionkit p.1377]
 - Pass the image view's size to `VNImageRectForNormalizedRect`, not the image's pixel size; the two rarely match unless you downsample the image yourself. The book calls "the image size" misleading here. [@tech-machine-learning p.1176]
 - The normalized box uses ratios (half the width is 0.5) and the origin is the lower left, unlike the top-left origin of UIKit and SwiftUI. Use the built-in function and do not write your own conversion. [@tech-machine-learning p.1175]
 - Request options trade accuracy for speed. Experiment, start from the most accurate setting and test on a device each time. [@tech-visionkit pp.1376-1377]

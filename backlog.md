@@ -373,8 +373,8 @@ Places where the book's code or text looks wrong and a page has to flag it. The 
 | a11y-voiceover p.46 | `func accessibilityPerformEscape() -> Bool` without `override`, after a garbled sentence | The same override on a11y-navigation p.179 has `override` (card Notes) | Kept as printed on `accessible-modal-dismissal`, not compiled |
 | a11y-rotor pp.55-56, p.70 | The UIKit rotor samples map `.next` to the lower stack index (index − 1) and `.previous` to the higher one | The prose on pp.53-54 says swiping down is `.next`. The text rotor on p.58 moves forward on `.next` (first release to second to third), so it agrees with the prose and not with the stack samples | Decided in the 5.1 review: an adapted snippet may not fix the book's logic. `uiaccessibilitycustomrotor` shows the book's mapping and flags it under Gotchas. Not checked on a device |
 | a11y-rotor p.68 | The aggregation one-liner calls `flatMap { $0 }` on an array of optional rotor arrays | That drops the nils without flattening, so it probably does not type-check against `[UIAccessibilityCustomRotor]?` (a11y-rotor card, Notes) | Not compiled |
-| a11y-rotor p.74; a11y-swiftui p.327 | To get a SwiftUI view into a rotor, p.74 applies `.accessibilityElement(children: .combine)` | p.74 itself says rotors look for the container trait, and a11y-swiftui p.327 says `.contain` puts a view in the Container rotor | Open. Not checked on a device |
-| a11y-actions pp.81-82, p.85, p.87; a11y-voiceover p.36, p.48 | Magic Tap is a two-finger double tap in the sample text (pp.81-82), as in the gesture list on a11y-voiceover p.36. p.87 calls it a "two-finger tap", and p.85 says a two-finger tap triggers `accessibilityActivate` | The chapter describes two gestures with two fingers and does not separate them (a11y-actions card, Notes). The activate gesture differs between chapters too: a11y-voiceover p.36 says a double tap activates an element and p.48 that `accessibilityActivate()` runs on a double tap, while a11y-actions p.85 says a two-finger tap | Open. Pages that name the gesture cite both versions |
+| a11y-rotor p.74; a11y-swiftui p.327 | To get a SwiftUI view into a rotor, p.74 applies `.accessibilityElement(children: .combine)` | p.74 itself says rotors look for the container trait, and a11y-swiftui p.327 says `.contain` puts a view in the Container rotor | Open. Both versions on `accessibilityelement-children`; `accessibilityrotor` and `voiceover-rotor` link there. Not checked on a device |
+| a11y-actions pp.81-82, p.85, p.87; a11y-voiceover p.36, p.48 | Magic Tap is a two-finger double tap in the sample text (pp.81-82), as in the gesture list on a11y-voiceover p.36. p.87 calls it a "two-finger tap", and p.85 says a two-finger tap triggers `accessibilityActivate` | The chapter describes two gestures with two fingers and does not separate them (a11y-actions card, Notes). The activate gesture differs between chapters too: a11y-voiceover p.36 says a double tap activates an element and p.48 that `accessibilityActivate()` runs on a double tap, while a11y-actions p.85 says a two-finger tap | Open. Each contradiction has one home since 6.1: the Magic Tap gesture on `magic-tap`, the activate gesture on `uiaccessibilityaction`; `voiceover-gestures`, `accessible-gesture-controls` and `make-a-custom-control-accessible` link there |
 | a11y-switch-control p.90 | `let switchToggleNote = UIAccessibility.switchControlStatusDidChangeNotification NotificationCenter.default` on one line | Two statements run together (card Notes) | `switch-control` splits the line as layout and flags it. Not compiled |
 | a11y-switch-control pp.90-91 | "Only one API was specifically created for Switch Control" | p.90 already uses `isSwitchControlRunning` and `switchControlStatusDidChangeNotification` | Open. Both on `switch-control` |
 | a11y-switch-control p.94 | The ordering comment says "1,2,3 and then 4,5,6" | Each container titles its buttons from 0 (p.93) | Open. Flagged on `accessibilitynavigationstyle` |
@@ -471,7 +471,7 @@ Places where the book's code or text looks wrong and a page has to flag it. The 
 | ux-pointer p.905 | Prose `allowsPointerInteraction`, code `isPointerInteractionEnabled` | Mismatch | Named on `uipointerinteraction` |
 | ux-pointer p.908 | Text names `CursorFig4ViewController.swift`, the listing is headed `CursorFig5ViewController.swift` | Mismatch | Named on `pointer-support` |
 | ux-pointer p.909 | The `UIBandSelectionInteraction` closure has comment-only `case` bodies | A `case` needs a statement | Named on `band-selection`, not compiled |
-| ux-handoff p.920; tech-url-schemes p.1414 | `openBookChapter(with:)` and the AirDrop branch cast the root view controller to `GlossaryViewController` | The connect code makes the root a navigation controller (ux-state-restoration p.742, tech-quick-actions p.1348), and the other handlers cast to `CustomNavController` | Open. Named in `route-user-activities` step 3; `handoff` has no Gotcha yet (6.1). Not run |
+| ux-handoff p.920; tech-url-schemes p.1414 | `openBookChapter(with:)` and the AirDrop branch cast the root view controller to `GlossaryViewController` | The connect code makes the root a navigation controller (ux-state-restoration p.742, tech-quick-actions p.1348), and the other handlers cast to `CustomNavController` | Open. On `handoff` under Pitfalls (against ux-state-restoration p.742) since 6.1; named in `route-user-activities` step 3. Not compiled (6.1). Not run |
 | ux-text p.927 | SwiftUI `TextEntry` as the counterpart of `UITextView` | No such type; ux-undo p.817 names `TextEditor` (card Notes) | Kept as printed on `text-principles` |
 | ux-text p.936 | `textView.text.substring(with: range)` and `UIFont` on `AttributedString` | Doubtful without a compiler. Low confidence | Body cut on `edit-menu-custom-actions` |
 | ux-text p.939 | `label.textContentType = …` and `Text(…).textContentType(…)` | The type belongs on inputs, as p.938 and tech-security p.1265 show | Flagged on `text-content-types` |
@@ -571,14 +571,16 @@ Pages that end under 40 lines although they hold everything their sources have, 
 - `system-chrome-preferences` (147): near the limit; no proposal.
 - `sfsafariviewcontroller` (146): already prints some samples as prose plus a raw link; split into a configuration page and a delegate page.
 - `maps` (146), `phlivephotoview` (146), `pkcanvasview` (138): near the limit; no proposal.
-- `empty-states` (145): if it grows, move the UIKit configuration samples to an api page such as `uicontentunavailableconfiguration`.
-- `axcustomcontent` (144), `drag-and-drop-swiftui` (142), `unusernotificationcenter` (142), `dynamic-type-layout` (141), `sf-symbols-rendering-modes` (140), `cksyncengine` (140): near the limit; no proposal.
+- `empty-states` (146): if it grows, move the UIKit configuration samples to an api page such as `uicontentunavailableconfiguration`.
+- `dynamic-type-layout` (146), `axcustomcontent` (144), `unusernotificationcenter` (143), `drag-and-drop-swiftui` (142), `cksyncengine` (141), `timelineprovider` (140), `sf-symbols-rendering-modes` (140): near the limit; no proposal.
+- 6.1 note: the back-links added up to six Related lines per page. On `uidraginteraction` and `cloudkit-sharing`, at 150, the back-link shares a line with an existing entry; the next addition to either needs the split above.
 - `user-experience` (136): the hub lists 86 pages. Past about ten more, drop the descriptors or list cross-domain pages only on their own hubs, which needs a change to the hub rule in lint.
 - `undomanager` (133): if the notification detail grows, fold the notification rows into one row with a list.
 - `technologies` (130): the hub lists 94 pages with shortened summaries; same pressure as `user-experience`.
-- `bar-material-appearance` (51): could merge into `navigation-bars`; kept as a page for its high currency risk.
-- `app-themes` (48) → `dark-mode`, `tint-and-accent-color` (42) → `color-hierarchy`: only if fewer pages are wanted; the aliases move with them.
+- `bar-material-appearance` (53): could merge into `navigation-bars`; kept as a page for its high currency risk.
+- `app-themes` (48) → `dark-mode`, `tint-and-accent-color` (44) → `color-hierarchy`: only if fewer pages are wanted; the aliases move with them.
 - `pull-down-buttons` (48) → `context-menus` (together about 120 lines): kept, so that "more button" and "pull-down menu" have a landing page.
+- 6.1 merged no pages. Where two pages stated the same rule, the page that owns the alias or prints the code kept it and the other got a cited line and a link (26 pages).
 
 ### Left open by the Phase 3 manifest
 
@@ -625,103 +627,81 @@ Printed typos inside images stay as printed: "assisstive" (p. 20), "Frame Buffee
 
 ## Cross-page changes for 6.1
 
-Changes that 5.2 writers proposed for pages outside their assignment and that were still open on 2026-11-30, by target page. Done ones are dropped. A writer may not change another cluster's page, aliases or `sources`, so most of these need the manifest first.
+Changes that 5.2 writers proposed for pages outside their assignment. 6.1 made all 31 except the ones below, which it settled without a change (see `log.md`, `integrate | Phase 6.1`).
 
-- `accessibility`: the line to `book-scope` says "accessibility topics outside the book"; `book-scope` lists the frameworks the book leaves out. Reword.
-- `accessible-modal-dismissal`: link `sheets-and-detents` and `custom-view-controller-transitions`. Its first Pitfall is a sheet with a custom transition, and its bottom-sheet row maps to `sheets-and-detents`.
-- `assistive-technology-status`: optional, link `custom-accessibility-actions` for the game-list sample's unnamed action and missing favorite state.
-- `voiceover-reading-order`: name `.accessibilityHidden(true)` (a11y-custom-content p.118) as the second spelling of its alias `accessibility(hidden:)`; AGENTS.md now allows that range.
-- `reduce-motion`, `reduce-transparency`, `accessibility-preferences`: optional, link `low-power-mode`, which has the same reaction for battery (cut animation, make blur opaque).
-- `make-a-list-cell-accessible`, `adapt-to-accessibility-settings` (manifest): the required links to `voiceover-reading-order` and `accessibility-inspector-settings` share no pages with their sources and are uncited navigation. Add a range or drop the link.
-- `target-audience`: write "Auto Layout" for the printed "AutoLayout" (design-your-app p.414), under the product-name rule; `ipad-design` already does.
-- `playfulness`: decide whether the printed "UIKitDynamics" (design-playfulness p.555) is a product name in prose, to be written "UIKit Dynamics"; the alias can keep the printed form.
-- `learning-design`: owns the aliases "HIG" and "Human Interface Guidelines" but only says to read it. Move them to the `design` hub, or list the chapters that cite the HIG.
-- `navigation-structure`, `navigation-bars`: a segmented control as a title view "can flatten navigation" (design-bars pp.472-473), against "don't navigate with a segmented control" (design-navigation p.467). Each page gives its side and links the other. Decide whether it is a contradiction; if so, widen one page to give both.
-- `navigation-bars`: take the alias "large title" (design-bars p.472); no page owns it.
-- `status-bar`, `materials-and-vibrancy`: both carry the gap on the blur under the status bar (design-devices p.578). Keep it on one and link.
-- `semantic-colors` or `interface-style`: give the alias `colorSchemeContrast` an owner; `semantic-colors` carries its gap (tech-dark-mode p.1106).
-- `app-themes`: optional, add tech-dark-mode p.1103; `dark-mode` already cites it.
-- `design-review-checklist` (manifest): add design-color p.537 (contrast, 7:1) and design-voice p.448 (one tone), to bring back the "one voice" item the planned summary promised and add a contrast item.
-- `design-robustness-checklist` (manifest): add an empty-state range (ux-reloading-data or ux-loading-states) to bring back the "no data" item.
-- `ipad` (manifest): `links` still lists `spring-loading`, which is no longer iPad-only. Harmless; drop it if the hub should list only what it must.
-- `multiple-windows`, `sidebars`, `reducing-modality-on-ipad`, `keyboard-focus-navigation`, `uikeycommand`, `keyboardshortcut`, `uipointerinteraction`, `band-selection`, `multiple-windows-uikit`, `multiple-windows-swiftui`: none links `ipad`, `polish-for-ipad` or `ipad-readiness-checklist`. Optional Related line to `polish-for-ipad`.
-- `reducing-modality-on-ipad` (manifest): optional, narrow design-devices pp.579-581 to pp.579-580.
-- `deferred-login` (manifest): narrow ux-onboarding pp.625-627 to p.625; p.626 is blank in the extraction and p.627 holds takeaways about other topics.
-- `handoff`: add a Gotcha for the root-controller cast in `openBookChapter(with:)` (ux-handoff p.920; see Suspected book errors). `route-user-activities` step 3 only names it.
-- `scene-entry-points`: widen the p.1348 `**Not in the book:**` bullet to say the book never shows where a cold-launch URL (`connectionOptions.urlContexts`) or Handoff arrives; `route-user-activities` step 6 links it for that gap. Also link `custom-url-schemes`.
-- `url-scheme-handling`: optional, link `deep-linking` under Related.
-- `cksyncengine`, `cloudkit-account-status`, `cloudkit-data-model`, `cloudkit-subscriptions`: optional, link `sync-data-with-cloudkit` under Related.
-- `cloudkit-subscriptions` (manifest): `frameworks: [uikit]`, though its code belongs to neither framework; `subscription-management` was set to `[]` for the same reason.
-- `privacy-and-security-checklist` (manifest): add tech-safari p.1290, so the required link to `safari-view-controller` can carry a cited item.
-- `surface-app-content` (manifest): add tech-notifications pp.1222-1224, so the required link to `notifications` can carry a cited route.
-- `sfsafariviewcontroller`: Related still marks `text-content-types` and `uiviewcontrollerrepresentable` "(planned page)"; both exist.
-- `xcode-schemes` (manifest): optional, add ux-localization pp.781-783 for the region scheme; today the page links `testing-localization`.
-- `book-scope` (manifest): add a range that shows a chapter closer (a takeaways page such as a11y-voiceover p.50, and a Design TL;DR page), so the page can describe them.
-- `sources/tech-machine-learning.md`: the Notes bullet on saliency cites p.1170; the Vision list with Saliency is on p.1169.
+- `make-a-list-cell-accessible`, `adapt-to-accessibility-settings`: the links to `voiceover-reading-order` and `accessibility-inspector-settings` stay as uncited navigation, which AGENTS.md allows. No range added.
+- `design-review-checklist`: no design-voice range. The one-voice items live on `copy-review-checklist` (design-voice p.448), which the checklist links. The contrast item (design-color p.537) was added.
+- `app-themes`: no tech-dark-mode p.1103; `dark-mode` cites it, and `app-themes` links there.
+- `ipad` (manifest): `links` keeps `spring-loading`; the hub lists it either way.
+- `xcode-schemes`: no ux-localization range; the page links `testing-localization`, which owns the region scheme.
+- `cloudkit-subscriptions`: `frameworks` stays `[uikit]`; its handler is a `UIApplicationDelegate` method, unlike the StoreKit code on `subscription-management`.
+- `band-selection`: no link to `polish-for-ipad`, which has no band-selection step.
 
 ## Rule friction from 5.2
 
 What the 5.2 writers found hard to apply, by theme, with the number of writers who raised it. Points that AGENTS.md now settles are left out: the `**Mockup:**` item kind, framework-neutral code without `###` headings, the cross-chapter exception for contradictions about an owned alias, syntax slips kept or cut, commands, plists and JSON under the Code rules, navigation lines as paragraphs, searching the whole book before a `**Not in the book:**` bullet, a run-together line split as layout, the book's strength of claim, worked-example decisions, product names in prose, rules on images alone, one home for a rule from a shared page, and lint on How to test and Examples.
 
+6.1 triaged each item: settled, accepted as written, or open with an owner. Template items wait for one revision after 6.2, a `design` operation that brings every page of the type in line.
+
 ### Manifest and sources
 
-- **Required links with no shared sources.** A manifest link to a page that shares no chapter with the page's `sources` can only be uncited navigation; the manifest should add the range or drop the link. (2)
-- **Planned ranges too narrow.** Most api pages, playbooks and checklists widened their ranges for an adjacent recap, tip or the other framework's API. Proposal: derive a playbook's `sources` from the pages in its `links`, and plan topic ranges to cover the walkthroughs their tables need. (4)
-- **No way to add a chapter.** A writer may widen inside a cited chapter but not add one, so a claim that belongs on the page moves to a sibling page or is dropped (`color-contrast`, `cloudkit`, `xcode-schemes`, `book-scope`, two design checklists). (5)
-- **Gaps and fix pages outside a playbook's sources.** A step must name the linked page's gap, but the gap may cite pages outside the playbook's `sources`, and a checklist's fix page may share no pages with it. (2)
-- **Summaries that promise what another page owns.** A planned summary can promise a rule whose home is another page (`tab-bars`) or pointers its sources cannot support (`info-plist-keys`). (2)
-- **`frameworks` for framework-neutral pages.** No value fits StoreKit or CloudKit pages used from both frameworks, or a design page that recommends SwiftUI but shows no code (`high-or-low-fidelity`). (3)
+- **Required links with no shared sources.** A manifest link to a page that shares no chapter with the page's `sources` can only be uncited navigation; the manifest should add the range or drop the link. (2) **Settled in 6.1:** keep them as uncited navigation, which AGENTS.md allows; the two cases are under Cross-page changes.
+- **Planned ranges too narrow.** Most api pages, playbooks and checklists widened their ranges for an adjacent recap, tip or the other framework's API. Proposal: derive a playbook's `sources` from the pages in its `links`, and plan topic ranges to cover the walkthroughs their tables need. (4) **Open, for whoever plans new pages** (query step 7, a new edition): apply the proposal to new manifest entries.
+- **No way to add a chapter.** A writer may widen inside a cited chapter but not add one, so a claim that belongs on the page moves to a sibling page or is dropped (`color-contrast`, `cloudkit`, `xcode-schemes`, `book-scope`, two design checklists). (5) **Settled in 6.1:** the writer lists the claim; integration or 6.3 adds the chapter in the manifest first. 6.1 did so for nine pages.
+- **Gaps and fix pages outside a playbook's sources.** A step must name the linked page's gap, but the gap may cite pages outside the playbook's `sources`, and a checklist's fix page may share no pages with it. (2) **Open, 6.3.**
+- **Summaries that promise what another page owns.** A planned summary can promise a rule whose home is another page (`tab-bars`) or pointers its sources cannot support (`info-plist-keys`). (2) **Open, 6.2 and 6.3:** the faithfulness check flags a summary its page does not back.
+- **`frameworks` for framework-neutral pages.** No value fits StoreKit or CloudKit pages used from both frameworks, or a design page that recommends SwiftUI but shows no code (`high-or-low-fidelity`). (3) **Settled in 6.1, no rule change:** `[]` where the code belongs to neither UI framework (StoreKit, CloudKit calls); a framework only where the page shows or recommends its API (`cloudkit-subscriptions` has an app delegate method). `high-or-low-fidelity` stays open for 6.3.
 
 ### Contradictions and gaps
 
-- **Contradictions with no home.** Playbooks have no Pitfalls, so a contradiction met on the route lengthens the step. One contradiction can need three pages widened. A design contradiction across two chapters, about no alias, fits no page. Proposal: the step links the page whose Gotcha carries it. (3)
-- **A gap that no page carries.** AGENTS.md covers a gap with no planned page, not one that no page has a bullet for (cold-launch URLs). (1)
-- **Prose that adopts a figure.** Do a figure's steps count as text when the prose presents the figure as the procedure (tech-cloudkit pp.1066-1067)? (1)
+- **Contradictions with no home.** Playbooks have no Pitfalls, so a contradiction met on the route lengthens the step. One contradiction can need three pages widened. A design contradiction across two chapters, about no alias, fits no page. Proposal: the step links the page whose Gotcha carries it. (3) **Settled in 6.1:** every cross-chapter contradiction has one owning page, linked from the other pages and listed in `overview.md`; a playbook step links that page. The segmented-control case is on `navigation-bars`.
+- **A gap that no page carries.** AGENTS.md covers a gap with no planned page, not one that no page has a bullet for (cold-launch URLs). (1) **Settled in 6.1:** `scene-entry-points` carries the cold-launch gap.
+- **Prose that adopts a figure.** Do a figure's steps count as text when the prose presents the figure as the procedure (tech-cloudkit pp.1066-1067)? (1) **Open, 6.3.**
 
 ### Code and corrections
 
-- **Typos in string literals.** The name rule reads as written for identifiers. "Pizza Receipe", "Healty Food" and "Make as Favorite" are strings, and correcting them changes what the UI shows; one writer corrected, one kept. (2)
-- **Notes entries and the correction rule.** It is unclear what to do when a Notes entry does not say whether it marks a typo (`⌘+R`), or when the fix for a Notes slip needs an API the pages do not print (`DispatchQueue.global.main.async`). A corrected type name (`ODRAssetFetch`) also sits uneasily with "keep the sample's names". (3)
-- **Shared and near-identical samples.** When parallel writers both print a sample, both get the duplicate warning; if both cut, the sample leaves the wiki. Near-copies pass only because one identifier differs. Proposal: the manifest names each shared sample's owner. (2)
-- **Snippet ownership edge cases.** A two-line smallest sample serves both the topic and the api page. A pattern page whose samples all belong elsewhere has no code (`uiviewcontrollerrepresentable`). A lookup-table page owns an alias whose snippet stays on the linked page (`scene-entry-points`). (3)
-- **A sample that crashes on purpose.** No template place for a "don't do this" snippet; `screen-change-notifications` put it under Pitfalls. (1)
-- **Shorthand against a second spelling.** Prose shorthand (`.searchable(text)`) against the printed call was treated as two spellings. (1)
-- **Code that hosts one framework in the other.** A UIKit controller that hosts a SwiftUI view fits neither heading (`share-and-action-extensions`). (1)
-- **One block for both frameworks.** A book block that prints both frameworks splits under two headings, each needing its own citation sentence. (1)
-- **The 20-line warning counts the Adapted line.** Short two-declaration samples lose blank lines to fit. (1)
+- **Typos in string literals.** The name rule reads as written for identifiers. "Pizza Receipe", "Healty Food" and "Make as Favorite" are strings, and correcting them changes what the UI shows; one writer corrected, one kept. (2) **Settled in 6.1, no rule change:** the Code rule decides. A typo the card's Notes list is corrected, in a string too (`axcustomcontent`, "Pizza Recipe"); an unlisted slip stays and is flagged (`context-menus`, "Make as Favorite").
+- **Notes entries and the correction rule.** It is unclear what to do when a Notes entry does not say whether it marks a typo (`⌘+R`), or when the fix for a Notes slip needs an API the pages do not print (`DispatchQueue.global.main.async`). A corrected type name (`ODRAssetFetch`) also sits uneasily with "keep the sample's names". (3) **Open, 6.3.**
+- **Shared and near-identical samples.** When parallel writers both print a sample, both get the duplicate warning; if both cut, the sample leaves the wiki. Near-copies pass only because one identifier differs. Proposal: the manifest names each shared sample's owner. (2) **Settled for the current pages:** 6.1 left one owner per sample (lint reports no shared code). The proposal stays open for new pages.
+- **Snippet ownership edge cases.** A two-line smallest sample serves both the topic and the api page. A pattern page whose samples all belong elsewhere has no code (`uiviewcontrollerrepresentable`). A lookup-table page owns an alias whose snippet stays on the linked page (`scene-entry-points`). (3) **Accepted as written** on the pages named; revisit only if 6.2 flags one.
+- **A sample that crashes on purpose.** No template place for a "don't do this" snippet; `screen-change-notifications` put it under Pitfalls. (1) **Accepted:** Pitfalls is the place.
+- **Shorthand against a second spelling.** Prose shorthand (`.searchable(text)`) against the printed call was treated as two spellings. (1) **Open, 6.3.**
+- **Code that hosts one framework in the other.** A UIKit controller that hosts a SwiftUI view fits neither heading (`share-and-action-extensions`). (1) **Accepted:** the heading of the hosting framework.
+- **One block for both frameworks.** A book block that prints both frameworks splits under two headings, each needing its own citation sentence. (1) **Accepted as written.**
+- **The 20-line warning counts the Adapted line.** Short two-declaration samples lose blank lines to fit. (1) **Open, tooling:** a one-line lint change with its test.
 
 ### Templates
 
-- **Examples dropped on pages with code.** UX pages with one small snippet, or only HTML, lose their app examples, and an accessibility page without code has screenshots that fit Examples. Proposal: allow Examples wherever the book points to apps or figures. (4)
-- **Examples for the book's own figures.** On design pages Examples hold a hypothetical app, sketches and marketing collages; one figure can appear on two pages. (2)
-- **How to test on design pages.** The template assumes a tool; design chapters' checks are questions or rules, so the section empties out. (2)
-- **How to test that only points elsewhere.** When the book states a result without a procedure, or the check sits on another page, a navigation line would help, but the template says to delete the section. (4)
-- **No How to test on api pages.** Testing steps for an api page's feature go on the topic, which may need a wider range; state it as a convention. (1)
-- **The "why" and the order on design topics.** Rules are imperatives, so the book's reasoning and a workflow's order get lost. (1)
-- **Symbols table columns.** Catalog pages need a Group column, lookup pages five columns, key tables a Value column, and one row has no symbol the book names. Lint accepted all of them. (4)
-- **The Option | Use when | Cost table.** The row-citation check does not cover it, and on survey chapters many Cost cells read "not shown". (2)
-- **"Not shown" where another page has it.** A "not shown" cell reads as "the book has nothing" when the answer is on an api page outside the topic's sources; writers linked instead. (2)
-- **The tool template.** It has no Gotchas, so errata sit among Tips. Long flag lists go in tables, Reading the result is thin for commands without printed output, and some tool pages have Swift code or a framework. (2)
-- **Setup on a key list.** The api template's Setup (plist keys) is circular on `info-plist-keys`. (1)
-- **The checklist's How to use.** The fixed text needs other nouns (the CloudKit dashboard, a hardware keyboard, a launch argument, a mockup) and sometimes one extra sentence. (4)
-- **"Consider" advice in checklists.** Advice the book phrases as "consider" becomes "has been considered", which a reviewer cannot verify from code or the running app. Proposal: a third item marker, "Optional:" or `**Ask:**`. (2)
-- **Playbook route markers.** The template shows only "(UIKit)". Routes chosen by approach use "(CKSyncEngine)", "(by hand)" and "(custom scheme)"; let the marker name any route from Before you start. (1)
-- **Hub size.** One line per topic with summaries does not fit 86 to 94 pages in 150 lines; cross-domain pages could be listed only on their own hubs. The iPad hub's sources, two design chapters, cannot frame its other books. (3)
-- **The api page's Related order.** The topic comes first, though a sibling api page is often the closer neighbour. Minor. (1)
+- **Examples dropped on pages with code.** UX pages with one small snippet, or only HTML, lose their app examples, and an accessibility page without code has screenshots that fit Examples. Proposal: allow Examples wherever the book points to apps or figures. (4) **Open, template revision after 6.2.**
+- **Examples for the book's own figures.** On design pages Examples hold a hypothetical app, sketches and marketing collages; one figure can appear on two pages. (2) **Open, template revision after 6.2.**
+- **How to test on design pages.** The template assumes a tool; design chapters' checks are questions or rules, so the section empties out. (2) **Open, template revision after 6.2.**
+- **How to test that only points elsewhere.** When the book states a result without a procedure, or the check sits on another page, a navigation line would help, but the template says to delete the section. (4) **Open, template revision after 6.2.**
+- **No How to test on api pages.** Testing steps for an api page's feature go on the topic, which may need a wider range; state it as a convention. (1) **Open, template revision after 6.2:** state the convention.
+- **The "why" and the order on design topics.** Rules are imperatives, so the book's reasoning and a workflow's order get lost. (1) **Open, template revision after 6.2.**
+- **Symbols table columns.** Catalog pages need a Group column, lookup pages five columns, key tables a Value column, and one row has no symbol the book names. Lint accepted all of them. (4) **Accepted:** lint allows extra columns; document them in the revision.
+- **The Option | Use when | Cost table.** The row-citation check does not cover it, and on survey chapters many Cost cells read "not shown". (2) **Open, tooling.**
+- **"Not shown" where another page has it.** A "not shown" cell reads as "the book has nothing" when the answer is on an api page outside the topic's sources; writers linked instead. (2) **Open, template revision after 6.2:** allow "not shown here" plus a link.
+- **The tool template.** It has no Gotchas, so errata sit among Tips. Long flag lists go in tables, Reading the result is thin for commands without printed output, and some tool pages have Swift code or a framework. (2) **Open, template revision after 6.2.**
+- **Setup on a key list.** The api template's Setup (plist keys) is circular on `info-plist-keys`. (1) **Accepted:** drop Setup there.
+- **The checklist's How to use.** The fixed text needs other nouns (the CloudKit dashboard, a hardware keyboard, a launch argument, a mockup) and sometimes one extra sentence. (4) **Open, template revision after 6.2.**
+- **"Consider" advice in checklists.** Advice the book phrases as "consider" becomes "has been considered", which a reviewer cannot verify from code or the running app. Proposal: a third item marker, "Optional:" or `**Ask:**`. (2) **Open, template revision after 6.2.**
+- **Playbook route markers.** The template shows only "(UIKit)". Routes chosen by approach use "(CKSyncEngine)", "(by hand)" and "(custom scheme)"; let the marker name any route from Before you start. (1) **Settled in 6.1, no rule change:** the bold marker names the route from Before you start, whatever it is.
+- **Hub size.** One line per topic with summaries does not fit 86 to 94 pages in 150 lines; cross-domain pages could be listed only on their own hubs. The iPad hub's sources, two design chapters, cannot frame its other books. (3) **Settled in 6.1:** the hubs fit (136 and 130 lines, the largest). Revisit when a hub passes 145; see Split and merge candidates.
+- **The api page's Related order.** The topic comes first, though a sibling api page is often the closer neighbour. Minor. (1) **Accepted:** minor.
 
 ### Lint and checks
 
-- **Copy check on lists of names.** Lists of proper nouns (17 frameworks, 29 icon names, the SiriKit domains) trip the 25-word error. Exempt or quote them. (2)
-- **The item-link check is looser than AGENTS.md.** It passes when any cited page overlaps the linked page's sources, so it misses a step that should link two pages and links one. (1)
-- **Before you start and Done when.** Lint does not check their citations. (1)
-- **Alias near-duplicates.** The alias check does not match "Rule of 3" against "rule of three". (1)
-- **Aliases that promise more than the page holds.** `learning-design` owns "HIG" with one line on it. (1)
-- **Orphan warnings while writing in stages.** New topics whose inbound links come from a later stage are flagged as orphans. (1)
-- **Edition and iOS version.** The query procedure says "as of May 2025 (iOS 18)", but the book prints neither; `book-scope` states the edition without a citation. (1)
+- **Copy check on lists of names.** Lists of proper nouns (17 frameworks, 29 icon names, the SiriKit domains) trip the 25-word error. Exempt or quote them. (2) **Open, tooling.**
+- **The item-link check is looser than AGENTS.md.** It passes when any cited page overlaps the linked page's sources, so it misses a step that should link two pages and links one. (1) **Open, tooling.**
+- **Before you start and Done when.** Lint does not check their citations. (1) **Open, tooling.**
+- **Alias near-duplicates.** The alias check does not match "Rule of 3" against "rule of three". (1) **Open, tooling.**
+- **Aliases that promise more than the page holds.** `learning-design` owns "HIG" with one line on it. (1) **Settled in 6.1:** `learning-design` now lists the pages that pass on what the HIG says.
+- **Orphan warnings while writing in stages.** New topics whose inbound links come from a later stage are flagged as orphans. (1) **Accepted:** lint reports no orphans now.
+- **Edition and iOS version.** The query procedure says "as of May 2025 (iOS 18)", but the book prints neither; `book-scope` states the edition without a citation. (1) **Open, 6.3:** `overview.md` names only the edition label from the download page; AGENTS.md's "(iOS 18)" has no page behind it.
 
 ### Briefs
 
-- **Briefs that expected code.** Two briefs asked for code on pages whose chapters print none (the Bars and Copy chapters). (2)
+- **Briefs that expected code.** Two briefs asked for code on pages whose chapters print none (the Bars and Copy chapters). (2) **Accepted:** no briefs are planned; the query step writes its own.
 
 ## Unverified currency checks
 

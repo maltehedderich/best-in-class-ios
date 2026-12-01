@@ -21,7 +21,7 @@ Design is a skill like programming: it comes fast to some people and slowly to o
 - Treat design as a deciding factor in the app's success; working features do not make up for it. [@design-learning p.389; @design-learning p.394]
 - Read Apple's Human Interface Guidelines. [@design-learning p.392]
 - Keep a journal about the apps you like: why you like them, and why they make you feel the way they do. [@design-learning p.392]
-- Keep your favorite apps on the home screen, even ones you rarely use, so you look at them and stay inspired. [@design-learning pp.392-393]
+- Keep your favorite apps on the Home Screen, even ones you rarely use, so you look at them and stay inspired. [@design-learning pp.392-393]
 - Keep up these habits for the long run; the author repeated them for a long time and still does. [@design-learning p.393]
 - Plan for revision after revision: early design choices often do not survive, and the finished design may look nothing like the first one. [@design-epilogue p.604]
 - Improve in small steps, to your work or to how you think about it; do not wait for one big revelation. [@design-epilogue p.604]
@@ -32,6 +32,8 @@ Design is a skill like programming: it comes fast to some people and slowly to o
 Why programming can feel easier: in the author's experience as a developer, by the time he gets involved the product is scoped, the wireframes exist and a high fidelity design is ready, so "what am I making?" has been answered for him [@design-learning p.390]. Designing means answering it yourself: what a tap does, whether a button sits at the top or the bottom, color, typography, hierarchy, navigation [@design-learning p.390]. The book calls programming the more prescriptive, rule-bound discipline and design the more free-form, abstract one [@design-learning p.390]. Its design process starts from that question: [App mission statement](app-mission-statement.md).
 
 Design also moves differently. In code, the main choices made early usually hold; in design you revise until you step back and think "this might work", and sometimes the whole approach changes on the way [@design-epilogue p.604].
+
+Where other pages pass on what the Human Interface Guidelines say: the text-style sizes on [SF Symbols](sf-symbols.md), the label colors on [Dark Mode](dark-mode.md), the advice against copying Safari on [In-app browsing with Safari](safari-view-controller.md), and where Done goes on [Navigation bars](navigation-bars.md).
 
 ## Examples
 

@@ -1,12 +1,12 @@
 ---
 type: checklist
 title: Stress-test a design against real data
-summary: "Mockups assume ideal data. Check each screen with long and short text, the largest text size, right-to-left layout, Dark Mode and rotation."
+summary: "Mockups assume ideal data. Check each screen with long and short text, no data, the largest text size, right-to-left layout, Dark Mode and rotation."
 aliases: [golden path check, happy path mockup, ideal data design]
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
-sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194]
+sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194, ux-reloading-data pp.866-867, ux-search p.718]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -14,7 +14,7 @@ last_reviewed: 2026-11-30
 
 # Stress-test a design against real data
 
-Run this against a high fidelity design file before anyone builds from it, and against the built screens before they ship. Polished mockups tend to follow a "golden path" (perfect input, text that fits just right, conveniently matched font sizes), and real data hardly ever behaves that way [@design-fidelity p.433]. Screens with no data at all are on [Empty states](empty-states.md).
+Run this against a high fidelity design file before anyone builds from it, and against the built screens before they ship. Polished mockups tend to follow a "golden path" (perfect input, text that fits just right, conveniently matched font sizes), and real data hardly ever behaves that way [@design-fidelity p.433]. Screens with no data at all are checked under [No data](#no-data).
 
 ## How to use
 
@@ -31,6 +31,12 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Mockup:** Each screen has a Dark Mode version. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md); designing it is on [Dark Mode](dark-mode.md)
 - [ ] **Mockup:** The file shows where images clip, where elements have to stack and where a row changes its axis. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md)
 - [ ] Where someone else's design file leaves these cases out, they went back to its designer as questions, or you worked them out yourself. [@design-fidelity p.434] → [High or low fidelity](high-or-low-fidelity.md)
+
+### No data
+
+- [ ] **Mockup:** Each list or collection screen has an empty state for no data, a network error, and a first launch. [@ux-reloading-data pp.866-867; @ux-search p.718] → [Empty states](empty-states.md)
+- [ ] **Mockup:** Each empty state hints at what will appear once there is data and offers a clear call to action to get it. [@ux-reloading-data p.866] → [Empty states](empty-states.md)
+- [ ] **Mockup:** A search screen shows an empty state in the middle of the view before anything is searched and when nothing matched. [@ux-search p.718] → [Empty states](empty-states.md)
 
 ### Text size
 
@@ -62,3 +68,5 @@ The book asks these questions of its simplest onboarding screen, a page with thr
 - [Dynamic Type and text checklist](dynamic-type-checklist.md): the full text size review
 - [Dark Mode checklist](dark-mode-checklist.md): the full review of the dark appearance
 - [Design review checklist](design-review-checklist.md): the visual review of the same screens
+- [Build the first-run experience](first-run-experience.md): the path from icon tap to first value, step by step
+- [Start an app design from nothing](start-an-app-design.md): the order the book designs an app in, from mission statement to voice

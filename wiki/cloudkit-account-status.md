@@ -72,3 +72,5 @@ case .accountChange(let change):
 - [CloudKit](cloudkit.md): the sync flow whose first step is the account check
 - [Syncing with CKSyncEngine](cksyncengine-rules.md): the rules around the account-change event
 - [CKSyncEngine](cksyncengine.md): the engine, its configuration and its events
+- [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md): the book's full `CKSyncEngine` example, from model to sync actor
+- Playbooks and checklists that use this page: [CloudKit sync checklist](cloudkit-sync-checklist.md), [Sync data with CloudKit](sync-data-with-cloudkit.md)

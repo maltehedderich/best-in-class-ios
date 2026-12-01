@@ -2,11 +2,11 @@
 type: topic
 title: Navigation bars
 summary: "A navigation bar says where the user is and holds leading items, a title and trailing items. Put few items in it and move them per size class if needed."
-aliases: [UIBarButtonItem, navigation bar, nav bar, title view, bar button position, leading and trailing items]
+aliases: [UIBarButtonItem, navigation bar, nav bar, title view, bar button position, leading and trailing items, large title]
 domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [design-bars pp.470-475, design-bars pp.486-487]
+sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.467]
 currency: unchecked
 status: draft
 last_reviewed: 2026-11-30
@@ -58,6 +58,7 @@ The trailing items depend on the context more than any other part [@design-bars 
 ## Pitfalls
 
 - The book says the item prompt shows "right about the title view"; it means above it. [@design-bars p.471]
+- Two chapters frame a segmented control in the title view differently. The bars chapter says it can help flatten navigation, as in Phone's Recents [@design-bars pp.472-473]; the navigation chapter says segmented controls are not meant for navigation, only for switching data of the current context in and out [@design-navigation p.467]. Phone's control (All, Missed) switches what one list shows.
 - **Not in the book:** the chapter names `UIBarButtonItem` and `.toolbar` for the leading and trailing items but prints no code for either, and names no API for the title view, the large title or the item prompt. [@design-bars pp.470-472]
 - **Not in the book:** the chapter only says that robust APIs exist for custom push and pop transitions and does not name them; Wallet's transition and Photos' item placement are not shown, so their exact behavior cannot be recovered. [@design-bars pp.486-487] Building custom transitions: [Custom view controller transitions](custom-view-controller-transitions.md).
 
@@ -70,3 +71,5 @@ The trailing items depend on the context more than any other part [@design-bars 
 - [Navigation structure](navigation-structure.md): the hierarchical navigation that a navigation bar usually carries
 - [Custom view controller transitions](custom-view-controller-transitions.md): replacing the push and pop animation
 - [Search](search.md): the search bar and where it goes
+- [The status bar and home indicator in design](status-bar.md): when to hide the status bar and home indicator
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

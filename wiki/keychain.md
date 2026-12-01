@@ -91,3 +91,4 @@ The view calls the function in a `do`/`catch` and shows `error.localizedDescript
 
 - [Privacy principles and permissions](privacy-principles.md): what to collect and store at all
 - [Biometric authentication with LAContext](lacontext.md): gating a screen behind Face ID, Touch ID or the passcode
+- Checklists that use this page: [Privacy and security checklist](privacy-and-security-checklist.md)

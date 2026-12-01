@@ -98,3 +98,4 @@ static var appShortcuts: [AppShortcut] {
 
 - [App Shortcuts](app-shortcuts.md): when an action should be a shortcut, ordering and the limit of ten
 - [AppIntent](appintent.md): the intent each shortcut runs
+- Playbooks that use this page: [Surface app content across the system](surface-app-content.md)

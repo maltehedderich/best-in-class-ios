@@ -81,4 +81,12 @@ TextThatWorksFig1View()
 - [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md): the Inspector's Dynamic Type slider
 - [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md): the audit that flags unscaled text
 - [Accessibility shortcuts for testing](accessibility-shortcuts.md): the triple-press menu and Control Center buttons
-- [Dynamic Type checklist](dynamic-type-checklist.md): the review to run once the sizes work
+- [Dynamic Type and text checklist](dynamic-type-checklist.md): the review to run once the sizes work
+- [Development assets](development-assets.md): preview and test assets that never ship
+- [Custom fonts and weights with Dynamic Type](dynamic-type-custom-fonts.md): custom fonts and weights that still scale
+- [Layouts that survive large text](dynamic-type-layout.md): layouts that flip, wrap and scroll at large sizes
+- [Limiting Dynamic Type sizes](dynamic-type-size-limits.md): capping the text size of views that cannot grow
+- [Dynamic Type in UIKit text controls](dynamic-type-uikit.md): preferred fonts and size changes in UIKit text controls
+- [Scaling images at accessibility sizes](image-scaling-for-accessibility-sizes.md): glyphs that grow with accessibility text sizes
+- [Wrap text instead of truncating it](text-truncation-and-wrapping.md): wrapping text instead of cutting it off
+- Playbooks that use this page: [Support Dynamic Type on a screen](support-dynamic-type.md), [Test a screen with assistive technologies](test-accessibility.md)

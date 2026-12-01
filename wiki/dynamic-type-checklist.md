@@ -94,3 +94,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Support Dynamic Type on a screen](support-dynamic-type.md): the steps that make these checks pass
 - [Test a screen with assistive technologies](test-accessibility.md): the full test pass, text sizes included
 - [Accessibility audit checklist](accessibility-audit-checklist.md): the rest of the accessibility review
+- [Stress-test a design against real data](design-robustness-checklist.md): checks of a design against long text, no data, large text and other real conditions

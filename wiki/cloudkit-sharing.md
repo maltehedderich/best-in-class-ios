@@ -144,7 +144,7 @@ func confirmShare(at shareURL: URL) async throws {
 
 ## Related
 
-- [CloudKit](cloudkit.md): containers, databases and the sync layer that sharing builds on
+- [CloudKit](cloudkit.md): containers, databases and the sync layer that sharing builds on; the playbook [Sync data with CloudKit](sync-data-with-cloudkit.md) puts the steps in order
 - [Wrapping UIKit controllers and views for SwiftUI](uiviewcontrollerrepresentable.md): the representable and coordinator pattern behind `CloudSharingView`
 - [Where launches and hand-ins arrive](scene-entry-points.md): the share-acceptance callback next to the app's other entry points
 - [CloudKit databases, zones, records and change tokens](cloudkit-data-model.md): private and shared databases, and custom zones

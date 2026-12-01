@@ -89,3 +89,7 @@ Turn VoiceOver on and swipe through the screen. Each grouped pair should be one 
 - [accessibilityElement(children:)](accessibilityelement-children.md): SwiftUI's combine, contain and ignore behaviors, with code
 - [Make a custom control accessible](make-a-custom-control-accessible.md): the steps for a hand-built control
 - [Screen Curtain](screen-curtain.md): testing with the display off
+- [accessibilityNavigationStyle](accessibilitynavigationstyle.md): grouping a container's children for Switch Control scanning
+- [accessibilityPath](accessibilitypath.md): giving the VoiceOver focus frame the element's real shape
+- [UIAccessibilityReadingContent](uiaccessibilityreadingcontent.md): line-by-line reading of a custom text view
+- [VoiceOver reading order and grouping](voiceover-reading-order.md): hiding, grouping and ordering elements for VoiceOver

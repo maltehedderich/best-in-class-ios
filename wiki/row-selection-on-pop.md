@@ -67,3 +67,4 @@ extension UIViewController {
 
 - [Navigation structure](navigation-structure.md): hierarchical navigation and its trail of breadcrumbs
 - [Transition coordinator](uiviewcontrollertransitioncoordinator.md): animating alongside a transition and detecting a cancelled one
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

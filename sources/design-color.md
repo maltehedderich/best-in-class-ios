@@ -57,6 +57,7 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 - [Semantic colors](../wiki/semantic-colors.md) · topic · pp.530-532
 - [SF Symbols rendering modes](../wiki/sf-symbols-rendering-modes.md) · topic · pp.538-541
 - [Tint and accent color](../wiki/tint-and-accent-color.md) · topic · pp.536-537
+- [What the book covers and what it leaves out](../wiki/book-scope.md) · topic · p.541
 - [Dark Mode checklist](../wiki/dark-mode-checklist.md) · checklist · pp.530-534
-- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.520-530
+- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.520-530, p.537
 <!-- /generated:derived -->

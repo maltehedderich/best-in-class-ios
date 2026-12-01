@@ -78,4 +78,4 @@ let highlightAction = UIAction(title: "# H1", attributes: .keepsMenuPresented) {
 
 - [Text that works](text-principles.md): why to use platform text features before custom ones
 - [UIMenu and UIAction](uimenu.md): the menu and action types returned here
-- [UIKeyCommand](uikeycommand.md): key commands and the `canPerformAction` sample
+- [UIKeyCommand and the menu builder](uikeycommand.md): key commands and the `canPerformAction` sample

@@ -88,3 +88,4 @@ For a URL field, the book lists `.textContentType` and `.keyboardType` set to `U
 - [Text that works](text-principles.md): the principles behind using the platform's text features
 - [Privacy principles and permissions](privacy-principles.md): the privacy pillars that content types help with
 - [SFSafariViewController](sfsafariviewcontroller.md): the Safari view a URL field typically feeds, and the UIKit `primaryAction` listing
+- Checklists that use this page: [Privacy and security checklist](privacy-and-security-checklist.md)

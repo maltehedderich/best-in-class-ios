@@ -33,7 +33,7 @@ The status bar always shows at the top of the screen and carries critical inform
 - The status bar is nearly always present because it holds mission-critical information that people want to see most of the time. [@design-devices p.575]
 - What an app can change: hide the status bar with an animation, and switch its content between a light and a dark style. [@design-devices pp.575-576]
 - A navigation bar keeps content from scrolling under the status bar for you. [@design-bars p.485]
-- iOS's material system is the book's fix for content that is jarring as it scrolls under the status bar: a blur placed right under it ([Materials and vibrancy](materials-and-vibrancy.md)). [@design-devices pp.577-578]
+- iOS's material system is the book's fix for content that is jarring as it scrolls under the status bar: a blur placed right under it. [@design-devices pp.577-578] What the book leaves out about that blur (material, height, pinning) is listed on [Materials and vibrancy](materials-and-vibrancy.md).
 - When the system honors a request to hide the home indicator, the indicator fades out slowly. [@ux-controllers p.995]
 - A status bar change can be animated by making the update inside an animation block. [@ux-controllers p.996]
 
@@ -51,7 +51,6 @@ The overrides behind these choices, including what a container or a modally pres
 
 - Content that scrolls under the status bar can be jarring and makes the status bar hard to read. [@design-devices pp.577-578]
 - **Not in the book:** the light and dark status bar styles are shown, but the cited pages do not say when to pick which. [@design-devices p.576]
-- **Not in the book:** how tall the blur view under the status bar should be and which material it uses; the figure shows only a small blur view. [@design-devices p.578]
 - **Not in the book:** the cited pages recommend deferring the system gestures at the screen edges for games but name no API for it. [@ux-controllers p.996]
 
 ## Related
@@ -61,3 +60,4 @@ The overrides behind these choices, including what a container or a modally pres
 - [Materials and vibrancy](materials-and-vibrancy.md): the blur materials to put under the status bar
 - [Choosing the right bar](choosing-a-bar.md): the status bar among the other bars
 - [Navigation bars](navigation-bars.md): the bar that sits right below the status bar
+- Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

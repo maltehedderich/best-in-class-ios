@@ -93,3 +93,4 @@ The modal presentation in UIKit is on [SFSafariViewController](sfsafariviewcontr
 - [SFSafariViewController](sfsafariviewcontroller.md): creating, configuring and wrapping the controller, prewarming, the delegate and URL entry
 - [Modality](modality.md): when a modal presentation fits
 - [Privacy principles and permissions](privacy-principles.md): why tracking is no reason to build your own browser or hide this one
+- Checklists that use this page: [Privacy and security checklist](privacy-and-security-checklist.md)

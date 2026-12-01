@@ -62,3 +62,6 @@ Environment Overrides is described on [Testing Dynamic Type](dynamic-type-testin
 - [Materials and vibrancy](materials-and-vibrancy.md): blur materials and legible text on them
 - [App themes](app-themes.md): why a light, dark or system picker is not a theme
 - [Dark Mode checklist](dark-mode-checklist.md): the checks for both appearances
+- [Color starts with typography](color-hierarchy.md): ranking content with text colors and their shades
+- [PencilKit](pencilkit.md): the canvas and tool picker, and what PencilKit leaves to you
+- Checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md)
