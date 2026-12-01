@@ -45,7 +45,7 @@ Accessibility for two UIKit scenarios that need specialized handling: custom foc
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessible drag and drop](../wiki/accessible-drag-and-drop.md) · topic · p.303, pp.307-311, pp.314-318
-- [accessibilityPath](../wiki/accessibilitypath.md) · api · pp.302-306, pp.311-314
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.303-306
+- [Accessible drag and drop](../wiki/accessible-drag-and-drop.md) (updated) · topic · p.303, pp.307-311, pp.314-318
+- [accessibilityPath](../wiki/accessibilitypath.md) (updated) · api · pp.302-306, pp.311-314
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.303-306
 <!-- /generated:derived -->

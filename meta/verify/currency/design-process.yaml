@@ -1,0 +1,102 @@
+cluster: design-process
+checked: 2026-12-01
+pages:
+  - slug: design
+    currency: updated
+    claims:
+      - id: design-home:V1
+        verdict: not-on-page
+        note: "The hub only links the themes page; ios-design-themes owns the claim. The HIG now leads with reintroduced Design principles instead (handoff)."
+    questions: []
+    extra: 1
+  - slug: learning-design
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-173a38
+        verdict: answered
+        note: "The HIG starts at Getting started: Design principles (reintroduced 2026-06), Designing for iOS and iPadOS, then Foundations, Patterns and Components."
+        source: https://developer.apple.com/design/human-interface-guidelines/getting-started
+    extra: 1
+  - slug: app-mission-statement
+    currency: current
+    claims: []
+    questions: []
+    extra: 0
+  - slug: target-audience
+    currency: updated
+    claims:
+      - id: design-your-app:V2
+        verdict: changed
+        note: "The lineup now runs to iPhone 17, iPhone Air and the two-display iPhone Duo; the HIG Layout page (2026-09-09) no longer prints a device table and asks for size-class layouts instead."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+      - id: design-your-app:V1
+        verdict: changed
+        note: "iPad support still recommended, but iPadOS 26 deprecates UIRequiresFullScreen, so iPad apps must handle multitasking and dynamic resizing."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen
+    questions:
+      - id: Q-6012b3
+        verdict: not-currency
+        note: "About the book's design method (how to research an audience), not about iOS or an API."
+      - id: Q-2203a8
+        verdict: not-currency
+        note: "About the book's choice not to name North Star apps or criteria; nothing in Apple's documentation to check."
+    extra: 1
+  - slug: version-one-scope
+    currency: current
+    claims: []
+    questions:
+      - id: Q-051857
+        verdict: not-currency
+        note: "About the book's method for telling later from never, not about current iOS."
+    extra: 0
+  - slug: flow-sketching
+    currency: updated
+    claims:
+      - id: design-scattering:V1
+        verdict: changed
+        note: "iOS 26 tab bars float on Liquid Glass at the bottom; search goes in a search tab, a toolbar (bottom preferred) or inline, not under the navigation bar's title."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: design-scattering:V2
+        verdict: holds
+        note: "Audio graphs (AXChart, AXChartDescriptor, SwiftUI accessibilityChartDescriptor(_:)) were introduced in iOS 15 and are not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilitychartdescriptor(_:)
+    questions:
+      - id: Q-f1ef04
+        verdict: answered
+        note: "Apple's iOS 15 chart accessibility API is the audio graph (AXChart and AXChartDescriptor; accessibilityChartDescriptor(_:) in SwiftUI). Written as a Book gap bullet."
+        source: https://developer.apple.com/documentation/accessibility/representing-chart-data-as-an-audio-graph
+      - id: Q-277baa
+        verdict: not-currency
+        note: "About a time-box length the book does not give; not an iOS question."
+      - id: Q-e5f655
+        verdict: not-currency
+        note: "About an image transcription slip in raw/image-alt.yaml."
+    extra: 0
+  - slug: high-or-low-fidelity
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-0c15d1
+        verdict: not-currency
+        note: "About what the book means by a loose design system, not about current iOS."
+    extra: 1
+  - slug: keep-or-cut
+    currency: current
+    claims: []
+    questions:
+      - id: Q-4a7016
+        verdict: not-currency
+        note: "About the order of the book's own keep and cut reasons, not about iOS."
+    extra: 0
+  - slug: start-an-app-design
+    currency: updated
+    questions: []
+    extra: 5
+handoff:
+  - slug: ios-design-themes
+    note: "HIG 2026-06-08 reintroduced Design principles: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight. The page does not mention clarity, deference or depth; relevant to design-home:V1."
+    source: https://developer.apple.com/design/human-interface-guidelines/design-principles
+  - slug: facts
+    note: "HIG Design principles were reintroduced on 2026-06-08 (eight principles, listed under Getting started); the HIG Layout page (2026-09-09) no longer prints a per-device screen dimension table."
+    source: https://developer.apple.com/design/human-interface-guidelines/design-principles

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-low-power pp.1140-1145]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -78,6 +79,12 @@ The cited pages show no UIKit observer code; the book's `ProcessUtil` wrapper on
 ## How to test
 
 - Switch Low Power Mode from Control Center while the screen is open. The book's sample view shows "Enabled" or "Disabled" from the wrapper's published value, so the screen should change without a relaunch. [@tech-low-power pp.1143-1144]
+
+## Since the book
+
+- **Apple Support, 2026-09:** Apple's current list of what Low Power Mode limits: 5G stays on for streaming and large downloads (iPhone 12 and 13 only), Auto-Lock drops to 30 seconds, display brightness drops, some visual effects turn off, iCloud Photos pauses, and automatic downloads, email fetch and Background App Refresh turn off. It no longer names ProMotion. ([Apple: Use Low Power Mode to save battery life on your iPhone or iPad](https://support.apple.com/en-us/101604), checked 2026-12-01)
+- **Apple Support, 2026-09:** The mode can also turn on without the user: on a device with Adaptive Power turned on, Low Power Mode starts when the battery drops below 20%. It still turns off at 80% charge, so keep observing the change. ([Apple: Use Low Power Mode to save battery life on your iPhone or iPad](https://support.apple.com/en-us/101604), checked 2026-12-01)
+- **iOS 26:** A typed message, `ProcessInfo.PowerStateDidChangeMessage`, can be observed with `addObserver(of:for:using:)`; it interoperates with `NSProcessInfoPowerStateDidChange`, which still works. After either arrives, read `isLowPowerModeEnabled` again. ([Apple: ProcessInfo.PowerStateDidChangeMessage](https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage), checked 2026-12-01)
 
 ## Related
 

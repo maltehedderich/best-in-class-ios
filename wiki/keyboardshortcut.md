@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui]
 platforms: [ipad]
 sources: [ux-keyboards pp.881-886]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -83,6 +84,11 @@ The first is Command-Return; the second is Return on an American keyboard setup,
 - **Not in the book:** pp.881-885 print no SwiftUI way to put a shortcut in a named overlay category, to dim it when unavailable, or to give it a title other than the button's text. [@ux-keyboards pp.881-885]
 - **Not in the book:** the pages do not list the modifier values (such as which constants `modifiers:` accepts beyond the empty array). [@ux-keyboards pp.882-883]
 - **Not in the book:** `.defaultAction` is reported only for American localizations; other localizations and keyboards are not shown. [@ux-keyboards p.885]
+
+## Since the book
+
+- **Book gap:** To file SwiftUI shortcuts under a named category, put the buttons in a `CommandMenu` inside the scene's `commands(content:)`; on iPadOS, commands that have a keyboard shortcut appear in the HUD people see while they hold Command, and the button's title is the command's name. Apple's pages say nothing about dimming an unavailable SwiftUI command there. ([Apple: commands(content:)](https://developer.apple.com/documentation/swiftui/scene/commands(content:)), [Apple: CommandMenu](https://developer.apple.com/documentation/swiftui/commandmenu), checked 2026-12-01)
+- **Book gap:** `modifiers:` takes `EventModifiers` (`.command` by default, also `.shift`, `.option`, `.control` and others). `keyboardShortcut(_:modifiers:localization:)` (iOS 15) sets how the system adapts a shortcut to other keyboard layouts and to right-to-left layouts; the default is `automatic`. Apple documents `defaultAction` as Return with no modifiers and names no layout that maps it differently. ([Apple: keyboardShortcut(_:modifiers:)](https://developer.apple.com/documentation/swiftui/view/keyboardshortcut(_:modifiers:)), [Apple: keyboardShortcut(_:modifiers:localization:)](https://developer.apple.com/documentation/swiftui/view/keyboardshortcut(_:modifiers:localization:)), [Apple: defaultAction](https://developer.apple.com/documentation/swiftui/keyboardshortcut/defaultaction), [Apple: EventModifiers](https://developer.apple.com/documentation/swiftui/eventmodifiers), checked 2026-12-01)
 
 ## Related
 

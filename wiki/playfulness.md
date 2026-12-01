@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-playfulness pp.551-563]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,10 @@ Most apps exist for a focused purpose, and people want the app to do its job far
 
 - Test playful copy with people before you commit to it. [@design-playfulness p.561]
 - Walk through the app as someone who opened it to get a task done: any novel touch that slows the task down is a roadblock. [@design-playfulness p.559]
+
+## Since the book
+
+- **Book gap:** UIKit Dynamics is a `UIDynamicAnimator` that runs behaviors on views: `UIAttachmentBehavior`, `UICollisionBehavior`, `UIDynamicItemBehavior`, `UIGravityBehavior`, `UIPushBehavior` and `UISnapBehavior`. Tilt comes from Core Motion: one `CMMotionManager` per app, with accelerometer or device-motion updates. In SwiftUI, a custom button style can change the button while `isPressed` is true. Apple gives no scale or duration for a pressed button. ([Apple: UIDynamicAnimator](https://developer.apple.com/documentation/uikit/uidynamicanimator), [Apple: CMMotionManager](https://developer.apple.com/documentation/coremotion/cmmotionmanager), [Apple: isPressed](https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/ispressed), checked 2026-12-01)
 
 ## Related
 

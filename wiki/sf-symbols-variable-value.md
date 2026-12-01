@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.951-953, ux-sf-symbols pp.958-959, ux-sf-symbols pp.961-963]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,11 @@ let badgeViewBaseImageView = UIImageView(image: .init(systemName: "badge.plus.ra
 - The step line, `[0.01..<0.10].randomElement().lowerBound`, calls `randomElement()` on an array that holds one range and reads `lowerBound` from the optional result. As printed it probably doesn't compile. Not compiled here. [@ux-sf-symbols p.962]
 - **Not in the book:** the declarations of `loadingProgress`, `exportComplete` and `subs`, and what calls `exportVideo()`. [@ux-sf-symbols p.962]
 - **Not in the book:** UIKit code for the loading indicator. p.961 says the technique applies to UIKit too, but only the SwiftUI version is printed. [@ux-sf-symbols pp.961-962]
+
+## Since the book
+
+- **iOS 26:** Variable Draw (SF Symbols 7) shows the value by drawing a layer's length instead of switching its opacity on or off: `symbolVariableValueMode(_:)` with `.draw` or `.color` in SwiftUI, `UIImage.SymbolConfiguration(variableValueMode:)` in UIKit. ([Apple: SF Symbols](https://developer.apple.com/sf-symbols/), [Apple: SymbolVariableValueMode](https://developer.apple.com/documentation/swiftui/symbolvariablevaluemode), [Apple: init(variableValueMode:)](https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(variablevaluemode:)), checked 2026-12-01)
+- **Book gap:** Apple points to the SF Symbols app (version 4.0 or later) to find the system symbols that support a variable value. ([Apple: init(systemName:variableValue:)](https://developer.apple.com/documentation/swiftui/image/init(systemname:variablevalue:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-preferences pp.270-286]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -68,6 +69,13 @@ Each setting's own sample is on the page linked in the table.
 - `accessibilityInvertColors` reflects Smart Invert, which leaves media and videos alone, unlike Classic Invert. [@a11y-preferences p.280]
 - **Not in the book:** the Example reads `UIAccessibility.isVoiceOverRunning` inside `body`. That is not an environment value, and the page does not say whether the view refreshes when VoiceOver is turned on or off. [@a11y-preferences pp.272-273]
 - **Not in the book:** the list has no value for Increase Contrast or Grayscale. Their UIKit properties are on [Color settings](accessibility-color-settings.md). [@a11y-preferences pp.271-272]
+
+## Since the book
+
+- **iOS 26.1:** For Show Borders, the setting that replaced Show Button Shapes, read `accessibilityShowBorders` (back-deployed to iOS 14). Apple's documentation marks `accessibilityShowButtonShapes` deprecated, without a release number. ([Apple: accessibilityShowBorders](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowborders), [Apple: accessibilityShowButtonShapes](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowbuttonshapes), checked 2026-12-01)
+- **iOS 26.4:** New accessibility values: `accessibilityPrefersCrossFadeTransitions` (Reduce Motion with Prefer Cross-Fade Transitions) and `accessibilityReduceHighlightingEffects` (Reduce Bright Effects). ([Apple: accessibilityPrefersCrossFadeTransitions](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitypreferscrossfadetransitions), [Apple: accessibilityReduceHighlightingEffects](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducehighlightingeffects), checked 2026-12-01)
+- **Book gap:** SwiftUI reports Increase Contrast through `colorSchemeContrast`, which is `.increased` while the setting is on and redraws the views that read it. Apple documents no environment value for Grayscale. ([Apple: ColorSchemeContrast](https://developer.apple.com/documentation/swiftui/colorschemecontrast), [Apple: EnvironmentValues](https://developer.apple.com/documentation/swiftui/environmentvalues), checked 2026-12-01)
+- **Book gap:** For a view that should follow VoiceOver, read `accessibilityVoiceOverEnabled`, whose state changes as VoiceOver turns on or off. For `UIAccessibility.isVoiceOverRunning`, Apple points to `voiceOverStatusDidChangeNotification` to learn when VoiceOver starts and stops. ([Apple: accessibilityVoiceOverEnabled](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled), [Apple: isVoiceOverRunning](https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning), checked 2026-12-01)
 
 ## Related
 

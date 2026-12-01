@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-learning pp.395-398, design-home pp.585-586]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -113,6 +114,10 @@ Book Two is about how an app looks and how that look backs up the app's goal; ho
 - Work in the book's order: define what you are designing, shape it into something tangible, then design it for iOS. [@design-learning p.397]
 - Aim for an app that feels at home on iOS: it uses the platform's design paradigms, is easy to get around, uses system features, and people look forward to using it. [@design-home pp.585-586]
 - Anyone can learn design, and it pays off: it takes bad apps to good and good apps to great. [@design-learning p.398]
+
+## Since the book
+
+- **iOS 26:** Apple's design language moved to Liquid Glass, a material for a functional layer of controls and navigation (tab bars, sidebars, toolbars) that floats above the content layer. Standard components from SwiftUI and UIKit adopt it automatically; custom backgrounds on bars can interfere with it. The bar, material, icon and SF Symbols pages carry the details under Since the book. ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
 
 ## Related
 

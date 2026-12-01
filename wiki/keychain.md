@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-security pp.1266-1268]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,12 @@ The view calls the function in a `do`/`catch` and shows `error.localizedDescript
 - The sample collects the password in a plain `TextField`. The pages do not comment on that. [@tech-security p.1267]
 - **Not in the book:** reading, updating and deleting items, what happens when the item already exists, and which accessibility attribute to set. The pages print only `SecItemAdd`. [@tech-security pp.1266-1268]
 - **Not in the book:** whether Keychain Services needs a capability or entitlement, such as a keychain sharing group. [@tech-security pp.1266-1268]
+
+## Since the book
+
+- **Book gap:** Read items with `SecItemCopyMatching(_:_:)`, change them with `SecItemUpdate(_:_:)` and remove them with `SecItemDelete(_:)`. `SecItemAdd` fails with `errSecDuplicateItem` when an item with the same primary attributes exists; Apple says to update the existing item rather than add a new one. ([Apple: Updating and deleting keychain items](https://developer.apple.com/documentation/security/updating-and-deleting-keychain-items), [Apple: SecItemCopyMatching](https://developer.apple.com/documentation/security/secitemcopymatching(_:_:)), [Apple: errSecDuplicateItem](https://developer.apple.com/documentation/security/errsecduplicateitem), checked 2026-12-01)
+- **Book gap:** Set `kSecAttrAccessible` to the most restrictive value that meets the app's needs. ([Apple: kSecAttrAccessible](https://developer.apple.com/documentation/security/ksecattraccessible), checked 2026-12-01)
+- **Book gap:** No capability is needed for the app's own items: every app belongs to a keychain access group named after its app ID, so its items stay private. To share items between your apps, turn on the Keychain Sharing capability (or use an app group) in each app. ([Apple: Sharing access to keychain items among a collection of apps](https://developer.apple.com/documentation/security/sharing-access-to-keychain-items-among-a-collection-of-apps), checked 2026-12-01)
 
 ## Related
 

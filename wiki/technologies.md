@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-heart pp.1012-1018, tech-epilogue pp.1419-1420]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

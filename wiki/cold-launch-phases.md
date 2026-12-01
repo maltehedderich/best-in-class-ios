@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-launch-time pp.629-633]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -51,6 +52,11 @@ The launch lifecycle goes much deeper (Grand Central Dispatch policy tuning, san
 - **Not in the book:** how to find unused linked frameworks, `load` methods or dynamic loading in a project; the chapter says to look but names no tool for it. [@ux-launch-time pp.631-632]
 
 The dyld environment variables that show what the linker does during a launch are on [Measuring launch time](measuring-launch-time.md).
+
+## Since the book
+
+- **Xcode 15:** Mergeable dynamic libraries give release builds launch times similar to static linking while debug builds keep dynamic linking; set `MERGED_BINARY_TYPE` to `automatic` on the app target. Apple still says each embedded third-party framework adds to launch time. ([Apple: Configuring your project to use mergeable libraries](https://developer.apple.com/documentation/xcode/configuring-your-project-to-use-mergeable-libraries), [Apple: Reducing your app’s launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), checked 2026-12-01)
+- **Book gap:** Code that runs before `main()` includes C++ static constructors, Objective-C `+load` methods, functions marked `__attribute__((constructor))` and anything in the `__DATA,__mod_init_func` section; move it later in the life cycle where possible. The dyld Activity instrument in Instruments measures the time spent in static initializers, and the Time Profiler's App Life Cycle timeline splits a launch into process initialization, UIKit initialization, initial scene rendering and initial frame rendering. ([Apple: Reducing your app’s launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), checked 2026-12-01)
 
 ## Related
 

@@ -50,8 +50,8 @@ PencilKit provides the drawing canvas and the Apple Pencil integration points on
 ## Derived pages
 
 <!-- generated:derived -->
-- [PencilKit](../wiki/pencilkit.md) · topic · pp.1239-1243, pp.1248-1253, p.1254, pp.1255-1257
-- [Apple Pencil interactions](../wiki/apple-pencil-interactions.md) · api · pp.1252-1255
-- [PKCanvasView and PKToolPicker](../wiki/pkcanvasview.md) · api · pp.1243-1249
-- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.1243-1245
+- [PencilKit](../wiki/pencilkit.md) (updated) · topic · pp.1239-1243, pp.1248-1253, p.1254, pp.1255-1257
+- [Apple Pencil interactions](../wiki/apple-pencil-interactions.md) (updated) · api · pp.1252-1255
+- [PKCanvasView and PKToolPicker](../wiki/pkcanvasview.md) (updated) · api · pp.1243-1249
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) (updated) · api · pp.1243-1245
 <!-- /generated:derived -->

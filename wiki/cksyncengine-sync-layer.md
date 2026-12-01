@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-cksyncengine pp.1087-1097]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -131,6 +132,10 @@ case .accountChange(let change):
 - The sample shows `case .signIn:` followed by an unindented `setupZone()`; the layout is the book's. The example ignores sign-out; see [iCloud account status and changes](cloudkit-account-status.md). [@tech-cksyncengine p.1096]
 - **Not in the book:** where `parkRemovePublishedParks` and the `Notification` publishers are posted from in the sync actor, and who calls `removeAllCachedParks()`. [@tech-cksyncengine pp.1090-1093]
 - **Not in the book:** how the app creates `ParkLocalStore` and `ParkSyncEngine.shared` in SwiftUI, and the iCloud capability the container needs. [@tech-cksyncengine pp.1090-1093]
+
+## Since the book
+
+- **Book gap:** `CKSyncEngine` needs the CloudKit entitlement (the iCloud capability with CloudKit and a container) and the Remote notifications background mode. ([Apple: CKSyncEngine](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5), [Apple: Enabling CloudKit in Your App](https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app), checked 2026-12-01)
 
 ## Related
 

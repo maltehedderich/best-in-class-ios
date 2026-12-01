@@ -1,0 +1,280 @@
+cluster: design-navigation
+checked: 2026-12-01
+pages:
+  - slug: navigation-structure
+    currency: updated
+    claims:
+      - id: design-navigation:V1
+        verdict: changed
+        note: "iOS 26 redesigned the chrome: bars, tab bars and sidebars float in a Liquid Glass layer above content. Standard components adopt it automatically, which backs the page's stock-controls rule."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: design-navigation:V3
+        verdict: not-on-page
+        note: "The page names News on iOS 15.3 and other apps only as dated illustrations; no rule depends on their current structure."
+    questions:
+      - id: Q-7a73d9
+        verdict: answered
+        note: "NavigationStack (hierarchical), TabView with Tab (flat), TabView page style (paging), NavigationSplitView (sidebar). NavigationView is marked deprecated (27.3 beta)."
+        source: https://developer.apple.com/documentation/swiftui/navigationstack
+    extra: 0
+  - slug: navigation-on-ipad
+    currency: updated
+    claims:
+      - id: design-navigation:V2
+        verdict: changed
+        note: "Since iPadOS 18 the iPad tab bar sits at the top and can convert to a sidebar (sidebarAdaptable, tabSidebar); the HIG suggests a tab bar first. iPadOS 26 windows resize fluidly, so split views must work at intermediate widths."
+        source: https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar
+      - id: design-navigation:V4
+        verdict: holds
+        note: "setViewController(_:for:) and the primary, supplementary, secondary and compact columns are current and not deprecated; iOS 26 adds an inspector column."
+        source: https://developer.apple.com/documentation/uikit/uisplitviewcontroller/setviewcontroller(_:for:)
+    questions:
+      - id: Q-0e0e15
+        verdict: answered
+        note: "A plain UISplitViewController() has the classic unspecified style, and setViewController(_:for:) does not apply to it; use init(style: .tripleColumn)."
+        source: https://developer.apple.com/documentation/uikit/uisplitviewcontroller
+      - id: Q-9bf841
+        verdict: answered
+        note: "With UITabBarController.Mode.tabSidebar one list of UITab and UITabGroup objects drives both the tab bar and the sidebar. Answered in the iPadOS 18 bullet."
+        source: https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar
+      - id: Q-549447
+        verdict: answered
+        note: "SwiftUI's split view is NavigationSplitView (iOS 16); it collapses to a stack at narrow sizes such as Slide Over. Answered here; size-classes gets a handoff."
+        source: https://developer.apple.com/documentation/swiftui/navigationsplitview
+    extra: 0
+  - slug: row-selection-on-pop
+    currency: current
+    claims: []
+    questions:
+      - id: Q-92fefb
+        verdict: answered
+        note: "Table and collection view controllers clear the selection on viewWillAppear(_:) (clearsSelectionOnViewWillAppear); a collection view uses indexPathsForSelectedItems and deselectItem(at:animated:)."
+        source: https://developer.apple.com/documentation/uikit/uitableviewcontroller/clearsselectiononviewwillappear
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 0
+  - slug: choosing-a-bar
+    currency: updated
+    claims:
+      - id: design-bars:V1
+        verdict: changed
+        note: "iOS 26 bars sit on Liquid Glass; the HIG treats the navigation bar as a top toolbar and the iPhone tab bar floats at the bottom. iOS 27.1 can move bar content and the status bar to a vertical bar."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+      - id: design-bars:V2
+        verdict: not-on-page
+        note: "The page does not describe bar materials; bar-material-appearance owns it."
+      - id: design-bars:V3
+        verdict: changed
+        note: "Search now goes in a search tab, a bottom toolbar (preferred) or a top toolbar; on iPad the HIG suggests a toolbar and a tab bar sharing the top."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: design-bars:V4
+        verdict: not-on-page
+        note: "The page only points to tab-bars for the tab limit."
+      - id: design-bars:V5
+        verdict: changed
+        note: "On iPad the HIG now suggests a tab bar first, convertible to a sidebar, instead of a sidebar by default."
+        source: https://developer.apple.com/design/human-interface-guidelines/sidebars
+      - id: design-bars:V7
+        verdict: not-on-page
+        note: "The page cites Wallet only for a sparse bar, not the iOS 15 transitions."
+    questions:
+      - id: Q-b73ed5
+        verdict: undocumented
+        note: "The HIG Tab bars and Toolbars pages say to use a toolbar for actions and, on iPadOS, allow a toolbar beside the tab bar at the top, but say nothing about where actions go on an iPhone screen with a tab bar."
+      - id: Q-94ecc7
+        verdict: answered
+        note: "Answered on toolbars: the HIG gives no count, says avoid overcrowding, use overflow or a More menu, and at most three groups."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+    extra: 1
+  - slug: navigation-bars
+    currency: updated
+    claims:
+      - id: design-bars:V1
+        verdict: changed
+        note: "The HIG folds navigation bars into Toolbars (top toolbar); items sit in groups on Liquid Glass, standard Back and Close symbols, large titles still recommended."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+      - id: design-bars:V4
+        verdict: not-on-page
+        note: "The tab bar item limit is owned by tab-bars."
+      - id: design-bars:V7
+        verdict: not-on-page
+        note: "The page says the book shows neither Wallet's transition nor Photos' placement; nothing depends on their iOS 15 behavior."
+    questions:
+      - id: Q-0fcb79
+        verdict: answered
+        note: "UINavigationItem titleView, prompt, largeTitleDisplayMode with prefersLargeTitles; SwiftUI principal placement, navigationTitle(_:), toolbarTitleDisplayMode(_:)."
+        source: https://developer.apple.com/documentation/uikit/uinavigationitem
+      - id: Q-2a0a60
+        verdict: not-currency
+        note: "About the book's unshown Wallet and Photos examples; the transition APIs belong to custom-view-controller-transitions."
+      - id: Q-38b5cb
+        verdict: not-currency
+        note: "A merge candidate for the wiki's structure, not about iOS."
+    extra: 3
+  - slug: tab-bars
+    currency: updated
+    claims:
+      - id: design-bars:V1
+        verdict: changed
+        note: "iOS 26: the iPhone tab bar floats on Liquid Glass at the bottom, can minimize on scroll with a bottom accessory, and has a trailing search tab."
+        source: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+      - id: design-bars:V2
+        verdict: not-on-page
+        note: "The page links bar-material-appearance for the material."
+      - id: design-navigation:V1
+        verdict: not-on-page
+        note: "The page does not repeat the claim that navigation barely changed."
+      - id: design-bars:V4
+        verdict: changed
+        note: "The HIG still says avoid overflow and gives no count; UITabBarController shows four plus More at six or more, and the iPad tab bar scrolls through any number of tabs."
+        source: https://developer.apple.com/documentation/uikit/uitabbarcontroller
+      - id: design-bars:V5
+        verdict: changed
+        note: "Since iPadOS 18 the tab bar sits at the top and converts to a sidebar; the HIG now says prefer a tab bar on iPad."
+        source: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+      - id: design-navigation:V3
+        verdict: not-on-page
+        note: "News on iOS 15.3 is a dated example; no rule depends on News' current tabs."
+    questions:
+      - id: Q-9b90ae
+        verdict: answered
+        note: "SwiftUI Tab with badge(_:) (tabItem(_:) marked deprecated, 27.3 beta); UIKit UITab or UITabBarItem with badgeValue; the More list is documented on UITabBarController."
+        source: https://developer.apple.com/documentation/swiftui/tab
+    extra: 1
+  - slug: sidebars
+    currency: updated
+    claims:
+      - id: design-bars:V3
+        verdict: not-on-page
+        note: "The page says nothing about toolbars or search bars."
+      - id: design-bars:V5
+        verdict: changed
+        note: "The two-level limit still holds in the HIG; the tab bar now converts to a sidebar (iPadOS 18) and the HIG says to consider a tab bar first."
+        source: https://developer.apple.com/design/human-interface-guidelines/sidebars
+      - id: design-devices:V2
+        verdict: not-on-page
+        note: "The page lists the book's slide of Apple apps as an example only; Calendar's change is not on the page."
+    questions:
+      - id: Q-6c094e
+        verdict: answered
+        note: "NavigationSplitView (sidebarToggle, columnVisibility), UISplitViewController (presentsWithGesture, displayModeButtonItem); TabSection or UITabGroup for nesting, TabViewCustomization or UITab.Placement for customization."
+        source: https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar
+    extra: 1
+  - slug: toolbars
+    currency: updated
+    claims:
+      - id: design-bars:V1
+        verdict: changed
+        note: "Toolbars sit on Liquid Glass at the top or bottom, group items, and give one prominent primary action on the trailing side."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+      - id: design-bars:V2
+        verdict: not-on-page
+        note: "The page does not describe bar materials."
+      - id: design-bars:V3
+        verdict: changed
+        note: "Toolbars can hold search at the bottom; on iPad the HIG suggests a toolbar and a tab bar sharing the top."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+      - id: design-bars:V7
+        verdict: not-on-page
+        note: "Photos in iOS 15 is named as an example the book does not show; no rule depends on it."
+    questions:
+      - id: Q-94ecc7
+        verdict: answered
+        note: "No item count; avoid overcrowding, define overflow, More menu only if needed, at most three groups."
+        source: https://developer.apple.com/design/human-interface-guidelines/toolbars
+      - id: Q-c27222
+        verdict: answered
+        note: "SwiftUI toolbar(content:) with the bottomBar and keyboard placements; UIKit UIToolbar and inputAccessoryView."
+        source: https://developer.apple.com/documentation/swiftui/toolbaritemplacement/keyboard
+    extra: 0
+  - slug: status-bar
+    currency: updated
+    claims:
+      - id: design-devices:V1
+        verdict: changed
+        note: "The HIG now prefers a scroll edge effect (ScrollEdgeEffectStyle, UIScrollEdgeEffect) behind the status bar; its hiding advice still matches the book."
+        source: https://developer.apple.com/design/human-interface-guidelines/status-bars
+      - id: ux-controllers:V1
+        verdict: holds
+        note: "prefersStatusBarHidden, preferredStatusBarStyle and prefersHomeIndicatorAutoHidden are current on iOS; the fade-out itself is not documented."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden
+    questions:
+      - id: Q-e15a6f
+        verdict: answered
+        note: "darkContent for light backgrounds, lightContent for dark ones, default adapts by itself; the HIG prefers a scroll edge effect for the blur. Answered here; materials-and-vibrancy gets a handoff."
+        source: https://developer.apple.com/documentation/uikit/uistatusbarstyle
+      - id: Q-eee1c5
+        verdict: answered
+        note: "preferredScreenEdgesDeferringSystemGestures (UIKit) and defersSystemGestures(on:) (SwiftUI). Owned by system-chrome-preferences, sent as a handoff; no bullet here."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures
+    extra: 0
+  - slug: bar-material-appearance
+    currency: updated
+    claims:
+      - id: design-bars:V2
+        verdict: changed
+        note: "iOS 26 bars take on Liquid Glass with a default scroll edge effect; Apple asks to reduce custom bar backgrounds. UITabBarAppearance and scrollEdgeAppearance are not deprecated."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: design-bars:V6
+        verdict: not-on-page
+        note: "The page does not mention search tokens."
+      - id: design-bars:V7
+        verdict: not-on-page
+        note: "The page does not mention Wallet or Photos placement."
+    questions:
+      - id: Q-ae90d8
+        verdict: answered
+        note: "standardAppearance and scrollEdgeAppearance on UITabBar and UINavigationBar with UINavigationBarAppearance; SwiftUI toolbarBackground(_:for:) and toolbarBackgroundVisibility(_:for:)."
+        source: https://developer.apple.com/documentation/uikit/uitabbar/scrolledgeappearance
+      - id: Q-38b5cb
+        verdict: not-currency
+        note: "A merge candidate for the wiki's structure, not about iOS."
+    extra: 1
+  - slug: spring-loading
+    currency: current
+    claims:
+      - id: design-bars:V7
+        verdict: not-on-page
+        note: "The page does not cite the Wallet or Photos examples."
+      - id: tech-drag-and-drop:V5
+        verdict: unverified
+        note: "Apple's documentation does not say that the back button is spring-loaded by default, nor give the activation delay."
+      - id: tech-drag-and-drop:V6
+        verdict: not-on-page
+        note: "The page does not describe drag previews or the copy badge."
+    questions:
+      - id: Q-23682d
+        verdict: answered
+        note: "isSpringLoaded on UISpringLoadedInteractionSupporting switches it on for bar button items and buttons."
+        source: https://developer.apple.com/documentation/uikit/uispringloadedinteractionsupporting/isspringloaded
+    extra: 1
+  - slug: choose-navigation-and-bars
+    currency: updated
+    questions: []
+    extra: 9
+handoff:
+  - slug: search
+    note: "iOS 26 search placement: a search tab (Tab(role: .search), UISearchTab), a bottom toolbar preferred when there is room, a top toolbar, or inline; the field animates above the keyboard. UIKit searchBarPlacementAllowsToolbarIntegration (iOS 26) lets the system put the search bar among toolbar items on iPhone."
+    source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+  - slug: system-chrome-preferences
+    note: "Q-eee1c5: defer system edge gestures with preferredScreenEdgesDeferringSystemGestures (UIKit, iOS 11; Apple says let system gestures win whenever possible) or defersSystemGestures(on:) (SwiftUI, iOS 16). Also iOS 27.1: with a vertical bar, the status bar changes axis (preferredVerticalBarBehavior)."
+    source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures
+  - slug: size-classes
+    note: "Q-549447: the sample's undefined SplitView() maps to NavigationSplitView (iOS 16), which collapses its columns into a stack at narrow sizes such as Slide Over."
+    source: https://developer.apple.com/documentation/swiftui/navigationsplitview
+  - slug: materials-and-vibrancy
+    note: "Q-e15a6f, blur under the status bar: the HIG Status bars page now prefers a scroll edge effect (ScrollEdgeEffectStyle, UIScrollEdgeEffect) to place a blurred view behind the status bar."
+    source: https://developer.apple.com/design/human-interface-guidelines/status-bars
+  - slug: facts
+    note: "Add 'Adopting Liquid Glass' as a cross-cutting source: it lists the bars, split views and toolbars whose custom backgrounds to remove, scroll edge effects, tab bar minimizing, sidebarAdaptable, and toolbar grouping."
+    source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+  - slug: facts
+    note: "The iPad tab bar at the top, sharing space with the navigation bar and convertible to a sidebar, came with iPadOS 18 (UIKit updates June 2024), before the book; label it iPadOS 18, not 26. The iPad tab bar scrolls through tabs that do not fit, while the HIG still mentions a More tab for iOS and iPadOS."
+    source: https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar
+  - slug: facts
+    note: "HIG Sheets (updated 2026-03-24): in a single-view sheet, Cancel on the leading edge of the top toolbar and Done on the trailing edge; pair Done with Cancel or Back. HIG Toolbars: on iPadOS a toolbar and a tab bar can share the top."
+    source: https://developer.apple.com/design/human-interface-guidelines/sheets
+  - slug: facts
+    note: "HIG Status bars now prefers a scroll edge effect behind the status bar; HIG Layout (updated 2026-09-09) prefers a scroll edge effect over solid or semi-opaque backgrounds beneath controls."
+    source: https://developer.apple.com/design/human-interface-guidelines/status-bars

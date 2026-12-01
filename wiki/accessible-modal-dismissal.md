@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.45-47, a11y-navigation pp.177-180]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -92,6 +93,12 @@ func accessibilityPerformEscape() -> Bool {
 3. In a view presented as a modal, swipe through every element: nothing from the screen beneath should be read. [@a11y-voiceover p.47]
 
 Getting stuck in a sheet with [Screen Curtain](screen-curtain.md) on is the same failure. The gestures are on [VoiceOver gestures](voiceover-gestures.md).
+
+## Since the book
+
+- **iOS 13:** SwiftUI does have an escape handler: `accessibilityAction(_:_:)` with the `escape` kind, the action that dismisses a modal view or cancels an operation. A custom SwiftUI popup or sheet can answer the escape gesture with it, against the book's statement that SwiftUI exposes no modifier for the override. ([Apple: escape](https://developer.apple.com/documentation/swiftui/accessibilityactionkind/escape), [Apple: accessibilityAction(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)), checked 2026-12-01)
+- **Book gap:** SwiftUI's counterpart of `accessibilityViewIsModal` is the `isModal` trait (add it with `accessibilityAddTraits(_:)`): while a modal element is visible, assistive technologies ignore its sibling elements that are not modal. ([Apple: isModal](https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal), [Apple: accessibilityAddTraits(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)), checked 2026-12-01)
+- **Book gap:** Apple declares `accessibilityViewIsModal` as a settable `Bool` on every object (`{ get set }`), so a view can set it to `true`, for example when it is created, instead of overriding the getter. The reference page has no further discussion. ([Apple: accessibilityViewIsModal](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityviewismodal), checked 2026-12-01)
 
 ## Related
 

@@ -1,0 +1,278 @@
+cluster: tech-device
+checked: 2026-12-01
+pages:
+  - slug: low-power-mode
+    currency: updated
+    claims:
+      - id: tech-low-power:V2
+        verdict: changed
+        note: "Apple's support article now lists Auto-Lock at 30 seconds, paused iCloud Photos, automatic downloads, email fetch and Background App Refresh off, and 5G kept on only on iPhone 12 and 13; it no longer names ProMotion."
+        source: https://support.apple.com/en-us/101604
+      - id: tech-low-power:V3
+        verdict: holds
+        note: "Low Power Mode still turns off at 80% charge. New next to it: with Adaptive Power on, it turns on by itself below 20% (bullet, counted in extra)."
+        source: https://support.apple.com/en-us/101604
+      - id: tech-low-power:V4
+        verdict: holds
+        note: "SwiftUI's EnvironmentValues still have no Low Power Mode or power-state value; the state comes from ProcessInfo."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues
+      - id: tech-low-power:V1
+        verdict: holds
+        note: "isLowPowerModeEnabled is iOS 9.0; Apple's support article covers Low Power Mode on iPhone and iPad."
+        source: https://developer.apple.com/documentation/foundation/processinfo/islowpowermodeenabled
+      - id: tech-low-power:V5
+        verdict: not-on-page
+        note: "The wrapper and its ObservableObject code live on processinfo."
+    questions:
+      - id: Q-2f824c
+        verdict: undocumented
+        note: "Xcode's Device Hub article on configuring a simulated device's environment lists no Low Power Mode setting. The missing pauseNetworkCalls() body and code for the cuts are about the book."
+    extra: 2
+  - slug: processinfo
+    currency: updated
+    claims:
+      - id: tech-low-power:V3
+        verdict: holds
+        note: "Low Power Mode still turns off at 80% charge; the Adaptive Power addition is on low-power-mode."
+        source: https://support.apple.com/en-us/101604
+      - id: tech-low-power:V4
+        verdict: holds
+        note: "No SwiftUI environment value for Low Power Mode or the thermal state exists."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues
+      - id: tech-low-power:V5
+        verdict: changed
+        note: "Since iOS 17 Apple recommends the Observable macro with State over ObservableObject and StateObject, which stay undeprecated."
+        source: https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro
+    questions:
+      - id: Q-e018b6
+        verdict: answered
+        note: "UIKit observes NSProcessInfoPowerStateDidChange with addObserver(_:selector:name:object:) (or the iOS 26 typed messages); Apple's ThermalState case pages say what to cut at fair, serious and critical."
+        source: https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious
+    extra: 1
+  - slug: multiple-windows
+    currency: updated
+    claims:
+      - id: tech-scenes:V2
+        verdict: changed
+        note: "iPadOS 26: people choose full-screen or windowed apps; the HIG no longer describes Split View and Slide Over, and window controls sit at the toolbar's leading edge. Picture in Picture remains."
+        source: https://developer.apple.com/design/human-interface-guidelines/multitasking
+      - id: tech-scenes:V3
+        verdict: holds
+        note: "The HIG still names iPadOS, macOS and visionOS as the platforms with windows; supportsMultipleWindows is false on other platforms."
+        source: https://developer.apple.com/design/human-interface-guidelines/windows
+      - id: tech-scenes:V4
+        verdict: outdated
+        note: "UIWindowScene.PresentationStyle and preferredPresentationStyle are deprecated since iOS 17; use placement with UIWindowSceneProminentPlacement or UIWindowSceneStandardPlacement (push placement is visionOS only). Matches the ux-data handoff."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscene/presentationstyle
+      - id: tech-scenes:V5
+        verdict: not-on-page
+        note: "The page only says UIKit manages windows as scene sessions; the scene manifest and life-cycle requirement are on multiple-windows-uikit."
+      - id: tech-scenes:V8
+        verdict: not-on-page
+        note: "newDocument and openDocument are on multiple-windows-swiftui."
+      - id: tech-scenes:V1
+        verdict: holds
+        note: "UIScene, UISceneConfiguration and the scene delegate APIs are iOS 13.0."
+        source: https://developer.apple.com/documentation/uikit/uisceneconfiguration
+      - id: tech-scenes:V7
+        verdict: holds
+        note: "True on macOS with the SwiftUI lifecycle and on iPadOS with UIApplicationSupportsMultipleScenes; false everywhere else. Bullet answers the visionOS question."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/supportsmultiplewindows
+      - id: tech-scenes:V9
+        verdict: holds
+        note: "The HIG Windows page still recommends pinch to open with collectionView(_:sceneActivationConfigurationForItemAt:point:) or UIWindowScene.ActivationInteraction; neither is deprecated."
+        source: https://developer.apple.com/design/human-interface-guidelines/windows
+    questions:
+      - id: Q-66a231
+        verdict: answered
+        note: "Pinch to open takes a UIWindowScene.ActivationConfiguration from ActivationInteraction's closure; presentation is suggested with placement. Noticing data changed in another window is not documented as an API; that part is about the book's architecture advice."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscene/activationinteraction
+      - id: Q-f3b43b
+        verdict: answered
+        note: "Apple names only macOS and iPadOS as returning true and says all other platforms return false."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/supportsmultiplewindows
+    extra: 0
+  - slug: multiple-windows-uikit
+    currency: updated
+    claims:
+      - id: tech-scenes:V4
+        verdict: not-on-page
+        note: "The page names no presentation styles; its sample sets placement = nil, which is the current API (iOS 17). The style deprecation is on multiple-windows."
+      - id: tech-scenes:V5
+        verdict: changed
+        note: "iOS 27: apps built with the latest SDK must adopt the scene-based life cycle or fail to launch; multiple scenes stay optional."
+        source: https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle
+      - id: tech-scenes:V6
+        verdict: not-on-page
+        note: "The page only says SwiftUI needs less setup; the template claim is on multiple-windows-swiftui."
+    questions:
+      - id: Q-a25c1b
+        verdict: answered
+        note: "The opening activity arrives in UIScene.ConnectionOptions.userActivities. The bodies of GlossaryViewController, CustomNavController and openBookChapter(with:) are the book's unprinted code."
+        source: https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/useractivities
+    extra: 0
+  - slug: multiple-windows-swiftui
+    currency: updated
+    claims:
+      - id: tech-scenes:V8
+        verdict: holds
+        note: "NewDocumentAction and OpenDocumentAction list no iOS, iPadOS or visionOS availability; still macOS only."
+        source: https://developer.apple.com/documentation/swiftui/newdocumentaction
+      - id: tech-scenes:V6
+        verdict: unverified
+        note: "Apple's documentation does not describe what Xcode's current SwiftUI app template puts in the Info.plist (UIApplicationSupportsMultipleScenes)."
+      - id: tech-scenes:V7
+        verdict: holds
+        note: "Matches Apple's description; the visionOS answer is on multiple-windows."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/supportsmultiplewindows
+    questions:
+      - id: Q-2c0f04
+        verdict: answered
+        note: "openWindow(id:) opens the scene with the same id; SwiftUI persists a value-based WindowGroup's binding for state restoration. On iPad the id target must be a WindowGroup, since Window is not available on iOS or iPadOS."
+        source: https://developer.apple.com/documentation/swiftui/windowgroup
+    extra: 1
+  - slug: privacy-principles
+    currency: current
+    claims:
+      - id: tech-security:V2
+        verdict: not-on-page
+        note: "The page does not mention CloudKit encryption."
+      - id: tech-security:V6
+        verdict: holds
+        note: "Apple's protected-resources collection still covers the same categories (location, health, contacts, calendars, photos, Bluetooth, local network, camera, microphone)."
+        source: https://developer.apple.com/documentation/bundleresources/protected-resources
+      - id: tech-security:V7
+        verdict: holds
+        note: "LocationButton and CLLocationButton (iOS 15) still grant one-time location authorization; not deprecated."
+        source: https://developer.apple.com/documentation/corelocationui/locationbutton
+      - id: tech-security:V1
+        verdict: holds
+        note: "ATTrackingManager.requestTrackingAuthorization(completionHandler:) still presents the system tracking prompt."
+        source: https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/requesttrackingauthorization(completionhandler:)
+      - id: tech-security:V5
+        verdict: holds
+        note: "Apple still says people can change authorization at any time in Settings, so check it before each access."
+        source: https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources
+      - id: tech-security:V8
+        verdict: not-on-page
+        note: "The Simulator prompt is on lacontext."
+      - id: tech-security:V9
+        verdict: holds
+        note: "The product page still shows the privacy details before download, including data linked to the user or used to track."
+        source: https://developer.apple.com/app-store/app-privacy-details/
+    questions:
+      - id: Q-eb0730
+        verdict: answered
+        note: "Purpose strings, the ATT request and LocationButton are documented (bullets). The HealthKit helpers and the data export are about the book's own code and advice."
+        source: https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources
+    extra: 1
+  - slug: keychain
+    currency: current
+    claims:
+      - id: tech-security:V3
+        verdict: not-on-page
+        note: "The page does not describe which biometrics Local Authentication uses; lacontext owns that."
+    questions:
+      - id: Q-ec4b21
+        verdict: answered
+        note: "SecItemCopyMatching, SecItemUpdate, SecItemDelete, errSecDuplicateItem, kSecAttrAccessible and keychain access groups are documented (bullets)."
+        source: https://developer.apple.com/documentation/security/updating-and-deleting-keychain-items
+    extra: 0
+  - slug: lacontext
+    currency: current
+    claims:
+      - id: tech-security:V4
+        verdict: holds
+        note: "thinMaterial is current and not deprecated; the HIG keeps standard materials for the content layer, which the cover is part of."
+        source: https://developer.apple.com/documentation/swiftui/shapestyle/thinmaterial
+      - id: tech-security:V3
+        verdict: holds
+        note: "LABiometryType lists faceID, touchID and opticID; deviceOwnerAuthentication tries biometry and falls back to the passcode."
+        source: https://developer.apple.com/documentation/localauthentication/lapolicy/deviceownerauthentication
+      - id: tech-security:V8
+        verdict: unverified
+        note: "Xcode 27's Device Hub articles do not describe how a simulated device answers a Local Authentication prompt."
+    questions:
+      - id: Q-9e9dc4
+        verdict: answered
+        note: "Failure errors (userCancel, userFallback, passcodeNotSet), localizedReason and scenePhase for re-covering are documented (bullets). A Face ID button flow is a design choice the documentation does not prescribe."
+        source: https://developer.apple.com/documentation/localauthentication/lapolicy/deviceownerauthenticationwithbiometrics
+    extra: 0
+  - slug: safari-view-controller
+    currency: updated
+    claims:
+      - id: tech-safari:V3
+        verdict: unverified
+        note: "Apple lists the controls (address field, Reader, Action, Done, back and forward, open in Safari) but not their iOS 26 arrangement on iPhone and iPad."
+      - id: tech-safari:V2
+        verdict: changed
+        note: "iOS 26 SwiftUI has onOpenURL(prefersInApp:) for an in-app browser and WebKit's SwiftUI WebView; the wrapper still works."
+        source: https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)
+      - id: tech-safari:V4
+        verdict: holds
+        note: "Apple: never embed it as a child or include it in the view controller hierarchy; always present it modally."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller
+      - id: tech-safari:V5
+        verdict: not-on-page
+        note: "Tint properties are on sfsafariviewcontroller."
+      - id: tech-safari:V7
+        verdict: holds
+        note: "Apple's reference cites the App Store Review Guidelines: don't hide or obscure the view controller, and don't use it to track users without consent."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller
+      - id: tech-safari:V1
+        verdict: holds
+        note: "SFSafariViewController is iOS 9.0."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller
+      - id: tech-safari:V6
+        verdict: holds
+        note: "HIG Web views still calls replicating Safari unnecessary and discouraged."
+        source: https://developer.apple.com/design/human-interface-guidelines/web-views
+    questions:
+      - id: Q-a1d891
+        verdict: answered
+        note: "Apple prefers the default full-screen presentation and allows form or page sheets only for lightweight content, not websites; WKWebView and opening the URL with open(_:options:completionHandler:) or OpenURLAction are documented."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller
+    extra: 0
+  - slug: sfsafariviewcontroller
+    currency: updated
+    claims:
+      - id: tech-safari:V3
+        verdict: unverified
+        note: "Apple lists the controls but not their iOS 26 arrangement; barCollapsingEnabled is still current."
+      - id: tech-safari:V2
+        verdict: changed
+        note: "iOS 26 SwiftUI in-app browsing (onOpenURL(prefersInApp:), WebView). The bullet is on safari-view-controller; this page had no room, so it is in handoff."
+        source: https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)
+      - id: tech-safari:V4
+        verdict: not-on-page
+        note: "The push and double-bar rule is on safari-view-controller."
+      - id: tech-safari:V5
+        verdict: outdated
+        note: "preferredBarTintColor and preferredControlTintColor are deprecated in iOS 26 because tinting interferes with the system's background effects."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor
+      - id: tech-safari:V1
+        verdict: holds
+        note: "SFSafariViewController is iOS 9.0; Configuration is iOS 11.0."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller
+      - id: tech-safari:V6
+        verdict: not-on-page
+        note: "The HIG point about browsers is on safari-view-controller."
+    questions:
+      - id: Q-0694ba
+        verdict: answered
+        note: "Answer in handoff (page is at 150 lines): PrewarmingToken with invalidate(), safariViewController(_:activityItemsFor:title:), ASWebAuthenticationSession."
+        source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/prewarmingtoken
+      - id: Q-1606d4
+        verdict: not-currency
+        note: "About splitting the wiki page, not about iOS."
+    extra: 2
+  - slug: privacy-and-security-checklist
+    currency: updated
+    extra: 2
+handoff:
+  - slug: sfsafariviewcontroller
+    note: "Did not fit (page at 150 lines). Book gap: prewarmConnections(to:) returns an SFSafariViewController.PrewarmingToken; call invalidate() to cancel. Share-sheet items come from the delegate's safariViewController(_:activityItemsFor:title:), which returns [UIActivity]. ASWebAuthenticationSession (iOS 12) is Apple's route for sharing sign-in data with Safari."
+    source: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/prewarmingtoken
+  - slug: sfsafariviewcontroller
+    note: "Did not fit. iOS 26: SwiftUI can open links in an in-app browser with onOpenURL(prefersInApp:) or OpenURLAction.Result.systemAction(_:prefersInApp:), and WebKit adds a SwiftUI WebView, so the page's line that SwiftUI has no browser view needs this bullet (already on safari-view-controller)."
+    source: https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)

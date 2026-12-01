@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-home pp.585-594]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -61,6 +62,13 @@ The book's reading of deference: deferring means saying that one thing matters l
 - Look for icons that are blurry or sized wrong. [@design-home pp.587-588]
 - Ask what the eye lands on first, the content or the decoration around it. [@design-home pp.590-591]
 - Drill into the deepest screen and ask whether you can tell how you got there. [@design-home p.592]
+
+## Since the book
+
+- **HIG, 2026-06:** The HIG's reintroduced Design principles page names eight principles: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft and delight; clarity, deference and depth are not among them. It offers them as tools to weigh competing priorities; simplicity includes establishing hierarchy, and agency staying out of the way. ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iOS 26:** Controls and navigation such as tab bars and sidebars float in a Liquid Glass layer above the content, which scrolls and peeks through beneath them; standard components adopt it automatically. Don't use Liquid Glass in the content layer, and use it sparingly on custom controls; standard materials (`UIBlurEffect`, `Material`) remain for structure within the content. ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 26:** Sheets, action sheets and menus take on Liquid Glass. Half sheets are inset from the display edge so content peeks through and turn more opaque at full height; action sheets originate from the control that opens them; buttons morph into menus and popovers. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Book gap:** For crisp custom interface icons, the HIG says to use a vector format (PDF or SVG), which the system scales for high-resolution displays, or a custom SF Symbol; a PNG icon needs a version for each resolution. It gives no numbers for insets or shadows. ([Apple: Icons](https://developer.apple.com/design/human-interface-guidelines/icons), checked 2026-12-01)
 
 ## Related
 

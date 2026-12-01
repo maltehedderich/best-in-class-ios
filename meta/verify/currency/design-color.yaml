@@ -1,0 +1,258 @@
+cluster: design-color
+checked: 2026-12-01
+pages:
+  - slug: color-hierarchy
+    currency: current
+    claims:
+      - id: design-color:V1
+        verdict: holds
+        note: "The dynamic semantic colors such as label and systemBackground are documented as introduced in iOS 13 and are current."
+        source: https://developer.apple.com/documentation/uikit/uicolor/label
+    questions:
+      - id: Q-829e26
+        verdict: not-currency
+        note: "About the book giving no numbers for 'less' and showing its shades only in screenshots; the HIG sets no color count either."
+      - id: Q-caf4a4
+        verdict: not-currency
+        note: "About merging wiki pages, not about iOS."
+    extra: 0
+  - slug: semantic-colors
+    currency: updated
+    claims:
+      - id: tech-dark-mode:V4
+        verdict: not-on-page
+        note: "The page sends the reader to dark-mode for switching the appearance; it does not name Control Center or Siri."
+      - id: tech-dark-mode:V5
+        verdict: not-on-page
+        note: "The page says nothing about materials or sheets; materials-and-vibrancy owns it."
+      - id: design-color:V4
+        verdict: changed
+        note: "The HIG updated the system color values in June 2025 and says not to hard-code them, as they may change between releases; the four variants per color remain."
+        source: https://developer.apple.com/design/human-interface-guidelines/color
+      - id: tech-dark-mode:V2
+        verdict: not-on-page
+        note: "The page links interface-style for reacting to style changes; that page carries the deprecation."
+      - id: tech-dark-mode:V3
+        verdict: not-on-page
+        note: "The page names no Xcode control; dark-mode owns the testing routes."
+      - id: design-color:V1
+        verdict: holds
+        note: "UIColor.label, systemBackground and init(dynamicProvider:) are documented as iOS 13 and are not deprecated."
+        source: https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)
+      - id: tech-dark-mode:V7
+        verdict: not-on-page
+        note: "The page defers the ratios to color-contrast, which checks them."
+      - id: tech-dark-mode:V8
+        verdict: holds
+        note: "A color set still has an Any Appearance well plus dark wells chosen in the Appearances field, and a High Contrast checkbox."
+        source: https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme
+    questions:
+      - id: Q-25a5b7
+        verdict: answered
+        note: "Color(_:bundle:) and UIColor(named:) load a color set by name; the High Contrast checkbox in the Attributes inspector adds the high-contrast wells."
+        source: https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme
+      - id: Q-f518c3
+        verdict: answered
+        note: "Apple says to supply high-contrast colors in the asset catalog when only the colors differ; colorSchemeContrast is read-only and follows Increase Contrast."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/colorschemecontrast
+    extra: 2
+  - slug: dark-mode
+    currency: updated
+    claims:
+      - id: design-color:V3
+        verdict: changed
+        note: "The HIG still describes base and elevated backgrounds for sheets in Dark Mode, but iOS 26 sheets adopt Liquid Glass, inset as half sheets and more opaque at full height."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: tech-dark-mode:V4
+        verdict: unverified
+        note: "Apple's support article confirms the Control Center switch; no Apple page read documents switching Dark Mode by asking Siri (the iPhone User Guide was rate-limited)."
+      - id: design-color:V4
+        verdict: not-on-page
+        note: "The page gives no system color values; semantic-colors owns them."
+      - id: design-color:V6
+        verdict: outdated
+        note: "Book error: Apple documents the quick switch in Control Center, not Notification Center; since iOS 27 the options sit in Settings > Appearance. The setup-assistant part was not found on the page read."
+        source: https://support.apple.com/en-us/108350
+      - id: tech-dark-mode:V10
+        verdict: outdated
+        note: "Book error: since iOS 17 an app can assign the elevated level through traitOverrides (UIMutableTraits.userInterfaceLevel); reading it uses traitCollection.userInterfaceLevel (iOS 13)."
+        source: https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacelevel
+      - id: tech-dark-mode:V2
+        verdict: not-on-page
+        note: "The page links interface-style for code that reacts to style changes."
+      - id: tech-dark-mode:V3
+        verdict: holds
+        note: "The canvas still has a Device Settings button with a Color Scheme option, and the debugger an Environment Overrides button with Appearance."
+        source: https://developer.apple.com/documentation/xcode/interacting-with-previews-in-the-canvas
+      - id: tech-dark-mode:V9
+        verdict: unverified
+        note: "No Apple page read documents iOS flipping the style to take multitasking snapshots."
+      - id: tech-dark-mode:V1
+        verdict: holds
+        note: "Apple's article says the system assumes apps linked against the iOS 13 SDK support both appearances."
+        source: https://developer.apple.com/documentation/uikit/choosing-a-specific-interface-style-for-your-ios-app
+    questions:
+      - id: Q-cd63ce
+        verdict: answered
+        note: "traitCollection.userInterfaceLevel reads it; traitOverrides (iOS 17) sets it. Answered in the iOS 17 bullet."
+        source: https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel
+      - id: Q-70a2ce
+        verdict: answered
+        note: "An image set takes light, dark and high-contrast variants through its Appearance attributes; symbol and template images need none."
+        source: https://developer.apple.com/documentation/uikit/providing-images-for-different-appearances
+      - id: Q-caf4a4
+        verdict: not-currency
+        note: "About merging wiki pages, not about iOS."
+    extra: 0
+  - slug: interface-style
+    currency: updated
+    claims:
+      - id: tech-dark-mode:V4
+        verdict: not-on-page
+        note: "The page does not say how users switch Dark Mode; dark-mode owns it."
+      - id: tech-dark-mode:V10
+        verdict: holds
+        note: "The page only says elevation can be queried on UITraitCollection, which userInterfaceLevel still does; setting it is on dark-mode."
+        source: https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel
+      - id: tech-dark-mode:V2
+        verdict: outdated
+        note: "traitCollectionDidChange(_:) is deprecated since iOS 17; use registerForTraitChanges(_:handler:)."
+        source: https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange(_:)
+      - id: tech-dark-mode:V3
+        verdict: not-on-page
+        note: "The page names no Xcode control."
+      - id: tech-dark-mode:V9
+        verdict: unverified
+        note: "No Apple page read documents iOS flipping the style to take multitasking snapshots; the Dark Mode articles do not mention snapshots."
+    questions:
+      - id: Q-651dce
+        verdict: undocumented
+        note: "Looked at Supporting Dark Mode in your interface, userInterfaceStyle and traitCollectionDidChange: none mentions the snapshot flip or a way to tell it apart. The base class part is about the book."
+    extra: 1
+  - slug: materials-and-vibrancy
+    currency: updated
+    claims:
+      - id: design-devices:V1
+        verdict: changed
+        note: "The HIG now prefers a scroll edge effect to place a blurred view behind the status bar (handoff from design-navigation, verified)."
+        source: https://developer.apple.com/design/human-interface-guidelines/status-bars
+      - id: tech-dark-mode:V5
+        verdict: changed
+        note: "iOS 26: Liquid Glass for controls and navigation, standard materials for the content layer; sheets and popovers adopt Liquid Glass, and custom visual effect backgrounds on them should go."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: tech-dark-mode:V10
+        verdict: not-on-page
+        note: "The page mentions elevation only in a Related entry."
+      - id: tech-dark-mode:V6
+        verdict: changed
+        note: "Apple docs: vibrancy is what foreground elements get on a material, kept by hierarchical styles like secondary; Apple does not say secondary gives vibrancy without a material. The vibrancy style cases are unchanged."
+        source: https://developer.apple.com/documentation/swiftui/material
+      - id: tech-dark-mode:V9
+        verdict: not-on-page
+        note: "The page does not mention the snapshot flip."
+      - id: tech-dark-mode:V7
+        verdict: not-on-page
+        note: "The page states no contrast ratio."
+    questions:
+      - id: Q-e15a6f
+        verdict: answered
+        note: "The blur under the status bar is now a scroll edge effect (bullet here); the light or dark style part is answered on status-bar."
+        source: https://developer.apple.com/design/human-interface-guidelines/status-bars
+      - id: Q-3bbe39
+        verdict: answered
+        note: "Apple says a vibrancy effect belongs in or on a UIVisualEffectView with a UIBlurEffect, with subviews in contentView. The missing frame in the book's sample is about the book."
+        source: https://developer.apple.com/documentation/uikit/uivibrancyeffect
+    extra: 1
+  - slug: app-themes
+    currency: updated
+    claims:
+      - id: design-color:V2
+        verdict: not-on-page
+        note: "The page does not mention the back button or the tint's placement."
+      - id: design-color:V3
+        verdict: not-on-page
+        note: "The page does not mention elevated sheets."
+    questions:
+      - id: Q-dd283e
+        verdict: answered
+        note: "The picker maps to preferredColorScheme(_:) (nil defers to the system) and overrideUserInterfaceStyle. Which edge cases make themes hard is about the book."
+        source: https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme(_:)
+      - id: Q-caf4a4
+        verdict: not-currency
+        note: "About merging wiki pages, not about iOS."
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: tint-and-accent-color
+    currency: updated
+    claims:
+      - id: design-color:V2
+        verdict: changed
+        note: "iOS 26: symbols and text on Liquid Glass toolbars and tab bars follow a monochromatic scheme by default; the accent color goes behind prominent buttons."
+        source: https://developer.apple.com/design/human-interface-guidelines/color
+      - id: design-color:V5
+        verdict: not-on-page
+        note: "The page states no contrast ratio; color-contrast owns 7:1."
+    questions:
+      - id: Q-f7e2d3
+        verdict: answered
+        note: "The AccentColor color set (Global Accent Color Name), tint(_:) in SwiftUI and tintColor in UIKit. How far the light and dark values may differ is not documented."
+        source: https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme
+      - id: Q-caf4a4
+        verdict: not-currency
+        note: "About merging wiki pages, not about iOS."
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 2
+  - slug: color-contrast
+    currency: current
+    claims:
+      - id: a11y-inspector:V5
+        verdict: not-on-page
+        note: "The page does not mention the Shortcuts routine."
+      - id: design-color:V3
+        verdict: not-on-page
+        note: "The page does not mention elevated sheets; dark-mode owns it."
+      - id: tech-dark-mode:V5
+        verdict: not-on-page
+        note: "The page does not mention materials."
+      - id: a11y-inspector:V3
+        verdict: holds
+        note: "The audit still has a Contrast test, which the page relies on; Apple's list names the last category Dynamic Type."
+        source: https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app
+      - id: a11y-inspector:V4
+        verdict: not-on-page
+        note: "The page does not list the Settings mode toggles."
+      - id: design-color:V5
+        verdict: holds
+        note: "The HIG still says to strive for 7:1 for custom colors, especially small text, with 4.5:1 as the minimum."
+        source: https://developer.apple.com/design/human-interface-guidelines/dark-mode
+      - id: design-color:V6
+        verdict: not-on-page
+        note: "The page says to check Dark Mode on a device but not how to switch it."
+      - id: tech-dark-mode:V7
+        verdict: holds
+        note: "HIG Dark Mode: no lower than 4.5:1, strive for 7:1 for custom foreground and background colors, especially small text."
+        source: https://developer.apple.com/design/human-interface-guidelines/dark-mode
+    questions:
+      - id: Q-fe1dda
+        verdict: answered
+        note: "Accessibility Inspector uses WCAG AA (4.5:1 up to 17 pt, 3:1 at 18 pt or bold); open the calculator with Window > Show Color Contrast Calculator."
+        source: https://developer.apple.com/design/human-interface-guidelines/accessibility
+    extra: 0
+  - slug: dark-mode-checklist
+    currency: updated
+    questions: []
+    extra: 5
+handoff:
+  - slug: dark-mode-checklist
+    note: "For the rollup round: traitCollectionDidChange(_:) deprecated since iOS 17 (registerForTraitChanges); iOS 26 sheets adopt Liquid Glass; elevation can be set via traitOverrides (iOS 17); Dark Mode switch in Control Center, Settings > Appearance since iOS 27."
+    source: https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange(_:)
+  - slug: facts
+    note: "iOS 27 moved the Dark Mode options to Settings > Appearance (Display & Brightness in iOS 26 and earlier); the Control Center switch is touch and hold the brightness bar or the Dark Mode control."
+    source: https://support.apple.com/en-us/108350
+  - slug: facts
+    note: "The HIG Color page updated the system color values on 2025-06-09 and says not to hard-code them. The SwiftUI accentColor(_:) modifier is marked deprecated (27.3 beta) in favor of the asset catalog accent color or tint(_:)."
+    source: https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-maps pp.1197-1200]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -76,6 +77,11 @@ Show the preview in a bottom inset once `look` is set; it expands on tap [@tech-
 - **Not in the book:** the declaration of `look` (its type is `MKLookAroundScene` per the prose; the code treats it as optional) and the `onChange` that calls `fetchLookAround()` are not printed; the listing is a fragment. [@tech-maps pp.1198-1199]
 - **Not in the book:** the check that the map item supports Look Around is described, but no code shows it. [@tech-maps p.1198]
 - **Not in the book:** no code reacts to the user leaving full-screen Look Around. [@tech-maps pp.1198-1200]
+
+## Since the book
+
+- **Book gap:** `LookAroundPreview(scene:)` takes a `Binding<MKLookAroundScene?>`, and the request's async `scene` property returns an optional `MKLookAroundScene`, so the sample's `look` is an optional scene. The initializer also takes `allowsNavigation`, `showsRoadLabels`, `pointsOfInterest` and `badgePosition`. ([Apple: init(scene:allowsNavigation:showsRoadLabels:pointsOfInterest:badgePosition:)](https://developer.apple.com/documentation/mapkit/lookaroundpreview/init(scene:allowsnavigation:showsroadlabels:pointsofinterest:badgeposition:)), [Apple: MKLookAroundSceneRequest.scene](https://developer.apple.com/documentation/mapkit/mklookaroundscenerequest/getscenewithcompletionhandler(_:)), checked 2026-12-01)
+- **Book gap:** To open the full-screen viewer yourself and learn when people leave it, use `lookAroundViewer(isPresented:scene:allowsNavigation:showsRoadLabels:pointsOfInterest:onDismiss:)`. ([Apple: lookAroundViewer](https://developer.apple.com/documentation/swiftui/view/lookaroundviewer(ispresented:scene:allowsnavigation:showsroadlabels:pointsofinterest:ondismiss:)), checked 2026-12-01)
 
 ## Related
 

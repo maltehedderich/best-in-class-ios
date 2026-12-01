@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-loading-states pp.733-736]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -122,6 +123,12 @@ loader.work.publisher(for: \.completedUnitCount).sink { completedWork in
 - The UIKit sample reuses the SwiftUI sample's `Loader` and centers a 260-point-wide bar with Auto Layout. [@ux-loading-states pp.734-735]
 - **Not in the book:** p.733 says several `Progress` objects can aggregate loading operations, and p.735 says they can be cancelled, paused and observed for cancellation and completion. Neither page prints how: no code aggregates, cancels, pauses or observes completion. [@ux-loading-states p.733; @ux-loading-states p.735]
 - **Not in the book:** the samples drive `Progress` from a timer only. How to feed it from a real download or from chunks of work is not shown. [@ux-loading-states pp.733-735]
+
+## Since the book
+
+- **iOS 17:** SwiftUI supports Swift Observation: Apple's migration guide replaces `ObservableObject` with the `Observable()` macro and `StateObject` with `State`. `ObservableObject` and `StateObject` are not deprecated. ([Apple: Migrating from the Observable Object protocol to the Observable macro](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro), [Apple: StateObject](https://developer.apple.com/documentation/swiftui/stateobject), [Apple: ObservableObject](https://developer.apple.com/documentation/combine/observableobject), checked 2026-12-01)
+- **Book gap:** Aggregate work as a tree: give a parent `Progress` children with `addChild(_:withPendingUnitCount:)`; its `fractionCompleted` updates continuously, its `completedUnitCount` only when a child finishes. A download's `URLSessionTask` has its own `progress` to add as a child. Halt with `cancel()`, `pause()` and `resume()`, and react in `cancellationHandler`, `pausingHandler` and `resumingHandler`. ([Apple: Progress](https://developer.apple.com/documentation/foundation/progress), [Apple: URLSessionTask.progress](https://developer.apple.com/documentation/foundation/urlsessiontask/progress), checked 2026-12-01)
+- **iOS 27:** Foundation adds `ProgressManager`, a progress type with a total and a completed count; `subprogress(assigningCount:)` on `Progress` hands part of its units to a child `ProgressManager`. `Progress` itself is not deprecated. ([Apple: ProgressManager](https://developer.apple.com/documentation/foundation/progressmanager), [Apple: subprogress(assigningCount:)](https://developer.apple.com/documentation/foundation/progress/subprogress(assigningcount:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-localization pp.776-778, ux-localization pp.779-780, ux-localization pp.787-789, ux-sf-symbols pp.947-948]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -101,6 +102,12 @@ NSLayoutConstraint.activate([
 - Preview each SwiftUI view in `.leftToRight` and in `.rightToLeft`; in the book's sample, the arrow turns around. [@ux-localization pp.779-780]
 
 The launch arguments that force right-to-left text or double every string are on [Launch arguments](launch-arguments.md).
+
+## Since the book
+
+- **HIG:** Align a paragraph (three or more lines) to match its own language, not the interface direction; one- and two-line text follows the current context. `.natural` aligns for the app's current localization, so a paragraph in another script may need its own alignment. ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), [Apple: NSTextAlignment.natural](https://developer.apple.com/documentation/uikit/nstextalignment/natural), checked 2026-12-01)
+- **Book gap:** In UIKit, read the direction from a view's `effectiveUserInterfaceLayoutDirection` or the trait collection's `layoutDirection`; `imageFlippedForRightToLeftLayoutDirection()` marks an image to flip in a right-to-left layout, and `semanticContentAttribute` decides whether a view flips. ([Apple: effectiveUserInterfaceLayoutDirection](https://developer.apple.com/documentation/uikit/uiview/effectiveuserinterfacelayoutdirection), [Apple: UITraitCollection.layoutDirection](https://developer.apple.com/documentation/uikit/uitraitcollection/layoutdirection), [Apple: imageFlippedForRightToLeftLayoutDirection()](https://developer.apple.com/documentation/uikit/uiimage/imageflippedforrighttoleftlayoutdirection()), [Apple: UISemanticContentAttribute](https://developer.apple.com/documentation/uikit/uisemanticcontentattribute), checked 2026-12-01)
+- **Book gap:** SwiftUI's documentation still lists no readable content guide. `containerRelativeFrame(_:alignment:_:)` (iOS 17) sizes a view from the length of its nearest container, which can express a fraction of the width such as the book's 70%. ([Apple: containerRelativeFrame(_:alignment:_:)](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:_:)), checked 2026-12-01)
 
 ## Related
 

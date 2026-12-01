@@ -7,7 +7,8 @@ domains: [design, ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [design-devices pp.578-585, design-navigation pp.461-464, ux-keyboards pp.877-887, ux-pointer pp.900-908, tech-scenes pp.1205-1221, tech-drag-and-drop pp.1115-1123]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -46,6 +47,15 @@ When this playbook is done, the iPad app is no longer the iPhone app stretched t
 - Two windows of the app side by side each show the current data. [@tech-scenes p.1206]
 - A photo or text dragged from another app lands in the control that holds that kind of data. [@tech-scenes p.1220]
 - The [iPad readiness checklist](ipad-readiness-checklist.md) passes.
+
+## Since the book
+
+- **iOS 27:** The UIKit route in Before you start is no longer optional: apps built with the latest SDK must use the scene-based life cycle or they fail to launch (UIKit has logged a warning since iOS 18.4). Only the life cycle is required; supporting multiple scenes, step 9, is encouraged; see [Scenes in UIKit](multiple-windows-uikit.md). ([Apple: TN3187](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **iPadOS 26:** For the full-screen apps that skip steps 9 and 10: opting out of iPad multitasking and resizing with `UIRequiresFullScreen` is deprecated. Make the app handle resizing, and use `UISceneSizeRestrictions` and `prefersInterfaceOrientationLocked` for the limits that remain; see [Designing for iPad](ipad-design.md). ([Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), checked 2026-12-01)
+- **iPadOS 26:** For step 2 and the Slide Over check under Done when, the HIG now describes full-screen and windowed apps; windows resize freely, and apps get no indication of the configuration people choose. The system sets size classes from the window configuration and multitasking state, any combination can occur, and the HIG still says to decide the layout by size class; see [Adapt with size classes, not device checks](size-classes.md). ([Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
+- **iPadOS 18:** For steps 3 and 4, the iPad tab bar sits near the top and can turn into a sidebar (`sidebarAdaptable` in SwiftUI, `UITabBarController.Mode.tabSidebar` in UIKit). The HIG now suggests considering this tab bar first, and its sidebar form when the app has more areas than fit in a tab bar; see [Navigation on iPad](navigation-on-ipad.md) and [Sidebars](sidebars.md). ([Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **iPadOS 26:** For step 6, iPad apps get a menu bar, revealed by moving the pointer to the top edge or swiping down from it, which is another place people discover keyboard shortcuts. The menus you add in `buildMenu(with:)` with the main menu system go there, and `UIMainMenuSystem` configures it; see [Hardware keyboard support](hardware-keyboard-support.md). ([Apple: The menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [Apple: UIMenuBuilder](https://developer.apple.com/documentation/uikit/uimenubuilder), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iPadOS 26:** For step 8, the highlight effect now draws a Liquid Glass shape between the pointer and the control, and the HIG's matching rule changed: highlight for a group of controls in a Liquid Glass container, lift for a standalone Liquid Glass control or a small element with an opaque background, hover for large elements; see [Pointer support](pointer-support.md). ([Apple: Pointing devices](https://developer.apple.com/design/human-interface-guidelines/pointing-devices), checked 2026-12-01)
 
 ## Related
 

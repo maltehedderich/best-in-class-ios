@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [ux-text p.927, ux-text pp.940-941]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -60,6 +61,10 @@ VStack {
 - The sample sets a fixed point size with `.system(size:)` [@ux-text pp.940-941], although the chapter says a new font should typically use a text style rather than a hardcoded size, so that it scales with Dynamic Type [@ux-text p.927].
 - **Not in the book:** how `ViewThatFits` behaves with Dynamic Type text styles, or when no alternative fits. The sample shows only two strings. [@ux-text pp.940-941]
 - **Not in the book:** the argument that selects the axis; the text says only that it is horizontal by default. [@ux-text p.940]
+
+## Since the book
+
+- **iOS 16:** Apple's documentation says `ViewThatFits` constrains both axes by default, not only the horizontal one: `init(in:content:)` takes an `Axis.Set` that defaults to `[.horizontal, .vertical]`, so pass `.horizontal` or `.vertical` to test one axis. It shows the first child whose ideal size fits on the constrained axes; the order is usually largest to smallest, but not always, since a view can fit one axis and not the other. ([Apple: ViewThatFits](https://developer.apple.com/documentation/swiftui/viewthatfits), [Apple: init(in:content:)](https://developer.apple.com/documentation/swiftui/viewthatfits/init(in:content:)), checked 2026-12-01)
 
 ## Related
 

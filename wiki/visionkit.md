@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1356-1359, tech-visionkit pp.1362-1363, tech-visionkit p.1370, tech-visionkit pp.1376-1378]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,10 @@ The checks to make before presenting each control are on its page.
 ## How to test
 
 - Run from Xcode: its main thread checker reports interface updates made off the main queue. [@tech-visionkit p.1377]
+
+## Since the book
+
+- **Book gap:** VisionKit's documentation still lists no SwiftUI view for the data scanner, the image analysis interaction or the document camera on iOS (its one SwiftUI view, `CameraRegionView`, is visionOS-only). Wrap the controllers with `UIViewControllerRepresentable` and an image view with `UIViewRepresentable`. ([Apple: VisionKit](https://developer.apple.com/documentation/visionkit), [Apple: UIViewControllerRepresentable](https://developer.apple.com/documentation/swiftui/uiviewcontrollerrepresentable), [Apple: UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable), checked 2026-12-01)
 
 ## Related
 

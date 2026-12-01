@@ -45,7 +45,7 @@ AirPrint is the system printing technology that most printers support, and the w
 ## Derived pages
 
 <!-- generated:derived -->
-- [AirPrint](../wiki/airprint.md) · topic · pp.1031-1036, pp.1038-1042
-- [UIPrintInteractionController](../wiki/uiprintinteractioncontroller.md) · api · pp.1033-1038, pp.1039-1041
-- [Let people share and export content](../wiki/share-content.md) · playbook · pp.1031-1034
+- [AirPrint](../wiki/airprint.md) (updated) · topic · pp.1031-1036, pp.1038-1042
+- [UIPrintInteractionController](../wiki/uiprintinteractioncontroller.md) (updated) · api · pp.1033-1038, pp.1039-1041
+- [Let people share and export content](../wiki/share-content.md) (updated) · playbook · pp.1031-1034
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-rotor pp.50-56, a11y-rotor pp.59-60, a11y-rotor pp.68-70, a11y-rotor pp.73-74]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

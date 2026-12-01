@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1366-1370]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,10 @@ extension VisionKitFig2ViewController: ImageAnalysisInteractionDelegate {
 - The book says to assign a delegate, but the sample only passes `self` to the initializer. Whether that is the delegate is not stated. [@tech-visionkit pp.1366-1368]
 - **Not in the book:** only `.text`, `.textSelection` and `.automatic` are printed. The values for subject lifting, Visual Lookup and codes, in the configuration and in the interaction types, are not. [@tech-visionkit pp.1367-1368]
 - **Not in the book:** the image view setup is left to the sample project, and these pages show no SwiftUI form of the interaction. [@tech-visionkit pp.1366-1368]
+
+## Since the book
+
+- **Book gap:** The interaction types are `textSelection`, `dataDetectors`, `imageSubject` (subject lifting), `visualLookUp`, `automatic` and `automaticTextOnly`; the analyzer's types are `text`, `machineReadableCode` and `visualLookUp`. The initializer `init(_:)` takes the delegate. ([Apple: ImageAnalysisInteraction](https://developer.apple.com/documentation/visionkit/imageanalysisinteraction), [Apple: ImageAnalysisInteraction.InteractionTypes](https://developer.apple.com/documentation/visionkit/imageanalysisinteraction/interactiontypes), [Apple: init(_:)](https://developer.apple.com/documentation/visionkit/imageanalysisinteraction/init(_:)), [Apple: ImageAnalyzer.AnalysisTypes](https://developer.apple.com/documentation/visionkit/imageanalyzer/analysistypes), checked 2026-12-01)
 
 ## Related
 

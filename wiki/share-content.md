@@ -7,7 +7,8 @@ domains: [technologies, ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-data-io pp.968-987, tech-airdrop pp.1042-1053, tech-extensions pp.1308-1324, tech-airprint pp.1031-1034, tech-drag-and-drop pp.1115-1117]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -43,6 +44,11 @@ When this playbook is done, people can get what they made in the app out of it (
 - A custom model AirDropped to a second device opens in your app there. [@tech-airdrop p.1053]
 - Import and export sit in settings or where people edit their data. [@ux-data-io p.976]
 - People can get all of their data out of the app. [@ux-data-io p.968; @ux-data-io p.987]
+
+## Since the book
+
+- **iOS 16:** Step 7: reading the pasteboard in code (such as `UIPasteboard.general.string`) now asks people to approve before the app gets the contents. To paste without a prompt, use the system paste button: `UIPasteControl` in UIKit (Apple documents no `UIPasteButton` class) or `PasteButton` in SwiftUI; see [Data import and export](data-import-and-export.md). ([Apple: UIPasteControl](https://developer.apple.com/documentation/uikit/uipastecontrol), [Apple: PasteButton](https://developer.apple.com/documentation/swiftui/pastebutton), checked 2026-12-01)
+- **iOS 26, iOS 27:** Step 9: SwiftUI drag and drop has grown: drops report a `DropSession` (iOS 26), and iOS 27 adds multi-item drag containers (`dragContainer(for:itemID:in:_:)`) and reordering with `reorderContainer(for:isEnabled:move:)`. Apple says to prefer `Transferable` items in Swift. See [Drag and drop in SwiftUI](drag-and-drop-swiftui.md). ([Apple: Drag and drop](https://developer.apple.com/documentation/swiftui/drag-and-drop), [Apple: DropSession](https://developer.apple.com/documentation/swiftui/dropsession), [Apple: dragContainer(for:itemID:in:_:)](https://developer.apple.com/documentation/swiftui/view/dragcontainer(for:itemid:in:_:)), [Apple: reorderContainer(for:isEnabled:move:)](https://developer.apple.com/documentation/swiftui/view/reordercontainer(for:isenabled:move:)), checked 2026-12-01)
 
 ## Related
 

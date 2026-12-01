@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-swiftui pp.329-335]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -85,6 +86,11 @@ Canvas { ctx, size in
 - The chart sample names its data `caloricIntake` and `caloricCeiling` although the chart shows exercise minutes. Its value text says "minutes of exercise". [@a11y-swiftui pp.333-335]
 - The sample's items are `RoundedRectangle` views; the book does not say whether another view type works as well. [@a11y-swiftui p.335]
 - **Not in the book:** a UIKit counterpart, and a stand-in for a tab bar; p.342 names the route without code and is on [Accessible custom tab bars](custom-tab-bar-accessibility.md). [@a11y-swiftui pp.329-335]
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks `cornerRadius(_:antialiased:)`, used in the button sample, deprecated (iOS 27.3, in beta on the check date); use `clipShape(_:style:)`. ([Apple: cornerRadius(_:antialiased:)](https://developer.apple.com/documentation/swiftui/view/cornerradius(_:antialiased:)), [Apple: clipShape(_:style:)](https://developer.apple.com/documentation/swiftui/view/clipshape(_:style:)), checked 2026-12-01)
+- **Book gap:** Apple names a first choice before the stand-in: a custom style, such as a custom `ToggleStyle`, inherits the accessibility of its control automatically. Use `accessibilityRepresentation(representation:)` when the view cannot use its parent's accessibility elements. ([Apple: accessibilityRepresentation(representation:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrepresentation(representation:)), [Apple: ToggleStyle](https://developer.apple.com/documentation/swiftui/togglestyle), checked 2026-12-01)
 
 ## Related
 

@@ -49,9 +49,9 @@ App Shortcuts are small actions an app vends to Siri, the Shortcuts app, Spotlig
 ## Derived pages
 
 <!-- generated:derived -->
-- [App Shortcuts](../wiki/app-shortcuts.md) · topic · pp.1291-1293, pp.1303-1308
-- [AppIntent](../wiki/appintent.md) · api · pp.1293-1295, pp.1298-1301, p.1304, p.1306
-- [AppShortcutsProvider](../wiki/appshortcutsprovider.md) · api · pp.1295-1298, pp.1301-1303, pp.1305-1307
-- [Interactive widgets](../wiki/interactive-widgets.md) · api · pp.1303-1305
-- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.1291-1298
+- [App Shortcuts](../wiki/app-shortcuts.md) (updated) · topic · pp.1291-1293, pp.1303-1308
+- [AppIntent](../wiki/appintent.md) (updated) · api · pp.1293-1295, pp.1298-1301, p.1304, p.1306
+- [AppShortcutsProvider](../wiki/appshortcutsprovider.md) (updated) · api · pp.1295-1298, pp.1301-1303, pp.1305-1307
+- [Interactive widgets](../wiki/interactive-widgets.md) (updated) · api · pp.1303-1305
+- [Surface app content across the system](../wiki/surface-app-content.md) (updated) · playbook · pp.1291-1298
 <!-- /generated:derived -->

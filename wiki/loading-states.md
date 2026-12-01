@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-loading-states pp.722-725, ux-loading-states pp.728-733]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -71,6 +72,13 @@ DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { [weak self] in
 - The book prints "determinant" and "indeterminant" for determinate and indeterminate. [@ux-loading-states pp.723-724]
 - **Not in the book:** the section "Handling Failures and Empty States" stops after half a sentence. Beyond reporting a failure gracefully, the chapter gives no design or code for a failed load. The empty case is on [Empty states](empty-states.md). [@ux-loading-states p.722; @ux-loading-states pp.728-729]
 - **Not in the book:** p.733 points to iOS's APIs for loading data in the background but does not name them or show how to use them. [@ux-loading-states p.733]
+
+## Since the book
+
+- **HIG:** The Loading page says to show something as soon as possible and to consider placeholder text, graphics or animations while content loads, replacing them as it arrives: a softer line than the book's caution about skeleton UI. ([Apple: Loading](https://developer.apple.com/design/human-interface-guidelines/loading), checked 2026-12-01)
+- **Book gap:** For a failed load, Apple recommends `ContentUnavailableView` wherever content cannot be shown, a network error included, and the HIG says that when a process stalls, give feedback that helps people understand the problem and what they can do about it. ([Apple: ContentUnavailableView](https://developer.apple.com/documentation/swiftui/contentunavailableview), [Apple: Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators), checked 2026-12-01)
+- **Book gap:** To keep content fresh in the background, schedule a short refresh with the Background Tasks framework's `BGAppRefreshTaskRequest`, or handle it in SwiftUI with a scene's `backgroundTask(_:action:)`. ([Apple: Background Tasks](https://developer.apple.com/documentation/backgroundtasks), [Apple: BGAppRefreshTaskRequest](https://developer.apple.com/documentation/backgroundtasks/bgapprefreshtaskrequest), [Apple: backgroundTask(_:action:)](https://developer.apple.com/documentation/swiftui/scene/backgroundtask(_:action:)), checked 2026-12-01)
+- **iOS 26:** Long work that a person starts in the foreground can continue in the background as a `BGContinuedProcessingTask`, requested with `BGContinuedProcessingTaskRequest` from that person's action; the system shows its progress in a Live Activity, and the task must report progress. ([Apple: BGContinuedProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtask), [Apple: BGContinuedProcessingTaskRequest](https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtaskrequest), checked 2026-12-01)
 
 ## Related
 

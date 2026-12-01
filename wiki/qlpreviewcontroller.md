@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-quick-look pp.678-683, ux-quick-look pp.684-688, tech-scenes p.1210]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

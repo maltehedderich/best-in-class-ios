@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1239-1243, tech-pencilkit pp.1248-1253, tech-pencilkit p.1254, tech-pencilkit pp.1255-1257]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -121,6 +122,14 @@ for stroke in canvas.drawing.strokes {
 
 - Log each delegate callback, as the book's `PencilKitFig2ViewController` does, then draw, switch tools and load a drawing to see when each one fires. [@tech-pencilkit p.1249]
 - On an iPad with an Apple Pencil, start writing in a text control: input should begin at once, with no delay. [@tech-pencilkit p.1241]
+
+## Since the book
+
+- **iOS 17.5:** With Apple Pencil Pro, PencilKit's marker and fountain pen strokes record barrel roll; `PKContentVersion.version3` is the content version that includes these inks. ([Apple: Apple Pencil updates](https://developer.apple.com/documentation/updates/applepencil), [Apple: PKContentVersion.version3](https://developer.apple.com/documentation/pencilkit/pkcontentversion/version3), checked 2026-12-01)
+- **iOS 26:** PaperKit builds on PencilKit for a full markup experience: `PaperMarkupViewController` shows PencilKit drawing together with shapes, images and text boxes, and `PaperMarkup` saves and renders both. ([Apple: PaperKit](https://developer.apple.com/documentation/paperkit), checked 2026-12-01)
+- **iOS 27:** Strokes and stroke paths have stable ids; the canvas has a `selection` and reports changes in `canvasViewSelectionDidChange(_:)`; `erasePath(_:mask:transform:)` erases along a path; and `PKStrokeRecognizer` recognizes handwriting, searches within ink and produces text to index. ([Apple: PencilKit updates](https://developer.apple.com/documentation/updates/pencilkit), [Apple: PKStrokeRecognizer](https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer), checked 2026-12-01)
+- **Book gap:** For a hover preview, use `UIHoverGestureRecognizer`: its `zOffset` (iPadOS 16.1) gives the Pencil's normalized distance from the screen. Apple's sample "Adopting hover support for Apple Pencil" draws a preview of where the Pencil will touch down. ([Apple: zOffset](https://developer.apple.com/documentation/uikit/uihovergesturerecognizer/zoffset), [Apple: Adopting hover support for Apple Pencil](https://developer.apple.com/documentation/uikit/adopting-hover-support-for-apple-pencil), checked 2026-12-01)
+- **Book gap:** The tool picker has its own `overrideUserInterfaceStyle` and `colorUserInterfaceStyle`; Apple's reference says to consider the second when you set the first. ([Apple: PKToolPicker.overrideUserInterfaceStyle](https://developer.apple.com/documentation/pencilkit/pktoolpicker/overrideuserinterfacestyle), checked 2026-12-01)
 
 ## Related
 

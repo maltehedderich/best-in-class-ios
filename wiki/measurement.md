@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-localization pp.784-787]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,11 @@ print("🇫🇷 -> \(frenchDistance.string(from: distance))")
 - Once the `NumberFormatter` is set, the printed output changes from `0,322 km` to `0.321868 km`: more digits, and a period where the French result had a comma. The book doesn't explain the separator. Not run here. [@ux-localization pp.786-787]
 - p.786 prints the `converted(to:)` line with a stray backtick after the closing parenthesis. [@ux-localization p.786]
 - **Not in the book:** any unit other than length. p.785 says nearly every unit and every locale is available, but every sample uses `UnitLength`. [@ux-localization p.785]
+
+## Since the book
+
+- **iOS 15:** `Measurement.FormatStyle`, used through `formatted(_:)`, formats a measurement for the locale with `width`, `usage` (such as `.road`) and a number format, as an alternative to `MeasurementFormatter`, which is not deprecated. ([Apple: Measurement.FormatStyle](https://developer.apple.com/documentation/foundation/measurement/formatstyle), [Apple: formatted(_:)](https://developer.apple.com/documentation/foundation/measurement/formatted(_:)), checked 2026-12-01)
+- **Book gap:** Other units are subclasses of `Dimension`, among them `UnitMass`, `UnitTemperature`, `UnitSpeed`, `UnitVolume` and `UnitDuration`; they work with `Measurement` and the formatters the same way. ([Apple: Dimension](https://developer.apple.com/documentation/foundation/dimension), [Apple: UnitTemperature](https://developer.apple.com/documentation/foundation/unittemperature), checked 2026-12-01)
 
 ## Related
 

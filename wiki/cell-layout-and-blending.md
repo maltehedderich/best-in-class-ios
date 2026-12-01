@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-scrolling pp.666-670]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -98,6 +99,12 @@ class TableViewDelegate: NSObject, UITableViewDelegate {
 ## How to test
 
 - In the Simulator, turn on Debug → Color Blended Layers. Blended views get a red box and the others green; aim for as much green as you can. The book's screenshots of Apple's Health app show red over text labels and cards. [@ux-scrolling pp.669-670]
+
+## Since the book
+
+- **iOS 26:** `viewWillLayoutSubviews()` and `layoutSubviews()` track the `Observable` properties they read and rerun when those change (on iOS 18, opt in with the `UIObservationTrackingEnabled` Info.plist key); since iOS 18 they also track the traits they read. In iOS 27, compositional layout section providers take part too, so the layout invalidates when an observable object changes. ([Apple: Updating views automatically with observation tracking in UIKit](https://developer.apple.com/documentation/uikit/updating-views-automatically-with-observation-tracking-in-uikit), [Apple: Automatic trait tracking](https://developer.apple.com/documentation/uikit/automatic-trait-tracking), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iOS 26:** Apple's rendering guidance prefers simple backgrounds, such as solid colors, to complex effects like `UIVisualEffectView`, and warns that screen updates around Liquid Glass cost extra work. In Xcode, Debug > View Debugging > Rendering > Flash Updated Regions shows which regions redraw. ([Apple: Improving your app's rendering efficiency](https://developer.apple.com/documentation/xcode/improving-your-app-s-rendering-efficiency), checked 2026-12-01)
+- **Book gap:** `boundingRect(with:options:attributes:context:)` returns fractional sizes; round them up with `ceil` before you size views, and pass `usesLineFragmentOrigin` for multi-line text. ([Apple: boundingRect(with:options:attributes:context:)](https://developer.apple.com/documentation/foundation/nsstring/boundingrect(with:options:attributes:context:)), checked 2026-12-01)
 
 ## Related
 

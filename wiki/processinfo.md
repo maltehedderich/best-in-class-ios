@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-low-power pp.1143-1149, journal-environment pp.1427-1428]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -109,6 +110,13 @@ A view then switches over `processUtil.info.thermalState` and colors the label: 
   ```
 - **Not in the book:** how UIKit code uses `ProcessUtil`; the pages show only SwiftUI views and name no UIKit observer. [@tech-low-power pp.1143-1147]
 - **Not in the book:** what each thermal state means for the app, and which work to pause at `.serious` or `.critical`. [@tech-low-power p.1146]
+
+## Since the book
+
+- **iOS 17:** Apple's migration article describes moving from `ObservableObject` to the Observation framework: mark the wrapper `@Observable` and hold it in `@State` instead of `@StateObject`, so views update only for the properties they read. ([Apple: Migrating from the Observable Object protocol to the Observable macro](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro), checked 2026-12-01)
+- **iOS 26:** Both changes have typed messages for `addObserver(of:for:using:)`: `ProcessInfo.PowerStateDidChangeMessage` and `ProcessInfo.ThermalStateDidChangeMessage`. They interoperate with the notification names on this page, which still work; Apple says to read `thermalState` before adding the thermal observer. ([Apple: ProcessInfo.ThermalStateDidChangeMessage](https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage), [Apple: ProcessInfo.PowerStateDidChangeMessage](https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage), checked 2026-12-01)
+- **Book gap:** In UIKit, Apple's route is a plain observer: register with `addObserver(_:selector:name:object:)` for `NSProcessInfoPowerStateDidChange` and query `isLowPowerModeEnabled` when it fires. ([Apple: isLowPowerModeEnabled](https://developer.apple.com/documentation/foundation/processinfo/islowpowermodeenabled), checked 2026-12-01)
+- **Book gap:** Apple says what to cut per thermal state: at `.fair`, defer background work such as prefetching or index updates; at `.serious`, reduce networking, Bluetooth, location accuracy, CPU and GPU work, frame rate and rendering detail; at `.critical`, cut CPU, GPU and I/O to the minimum needed for interaction and stop using the camera, flash, microphone and speaker if possible. ([Apple: ThermalState.fair](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/fair), [Apple: ThermalState.serious](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious), [Apple: ThermalState.critical](https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/critical), checked 2026-12-01)
 
 ## Related
 

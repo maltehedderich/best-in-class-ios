@@ -7,7 +7,8 @@ domains: [design, ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-913, tech-scenes pp.1205-1222]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -75,6 +76,16 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Every control that holds user-editable data, such as a profile photo, text or a URL, accepts drops and offers drags. [@tech-scenes p.1220] → [Drag and drop](drag-and-drop.md)
 - [ ] **Run:** With two windows of the app side by side, a change in one shows in the other. [@tech-scenes p.1206] → [Multiple windows](multiple-windows.md)
 - [ ] **Run:** Content drags from one window of the app to another, and a photo dragged in from Photos lands in the control that holds photos. [@tech-scenes p.1207; @tech-scenes p.1220] → [Drag and drop](drag-and-drop.md) · [Multiple windows](multiple-windows.md)
+
+## Since the book
+
+- **iPadOS 26:** For the Run item on Slide Over, split and Stage Manager windows, the HIG now describes full-screen and windowed apps; windows resize freely, and apps get no indication of the configuration people choose. The system sets size classes from the window configuration and multitasking state, and any combination can occur, so check the layout across window sizes; see [Designing for iPad](ipad-design.md) and [Adapt with size classes, not device checks](size-classes.md). ([Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
+- **iPadOS 26:** The multiple-windows item's exception for apps that need the whole screen has narrowed: opting out of multitasking and resizing with `UIRequiresFullScreen` is deprecated; use `UISceneSizeRestrictions` and `prefersInterfaceOrientationLocked` for the limits that remain; see [Designing for iPad](ipad-design.md). ([Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), checked 2026-12-01)
+- **iOS 27:** The scene manifest of the Info.plist item is no longer optional: UIKit apps built with the latest SDK must use the scene-based life cycle or they fail to launch. Only the life cycle is required, and supporting multiple scenes is encouraged; see [Scenes in UIKit](multiple-windows-uikit.md). ([Apple: TN3187](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **iPadOS 26:** Besides the Command overlay, iPad apps have a menu bar, revealed by moving the pointer to the top edge or swiping down from it, where people also discover shortcuts; `UIMainMenuSystem` configures it; see [Hardware keyboard support](hardware-keyboard-support.md). ([Apple: The menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iPadOS 26:** For the pointer effect item, the highlight effect now draws a Liquid Glass shape, and the HIG's matching rule changed: highlight for a group of controls in a Liquid Glass container, lift for a standalone Liquid Glass control or a small element with an opaque background, hover for large elements; see [Pointer support](pointer-support.md). ([Apple: Pointing devices](https://developer.apple.com/design/human-interface-guidelines/pointing-devices), checked 2026-12-01)
+- **Xcode 27:** For the pointer Run items, simulated devices now run in Device Hub. Apple's article on interacting with an iPad app there maps clicks to taps and names no control that turns the Mac's pointer into an iPad pointer, so the Simulator button the first item names is no longer documented; see [Pointer support](pointer-support.md). ([Apple: Xcode updates](https://developer.apple.com/documentation/updates/xcode), [Apple: Interacting with your app in Device Hub](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub), checked 2026-12-01)
+- **Apple docs:** For the focus debugger item, Apple documents the launch argument `-UIFocusLoggingEnabled YES`, which logs every focus event to the Xcode console and the Console app, and `UIFocusDebugger`, called from LLDB; neither of the book's spellings of the overlay argument appears in Apple's documentation; see [Launch arguments](launch-arguments.md). ([Apple: Debugging focus issues in your app](https://developer.apple.com/documentation/uikit/debugging-focus-issues-in-your-app), checked 2026-12-01)
 
 ## Related
 

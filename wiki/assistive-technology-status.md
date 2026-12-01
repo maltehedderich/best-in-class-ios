@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-notifications pp.253-255, a11y-notifications pp.261-264, a11y-preferences pp.272-274]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,13 @@ UIAccessibility.post(notification: .resumeAssistiveTechnology, argument: pauseID
 - **Not in the book:** the cited pages show no SwiftUI value for AssistiveTouch or Guided Access, and no SwiftUI call that pauses Switch Control. [@a11y-notifications pp.261-264; @a11y-preferences pp.272-274]
 - **Not in the book:** pp.261-263 do not say what Switch Control users notice during a pause, or what happens when a pause is never resumed (an animation that is cancelled, say). [@a11y-notifications pp.261-263]
 - **Not in the book:** the AssistiveTouch and Guided Access samples name the change only in comments ("hide some chrome"); the pages do not say which chrome. [@a11y-notifications pp.263-264]
+
+## Since the book
+
+- **Book gap:** Apple's reference settles the AssistiveTouch condition one way: the user must enable Guided Access for `assistiveTouchStatusDidChangeNotification` to post, and for `isAssistiveTouchRunning` to return the correct value. ([Apple: assistiveTouchStatusDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/assistivetouchstatusdidchangenotification), [Apple: isAssistiveTouchRunning](https://developer.apple.com/documentation/uikit/uiaccessibility/isassistivetouchrunning), checked 2026-12-01)
+- **Book gap:** Apple documents that `accessibilityVoiceOverEnabled` and `accessibilitySwitchControlEnabled` change as the user turns the feature on or off. The `isVoiceOverRunning` reference says nothing about SwiftUI; for changes it points to `voiceOverStatusDidChangeNotification`. So in a SwiftUI view, the environment value, not the static property, is the one documented to follow the change. ([Apple: accessibilityVoiceOverEnabled](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled), [Apple: accessibilitySwitchControlEnabled](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityswitchcontrolenabled), [Apple: isVoiceOverRunning](https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning), checked 2026-12-01)
+- **iOS 27:** `AccessibilitySettings.isApplicationAccessibilityEnabled` is `true` when at least one assistive technology (VoiceOver, Switch Control, Voice Control or Full Keyboard Access) has requested the app's accessibility information, so an app can skip building expensive accessibility data otherwise. Like `accessibilityEnabled`, it does not say which technology; it can change while the app runs. ([Apple: isApplicationAccessibilityEnabled](https://developer.apple.com/documentation/accessibility/accessibilitysettings/isapplicationaccessibilityenabled), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, used in the game list sample, deprecated (iOS 27.3, in beta on the check date); use `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

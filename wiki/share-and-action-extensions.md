@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-extensions pp.1308-1312, tech-extensions pp.1316-1320, tech-extensions pp.1321-1325]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -84,6 +85,11 @@ NSLayoutConstraint.activate([
 ## How to test
 
 - Share the largest photo in the library to your extension; if it crashes right away, its memory use is too high. [@tech-extensions pp.1322-1323]
+
+## Since the book
+
+- **HIG:** For a share extension, the HIG prefers the system-provided composition view, because people already know it; the rule above replaces `SLComposeServiceViewController` when it is too rigid. The class is not deprecated. ([Apple: Activity views](https://developer.apple.com/design/human-interface-guidelines/activity-views), [Apple: SLComposeServiceViewController](https://developer.apple.com/documentation/social/slcomposeserviceviewcontroller), checked 2026-12-01)
+- **HIG:** The system already shows an extension in a modal view; the HIG says to avoid placing another modal view above it, an alert aside. That weighs against the route that presents the SwiftUI hosting controller from `viewDidLoad`. ([Apple: Activity views](https://developer.apple.com/design/human-interface-guidelines/activity-views), checked 2026-12-01)
 
 ## Related
 

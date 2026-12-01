@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-extensions pp.1312-1317, journal-plist-keys pp.1433-1434]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -105,6 +106,11 @@ private func cancelExtension(error: BICExtensionError) {
 - The `SUBQUERY` listing in the book is fenced as Swift, but it is predicate text, not Swift. [@tech-extensions p.1313]
 - **Not in the book:** the activation rule keys for other data types besides `NSExtensionActivationSupportsImageWithMaxCount`. The page says the rules can match text, web pages or specific image types but prints no keys for them. [@tech-extensions p.1313]
 - **Not in the book:** a sample of `NSExtensionJavaScriptPreprocessingFile`, or the JavaScript file it names. [@journal-plist-keys p.1434]
+
+## Since the book
+
+- **Book gap:** Apple documents the other activation rule keys: `NSExtensionActivationSupportsText`, `NSExtensionActivationSupportsWebURLWithMaxCount`, `NSExtensionActivationSupportsWebPageWithMaxCount`, `NSExtensionActivationSupportsFileWithMaxCount`, `NSExtensionActivationSupportsMovieWithMaxCount`, `NSExtensionActivationSupportsAttachmentsWithMaxCount` and `NSExtensionActivationSupportsAttachmentsWithMinCount`, plus `NSExtensionActivationUsesStrictMatching`. ([Apple: NSExtensionActivationRule](https://developer.apple.com/documentation/bundleresources/information-property-list/nsextension/nsextensionattributes/nsextensionactivationrule), checked 2026-12-01)
+- **iOS 27:** Apple's documentation marks `loadItem(forTypeIdentifier:options:completionHandler:)`, which the extension sample calls, deprecated and names `loadObject(ofClass:completionHandler:)` instead. ([Apple: loadItem(forTypeIdentifier:options:completionHandler:)](https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)), checked 2026-12-01)
 
 ## Related
 

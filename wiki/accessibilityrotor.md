@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-rotor pp.59-67, a11y-rotor pp.74-76]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,11 @@ private func phoneRanges() -> [Range<String.Index>] {
 - Rotors look for the container trait. `List` and `LazyVStack` have it; another custom view may need `.accessibilityElement(children: .combine)` before the rotor picks it up. [@a11y-rotor p.74] Another chapter points to `.contain` for this; both versions are on [accessibilityElement(children:)](accessibilityelement-children.md#gotchas).
 - Inside a `ScrollViewReader`, an entry's content may be offscreen when the rotor reaches it. Give the entry a trailing closure that calls `reader.scrollTo(model)`; [full listing](../raw/chapters/a11y-rotor.md#p74). [@a11y-rotor pp.74-75]
 - Text ranges are simpler than in UIKit: plain `Range<String.Index>` values, no `UITextRange`. [@a11y-rotor p.65]
+
+## Since the book
+
+- **Book gap:** Apple's documentation for `accessibilityRotor(_:entries:entryLabel:)` says the rotor must be attached to a `ScrollView`, or to an accessibility element directly within one such as a `ForEach`, and its examples put `.accessibilityElement(children: .contain)` on the scroll view. Apple describes `.contain` as making the view an accessibility container whose children stay separate elements, and `.combine` as merging the children into one element. ([Apple: accessibilityRotor(_:entries:entryLabel:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrotor(_:entries:entrylabel:)), [Apple: contain](https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/contain), [Apple: combine](https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine), checked 2026-12-01)
+- **Book gap:** With `accessibilityRotor(_:entries:entryID:entryLabel:)`, SwiftUI scrolls entries into place as needed. For an entry in a namespace, or where no `ScrollView` is present, Apple says the entry's `prepare` closure may be needed to scroll the element into position with `ScrollViewReader`. ([Apple: accessibilityRotor(_:entries:entryID:entryLabel:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrotor(_:entries:entryid:entrylabel:)), [Apple: AccessibilityRotorEntry](https://developer.apple.com/documentation/swiftui/accessibilityrotorentry), checked 2026-12-01)
 
 ## Related
 

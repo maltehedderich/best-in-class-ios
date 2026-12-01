@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-safari pp.1275-1276, tech-safari pp.1280-1282, tech-safari pp.1289-1291]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,12 @@ The modal presentation in UIKit is on [SFSafariViewController](sfsafariviewcontr
 ## How to test
 
 - Open a link and look at the top of the screen: one bar with Done, the address and reload means the presentation is right; a Back bar above it means the controller was pushed. [@tech-safari pp.1280-1281]
+
+## Since the book
+
+- **iOS 26:** SwiftUI can now open links in an in-app browser without a wrapper: `onOpenURL(prefersInApp:)` sets an open-URL action that prefers one, and a custom `OpenURLAction` can return `systemAction(_:prefersInApp:)`. WebKit also adds a SwiftUI `WebView` (with `WebPage`) for web content inside your own views. ([Apple: onOpenURL(prefersInApp:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)), [Apple: WebView](https://developer.apple.com/documentation/webkit/webview-swift.struct), checked 2026-12-01)
+- **Apple docs:** Apple says to present the controller with `present(_:animated:completion:)` in the default style, which gives a full-screen experience. It allows `formSheet` or `pageSheet` only for lightweight content such as terms of service, not for content from websites, while the book allows a sheet. Both agree on never embedding it as a child or putting it in your view controller hierarchy. ([Apple: SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller), checked 2026-12-01)
+- **Book gap:** Use `WKWebView` when you need to customize the controls or interact with the content. To leave the app, open the URL with `open(_:options:completionHandler:)` in UIKit or the `openURL` action in SwiftUI; the default action opens a Universal Link in its app, otherwise the user's default web browser. ([Apple: SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller), [Apple: open(_:options:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/open(_:options:completionhandler:)), [Apple: OpenURLAction](https://developer.apple.com/documentation/swiftui/openurlaction), checked 2026-12-01)
 
 ## Related
 

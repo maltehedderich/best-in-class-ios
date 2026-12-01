@@ -49,12 +49,12 @@ Internationalization means designing an app for a global audience; localization,
 
 <!-- generated:derived -->
 - [Color meaning across cultures](../wiki/cultural-color-meaning.md) · topic · p.778, pp.789-790
-- [Internationalization](../wiki/internationalization.md) · topic · pp.774-779, pp.790-791
-- [Text direction and length across languages](../wiki/text-direction-and-length.md) · topic · pp.776-778, pp.779-780, pp.787-789
-- [Measurement and MeasurementFormatter](../wiki/measurement.md) · api · pp.784-787
-- [Speech attributes for attributed strings](../wiki/accessibility-speech-attributes.md) · api · p.787
-- [Localize an app](../wiki/localize-an-app.md) · playbook · pp.774-791
-- [Localization checklist](../wiki/localization-checklist.md) · checklist · pp.774-791
-- [Launch arguments](../wiki/launch-arguments.md) · tool · pp.780-783
-- [Testing other languages and regions](../wiki/testing-localization.md) · tool · pp.779-784
+- [Internationalization](../wiki/internationalization.md) (updated) · topic · pp.774-779, pp.790-791
+- [Text direction and length across languages](../wiki/text-direction-and-length.md) (updated) · topic · pp.776-778, pp.779-780, pp.787-789
+- [Measurement and MeasurementFormatter](../wiki/measurement.md) (updated) · api · pp.784-787
+- [Speech attributes for attributed strings](../wiki/accessibility-speech-attributes.md) (updated) · api · p.787
+- [Localize an app](../wiki/localize-an-app.md) (updated) · playbook · pp.774-791
+- [Localization checklist](../wiki/localization-checklist.md) (updated) · checklist · pp.774-791
+- [Launch arguments](../wiki/launch-arguments.md) (updated) · tool · pp.780-783
+- [Testing other languages and regions](../wiki/testing-localization.md) (updated) · tool · pp.779-784
 <!-- /generated:derived -->

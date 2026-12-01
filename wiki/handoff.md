@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-handoff pp.913-924, ux-state-restoration p.742]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -118,6 +119,11 @@ private func openBookChapter(with activity:NSUserActivity) {
 
 - With the prerequisites met, keep the app in the foreground on one device, on a screen that set an activity. On the other device, look for the prompt: a banner at the bottom of the app switcher on iOS, a badged app icon in the Dock on macOS. [@ux-handoff p.914; @ux-handoff pp.918-919]
 - Tap the prompt: the app should open at the same item. [@ux-handoff p.917]
+
+## Since the book
+
+- **Book gap:** To continue on the web when the other device lacks the app, set the activity's `webpageURL` (an `http` or `https` URL); the system then loads that page in a browser. ([Apple: webpageURL](https://developer.apple.com/documentation/foundation/nsuseractivity/webpageurl), checked 2026-12-01)
+- **Book gap:** Handoff is on by default in Settings; the sending device must be unlocked, near the other device and showing the task. On iPad the prompt is the app's Handoff icon in the Dock, while on iPhone it is the banner at the bottom of the App Switcher; on a Mac it is also at the start of the Command-Tab switcher. ([Apple: Use Handoff to continue tasks on your other Apple devices](https://support.apple.com/en-us/102426), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1122-1128]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -134,6 +135,13 @@ Method one is `onDrop(of: [UTType.text], isTargeted: $targeted) { providers in â
 - Method two shows the loading in the `performDrop` of the delegate; the success and failure branches only print. [@tech-drag-and-drop p.1127]
 - Method three's closure ignores `items` beyond the first and returns `true` without doing anything with it; the book prints no model update. **Not in the book:** what to do with `location`. [@tech-drag-and-drop p.1128]
 - The book calls method one the simplest and method two the most flexible, with more callbacks during the drop; its example of that flexibility is animating the zone in `dropEntered` and `dropExited`. [@tech-drag-and-drop pp.1125-1126]
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks `dropDestination(for:action:isTargeted:)`, the form method three uses, deprecated. Use `dropDestination(for:isEnabled:action:)` (iOS 26): its action gets the items and a `DropSession` with the drop's `location`, `itemsCount` and `phase`. ([Apple: dropDestination(for:action:isTargeted:)](https://developer.apple.com/documentation/swiftui/view/dropdestination(for:action:istargeted:)), [Apple: DropSession](https://developer.apple.com/documentation/swiftui/dropsession), checked 2026-12-01)
+- **iOS 27:** `onDropSessionUpdated(_:)` runs an action on each update of an ongoing drop, and `dropConfiguration(_:)` picks the drop operation (such as move or copy) from the session. `DropDelegate` and `onDrop(of:delegate:)` are not deprecated. ([Apple: onDropSessionUpdated(_:)](https://developer.apple.com/documentation/swiftui/view/ondropsessionupdated(_:)), [Apple: dropConfiguration(_:)](https://developer.apple.com/documentation/swiftui/view/dropconfiguration(_:)), checked 2026-12-01)
+- **iOS 27:** Several items in one drag: wrap the views in `dragContainer(for:itemID:in:_:)` and mark each with `draggable(containerItemID:containerNamespace:)`; `dragConfiguration(_:)` declares copy, move or delete. SwiftUI updates list the container modifiers under June 2025; their symbol pages give iOS 27.0. ([Apple: dragContainer(for:itemID:in:_:)](https://developer.apple.com/documentation/swiftui/view/dragcontainer(for:itemid:in:_:)), [Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), [Apple: DragConfiguration](https://developer.apple.com/documentation/swiftui/dragconfiguration), checked 2026-12-01)
+- **iOS 27:** Reorder by drag in lists, stacks, grids or custom layouts with `reorderContainer(for:isEnabled:move:)` on the container and `reorderable()` on its content; the `move` closure gets a `ReorderDifference`. ([Apple: reorderContainer(for:isEnabled:move:)](https://developer.apple.com/documentation/swiftui/view/reordercontainer(for:isenabled:move:)), checked 2026-12-01)
 
 ## Related
 

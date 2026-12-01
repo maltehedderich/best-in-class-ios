@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-convenience pp.295-302, a11y-swiftui pp.339-340]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -116,6 +117,10 @@ let sendButton = UIButton(configuration: config, primaryAction: UIAction() { [we
 - Perform your clashing gesture: the system should ask which action you want. [@a11y-convenience p.296]
 - With the Zoom window elsewhere, trigger the error: the window should move over the banner. [@a11y-convenience p.300]
 - For the zoom action, pick the zoom option in the [VoiceOver rotor](voiceover-rotor.md) and zoom in and out. [@a11y-swiftui p.340]
+
+## Since the book
+
+- **Book gap:** UIKit's counterpart of the zoom action is the `supportsZoom` trait (iOS 17). An element with the trait also implements `accessibilityZoomIn(at:)` and `accessibilityZoomOut(at:)`, so that the VoiceOver zoom action does what its expand and pinch gestures do. ([Apple: supportsZoom](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/supportszoom), [Apple: accessibilityZoomIn(at:)](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityzoomin(at:)), [Apple: accessibilityZoomOut(at:)](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityzoomout(at:)), checked 2026-12-01)
 
 ## Related
 

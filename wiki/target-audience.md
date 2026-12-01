@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-your-app pp.407-409, design-your-app pp.413-416]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -54,6 +55,12 @@ The bonus questions supplement the three main ones and never replace them; the a
 - An "I can do it better" app is probably the hardest kind to make succeed, and several of the author's close colleagues disagree that it is a good reason at all. The book's answer: timeless design can overcome market saturation. [@design-your-app p.413]
 - **Not in the book:** how to find out who the users are, or how to check the guess (research, interviews, data). The chapter only asks you to think it through. [@design-your-app pp.407-409]
 - **Not in the book:** the chapter names no North Star apps and gives no criteria for choosing them. [@design-your-app p.415]
+
+## Since the book
+
+- **HIG, 2026-06:** The reintroduced design principles say, under Purpose, to investigate existing solutions and avoid re-creating them, and to define what sets the product apart. That leans against the book's view that "I can do it better" is a good reason on its own; both ask you to make the difference clear. ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iPadOS 26:** Opting out of iPad multitasking and resizing is deprecated (`UIRequiresFullScreen`); iPad apps are expected to handle dynamic resizing, with `UISceneSizeRestrictions` and `prefersInterfaceOrientationLocked` for what limits remain. Plan the iPad layout for resizable windows. ([Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), checked 2026-12-01)
+- **HIG, 2026-09:** The size spread has grown well past the iPhone X table: the HIG added a page for iPhone Duo (2026-09-09), which has a wide, short outer display and a larger inner one. The HIG's Layout page (updated 2026-09-09) no longer prints a device dimension table; it asks for layouts built on size classes, safe areas and margins, tested at the largest and smallest sizes. ([Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple: Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo), checked 2026-12-01)
 
 ## Related
 

@@ -45,7 +45,7 @@ A website is often the first contact people have with an iOS app, so it should c
 ## Derived pages
 
 <!-- generated:derived -->
-- [The app's website](../wiki/app-website.md) · topic · pp.999-1004, pp.1006-1010
-- [Universal Links and the site association file](../wiki/universal-links.md) · topic · pp.1004-1006
-- [Choose and build a deep-link strategy](../wiki/deep-linking.md) · playbook · pp.1004-1006
+- [The app's website](../wiki/app-website.md) (updated) · topic · pp.999-1004, pp.1006-1010
+- [Universal Links and the site association file](../wiki/universal-links.md) (updated) · topic · pp.1004-1006
+- [Choose and build a deep-link strategy](../wiki/deep-linking.md) (updated) · playbook · pp.1004-1006
 <!-- /generated:derived -->

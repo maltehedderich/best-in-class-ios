@@ -7,12 +7,15 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-easy-flying pp.608-610, ux-launch-time pp.627-637, ux-onboarding pp.612-627, ux-purchases pp.693-704]
-currency: unchecked
+currency: superseded
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
 
 # Build the first-run experience
+
+> **Superseded.** Step 2's route through on-demand resources no longer applies: Apple deprecated them in iOS 27 in favor of Background Assets. See [Since the book](#since-the-book).
 
 When this playbook is done, a new user gets from the tap on the icon to what the app is good at without friction: a fast launch, a short onboarding they can skip, no account demanded up front, no wait for downloads and no sales pitch before the app has proven itself. The book's first example of user experience is this moment: a splash screen should be snappy and informative without getting in the way, and a network request behind it must not hold people up [@ux-easy-flying p.608]. Use it when you build the first launch of an app, or review one.
 
@@ -46,6 +49,11 @@ When this playbook is done, a new user gets from the tap on the icon to what the
 - The second launch goes straight into the app; in a CloudKit app, a reinstall often does too. [@ux-onboarding pp.620-624]
 - People reach the app's value without creating an account and without a sales pitch at launch. [@ux-onboarding p.625; @ux-purchases pp.693-694]
 - The [Launch and scrolling performance checklist](performance-checklist.md) passes for the launch, and the [Paywall checklist](paywall-checklist.md) for any paywall in the flow.
+
+## Since the book
+
+- **iOS 27:** Step 1: apps built with the latest SDK must use the UIKit scene-based life cycle or they fail to launch, so the callbacks "without scenes" no longer describe a current app; do the minimal launch work in the scene callbacks. See [Launch time](launch-time.md). ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **iOS 27:** Step 2: On-Demand Resources are deprecated ("Use Background Assets instead"). For onboarding media, use managed asset packs: `essential` downloads before launch, `prefetch` continues in the background without blocking it. See [On-demand resources](on-demand-resources.md) and [Showing onboarding once](onboarding-state.md). ([Apple: Background Assets](https://developer.apple.com/documentation/backgroundassets), [Apple: NSBundleResourceRequest](https://developer.apple.com/documentation/foundation/nsbundleresourcerequest), checked 2026-12-01)
 
 ## Related
 

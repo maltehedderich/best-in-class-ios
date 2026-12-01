@@ -47,9 +47,9 @@ Share and action extensions are separate app targets that appear in the system s
 
 <!-- generated:derived -->
 - [Image decoding and downsampling](../wiki/image-downsampling.md) · topic · pp.1322-1323
-- [Share and action extensions](../wiki/share-and-action-extensions.md) · topic · pp.1308-1312, pp.1316-1320, pp.1321-1325
+- [Share and action extensions](../wiki/share-and-action-extensions.md) (updated) · topic · pp.1308-1312, pp.1316-1320, pp.1321-1325
 - [App Groups](../wiki/app-groups.md) · api · pp.1320-1321
-- [Extension activation rules and input handling](../wiki/nsextensioncontext.md) · api · pp.1312-1317
-- [NSItemProvider](../wiki/nsitemprovider.md) · api · pp.1315-1316
-- [Let people share and export content](../wiki/share-content.md) · playbook · pp.1308-1324
+- [Extension activation rules and input handling](../wiki/nsextensioncontext.md) (updated) · api · pp.1312-1317
+- [NSItemProvider](../wiki/nsitemprovider.md) (updated) · api · pp.1315-1316
+- [Let people share and export content](../wiki/share-content.md) (updated) · playbook · pp.1308-1324
 <!-- /generated:derived -->

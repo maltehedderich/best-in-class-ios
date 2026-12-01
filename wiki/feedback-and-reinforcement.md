@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-feedback pp.505-520]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -72,6 +73,10 @@ The author describes confidence as a line, not a spectrum: people love an app or
 ## How to test
 
 - Put yourself in the user's place and ask three questions: which things in the app would make sense to reinforce, which actions would people want to undo, and what state information would be useful while staying out of the way? [@design-feedback p.518]
+
+## Since the book
+
+- **HIG (undated):** Apple's Feedback guidelines say to warn when a task can cause data loss that is unexpected and irreversible, and not to warn when data loss is the expected result of the action: the Finder does not ask each time a file goes to the Trash. That narrows the advice above to ask whether people meant every delete. ([Apple: Feedback](https://developer.apple.com/design/human-interface-guidelines/feedback), checked 2026-12-01)
 
 ## Related
 

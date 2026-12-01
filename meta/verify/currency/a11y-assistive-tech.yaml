@@ -1,0 +1,119 @@
+cluster: a11y-assistive-tech
+checked: 2026-12-01
+pages:
+  - slug: switch-control
+    currency: updated
+    claims:
+      - id: a11y-preferences:V1
+        verdict: not-on-page
+        note: "The page cites a11y-preferences pp.274-275 only for the Switch Control environment value; it says nothing about Reduce Transparency or materials."
+      - id: a11y-switch-control:V1
+        verdict: holds
+        note: "accessibilityRespondsToUserInteraction is introduced in iOS 13.0 and not deprecated."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityrespondstouserinteraction
+    questions:
+      - id: Q-ff2634
+        verdict: answered
+        note: "SwiftUI has the accessibilityRespondsToUserInteraction(_:) modifier (iOS 15); without it the value is inferred from traits, actions and gestures. Answered here; the playbook make-a-custom-control-accessible gets a handoff."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityrespondstouserinteraction(_:)
+      - id: Q-efabc6
+        verdict: answered
+        note: "Apple gives no duration either; the HIG says to minimize time-boxed elements and prefer dismissing views with an explicit action."
+        source: https://developer.apple.com/design/human-interface-guidelines/accessibility
+      - id: Q-48d0d2
+        verdict: not-currency
+        note: "About an undeclared variable in the book's sample."
+      - id: Q-35d6d0
+        verdict: not-currency
+        note: "About where the extraction places a footnote, not about iOS."
+    extra: 3
+  - slug: accessibilitynavigationstyle
+    currency: current
+    claims:
+      - id: a11y-switch-control:V1
+        verdict: not-on-page
+        note: "p.94 overlaps the page's sources, but the page does not mention accessibilityRespondsToUserInteraction; switch-control owns it."
+    questions:
+      - id: Q-106563
+        verdict: answered
+        note: "Apple documents no SwiftUI navigation style; accessibilityElement(children: .contain) makes a container whose children are navigated in order, and accessibilitySortPriority(_:) orders siblings."
+        source: https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/contain
+      - id: Q-3b37a7
+        verdict: not-currency
+        note: "About the book's unprinted helpers."
+    extra: 1
+  - slug: actions-on-accessibility-focus
+    currency: current
+    claims: []
+    questions:
+      - id: Q-73ffc8
+        verdict: not-currency
+        note: "About the book's unprinted wiring and dimView; the focus overrides themselves are current."
+    extra: 0
+  - slug: voice-control
+    currency: updated
+    claims:
+      - id: a11y-voice-control:V3
+        verdict: changed
+        note: "Siri still turns Voice Control on and commands still take a verb and a name, but iOS 27 adds Flexible Item Names with Apple Intelligence: people can describe an item instead of saying its exact label."
+        source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios
+      - id: a11y-voice-control:V2
+        verdict: holds
+        note: "Setup still needs a one-time file download, under Settings > Accessibility > Voice Control > Set Up Voice Control."
+        source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios
+      - id: a11y-voice-control:V4
+        verdict: holds
+        note: "Attention Aware still exists on Face ID iPhones; Apple says Voice Control sleeps when the user looks away."
+        source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios
+      - id: a11y-voice-control:V5
+        verdict: holds
+        note: "Names, numbers and grid overlays remain, shown with \"Show names\", \"Show numbers\", \"Show grid\"; there is also \"Show text numbers\" and a Continuous Overlay setting."
+        source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios
+      - id: a11y-voice-control:V1
+        verdict: holds
+        note: "Apple's Voice Control guide starts at iOS 13, and accessibilityUserInputLabels is introduced in iOS 13.0."
+        source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios
+    questions: []
+    extra: 1
+  - slug: accessibility-input-labels
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-41036e
+        verdict: not-currency
+        note: "About the book's unprinted BasicTableViewCell."
+    extra: 2
+  - slug: accessibility-focus
+    currency: current
+    claims: []
+    questions:
+      - id: Q-137d7d
+        verdict: answered
+        note: "Apple documents accessibilityElementIsFocused() as returning whether an assistive technology focuses the element; it does not say when the system calls it."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementisfocused()
+      - id: Q-00dc6e
+        verdict: answered
+        note: "The method returns an optional Set of AssistiveTechnologyIdentifier values, so a caller tests membership for notificationVoiceOver or notificationSwitchControl."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityassistivetechnologyfocusedidentifiers()
+    extra: 0
+  - slug: accessibilityfocusstate
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-ce7047
+        verdict: undocumented
+        note: "AccessibilityFocusState and accessibilityFocused(_:equals:) say nothing about a delay. iOS 26 accessibilityDefaultFocus(_:_:) sets where focus lands when a scene appears; written as a bullet, counted in extra."
+    extra: 2
+handoff:
+  - slug: make-a-custom-control-accessible
+    note: "Q-ff2634, step 9: SwiftUI's counterpart is the accessibilityRespondsToUserInteraction(_:) modifier (iOS 15); written as a Book gap bullet on switch-control."
+    source: https://developer.apple.com/documentation/swiftui/view/accessibilityrespondstouserinteraction(_:)
+  - slug: test-accessibility
+    note: "Voice Control and Switch Control are not available in Simulator; Apple suggests the Accessibility Shortcut to turn them on and off. iOS 27 Flexible Item Names (Apple Intelligence, English) lets people describe items instead of saying exact labels."
+    source: https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app
+  - slug: facts
+    note: "Code-level deprecations seen in book samples: onChange(of:perform:) is deprecated since iOS 17 (replacement onChange(of:initial:_:), closure sees the new state); foregroundColor(_:) is marked deprecated in 27.3 (beta) in favor of foregroundStyle(_:). Many pages' samples use them."
+    source: https://developer.apple.com/documentation/swiftui/view/onchange(of:perform:)
+  - slug: facts
+    note: "iOS 27 Voice Control: Flexible Item Names with Apple Intelligence (English only) lets people refer to items by description, color or position; on by default. Absent from the iOS 26 version of the guide."
+    source: https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios

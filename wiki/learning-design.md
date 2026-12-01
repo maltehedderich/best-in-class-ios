@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-learning pp.387-395, design-epilogue pp.603-605]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -50,6 +51,11 @@ Where other pages pass on what the Human Interface Guidelines say: the text-styl
 - Ask whether the look serves the app's goal: does the finance app's design help people work with their money, does the sports app's design help them follow the scores? [@design-learning p.395]
 - Let users judge. You may like your own design and feel good about it, but whether it is good is for users to decide. [@design-learning p.394]
 - After each revision, step back and look at the whole. You are looking for the moment you think "this might work". [@design-epilogue p.604]
+
+## Since the book
+
+- **HIG, 2026-06:** The Human Interface Guidelines now open with Getting started: Design principles (reintroduced in June 2026: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight), then a page per platform, such as Designing for iOS and Designing for iPadOS. Foundations (accessibility, color, layout, materials, typography, writing and more), Patterns and Components follow. ([Apple: Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines), [Apple: Getting started](https://developer.apple.com/design/human-interface-guidelines/getting-started), [Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iOS 26:** The HIG was updated for Liquid Glass. Designing for iOS points to two WWDC25 sessions as the introduction to the new look: Meet Liquid Glass and Get to know the new design system. ([Apple: Designing for iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios), [Apple: Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/), [Apple: Get to know the new design system](https://developer.apple.com/videos/play/wwdc2025/356/), checked 2026-12-01)
 
 ## Related
 

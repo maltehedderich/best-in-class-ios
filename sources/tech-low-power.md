@@ -39,6 +39,6 @@ Low Power Mode and how an app should adapt to it, built almost entirely on `Proc
 ## Derived pages
 
 <!-- generated:derived -->
-- [Low Power Mode](../wiki/low-power-mode.md) · topic · pp.1140-1145
-- [ProcessInfo](../wiki/processinfo.md) · api · pp.1143-1149
+- [Low Power Mode](../wiki/low-power-mode.md) (updated) · topic · pp.1140-1145
+- [ProcessInfo](../wiki/processinfo.md) (updated) · api · pp.1143-1149
 <!-- /generated:derived -->

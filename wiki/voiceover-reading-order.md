@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-navigation pp.176-177, a11y-navigation pp.184-186, a11y-swiftui pp.336-339, a11y-custom-content p.118]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -94,6 +95,12 @@ containerView.shouldGroupAccessibilityChildren = true
 
 - With VoiceOver on, swipe through the screen and compare the order with how the elements relate. Before grouping, the sample reads "Favorite", the text, then "Bookmark"; after, both buttons, then the text. [@a11y-navigation p.185]
 - Xcode's accessibility inspector for SwiftUI shows each element's label, value, traits and sort order, and reflects code changes in real time. [@a11y-swiftui p.336] How to open it from a preview is on [Accessibility Inspector](accessibility-inspector.md).
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks `accessibility(hidden:)` deprecated (iOS 27.3, in beta on the check date) and names `accessibilityHidden(_:)` (iOS 14) as its replacement, the other spelling the book prints. Hide decorative views with `accessibilityHidden(_:)`. ([Apple: accessibility(hidden:)](https://developer.apple.com/documentation/swiftui/view/accessibility(hidden:)), [Apple: accessibilityHidden(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:)), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, used in the food card sample, deprecated (iOS 27.3, in beta on the check date) in favor of `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
+- **Book gap:** Apple's VoiceOver guide fixes a wrong order by grouping: when VoiceOver should read elements in a different order, group them, for example by joining labels that belong together into one `UIAccessibilityElement` with an `accessibilityFrameInContainerSpace`; a container supplies its elements through `accessibilityElements`. ([Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), [Apple: accessibilityElements](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelements), checked 2026-12-01)
 
 ## Related
 

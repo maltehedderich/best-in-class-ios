@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-focus pp.126-128, a11y-focus pp.130-133]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,11 @@ print("Current focus is on: \(String(describing: currentVoiceOverFocus))")
 
 - Put a view like the p.131 sample on screen, run it on a device and move focus onto it and away: its label shows which callback ran last. [@a11y-focus p.131]
 - Print the result of `UIAccessibility.focusedElement(using:)`. The book's output names a `UILabel` with its frame and text. [@a11y-focus p.133]
+
+## Since the book
+
+- **Book gap:** Apple describes `accessibilityElementIsFocused()` as returning whether an assistive technology is virtually focused on the element; the methods sent after focus arrives and after it leaves are `accessibilityElementDidBecomeFocused()` and `accessibilityElementDidLoseFocus()`. Apple does not say when the system calls `accessibilityElementIsFocused()`. ([Apple: accessibilityElementIsFocused()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementisfocused()), [Apple: UIAccessibilityFocus](https://developer.apple.com/documentation/objectivec/uiaccessibilityfocus), checked 2026-12-01)
+- **Book gap:** `accessibilityAssistiveTechnologyFocusedIdentifiers()` returns an optional set of `UIAccessibility.AssistiveTechnologyIdentifier` values, so test the set for `notificationVoiceOver` or `notificationSwitchControl` instead of reading its first element. ([Apple: accessibilityAssistiveTechnologyFocusedIdentifiers()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityassistivetechnologyfocusedidentifiers()), [Apple: UIAccessibility.AssistiveTechnologyIdentifier](https://developer.apple.com/documentation/uikit/uiaccessibility/assistivetechnologyidentifier), checked 2026-12-01)
 
 ## Related
 

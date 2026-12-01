@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1243-1249]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -128,6 +129,13 @@ optional func toolPickerFramesObscuredDidChange(_ toolPicker: PKToolPicker) {
 - On p.1249 the delegate tip says `PKCanvas`; the type is `PKCanvasView`. [@tech-pencilkit p.1249]
 - **Not in the book:** where the `PKToolPickerObserver` conformance sits, and how to adjust insets or the drawing once the frame changes. [@tech-pencilkit p.1248]
 - **Not in the book:** the override sample has no body beyond a comment, so what decides to keep the picker visible is left to you. [@tech-pencilkit p.1247]
+
+## Since the book
+
+- **iOS 14:** Apple deprecates `PKToolPicker.shared(for:)`: create each picker with `init()`, or `init(toolItems:)` since iOS 18. Each window still manages its own tool picker. ([Apple: shared(for:)](https://developer.apple.com/documentation/pencilkit/pktoolpicker/shared(for:)), [Apple: PKToolPicker](https://developer.apple.com/documentation/pencilkit/pktoolpicker), checked 2026-12-01)
+- **iOS 18:** The tool picker is configurable: `init(toolItems:)` sets which system tools appear and in what order, `PKToolPickerCustomItem` adds your own tools, and `accessoryItem` adds a button at the picker's trailing edge when there is room. Apple's reference describes a palette people can drag anywhere in the window and does not mention its undo and redo buttons. ([Apple: init(toolItems:)](https://developer.apple.com/documentation/pencilkit/pktoolpicker/init(toolitems:)), [Apple: PKToolPickerCustomItem](https://developer.apple.com/documentation/pencilkit/pktoolpickercustomitem), [Apple: accessoryItem](https://developer.apple.com/documentation/pencilkit/pktoolpicker/accessoryitem), checked 2026-12-01)
+- **Apple docs:** In Swift the canvas's ruler property is `isRulerActive`, where the book prints `rulerActive`. ([Apple: isRulerActive](https://developer.apple.com/documentation/pencilkit/pkcanvasview/isruleractive), checked 2026-12-01)
+- **Book gap:** `frameObscured(in:)` returns a non-optional `CGRect`: the part of the view, in its own coordinates, that the palette covers. The palette is partly transparent, so content may show through. ([Apple: frameObscured(in:)](https://developer.apple.com/documentation/pencilkit/pktoolpicker/frameobscured(in:)), checked 2026-12-01)
 
 ## Related
 

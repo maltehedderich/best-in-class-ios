@@ -50,11 +50,11 @@ App launch time, measured from the icon tap to the first interactive view, with 
 ## Derived pages
 
 <!-- generated:derived -->
-- [Launch time](../wiki/launch-time.md) · topic · pp.627-629, pp.632-635, p.637
-- [State restoration](../wiki/state-restoration.md) · topic · p.637
-- [The phases of a cold launch](../wiki/cold-launch-phases.md) · topic · pp.629-633
-- [Build the first-run experience](../wiki/first-run-experience.md) · playbook · pp.627-637
-- [Launch and scrolling performance checklist](../wiki/performance-checklist.md) · checklist · pp.627-641
+- [Launch time](../wiki/launch-time.md) (updated) · topic · pp.627-629, pp.632-635, p.637
+- [State restoration](../wiki/state-restoration.md) (updated) · topic · p.637
+- [The phases of a cold launch](../wiki/cold-launch-phases.md) (updated) · topic · pp.629-633
+- [Build the first-run experience](../wiki/first-run-experience.md) (superseded) · playbook · pp.627-637
+- [Launch and scrolling performance checklist](../wiki/performance-checklist.md) (updated) · checklist · pp.627-641
 - [Environment variables](../wiki/environment-variables.md) · tool · pp.639-641
-- [Measuring launch time](../wiki/measuring-launch-time.md) · tool · pp.635-641
+- [Measuring launch time](../wiki/measuring-launch-time.md) (updated) · tool · pp.635-641
 <!-- /generated:derived -->

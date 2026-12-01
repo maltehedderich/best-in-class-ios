@@ -1,0 +1,73 @@
+cluster: a11y-tools
+checked: 2026-12-01
+pages:
+  - slug: accessibility-inspector
+    currency: updated
+    claims:
+      - id: a11y-inspector:V5
+        verdict: unverified
+        note: "The Shortcuts User Guide for Mac still exists (macOS 27), but the pages read do not document the Do Not Disturb, Play, Open App or Run Shell Script actions the book's shortcut uses."
+      - id: a11y-inspector:V2
+        verdict: unverified
+        note: "Xcode's canvas documentation describes variants and device settings but not an accessibility pane in the inspector; nothing says whether it is still SwiftUI-only."
+      - id: a11y-swiftui:V2
+        verdict: unverified
+        note: "Interacting with previews in the canvas documents variant mode (Dynamic Type, Contrast, Control Borders) and device settings, but no Accessibility Inspector tab for previews."
+      - id: a11y-inspector:V1
+        verdict: holds
+        note: "Apple still says to open it with Xcode > Open Developer Tool > Accessibility Inspector."
+        source: https://developer.apple.com/documentation/accessibility/accessibility-inspector
+    questions: []
+    extra: 1
+  - slug: accessibility-inspector-audit
+    currency: current
+    claims:
+      - id: a11y-inspector:V3
+        verdict: holds
+        note: "Apple's article lists the same seven iOS audit types; it names the last one Dynamic Type where the book's screenshot shows Large Text. The bullet mentions the name."
+        source: https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app
+      - id: a11y-inspector:V4
+        verdict: not-on-page
+        note: "The Settings mode toggles belong to accessibility-inspector-settings; this page does not list them."
+    questions:
+      - id: Q-2bb199
+        verdict: answered
+        note: "Apple's audit article describes what each of the seven options checks; written as a Book gap bullet."
+        source: https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app
+    extra: 1
+  - slug: accessibility-inspector-settings
+    currency: updated
+    claims:
+      - id: a11y-inspector:V4
+        verdict: changed
+        note: "Apple's article lists ten toggles, the book's nine plus Full Keyboard Access, and the Dynamic type control. No release is given for the addition, so it sits in the Book gap bullet that answers the open question."
+        source: https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app
+    questions:
+      - id: Q-2da0cd
+        verdict: answered
+        note: "Each toggle updates the matching setting in the Accessibility section of the target device's system settings; Apple lists the toggles by name. It does not mention Restore Defaults or what happens when the Inspector closes."
+        source: https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app
+    extra: 1
+  - slug: accessibility-shortcuts
+    currency: updated
+    claims:
+      - id: a11y-shortcuts:V1
+        verdict: unverified
+        note: "The Shortcuts app still has a Gallery tab and runs shortcuts by name through Siri, but Apple's guide does not say whether the Gallery still offers the accessibility Toggle shortcuts."
+      - id: a11y-shortcuts:V2
+        verdict: holds
+        note: "Settings > Accessibility > Accessibility Shortcut, then a triple click of the side or Home button, as in the book."
+        source: https://support.apple.com/guide/iphone/quickly-turn-accessibility-features-on-or-off-iph3e2e31a5/ios
+      - id: a11y-shortcuts:V3
+        verdict: changed
+        note: "Since iOS 18 controls are added in Control Center itself (Add button, Add a Control, controls gallery with an accessibility category), not under Settings > Control Center."
+        source: https://support.apple.com/guide/iphone/quickly-turn-accessibility-features-on-or-off-iph3e2e31a5/18.0/ios/18.0
+    questions: []
+    extra: 1
+handoff:
+  - slug: test-accessibility
+    note: "Xcode 27 adds XCUIVoiceOverService (iOS 27), reached through XCUIDevice.voiceOverService: drives VoiceOver from UI tests to check focus, spoken output and navigation. The audit counterpart, performAccessibilityAudit(for:_:) (iOS 17), is on accessibility-inspector-audit."
+    source: https://developer.apple.com/documentation/xcuiautomation/xcuivoiceoverservice
+  - slug: dynamic-type-testing
+    note: "Xcode's canvas variant mode offers Dynamic Type Variants, Contrast Variants and Control Borders Variants; Device Hub (Xcode 27) has a Settings inspector with Text Size for simulated devices."
+    source: https://developer.apple.com/documentation/xcode/interacting-with-previews-in-the-canvas

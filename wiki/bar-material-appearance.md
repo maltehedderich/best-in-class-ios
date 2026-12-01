@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [design-bars pp.487-489]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -42,6 +43,12 @@ What the appearance APIs can change, per the book: the blur, an opaque color ins
 - The tip's heading covers navigation and tab bars, but the only API it names is `UITabBarAppearance`. [@design-bars pp.488-489]
 - **Not in the book:** the chapter prints no code and does not name the properties that hold the two looks (content beneath the bar or not). It says nothing about the navigation bar's counterpart to `UITabBarAppearance`, or about SwiftUI. [@design-bars pp.488-489]
 - **Not in the book:** what a custom mask image looks like and which API takes it; the tip names none. [@design-bars p.487]
+
+## Since the book
+
+- **iOS 26:** Tab bars, toolbars and navigation bars take on Liquid Glass, and system bars keep content legible beneath them with a scroll edge effect by default (`scrollEdgeEffectStyle(_:for:)` in SwiftUI, `UIScrollEdgeEffect` in UIKit). Apple asks you to reduce custom backgrounds on `UINavigationBar`, `UITabBar` and `UIToolbar` and let the system decide, because custom appearances can interfere with Liquid Glass and the scroll edge effect. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), checked 2026-12-01)
+- **Book gap:** The two looks are `standardAppearance` and `scrollEdgeAppearance` on `UITabBar` and `UINavigationBar`, set to a `UITabBarAppearance` or `UINavigationBarAppearance`; methods such as `configureWithOpaqueBackground()` set the background. In SwiftUI, `toolbarBackground(_:for:)` and `toolbarBackgroundVisibility(_:for:)` style a bar's background. ([Apple: UITabBar.scrollEdgeAppearance](https://developer.apple.com/documentation/uikit/uitabbar/scrolledgeappearance), [Apple: UINavigationBarAppearance](https://developer.apple.com/documentation/uikit/uinavigationbarappearance), [Apple: toolbarBackground](https://developer.apple.com/documentation/swiftui/view/toolbarbackground%28_:for:%29), [Apple: configureWithOpaqueBackground()](https://developer.apple.com/documentation/uikit/uibarappearance/configurewithopaquebackground()), [Apple: toolbarBackgroundVisibility(_:for:)](https://developer.apple.com/documentation/swiftui/view/toolbarbackgroundvisibility(_:for:)), checked 2026-12-01)
+- **Book gap:** A custom back image and its mask go in together, with `setBackIndicatorImage(_:transitionMaskImage:)` on `UINavigationBarAppearance`; the mask image masks content that flows under the back indicator during push and pop. The HIG still prefers the standard Back symbol. ([Apple: setBackIndicatorImage](https://developer.apple.com/documentation/uikit/uinavigationbarappearance/setbackindicatorimage%28_:transitionmaskimage:%29), [Apple: backIndicatorTransitionMaskImage](https://developer.apple.com/documentation/uikit/uinavigationbarappearance/backindicatortransitionmaskimage), [Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), checked 2026-12-01)
 
 ## Related
 

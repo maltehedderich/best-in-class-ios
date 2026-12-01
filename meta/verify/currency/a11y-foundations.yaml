@@ -1,0 +1,97 @@
+cluster: a11y-foundations
+checked: 2026-12-01
+pages:
+  - slug: accessibility
+    currency: current
+    claims:
+      - id: a11y-swiftui:V3
+        verdict: holds
+        note: "SwiftUI's accessibility modifiers cover labels, values, hints, actions, rotors, focus, custom content, traits and custom controls; the updates since iOS 18 add only Assistive Access scenes, no UIKit-only gap."
+        source: https://developer.apple.com/documentation/swiftui/view-accessibility
+    questions: []
+    extra: 0
+  - slug: accessibility-mindset
+    currency: updated
+    claims: []
+    questions: []
+    extra: 1
+  - slug: accessibility-elements
+    currency: current
+    claims: []
+    questions:
+      - id: Q-072ee9
+        verdict: answered
+        note: "accessibilityFrameInContainerSpace is in the container view's coordinate space; setting it adjusts accessibilityFrame automatically."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilityelement/accessibilityframeincontainerspace
+    extra: 0
+  - slug: accessibility-labels-hints-values
+    currency: updated
+    claims:
+      - id: a11y-swiftui:V1
+        verdict: not-on-page
+        note: "The page cites a11y-swiftui p.343 only for the conditional label; the custom tab bar and isTabBar belong to custom-tab-bar-accessibility."
+      - id: a11y-basics:V1
+        verdict: outdated
+        note: "accessibility(label:), (hint:), (value:) and (hidden:) are marked deprecated (27.3, in beta) in favor of accessibilityLabel(_:), accessibilityHint(_:), accessibilityValue(_:) and accessibilityHidden(_:)."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibility(label:)
+    questions:
+      - id: Q-d20746
+        verdict: answered
+        note: "Since iOS 17 UIKit has block-based setters such as accessibilityValueBlock, a closure returning the value, instead of a one-time assignment."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalueblock
+    extra: 1
+  - slug: accessibility-traits
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-49ffdc
+        verdict: answered
+        note: "Apple's adjustable trait requires accessibilityIncrement() and accessibilityDecrement(); SwiftUI uses accessibilityAdjustableAction(_:). Answered here, where the trait lives; uiaccessibilityaction gets a handoff."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable
+    extra: 1
+  - slug: voiceover
+    currency: current
+    claims:
+      - id: a11y-voiceover:V1
+        verdict: not-on-page
+        note: "The page only names the gestures to learn and links voiceover-gestures, which owns the system gesture list."
+    questions: []
+    extra: 0
+  - slug: voiceover-gestures
+    currency: current
+    claims:
+      - id: a11y-navigation:V1
+        verdict: not-on-page
+        note: "The page does not mention accessibility(hidden:); the hiding modifier belongs to the reading-order and labels pages."
+      - id: a11y-navigation:V2
+        verdict: not-on-page
+        note: "The page makes no SwiftUI claim about escape; accessible-modal-dismissal owns it."
+      - id: a11y-voiceover:V1
+        verdict: holds
+        note: "With VoiceOver on, dragging up from the bottom edge to the first or second vibration (or tones) goes Home or to the App Switcher; from the top edge, Control Center then Notification Center."
+        source: https://support.apple.com/guide/iphone/operate-iphone-when-voiceover-is-on-iph3e2e2329/ios
+      - id: a11y-actions:V1
+        verdict: not-on-page
+        note: "The page lists only the gestures that reach the app's overrides and makes no count of system actions; uiaccessibilityaction owns that."
+      - id: a11y-navigation:V4
+        verdict: holds
+        note: "Apple's gesture list still has the three-finger triple tap for the screen curtain, three-finger swipes to scroll a page, and the two-finger scrub as the escape gesture."
+        source: https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios
+    questions: []
+    extra: 2
+  - slug: screen-curtain
+    currency: current
+    claims:
+      - id: a11y-shortcuts:V3
+        verdict: not-on-page
+        note: "The page names the Accessibility Shortcuts menu only as a way to turn VoiceOver on, and says nothing about Control Center."
+      - id: a11y-navigation:V4
+        verdict: holds
+        note: "Apple's screen curtain article: with VoiceOver on, triple-tap with three fingers (quadruple-tap if Zoom is also on)."
+        source: https://support.apple.com/guide/iphone/keep-the-screen-off-iph756788a12/ios
+    questions: []
+    extra: 0
+handoff:
+  - slug: uiaccessibilityaction
+    note: "Q-49ffdc is answered on accessibility-traits: Apple says an element with the adjustable trait must implement accessibilityIncrement() and accessibilityDecrement(); SwiftUI's route is accessibilityAdjustableAction(_:)."
+    source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityincrement()

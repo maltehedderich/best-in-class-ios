@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-text pp.937-940, tech-security pp.1265-1266, tech-safari pp.1287-1289]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -82,6 +83,12 @@ For a URL field, the book lists `.textContentType` and `.keyboardType` set to `U
 - With autocapitalization on, a typed URL can come out as `Http` or `Bestinclassiosapp.com`. That probably won't break loading, but it feels wrong. [@tech-safari p.1288]
 - **Not in the book:** p.938 says a content type also makes iOS choose the best keyboard, yet the URL samples set `keyboardType` as well. The pages do not say whether the content type alone is enough. [@ux-text p.938; @tech-safari pp.1288-1289]
 - **Not in the book:** what Hide My Email or one-time code filling need beyond the content type; the pages only name the features. [@ux-text pp.937-938; @tech-security p.1265] For Password AutoFill, the website chapter adds a `webcredentials` key to the site association file; see [Universal Links and the site association file](universal-links.md).
+
+## Since the book
+
+- **iOS 17:** `UITextContentType` gained birthdate types (`birthdate`, `birthdateDay`, `birthdateMonth`, `birthdateYear`) and card details (`creditCardExpiration`, `creditCardExpirationMonth`, `creditCardExpirationYear`, `creditCardSecurityCode`, `creditCardName`, `creditCardGivenName`, `creditCardMiddleName`, `creditCardFamilyName`, `creditCardType`); iOS 17.4 added `cellularEID` and `cellularIMEI`, and iOS 27 `cellularIMEI1`, `cellularIMEI2` and `cellularNAL`. ([Apple: UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype), [Apple: birthdate](https://developer.apple.com/documentation/uikit/uitextcontenttype/birthdate), [Apple: creditCardExpiration](https://developer.apple.com/documentation/uikit/uitextcontenttype/creditcardexpiration), [Apple: cellularEID](https://developer.apple.com/documentation/uikit/uitextcontenttype/cellulareid), [Apple: cellularIMEI1](https://developer.apple.com/documentation/uikit/uitextcontenttype/cellularimei1), checked 2026-12-01)
+- **Book gap:** By default the system selects the keyboard from the content type, but only in some cases; set `keyboardType` as well to define the keyboard explicitly, for example `username` with the email address keyboard where user names are email addresses. ([Apple: textContentType](https://developer.apple.com/documentation/uikit/uitextinputtraits/textcontenttype), [Apple: Enabling Password AutoFill on a text input view](https://developer.apple.com/documentation/security/enabling-password-autofill-on-a-text-input-view), checked 2026-12-01)
+- **Book gap:** Password AutoFill offers an app the credentials of the domains in its Associated Domains entitlement whose site association file it can download, and suggests strong passwords for `newPassword` only in apps with an associated domain; `passwordRules` describes the site's password format. A `oneTimeCode` field shows a code parsed from an SMS in the QuickType bar for up to three minutes, but not if the field uses a custom input view. ([Apple: About the Password AutoFill workflow](https://developer.apple.com/documentation/security/about-the-password-autofill-workflow), [Apple: Enabling Password AutoFill on a text input view](https://developer.apple.com/documentation/security/enabling-password-autofill-on-a-text-input-view), checked 2026-12-01)
 
 ## Related
 

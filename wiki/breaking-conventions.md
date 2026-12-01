@@ -7,7 +7,8 @@ domains: [design, ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-home pp.594-597, ux-epilogue pp.1010-1011]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -55,6 +56,10 @@ The work is never finished: the book calls finding this balance a constant pursu
 ## How to test
 
 - Put yourself in the user's place, or talk to users: who are they, what are they after, what are they trying to do, why did they think the app could do it? Let their feedback guide the decision. [@ux-epilogue p.1011]
+
+## Since the book
+
+- **HIG, 2026-06:** The HIG's design principles are tools to weigh competing priorities. Its Design principles page names eight (purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight); clarity, deference and depth are not among them. Familiarity says to ground the experience in established patterns and apply them consistently; purpose says to find new ways to solve the problem and define what sets the product apart. For custom gestures, the HIG asks that they be necessary, discoverable, straightforward, distinct, and never the only way to perform an important action. ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [Apple: Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures), checked 2026-12-01)
 
 ## Related
 

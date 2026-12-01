@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-context-menus p.833, ux-context-menus pp.837-839, ux-context-menus pp.846-849, ux-context-menus pp.851-854]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -112,6 +113,11 @@ UIDeferredMenuElement({ completion in
 - **Not in the book:** where `size` comes from; the sample uses it without declaring it. It is in the sample project `ContextMenusFig4ViewController.swift`. [@ux-context-menus pp.851-852]
 - **Not in the book:** what `data.fetch` is, or how long the indicator can run before the menu should give up. [@ux-context-menus p.853]
 - **Not in the book:** pull-down button code; the cited pages say sizes suit it but print only menu construction. [@ux-context-menus p.851]
+
+## Since the book
+
+- **iOS 17:** `UIMenu.ElementSize` gained `automatic`, which lets the system pick the size for the context, and the initializer's default `preferredElementSize` is now `automatic` instead of `large`; set `large` yourself where you want the full list. The caps still hold: four items in the top row for `small`, three for `medium`, and any further items as full-size rows. ([Apple: UIMenu.ElementSize.automatic](https://developer.apple.com/documentation/uikit/uimenu/elementsize/automatic), [Apple: init(title:subtitle:image:identifier:options:preferredElementSize:children:)](https://developer.apple.com/documentation/uikit/uimenu/init(title:subtitle:image:identifier:options:preferredelementsize:children:)), [Apple: preferredElementSize](https://developer.apple.com/documentation/uikit/uimenu/preferredelementsize), checked 2026-12-01)
+- **iOS 27:** `preferredImageVisibility` on a `UIMenuElement` (`UIMenuElement.ImageVisibility`: `automatic`, `visible`, `hidden`) sets whether an item shows its image; `automatic` lets the platform and context decide. ([Apple: preferredImageVisibility](https://developer.apple.com/documentation/uikit/uimenuelement/preferredimagevisibility), [Apple: UIMenuElement.ImageVisibility](https://developer.apple.com/documentation/uikit/uimenuelement/imagevisibility), [Apple: automatic](https://developer.apple.com/documentation/uikit/uimenuelement/imagevisibility/automatic), checked 2026-12-01)
 
 ## Related
 

@@ -45,13 +45,13 @@ Custom actions and system actions expose shortcuts and gesture-only functionalit
 ## Derived pages
 
 <!-- generated:derived -->
-- [Custom accessibility actions](../wiki/custom-accessibility-actions.md) · topic · pp.76-85
+- [Custom accessibility actions](../wiki/custom-accessibility-actions.md) (updated) · topic · pp.76-85
 - [Flattening the accessibility hierarchy](../wiki/flattening-accessibility-hierarchy.md) · topic · pp.83-84
 - [Gesture-driven controls and navigation](../wiki/accessible-gesture-controls.md) · topic · pp.84-85
 - [Magic Tap](../wiki/magic-tap.md) · topic · p.78, pp.81-83, pp.85-88
 - [VoiceOver gestures](../wiki/voiceover-gestures.md) · topic · p.78, pp.81-82, pp.85-87
 - [UIAccessibilityAction](../wiki/uiaccessibilityaction.md) · api · pp.77-78, pp.81-82, pp.85-87
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.77-78, p.85
-- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) · playbook · pp.78-84
-- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.83-87
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.77-78, p.85
+- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) (updated) · playbook · pp.78-84
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.83-87
 <!-- /generated:derived -->

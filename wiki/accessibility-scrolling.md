@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-navigation pp.180-184, a11y-reading p.147, a11y-notifications pp.252-253]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -97,6 +98,12 @@ UIAccessibility.post(notification: .pageScrolled, argument: "Page 1 of 2")
 2. Swipe down with two fingers: VoiceOver reads the current page, then turns to the next one by itself. [@a11y-navigation pp.183-184]
 
 The gestures are on [VoiceOver gestures](voiceover-gestures.md).
+
+## Since the book
+
+- **Book gap:** Apple's reference sides with the notification catalog: post `.pageScrolled` after `accessibilityScroll(_:)` with a string that describes the new scroll position, such as "Page 19 of 27"; the same string received again tells the user scrolling has reached a boundary. ([Apple: pageScrolled](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pagescrolled), checked 2026-12-01)
+- **Book gap:** Apple's VoiceOver gesture guide names each three-finger swipe by the page scroll it does: swipe down scrolls up one page, swipe up scrolls down, swipe right scrolls left, swipe left scrolls right. The `up`, `down`, `left` and `right` cases of `UIAccessibilityScrollDirection` name the direction of the scrolling action. When VoiceOver finishes reading a `causesPageTurn` element, it calls `accessibilityScroll(_:)` with `next`. ([Apple: Use VoiceOver gestures on iPhone](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios), [Apple: UIAccessibilityScrollDirection](https://developer.apple.com/documentation/uikit/uiaccessibilityscrolldirection), [Apple: causesPageTurn](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/causespageturn), checked 2026-12-01)
+- **Book gap:** In SwiftUI, `accessibilityScrollAction(_:)` adds an accessibility scroll action whose handler receives the `Edge`, and `AccessibilityNotification.PageScrolled` (iOS 17) posts the new position. ([Apple: accessibilityScrollAction(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityscrollaction(_:)), [Apple: AccessibilityNotification.PageScrolled](https://developer.apple.com/documentation/accessibility/accessibilitynotification/pagescrolled), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-localization pp.774-779, ux-localization pp.790-791]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -62,6 +63,14 @@ Localized input labels, with `NSLocalizedString` and `LocalizedStringKey`, are o
 ## How to test
 
 Previews in both reading directions, locale launch arguments and a scheme per region are on [Testing other languages and regions](testing-localization.md).
+
+## Since the book
+
+- **Apple docs:** Apple's App Store page now gives availability in 175 regions and 50 languages, against the book's 175 countries and 40 languages. ([Apple: App Store](https://developer.apple.com/app-store/), checked 2026-12-01)
+- **Book gap:** Localize strings with a string catalog (`Localizable.xcstrings`), which Xcode fills from your code at each build. In SwiftUI, string literals in views are `LocalizedStringKey` and localizable as they stand; elsewhere use `String(localized:)`, and `NSLocalizedString` for apps that target older platforms. ([Apple: Localizing and varying text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog), [Apple: Preparing your app's text for translation](https://developer.apple.com/documentation/xcode/preparing-your-apps-text-for-translation), [Apple: init(localized:table:bundle:locale:comment:)](https://developer.apple.com/documentation/swift/string/init(localized:table:bundle:locale:comment:)), checked 2026-12-01)
+- **Xcode 26:** String catalogs can generate type-safe Swift symbols for manually managed strings (build setting Generate String Catalog Symbols, accessed through `LocalizedStringResource`), and Xcode can generate comments for translators from the code's context. ([Apple: Xcode 26 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-26-release-notes), [Apple: Using generated localizable symbols in your code](https://developer.apple.com/documentation/xcode/using-generated-localizable-symbols-in-your-code), checked 2026-12-01)
+- **Xcode 27:** Agents in Xcode can add languages and translate the strings of a string catalog, from one feature to the whole project; the catalog editor has a Generate Translations button. ([Apple: Xcode 27 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes), [Apple: Localizing your app using agents](https://developer.apple.com/documentation/xcode/localizing-your-app-using-agents), checked 2026-12-01)
+- **HIG:** For icons in right-to-left languages, flip icons that represent text or reading direction or show forward or backward motion; don't flip logos, universal marks such as the checkmark, or real-world objects; consider a localized version of an icon that shows text. SF Symbols supply right-to-left variants and localized symbols for Arabic and Hebrew, among others. ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), checked 2026-12-01)
 
 ## Related
 

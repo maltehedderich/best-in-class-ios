@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-scattering pp.416-427]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -65,6 +66,11 @@ Pen and paper or a drawing app make options cheap, which is why the book insists
 ## How to test
 
 - Picture each sketched option in high fidelity, as if you opened the running app with it. Ask how it feels and whether one works better than the others. [@design-scattering p.421]
+
+## Since the book
+
+- **iOS 26:** The two patterns the book sketches look different now. The iPhone tab bar floats above the content at the bottom, on Liquid Glass. Search goes in a tab of the tab bar, in a toolbar (at the bottom if there is room, else at the top, where it shows as a button) or inline with content, rather than as a field under the navigation bar's title. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **Book gap:** Apple's iOS 15 API for chart accessibility is the audio graph: adopt `AXChart` and set `accessibilityChartDescriptor` to an `AXChartDescriptor` in UIKit, or use `accessibilityChartDescriptor(_:)` with an `AXChartDescriptorRepresentable` in SwiftUI. Swift Charts (iOS 16) supports accessibility features on its own. The book does not say that this is the API its sketch note means. ([Apple: Representing chart data as an audio graph](https://developer.apple.com/documentation/accessibility/representing-chart-data-as-an-audio-graph), [Apple: accessibilityChartDescriptor(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilitychartdescriptor(_:)), [Apple: Swift Charts](https://developer.apple.com/documentation/charts), checked 2026-12-01)
 
 ## Related
 

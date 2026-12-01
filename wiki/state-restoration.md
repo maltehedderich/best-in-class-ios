@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.736-745, ux-state-restoration pp.747-752, ux-launch-time p.637]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -65,6 +66,11 @@ guard let userActivity = connectionOptions.userActivities.first ?? session.state
 
 - Don't force quit to test: the system deletes preserved state when an app is force quit, and on device when it crashes at launch, so a restoration bug cannot trap the app in a crash loop. [@ux-state-restoration p.749]
 - Trigger the code that sets the activity (open an item) and go to the Home Screen. If you are on the simulator, then stop debugging and run again. The scene delegate code, or the SwiftUI modifier, should fire and reopen the item. [@ux-state-restoration p.749]
+
+## Since the book
+
+- **iOS 27:** Apps built with the latest SDK must use the UIKit scene-based life cycle or they fail to launch; UIKit has logged a warning for apps without it since iOS 18.4. Apple's sample calls scene-based restoration with `NSUserActivity` the recommended way and keeps the view-controller-based process for apps that do not support scenes, so a current build restores through the scene's activity. ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), [Apple: Restoring your app’s state](https://developer.apple.com/documentation/uikit/restoring-your-app-s-state), checked 2026-12-01)
+- **Book gap:** To move off the view-controller-based process, adopt scenes (a `UIApplicationSceneManifest` entry in Info.plist, or `application(_:configurationForConnecting:options:)`, and a scene delegate) as TN3187 describes, then return the scene's activity from `stateRestorationActivity(for:)`. Apple's reference does not mark `UIStateRestoring` itself deprecated; it marks `application(_:shouldRestoreApplicationState:)` deprecated since iOS 13.2 in favor of `application(_:shouldRestoreSecureApplicationState:)`. ([Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), [Apple: UIStateRestoring](https://developer.apple.com/documentation/uikit/uistaterestoring), [Apple: application(_:shouldRestoreApplicationState:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:shouldrestoreapplicationstate:)), [Apple: Restoring your app’s state](https://developer.apple.com/documentation/uikit/restoring-your-app-s-state), checked 2026-12-01)
 
 ## Related
 

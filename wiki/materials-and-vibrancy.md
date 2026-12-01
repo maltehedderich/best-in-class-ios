@@ -7,7 +7,8 @@ domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-dark-mode pp.1109-1113, design-devices pp.577-578]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,14 @@ view.addSubview(fxView)
 ## How to test
 
 Turn on Reduce Transparency and check the fallback: see [Reduce Transparency](reduce-transparency.md#how-to-test). To toggle it from the Mac, use [Accessibility Inspector's Settings mode](accessibility-inspector-settings.md).
+
+## Since the book
+
+- **iOS 26:** Liquid Glass is the material for the controls and navigation that float above the content; standard materials (`UIBlurEffect`, `UIVibrancyEffect`, SwiftUI `Material`) remain for structure inside the content layer. Sheets, popovers and bars adopt Liquid Glass automatically: remove visual effect views you added as custom backgrounds to sheets and popovers. On a custom control, use `glassEffect(_:in:)` or `UIGlassEffect` sparingly. ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 26:** To keep content that scrolls under the status bar from obscuring it, the HIG now prefers a scroll edge effect, which places a blurred view behind the status bar (`scrollEdgeEffectStyle(_:for:)` with `ScrollEdgeEffectStyle` in SwiftUI, `UIScrollEdgeEffect` in UIKit). ([Apple: Status bars](https://developer.apple.com/design/human-interface-guidelines/status-bars), [Apple: ScrollEdgeEffectStyle](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle), checked 2026-12-01)
+- **Apple docs:** Apple describes vibrancy as what foreground elements get on a material: hierarchical styles such as `secondary` keep it, any other custom `foregroundStyle(_:)` turns it off. It does not say that `.secondary` gives vibrancy without a material, as the book does. ([Apple: Material](https://developer.apple.com/documentation/swiftui/material), checked 2026-12-01)
+- **Book gap:** `backgroundStyle(_:)` sets the `backgroundStyle` environment value, which background elements such as `background(in:)` fill. To draw a material behind a view, Apple's examples use `background(_:ignoresSafeAreaEdges:)` with a material such as `.regularMaterial`. ([Apple: backgroundStyle](https://developer.apple.com/documentation/swiftui/view/backgroundstyle%28_:%29), [Apple: background(_:ignoresSafeAreaEdges:)](https://developer.apple.com/documentation/swiftui/view/background%28_:ignoressafeareaedges:%29), checked 2026-12-01)
+- **Book gap:** A vibrancy effect is meant to sit in, or on top of, a `UIVisualEffectView` configured with a `UIBlurEffect`. Add subviews to the effect view's `contentView`, never to the effect view itself, and keep its alpha at 1. ([Apple: UIVibrancyEffect](https://developer.apple.com/documentation/uikit/uivibrancyeffect), [Apple: UIVisualEffectView](https://developer.apple.com/documentation/uikit/uivisualeffectview), checked 2026-12-01)
 
 ## Related
 

@@ -1,0 +1,236 @@
+cluster: presentation
+checked: 2026-12-01
+pages:
+  - slug: modality
+    currency: updated
+    claims:
+      - id: design-modality:V4
+        verdict: not-on-page
+        note: "The page only sends universal apps to reducing-modality-on-ipad; it does not make the iOS 14 sidebar claim."
+    questions:
+      - id: Q-735324
+        verdict: not-currency
+        note: "About the book's unshown design for keeping covered context inside a modal."
+      - id: Q-11aefc
+        verdict: answered
+        note: "The HIG gives no test either, but lists the purposes of modality and says to present modally only with a clear benefit. Book gap bullet."
+        source: https://developer.apple.com/design/human-interface-guidelines/modality
+    extra: 1
+  - slug: system-modals
+    currency: updated
+    claims:
+      - id: design-modality:V3
+        verdict: outdated
+        note: "iOS 26: action sheets originate from the element that starts the action, not the bottom edge, and leave the rest of the interface interactive."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+    questions:
+      - id: Q-4e8f50
+        verdict: answered
+        note: "SwiftUI alert and confirmationDialog, UIKit UIAlertController with alert or actionSheet style, SKOverlay for App Store overlays; the activity view is the share sheet."
+        source: https://developer.apple.com/documentation/uikit/uialertcontroller
+    extra: 1
+  - slug: modal-presentation-styles
+    currency: updated
+    claims:
+      - id: design-modality:V1
+        verdict: changed
+        note: "iOS 26 sheets adopt Liquid Glass with a larger corner radius; in compact height page and form sheets behave like full screen, so they can cover the whole view."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: design-modality:V2
+        verdict: not-on-page
+        note: "The page does not mention the Notes Format sheet; sheets-and-detents owns it."
+      - id: ux-transitions:V1
+        verdict: changed
+        note: "pageSheet and formSheet are as described, but automatic maps to formSheet since iOS 18, and a regular-size form sheet sits over a Liquid Glass layer."
+        source: https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet
+      - id: ux-transitions:V2
+        verdict: not-on-page
+        note: "The page only links to sheets-and-detents for bottom sheets."
+      - id: design-modality:V4
+        verdict: not-on-page
+        note: "The page names the popover as mostly iPadOS but makes no sidebar claim."
+      - id: ux-transitions:V3
+        verdict: holds
+        note: "overFullScreen still keeps the views beneath; fullScreen removes them."
+        source: https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/overfullscreen
+      - id: ux-transitions:V4
+        verdict: not-on-page
+        note: "The page does not discuss matchedGeometryEffect; custom-view-controller-transitions owns it."
+    questions:
+      - id: Q-5be59a
+        verdict: answered
+        note: "modalTransitionStyle with UIModalTransitionStyle values; popovers through .popover and popoverPresentationController sourceItem or sourceView."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/modaltransitionstyle
+      - id: Q-22c3fc
+        verdict: answered
+        note: "SwiftUI sheet, fullScreenCover and popover modifiers, and presentationSizing (iOS 18) for form or page sizing."
+        source: https://developer.apple.com/documentation/swiftui/view/presentationsizing(_:)
+    extra: 2
+  - slug: sheets-and-detents
+    currency: updated
+    claims:
+      - id: design-modality:V2
+        verdict: changed
+        note: "Half-height sheets still exist (the HIG calls Notes' format sheet nonmodal), but iOS 26 insets half sheets from the display edge on Liquid Glass and makes them more opaque at full height."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: ux-search:V2
+        verdict: not-on-page
+        note: "The page makes no tab bar search claim; search owns it."
+      - id: ux-search:V3
+        verdict: not-on-page
+        note: "The page names Maps' bottom-sheet search only to send the reader to search, which owns when to choose it."
+      - id: ux-transitions:V2
+        verdict: changed
+        note: "UISheetPresentationController and detents are current; the sheets themselves are restyled on Liquid Glass in iOS 26."
+        source: https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller
+      - id: ux-transitions:V3
+        verdict: not-on-page
+        note: "The page does not discuss blur or overFullScreen."
+      - id: ux-transitions:V4
+        verdict: not-on-page
+        note: "The page does not discuss matchedGeometryEffect."
+    questions:
+      - id: Q-9f86ed
+        verdict: answered
+        note: "medium(), large() and custom detents; swipe to dismiss and a grabber per the HIG; largestUndimmedDetentIdentifier makes the content behind interactive; SwiftUI presentationDetents and presentationBackgroundInteraction."
+        source: https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/largestundimmeddetentidentifier
+    extra: 0
+  - slug: reducing-modality-on-ipad
+    currency: updated
+    claims:
+      - id: design-modality:V1
+        verdict: not-on-page
+        note: "The page does not describe how sheets look."
+      - id: design-devices:V2
+        verdict: not-on-page
+        note: "Calendar appears only as dated examples (before iOS 14, at the time of the book); no rule depends on its current design."
+      - id: design-modality:V4
+        verdict: changed
+        note: "Sidebars remain, but in iPadOS 26 they float on Liquid Glass and windows resize fluidly, so inline content and its compact fallback must work at any width."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+    questions:
+      - id: Q-ecbd0c
+        verdict: answered
+        note: "SwiftUI inspector (column at regular width, sheet at compact), UIKit's inspector column (iPadOS 26), and NavigationSplitView or UISplitViewController for a sidebar. Inline editing itself has no dedicated API."
+        source: https://developer.apple.com/documentation/swiftui/view/inspector(ispresented:content:)
+    extra: 0
+  - slug: custom-view-controller-transitions
+    currency: updated
+    claims:
+      - id: ux-transitions:V2
+        verdict: holds
+        note: "UISheetPresentationController with detents still gives a bottom sheet without a custom transition."
+        source: https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller
+      - id: ux-transitions:V3
+        verdict: holds
+        note: "overFullScreen still keeps the content beneath visible."
+        source: https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/overfullscreen
+      - id: ux-transitions:V4
+        verdict: changed
+        note: "iOS 18 added a closer match: navigationTransition with zoom(sourceID:in:) and matchedTransitionSource in SwiftUI, preferredTransition zoom in UIKit."
+        source: https://developer.apple.com/documentation/swiftui/view/navigationtransition(_:)
+      - id: ux-transitions:V5
+        verdict: unverified
+        note: "Apple does not document how Photos or the App Store implement their transitions; the systemwide zoom transition (iOS 18) is noted on the page."
+    questions:
+      - id: Q-534abb
+        verdict: answered
+        note: "Answered on uiviewcontrolleranimatedtransitioning (finalFrame(for:), update(_:), finish(), cancel()); the book's undeclared names stay a book question."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontrollercontexttransitioning/finalframe(for:)
+      - id: Q-b73065
+        verdict: answered
+        note: "Apple documents matchedGeometryEffect as geometry linking only; for presentations it offers navigationTransition with zoom."
+        source: https://developer.apple.com/documentation/swiftui/view/matchedgeometryeffect(id:in:properties:anchor:issource:)
+    extra: 0
+  - slug: uiviewcontrolleranimatedtransitioning
+    currency: current
+    claims:
+      - id: ux-transitions:V2
+        verdict: not-on-page
+        note: "The page makes no bottom-sheet claim."
+      - id: ux-transitions:V3
+        verdict: not-on-page
+        note: "The page uses .overFullScreen in a sample but makes no blur claim; modal-presentation-styles owns it."
+    questions:
+      - id: Q-534abb
+        verdict: answered
+        note: "The context's finalFrame(for:) and initialFrame(for:) give the frames; UIPercentDrivenInteractiveTransition update(_:), finish() and cancel() drive the progress. The book's undeclared variables and unprinted pan handler are a book question."
+        source: https://developer.apple.com/documentation/uikit/uipercentdriveninteractivetransition/update(_:)
+    extra: 0
+  - slug: uipresentationcontroller
+    currency: current
+    claims:
+      - id: ux-transitions:V3
+        verdict: not-on-page
+        note: "The page's dimming view is its own chrome; it makes no blur or overFullScreen claim."
+    questions:
+      - id: Q-534abb
+        verdict: answered
+        note: "Answered on uiviewcontrolleranimatedtransitioning; the presentation controller's undeclared members (dimmingView, panGesture) are the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontrollercontexttransitioning/finalframe(for:)
+    extra: 0
+  - slug: uiviewcontrollertransitioncoordinator
+    currency: current
+    claims:
+      - id: ux-transitions:V2
+        verdict: not-on-page
+        note: "The page makes no bottom-sheet claim."
+      - id: ux-transitions:V3
+        verdict: not-on-page
+        note: "The page makes no blur or overFullScreen claim."
+    questions:
+      - id: Q-aef89c
+        verdict: answered
+        note: "transitionCoordinator is non-nil only while a presentation or dismissal is in progress, so it must be read during the transition. What `tv` is remains a book question."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/transitioncoordinator
+    extra: 0
+  - slug: system-chrome-preferences
+    currency: updated
+    claims:
+      - id: journal-plist-keys:V2
+        verdict: not-on-page
+        note: "The page does not mention INAlternativeAppNames."
+      - id: ux-controllers:V1
+        verdict: holds
+        note: "prefersStatusBarHidden, prefersHomeIndicatorAutoHidden and their setNeeds calls are current and not deprecated on iOS."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden
+      - id: ux-controllers:V2
+        verdict: holds
+        note: "persistentSystemOverlays still covers the Home indicator, the SharePlay indicator, and the Multitasking Controls button and Picture in Picture on iPad."
+        source: https://developer.apple.com/documentation/swiftui/view/persistentsystemoverlays(_:)
+      - id: ux-controllers:V3
+        verdict: holds
+        note: "UIViewControllerBasedStatusBarAppearance still makes the view controller's style count when YES; Apple gives YES as the default."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uiviewcontrollerbasedstatusbarappearance
+      - id: ux-controllers:V4
+        verdict: holds
+        note: "Apple says returning true is no guarantee and the system might not honor the overlay preference."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden
+    questions:
+      - id: Q-eee1c5
+        verdict: answered
+        note: "preferredScreenEdgesDeferringSystemGestures with setNeedsUpdateOfScreenEdgesDeferringSystemGestures() (UIKit) and defersSystemGestures(on:) (SwiftUI). The page is at 150 lines, so the bullet went to handoff."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures
+      - id: Q-10f972
+        verdict: not-currency
+        note: "About the book's missing samples for APIs it names; Apple documents them unchanged. No room on the page for a Book gap bullet."
+      - id: Q-12ae13
+        verdict: not-currency
+        note: "About the page's length, not about iOS."
+    extra: 3
+handoff:
+  - slug: system-chrome-preferences
+    note: "Book gap (no room: the page is at the 150-line limit): defer system gestures at screen edges with preferredScreenEdgesDeferringSystemGestures plus setNeedsUpdateOfScreenEdgesDeferringSystemGestures() in UIKit, or defersSystemGestures(on:) in SwiftUI; Apple says to let system gestures win whenever possible."
+    source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures
+  - slug: system-chrome-preferences
+    note: "iOS 27.1 (no room on the page): preferredVerticalBarBehavior follows the same preference pattern (childForPreferredVerticalBarBehavior, setNeedsUpdateOfVerticalBarConfiguration()); when the configuration changes, the status bar changes axis. Disable the vertical bar only for screens better served by horizontal bars, and use the visibility APIs to hide bars and the status bar. With this bullet the page would be `updated`."
+    source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredverticalbarbehavior
+  - slug: system-chrome-preferences
+    note: "Apple docs (no room on the page): UIViewControllerBasedStatusBarAppearance defaults to YES, so the Info.plist step is needed only where a project set it to NO."
+    source: https://developer.apple.com/documentation/bundleresources/information-property-list/uiviewcontrollerbasedstatusbarappearance
+  - slug: facts
+    note: "Apple's pages disagree on the iOS 27 alert variants: SwiftUI updates lists alert(_:item:actions:), alert(error:actions:) and confirmationDialog(_:item:titleVisibility:actions:) under June 2026, but their symbol pages give iOS 15.0 as introduced. presentation wrote them without a release label."
+    source: https://developer.apple.com/documentation/swiftui/view/alert(error:actions:)
+  - slug: facts
+    note: "iOS 26: action sheets originate from the control that starts the action instead of the bottom edge and leave the rest of the interface interactive; set sourceView or sourceItem (UIKit) or present confirmationDialog from the control."
+    source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass

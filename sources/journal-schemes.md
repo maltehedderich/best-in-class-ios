@@ -33,5 +33,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Xcode schemes](../wiki/xcode-schemes.md) · tool · pp.1448-1453
+- [Xcode schemes](../wiki/xcode-schemes.md) (updated) · tool · pp.1448-1453
 <!-- /generated:derived -->

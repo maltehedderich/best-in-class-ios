@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-haptics pp.802-805, ux-haptics pp.807-809, ux-haptics pp.810-812, design-feedback pp.517-518]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -81,6 +82,11 @@ static func hapticsSelectionFeedback() {
 ## How to test
 
 - To get a feel for the stock patterns, play them in `HapticsFig1View`, the playground the author included in the book's demo project. [@ux-haptics p.807]
+
+## Since the book
+
+- **Book gap:** In SwiftUI, play haptics with `sensoryFeedback(_:trigger:)`, which plays a `SensoryFeedback` value such as `selection`, `success`, `warning`, `error` or `impact(weight:intensity:)` when the trigger value changes (iOS 17). The system decides whether a haptic plays (device hardware, app in the foreground, the system Haptics setting); Apple says not to check the device type or app state before you trigger feedback, which agrees with the rule not to skip iPad. ([Apple: Playing haptic feedback in your app](https://developer.apple.com/documentation/applepencil/playing-haptic-feedback-in-your-app), [Apple: sensoryFeedback(_:trigger:)](https://developer.apple.com/documentation/swiftui/view/sensoryfeedback(_:trigger:)), [Apple: SensoryFeedback](https://developer.apple.com/documentation/swiftui/sensoryfeedback), checked 2026-12-01)
+- **Book gap:** For Core Haptics, create a `CHHapticEngine`, keep a strong reference to it, and start it with `start()` or `start(completionHandler:)`; AHAP files hold patterns as JSON-like key-value pairs. For a game controller, get the engine from the controller's `haptics` (`GCDeviceHaptics`) with `createEngine(withLocality:)`, and check `supportedLocalities` to see whether the controller has haptics. ([Apple: CHHapticEngine](https://developer.apple.com/documentation/corehaptics/chhapticengine), [Apple: Representing haptic patterns in AHAP files](https://developer.apple.com/documentation/corehaptics/representing-haptic-patterns-in-ahap-files), [Apple: GCDeviceHaptics](https://developer.apple.com/documentation/gamecontroller/gcdevicehaptics), [Apple: haptics](https://developer.apple.com/documentation/gamecontroller/gccontroller/haptics), checked 2026-12-01)
 
 ## Related
 

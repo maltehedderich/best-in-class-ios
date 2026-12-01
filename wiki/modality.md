@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-modality pp.492-495, design-modality pp.498-501, design-modality p.505]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -61,6 +62,11 @@ The book's Apple examples share a shape: each modal shows a contained "thing" to
 - For each modal, check that it ends in a dismissal once its task is done. [@design-modality p.500]
 
 The VoiceOver side of the exit (the escape gesture and the close button) is on [Dismissing modals with VoiceOver](accessible-modal-dismissal.md).
+
+## Since the book
+
+- **Book gap:** The HIG gives no test for "different enough" either. It lists what modality is for: critical information people may need to act on, confirming or changing their most recent action, a distinct, narrowly scoped task, and an immersive experience or a complex task. It says to present modally only when there is a clear benefit, to keep modal tasks simple, short and streamlined, and suggests a full-screen modal for in-depth content or a multistep task such as editing a photo. ([Apple: Modality](https://developer.apple.com/design/human-interface-guidelines/modality), checked 2026-12-01)
+- **HIG, 2026-03:** The exit now has a set place in a sheet: in a single-view sheet, Cancel (or Close) goes on the leading edge of the top toolbar and Done on the trailing edge, and a Done button always comes with Cancel or Back. People also expect to swipe a sheet down to dismiss it. ([Apple: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), checked 2026-12-01)
 
 ## Related
 

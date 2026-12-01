@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-micro-animations pp.791-802]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -59,6 +60,12 @@ last_reviewed: 2026-12-01
 - **Not in the book:** the chapter prints no code and names no animation API, curve or duration beyond "less than a second". The only types it names are `UIButton` and `Button`, for their built-in fade. [@ux-micro-animations pp.796-797]
 - **Not in the book:** this chapter never mentions Reduce Motion. What to do with animations when the setting is on is on [Reduce Motion](reduce-motion.md). [@ux-micro-animations pp.791-802]
 - **Not in the book:** p.801 recommends a site for examples, but the printed address stops at `https://www.reddit.com/r/`, with no subreddit name. [@ux-micro-animations p.801]
+
+## Since the book
+
+- **iOS 26:** Standard controls have a refreshed look and come to life when people interact with them: slider and toggle knobs turn into Liquid Glass, and buttons morph into menus and popovers. Rebuild with the current SDK and review `Button` and `UIButton`; for a glass button use the `glass` or `glassProminent` style in SwiftUI, `glass()` or `prominentGlass()` in UIKit. The HIG still says every custom button needs a press state, or it can feel unresponsive. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), checked 2026-12-01)
+- **Book gap:** The HIG gives no duration either. It asks for brief, precise feedback animations, little motion on interactions that occur frequently, and motion people can cancel instead of waiting for it. It also says to make motion optional and never the only carrier of important information, supplemented by haptics and audio; system components adjust their own motion to accessibility settings. ([Apple: Motion](https://developer.apple.com/design/human-interface-guidelines/motion), checked 2026-12-01)
+- **Book gap:** In SwiftUI, animate a state change with `withAnimation(_:_:)` or `animation(_:value:)`, passing an `Animation` such as the spring presets `smooth`, `snappy` or `bouncy`; `default` is a spring. In UIKit, `UIViewPropertyAnimator` animates view changes and lets you modify them while they run. ([Apple: Animation](https://developer.apple.com/documentation/swiftui/animation), [Apple: withAnimation](https://developer.apple.com/documentation/swiftui/withanimation(_:_:)), [Apple: default](https://developer.apple.com/documentation/swiftui/animation/default), [Apple: UIViewPropertyAnimator](https://developer.apple.com/documentation/uikit/uiviewpropertyanimator), checked 2026-12-01)
 
 ## Related
 

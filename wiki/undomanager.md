@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-undo pp.817-824, ux-undo pp.828-829]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -126,6 +127,12 @@ private func add(food:Food) {
 - A notification's object is the undo manager that caused it. In Swift, write the name out in full: `Notification.Name.NSUndoManagerCheckpoint`. [@ux-undo pp.821-822]
 - Most of the notifications carry no user info. The will-close notification may carry a key, printed as `NSUndoManagerWillCloseUndoGroupNotification`, with an `NSNumber` Boolean when the group is discardable. [@ux-undo p.821]
 - The target-action sample passes `#selector(remove())` and `object: self`. The book prefers closures and uses only them from then on. Not compiled here. [@ux-undo p.818]
+
+## Since the book
+
+- **iOS 26:** `UndoManager` is `@MainActor`, and so is the handler closure of `registerUndo(withTarget:handler:)`. Its notifications have typed message counterparts (`UndoManager.CheckpointMessage`, `UndoManager.WillUndoChangeMessage` and the rest) that you observe with `NotificationCenter`'s `addObserver(of:for:using:)`; they interoperate with the `NSUndoManager…` notification names. A `setActionName(_:)` variant takes a `LocalizedStringResource`. ([Apple: UndoManager](https://developer.apple.com/documentation/foundation/undomanager), [Apple: CheckpointMessage](https://developer.apple.com/documentation/foundation/undomanager/checkpointmessage), [Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), checked 2026-12-01)
+- **iOS 17.4, iOS 18:** `undoCount` and `redoCount` give the size of each stack (iOS 17.4), and `setActionUserInfoValue(_:forKey:)` attaches user info to an action, such as a timestamp or an icon for the action name (iOS 18). ([Apple: undoCount](https://developer.apple.com/documentation/foundation/undomanager/undocount), [Apple: setActionUserInfoValue(_:forKey:)](https://developer.apple.com/documentation/foundation/undomanager/setactionuserinfovalue(_:forkey:)), [Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), checked 2026-12-01)
+- **Book gap:** SwiftUI passes views an undo manager in the environment, `undoManager`; it is optional and `nil` where the context does not support undo, in which case you skip registration. In UIKit, `undoManager` on a responder returns the nearest shared manager in the responder chain; each window has one by default. ([Apple: EnvironmentValues.undoManager](https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager), [Apple: UIResponder.undoManager](https://developer.apple.com/documentation/uikit/uiresponder/undomanager), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1358-1366, tech-visionkit pp.1376-1377]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -111,6 +112,10 @@ func dataScanner(_ dataScanner: DataScannerViewController,
 - The accuracy tip says to vary the quality level of the "document scanner" between `.balanced`, `.fast` and `.accurate`, but `qualityLevel` is an argument of the data scanner's initializer; the book does not say which scanner it means. Either way, it says to test on a device every time. [@tech-visionkit p.1363; @tech-visionkit pp.1376-1377]
 - `isHighFrameRateTrackingEnabled` is for custom overlays; leave it false otherwise. [@tech-visionkit p.1364]
 - **Not in the book:** barcodes are listed as `VNBarcodeSymbology` values, but no call that passes them in `recognizedDataTypes` is printed. The `didAdd` handler body is a comment only. [@tech-visionkit pp.1360-1366]
+
+## Since the book
+
+- **Book gap:** Pass barcodes as `.barcode(symbologies:)` in `recognizedDataTypes`, for example with `VNBarcodeSymbology` values (the parameter defaults to an empty array). The initializer also takes `isPinchToZoomEnabled` and `isGuidanceEnabled`. ([Apple: barcode(symbologies:)](https://developer.apple.com/documentation/visionkit/datascannerviewcontroller/recognizeddatatype/barcode(symbologies:)), [Apple: DataScannerViewController](https://developer.apple.com/documentation/visionkit/datascannerviewcontroller), checked 2026-12-01)
 
 ## Related
 

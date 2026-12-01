@@ -46,6 +46,6 @@ On-demand resources (ODR) let an app tag non-code assets and download them after
 ## Derived pages
 
 <!-- generated:derived -->
-- [On-demand resources](../wiki/on-demand-resources.md) · topic · pp.641-646, pp.649-653
-- [NSBundleResourceRequest](../wiki/nsbundleresourcerequest.md) · api · pp.646-652
+- [On-demand resources](../wiki/on-demand-resources.md) (superseded) · topic · pp.641-646, pp.649-653
+- [NSBundleResourceRequest](../wiki/nsbundleresourcerequest.md) (superseded) · api · pp.646-652
 <!-- /generated:derived -->

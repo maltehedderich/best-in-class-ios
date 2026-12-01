@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-localization p.778, ux-localization pp.789-790, design-color pp.537-538]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

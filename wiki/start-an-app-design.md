@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-your-app pp.398-416, design-scattering pp.416-428, design-fidelity pp.428-438, design-voice pp.440-450]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -42,6 +43,14 @@ When this playbook is done, you know what the app does, who it is for, what vers
 - You know whether the look comes from a design file, from code or from both; a rough draft is as fine a starting point as a polished file. [@design-fidelity pp.437-438]
 - The voice is chosen, and you can say how it should make the audience feel. [@design-voice pp.448-450]
 - A high fidelity file passes [Stress-test a design against real data](design-robustness-checklist.md). The next decision is [Choose navigation and bars for an app](choose-navigation-and-bars.md).
+
+## Since the book
+
+- **HIG, 2026-06:** For step 5's question on standing apart, the reintroduced design principles say under Purpose to investigate existing solutions, avoid re-creating them, and define what sets the product apart; see [Target audience and positioning](target-audience.md). ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iPadOS 26:** Shipping on iPad (step 5) now means planning for resizable windows: opting out of iPad multitasking and resizing with `UIRequiresFullScreen` is deprecated, and an iPad app is expected to adapt to the window size people choose, with `UISceneSizeRestrictions` and `prefersInterfaceOrientationLocked` for the limits that remain; see [Designing for iPad](ipad-design.md). ([Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), checked 2026-12-01)
+- **iOS 26:** The navigation patterns step 6 sketches look different now: the iPhone tab bar floats above the content at the bottom, on Liquid Glass, and search goes in a tab of the tab bar or in a toolbar at the bottom or top of the screen; see [Sketching flows at low fidelity](flow-sketching.md). ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **iOS 26:** If step 7 lands on a high fidelity file, draw it from current components: standard bars, sheets and controls adopted Liquid Glass, and the HIG points to Apple Design Resources for templates; see [High or low fidelity](high-or-low-fidelity.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
+- **HIG:** Apple's Writing guidelines separate the two words step 8 treats as one: keep the app's voice consistent, and match the tone to the situation, straightforward in an error, light and congratulatory when someone reaches a goal; see [App voice](app-voice.md). ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
 
 ## Related
 

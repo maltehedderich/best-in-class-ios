@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.47-49, a11y-actions pp.84-85, a11y-navigation pp.189-191]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -68,6 +69,13 @@ The fix overrides `accessibilityActivate()` in the control, calls `fullSlidePerf
 
 - With VoiceOver on, focus the control and activate it: the result of the full gesture should appear; in the book's sample, the label reads "Done". [@a11y-voiceover pp.48-49]
 - With [Screen Curtain](screen-curtain.md) on, try to reach every feature from a cold start. A feature you can't reach may be one VoiceOver users don't know exists. [@a11y-navigation p.189]
+
+## Since the book
+
+- **Book gap:** In SwiftUI, `accessibilityAction(_:_:)`, whose kind defaults to `default`, adds an action that assistive technologies such as VoiceOver invoke on the view; a control that steps a value can take `accessibilityAdjustableAction(_:)`. Apple's example makes a custom slider accessible with `accessibilityRepresentation(representation:)` holding a `Slider` bound to the same value. ([Apple: accessibilityAction(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)), [Apple: accessibilityAdjustableAction(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:)), [Apple: accessibilityRepresentation(representation:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrepresentation(representation:)), checked 2026-12-01)
+- **Book gap:** To show a navigation button only while VoiceOver runs, read `UIAccessibility.isVoiceOverRunning` and observe `voiceOverStatusDidChangeNotification` in UIKit, or read the `accessibilityVoiceOverEnabled` environment value in SwiftUI. ([Apple: isVoiceOverRunning](https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning), [Apple: voiceOverStatusDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/voiceoverstatusdidchangenotification), [Apple: accessibilityVoiceOverEnabled](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled), checked 2026-12-01)
+- **Book gap:** The HIG asks for alternatives to gestures for people with limited dexterity, not only for VoiceOver users: give core functionality an onscreen route, so if a swipe dismisses a view, also offer a button people can tap or use with an assistive device. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), checked 2026-12-01)
+- **Book gap:** Apple's documentation settles the activate gesture: the system calls `accessibilityActivate()` when a VoiceOver user double taps the selected element, and a two-finger tap stops and resumes speaking. ([Apple: accessibilityActivate()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()), [Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), checked 2026-12-01)
 
 ## Related
 

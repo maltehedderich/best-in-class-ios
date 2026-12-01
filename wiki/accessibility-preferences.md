@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.227-236, a11y-adaptable pp.244-246, a11y-notifications pp.246-250, a11y-preferences pp.270-272, a11y-settings pp.353-355]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -105,6 +106,10 @@ let switchChangedSub = axPublisher.switchControlStatusChanged.sink { _ in
 ## How to test
 
 Open the screen, switch to Settings, toggle the setting, and return: the screen must show the change at once, with no reload and no restart [@a11y-adaptable p.230; @a11y-adaptable p.234]. Do it on a device [@a11y-adaptable p.234].
+
+## Since the book
+
+- **iOS 26:** `NotificationCenter` adds typed, concurrency-safe messages that you observe with `addObserver(of:for:using:)`, and UIKit's accessibility notifications gained message types such as `UIAccessibility.ReduceTransparencyStatusDidChangeMessage`. The Combine route the book favors, `publisher(for:object:)`, is not deprecated. ([Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), [Apple: UIAccessibility.ReduceTransparencyStatusDidChangeMessage](https://developer.apple.com/documentation/uikit/uiaccessibility/reducetransparencystatusdidchangemessage), [Apple: publisher(for:object:)](https://developer.apple.com/documentation/foundation/notificationcenter/publisher(for:object:)), checked 2026-12-01)
 
 ## Related
 

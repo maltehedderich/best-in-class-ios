@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-preferences pp.282-285, a11y-notifications pp.257-258]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -91,6 +92,13 @@ let boldTextChanged = axPublisher.boldTextStatusChanged
 - The custom button is a `Text` with padding and an overlay; it has no tap action and no button trait. A footnote says production code should add the traits. [@a11y-preferences pp.282-283]
 - **Not in the book:** the pages name no UIKit property or notification for Button Shapes. [@a11y-preferences p.282; @a11y-notifications pp.257-258]
 - **Not in the book:** the pages do not say whether UIKit fonts get heavier on their own with Bold Text, as SwiftUI text styles do. [@a11y-preferences p.283; @a11y-notifications pp.257-258]
+
+## Since the book
+
+- **iOS 26.1:** The Button Shapes setting is now Show Borders (Settings › Accessibility › Display & Text Size). Where Button Shapes underlined tappable text, Show Borders adds a border around controls, buttons and Control Center. The rule to give custom buttons a visible edge stays: Apple's documentation asks for interactive custom controls with clearly visible edges while the setting is on. ([Apple Support: Make onscreen elements easier to see on iPhone](https://support.apple.com/guide/iphone/make-onscreen-elements-easier-to-see-zokq2zmg6rn1/ios), [Apple Support: Make text easier to read on iPhone (iOS 18)](https://support.apple.com/guide/iphone/make-text-easier-to-read-iph3c076905a/18.0/ios/18.0), [Apple: accessibilityShowBorders](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowborders), checked 2026-12-01)
+- **iOS 26.1:** Read `accessibilityShowBorders` in SwiftUI (back-deployed to iOS 14); Apple's documentation marks `accessibilityShowButtonShapes` deprecated, without a release number. In UIKit, `UIAccessibility.buttonShapesEnabled` and `buttonShapesEnabledStatusDidChangeNotification` are deprecated as of iOS 26.1, and the Accessibility framework adds `AccessibilitySettings.showBordersEnabled` and `showBordersEnabledStatusDidChangeNotification` (iOS 26.1). ([Apple: accessibilityShowButtonShapes](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowbuttonshapes), [Apple: buttonShapesEnabled](https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled), [Apple: showBordersEnabled](https://developer.apple.com/documentation/accessibility/accessibilitysettings/showbordersenabled), [Apple: buttonShapesEnabledStatusDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabledstatusdidchangenotification), [Apple: showBordersEnabledStatusDidChangeNotification](https://developer.apple.com/documentation/accessibility/accessibilitysettings/showbordersenabledstatusdidchangenotification), checked 2026-12-01)
+- **Book gap:** In UIKit, the trait collection's `legibilityWeight` reflects Bold Text (`UILegibilityWeight.bold`). The HIG says system fonts respond to Bold Text on their own, and a custom font must implement the same behavior. ([Apple: UITraitCollection.legibilityWeight](https://developer.apple.com/documentation/uikit/uitraitcollection/legibilityweight), [Apple: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)` deprecated (iOS 27.3, in beta on the check date) in favor of `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

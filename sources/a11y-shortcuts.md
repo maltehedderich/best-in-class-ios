@@ -40,8 +40,8 @@ System shortcuts for switching accessibility technologies on and off quickly whi
 ## Derived pages
 
 <!-- generated:derived -->
-- [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.378-383
-- [Accessibility shortcuts for testing](../wiki/accessibility-shortcuts.md) · tool · pp.378-384
+- [Test a screen with assistive technologies](../wiki/test-accessibility.md) (updated) · playbook · pp.378-383
+- [Accessibility shortcuts for testing](../wiki/accessibility-shortcuts.md) (updated) · tool · pp.378-384
 - [Screen Curtain](../wiki/screen-curtain.md) · tool · p.382
-- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) · tool · pp.380-382
+- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) (updated) · tool · pp.380-382
 <!-- /generated:derived -->

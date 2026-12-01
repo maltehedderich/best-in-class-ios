@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1064-1066, tech-cloudkit pp.1076-1078]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -68,6 +69,12 @@ completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
 - **Not in the book:** which subscription an app that only uses the default zone should use; p.1076 exempts it from `CKDatabaseSubscription` without naming another. [@tech-cloudkit p.1076]
 - **Not in the book:** the capabilities the silent push needs, such as background modes. [@tech-cloudkit p.1065] The book's call that registers for remote notifications at launch is on [UNUserNotificationCenter and its delegate](unusernotificationcenter.md).
 - **Not in the book:** the handler's `print` lines stand in for the real work; how to start the fetch from inside it is not printed. [@tech-cloudkit p.1065]
+
+## Since the book
+
+- **Book gap:** Create subscriptions on first launch: a `CKDatabaseSubscription` with a `notificationInfo` whose `shouldSendContentAvailable` is true sends a silent push that needs no permission. Save it with `CKModifySubscriptionsOperation` or `modifySubscriptions(saving:deleting:)` and record on the device that you did. For silent pushes add the Background Modes capability with Background fetch and Remote notifications; the CloudKit capability adds the push entitlement. ([Apple: CKDatabaseSubscription](https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription), [Apple: modifySubscriptions(saving:deleting:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/modifysubscriptions(saving:deleting:)), checked 2026-12-01)
+- **Book gap:** The system coalesces notifications, so treat one as a sign that something changed: fetch the changed zones with `CKFetchDatabaseChangesOperation`, then their records with `CKFetchRecordZoneChangesOperation`. The default zone of the private database does not take part in database subscriptions; a record zone subscription needs a custom zone in the private database; a query subscription works in the public and private databases. ([Apple: Remote Records](https://developer.apple.com/documentation/cloudkit/remote-records), [Apple: CKDatabaseSubscription](https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription), checked 2026-12-01)
+- **Book gap:** The handler also has an `async` form that returns the `UIBackgroundFetchResult`. Call the completion handler within 30 seconds. The system does not launch an app that the user force-quit to deliver the push. ([Apple: application(_:didReceiveRemoteNotification:fetchCompletionHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceiveremotenotification:fetchcompletionhandler:)), checked 2026-12-01)
 
 ## Related
 

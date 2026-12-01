@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-loading-states pp.725-728]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -50,6 +51,11 @@ The refresh control is a known pattern on iOS, which makes it easy to fit into m
 
 - **Not in the book:** pp.725-728 name the three controls in words only. They print no class or modifier name and no code for the refresh control or the activity indicator, in either framework. The progress bar code is on [Progress, ProgressView and UIProgressView](progress.md). [@ux-loading-states pp.725-728]
 - **Not in the book:** the chapter does not say how a refresh control should end, for example when the refresh fails or returns nothing. [@ux-loading-states p.726]
+
+## Since the book
+
+- **Book gap:** The controls by name: a progress bar is `ProgressView` with a value, or `UIProgressView`; an activity indicator is `ProgressView()` without one, or `UIActivityIndicatorView`. A refresh control is `refreshable(action:)` in SwiftUI, which shows the indicator for as long as the async action runs, or a `UIRefreshControl` set as a scroll view's `refreshControl` in UIKit; call its `endRefreshing()` at the end of every refresh. ([Apple: ProgressView](https://developer.apple.com/documentation/swiftui/progressview), [Apple: UIActivityIndicatorView](https://developer.apple.com/documentation/uikit/uiactivityindicatorview), [Apple: refreshable(action:)](https://developer.apple.com/documentation/swiftui/view/refreshable(action:)), [Apple: UIRefreshControl](https://developer.apple.com/documentation/uikit/uirefreshcontrol), [Apple: endRefreshing()](https://developer.apple.com/documentation/uikit/uirefreshcontrol/endrefreshing()), [Apple: UIProgressView](https://developer.apple.com/documentation/uikit/uiprogressview), checked 2026-12-01)
+- **HIG:** Add a description to a progress indicator only when it helps, keep it accurate and succinct, and avoid vague terms like "loading". Give a refresh control a title only if it says something of value about the content (Podcasts shows the last update), never how to refresh, and don't leave every update to people: refresh content automatically too. ([Apple: Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators), checked 2026-12-01)
 
 ## Related
 

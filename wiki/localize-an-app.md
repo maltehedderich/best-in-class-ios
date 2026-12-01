@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-localization pp.774-791, design-copy pp.547-551, ux-sf-symbols p.947]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -43,6 +44,14 @@ When this playbook is done, the app reads right in another territory: its string
 - In a right-to-left language, text aligns to the right and directional glyphs point the other way. [@ux-localization pp.779-780; @ux-localization p.788]
 - With the region set to a metric territory, distances show in kilometers. [@ux-localization pp.784-785]
 - The [Localization checklist](localization-checklist.md) passes for each language you ship.
+
+## Since the book
+
+- **iOS 27:** Step 1: `PreviewProvider` is deprecated; preview with the `#Preview` macro (`Preview(_:body:)`) and set `layoutDirection` (and `locale`, to preview a language) with `environment(_:_:)`. The scheme's menus are named App Language and App Region. See [Testing other languages and regions](testing-localization.md). ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: Previewing localizations](https://developer.apple.com/documentation/xcode/previewing-localizations), [Apple: Testing localizations when running your app](https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app), checked 2026-12-01)
+- **Book gap:** Step 2: localize strings with a string catalog (`Localizable.xcstrings`), which Xcode fills from your code at each build; most SwiftUI strings inside views are localizable as they stand; elsewhere use a localizable API. See [Internationalization](internationalization.md). ([Apple: Localizing and varying text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog), checked 2026-12-01)
+- **HIG:** Step 3: align a paragraph (three or more lines) to match its own language, not the interface direction; one- and two-line text follows the current context. See [Text direction and length across languages](text-direction-and-length.md). ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), checked 2026-12-01)
+- **iOS 15:** Step 5: `Measurement.FormatStyle`, through `formatted(_:)`, also formats a measurement for the locale; `MeasurementFormatter` is not deprecated. See [Measurement and MeasurementFormatter](measurement.md). ([Apple: Measurement.FormatStyle](https://developer.apple.com/documentation/foundation/measurement/formatstyle), [Apple: MeasurementFormatter](https://developer.apple.com/documentation/foundation/measurementformatter), checked 2026-12-01)
+- **iOS 27:** Step 9: an SSML fragment (`accessibilitySpeechSSML`, or the `AXSpeechAttributeSSML` key) can set a range's language, pronunciation and pacing, and when present it takes precedence over the language attribute. See [Speech attributes for attributed strings](accessibility-speech-attributes.md). ([Apple: SpeechSSMLAttribute](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/speechssmlattribute), [Apple: accessibilitySpeechSSML](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechssml), [Apple: AXSpeechAttributeSSML](https://developer.apple.com/documentation/foundation/nsattributedstring/key/axspeechattributessml), checked 2026-12-01)
 
 ## Related
 

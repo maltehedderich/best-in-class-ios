@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1179-1181]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,13 @@ task = recognizer.recognitionTask(with: request) { result, error in
 - The book describes two ways to transcribe: live audio, or a URL asset. Only the live route has code. [@tech-machine-learning p.1179]
 - **Not in the book:** `audioEngine`, `audioNode`, `tearDown(with:)` and `publishedText` are used but their setup is not printed. [@tech-machine-learning pp.1179-1181]
 - **Not in the book:** the book mentions the permission request code and the "permissions to record audio", but prints neither the request call nor any microphone usage key. [@tech-machine-learning pp.1179-1181]
+
+## Since the book
+
+- **iOS 26:** `SpeechAnalyzer` with a `SpeechTranscriber` or `DictationTranscriber` module is the newer transcription API: results arrive as an `AsyncSequence`, the models download through `AssetInventory`, and the modules do not send the user's audio to Apple's servers. `SFSpeechRecognizer` is not deprecated; its recognition may still use the network, and the permission flow applies to it. ([Apple: SpeechAnalyzer](https://developer.apple.com/documentation/speech/speechanalyzer), [Apple: DictationTranscriber](https://developer.apple.com/documentation/speech/dictationtranscriber), [Apple: AssetInventory](https://developer.apple.com/documentation/speech/assetinventory), [Apple: Asking Permission to Use Speech Recognition](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition), [Apple: SFSpeechRecognizer](https://developer.apple.com/documentation/speech/sfspeechrecognizer), checked 2026-12-01)
+- **iOS 27:** `CaptureInputSequenceProvider` reads microphone audio for a `SpeechAnalyzer`. Apple's sample that uses it with `DictationTranscriber` does not run in the Simulator either: it needs a physical device. ([Apple: CaptureInputSequenceProvider](https://developer.apple.com/documentation/speech/captureinputsequenceprovider), [Apple: Recognizing speech in live audio](https://developer.apple.com/documentation/speech/recognizing-speech-in-live-audio), checked 2026-12-01)
+- **Book gap:** Call `SFSpeechRecognizer.requestAuthorization(_:)` before you use the recognizer, when the user reaches the feature; without `NSSpeechRecognitionUsageDescription` the app crashes on that call. Capturing from the microphone also needs `NSMicrophoneUsageDescription`. ([Apple: Asking Permission to Use Speech Recognition](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition), [Apple: NSMicrophoneUsageDescription](https://developer.apple.com/documentation/bundleresources/information-property-list/nsmicrophoneusagedescription), checked 2026-12-01)
+- **Book gap:** `supportsOnDeviceRecognition` tells whether a recognizer works without the network; set `requiresOnDeviceRecognition` on the request to keep audio on the device, at some cost in accuracy. Check `isAvailable` before you start, and plan for a one-minute limit per recognition task. ([Apple: supportsOnDeviceRecognition](https://developer.apple.com/documentation/speech/sfspeechrecognizer/supportsondevicerecognition), [Apple: requiresOnDeviceRecognition](https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/requiresondevicerecognition), [Apple: SFSpeechRecognizer](https://developer.apple.com/documentation/speech/sfspeechrecognizer), checked 2026-12-01)
 
 ## Related
 

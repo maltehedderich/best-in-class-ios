@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-reloading-data pp.866-874, ux-search p.718, ux-loading-states pp.728-729]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -134,6 +135,11 @@ private func reloadData(_ places: [Place]) {
 - **Not in the book:** the call that makes UIKit run `updateContentUnavailableConfiguration(using:)` again when the data changes, and what `createDrawing` is. [@ux-reloading-data pp.870-871]
 - **Not in the book:** the custom `emptyView` of both custom samples, and a UIKit configuration with a button. [@ux-reloading-data pp.871-874]
 - **Not in the book:** an error state. A network error is a reason to show an empty data view, but no sample shows one, and the loading chapter's section on failures and empty states breaks off after half a sentence. [@ux-reloading-data pp.866-867; @ux-loading-states pp.728-729]
+
+## Since the book
+
+- **iOS 17, iOS 26:** UIKit has `UIContentUnavailableConfiguration.search()` for searches with no results, next to SwiftUI's `ContentUnavailableView.search(text:)`, both since iOS 17. Don't call `updateContentUnavailableConfiguration(using:)` yourself: call `setNeedsUpdateContentUnavailableConfiguration()`, or, since iOS 26, read an `Observable` model inside it and UIKit reruns it when the model changes (iOS 18 needs the `UIObservationTrackingEnabled` key), an alternative to the book's Combine route. ([Apple: search()](https://developer.apple.com/documentation/uikit/uicontentunavailableconfiguration-swift.struct/search()), [Apple: updateContentUnavailableConfiguration(using:)](https://developer.apple.com/documentation/uikit/uiviewcontroller/updatecontentunavailableconfiguration(using:)), [Apple: Updating views automatically with observation tracking in UIKit](https://developer.apple.com/documentation/uikit/updating-views-automatically-with-observation-tracking-in-uikit), [Apple: UIObservationTrackingEnabled](https://developer.apple.com/documentation/bundleresources/information-property-list/uiobservationtrackingenabled), checked 2026-12-01)
+- **Book gap:** For a call to action in UIKit, set the configuration's `button` (and `secondaryButton`), each a `UIButton.Configuration`, and give it an action through `buttonProperties.primaryAction` (iOS 17). The view controller's `contentUnavailableConfiguration` also accepts a `UIHostingConfiguration`, to show a SwiftUI view. ([Apple: button](https://developer.apple.com/documentation/uikit/uicontentunavailableconfiguration-swift.struct/button), [Apple: primaryAction](https://developer.apple.com/documentation/uikit/uicontentunavailableconfiguration-swift.struct/buttonproperties-swift.struct/primaryaction), [Apple: contentUnavailableConfiguration](https://developer.apple.com/documentation/uikit/uiviewcontroller/contentunavailableconfiguration-4b95e), [Apple: secondaryButton](https://developer.apple.com/documentation/uikit/uicontentunavailableconfiguration-swift.struct/secondarybutton), checked 2026-12-01)
 
 ## Related
 

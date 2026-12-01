@@ -7,7 +7,8 @@ domains: [ux, tooling]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [ux-localization pp.779-784]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -74,6 +75,13 @@ For a territory you test often [@ux-localization pp.782-783]:
 - The screenshot's Options tab also shows App Language and a Localization Debugging checkbox, "Show non-localized strings"; the text doesn't mention them. [@ux-localization p.783]
 - The scheme routes work whether the app uses UIKit or SwiftUI; the previews are SwiftUI's. [@ux-localization pp.779-780]
 - **Not in the book:** a way to preview a UIKit screen in both directions; the chapter's preview code is SwiftUI only. [@ux-localization pp.779-780]
+
+## Since the book
+
+- **iOS 27:** `PreviewProvider` is deprecated; use the `#Preview` macro (`Preview(_:body:)`) and set `layoutDirection` with `environment(_:_:)` on the previewed view. Apple's article on previewing localizations also sets the `locale` environment value to preview a language. ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: Preview(_:body:)](https://developer.apple.com/documentation/swiftui/preview(_:body:)), [Apple: Previewing localizations](https://developer.apple.com/documentation/xcode/previewing-localizations), checked 2026-12-01)
+- **Apple docs:** Xcode names the scheme's options App Language and App Region (Run, Options), as the book's screenshot does; System Language and System Region follow the device. ([Apple: Testing localizations when running your app](https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app), checked 2026-12-01)
+- **Book gap:** The App Language menu also lists pseudolanguages, among them Double-Length, Right-to-Left, Accented, Bounded String and Tall, and Localization Debugging has Show non-localized strings. ([Apple: Preparing your interface for localization](https://developer.apple.com/documentation/xcode/preparing-your-interface-for-localization), checked 2026-12-01)
+- **Book gap:** UIKit views and view controllers can be previewed with `#Preview`; the canvas's Device Settings can switch the language, and Interface Builder's preview offers localizations and pseudolanguages. Apple documents no preview trait for the layout direction. ([Apple: Adding previews to your interface files](https://developer.apple.com/documentation/xcode/adding-previews-to-your-interface-files), [Apple: Interacting with previews in the canvas](https://developer.apple.com/documentation/xcode/interacting-with-previews-in-the-canvas), [Apple: Previewing localizations](https://developer.apple.com/documentation/xcode/previewing-localizations), checked 2026-12-01)
 
 ## Related
 

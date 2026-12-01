@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-dark-mode pp.1104-1106, tech-dark-mode p.1113]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -89,6 +90,11 @@ class DarkModeFig1ViewController: BaseSampleViewController {
 - The UIKit sample sets the text "Light" for every style but `.light`, while the prose says the label reads "regular" (light mode) or dark mode. The Example keeps the book's code. [@tech-dark-mode pp.1104-1105]
 - **Not in the book:** how to tell a snapshot flip from a real change of style; the page explains only why it happens. [@tech-dark-mode p.1113]
 - **Not in the book:** the body of `BaseSampleViewController`, the sample project's base class. [@tech-dark-mode p.1104]
+
+## Since the book
+
+- **iOS 17:** `traitCollectionDidChange(_:)` is deprecated; observe the traits you need with `registerForTraitChanges(_:handler:)` instead. ([Apple: traitCollectionDidChange](https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange%28_:%29), [Apple: registerForTraitChanges](https://developer.apple.com/documentation/uikit/uitraitchangeobservable-67e94/registerfortraitchanges%28_:handler:%29), checked 2026-12-01)
+- **Book gap:** To force a style in UIKit, set `overrideUserInterfaceStyle` on a window, view or view controller; it applies to everything below it, and the default, `.unspecified`, inherits the style from the system or the parent. The `UIUserInterfaceStyle` Info.plist key set to `Light` opts the whole app out, which Apple advises only as a temporary measure. ([Apple: overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiviewcontroller/overrideuserinterfacestyle), [Apple: Choosing a specific interface style for your iOS app](https://developer.apple.com/documentation/uikit/choosing-a-specific-interface-style-for-your-ios-app), checked 2026-12-01)
 
 ## Related
 

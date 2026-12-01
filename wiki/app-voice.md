@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-voice pp.438-443, design-voice pp.447-450]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -53,6 +54,12 @@ Like different covers of one song, the same function can feel quite different de
 ## How to test
 
 - Show each alert and message over the screen it appears on, and read them together. A silly message over a formal screen means two tones are competing. [@design-voice p.448]
+
+## Since the book
+
+- **HIG:** Apple's Writing guidelines separate the two words the book treats as one: determine the app's voice from who you are talking to and how you want them to feel, keep it consistent, and then match the tone to the context, straightforward and direct in a serious situation such as an error, light and congratulatory when someone reaches a goal. ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
+- **HIG, 2025-12:** Capitalization is part of the voice: title case reads as formal, sentence case as casual. Choose one style per kind of element (all alerts, all headlines) and apply it consistently. ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
+- **HIG, 2026-09:** The Branding guidelines carry the brand's voice and tone into all written text (plain words, occasional exclamation marks and emoji for an encouraging voice), but limit how far the look goes: apply the accent color judiciously and minimize it on controls, consider moving brand color into the content layer beneath the Liquid Glass controls, a custom font can work well for headlines with system fonts for body text, and has to stay legible and support Dynamic Type and bold text, and keep the sizing, placement and behavior of customized components familiar. ([Apple: Branding](https://developer.apple.com/design/human-interface-guidelines/branding), checked 2026-12-01)
 
 ## Related
 

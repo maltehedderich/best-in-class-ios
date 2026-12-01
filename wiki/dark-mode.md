@@ -7,7 +7,8 @@ domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-color pp.532-534, tech-dark-mode pp.1102-1104, tech-dark-mode p.1106, tech-dark-mode pp.1113-1115]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -53,6 +54,13 @@ Reading the style in code, and the flips it goes through when the app moves to t
 - To see elevation, open Mail's compose sheet on an iPhone with dark mode on and compare its black with the black of the view behind it. [@design-color p.534]
 
 Environment Overrides is described on [Testing Dynamic Type](dynamic-type-testing.md). The full review is the [Dark Mode checklist](dark-mode-checklist.md).
+
+## Since the book
+
+- **iOS 26:** Sheets adopt Liquid Glass: a larger corner radius, half sheets inset from the display edges so content peeks through, and a more opaque look at full height. The HIG still describes base and elevated background colors for sheets and popovers in Dark Mode, and asks you to prefer the system background colors so that separation shows. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode), checked 2026-12-01)
+- **iOS 27:** The Dark Mode options moved to Settings > Appearance (Display & Brightness in iOS 26 and earlier), with Automatic and a schedule. Apple documents the quick switch in Control Center, not Notification Center: touch and hold the brightness bar, or add the Dark Mode control. ([Apple: Use Dark Mode on your iPhone and iPad](https://support.apple.com/en-us/108350), checked 2026-12-01)
+- **iOS 17:** Apple documents setting the elevation, not only reading it: assign `.elevated` to `userInterfaceLevel` in a view's or view controller's `traitOverrides` to make part of the UI stand out. Read it with `traitCollection.userInterfaceLevel` (`UIUserInterfaceLevel.base` or `.elevated`); the system assigns `.elevated` to alerts and popovers. ([Apple: UIMutableTraits.userInterfaceLevel](https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacelevel), [Apple: traitOverrides](https://developer.apple.com/documentation/uikit/uiview/traitoverrides-fd9z), [Apple: UITraitCollection.userInterfaceLevel](https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel), checked 2026-12-01)
+- **Book gap:** An image set in the asset catalog takes light, dark and high-contrast variants through its Appearance attributes; the system draws the matching variant and redraws it when the setting changes. Symbol and template images need no separate variants. ([Apple: Providing images for different appearances](https://developer.apple.com/documentation/uikit/providing-images-for-different-appearances), checked 2026-12-01)
 
 ## Related
 

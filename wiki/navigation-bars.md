@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.467]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -61,6 +62,15 @@ The trailing items depend on the context more than any other part [@design-bars 
 - Two chapters frame a segmented control in the title view differently. The bars chapter says it can help flatten navigation, as in Phone's Recents [@design-bars pp.472-473]; the navigation chapter says segmented controls are not meant for navigation, only for switching data of the current context in and out [@design-navigation p.467].
 - **Not in the book:** the chapter names `UIBarButtonItem` and `.toolbar` for the leading and trailing items but prints no code for either, and names no API for the title view, the large title or the item prompt. [@design-bars pp.470-472]
 - **Not in the book:** the chapter only says that robust APIs exist for custom push and pop transitions and does not name them; Wallet's transition and Photos' item placement are not shown, so their exact behavior cannot be recovered. [@design-bars pp.486-487] Building custom transitions: [Custom view controller transitions](custom-view-controller-transitions.md).
+
+## Since the book
+
+- **iOS 26:** The HIG has no page of its own for navigation bars; its Toolbars page covers the top toolbar, "sometimes called a navigation bar". Its items sit on Liquid Glass in groups, and the HIG asks for few custom backgrounds and tints, the standard Back and Close symbols rather than text labels, and large titles (`prefersLargeTitles`) to keep people oriented. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), checked 2026-12-01)
+- **HIG, 2026-03:** The HIG now gives firm advice for modal views: in a single-view sheet, Cancel goes on the leading edge of the top toolbar and Done on the trailing edge, and a Done button always comes with Cancel or Back. ([Apple: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), checked 2026-12-01)
+- **iOS 26:** Give one key action such as Done the `.prominent` style (`UIBarButtonItem.Style.prominent`) on the trailing side. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: UIBarButtonItem.Style.prominent](https://developer.apple.com/documentation/uikit/uibarbuttonitem/style-swift.enum/prominent), checked 2026-12-01)
+- **Book gap:** The title view is `titleView` on `UINavigationItem`, or a `ToolbarItem` with the `principal` placement in SwiftUI, which takes precedence over `navigationTitle(_:)`. The large title needs `prefersLargeTitles` on the bar and `largeTitleDisplayMode` on the item; in SwiftUI it is `toolbarTitleDisplayMode(_:)`. The item prompt is `prompt`. ([Apple: UINavigationItem](https://developer.apple.com/documentation/uikit/uinavigationitem), [Apple: principal](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/principal), [Apple: UINavigationBar.prefersLargeTitles](https://developer.apple.com/documentation/uikit/uinavigationbar/preferslargetitles), [Apple: toolbarTitleDisplayMode(_:)](https://developer.apple.com/documentation/swiftui/view/toolbartitledisplaymode(_:)), checked 2026-12-01)
+- **iOS 26:** A navigation bar can show a subtitle: `subtitle`, `largeTitle` and `largeSubtitle` on `UINavigationItem`; `navigationSubtitle(_:)` and the `subtitle` and `largeSubtitle` toolbar placements in SwiftUI. ([Apple: UINavigationItem.subtitle](https://developer.apple.com/documentation/uikit/uinavigationitem/subtitle), [Apple: largeSubtitle](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/largesubtitle), checked 2026-12-01)
+- **iOS 27:** In SwiftUI, `visibilityPriority(_:)` decides which toolbar items move into the overflow menu first when space runs out, `ToolbarOverflowMenu` holds actions that always go there, and the `topBarPinnedTrailing` placement pins an item to the trailing edge. `toolbarMinimizationBehavior(_:for:)` lets the navigation bar minimize on scroll. ([Apple: visibilityPriority](https://developer.apple.com/documentation/swiftui/toolbarcontent/visibilitypriority%28_:%29), [Apple: ToolbarOverflowMenu](https://developer.apple.com/documentation/swiftui/toolbaroverflowmenu), [Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), checked 2026-12-01)
 
 ## Related
 

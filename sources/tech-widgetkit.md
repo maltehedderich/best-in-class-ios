@@ -45,12 +45,12 @@ WidgetKit puts glanceable, timely app content on the Home Screen, Lock Screen, S
 ## Derived pages
 
 <!-- generated:derived -->
-- [Widgets](../wiki/widgets.md) · topic · pp.1378-1387, p.1391, pp.1396-1398, pp.1400-1402
+- [Widgets](../wiki/widgets.md) (updated) · topic · pp.1378-1387, p.1391, pp.1396-1398, pp.1400-1402
 - [App Groups](../wiki/app-groups.md) · api · pp.1393-1396
-- [Interactive widgets](../wiki/interactive-widgets.md) · api · pp.1382-1385, pp.1393-1396, p.1406
-- [Smart Stack relevance](../wiki/smart-stack-relevance.md) · api · pp.1402-1406
-- [TimelineProvider and the widget building blocks](../wiki/timelineprovider.md) · api · pp.1382-1384, pp.1387-1392, p.1396, pp.1398-1400
-- [Add a widget](../wiki/add-a-widget.md) · playbook · pp.1378-1406
-- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.1378-1382
-- [Widget checklist](../wiki/widget-checklist.md) · checklist · pp.1378-1406
+- [Interactive widgets](../wiki/interactive-widgets.md) (updated) · api · pp.1382-1385, pp.1393-1396, p.1406
+- [Smart Stack relevance](../wiki/smart-stack-relevance.md) (updated) · api · pp.1402-1406
+- [TimelineProvider and the widget building blocks](../wiki/timelineprovider.md) (updated) · api · pp.1382-1384, pp.1387-1392, p.1396, pp.1398-1400
+- [Add a widget](../wiki/add-a-widget.md) (updated) · playbook · pp.1378-1406
+- [Surface app content across the system](../wiki/surface-app-content.md) (updated) · playbook · pp.1378-1382
+- [Widget checklist](../wiki/widget-checklist.md) (updated) · checklist · pp.1378-1406
 <!-- /generated:derived -->

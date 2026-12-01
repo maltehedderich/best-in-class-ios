@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cksyncengine pp.1078-1087, tech-cksyncengine pp.1093-1094, tech-cksyncengine p.1098]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -139,6 +140,11 @@ Queue the zone on an account change, as the book does: `mySyncEngine.state.add(p
 - **Not in the book:** the bodies of `cachedToken()`, `store.saveSyncToken`, `handleAccountChange`, `store.park(for:)`, `store.load()` and `store.save(_:)`. The listings call them without printing them. [@tech-cksyncengine pp.1083-1085]
 - The zone call names the engine `mySyncEngine` and passes `MyZone`, where other samples use `engine`. [@tech-cksyncengine p.1086]
 - The apply loop calls the model's update method `updateWith(record:)`; the full example names it differently, see [A CKSyncEngine sync layer, end to end](cksyncengine-sync-layer.md#gotchas). [@tech-cksyncengine p.1085]
+
+## Since the book
+
+- **Book gap:** `CKSyncEngine.State.Serialization` conforms to `Encodable`, `Decodable` and `Sendable`, so encode it (as the example's JSON encoder does) before you write it to `UserDefaults` or a file. The engine does not persist its state: save each `stateUpdate` alongside the fetched changes it belongs to, and pass it back in `stateSerialization` at the next launch. ([Apple: CKSyncEngine.State.Serialization](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/state-swift.class/serialization), [Apple: CKSyncEngine.Event.StateUpdate](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event/stateupdate), checked 2026-12-01)
+- **Book gap:** Each batch is one network request, capped at 250 records (saves plus deletes); a larger one fails with `limitExceeded`. `init(pendingChanges:recordProvider:)` stops when the batch is full and leaves the rest in `pendingRecordZoneChanges` for the next call. A batch with changes outside `context.options.scope` fails the send with `invalidArguments`. ([Apple: CKSyncEngine](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5), [Apple: init(pendingChanges:recordProvider:)](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/recordzonechangebatch/init(pendingchanges:recordprovider:)), checked 2026-12-01)
 
 ## Related
 

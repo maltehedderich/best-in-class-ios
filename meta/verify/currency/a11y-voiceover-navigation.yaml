@@ -1,0 +1,127 @@
+cluster: a11y-voiceover-navigation
+checked: 2026-12-01
+pages:
+  - slug: screen-change-notifications
+    currency: updated
+    claims:
+      - id: a11y-navigation:V3
+        verdict: unverified
+        note: "screenChanged and AccessibilityNotification.ScreenChanged take an untyped optional element; Apple's documentation says nothing about passing a SwiftUI view or the SwiftValue warning."
+      - id: a11y-navigation:V4
+        verdict: not-on-page
+        note: "The page names no VoiceOver gestures; voiceover-gestures owns them."
+    questions:
+      - id: Q-080dc6
+        verdict: undocumented
+        note: "UIAccessibility.Notification.layoutChanged and AccessibilityNotification.LayoutChanged only say the element parameter is optional; neither says what VoiceOver focuses when it is nil."
+    extra: 2
+  - slug: flattening-accessibility-hierarchy
+    currency: current
+    claims: []
+    questions: []
+    extra: 0
+  - slug: accessibilityelement-children
+    currency: current
+    claims:
+      - id: a11y-rotor:V3
+        verdict: unverified
+        note: "Apple's documentation does not say which SwiftUI views carry the container trait on their own; its accessibilityRotor example applies .contain to a ScrollView around a LazyVStack (added as a Book gap bullet)."
+    questions:
+      - id: Q-278391
+        verdict: answered
+        note: "The combine reference says properties of all non-hidden children merge, not all traits are merged, and a default action may become a named action; its example holds a Button. What VoiceOver reads is not documented."
+        source: https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine
+    extra: 2
+  - slug: accessible-modal-dismissal
+    currency: updated
+    claims:
+      - id: a11y-navigation:V1
+        verdict: not-on-page
+        note: "The page does not hide views; voiceover-reading-order owns accessibility(hidden:)."
+      - id: a11y-navigation:V2
+        verdict: outdated
+        note: "SwiftUI has had AccessibilityActionKind.escape since iOS 13, used with accessibilityAction(_:_:) to dismiss a modal view or cancel an operation."
+        source: https://developer.apple.com/documentation/swiftui/accessibilityactionkind/escape
+      - id: a11y-navigation:V4
+        verdict: holds
+        note: "Apple's VoiceOver gesture guide still lists the two-finger scrub (a Z) to dismiss an alert or return to the previous screen."
+        source: https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios
+    questions:
+      - id: Q-c64cf7
+        verdict: answered
+        note: "accessibilityViewIsModal is declared as a settable Bool ({ get set }) on NSObject, so the view can set it instead of overriding it; the reference has no discussion."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityviewismodal
+    extra: 1
+  - slug: accessible-gesture-controls
+    currency: current
+    claims:
+      - id: a11y-navigation:V4
+        verdict: not-on-page
+        note: "The page names the escape gesture and Screen Curtain but not their gestures; voiceover-gestures owns them."
+    questions:
+      - id: Q-da3bdf
+        verdict: answered
+        note: "accessibilityAction(_:_:) with the default kind, accessibilityAdjustableAction(_:), and Apple's accessibilityRepresentation example with a Slider for a custom slider. Answered here; make-a-custom-control-accessible is a playbook for the later round."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)
+      - id: Q-aeb34b
+        verdict: answered
+        note: "UIAccessibility.isVoiceOverRunning with voiceOverStatusDidChangeNotification in UIKit, the accessibilityVoiceOverEnabled environment value in SwiftUI."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibility/isvoiceoverrunning
+    extra: 2
+  - slug: accessible-navigation
+    currency: current
+    claims:
+      - id: a11y-navigation:V1
+        verdict: not-on-page
+        note: "The page says to hide decorative elements but names no modifier; voiceover-reading-order owns accessibility(hidden:)."
+      - id: a11y-navigation:V4
+        verdict: not-on-page
+        note: "The page's two-finger swipe down is the book's example of an app's own hidden gesture, not a VoiceOver gesture."
+    questions: []
+    extra: 0
+  - slug: voiceover-reading-order
+    currency: updated
+    claims:
+      - id: a11y-navigation:V1
+        verdict: outdated
+        note: "Apple's documentation marks accessibility(hidden:) deprecated (iOS 27.3, in beta on the check date) and names accessibilityHidden(_:) (iOS 14) as the replacement."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibility(hidden:)
+      - id: a11y-swiftui:V2
+        verdict: unverified
+        note: "Apple's canvas article (Interacting with previews in the canvas) mentions no accessibility inspector in previews; the standalone Accessibility Inspector navigates elements in accessibility order, but nothing confirms the preview tab the book describes."
+      - id: a11y-navigation:V4
+        verdict: not-on-page
+        note: "The page names no VoiceOver gestures."
+    questions:
+      - id: Q-eb22ef
+        verdict: answered
+        note: "UIKit has no sort priority; Apple's VoiceOver guide fixes order by grouping elements, e.g. into a UIAccessibilityElement, supplied through accessibilityElements."
+        source: https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app
+    extra: 1
+  - slug: accessibility-scrolling
+    currency: current
+    claims:
+      - id: a11y-navigation:V2
+        verdict: not-on-page
+        note: "The page names accessibilityPerformEscape() only to compare return values; it says nothing about SwiftUI."
+      - id: a11y-navigation:V4
+        verdict: holds
+        note: "Apple's VoiceOver gesture guide still lists three-finger swipes to scroll one page and the two-finger swipe down to read from the selected item."
+        source: https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios
+      - id: a11y-reading:V1
+        verdict: holds
+        note: "UIAccessibilityScrollDirection is current; the notification's Swift name is UIAccessibility.Notification.pageScrolled, which the page's code uses."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pagescrolled
+    questions:
+      - id: Q-3bb9ca
+        verdict: answered
+        note: "The gesture guide names each three-finger swipe by its page scroll (swipe down scrolls up, and so on), and the scroll direction cases name the direction the user scrolls; causesPageTurn sends next. No page maps swipes to cases in one table."
+        source: https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios
+    extra: 2
+handoff:
+  - slug: make-a-custom-control-accessible
+    note: "For the playbook round (Q-da3bdf, step 6): the SwiftUI route for a drag or slide control is accessibilityAction(_:_:) with the default kind or accessibilityAdjustableAction(_:); Apple's accessibilityRepresentation example stands a Slider in for a custom slider. Bullet on accessible-gesture-controls."
+    source: https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)
+  - slug: accessibility-audit-checklist
+    note: "For the checklist round: the escape items name only accessibilityPerformEscape; SwiftUI popups can answer the escape gesture with accessibilityAction(_:_:) and the escape kind (iOS 13). Bullet on accessible-modal-dismissal."
+    source: https://developer.apple.com/documentation/swiftui/accessibilityactionkind/escape

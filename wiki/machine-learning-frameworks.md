@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1163-1172, tech-machine-learning p.1176, tech-machine-learning p.1179, tech-machine-learning p.1188]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -57,6 +58,16 @@ What each task framework can do, as the book lists it:
 - The Natural Language example calls the framework small and focused on identifying a language, yet the overview lists seven capabilities for it. [@tech-machine-learning pp.1171-1172; @tech-machine-learning p.1176]
 - **Not in the book:** the Core ML and Create ML sections print no code for adding a model to an app or calling it. [@tech-machine-learning pp.1165-1169]
 - **Not in the book:** the Vision list names over 20 capabilities but not the request types that provide them. [@tech-machine-learning pp.1169-1171]
+
+## Since the book
+
+- **iOS 18:** Vision has a Swift-only API next to the original one, which stays documented: `ImageRequestHandler` and request types that conform to `VisionRequest`, built on Swift concurrency. It added `CalculateImageAestheticsScoresRequest`, which the book's capability list lacks. ([Apple: Vision updates](https://developer.apple.com/documentation/updates/vision), [Apple: Vision](https://developer.apple.com/documentation/vision), checked 2026-12-01)
+- **iOS 26:** Vision adds `RecognizeDocumentsRequest`, which returns a document's structure (paragraphs, tables, lists) as `DocumentObservation`, and `DetectLensSmudgeRequest`. ([Apple: Vision updates](https://developer.apple.com/documentation/updates/vision), [Apple: RecognizeDocumentsRequest](https://developer.apple.com/documentation/vision/recognizedocumentsrequest), checked 2026-12-01)
+- **iOS 27:** Animal recognition (`RecognizeAnimalsRequest`) still knows only cats and dogs: next to the `Animal` enum (`cat`, `dog`; iOS 18), Apple lists an `Identifier` enum (iOS 27) with `cat`, `catHead`, `dog` and `dogHead`. ([Apple: RecognizeAnimalsRequest.Animal](https://developer.apple.com/documentation/vision/recognizeanimalsrequest/animal), [Apple: RecognizeAnimalsRequest.Identifier](https://developer.apple.com/documentation/vision/recognizeanimalsrequest/identifier), checked 2026-12-01)
+- **iOS 26:** Speech adds `SpeechAnalyzer` with the `SpeechTranscriber` and `DictationTranscriber` modules. Their transcription does not send the user's audio to Apple's servers; the models download through `AssetInventory`, and the speech permission flow applies to `SFSpeechRecognizer`. See [Speech recognition](sfspeechrecognizer.md). ([Apple: Asking Permission to Use Speech Recognition](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition), [Apple: SpeechAnalyzer](https://developer.apple.com/documentation/speech/speechanalyzer), [Apple: DictationTranscriber](https://developer.apple.com/documentation/speech/dictationtranscriber), checked 2026-12-01)
+- **iOS 26:** The Foundation Models framework gives apps the on-device language model behind Apple Intelligence (`SystemLanguageModel`) for text tasks such as summarization and entity extraction; it needs a device that supports Apple Intelligence. iOS 27 adds Private Cloud Compute and other model providers. ([Apple: Foundation Models](https://developer.apple.com/documentation/foundationmodels), [Apple: Foundation Models updates](https://developer.apple.com/documentation/updates/foundationmodels), checked 2026-12-01)
+- **iOS 27:** Core AI runs neural network models with the latest architectures on Apple silicon; Core ML remains for other model types, such as decision trees, and still underlies Vision, Natural Language, Speech and Sound Analysis. ([Apple: Core AI](https://developer.apple.com/documentation/coreai), [Apple: Core ML](https://developer.apple.com/documentation/coreml), checked 2026-12-01)
+- **Book gap:** To use a Core ML model, add it to the Xcode project; Xcode generates a class with an initializer and a `prediction` method for the model's inputs and outputs. In Vision each capability is a request type (`ClassifyImageRequest`, `DetectBarcodesRequest`, `RecognizeTextRequest` and so on), and `CoreMLRequest` runs your own image model. ([Apple: Integrating a Core ML Model into Your App](https://developer.apple.com/documentation/coreml/integrating-a-core-ml-model-into-your-app), [Apple: CoreMLRequest](https://developer.apple.com/documentation/vision/coremlrequest), checked 2026-12-01)
 
 ## Related
 

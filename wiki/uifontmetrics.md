@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.201-207, ux-text pp.934-935]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -98,6 +99,12 @@ self.layer.borderWidth = ScaleElement.borderWidth.scaledElementSize()
 - **Not in the book:** the control's declarations (`widthConstraint`, `heightConstraint`, `textLabel`, `subs`) are not printed. [@a11y-dynamic-type pp.205-207]
 - **Not in the book:** how the font file `alarmclock` or `Futuro-Bold` gets into the app; no chapter explains it. [@a11y-dynamic-type p.202; @ux-text p.934] The sample project's Info.plist, converted to Swift on [plutil](plutil.md), lists `alarmclock.ttf` under `UIAppFonts` without comment.
 - **Not in the book:** which text style suits a border width or a corner radius; every `scaledValue` sample uses `UIFontMetrics.default`. [@a11y-dynamic-type pp.204-205]
+
+## Since the book
+
+- **Book gap:** Apple's reference says `adjustsFontForContentSizeCategory` takes effect only on a font from `preferredFont(forTextStyle:)` or from a `UIFontMetrics` scaling method, so a scaled custom font with the flag set follows size changes like a preferred font. Pass `scaledFont(for:)` the custom font at the size that suits the default Large setting. ([Apple: adjustsFontForContentSizeCategory](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory), [Apple: Scaling fonts automatically](https://developer.apple.com/documentation/uikit/scaling-fonts-automatically), checked 2026-12-01)
+- **Book gap:** `UIFontMetrics` also has `scaledFont(for:maximumPointSize:)`, which caps the scaled font at a point size, and `scaledFont(for:compatibleWith:)` and `scaledValue(for:compatibleWith:)`, which scale for a given trait collection. Apple describes `scaledValue(for:)` as a way to scale the height of visual elements that contain text, such as a button's background. ([Apple: UIFontMetrics](https://developer.apple.com/documentation/uikit/uifontmetrics), [Apple: scaledValue(for:)](https://developer.apple.com/documentation/uikit/uifontmetrics/scaledvalue(for:)), checked 2026-12-01)
+- **Book gap:** In SwiftUI, the `ScaledMetric` property wrapper scales a number with Dynamic Type, with the default scaling or relative to the text style passed to `init(wrappedValue:relativeTo:)`; Apple's custom-font article scales padding relative to `body` with it. ([Apple: ScaledMetric](https://developer.apple.com/documentation/swiftui/scaledmetric), [Apple: Applying custom fonts to text](https://developer.apple.com/documentation/swiftui/applying-custom-fonts-to-text), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-undo pp.812-817, ux-undo pp.823-831, design-feedback pp.515-517, tech-drag-and-drop pp.1139-1140]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -108,6 +109,15 @@ override var editingInteractionConfiguration: UIEditingInteractionConfiguration 
 - Swipe with three fingers in both directions: a banner should name the undo or the redo. [@ux-undo pp.815-816]
 - With a hardware keyboard attached, press the undo and redo shortcuts. [@ux-undo p.816]
 - If you show buttons, empty the undo and the redo stack in turn: each button should be disabled while it has nothing to do. [@ux-undo pp.828-829]
+
+## Since the book
+
+- **iOS 27:** Apple's iPhone User Guide for iOS 27 describes the gesture differently from the table above: swipe left with three fingers, then tap the Undo button or Undo at the top of the screen; swipe right, then Redo, to redo. Test with the direction Apple documents. ([Apple Support: Select, edit, and move text on iPhone](https://support.apple.com/guide/iphone/select-edit-and-move-text-iph1a9cae52c/ios), checked 2026-12-01)
+- **HIG, 2025-06:** The HIG's standard keyboard shortcuts list Command-Z for Undo and Shift-Command-Z for Redo; they have no Command-R for redo. ([Apple: Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards), [Apple: Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo), checked 2026-12-01)
+- **iOS 26:** Toolbars, including the top toolbar that iOS sometimes calls a navigation bar, take on a Liquid Glass appearance. The HIG still says to provide undo and redo buttons only when necessary, with the standard system symbols, in a toolbar. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo), checked 2026-12-01)
+- **HIG, 2025-06:** The HIG's table of symbols for common actions gives `arrow.uturn.backward` for Undo and `arrow.uturn.forward` for Redo. ([Apple: Icons](https://developer.apple.com/design/human-interface-guidelines/icons), checked 2026-12-01)
+- **Book gap:** People can turn Shake to Undo off; read the setting with `UIAccessibility.isShakeToUndoEnabled`, which strengthens the case for visible buttons. An app turns the shake alert off with `applicationSupportsShakeToEdit` on `UIApplication` (default `true`). ([Apple: isShakeToUndoEnabled](https://developer.apple.com/documentation/uikit/uiaccessibility/isshaketoundoenabled), [Apple: applicationSupportsShakeToEdit](https://developer.apple.com/documentation/uikit/uiapplication/applicationsupportsshaketoedit), checked 2026-12-01)
+- **iOS 26:** App Intents adds `UndoableIntent`, which gives an intent an `UndoManager` so people can undo from the app's interface what the intent did. The API changes to `UndoManager` itself are on [UndoManager](undomanager.md#since-the-book). ([Apple: UndoableIntent](https://developer.apple.com/documentation/appintents/undoableintent), checked 2026-12-01)
 
 ## Related
 

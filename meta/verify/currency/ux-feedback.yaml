@@ -1,0 +1,146 @@
+cluster: ux-feedback
+checked: 2026-12-01
+pages:
+  - slug: micro-animations
+    currency: updated
+    claims:
+      - id: ux-micro-animations:V2
+        verdict: not-on-page
+        note: "The popped-up key is one row of the Examples table, a dated illustration of a micro animation; no rule depends on the keyboard's current look."
+      - id: ux-micro-animations:V3
+        verdict: not-on-page
+        note: "The AirPods banner is an illustration in the Examples table; no rule depends on the current banner motion."
+      - id: ux-micro-animations:V4
+        verdict: changed
+        note: "iOS 26 refreshed standard controls, which come to life on interaction and offer glass button styles; the HIG still requires a press state on custom buttons, so the rule to keep stock tap feedback stands."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: ux-micro-animations:V1
+        verdict: holds
+        note: "The iPhone User Guide still offers Settings > Sounds & Haptics > Keyboard Feedback with Sound, Haptic or both."
+        source: https://support.apple.com/guide/iphone/change-sounds-and-vibrations-iph07c867f28/ios
+      - id: ux-micro-animations:V5
+        verdict: not-on-page
+        note: "Messages' Delivered label is an illustration in the Examples table; no rule depends on its current behavior."
+      - id: ux-micro-animations:V6
+        verdict: not-on-page
+        note: "The Settings row fade is an illustration in the Examples table; the deselect-on-pop rule is owned by row-selection-on-pop."
+    questions:
+      - id: Q-871a5d
+        verdict: answered
+        note: "Answered with a Book gap bullet: SwiftUI withAnimation(_:_:) and animation(_:value:) with Animation presets, UIKit UIViewPropertyAnimator; the HIG Motion page asks for brief, precise feedback animation but gives no duration."
+        source: https://developer.apple.com/documentation/swiftui/animation
+      - id: Q-cc940a
+        verdict: answered
+        note: "HIG Motion: make motion optional, never the only carrier of information, supplemented with haptics and audio. Reduce Motion APIs stay on reduce-motion, which the page links."
+        source: https://developer.apple.com/design/human-interface-guidelines/motion
+      - id: Q-d199a7
+        verdict: not-currency
+        note: "About the book's truncated printed link."
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 0
+  - slug: haptics
+    currency: current
+    claims:
+      - id: design-feedback:V3
+        verdict: not-on-page
+        note: "The tool picker appears on undo-and-redo and pkcanvasview, not on this page."
+      - id: ux-haptics:V2
+        verdict: holds
+        note: "HIG: switches, sliders and pickers play haptics automatically on supported iPhones; buttons are not listed among them."
+        source: https://developer.apple.com/design/human-interface-guidelines/playing-haptics
+      - id: ux-haptics:V1
+        verdict: holds
+        note: "Keyboard Feedback with a Haptic option is still in Settings > Sounds & Haptics."
+        source: https://support.apple.com/guide/iphone/change-sounds-and-vibrations-iph07c867f28/ios
+      - id: ux-haptics:V3
+        verdict: holds
+        note: "GCController.haptics (GCDeviceHaptics) still creates a CHHapticEngine for a controller's actuators with createEngine(withLocality:)."
+        source: https://developer.apple.com/documentation/gamecontroller/gcdevicehaptics
+    questions:
+      - id: Q-afe14a
+        verdict: answered
+        note: "SwiftUI plays haptics with sensoryFeedback(_:trigger:) (iOS 17); Core Haptics and controller engines answered in Book gap bullets. The body of AppPrefs.hapticsEnabled() is the book's own code."
+        source: https://developer.apple.com/documentation/applepencil/playing-haptic-feedback-in-your-app
+    extra: 0
+  - slug: haptic-feedback-generators
+    currency: updated
+    claims:
+      - id: ux-haptics:V2
+        verdict: not-on-page
+        note: "The page does not say which stock controls play haptics; haptics owns that claim."
+    questions:
+      - id: Q-2eaa53
+        verdict: answered
+        note: "prepare() keeps the Taptic Engine ready for seconds and should come before the event, not right before the trigger; case names light, medium, heavy, rigid, soft and success, warning, error."
+        source: https://developer.apple.com/documentation/uikit/uifeedbackgenerator/prepare()
+    extra: 2
+  - slug: undo-and-redo
+    currency: updated
+    claims:
+      - id: ux-undo:V5
+        verdict: changed
+        note: "Toolbars float on Liquid Glass since iOS 26; the HIG still says undo and redo buttons only when necessary, with system symbols, in a toolbar."
+        source: https://developer.apple.com/design/human-interface-guidelines/undo-and-redo
+      - id: design-feedback:V3
+        verdict: unverified
+        note: "PKToolPicker is still a draggable palette, but its reference does not mention undo and redo buttons, so their presence could not be confirmed."
+      - id: ux-undo:V1
+        verdict: changed
+        note: "The iOS 27 iPhone User Guide says to swipe left with three fingers and then tap Undo at the top of the screen, which differs from the page's direction and banner. The shake alert and edit menu looks are not documented."
+        source: https://support.apple.com/guide/iphone/select-edit-and-move-text-iph1a9cae52c/ios
+      - id: ux-undo:V3
+        verdict: changed
+        note: "The APIs remain and are not deprecated; iOS 26 makes UndoManager MainActor-bound, adds typed messages and UndoableIntent. Bulleted here for UndoableIntent and on undomanager for the API changes."
+        source: https://developer.apple.com/documentation/updates/foundation
+      - id: ux-undo:V4
+        verdict: holds
+        note: "SwiftUI documents no shake or undo-alert API; the shake undo UI is UIKit's, switched by applicationSupportsShakeToEdit."
+        source: https://developer.apple.com/documentation/uikit/uiapplication/applicationsupportsshaketoedit
+      - id: ux-undo:V6
+        verdict: holds
+        note: "editingInteractionConfiguration and UIEditingInteractionConfiguration.none still exist without deprecation; Apple's pages print no description of what none turns off."
+        source: https://developer.apple.com/documentation/uikit/uieditinginteractionconfiguration/none
+      - id: ux-undo:V2
+        verdict: outdated
+        note: "The HIG's standard shortcuts give Shift-Command-Z for Redo and no Command-R."
+        source: https://developer.apple.com/design/human-interface-guidelines/keyboards
+    questions:
+      - id: Q-1a594a
+        verdict: answered
+        note: "The HIG's common-action symbols give arrow.uturn.forward for Redo. The representable's body is the book's own unprinted code."
+        source: https://developer.apple.com/design/human-interface-guidelines/icons
+    extra: 1
+  - slug: undomanager
+    currency: updated
+    claims:
+      - id: ux-undo:V5
+        verdict: not-on-page
+        note: "Button placement and symbols are on undo-and-redo; this page only binds button state to canUndo and canRedo."
+      - id: ux-undo:V3
+        verdict: changed
+        note: "No undo API is deprecated, but iOS 26 makes UndoManager and its handler MainActor-isolated and adds typed notification messages and a LocalizedStringResource setActionName(_:)."
+        source: https://developer.apple.com/documentation/foundation/undomanager
+      - id: ux-undo:V6
+        verdict: not-on-page
+        note: "editingInteractionConfiguration is on undo-and-redo."
+    questions:
+      - id: Q-d47563
+        verdict: answered
+        note: "SwiftUI provides the environment value undoManager (optional, nil where undo is unsupported); UIKit's responder undoManager returns the window's shared manager. The helper's body is the book's own code."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/undomanager
+      - id: Q-5ff570
+        verdict: not-currency
+        note: "About the page's layout, not about iOS."
+    extra: 1
+handoff:
+  - slug: facts
+    note: "UndoableIntent is available from iOS 26.0 (the Foundation updates list it in June 2025), while facts.md lists it among the iOS 27 App Intents additions."
+    source: https://developer.apple.com/documentation/appintents/undoableintent
+  - slug: facts
+    note: "iOS 27.0 (released) deprecates UIFeedbackGenerator init() and UIImpactFeedbackGenerator init(style:) in favor of init(view:) and init(style:view:) (iOS 17.5); unlike the 27.3 beta deprecations, this one can be written as deprecated in iOS 27."
+    source: https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init()
+  - slug: pkcanvasview
+    note: "PKToolPicker's reference describes a draggable palette and does not mention undo and redo buttons; iOS 18 adds init(toolItems:) and custom tool items (PKToolPickerCustomItem) and accessoryItem."
+    source: https://developer.apple.com/documentation/pencilkit/pktoolpicker

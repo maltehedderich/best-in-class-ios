@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-launch-time pp.627-629, ux-launch-time pp.632-635, ux-launch-time p.637]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -72,6 +73,14 @@ FileManager.default.urls(for:
 
 - Launch a few apps from your Home Screen and get a feel for which come close to half a second; some will feel snappy and some will not. [@ux-launch-time p.628]
 - Time cold launches, never resumes, of a Release build, with the methods on [Measuring launch time](measuring-launch-time.md). [@ux-launch-time p.629; @ux-launch-time p.635]
+
+## Since the book
+
+- **iOS 27:** Apps built with the latest SDK must use the UIKit scene-based life cycle or they fail to launch; since iOS 18.4 UIKit logs a warning for apps without it. The preference for scenes above is now a requirement; TN3187 describes the migration. ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **Book gap:** The callbacks run as `application(_:willFinishLaunchingWithOptions:)`, `application(_:didFinishLaunchingWithOptions:)`, then `scene(_:willConnectTo:options:)`. Apple puts UI work in the scene delegate (`scene(_:willConnectTo:options:)`, `sceneWillEnterForeground(_:)`, `sceneDidBecomeActive(_:)`) and app-wide services, such as a database layer, in the app delegate. ([Apple: About the app launch sequence](https://developer.apple.com/documentation/uikit/about-the-app-launch-sequence), checked 2026-12-01)
+- **Book gap:** A SwiftUI `App` reaches app delegate callbacks through `UIApplicationDelegateAdaptor`, and follows life-cycle changes through `ScenePhase` (`@Environment(\.scenePhase)`) instead of the app delegate. ([Apple: Migrating to the SwiftUI life cycle](https://developer.apple.com/documentation/swiftui/migrating-to-the-swiftui-life-cycle), [Apple: UIApplicationDelegateAdaptor](https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor), checked 2026-12-01)
+- **Book gap:** Retrieve only the data the initial view needs. If the app is restoring state, prepare the data for the restored view; if not, only for the default view. Initialize persistent storage, location services and similar on first use rather than at launch. ([Apple: Reducing your app’s launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), checked 2026-12-01)
+- **Book gap:** `.cachesDirectory` is for discardable cache files (`Library/Caches`) and `FileManager.default.temporaryDirectory` for temporary files; since iOS 16, `URL.applicationSupportDirectory` and `URL.cachesDirectory` return the same locations directly. ([Apple: cachesDirectory](https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/cachesdirectory), [Apple: temporaryDirectory](https://developer.apple.com/documentation/foundation/filemanager/temporarydirectory), [Apple: URL.applicationSupportDirectory](https://developer.apple.com/documentation/foundation/url/applicationsupportdirectory), [Apple: URL.cachesDirectory](https://developer.apple.com/documentation/foundation/url/cachesdirectory), checked 2026-12-01)
 
 ## Related
 

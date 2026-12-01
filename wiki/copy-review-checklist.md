@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-copy pp.541-551, design-voice pp.447-449]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -64,6 +65,11 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Every string that depends on a count has a singular and a plural form. [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 - [ ] **Run:** With one, two and three items, the text adapts each time, as a browser's tab menu adds "Close Both Tabs" or "Close All 3 Tabs" next to "Close This Tab". [@design-copy pp.549-550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
 - [ ] **Run:** Every countdown or timer, run down to its last unit, never reads "One Minutes Remaining". [@design-copy p.550] → [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md)
+
+## Since the book
+
+- **HIG:** For the voice items, Apple's Writing guidelines keep the voice consistent across the app but match the tone to the situation: straightforward and direct for an error, light and congratulatory when someone reaches a goal; see [App voice](app-voice.md). ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
+- **HIG:** For the developer-speak and label items, the same guidelines almost always want a verb on buttons and links, and no label too cute or clever ("Send" over "Let's do it!"). Error messages appear close to the problem, avoid blame, say what fixes it, and drop interjections such as "oops!"; robotic errors such as "Invalid name" are out too; see [Interface copy](interface-copy.md). ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
 
 ## Related
 

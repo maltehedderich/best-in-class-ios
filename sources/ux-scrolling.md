@@ -49,10 +49,10 @@ Smooth scrolling depends on finishing each frame inside the render loop's deadli
 ## Derived pages
 
 <!-- generated:derived -->
-- [Cell layout cost and blended layers](../wiki/cell-layout-and-blending.md) · topic · pp.666-670
+- [Cell layout cost and blended layers](../wiki/cell-layout-and-blending.md) (updated) · topic · pp.666-670
 - [Image decoding and downsampling](../wiki/image-downsampling.md) · topic · pp.671-675
-- [Prefetching, cell reuse and lazy stacks](../wiki/list-prefetching-and-lazy-stacks.md) · topic · pp.660-664
-- [Scrolling performance](../wiki/scrolling-performance.md) · topic · pp.653-660, pp.664-666, pp.670-671
-- [Polish a list screen](../wiki/polish-a-list-screen.md) · playbook · pp.660-664
-- [Launch and scrolling performance checklist](../wiki/performance-checklist.md) · checklist · pp.653-675
+- [Prefetching, cell reuse and lazy stacks](../wiki/list-prefetching-and-lazy-stacks.md) (updated) · topic · pp.660-664
+- [Scrolling performance](../wiki/scrolling-performance.md) (updated) · topic · pp.653-660, pp.664-666, pp.670-671
+- [Polish a list screen](../wiki/polish-a-list-screen.md) (updated) · playbook · pp.660-664
+- [Launch and scrolling performance checklist](../wiki/performance-checklist.md) (updated) · checklist · pp.653-675
 <!-- /generated:derived -->

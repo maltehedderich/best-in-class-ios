@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-preferences pp.285-289]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,11 @@ A view then reads it and passes it to the splash animation; read the Gotchas bef
 - p.285 says the splash view also fades out a blur view; the splash sample on p.287 only scales, with no blur in it. [@a11y-preferences p.285; @a11y-preferences p.287]
 - **Not in the book:** the key's `defaultValue` is a `static let` computed from `UIAccessibility`, and no sample updates it. The pages do not say whether `axAllowsBlurredAnimations` follows a change the user makes in Settings while the app runs, the way the system values do. [@a11y-preferences pp.286-287]
 - **Not in the book:** the setter is mentioned but not printed, and no sample writes the value into the environment. [@a11y-preferences pp.286-287]
+
+## Since the book
+
+- **iOS 18:** The `Entry()` macro, added in June 2024, declares a custom value in one line: attach `@Entry` to a property with a default value in an `EnvironmentValues` extension, with no separate key type. Apple lists it as available from iOS 13. ([Apple: Entry()](https://developer.apple.com/documentation/swiftui/entry()), [Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), checked 2026-12-01)
+- **Book gap:** Apple's `EnvironmentKey` example gives the property a setter, `set { self[MyEnvironmentKey.self] = newValue }`, and writes the value for a view and its subviews with `environment(_:_:)`. It does not say whether a `defaultValue` read from a system setting follows later changes. ([Apple: EnvironmentKey](https://developer.apple.com/documentation/swiftui/environmentkey), [Apple: environment(_:_:)](https://developer.apple.com/documentation/swiftui/view/environment(_:_:)), checked 2026-12-01)
 
 ## Related
 

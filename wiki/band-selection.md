@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [ipad]
 sources: [ux-pointer pp.908-909]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -67,6 +68,11 @@ myCustomGridView.addInteraction(bandInteraction)
 - The closure's case bodies are comments only, so the sample does not compile as printed (`switch` cases need a statement) and `[weak self]` captures nothing. Not compiled here. [@ux-pointer p.909]
 - **Not in the book:** how selection is applied to items in the custom case, and how to read the modifier flags the `.selecting` comment mentions. [@ux-pointer p.909]
 - **Not in the book:** what "the bulk selection gesture" requires beyond this delegate method; the sample calls it the two-finger gesture. [@ux-pointer pp.908-909]
+
+## Since the book
+
+- **Book gap:** In a custom view, read `selectionRect` in the handler to find the items under the band, and `initialModifierFlags` for keys held when the drag began; Apple's sample extends the selection when Shift is held and replaces it otherwise. `shouldBeginHandler` decides whether a band may start at a point. ([Apple: UIBandSelectionInteraction](https://developer.apple.com/documentation/uikit/uibandselectioninteraction), checked 2026-12-01)
+- **Book gap:** The bulk selection gesture is a two-finger pan; returning `true` from `collectionView(_:shouldBeginMultipleSelectionInteractionAt:)` allows it. Collection views that scroll both horizontally and vertically never recognize it, and without the method the system falls back to `allowsMultipleSelectionDuringEditing`. ([Apple: collectionView(_:shouldBeginMultipleSelectionInteractionAt:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:shouldbeginmultipleselectioninteractionat:)), checked 2026-12-01)
 
 ## Related
 

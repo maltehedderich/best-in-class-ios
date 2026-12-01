@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1055-1060, tech-cloudkit pp.1066-1068, tech-cloudkit pp.1072-1073, tech-cloudkit pp.1075-1078, tech-cksyncengine p.1078]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -109,6 +110,12 @@ Task {
 
 - Check record types, records, usage and reported issues in the CloudKit dashboard. [@tech-cloudkit p.1056]
 - Before release, confirm in the dashboard that the development schema is deployed to production. [@tech-cloudkit p.1072]
+
+## Since the book
+
+- **Apple docs:** Apple documents a different default than the rule above: a `CKOperation` runs at `QualityOfService.default`, which is discretionary, so the system schedules it by battery level and other factors and pauses it in Low Power Mode on iPhone. The seven days match the default `timeoutIntervalForResource` that `CKOperation.Configuration` refers to. ([Apple: CKOperation](https://developer.apple.com/documentation/cloudkit/ckoperation), [Apple: timeoutIntervalForResource](https://developer.apple.com/documentation/foundation/urlsessionconfiguration/timeoutintervalforresource), checked 2026-12-01)
+- **Book gap:** To set up a project, add the iCloud capability under Signing & Capabilities and select CloudKit; Xcode creates a container named after the bundle identifier with the prefix `iCloud.` and adds the Push Notifications capability. A container cannot be deleted or renamed. Check it in CloudKit Console at icloud.developer.apple.com. ([Apple: Enabling CloudKit in Your App](https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app), checked 2026-12-01)
+- **Book gap:** Apple names three ways to sync model objects: `NSPersistentCloudKitContainer` if you need no granular control over how and when data syncs or already use `NSPersistentContainer` (managed schema, local replica, public, private and shared databases); `CKSyncEngine` to keep control of the data while the engine schedules sync; or `CKDatabase` and operations for full control, with everything done by hand. SwiftData syncs through `NSPersistentCloudKitContainer` and needs the iCloud and Background Modes (Remote notifications) capabilities. ([Apple: Deciding whether CloudKit is right for your app](https://developer.apple.com/documentation/cloudkit/deciding-whether-cloudkit-is-right-for-your-app), [Apple: Syncing model data across a person's devices](https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices), checked 2026-12-01)
 
 ## Related
 

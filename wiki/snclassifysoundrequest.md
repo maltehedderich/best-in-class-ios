@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1181-1188]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -101,6 +102,10 @@ req.windowDuration = CMTime(seconds: 4, preferredTimescale: 1000)
   The book's call, `displayNameForLabel("acoustic_guitar")`, gives "Acoustic Guitar". [@tech-machine-learning p.1183]
 - Samples differ: p.1184 declares `lastestTimeStamp` (one `CMTime`), and pp.1185-1186 keep an array `timestamps`. [@tech-machine-learning pp.1184-1186]
 - **Not in the book:** `getVideoURL()` (p.1184) has no body, and `SNAudioStreamAnalyzer` has no sample. [@tech-machine-learning p.1184; @tech-machine-learning p.1187]
+
+## Since the book
+
+- **Book gap:** For a live stream, Apple's article starts an `AVAudioEngine`, creates `SNAudioStreamAnalyzer(format:)` with the input node's PCM format, adds the request and observer, and passes each buffer from a tap on the input node to `analyze(_:atAudioFramePosition:)`. If the input format changes, create a new analyzer. Microphone access needs `NSMicrophoneUsageDescription`. ([Apple: Classifying Sounds in an Audio Stream](https://developer.apple.com/documentation/soundanalysis/classifying-sounds-in-an-audio-stream), checked 2026-12-01)
 
 ## Related
 

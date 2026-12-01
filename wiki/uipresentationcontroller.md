@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-transitions pp.764-768]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

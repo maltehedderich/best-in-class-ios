@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-gestures pp.563-572]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,12 @@ Why complementary gestures work: the visible control keeps the action discoverab
 - **Not in the book:** the chapter allows edge gestures in games but does not say how a game claims an edge from the system. [@design-gestures p.564]
 - **Not in the book:** how long "tap and hold" lasts; the book says only "a specified amount of time". [@design-gestures p.567]
 - **Not in the book:** how a coaching tool tip should look or when it should appear. [@design-gestures p.570]
+
+## Since the book
+
+- **HIG:** Besides the standard gestures, the HIG lists gestures people expect on iOS and iPadOS: a three-finger swipe left or right for undo and redo, a three-finger pinch for copy and paste, a four-finger swipe to switch apps (iPadOS only), and shake for undo and redo. The three-finger swipe clashes with the book's Mail example. The HIG also says to add custom gestures only when necessary and to make them discoverable, straightforward, distinct, and never the only way to perform an important action. ([Apple: Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures), checked 2026-12-01)
+- **Book gap:** A long press is recognized after 0.5 seconds by default: `minimumPressDuration` on `UILongPressGestureRecognizer`, and the `minimumDuration` parameter of `onLongPressGesture(minimumDuration:maximumDistance:perform:onPressingChanged:)` in SwiftUI. ([Apple: minimumPressDuration](https://developer.apple.com/documentation/uikit/uilongpressgesturerecognizer/minimumpressduration), [Apple: onLongPressGesture](https://developer.apple.com/documentation/swiftui/view/onlongpressgesture%28minimumduration:maximumdistance:perform:onpressingchanged:%29), checked 2026-12-01)
+- **Book gap:** TipKit (iOS 17) shows coaching tips: define a `Tip` with display `rules`, show it inline with `TipView` or attached to a control with `popoverTip(_:arrowEdge:action:)`, and limit how often tips appear with `displayFrequency(_:)`. Apple says to use tips sparingly, for features people have not found on their own, and not to guide people through the app. ([Apple: TipKit](https://developer.apple.com/documentation/tipkit), [Apple: popoverTip](https://developer.apple.com/documentation/swiftui/view/popovertip%28_:arrowedge:action:%29), [Apple: displayFrequency](https://developer.apple.com/documentation/tipkit/tips/configurationoption/displayfrequency%28_:%29), checked 2026-12-01)
 
 ## Related
 

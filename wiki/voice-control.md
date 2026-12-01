@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voice-control pp.99-104, a11y-voice-control pp.110-112]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -56,6 +57,11 @@ Voice Control decorates the screen with one of three overlays; users switch by s
 5. Then walk through the main flows yourself; the overlays don't replace that. [@a11y-voice-control p.111]
 
 Where this check fits in a full pass: [Test a screen with assistive technologies](test-accessibility.md).
+
+## Since the book
+
+- **iOS 27:** With Apple Intelligence (system and Voice Control language set to English, on supported iPhones), Flexible Item Names lets people refer to an item by its name, what it does, its color or where it sits on screen instead of its exact label. It is on by default and can be turned off; the names, numbers and grid overlays remain. ([Apple: Use Voice Control to interact with iPhone](https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios), checked 2026-12-01)
+- **Book gap:** Voice Control is not available in Simulator, so test on a device. Besides Siri, Apple suggests the Accessibility Shortcut to turn Voice Control on and off, and Control Center works once Voice Control is added there. ([Apple: Performing accessibility testing for your app](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app), [Apple: Use Voice Control to interact with iPhone](https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios), checked 2026-12-01)
 
 ## Related
 

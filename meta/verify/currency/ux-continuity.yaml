@@ -1,0 +1,200 @@
+cluster: ux-continuity
+checked: 2026-12-01
+pages:
+  - slug: state-restoration
+    currency: updated
+    claims:
+      - id: ux-launch-time:V5
+        verdict: not-on-page
+        note: "The page cites the launch-time chapter only for launch time as a reason to preserve state; launch-time owns the Organizer metric."
+      - id: ux-state-restoration:V3
+        verdict: holds
+        note: "Apple's sample still says the system deletes preserved state on a force quit while debugging and on a crash at launch; test by stopping from Xcode."
+        source: https://developer.apple.com/documentation/uikit/restoring-your-app-s-state
+      - id: ux-launch-time:V6
+        verdict: not-on-page
+        note: "The page does not mention Instruments or its App Launch template."
+      - id: ux-state-restoration:V1
+        verdict: changed
+        note: "iOS 27 requires the scene-based life cycle for latest-SDK builds; Apple recommends scene-based NSUserActivity restoration and keeps view-controller restoration for apps without scenes. UIStateRestoring itself is not marked deprecated, only the non-secure shouldRestoreApplicationState (13.2)."
+        source: https://developer.apple.com/documentation/updates/uikit
+      - id: ux-state-restoration:V2
+        verdict: holds
+        note: "Apple still describes restoration per window scene with NSUserActivity since iOS 13, and stresses it for iPad's many windows."
+        source: https://developer.apple.com/documentation/uikit/restoring-your-app-s-state
+      - id: ux-state-restoration:V4
+        verdict: unverified
+        note: "extendStateRestoration() and completeStateRestoration() on UIScene exist and are not deprecated, but Apple's pages carry no discussion and no time threshold."
+    questions:
+      - id: Q-55de0f
+        verdict: answered
+        note: "Adopt scenes per TN3187 and return the scene's activity from stateRestorationActivity(for:); Apple's reference marks only the non-secure app delegate restore method deprecated."
+        source: https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle
+    extra: 0
+  - slug: state-restoration-uikit
+    currency: updated
+    claims:
+      - id: ux-state-restoration:V3
+        verdict: holds
+        note: "Apple's sample gives the same force-quit and crash-at-launch rule and the same test routine."
+        source: https://developer.apple.com/documentation/uikit/restoring-your-app-s-state
+      - id: ux-state-restoration:V1
+        verdict: not-on-page
+        note: "The page says only that the book covers the activity-based approach; the deprecation rule lives on state-restoration."
+      - id: ux-state-restoration:V2
+        verdict: holds
+        note: "Restoration is still per scene session: stateRestorationActivity(for:) and UISceneSession.stateRestorationActivity are current."
+        source: https://developer.apple.com/documentation/uikit/uiscenedelegate/staterestorationactivity(for:)
+      - id: ux-state-restoration:V4
+        verdict: unverified
+        note: "scene(_:restoreInteractionStateWith:), extendStateRestoration() and completeStateRestoration() exist undeprecated; Apple documents no time threshold."
+    questions:
+      - id: Q-f01b66
+        verdict: undocumented
+        note: "Apple's pages for scene(_:restoreInteractionStateWith:), extendStateRestoration() and completeStateRestoration() have no discussion of call order or a missing completion; only UISceneSession.stateRestorationActivity says the value may arrive after connect (bullet)."
+    extra: 2
+  - slug: state-restoration-swiftui
+    currency: current
+    claims:
+      - id: ux-state-restoration:V2
+        verdict: holds
+        note: "Apple's SwiftUI sample still stresses scene-level restoration on iPad, where apps in the switcher are not necessarily running."
+        source: https://developer.apple.com/documentation/swiftui/restoring-your-app-s-state-with-swiftui
+      - id: ux-state-restoration:V4
+        verdict: not-on-page
+        note: "The SwiftUI page does not discuss the restoration extension; state-restoration-uikit owns it."
+    questions:
+      - id: Q-92c75b
+        verdict: answered
+        note: "Apple's SwiftUI sample opts in with userActivity(_:isActive:_:) alone and decodes a Codable payload with typedPayload(_:); the book's unprinted Codable declaration itself is not a currency question."
+        source: https://developer.apple.com/documentation/swiftui/restoring-your-app-s-state-with-swiftui
+    extra: 0
+  - slug: nsuseractivity
+    currency: updated
+    claims:
+      - id: tech-spotlight:V1
+        verdict: changed
+        note: "isEligibleForPrediction still exists, but Apple now frames it and isEligibleForSearch as the route for apps not yet on App Intents; appEntityIdentifier (iOS 18.2) links an activity to an app entity for Siri and Apple Intelligence."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction
+      - id: tech-spotlight:V2
+        verdict: holds
+        note: "isEligibleForPublicIndexing still adds an activity to the global index, with a webpageURL or requiredUserInfoKeys, and ties it to the company's website."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforpublicindexing
+      - id: tech-spotlight:V3
+        verdict: unverified
+        note: "Apple documents relatedUniqueIdentifier for linking an activity to a Core Spotlight item to avoid duplicates, but says nothing about a ranking boost."
+      - id: ux-handoff:V2
+        verdict: not-on-page
+        note: "The page does not mention watchOS; handoff states the rule."
+      - id: tech-scenes:V6
+        verdict: not-on-page
+        note: "The page mentions only registering the window's activity type, not the Xcode template's multi-window default."
+      - id: ux-handoff:V1
+        verdict: holds
+        note: "Implementing Handoff still says to keep the userInfo payload under 3 KB."
+        source: https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app
+      - id: ux-handoff:V4
+        verdict: not-on-page
+        note: "The page does not describe the Handoff prompt; handoff does."
+      - id: ux-state-restoration:V1
+        verdict: not-on-page
+        note: "The page does not mention the view-controller-based restoration."
+      - id: ux-state-restoration:V2
+        verdict: not-on-page
+        note: "The page does not tie activities to the arrival of multiple windows."
+    questions:
+      - id: Q-b60cad
+        verdict: answered
+        note: "Apple names continuation streams for payloads over 3 KB and also suggests a versioning key; the reading side of the version is the app's own code."
+        source: https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app
+    extra: 1
+  - slug: handoff
+    currency: current
+    claims:
+      - id: ux-handoff:V2
+        verdict: holds
+        note: "Apple still says watchOS can send user activities but not receive them, and Handoff cannot launch watchOS apps."
+        source: https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app
+      - id: ux-handoff:V1
+        verdict: holds
+        note: "Apple still says to keep the payload under 3 KB and use continuation streams beyond that; nsuseractivity carries the bullet."
+        source: https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app
+      - id: ux-handoff:V3
+        verdict: holds
+        note: "Same Team ID (developer docs), same Apple Account, Bluetooth and Wi-Fi on (Apple Support, published 2026-06-10)."
+        source: https://support.apple.com/en-us/102426
+      - id: ux-handoff:V4
+        verdict: holds
+        note: "Apple Support still shows the banner at the bottom of the iPhone App Switcher and the Dock icon on Mac; on iPad the prompt is in the Dock, added as a Book gap bullet."
+        source: https://support.apple.com/en-us/102426
+      - id: ux-state-restoration:V2
+        verdict: not-on-page
+        note: "The page does not discuss multiple windows."
+    questions:
+      - id: Q-e65e7c
+        verdict: answered
+        note: "Set webpageURL (http or https) so a device without the app continues in a browser. The unprinted sample types are a book question, not currency."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/webpageurl
+    extra: 1
+  - slug: scene-entry-points
+    currency: updated
+    claims:
+      - id: tech-cloudkit:V6
+        verdict: holds
+        note: "Apple's reference says a SwiftUI app must add scene and application delegates to use windowScene(_:userDidAcceptCloudKitShareWith:)."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:userdidacceptcloudkitsharewith:)
+      - id: tech-cloudkit:V7
+        verdict: not-on-page
+        note: "The page does not mention schema deployment or the CloudKit dashboard."
+      - id: tech-quick-actions:V2
+        verdict: not-on-page
+        note: "The page does not state the four-action limit."
+      - id: tech-quick-actions:V3
+        verdict: holds
+        note: "SwiftUI's symbol index lists no quick-action handler; the scene delegate's windowScene(_:performActionFor:completionHandler:) and connectionOptions.shortcutItem remain the route."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:performactionfor:completionhandler:)
+      - id: tech-spotlight:V2
+        verdict: not-on-page
+        note: "The page lists only the Spotlight tap callback, not public indexing."
+      - id: tech-app-clips:V6
+        verdict: not-on-page
+        note: "The page lists only the invocation callbacks, not App Store Connect setup."
+      - id: ux-handoff:V4
+        verdict: not-on-page
+        note: "The page does not describe the Handoff prompt."
+      - id: ux-state-restoration:V2
+        verdict: not-on-page
+        note: "The page does not discuss why restoration moved to scenes."
+    questions:
+      - id: Q-4b921d
+        verdict: answered
+        note: "At connect time URLs arrive in connectionOptions.urlContexts and CloudKit shares in cloudKitShareMetadata; a Handoff arrives only as handoffUserActivityType and the activity follows through the continue callbacks."
+        source: https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/urlcontexts
+      - id: Q-e36210
+        verdict: undocumented
+        note: "Apple documents only that a pending Handoff's activity follows connect; it gives no order for several entries, and SwiftUI's symbol index shows no counterpart of the will-continue or failed callbacks. What is documented is in the Q-4b921d bullet."
+    extra: 3
+  - slug: route-user-activities
+    currency: updated
+    questions:
+      - id: Q-4b921d
+        verdict: answered
+        note: "A launching URL arrives in connectionOptions.urlContexts; a pending Handoff only as handoffUserActivityType, with the activity delivered later through the continue callbacks. Bullet on steps 6 and 9; scene-entry-points owns the full answer."
+        source: https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/urlcontexts
+    extra: 4
+handoff:
+  - slug: app-clips
+    note: "application(_:continue:restorationHandler:) is deprecated since iOS 26 in favor of scene(_:continue:), and iOS 27 latest-SDK builds must use scenes. Apple's App Clip article still reads the invocation with onContinueUserActivity(_:perform:), while that modifier's reference says SwiftUI passes Universal Links to onOpenURL(perform:) instead."
+    source: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)
+  - slug: cloudkit-sharing
+    note: "application(_:userDidAcceptCloudKitShareWith:) is deprecated since iOS 26; Apple says a SwiftUI app needs both scene and app delegates for windowScene(_:userDidAcceptCloudKitShareWith:), and at a cold launch the metadata comes in UIScene.ConnectionOptions.cloudKitShareMetadata."
+    source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:userdidacceptcloudkitsharewith:)
+  - slug: url-scheme-handling
+    note: "SwiftUI's modifier for incoming URLs is onOpenURL(perform:) (iOS 14), which also receives Universal Links; at a cold launch a UIKit scene gets URLs in connectionOptions.urlContexts rather than scene(_:openURLContexts:)."
+    source: https://developer.apple.com/documentation/swiftui/view/onopenurl(perform:)
+  - slug: spotlight
+    note: "NSUserActivity documents contentAttributeSet, not attributeSet; relatedUniqueIdentifier links an activity to a Core Spotlight item to avoid duplicates. isEligibleForSearch and isEligibleForPrediction are now framed as the route for apps not yet using App Intents (AppEntity indexing)."
+    source: https://developer.apple.com/documentation/foundation/nsuseractivity/contentattributeset
+  - slug: uiapplicationshortcutitem
+    note: "application(_:performActionFor:completionHandler:) is deprecated since iOS 26 and not called for scene-based apps; windowScene(_:performActionFor:completionHandler:) stays, with an async variant."
+    source: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)

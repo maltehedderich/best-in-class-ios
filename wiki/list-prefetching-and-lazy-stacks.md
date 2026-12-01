@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-scrolling pp.660-664]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,14 @@ func collectionView(_ collectionView: UICollectionView, cancelPrefetchingForItem
 - For SwiftUI, open the SwiftUI template in Instruments. It traces where `body` invocations come from, tracks dynamic property updates over time and highlights slow frames. [@ux-scrolling p.663]
 
 Hitches in either framework show up in the Animation Hitches template; see [Scrolling performance](scrolling-performance.md#how-to-test).
+
+## Since the book
+
+- **Xcode 26:** Instruments has a new SwiftUI instrument, still opened from the SwiftUI template. Its track shows update groups and long view body updates (orange over 500 microseconds, red over 1000), and a cause-and-effect graph shows which data change made each view update. ([Apple: Understanding and improving SwiftUI performance](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance), [Apple: Optimize SwiftUI performance with Instruments](https://developer.apple.com/videos/play/wwdc2025/306/), checked 2026-12-01)
+- **Book gap:** The table view protocol is `UITableViewDataSourcePrefetching`, set as the table view's `prefetchDataSource`, with `tableView(_:prefetchRowsAt:)` and `tableView(_:cancelPrefetchingForRowsAt:)`. The prefetch method is not called for every cell, so the cell provider must cope with data that is loaded, still loading or never requested. Apple suggests one `Operation` per row, stored in the prefetch method and cancelled in the cancel method. ([Apple: UITableViewDataSourcePrefetching](https://developer.apple.com/documentation/uikit/uitableviewdatasourceprefetching), [Apple: UICollectionViewDataSourcePrefetching](https://developer.apple.com/documentation/uikit/uicollectionviewdatasourceprefetching), checked 2026-12-01)
+- **Book gap:** The horizontal lazy stack is `LazyHStack`, inside `ScrollView(.horizontal)`. Apple's article starts with a standard stack and switches to a lazy one when profiling shows a worthwhile gain, since a lazy stack computes geometry only for visible subviews and trades some layout correctness for speed. ([Apple: LazyHStack](https://developer.apple.com/documentation/swiftui/lazyhstack), [Apple: Creating performant scrollable stacks](https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks), checked 2026-12-01)
+- **Book gap:** To cut view updates, Apple suggests migrating observable objects to the `Observable()` macro, so a view updates only for the properties it reads, keeping layout readers such as `GeometryReader` from updating views needlessly, and not storing closures in views. ([Apple: Understanding and improving SwiftUI performance](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance), checked 2026-12-01)
+- **Book gap:** Wrap a collection or table view for SwiftUI with `UIViewRepresentable`, or its view controller with `UIViewControllerRepresentable`; a `Coordinator` forwards delegate messages. ([Apple: UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable), [Apple: UIViewControllerRepresentable](https://developer.apple.com/documentation/swiftui/uiviewcontrollerrepresentable), checked 2026-12-01)
 
 ## Related
 

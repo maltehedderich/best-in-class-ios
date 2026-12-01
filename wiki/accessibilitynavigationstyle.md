@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-switch-control pp.91-94]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,11 @@ A switch user now picks the top or the bottom container, then moves through its 
 - The ordering comment counts 1,2,3 and then 4,5,6, but each container titles its buttons from 0 (`String(idx)`). [@a11y-switch-control pp.93-94]
 - **Not in the book:** the helpers `randomYPositionIn(container:)`, `xPositionFor(index:)` and `createButtonWithText(_:)`, and the constant `buttonsPerContainer`, are not printed. [@a11y-switch-control p.93]
 - **Not in the book:** a SwiftUI way to set the navigation style or the Switch Control order; pp.91-94 show UIKit only. [@a11y-switch-control pp.91-94]
+
+## Since the book
+
+- **Book gap:** `UIAccessibilityNavigationStyle` is the enum type of the `accessibilityNavigationStyle` property, with the cases `automatic` (the default), `separate` and `combined`. Apple's documentation describes it in terms of assistive apps in general and does not name Switch Control. ([Apple: UIAccessibilityNavigationStyle](https://developer.apple.com/documentation/uikit/uiaccessibilitynavigationstyle), [Apple: accessibilityNavigationStyle](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitynavigationstyle), [Apple: UIAccessibilityNavigationStyle.automatic](https://developer.apple.com/documentation/uikit/uiaccessibilitynavigationstyle/automatic), checked 2026-12-01)
+- **Book gap:** Apple's documentation shows no SwiftUI counterpart of `accessibilityNavigationStyle`. To keep a group's elements together and in order, make the group an accessibility container with `accessibilityElement(children: .contain)`: all its children are navigated in order before the next container. `accessibilitySortPriority(_:)` orders an element among its siblings, higher numbers first; see [VoiceOver reading order and grouping](voiceover-reading-order.md). ([Apple: contain](https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/contain), [Apple: accessibilitySortPriority(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)), checked 2026-12-01)
 
 ## Related
 

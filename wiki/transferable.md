@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [ux-data-io pp.970-976, tech-airdrop pp.1048-1049, tech-airdrop pp.1053-1054, tech-drag-and-drop pp.1122-1124]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -97,6 +98,11 @@ The AirDrop version for one custom type, and the `ShareLink` that uses it, are o
 - A `String` dragged from a SwiftUI app is accepted by a UIKit drop view that looks for any text type; see [Drag and drop in SwiftUI](drag-and-drop-swiftui.md#gotchas). [@tech-drag-and-drop p.1123]
 - The book also says custom types can adopt `Transferable`, and that links and images already do. [@tech-drag-and-drop p.1124]
 - The author makes his model layer `Codable` from the start, as a rule of thumb: eventually he needs to save it, handle it as JSON or share it. As a bonus, power users can open the shared .json file. [@ux-data-io p.971; @tech-airdrop pp.1053-1054]
+
+## Since the book
+
+- **iOS 18.2:** Every `Transferable` type can now be converted outside a system interaction: `exported(as:)` returns `Data` and `export(to:contentType:)` writes a file into a directory you give it, each using the first representation that matches the content type; `init(importing:contentType:)` reads a file back through the type's `Transferable` conformance. ([Apple: export(to:contentType:)](https://developer.apple.com/documentation/coretransferable/transferable/export(to:contenttype:)), [Apple: exported(as:)](https://developer.apple.com/documentation/coretransferable/transferable/exported(as:)), [Apple: init(importing:contentType:)](https://developer.apple.com/documentation/coretransferable/transferable/init(importing:contenttype:)-4pfpm), checked 2026-12-01)
+- **Book gap:** Manual encoding is the `Encodable` method `encode(to:)`, not an initializer. `DataRepresentation(contentType:exporting:importing:)` converts to and from `Data`; `FileRepresentation(contentType:exporting:importing:)` hands over a `SentTransferredFile` and receives a `ReceivedTransferredFile`. Both have import-only and export-only initializers (`importedContentType:`, `exportedContentType:`). ([Apple: encode(to:)](https://developer.apple.com/documentation/swift/encodable/encode(to:)), [Apple: Choosing a transfer representation for a model type](https://developer.apple.com/documentation/coretransferable/choosing-a-transfer-representation-for-a-model-type), [Apple: FileRepresentation](https://developer.apple.com/documentation/coretransferable/filerepresentation), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux, design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.949-951, ux-sf-symbols pp.955-958, design-color pp.538-541]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -131,6 +132,12 @@ shareWarningImageView.preferredSymbolConfiguration = combinedConfig
 ## How to test
 
 - Preview the modes in the SF Symbols Mac app: its inspector sets the rendering (Monochrome, Hierarchical, Palette) and the colors, such as Accent. [@design-color pp.539-540]
+
+## Since the book
+
+- **iOS 16:** A symbol without a rendering mode no longer always renders in monochrome: it uses its own preferred mode (`airpodsmax` defaults to hierarchical). Ask for monochrome with `UIImage.SymbolConfiguration.preferringMonochrome()`, and find a symbol's default mode in the color sidebar of the SF Symbols app. A symbol that lacks the mode you set still falls back to monochrome. ([Apple: Configuring and displaying symbol images in your UI](https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui), [Apple: preferringMonochrome()](https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/preferringmonochrome()), checked 2026-12-01)
+- **iOS 26:** Gradient rendering (SF Symbols 7) fills a symbol with a linear gradient made from one source color, in every rendering mode: `symbolColorRenderingMode(_:)` with `.gradient` in SwiftUI, `UIImage.SymbolConfiguration(colorRenderingMode:)` in UIKit. The HIG says it looks best at larger sizes. ([Apple: SF Symbols (HIG)](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), [Apple: symbolColorRenderingMode(_:)](https://developer.apple.com/documentation/swiftui/view/symbolcolorrenderingmode(_:)), [Apple: init(colorRenderingMode:)](https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(colorrenderingmode:)), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, which the SwiftUI recipes use, deprecated; use `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

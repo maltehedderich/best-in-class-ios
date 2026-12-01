@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-modality pp.495-498]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -49,6 +50,12 @@ iOS's own modal controls are modal by default because each one asks the user to 
 - **Not in the book:** activity views and App Store overlays are only named; the pages do not say what they are for. [@design-modality p.498]
 
 How to word an alert's message and buttons is on [Interface copy](interface-copy.md). VoiceOver dismissal of a custom alert you build yourself is on [Dismissing modals with VoiceOver](accessible-modal-dismissal.md).
+
+## Since the book
+
+- **iOS 26:** Action sheets adopt Liquid Glass and originate from the element that starts the action instead of the bottom edge of the display; while one is up, people can still interact with other parts of the interface. Anchor it next to its control: present the SwiftUI `confirmationDialog(_:isPresented:titleVisibility:presenting:actions:)` from that control, or set `sourceView` or `sourceItem` in UIKit. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: sourceItem](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourceitem), checked 2026-12-01)
+- **HIG:** Apple's guidance on alerts is stricter than the list above: avoid an alert that only informs, and keep alerts for critical, actionable information. For a problem at launch, such as no network connection, it suggests cached or placeholder data and a nonintrusive label instead of an alert. To offer choices tied to an action people started, use an action sheet, not an alert. ([Apple: Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), [Apple: Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets), checked 2026-12-01)
+- **Book gap:** In SwiftUI, present an alert with `alert(_:isPresented:actions:message:)` and an action sheet with `confirmationDialog(_:isPresented:titleVisibility:actions:)`. In UIKit, both are a `UIAlertController` with the `alert` or `actionSheet` style. An activity view is the share sheet. An App Store overlay is `SKOverlay` (SwiftUI `appStoreOverlay(isPresented:configuration:)`), which recommends another app or an App Clip's full app. ([Apple: UIAlertController](https://developer.apple.com/documentation/uikit/uialertcontroller), [Apple: alert(_:isPresented:actions:message:)](https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)), [Apple: confirmationDialog](https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)), [Apple: Activity views](https://developer.apple.com/design/human-interface-guidelines/activity-views), [Apple: SKOverlay](https://developer.apple.com/documentation/storekit/skoverlay), checked 2026-12-01)
 
 ## Related
 

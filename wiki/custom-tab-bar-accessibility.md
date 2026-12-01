@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-swiftui pp.340-342]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -60,6 +61,12 @@ struct CustomizedTabBar: View {
 
 - **Not in the book:** what VoiceOver reads for each tab, and how it learns which tab is selected. The sample's buttons have only SF Symbol images, with no accessibility label and no selected state. [@a11y-swiftui pp.341-342]
 - **Not in the book:** a representation for a tab bar. p.342 names the alternative but prints no code for it; the book's representation samples are a button and a chart, on [accessibilityRepresentation](accessibilityrepresentation.md). [@a11y-swiftui p.342]
+
+## Since the book
+
+- **iOS 26:** The system tab bar now floats above content at the bottom of the screen on Liquid Glass, the look the book's sample builds by hand, and can minimize on scroll (`tabBarMinimizeBehavior(_:)`). Standard components pick up Liquid Glass and adapt to settings such as reduced transparency automatically; test custom elements with those settings. The HIG reserves Liquid Glass for the functional layer of controls and navigation such as tab bars, and standard materials like the sample's `.ultraThinMaterial` for the content layer; on a custom control, apply glass (`glassEffect(_:in:)`) sparingly. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: glassEffect(_:in:)](https://developer.apple.com/documentation/swiftui/view/glasseffect(_:in:)), [Apple: tabBarMinimizeBehavior(_:)](https://developer.apple.com/documentation/swiftui/view/tabbarminimizebehavior(_:)), checked 2026-12-01)
+- **Book gap:** The HIG says to include a label with each tab, which the sample's icon-only buttons lack; the `isSelected` trait marks an element as currently selected. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: isSelected](https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected), checked 2026-12-01)
+- **Book gap:** In UIKit the trait is `tabBar`, for an element that represents an ordered list of tabs; an element with this trait returns `false` for `isAccessibilityElement`. ([Apple: UIAccessibilityTraits.tabBar](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/tabbar), checked 2026-12-01)
 
 ## Related
 

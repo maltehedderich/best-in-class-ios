@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-launch-time pp.627-641, ux-scrolling pp.653-675]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -78,6 +79,13 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Run:** For SwiftUI lists, the SwiftUI template shows no slow frames and no needless `body` invocations. [@ux-scrolling p.663] → [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md)
 - [ ] **Run:** With the Simulator's Color Blended Layers on, the lists show as much green and as little red as you can get. [@ux-scrolling pp.669-670] → [Cell layout cost and blended layers](cell-layout-and-blending.md)
 - [ ] **Run:** The console logs no warning about interface created on a background thread. [@ux-scrolling p.657] → [Scrolling performance](scrolling-performance.md)
+
+## Since the book
+
+- **iOS 27:** The launch callbacks item: apps built with the latest SDK must use the UIKit scene-based life cycle or they fail to launch, so check the scene callbacks; a UIKit app "without scenes" no longer launches on a current build. See [Launch time](launch-time.md). ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **iOS 14:** The launch test item: `XCTOSSignpostMetric.applicationLaunch` is deprecated; a current test measures with `XCTApplicationLaunchMetric`. See [Measuring launch time](measuring-launch-time.md). ([Apple: applicationLaunch](https://developer.apple.com/documentation/xctest/xctossignpostmetric/applicationlaunch), checked 2026-12-01)
+- **Xcode 26:** The SwiftUI template item: the template now holds a new SwiftUI instrument whose Long View Body Updates lane marks body calculations over 500 microseconds in orange and over 1000 in red. See [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md). ([Apple: Understanding and improving SwiftUI performance](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance), checked 2026-12-01)
+- **Xcode 27:** The Color Blended Layers item: simulated devices now run in Device Hub, and Apple's Device Hub articles do not name the Color Blended Layers option. See [Cell layout cost and blended layers](cell-layout-and-blending.md). ([Apple: Device Hub](https://developer.apple.com/documentation/xcode/device-hub), [Apple: Xcode updates](https://developer.apple.com/documentation/updates/xcode), checked 2026-12-01)
 
 ## Related
 

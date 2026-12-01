@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-swiftui pp.324-329, a11y-rotor p.74]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,12 @@ VStack {
 - `.contain` doesn't slow users down much, because the rotor lets them skip between containers, unless other parts of the screen carry the wrong traits. [@a11y-swiftui p.327]
 - After `.ignore`, the element tells VoiceOver nothing until you add the traits and the label or value. [@a11y-swiftui p.328]
 - p.74 says rotors look for the container trait, and p.327 says `.contain` puts a view in the Container rotor, yet p.74's fix for a view missing from a rotor uses `.combine`. [@a11y-rotor p.74; @a11y-swiftui p.327]
+
+## Since the book
+
+- **Book gap:** Apple documents what `.combine` does with a `Button`: the new element merges properties from all non-hidden children, some properties are transformed or ignored, not all traits are merged, and a `default` action may become a named action. Apple's own example combines an image, a name and an "Options" `Button`. It does not say what VoiceOver reads. ([Apple: combine](https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine), checked 2026-12-01)
+- **Book gap:** Called without an argument, `accessibilityElement(children:)` uses `.ignore`. ([Apple: accessibilityElement(children:)](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)), checked 2026-12-01)
+- **Book gap:** Apple's example for `accessibilityRotor(_:entries:)` puts `.accessibilityElement(children: .contain)`, not `.combine`, on a `ScrollView` around a `LazyVStack`, and attaches the rotor there. Apple's documentation does not say which views carry the container trait on their own. ([Apple: accessibilityRotor(_:entries:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrotor(_:entries:)), checked 2026-12-01)
 
 ## Related
 

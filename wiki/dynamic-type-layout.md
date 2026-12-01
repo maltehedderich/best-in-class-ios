@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.191-194, a11y-dynamic-type pp.214-218, ux-text pp.929-931, a11y-inspector pp.369-372]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -129,6 +130,11 @@ label.numberOfLines = 0
 - Compare with a stock Apple app: set the largest text size and see how its layout changes axis. [@a11y-dynamic-type pp.193-194]
 
 The other ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md); the review items are on [Dynamic Type and text checklist](dynamic-type-checklist.md).
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks the `sizeCategory` environment value, `ContentSizeCategory` and its `isAccessibilityCategory` deprecated (iOS 27.3, in beta on the check date); in SwiftUI read `@Environment(\.dynamicTypeSize)` and check `isAccessibilitySize`. UIKit's `UIContentSizeCategory.isAccessibilityCategory` is unaffected. ([Apple: sizeCategory](https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory), [Apple: isAccessibilitySize](https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize), [Apple: ContentSizeCategory](https://developer.apple.com/documentation/swiftui/contentsizecategory), [Apple: UIContentSizeCategory.isAccessibilityCategory](https://developer.apple.com/documentation/uikit/uicontentsizecategory/isaccessibilitycategory), checked 2026-12-01)
+- **Book gap:** To make a UIKit screen scroll with Auto Layout, constrain its content to the scroll view's `contentLayoutGuide`, which stands for the scrollable content area, and use `frameLayoutGuide` for constraints that involve the scroll view's own frame. Both exist since iOS 11. ([Apple: contentLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide), [Apple: frameLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/framelayoutguide), checked 2026-12-01)
 
 ## Related
 

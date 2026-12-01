@@ -7,7 +7,8 @@ domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-color pp.530-534, tech-dark-mode pp.1102-1115]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,14 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Switching live
 
 - [ ] **Run:** Switch Dark Mode while each screen is open: "Device Settings" in Xcode previews, "Environment Overrides" while a UIKit app runs, Control Center or Siri on a device (the Design book says Notification Center). Backgrounds and labels switch live. [@tech-dark-mode pp.1106-1107; @design-color p.533] → [Dark Mode](dark-mode.md)
+
+## Since the book
+
+- **iOS 17:** The UIKit item under Reading the style names `traitCollectionDidChange(_:)`, which is deprecated; observe the style with `registerForTraitChanges(_:handler:)` instead; see [Reading the interface style](interface-style.md). ([Apple: traitCollectionDidChange(_:)](https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange(_:)), [Apple: registerForTraitChanges(_:handler:)](https://developer.apple.com/documentation/uikit/uitraitchangeobservable-67e94/registerfortraitchanges(_:handler:)), checked 2026-12-01)
+- **iOS 26:** For the elevation item, sheets adopt Liquid Glass: a larger corner radius, half sheets inset from the display edges so content peeks through, and a more opaque look at full height. The HIG still describes base and elevated background colors in Dark Mode and asks you to prefer the system background colors; see [Dark Mode](dark-mode.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode), checked 2026-12-01)
+- **iOS 17:** The elevation item's gap has an answer: read the level with `traitCollection.userInterfaceLevel` (`base` or `elevated`), and make part of the UI stand out by assigning `elevated` to `userInterfaceLevel` in its `traitOverrides`; see [Dark Mode](dark-mode.md). ([Apple: UIMutableTraits.userInterfaceLevel](https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacelevel), [Apple: UITraitCollection.userInterfaceLevel](https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel), [Apple: UIMutableTraits](https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5), checked 2026-12-01)
+- **iOS 26:** For the material items, Liquid Glass is now the material for the controls and navigation that float above the content; standard materials (`UIBlurEffect`, `UIVibrancyEffect`, SwiftUI `Material`) remain for structure inside the content layer. Sheets, popovers and bars adopt Liquid Glass on their own, so remove visual effect views added as custom backgrounds to sheets and popovers; see [Materials and vibrancy](materials-and-vibrancy.md). ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 27:** For the switching item, the Dark Mode options moved to Settings > Appearance (Display & Brightness in iOS 26 and earlier), with an Automatic option. Apple documents the quick switch in Control Center, where you can add Dark Mode if it is missing, not in Notification Center; see [Dark Mode](dark-mode.md). ([Apple: Use Dark Mode on your iPhone and iPad](https://support.apple.com/en-us/108350), checked 2026-12-01)
 
 ## Related
 

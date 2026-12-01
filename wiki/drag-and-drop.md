@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1115-1118, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1135-1137, tech-drag-and-drop pp.1139-1140, tech-scenes pp.1220-1221]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -99,6 +100,11 @@ func dragInteraction(_ interaction: UIDragInteraction, itemsForAddingTo session:
 
 - Start a drag in Photos, go home, open Messages and drop into a chat: the book's example of a drag that crosses apps. Try the same between your app and others. [@tech-drag-and-drop p.1116]
 - While dragging one item, tap others with a free finger: each should join the drag. [@tech-drag-and-drop p.1133]
+
+## Since the book
+
+- **iOS 26, iOS 27:** SwiftUI drag and drop has grown past the iOS 16 comparison in the table above: drops report a `DropSession` (iOS 26), and iOS 27 adds multi-item drag containers, drag and drop configurations for move, copy and delete, and reordering in lists, stacks, grids and custom layouts. The modifiers are on [Drag and drop in SwiftUI](drag-and-drop-swiftui.md). ([Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), [Apple: Drag and drop](https://developer.apple.com/documentation/swiftui/drag-and-drop), checked 2026-12-01)
+- **Book gap:** To make a drop undoable, register its reverse with an `UndoManager` through `registerUndo(withTarget:handler:)`. The HIG says to prefer letting people undo a drag and drop, and that asking for confirmation before a drop that can't be undone might help avoid mistakes. ([Apple: registerUndo(withTarget:handler:)](https://developer.apple.com/documentation/foundation/undomanager/registerundo(withtarget:handler:)), [Apple: Drag and drop (HIG)](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.218-222]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -111,6 +112,11 @@ func adjustFontSize(withMax max:CGFloat, forTextStyle textStyle: UIFont.TextStyl
 ## How to test
 
 Test at a very small and at the largest size; if both work, the sizes between them do too [@a11y-dynamic-type p.222]. When ranges are set at several levels, print the debug string above to see them all [@a11y-dynamic-type p.222]. The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Since the book
+
+- **Book gap:** For a point cap in UIKit, `UIFontMetrics` has `scaledFont(for:maximumPointSize:)`: it scales the font you pass and constrains it to the maximum size. ([Apple: scaledFont(for:maximumPointSize:)](https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:)), checked 2026-12-01)
+- **Book gap:** Apple suggests that a view whose Dynamic Type size is limited with `dynamicTypeSize(_:)` may need the large content viewer: `accessibilityShowsLargeContentViewer()` in SwiftUI, `showsLargeContentViewer` with a `UILargeContentViewerInteraction` in UIKit. Use it only where items must stay small, never in place of Dynamic Type support. ([Apple: accessibilityShowsLargeContentViewer()](https://developer.apple.com/documentation/swiftui/view/accessibilityshowslargecontentviewer()), [Apple: UILargeContentViewerInteraction](https://developer.apple.com/documentation/uikit/uilargecontentviewerinteraction), [Apple: showsLargeContentViewer](https://developer.apple.com/documentation/uikit/uiview/showslargecontentviewer), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-simctl pp.1435-1440", "tech-notifications pp.1237-1238"]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -87,6 +88,11 @@ Video files can be .mov, .h264, .mp4 or .fmp4. Screenshots also work with CMD+S 
 - **Not in the book:** what the book's `xcode-select --print-path` check reports is the path of the Xcode, not a `simctl` version number. The book prints no command that shows the `simctl` version itself. [@journal-simctl p.1436]
 - **Not in the book:** the book prints no output for `diagnose`, `addmedia`, `getenv`, `icloudsync`, `erase`, `install` or `launch`, and does not say where `diagnose` writes its file. [@journal-simctl pp.1438-1440]
 - **Not in the book:** whether the single-hyphen `-switch` is the exact spelling `xcode-select` accepts; the book prints it so, with a parenthesized path placeholder. [@journal-simctl p.1436]
+
+## Since the book
+
+- **Xcode 27:** Simulated devices run in Device Hub. Take a screenshot with the Screenshot button below the device and record video with the Record button or Controls > Record Screen; both land on the Desktop. Start simulators with `simctl` or from Device Hub, and run `xcrun simctl help` for the subcommands; `simctl` and `devicectl` can now reboot a simulator. ([Apple: Device Hub](https://developer.apple.com/documentation/xcode/device-hub), [Apple: Capturing screenshots and videos from devices](https://developer.apple.com/documentation/xcode/capturing-screenshots-and-videos-from-devices), [Apple: Interacting with devices using the command line](https://developer.apple.com/documentation/xcode/interacting-with-devices-using-the-command-line), [Apple: Xcode 27 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes), checked 2026-12-01)
+- **Book gap:** `xcode-select --print-path` prints the active developer directory; Xcode > Settings > Locations shows the Xcode version number for the command-line tools. Apple spells the switch `sudo xcode-select --switch <path>`, with two hyphens and superuser rights. ([Apple: Configuring command-line tools settings](https://developer.apple.com/documentation/xcode/configuring-command-line-tools-settings), checked 2026-12-01)
 
 ## Related
 

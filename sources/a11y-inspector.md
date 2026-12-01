@@ -48,15 +48,15 @@ Accessibility Inspector is the stand-alone macOS developer tool that checks a ru
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessibility traits](../wiki/accessibility-traits.md) · topic · pp.363-365
+- [Accessibility traits](../wiki/accessibility-traits.md) (updated) · topic · pp.363-365
 - [Color contrast](../wiki/color-contrast.md) · topic · pp.367-369, pp.375-376
 - [Dynamic Type](../wiki/dynamic-type.md) · topic · pp.365-368
-- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.361-363
-- [Layouts that survive large text](../wiki/dynamic-type-layout.md) · topic · pp.369-372
-- [Dynamic Type in UIKit text controls](../wiki/dynamic-type-uikit.md) · api · pp.368-369
-- [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.365-372, pp.376-377
-- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.365-369
-- [Accessibility Inspector](../wiki/accessibility-inspector.md) · tool · pp.356-365, pp.372-374, pp.376-378
+- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) (updated) · topic · pp.361-363
+- [Layouts that survive large text](../wiki/dynamic-type-layout.md) (updated) · topic · pp.369-372
+- [Dynamic Type in UIKit text controls](../wiki/dynamic-type-uikit.md) (updated) · api · pp.368-369
+- [Test a screen with assistive technologies](../wiki/test-accessibility.md) (updated) · playbook · pp.365-372, pp.376-377
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.365-369
+- [Accessibility Inspector](../wiki/accessibility-inspector.md) (updated) · tool · pp.356-365, pp.372-374, pp.376-378
 - [Auditing a screen with Accessibility Inspector](../wiki/accessibility-inspector-audit.md) · tool · p.359, pp.365-369, pp.374-375
-- [Toggling accessibility settings from the Mac](../wiki/accessibility-inspector-settings.md) · tool · pp.369-373
+- [Toggling accessibility settings from the Mac](../wiki/accessibility-inspector-settings.md) (updated) · tool · pp.369-373
 <!-- /generated:derived -->

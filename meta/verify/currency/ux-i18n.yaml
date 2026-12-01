@@ -1,0 +1,113 @@
+cluster: ux-i18n
+checked: 2026-12-01
+pages:
+  - slug: internationalization
+    currency: updated
+    claims:
+      - id: ux-localization:V1
+        verdict: outdated
+        note: "Apple's App Store page now says 175 regions and 50 languages; the book's 40 languages no longer holds."
+        source: https://developer.apple.com/app-store/
+    questions:
+      - id: Q-39cf9d
+        verdict: answered
+        note: "String catalogs (Localizable.xcstrings) filled at build time from LocalizedStringKey in SwiftUI, String(localized:) elsewhere, NSLocalizedString for older targets."
+        source: https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog
+      - id: Q-ca49b7
+        verdict: answered
+        note: "HIG Right to left: flip icons for text, reading direction or motion; never logos, universal marks or real-world objects; consider localized versions of icons that show text."
+        source: https://developer.apple.com/design/human-interface-guidelines/right-to-left
+    extra: 2
+  - slug: text-direction-and-length
+    currency: updated
+    claims:
+      - id: ux-sf-symbols:V1
+        verdict: not-on-page
+        note: "The page does not state which symbol variants bars prefer; that belongs to the SF Symbols pages."
+      - id: ux-localization:V5
+        verdict: not-on-page
+        note: "The page does not mention accessibilitySpeechLanguage or Siri; accessibility-speech-attributes owns it."
+      - id: ux-localization:V6
+        verdict: holds
+        note: "SwiftUI still lists no readable content guide; containerRelativeFrame (iOS 17) can size a view as a fraction of its container, added as a Book gap bullet."
+        source: https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:_:)
+      - id: ux-sf-symbols:V4
+        verdict: not-on-page
+        note: "The page gives no symbol count."
+      - id: ux-localization:V7
+        verdict: not-on-page
+        note: "The page links the preview code on testing-localization and prints no PreviewProvider."
+    questions:
+      - id: Q-2d6e9a
+        verdict: undocumented
+        note: "The HIG Right to left and SF Symbols pages say SF Symbols have right-to-left variants but name none per symbol; nothing documents whether arrow.uturn.backward flips on its own."
+      - id: Q-8d9f48
+        verdict: answered
+        note: "UIKit: effectiveUserInterfaceLayoutDirection, traitCollection.layoutDirection, imageFlippedForRightToLeftLayoutDirection(). SwiftUI: no readable guide; containerRelativeFrame for a fractional width."
+        source: https://developer.apple.com/documentation/uikit/uiview/effectiveuserinterfacelayoutdirection
+    extra: 1
+  - slug: testing-localization
+    currency: updated
+    claims:
+      - id: ux-localization:V2
+        verdict: changed
+        note: "Xcode documents the scheme options as App Language and App Region under Run > Options (as in the book's screenshot), not Application Region."
+        source: https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app
+      - id: ux-localization:V3
+        verdict: unverified
+        note: "Apple's current Xcode and Foundation docs document the scheme's pseudolanguages and Show non-localized strings, but not the raw launch arguments -AppleLocale, -AppleLanguages, -NSForceRightToLeftWritingDirection, -NSShowNonLocalizedStrings, -NSDoubleLocalizedStrings."
+      - id: ux-localization:V4
+        verdict: unverified
+        note: "The Testing localizations article says a device-wide language change affects the whole OS, but says nothing about a reboot in the Simulator."
+      - id: ux-localization:V7
+        verdict: outdated
+        note: "PreviewProvider is deprecated in iOS 27.0 in favor of Preview(_:body:); Apple's Previewing localizations article still shows the old form."
+        source: https://developer.apple.com/documentation/swiftui/previewprovider
+    questions:
+      - id: Q-01e49b
+        verdict: answered
+        note: "#Preview takes a UIView or UIViewController (iOS 17); the canvas Device Settings switch the language and Interface Builder previews offer pseudolanguages; no documented preview trait for layout direction."
+        source: https://developer.apple.com/documentation/xcode/adding-previews-to-your-interface-files
+    extra: 1
+  - slug: measurement
+    currency: updated
+    claims:
+      - id: ux-localization:V5
+        verdict: not-on-page
+        note: "The page does not mention accessibilitySpeechLanguage or Siri; accessibility-speech-attributes owns it."
+    questions:
+      - id: Q-76f865
+        verdict: answered
+        note: "Other units are Dimension subclasses such as UnitMass, UnitTemperature, UnitSpeed, UnitVolume and UnitDuration."
+        source: https://developer.apple.com/documentation/foundation/dimension
+      - id: Q-ed0f38
+        verdict: not-currency
+        note: "About the extraction tool's handling of right-to-left digits, not about iOS."
+    extra: 1
+  - slug: cultural-color-meaning
+    currency: current
+    claims:
+      - id: design-color:V5
+        verdict: not-on-page
+        note: "The page states no contrast ratio."
+      - id: ux-localization:V6
+        verdict: not-on-page
+        note: "The page says nothing about readable width; text-direction-and-length owns it."
+    questions:
+      - id: Q-b2c208
+        verdict: undocumented
+        note: "The call site of UIColor.success is about the book's code. For meanings beyond red and green, HIG Color only says to consider how colors are perceived in other cultures (red as danger or positive) and gives no list."
+    extra: 0
+  - slug: localize-an-app
+    currency: updated
+    extra: 5
+  - slug: localization-checklist
+    currency: updated
+    extra: 7
+handoff:
+  - slug: launch-arguments
+    note: "Apple's docs do not document the raw localization launch arguments; Xcode's App Language menu offers Double-Length, Right-to-Left and other pseudolanguages, and Localization Debugging has Show non-localized strings."
+    source: https://developer.apple.com/documentation/xcode/preparing-your-interface-for-localization
+  - slug: facts
+    note: "Apple's App Store page gives availability in 175 regions and 50 languages (the book says 175 countries, 40 languages)."
+    source: https://developer.apple.com/app-store/

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1068-1072, tech-cloudkit pp.1073-1074]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -141,6 +142,12 @@ func confirmShare(at shareURL: URL) async throws {
 - **Not in the book:** the pages show no code that creates the `CKShare` for a root record in a hierarchical share, only `setParent` on the children and the zone share. [@tech-cloudkit pp.1068-1069]
 - **Not in the book:** the acceptance callback's body is a comment that names `CKAcceptSharesOperation`; how to run the operation, and how the recipient then reads the shared database, is not printed. [@tech-cloudkit p.1072]
 - **Not in the book:** with a custom interface, how the share's URL reaches the recipient is not shown. [@tech-cloudkit p.1074]
+
+## Since the book
+
+- **iOS 26:** A share can let uninvited people who have its URL ask to join: set `allowsAccessRequests` on the `CKShare` (off by default), and the requester's app sends `CKShareRequestAccessOperation(shareURLs:)`. The owner or an administrator sees `requesters`, can `denyRequesters(_:)` or `blockRequesters(_:)`, and then saves the share. ([Apple: allowsAccessRequests](https://developer.apple.com/documentation/cloudkit/ckshare/allowsaccessrequests), [Apple: requesters](https://developer.apple.com/documentation/cloudkit/ckshare/requesters), [Apple: CKShareRequestAccessOperation](https://developer.apple.com/documentation/cloudkit/cksharerequestaccessoperation), checked 2026-12-01)
+- **Book gap:** Create a hierarchical share with `CKShare(rootRecord:)`; `CKShare(recordZoneID:)` takes the zone's `CKRecordZone.ID`. Save the share with `CKModifyRecordsOperation`, in the same save as any records not yet in iCloud. Accept with `CKAcceptSharesOperation`, then fetch. If the app is not running, the metadata arrives in `UIScene.ConnectionOptions.cloudKitShareMetadata` instead of the callback. Apple's route for SwiftUI is a scene delegate plus an app delegate that configures scenes to use it, installed with `UIApplicationDelegateAdaptor`. A custom interface sends the URL by email, message or chat. The Swift name of `CKReference` is `CKRecord.Reference(record:action:)`. ([Apple: Shared Records](https://developer.apple.com/documentation/cloudkit/shared-records), [Apple: windowScene(_:userDidAcceptCloudKitShareWith:)](https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:userdidacceptcloudkitsharewith:)), [Apple: Accepting Share Invitations in a SwiftUI App](https://developer.apple.com/documentation/coredata/accepting-share-invitations-in-a-swiftui-app), [Apple: CKRecord.Reference](https://developer.apple.com/documentation/cloudkit/ckrecord/reference), checked 2026-12-01)
+- **Book gap:** Since iOS 16 a `Transferable` item can offer a `CKShareTransferRepresentation`, so the system share sheet starts or manages a CloudKit share without wrapping `UICloudSharingController`. Its exporter returns `prepareShare(container:allowedSharingOptions:preparationHandler:)` when no share exists yet (the handler creates and saves the `CKShare` and its records, then returns it) or `existing(_:container:allowedSharingOptions:)` for a saved share, whose settings the owner can change and a participant can view. ([Apple: CKShareTransferRepresentation](https://developer.apple.com/documentation/cloudkit/cksharetransferrepresentation), [Apple: prepareShare(container:allowedSharingOptions:preparationHandler:)](https://developer.apple.com/documentation/cloudkit/cksharetransferrepresentation/exportedshare/prepareshare(container:allowedsharingoptions:preparationhandler:)), [Apple: existing(_:container:allowedSharingOptions:)](https://developer.apple.com/documentation/cloudkit/cksharetransferrepresentation/exportedshare/existing(_:container:allowedsharingoptions:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-copy pp.547-551, ux-loading-states pp.732-733]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -70,6 +71,13 @@ Which style to use, and how to round, is a question the book leaves to the desig
 
 - Ask how you yourself would feel about the dates as they are formatted. Are they understandable? Do they show enough, or not enough? [@design-copy p.548]
 - Run every counted label through one, two and three items, and every countdown down to its last unit. The tab menu and the countdown are the book's cases. [@design-copy pp.549-550]
+
+## Since the book
+
+- **Book gap:** The ten styles are the cases of `NumberFormatter.Style`, set through `numberStyle`: `none`, `decimal`, `currency`, `percent`, `scientific`, `spellOut`, `ordinal`, `currencyISOCode`, `currencyPlural` and `currencyAccounting`. In Swift, the `FormatStyle` types (iOS 15: `IntegerFormatStyle`, `FloatingPointFormatStyle`, `Decimal.FormatStyle`, with currency and percent variants and rounding modifiers) do the same through `formatted(_:)`; since iOS 18 a currency format style takes a `notation(_:)` such as `compactName`. ([Apple: NumberFormatter.Style](https://developer.apple.com/documentation/foundation/numberformatter/style), [Apple: FormatStyle](https://developer.apple.com/documentation/foundation/formatstyle), [Apple: notation(_:)](https://developer.apple.com/documentation/foundation/decimal/formatstyle/currency/notation(_:)), [Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), checked 2026-12-01)
+- **Book gap:** For sizes, `ByteCountFormatter` turns a byte count into a localized "KB" or "MB" string; in Swift Apple suggests `ByteCountFormatStyle` instead. ([Apple: ByteCountFormatter](https://developer.apple.com/documentation/foundation/bytecountformatter), [Apple: ByteCountFormatStyle](https://developer.apple.com/documentation/foundation/bytecountformatstyle), checked 2026-12-01)
+- **Book gap:** `doesRelativeDateFormatting` on `DateFormatter` replaces the date with a phrase such as "today" or "tomorrow", and the phrases available depend on the locale. `RelativeDateTimeFormatter` and `Date.RelativeFormatStyle` produce "1 hour ago" or "in 2 weeks"; Apple says to use those strings on their own, because embedding them in other strings may not be grammatical. `Date.FormatStyle` formats for the user's locale and current time zone; set its `timeZone` to show another. ([Apple: doesRelativeDateFormatting](https://developer.apple.com/documentation/foundation/dateformatter/doesrelativedateformatting), [Apple: RelativeDateTimeFormatter](https://developer.apple.com/documentation/foundation/relativedatetimeformatter), [Apple: Date.RelativeFormatStyle](https://developer.apple.com/documentation/foundation/date/relativeformatstyle), [Apple: Date.FormatStyle](https://developer.apple.com/documentation/foundation/date/formatstyle), checked 2026-12-01)
+- **Book gap:** Languages have different plural rules. Since Xcode 15, string catalogs are Apple's recommended way to localize strings with plurals: Xcode adds plural variants for each language to strings with interpolated counts; before that, `stringsdict` files. ([Apple: Localizing strings that contain plurals](https://developer.apple.com/documentation/xcode/localizing-strings-that-contain-plurals), [Apple: Localizing and varying text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog), checked 2026-12-01)
 
 ## Related
 

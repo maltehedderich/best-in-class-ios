@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-text p.927, ux-text pp.935-937]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -73,6 +74,10 @@ let highlightAction = UIAction(title: "# H1", attributes: .keepsMenuPresented) {
 - **Not in the book:** what happens to the selection after the action runs, and how to restore the text style at the end of the range. [@ux-text pp.936-937]
 - **Not in the book:** a SwiftUI route to the same menu. [@ux-text pp.935-937]
 - **Not in the book:** `paste(_:)` is named for custom controls, with a pointer to the keyboard chapter. The pages print no override. [@ux-text pp.935-936]
+
+## Since the book
+
+- **iOS 27:** Apple deprecates `textView(_:editMenuForTextIn:suggestedActions:)` on iOS and iPadOS. Implement `textView(_:editMenuForTextInRanges:suggestedActions:)` (iOS 26) instead: it receives the selected text ranges as an array of `NSValue`, to match the text view's `selectedRanges` (iOS 26). A delegate that implements only the old method gets the union range; appending your actions to `suggestedActions` works as before. ([Apple: textView(_:editMenuForTextIn:suggestedActions:)](https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:editmenufortextin:suggestedactions:)), [Apple: textView(_:editMenuForTextInRanges:suggestedActions:)](https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:editmenufortextinranges:suggestedactions:)), [Apple: selectedRanges](https://developer.apple.com/documentation/uikit/uitextview/selectedranges-70g3h), checked 2026-12-01)
 
 ## Related
 

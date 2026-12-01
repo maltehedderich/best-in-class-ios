@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-url-schemes p.1408, tech-url-schemes pp.1411-1418]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -111,6 +112,13 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 - **Not in the book:** where the `deepLinker` property and `Logs.deepLinks` are declared; the samples print the `DeepLinks` enum and `DeepLinker` class only. [@tech-url-schemes pp.1415-1417]
 - **Not in the book:** a sample of the Markdown `Text`. The page describes the `markdown` initializer and says the author's app uses a custom scheme in the links, but prints no code for it. [@tech-url-schemes p.1415]
 - **Not in the book:** the app delegate's URL functions, which p.1408 says apps on that lifecycle get, are not named. [@tech-url-schemes p.1408]
+
+## Since the book
+
+- **Book gap:** SwiftUI's modifier for incoming URLs is `onOpenURL(perform:)` (iOS 14). It also receives Universal Links, as URLs. The scene that gets a URL depends on the app's structure, its active scenes and other configuration; Apple points to `handlesExternalEvents(matching:)` for more. ([Apple: onOpenURL(perform:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(perform:)), checked 2026-12-01)
+- **Book gap:** Markdown links in `Text`, links in attributed strings and `Link` open through the `openURL` environment value. Set your own `OpenURLAction` with `environment(_:_:)` to handle such a link inside the app; its handler returns `handled`, `discarded` or `systemAction`. Foundation builds the string with `AttributedString(markdown:options:baseURL:)`. ([Apple: openURL](https://developer.apple.com/documentation/swiftui/environmentvalues/openurl), [Apple: OpenURLAction](https://developer.apple.com/documentation/swiftui/openurlaction), [Apple: OpenURLAction.Result](https://developer.apple.com/documentation/swiftui/openurlaction/result), [Apple: init(markdown:options:baseURL:)](https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:options:baseurl:)-52n3u), checked 2026-12-01)
+- **Book gap:** When UIKit creates a scene to open a URL, the URL comes in `connectionOptions.urlContexts` of `scene(_:willConnectTo:options:)`, so handle it there as well as in `scene(_:openURLContexts:)`. ([Apple: UIScene.ConnectionOptions](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions), [Apple: urlContexts](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/urlcontexts), checked 2026-12-01)
+- **iOS 26:** The app delegate's URL function, `application(_:open:options:)`, is deprecated in favor of `scene(_:openURLContexts:)`. ([Apple: application(_:open:options:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)), checked 2026-12-01)
 
 ## Related
 

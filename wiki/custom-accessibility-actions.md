@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-actions pp.76-85, a11y-preferences pp.273-274]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -104,6 +105,11 @@ let actionDelete = UIAccessibilityCustomAction(name: "Delete", image: trashImg) 
 
 - Turn VoiceOver on and focus the element: it should say "Actions Available". Swipe up or down to hear each action, or turn the rotor to "Actions". [@a11y-actions p.79] See [The VoiceOver rotor](voiceover-rotor.md).
 - With Switch Control, check that the actions appear, with their images. [@a11y-actions p.83] See [Switch Control](switch-control.md).
+
+## Since the book
+
+- **iOS 18:** Custom actions can carry a category. In UIKit, set `category` on a `UIAccessibilityCustomAction` to `UIAccessibilityCustomAction.editCategory`, which helps VoiceOver organize the action into the edit rotor; in SwiftUI, `accessibilityActions(category:_:)` groups actions under an `AccessibilityActionCategory` such as `.edit`. ([Apple: category](https://developer.apple.com/documentation/uikit/uiaccessibilitycustomaction/category), [Apple: editCategory](https://developer.apple.com/documentation/uikit/uiaccessibilitycustomaction/editcategory), [Apple: accessibilityActions(category:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(category:_:)), checked 2026-12-01)
+- **Book gap:** `.accessibilityAction { … }` without a name is `accessibilityAction(_:_:)` with its kind left at `.default`, the default accessibility action, not an action with its own name. For a named action, use `accessibilityAction(named:_:)`. ([Apple: accessibilityAction(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)), [Apple: AccessibilityActionKind](https://developer.apple.com/documentation/swiftui/accessibilityactionkind), [Apple: accessibilityAction(named:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaction(named:_:)), checked 2026-12-01)
 
 ## Related
 

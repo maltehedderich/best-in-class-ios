@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-haptics pp.805-807, ux-haptics pp.809-811]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -96,6 +97,12 @@ func performOCR() {
 - The wrapper has no opt-out. [Haptics](haptics.md) adds a guard on a stored preference at the top of each function. [@ux-haptics pp.810-811]
 - **Not in the book:** what `prepare()` does, or how early before the event to call it; the wrapper calls it just before it fires. [@ux-haptics pp.809-810]
 - **Not in the book:** the Swift case names of the five impact styles and of Warning; the pages list them by name only. [@ux-haptics p.806]
+
+## Since the book
+
+- **iOS 27:** `UIFeedbackGenerator`'s `init()`, which the notification and selection generators inherit, and `UIImpactFeedbackGenerator`'s `init(style:)` are deprecated in iOS 27.0; the replacements `init(view:)` (iOS 17.5) and `init(style:view:)` attach the generator to a view. The wrapper above creates its generators with the deprecated initializers. `UIImpactFeedbackGenerator` also has location variants of its trigger, such as `impactOccurred(intensity:at:)`. ([Apple: UIFeedbackGenerator](https://developer.apple.com/documentation/uikit/uifeedbackgenerator), [Apple: init()](https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init()), [Apple: init(view:)](https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init(view:)), [Apple: init(style:)](https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/init(style:)), [Apple: UIImpactFeedbackGenerator](https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator), checked 2026-12-01)
+- **iPadOS 17.5:** A fourth generator, `UICanvasFeedbackGenerator`, signals drawing events such as an object snapping to a guide; with Apple Pencil Pro on a compatible iPad it plays a haptic. ([Apple: UICanvasFeedbackGenerator](https://developer.apple.com/documentation/uikit/uicanvasfeedbackgenerator), checked 2026-12-01)
+- **Book gap:** `prepare()` keeps the Taptic Engine ready for a short time (typically seconds) so feedback plays with lower latency. Call it before the triggering event: calling it right before the trigger, as the wrapper does, does not improve latency. It is optional but highly recommended. The Swift cases are `light`, `medium`, `heavy`, `rigid`, `soft` for `FeedbackStyle` and `success`, `warning`, `error` for `FeedbackType`. ([Apple: prepare()](https://developer.apple.com/documentation/uikit/uifeedbackgenerator/prepare()), [Apple: FeedbackStyle](https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle), [Apple: FeedbackType](https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype), checked 2026-12-01)
 
 ## Related
 

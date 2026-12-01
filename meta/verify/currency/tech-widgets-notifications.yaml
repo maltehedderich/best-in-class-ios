@@ -1,0 +1,227 @@
+cluster: tech-widgets-notifications
+checked: 2026-12-01
+pages:
+  - slug: widgets
+    currency: updated
+    claims:
+      - id: tech-widgetkit:V2
+        verdict: holds
+        note: "Button(intent:label:) and Toggle(isOn:intent:label:) are iOS 17 and current; Apple's own sample still checks for iOS 17 before adding the button."
+        source: https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities
+      - id: tech-widgetkit:V8
+        verdict: not-on-page
+        note: "The page only links Smart Stack relevance; smart-stack-relevance owns the claim."
+      - id: tech-widgetkit:V9
+        verdict: not-on-page
+        note: "The page sends the reader to interactive-widgets for the intent; it states nothing about where the intent lives."
+      - id: tech-widgetkit:V1
+        verdict: changed
+        note: "iOS 26 adds CarPlay for small widgets and widgets on Apple Vision Pro; the HIG (2026-10) adds Apple HomeView."
+        source: https://developer.apple.com/design/human-interface-guidelines/widgets
+      - id: tech-widgetkit:V3
+        verdict: holds
+        note: "Apple still lists only buttons and toggles as interactive views; taps elsewhere launch the app. The red X is not documented."
+        source: https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities
+      - id: tech-widgetkit:V4
+        verdict: changed
+        note: "Apple's free-reload list now also names the current Now Playing app, and StandBy refreshes are free; the book's items are all still there."
+        source: https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+      - id: tech-widgetkit:V5
+        verdict: holds
+        note: "The budget still covers a 24-hour window tuned to the user's daily usage, with no guaranteed frequency; Apple now gives 40 to 70 refreshes a day as typical (Book gap bullet)."
+        source: https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+      - id: tech-widgetkit:V6
+        verdict: changed
+        note: "iOS 27 adds systemExtraLargePortrait, whose reference says it can appear on the iOS Home Screen while the HIG table still says not on iPhone; small widgets add CarPlay and HomeView. The rest of the table matches."
+        source: https://developer.apple.com/documentation/widgetkit/widgetfamily/systemextralargeportrait
+      - id: tech-widgetkit:V7
+        verdict: not-on-page
+        note: "The page's snippet uses neither containerBackground nor the provider; the background change is on timelineprovider, the Liquid Glass look is an extra bullet here."
+      - id: tech-widgetkit:V10
+        verdict: outdated
+        note: "Apple's iPhone guide (iOS 18, 26, 27) adds a widget through Edit > Add Widget after touch and hold, not a + button; iOS 26 also turns an app icon into a widget."
+        source: https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios
+    questions:
+      - id: Q-91ce52
+        verdict: answered
+        note: "Case names for the extra large and accessory families answered from WidgetFamily. WidgetData.hasPasswordSet and the placeholder views are the book's own code (not currency)."
+        source: https://developer.apple.com/documentation/widgetkit/widgetfamily
+      - id: Q-0ef405
+        verdict: answered
+        note: "widgetURL(_:) on one view, Link for several targets from systemSmall and accessoryRectangular up; otherwise an NSUserActivity with the widget's kind and family."
+        source: https://developer.apple.com/documentation/widgetkit/linking-to-specific-app-scenes-from-your-widget-or-live-activity
+      - id: Q-924bfc
+        verdict: answered
+        note: "Answered once on timelineprovider (AppIntentConfiguration, WidgetBundle, TimelineProviderContext)."
+        source: https://developer.apple.com/documentation/widgetkit/making-a-configurable-widget
+    extra: 2
+  - slug: timelineprovider
+    currency: updated
+    claims:
+      - id: tech-widgetkit:V2
+        verdict: not-on-page
+        note: "The iOS 17 requirement for interactive views is stated on widgets and interactive-widgets."
+      - id: tech-widgetkit:V9
+        verdict: not-on-page
+        note: "Where the intent lives is on interactive-widgets."
+      - id: tech-widgetkit:V3
+        verdict: not-on-page
+        note: "The interactive-view limits are on widgets and interactive-widgets."
+      - id: tech-widgetkit:V4
+        verdict: changed
+        note: "Same as widgets: the free-reload list adds the Now Playing app and StandBy; same bullet on both pages."
+        source: https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+      - id: tech-widgetkit:V5
+        verdict: not-on-page
+        note: "The page says reloads cost budget but not how the system schedules them over 24 hours; widgets owns that."
+      - id: tech-widgetkit:V6
+        verdict: not-on-page
+        note: "The families table is on widgets; this page only names supportedFamilies."
+      - id: tech-widgetkit:V7
+        verdict: changed
+        note: "containerBackground(_:for:) and the completion-handler TimelineProvider are current, but since iOS 26 the system removes the container background in the clear and tinted (accented) appearances."
+        source: https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass
+    questions:
+      - id: Q-924bfc
+        verdict: answered
+        note: "AppIntentConfiguration with a WidgetConfigurationIntent and an AppIntentTimelineProvider; WidgetBundle with @main; TimelineProviderContext offers family, displaySize, isPreview, environmentVariants."
+        source: https://developer.apple.com/documentation/widgetkit/making-a-configurable-widget
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About the wiki's page lengths, not about iOS."
+    extra: 1
+  - slug: interactive-widgets
+    currency: updated
+    claims:
+      - id: tech-siri-shortcuts:V5
+        verdict: not-on-page
+        note: "The page does not mention the App Shortcuts limit; app-shortcuts owns it."
+      - id: tech-siri-shortcuts:V8
+        verdict: not-on-page
+        note: "The page does not mention ShortcutTileColor."
+      - id: tech-widgetkit:V2
+        verdict: holds
+        note: "Button(intent:label:) and Toggle(isOn:intent:label:) are available from iOS 17 and not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/button/init(intent:label:)
+      - id: tech-widgetkit:V9
+        verdict: changed
+        note: "Apple still adds the AppIntent to the widget extension and the app target; iOS 27 adds allowedExecutionTargets to choose which process runs it, and RunSystemShortcutIntent for widget buttons."
+        source: https://developer.apple.com/documentation/appintents/appintent/allowedexecutiontargets
+      - id: tech-widgetkit:V3
+        verdict: holds
+        note: "Only Button and Toggle are interactive in widgets; Link and widgetURL only open the app."
+        source: https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities
+      - id: tech-widgetkit:V4
+        verdict: holds
+        note: "A reload from a widget performing an app intent still costs no budget, which is all this page states."
+        source: https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+      - id: tech-widgetkit:V5
+        verdict: not-on-page
+        note: "The page says nothing about the 24-hour scheduling window."
+      - id: tech-widgetkit:V7
+        verdict: holds
+        note: "containerBackground(_:for:) and getTimeline(in:completion:) are current and not deprecated; the Liquid Glass background change is reported on timelineprovider."
+        source: https://developer.apple.com/documentation/swiftui/view/containerbackground(_:for:)
+    questions:
+      - id: Q-c6e106
+        verdict: answered
+        note: "Toggle(isOn:intent:label:) takes a Bool; the system reloads the timeline when perform() returns, guaranteed for every button or toggle interaction, with the intent running in the widget extension by default."
+        source: https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities
+    extra: 1
+  - slug: smart-stack-relevance
+    currency: updated
+    claims:
+      - id: tech-widgetkit:V8
+        verdict: outdated
+        note: "Donations and entry scores still raise iPhone and iPad widgets, but Apple's Smart Stack article lists RelevantIntent/RelevantIntentManager as Apple Watch clues only, and RelevanceKit says it has no effect elsewhere. Donations still feed Spotlight and Lock Screen suggestions; the Siri watch face is not named."
+        source: https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks
+      - id: tech-widgetkit:V10
+        verdict: not-on-page
+        note: "The adding steps are on widgets; this page does not state them."
+    questions:
+      - id: Q-b448db
+        verdict: answered
+        note: "Donate after the person completes the action, from a PredictableIntent; scores are relative across timelines, 0 or lower is not relevant, and the score is one factor among others. How the system weighs the signals exactly is not documented."
+        source: https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks
+    extra: 1
+  - slug: notifications
+    currency: updated
+    claims:
+      - id: tech-notifications:V2
+        verdict: holds
+        note: "The HIG's table still shows only Time Sensitive and Critical breaking through Focus and only Critical overriding the Ring/Silent switch."
+        source: https://developer.apple.com/design/human-interface-guidelines/managing-notifications
+      - id: tech-notifications:V3
+        verdict: holds
+        note: "providesAppNotificationSettings still makes the system show a button for in-app notification settings; its label and position are not documented."
+        source: https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/providesappnotificationsettings
+      - id: tech-notifications:V4
+        verdict: holds
+        note: "Apple's iOS 27 guide still mutes an app for an hour or a day, or turns it off, from Options on a notification. The look of the permission alert is not documented."
+        source: https://support.apple.com/guide/iphone/view-and-respond-to-notifications-iph6534c01bc/ios
+      - id: tech-notifications:V5
+        verdict: not-on-page
+        note: "The page states nothing that depends on how the Lock Screen list looks."
+    questions:
+      - id: Q-273583
+        verdict: answered
+        note: "Cases .passive, .active, .timeSensitive, .critical; payload key interruption-level; Critical needs an approved entitlement, and the deprecated timeSensitive option points to a time-sensitive entitlement."
+        source: https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel
+      - id: Q-a87eb9
+        verdict: answered
+        note: "UNNotificationAction in a UNNotificationCategory registered with setNotificationCategories(_:); up to four buttons per the HIG."
+        source: https://developer.apple.com/documentation/usernotifications/declaring-your-actionable-notification-types
+    extra: 1
+  - slug: unusernotificationcenter
+    currency: updated
+    claims:
+      - id: tech-notifications:V1
+        verdict: holds
+        note: "Xcode 11.4 introduced dropping an .apns file with a Simulator Target Bundle key on the Simulator and xcrun simctl push; no later Apple page changes it."
+        source: https://developer.apple.com/documentation/xcode-release-notes/xcode-11_4-release-notes
+      - id: tech-notifications:V2
+        verdict: not-on-page
+        note: "Interruption levels and Focus are on notifications."
+      - id: tech-notifications:V3
+        verdict: holds
+        note: "providesAppNotificationSettings and userNotificationCenter(_:openSettingsFor:) are current; the system shows a button for in-app notification settings."
+        source: https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/providesappnotificationsettings
+      - id: tech-notifications:V4
+        verdict: not-on-page
+        note: "The page says only that the alert is the standard one; nothing depends on its look or the mute menu."
+    questions:
+      - id: Q-6fd051
+        verdict: answered
+        note: ".badge, .criticalAlert (entitlement), .provisional; Push Notifications capability, registerForRemoteNotifications() and the device-token delegate methods."
+        source: https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns
+      - id: Q-eed7db
+        verdict: answered
+        note: "willPresent runs only for a notification that arrives in the foreground; without it nothing is presented then, and with no delegate the original options apply. Outside the foreground the system presents as usual. The notification-checklist side is left to the checklist round."
+        source: https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About the wiki's page lengths, not about iOS."
+    extra: 1
+  - slug: local-notifications
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-4f0c7c
+        verdict: answered
+        note: "UNCalendarNotificationTrigger(dateMatching:repeats:) with DateComponents; UNLocationNotificationTrigger(region:repeats:) with a region, when-in-use permission, a system limit on location triggers."
+        source: https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger
+    extra: 1
+  - slug: add-a-widget
+    currency: updated
+    extra: 5
+  - slug: widget-checklist
+    currency: updated
+    extra: 3
+  - slug: notification-checklist
+    currency: updated
+    questions:
+      - id: Q-eed7db
+        verdict: answered
+        note: "Answered on unusernotificationcenter: willPresent runs only for a notification that arrives in the foreground; without it nothing is presented then. The checklist's willPresent items get a bullet because the change touches them."
+        source: https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)
+    extra: 2

@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-bars pp.470-471, design-bars pp.480-481, design-bars pp.487-488]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -53,6 +54,13 @@ The chapter's API names belong to the navigation bar: its leading and trailing i
 
 - **Not in the book:** the Bars chapter prints no toolbar code. It names no API for a toolbar at the bottom of the screen or above the keyboard; `.toolbar` appears only as the SwiftUI route to navigation bar items, and the Messages caption says "accessory input view" without naming a property. [@design-bars pp.470-471; @design-bars pp.487-488]
 - **Not in the book:** how many items a toolbar may hold; the chapter only says not too many. The item counts on [Choosing the right bar](choosing-a-bar.md) are for navigation bars. [@design-bars p.481]
+
+## Since the book
+
+- **iOS 26:** The HIG's Toolbars page now covers toolbars at the top and at the bottom of the view; a top toolbar with navigation controls is "sometimes called a navigation bar", and either one can hold search. Toolbars sit on Liquid Glass and group their items; separate groups with `ToolbarSpacer` or `fixedSpace(_:)`, give one key action such as Done the `.prominent` style (`UIBarButtonItem.Style.prominent`) on the trailing side, and keep custom backgrounds and tints to a minimum. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **iPadOS 18:** The iPad tab bar sits at the top and shares space with the navigation bar, and the HIG suggests considering a toolbar and a tab bar in the same horizontal space at the top of an iPad view, which runs against the rule above for iPad. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **iOS 26:** The HIG still gives no item count for a toolbar. It says to avoid overcrowding, to decide which items move to the overflow menu as the toolbar narrows, to put less important actions in a More menu only if needed, and to aim for at most three groups. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), checked 2026-12-01)
+- **Book gap:** In SwiftUI, `toolbar(content:)` with a `ToolbarItem` in the `bottomBar` placement puts items in the bottom toolbar, and the `keyboard` placement puts them above the software keyboard (at the bottom of the screen with a hardware keyboard). In UIKit, use `UIToolbar`, and `inputAccessoryView` for a bar above the keyboard of a text field or text view. ([Apple: keyboard](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/keyboard), [Apple: bottomBar](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/bottombar), [Apple: inputAccessoryView](https://developer.apple.com/documentation/uikit/uiresponder/inputaccessoryview), checked 2026-12-01)
 
 ## Related
 

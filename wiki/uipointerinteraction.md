@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [ipad]
 sources: [ux-pointer pp.904-907, ux-pointer pp.909-911]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -105,6 +106,12 @@ region: UIPointerRegion, animator: UIPointerInteractionAnimating) {
 - **Not in the book:** the sample's `styleFor` returns a beam, so the page does not show how `UIPointerRegion` limits where the style applies. [@ux-pointer p.910]
 - **Not in the book:** the hover effect (tint, scale, shadow) is described on p.904, but no UIKit code for it is printed. [@ux-pointer p.904]
 - For revealing elements on hover, SwiftUI has no specific API; track hover with `.onHover`. [@ux-pointer p.910]
+
+## Since the book
+
+- **Book gap:** The UIKit hover effect is `UIPointerEffect.hover(_:preferredTintMode:prefersShadow:prefersScaledContent:)`, built from a `UITargetedPreview` like lift; the view changes while the pointer keeps its default shape. ([Apple: UIPointerEffect.hover](https://developer.apple.com/documentation/uikit/uipointereffect-swift.enum/hover(_:preferredtintmode:prefersshadow:prefersscaledcontent:)), checked 2026-12-01)
+- **Book gap:** For a plain highlight or lift on a view, `UIView.hoverStyle` (iOS 17) takes a `UIHoverStyle`: an effect such as `UIHoverHighlightEffect` or `UIHoverLiftEffect`, plus an optional `UIShape`, with no delegate. ([Apple: hoverStyle](https://developer.apple.com/documentation/uikit/uiview/hoverstyle), [Apple: UIHoverStyle](https://developer.apple.com/documentation/uikit/uihoverstyle), checked 2026-12-01)
+- **Book gap:** To limit a style to part of a view, return a `UIPointerRegion` from `pointerInteraction(_:regionFor:defaultRegion:)`, or `nil` where the interaction should not customize the pointer. Accessories such as arrows go in a style's `accessories`, as `UIPointerAccessory` values (iOS 15). Apple names the button property `isPointerInteractionEnabled`, `false` by default. ([Apple: pointerInteraction(_:regionFor:defaultRegion:)](https://developer.apple.com/documentation/uikit/uipointerinteractiondelegate/pointerinteraction(_:regionfor:defaultregion:)), [Apple: UIPointerStyle](https://developer.apple.com/documentation/uikit/uipointerstyle), [Apple: accessories](https://developer.apple.com/documentation/uikit/uipointerstyle/accessories), [Apple: isPointerInteractionEnabled](https://developer.apple.com/documentation/uikit/uibutton/ispointerinteractionenabled), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-transitions pp.759-764, ux-transitions pp.768-771]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -97,6 +98,10 @@ func interactionControllerForDismissal(using animator: UIViewControllerAnimatedT
 - **Not in the book:** the interactive controller's setup and the pan handler that updates its progress. p.764 says the sample does this in the presentation controller, whose page lists what it leaves out: [UIPresentationController](uipresentationcontroller.md). [@ux-transitions pp.763-764]
 - The animator's context is `UIViewControllerContextTransitioning`; the coordinator's closures get a `UIViewControllerTransitionCoordinatorContext`. They are two types with similar jobs. [@ux-transitions p.768]
 - Use only the objects the effect needs; a presentation controller is superfluous for custom motion alone. [@ux-transitions pp.768-769; @ux-transitions pp.770-771]
+
+## Since the book
+
+- **Book gap:** The context reports the frames itself: `finalFrame(for:)` returns the ending frame of a view controller's view and `initialFrame(for:)` the starting one. To drive an interactive transition, call `update(_:)` on the `UIPercentDrivenInteractiveTransition` with the completion percentage while tracking the gesture, then `finish()` or `cancel()` once it crosses your threshold. ([Apple: finalFrame(for:)](https://developer.apple.com/documentation/uikit/uiviewcontrollercontexttransitioning/finalframe(for:)), [Apple: update(_:)](https://developer.apple.com/documentation/uikit/uipercentdriveninteractivetransition/update(_:)), checked 2026-12-01)
 
 ## Related
 

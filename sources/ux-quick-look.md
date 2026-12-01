@@ -47,5 +47,5 @@ Quick Look is the system framework for previewing, and lightly editing, files an
 <!-- generated:derived -->
 - [Quick Look](../wiki/quick-look.md) · topic · pp.675-678, pp.683-685
 - [QLPreviewController and quickLookPreview](../wiki/qlpreviewcontroller.md) · api · pp.678-683, pp.684-688
-- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.681-683
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) (updated) · api · pp.681-683
 <!-- /generated:derived -->

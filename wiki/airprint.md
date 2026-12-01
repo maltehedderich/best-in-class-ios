@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-airprint pp.1031-1036, tech-airprint pp.1038-1042]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -103,6 +104,13 @@ printerController.printingItem = renderer.pdfData { ctx in
 - **Not in the book:** what to pass as the rect for `present(from:in:animated:)`. The sample passes `.zero`, while the prose mentions popovers from bar button items. [@tech-airprint pp.1039-1040]
 - **Not in the book:** the body of `generateShoppingList()`, which the SwiftUI sample prints. The UIKit chapter's list comes from `generateListText()`. [@tech-airprint p.1036; @tech-airprint pp.1040-1041]
 - **Not in the book:** a `UIPrintPageRenderer` subclass. The class is named, with no sample. [@tech-airprint p.1038]
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks `ToolbarItemPlacement.navigationBarTrailing`, which the SwiftUI sample uses, deprecated; use `topBarTrailing`. ([Apple: navigationBarTrailing](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigationbartrailing), checked 2026-12-01)
+- **Apple docs:** Apple documents `present(animated:completionHandler:)` for iPhone and says that calling it on iPad with animation makes the printing options animate from the window frame; the page says the method does not work on iPad. ([Apple: present(animated:completionHandler:)](https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(animated:completionhandler:)), checked 2026-12-01)
+- **Book gap:** For a popover from a bar button item, `present(from:animated:completionHandler:)` takes the `UIBarButtonItem` itself; `present(from:in:animated:completionHandler:)` takes the rect in a view that the popover animates from. On iPhone both animate up from the bottom. ([Apple: present(from:animated:completionHandler:)](https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(from:animated:completionhandler:)), [Apple: present(from:in:animated:completionHandler:)](https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(from:in:animated:completionhandler:)), checked 2026-12-01)
+- **Apple docs:** `UIPrintInfo.printerID` is settable: the person's choice in the print UI sets it, and the app may provide a printer ID as a hint, such as the last printer used. `UIPrinterPickerController` shows the standard printer picker. The page calls the identifier read-only. ([Apple: printerID](https://developer.apple.com/documentation/uikit/uiprintinfo/printerid), [Apple: UIPrinterPickerController](https://developer.apple.com/documentation/uikit/uiprinterpickercontroller), checked 2026-12-01)
 
 ## Related
 

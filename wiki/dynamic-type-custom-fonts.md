@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.207-208, a11y-dynamic-type pp.210-214, ux-text pp.934-935]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,13 @@ class CustomWeightLabel: UILabel {
 ## How to test
 
 Run the book's weight sample and change the text size while it runs: each label keeps its weight and follows the new size, and the log prints the size it applies. [@a11y-dynamic-type p.212] The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Since the book
+
+- **Book gap:** To bundle a font, add the `.ttf` or `.otf` file to the project with the app target checked, and list it with its extension under `UIAppFonts` ("Fonts provided by application") in the Info.plist. Load it by its PostScript name, which rarely matches the file name; SwiftUI falls back to the system font when it cannot load the font. ([Apple: Adding a custom font to your app](https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app), [Apple: Applying custom fonts to text](https://developer.apple.com/documentation/swiftui/applying-custom-fonts-to-text), checked 2026-12-01)
+- **Book gap:** For a custom typeface in another weight, Apple's UIKit articles load that face by name (`CustomFont-Light`) and scale it with `UIFontMetrics`. SwiftUI does not synthesize bold or italic for a custom font; if the font has those variants, style it with the font's `weight(_:)` or `italic()`. ([Apple: Scaling fonts automatically](https://developer.apple.com/documentation/uikit/scaling-fonts-automatically), [Apple: Applying custom fonts to text](https://developer.apple.com/documentation/swiftui/applying-custom-fonts-to-text), checked 2026-12-01)
+- **HIG, 2025-12:** The HIG's Dynamic Type tables now give each text style an emphasized weight, reached with `bold()` in SwiftUI or `traitBold` of `UIFontDescriptor` in UIKit. The HIG also advises against Ultralight, Thin and Light weights, which are hard to read at small sizes; the book's sample uses `.thin`. ([Apple: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), checked 2026-12-01)
+- **Book gap:** The HIG asks that a custom font behave like the system fonts, which support Dynamic Type and respond to accessibility settings such as Bold Text. ([Apple: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), checked 2026-12-01)
 
 ## Related
 

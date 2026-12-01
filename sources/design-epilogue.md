@@ -31,5 +31,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Learning design](../wiki/learning-design.md) · topic · pp.603-605
+- [Learning design](../wiki/learning-design.md) (updated) · topic · pp.603-605
 <!-- /generated:derived -->

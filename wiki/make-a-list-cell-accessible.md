@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.43-45, a11y-actions pp.78-84, a11y-voice-control pp.106-110, a11y-custom-content pp.119-121]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -39,6 +40,12 @@ When this playbook is done, a row that shows several facts about one item (a tit
 - Voice Control's item names overlay shows one short name per row, such as "Espresso Starbucks", and not one per view in the row. [@a11y-voice-control p.109]
 - Unless the user picks "More Content", VoiceOver reads the row's label plus any `.high` item, and no other detail. [@a11y-custom-content pp.119-120]
 - The [Accessibility audit checklist](accessibility-audit-checklist.md) passes for the screen.
+
+## Since the book
+
+- **Book gap:** Step 1 in SwiftUI: Apple documents that `.combine` merges properties from all non-hidden children, transforms or ignores some, merges not all traits, and may turn a `default` action into a named action. See [accessibilityElement(children:)](accessibilityelement-children.md). ([Apple: combine](https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine), checked 2026-12-01)
+- **iOS 18:** Step 2's custom actions can carry a category: set `category` on a `UIAccessibilityCustomAction` to `UIAccessibilityCustomAction.editCategory`, or group SwiftUI actions with `accessibilityActions(category:_:)`. See [Custom accessibility actions](custom-accessibility-actions.md). ([Apple: category](https://developer.apple.com/documentation/uikit/uiaccessibilitycustomaction/category), [Apple: editCategory](https://developer.apple.com/documentation/uikit/uiaccessibilitycustomaction/editcategory), [Apple: accessibilityActions(category:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(category:_:)), checked 2026-12-01)
+- **Book gap:** Step 4: Apple says Full Keyboard Access uses input labels as well as Voice Control, and asks for them in descending order of importance. See [Accessibility input labels](accessibility-input-labels.md). ([Apple: accessibilityInputLabels(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels(_:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-data-io pp.968-970, ux-data-io pp.976-983, ux-data-io pp.986-987, tech-cloudkit p.1076]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -65,6 +66,12 @@ The book's examples are screenshots of shipping apps:
 - The book weighs sync two ways: the data I/O chapter counts iCloud as protection against data loss, while the CloudKit chapter warns not to treat sync as data loss prevention and asks for a local export anyway. [@ux-data-io p.986; @tech-cloudkit p.1076]
 - **Not in the book:** `PDFKit` and `TabularData` are named, but no code shows how to produce a PDF or a CSV file. [@ux-data-io p.986]
 - **Not in the book:** code for an import flow. The cited pages show import only as Procreate's progress modal; receiving a file of your own type is on [AirDrop](airdrop.md). [@ux-data-io pp.979-980]
+
+## Since the book
+
+- **iOS 16:** Reading the pasteboard in code (such as `UIPasteboard.general.string`) asks people to approve before the app gets the contents; since iOS 14 the system already notified them when an app read another app's pasteboard content without their intent. To paste without a prompt, use the system paste button: `UIPasteControl` in UIKit (Apple documents no `UIPasteButton` class) or `PasteButton` in SwiftUI, which delivers a `Transferable` type. ([Apple: UIPasteControl](https://developer.apple.com/documentation/uikit/uipastecontrol), [Apple: PasteButton](https://developer.apple.com/documentation/swiftui/pastebutton), [Apple: UIPasteboard](https://developer.apple.com/documentation/uikit/uipasteboard), checked 2026-12-01)
+- **Book gap:** For a PDF, draw the pages with UIKit's `UIGraphicsPDFRenderer`, or save a PDFKit `PDFDocument` with `write(to:)`. For a CSV file, build a TabularData `DataFrame` and call `writeCSV(to:options:)`, or `csvRepresentation(options:)` for `Data`. ([Apple: UIGraphicsPDFRenderer](https://developer.apple.com/documentation/uikit/uigraphicspdfrenderer), [Apple: write(to:)](https://developer.apple.com/documentation/pdfkit/pdfdocument/write(to:)), [Apple: writeCSV(to:options:)](https://developer.apple.com/documentation/tabulardata/dataframeprotocol/writecsv(to:options:)), checked 2026-12-01)
+- **Book gap:** To import a file, present the system picker: `fileImporter(isPresented:allowedContentTypes:onCompletion:)` in SwiftUI, `UIDocumentPickerViewController(forOpeningContentTypes:asCopy:)` in UIKit. To save an export to Files, SwiftUI's `fileExporter(isPresented:item:contentTypes:defaultFilename:onCompletion:onCancellation:)` (iOS 17) takes a `Transferable` item; UIKit uses `UIDocumentPickerViewController(forExporting:asCopy:)`. ([Apple: fileImporter](https://developer.apple.com/documentation/swiftui/view/fileimporter(ispresented:allowedcontenttypes:oncompletion:)), [Apple: fileExporter](https://developer.apple.com/documentation/swiftui/view/fileexporter(ispresented:item:contenttypes:defaultfilename:oncompletion:oncancellation:)), [Apple: UIDocumentPickerViewController](https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller), checked 2026-12-01)
 
 ## Related
 

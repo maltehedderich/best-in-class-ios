@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-airprint pp.1033-1038, tech-airprint pp.1039-1041]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -95,6 +96,12 @@ printerController.printFormatter = mapView.viewPrintFormatter()
 - **Not in the book:** the class names of the view and markup text formatters. The chapter lists them as "view formatter" and "markup text formatter" only. [@tech-airprint pp.1036-1037]
 - **Not in the book:** the property name for duplex mode. [@tech-airprint p.1035]
 - **Not in the book:** the full `AirPrintFig3ViewController` listing. The page prints the comment line on p.1037 and the one formatter line on p.1038, so how `mapView` is set up is not shown. [@tech-airprint pp.1037-1038]
+
+## Since the book
+
+- **Apple docs:** `UIPrintInfo.printerID` is settable: the person's choice in the print UI sets it, and the app may provide a printer ID as a hint, such as the last printer used. `UIPrinterPickerController` shows the standard printer picker. The page calls the identifier read-only. ([Apple: printerID](https://developer.apple.com/documentation/uikit/uiprintinfo/printerid), [Apple: UIPrinterPickerController](https://developer.apple.com/documentation/uikit/uiprinterpickercontroller), checked 2026-12-01)
+- **Book gap:** The duplex option is `UIPrintInfo.duplex`, a `UIPrintInfo.Duplex` value. On a duplex-capable printer the default is single-sided for photos and double-sided along the long edge for other documents. ([Apple: duplex](https://developer.apple.com/documentation/uikit/uiprintinfo/duplex-swift.property), checked 2026-12-01)
+- **Book gap:** The view formatter is `UIViewPrintFormatter` (what `viewPrintFormatter()` returns) and the markup text formatter is `UIMarkupTextPrintFormatter`, which lays out HTML text. ([Apple: UIViewPrintFormatter](https://developer.apple.com/documentation/uikit/uiviewprintformatter), [Apple: UIMarkupTextPrintFormatter](https://developer.apple.com/documentation/uikit/uimarkuptextprintformatter), checked 2026-12-01)
 
 ## Related
 

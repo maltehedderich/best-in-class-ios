@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-quick-look pp.675-678, ux-quick-look pp.683-685]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -77,6 +78,11 @@ present(quickLookController, animated: true)
 - A title taken from the URL can be unreadable: the book's image viewer shows a generated file name ("FD45008D-4C26-…"). [@ux-quick-look p.677; @ux-quick-look p.684]
 - **Not in the book:** how to make your own file format previewable or how to draw custom thumbnails. The chapter names both uses and then leaves them out. [@ux-quick-look pp.676-677]
 - **Not in the book:** where the URL comes from. The SwiftUI sample calls `createURL()`, whose body is not printed. [@ux-quick-look p.678]
+
+## Since the book
+
+- **Book gap:** To make your own file type previewable, add a Quick Look preview extension: a view controller that adopts `QLPreviewingController` and prepares its view in `preparePreviewOfFile(at:completionHandler:)`, or a data-based `QLPreviewProvider` subclass that returns a `QLPreviewReply`. List the types in the extension's `QLSupportedContentTypes`. ([Apple: Quick Look](https://developer.apple.com/documentation/quicklook), [Apple: QLPreviewProvider](https://developer.apple.com/documentation/quicklookui/qlpreviewprovider), checked 2026-12-01)
+- **Book gap:** For thumbnails of your own file types in Files and other apps, add a Thumbnail Extension with a `QLThumbnailProvider` subclass; its `QLSupportedContentTypes` must name the exact type identifiers, not a parent type. ([Apple: Providing Thumbnails of Your Custom File Types](https://developer.apple.com/documentation/quicklookthumbnailing/providing-thumbnails-of-your-custom-file-types), checked 2026-12-01)
 
 ## Related
 

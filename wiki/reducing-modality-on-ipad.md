@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [ipad]
 sources: [design-modality pp.501-502, design-devices pp.579-580]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -47,6 +48,12 @@ Branching the layout by size class is on [Adapt with size classes, not device ch
 ## How to test
 
 - Look through the iPad layout for modals and popovers that edit or show data. Each one that came over from the iPhone design is a candidate to inline. [@design-modality p.502]
+
+## Since the book
+
+- **iPadOS 26:** Windows resize fluidly down to a minimum size instead of between preset sizes, and sidebars float above content on Liquid Glass. Inline content, and its fallback to a modal at compact widths, has to work at any window size; standard split views reflow for every size. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), checked 2026-12-01)
+- **Book gap:** SwiftUI's `inspector(isPresented:content:)` (iOS 17) gives the book's Calendar pattern: a trailing column in a horizontally regular size class that adapts to a sheet in a compact one. For a sidebar, the HIG points to `NavigationSplitView` or `UISplitViewController`. ([Apple: inspector(isPresented:content:)](https://developer.apple.com/documentation/swiftui/view/inspector(ispresented:content:)), [Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), checked 2026-12-01)
+- **iPadOS 26:** `UISplitViewController` has an `inspector` column, hidden until you call `show(_:)`; when the interface collapses, it shows the inspector as a sheet over the secondary column. ([Apple: UISplitViewController.Column.inspector](https://developer.apple.com/documentation/uikit/uisplitviewcontroller/column/inspector), [Apple: UISplitViewController](https://developer.apple.com/documentation/uikit/uisplitviewcontroller), checked 2026-12-01)
 
 ## Related
 

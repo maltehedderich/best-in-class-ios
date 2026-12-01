@@ -1,0 +1,141 @@
+cluster: ux-data
+checked: 2026-12-01
+pages:
+  - slug: quick-look
+    currency: current
+    claims:
+      - id: ux-quick-look:V2
+        verdict: unverified
+        note: "The page lists the image viewer's Done, title, markup and share buttons. Apple's Quick Look and QLPreviewController pages do not describe the viewer's current bar layout after the iOS 26 redesign."
+      - id: ux-quick-look:V3
+        verdict: holds
+        note: "QLPreviewSceneActivationConfiguration is still the configuration for a prominent scene presentation of a preview, from a menu action or a pinch."
+        source: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration
+      - id: ux-quick-look:V1
+        verdict: holds
+        note: "The Quick Look framework is documented as introduced in iOS 4.0."
+        source: https://developer.apple.com/documentation/quicklook
+    questions:
+      - id: Q-a3c2d3
+        verdict: answered
+        note: "Custom previews come from a Quick Look preview extension (QLPreviewingController or QLPreviewProvider), thumbnails from a Thumbnail Extension (QLThumbnailProvider); two Book gap bullets here. createURL() and tappedIndex are about the book."
+        source: https://developer.apple.com/documentation/quicklook
+    extra: 0
+  - slug: qlpreviewcontroller
+    currency: current
+    claims:
+      - id: ux-quick-look:V2
+        verdict: not-on-page
+        note: "The page describes no viewer chrome; quick-look states the buttons."
+      - id: tech-scenes:V4
+        verdict: not-on-page
+        note: "The page only says the preview opens in the prominent window style, which QLPreviewSceneActivationConfiguration still documents; the three-style list and its deprecation belong to multiple-windows (handoff)."
+      - id: tech-scenes:V5
+        verdict: not-on-page
+        note: "The page says nothing about the app delegate, scene delegates or the scene manifest."
+      - id: ux-quick-look:V3
+        verdict: holds
+        note: "QLPreviewSceneActivationConfiguration provides a prominent scene presentation from UIWindowScene.ActivationAction or UIWindowScene.ActivationInteraction; people can detach the window."
+        source: https://developer.apple.com/documentation/quicklook/qlpreviewsceneactivationconfiguration
+    questions:
+      - id: Q-a3c2d3
+        verdict: answered
+        note: "Answered on quick-look, which carries the custom-format gap; this page is at the 150-line limit. createURL() and tappedIndex are about the book."
+        source: https://developer.apple.com/documentation/quicklookui/qlpreviewingcontroller
+      - id: Q-522cc1
+        verdict: not-currency
+        note: "About the page's length and a possible split, not about iOS."
+    extra: 0
+  - slug: data-import-and-export
+    currency: updated
+    claims:
+      - id: ux-data-io:V2
+        verdict: not-on-page
+        note: "The page only mentions that the Demo screenshots show the share sheet; it describes no layout or actions of it."
+      - id: ux-data-io:V4
+        verdict: not-on-page
+        note: "The page does not mention Siri Shortcuts or automation."
+      - id: ux-data-io:V3
+        verdict: outdated
+        note: "Book error: Apple documents no UIKit UIPasteButton; the paste button is UIPasteControl (iOS 16), SwiftUI's PasteButton. Since iOS 16 programmatic pasting asks for approval."
+        source: https://developer.apple.com/documentation/uikit/uipastecontrol
+      - id: ux-data-io:V5
+        verdict: not-on-page
+        note: "The share glyph is on share-sheet; this page does not name it."
+    questions:
+      - id: Q-a95547
+        verdict: answered
+        note: "UIGraphicsPDFRenderer or PDFDocument.write(to:) for PDF, DataFrame.writeCSV(to:options:) for CSV; fileImporter and UIDocumentPickerViewController for import, fileExporter for saving to Files. Two Book gap bullets."
+        source: https://developer.apple.com/documentation/tabulardata/dataframeprotocol/writecsv(to:options:)
+    extra: 0
+  - slug: transferable
+    currency: updated
+    claims:
+      - id: tech-airdrop:V1
+        verdict: not-on-page
+        note: "The Info tab fields are on uttype."
+      - id: tech-airdrop:V2
+        verdict: not-on-page
+        note: "The Xcode warning workaround is on uttype."
+      - id: tech-drag-and-drop:V2
+        verdict: holds
+        note: "The NSItemProvider modifiers (onDrag, onDrop) are not deprecated, but the new SwiftUI drag and drop APIs of iOS 26 and 27 (dropDestination with DropSession, drag containers) take Transferable types."
+        source: https://developer.apple.com/documentation/swiftui/view/dropdestination(for:isenabled:action:)
+      - id: tech-drag-and-drop:V6
+        verdict: not-on-page
+        note: "The page describes no drag previews or badges."
+      - id: ux-data-io:V1
+        verdict: holds
+        note: "Transferable is documented as introduced in iOS 16; iOS 18.2 added export and import methods (extra bullet)."
+        source: https://developer.apple.com/documentation/coretransferable/transferable
+    questions:
+      - id: Q-f8fb58
+        verdict: answered
+        note: "Manual encoding is Encodable.encode(to:); DataRepresentation and FileRepresentation initializers documented. The undeclared .blogPost is about the book."
+        source: https://developer.apple.com/documentation/coretransferable/choosing-a-transfer-representation-for-a-model-type
+    extra: 1
+  - slug: uttype
+    currency: updated
+    claims:
+      - id: tech-airdrop:V1
+        verdict: unverified
+        note: "Apple documents the Info.plist keys the Info tab writes (UTExportedTypeDeclarations, CFBundleDocumentTypes, LSHandlerRank), not the Xcode editor's current field labels; Book gap bullet gives the keys."
+      - id: tech-airdrop:V2
+        verdict: unverified
+        note: "LSSupportsOpeningDocumentsInPlace is current; Apple's documentation says nothing about the Xcode warning or restarting Xcode."
+      - id: ux-data-io:V1
+        verdict: not-on-page
+        note: "The page does not state when Transferable was introduced."
+    questions:
+      - id: Q-f8fb58
+        verdict: answered
+        note: "Answered on transferable, which owns DataRepresentation and FileRepresentation."
+        source: https://developer.apple.com/documentation/coretransferable/choosing-a-transfer-representation-for-a-model-type
+    extra: 2
+  - slug: share-sheet
+    currency: updated
+    claims:
+      - id: design-modality:V3
+        verdict: not-on-page
+        note: "The page does not say where action sheets appear."
+      - id: ux-data-io:V3
+        verdict: outdated
+        note: "Book error: Apple documents no UIKit UIPasteButton; the paste button is UIPasteControl (iOS 16), SwiftUI's PasteButton. Since iOS 16 programmatic pasting asks for approval."
+        source: https://developer.apple.com/documentation/uikit/uipastecontrol
+      - id: ux-data-io:V5
+        verdict: holds
+        note: "The HIG's standard icons table (updated 2025-06-09) still gives square.and.arrow.up for Share."
+        source: https://developer.apple.com/design/human-interface-guidelines/icons
+    questions:
+      - id: Q-c77bb6
+        verdict: answered
+        note: "On iPad the activity view must be in a popover, so it needs an anchor (sourceItem, or sourceView and sourceRect); iOS 26 changed how a sourceItem popover appears. Custom activities subclass UIActivity. Three bullets."
+        source: https://developer.apple.com/documentation/uikit/uiactivityviewcontroller
+    extra: 0
+handoff:
+  - slug: multiple-windows
+    note: "UIWindowScene.PresentationStyle (prominent, standard, automatic) and preferredPresentationStyle are deprecated since iOS 17; use ActivationRequestOptions.placement with UIWindowSceneProminentPlacement or UIWindowSceneStandardPlacement."
+    source: https://developer.apple.com/documentation/uikit/uiwindowscene/presentationstyle
+  - slug: drag-and-drop-swiftui
+    note: "dropDestination(for:action:isTargeted:) is marked deprecated (iOS 27.3, beta); use dropDestination(for:isEnabled:action:) (iOS 26) with an action that takes a DropSession."
+    source: https://developer.apple.com/documentation/swiftui/view/dropdestination(for:action:istargeted:)

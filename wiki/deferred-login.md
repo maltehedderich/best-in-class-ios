@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-onboarding p.625, design-scattering pp.421-422]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -46,6 +47,11 @@ Deferring sign-up is one of three choices the book makes together for MiniStocks
 
 - Look at your first screens as a newcomer and ask whether you would try the app, and maybe pay for it, if you could start without signing up. [@ux-onboarding p.625]
 - Picture each opening-flow sketch as the real app and ask which one feels better. [@design-scattering p.421]
+
+## Since the book
+
+- **Book gap:** The HIG asks for an account only if the app's core functionality requires it, and says to delay sign-in as long as possible: a shopping app might let people browse freely and ask them to sign in only when they are ready to buy. ([Apple: Managing accounts](https://developer.apple.com/design/human-interface-guidelines/managing-accounts), checked 2026-12-01)
+- **Book gap:** If you require an account, the HIG suggests Sign in with Apple, or else passkeys. An app that lets people create an account must also help them delete it, not just deactivate it: give a clear way to start deletion in the app, or a direct link to the web page where they can. ([Apple: Managing accounts](https://developer.apple.com/design/human-interface-guidelines/managing-accounts), [Apple: Supporting passkeys](https://developer.apple.com/documentation/authenticationservices/supporting-passkeys), checked 2026-12-01)
 
 ## Related
 

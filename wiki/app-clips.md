@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-app-clips pp.1018-1025, tech-app-clips pp.1030-1031]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -123,6 +124,14 @@ struct ContentView : View {
 - Run the clip's target straight from Xcode. [@tech-app-clips p.1025]
 
 Test URLs through `_XCAppClipURL`, Local Experiences on a device, the `SWCutil` check of the association file and the size report are on [Testing App Clips and their size](app-clip-testing-and-size.md).
+
+## Since the book
+
+- **iOS 26:** An App Clip can now also be a demo version of the app or game, not only an in-the-moment task. App Store Connect generates an App Clip demo link that allows a clip of up to 100 MB that physical invocations can still launch, and clips can download extra content with Background Assets. ([Apple: App Clips updates](https://developer.apple.com/documentation/updates/appclips), [Apple: App Clips (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-clips), checked 2026-12-01)
+- **iOS 16.4:** Apple requires a default App Clip experience in App Store Connect, with the card's header image, subtitle and call-to-action verb; keep the card title to 30 characters and the subtitle to 56. Its generated default App Clip link needs no changes to your server. Associate the website (the `apple-app-site-association` file) for advanced experiences, which Maps invocations and clips tied to a physical location need, for a Smart App Banner or card on your site, or to support iOS 16.3 and earlier. ([Apple: Configuring App Clip experiences](https://developer.apple.com/documentation/appclip/configuring-the-launch-experience-of-your-app-clip), [Apple: App Clips (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-clips), checked 2026-12-01)
+- **iOS 26:** `application(_:continue:restorationHandler:)` is deprecated; use the scene life cycle and `scene(_:continue:)`. Since iOS 27, apps built with the latest SDK must use the scene-based life cycle or they fail to launch. ([Apple: application(_:continue:restorationHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **Book gap:** With scenes, Apple reads the invocation in `scene(_:willConnectTo:options:)` at first launch and in `scene(_:willContinueUserActivityWithType:)` when the suspended clip is launched again; check that the activity type is `NSUserActivityTypeBrowsingWeb`, then parse its `webpageURL`. The full app replaces the clip once installed and must handle every invocation URL. A clip reopened from a notification or the App Switcher gets no URL, so save and restore its state. Apple's article still uses `onContinueUserActivity(_:perform:)` for SwiftUI, while that modifier's reference says SwiftUI delivers Universal Links to `onOpenURL(perform:)`. ([Apple: Responding to invocations](https://developer.apple.com/documentation/appclip/responding-to-invocations), [Apple: onContinueUserActivity(_:perform:)](https://developer.apple.com/documentation/swiftui/view/oncontinueuseractivity(_:perform:)), checked 2026-12-01)
+- **Book gap:** Apple lists the frameworks that give a clip no functionality at runtime: App Intents, Assets Library, Background Tasks, CallKit, Contacts, Core Motion, EventKit, File Provider, HealthKit, HomeKit, Media Player, Messages, Nearby Interaction, PhotoKit, SensorKit and Speech, among others. Clips can't run in the background or use Face ID. To carry data to the full app, use an App Group container or shared `UserDefaults`, the keychain (shared with the full app since iOS 15.4) or Sign in with Apple. ([Apple: Choosing the right functionality for your App Clip](https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip), [Apple: Sharing data between your App Clip and your full app](https://developer.apple.com/documentation/appclip/sharing-data-between-your-app-clip-and-your-full-app), checked 2026-12-01)
 
 ## Related
 

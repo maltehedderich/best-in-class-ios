@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1117-1122, tech-drag-and-drop pp.1133-1134, tech-drag-and-drop pp.1137-1139]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -141,6 +142,11 @@ return [dragItem]
 - `textNumber` is a `private static let` and the instance property `itemProvider` uses it unqualified. Probably this needs a `Self.` prefix; not compiled here, so the Example keeps the book's code. [@tech-drag-and-drop pp.1119-1120]
 - The flocking sample returns an empty-string provider for every touch. **Not in the book:** what a real model returns there. [@tech-drag-and-drop p.1133]
 - The book names four preview types but only prints `UIDragPreviewParameters` and `UIDragPreview` in code. **Not in the book:** a sample for `UIDragPreviewTarget` or `UITargetedDragPreview`. [@tech-drag-and-drop p.1138]
+
+## Since the book
+
+- **Book gap:** A `UITargetedDragPreview` is what the delegates return for the lift, cancel and drop animations: `dragInteraction(_:previewForLifting:session:)` (return `nil` to skip the lift animation), `dragInteraction(_:previewForCancelling:withDefault:)` and `dropInteraction(_:previewForDropping:withDefault:)`. The last two can return the default preview, a new one, the default moved with `retargetedPreview(with:)`, or `nil` to fade the preview. ([Apple: dragInteraction(_:previewForLifting:session:)](https://developer.apple.com/documentation/uikit/uidraginteractiondelegate/draginteraction(_:previewforlifting:session:)), [Apple: dropInteraction(_:previewForDropping:withDefault:)](https://developer.apple.com/documentation/uikit/uidropinteractiondelegate/dropinteraction(_:previewfordropping:withdefault:)), [Apple: UITargetedDragPreview](https://developer.apple.com/documentation/uikit/uitargeteddragpreview), checked 2026-12-01)
+- **iOS 27:** `UIDragInteraction.allowsPointerDragBeforeLiftDelay` controls whether a pointer-initiated drag can begin before the lift delay elapses (default `true` on iOS). Apple says to set it to `false` in gesture-rich views, such as a canvas, so pointer and touch drags start the same way. ([Apple: allowsPointerDragBeforeLiftDelay](https://developer.apple.com/documentation/uikit/uidraginteraction/allowspointerdragbeforeliftdelay), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [general]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [intro-welcome pp.5-8, intro-how-to-use pp.8-14, intro-scope pp.14-15, a11y-voiceover p.50, design-color p.541]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -72,6 +73,10 @@ The out-of-scope list, sorted here by name; the book prints it as one list of 17
 - The introduction contradicts itself on the reader: p.12 assumes iOS experience for technical topics, while p.13 assumes nothing beyond knowing how to program. [@intro-how-to-use pp.12-13]
 - The book calls SwiftUI young and missing pieces that UIKit fills; read that as the state of SwiftUI when the edition was written. [@intro-how-to-use p.11]
 - **Not in the book:** the introduction names no iOS version and no date for the text; it says only that this is the shortest version of the series and that it grows every year. [@intro-scope p.15]
+
+## Since the book
+
+- **iOS 26, iOS 27:** Two major releases followed the book: iOS 26 redesigned bars, materials and icons around Liquid Glass, and iOS 27 followed; on the check date Apple's release notes list iOS & iPadOS 27.2 as the newest release, with 27.3 in beta. Pages with `currency: updated` or `superseded` say what changed for their subject. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: iOS & iPadOS Release Notes](https://developer.apple.com/documentation/ios-ipados-release-notes), [Apple: iOS & iPadOS 27.2 Release Notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-scrolling pp.671-675, journal-vmmap pp.1442-1444, tech-extensions pp.1322-1323]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -101,6 +102,12 @@ func downsampleImage(at URL:NSURL, maxSize:Float) -> UIImage {
 
 - Make a memory graph of the app, run `vmmap --summary` on it and look at the `Image IO` row and the physical footprint. Downsample, make a second graph and compare. Commands and output are on [vmmap](vmmap.md). [@journal-vmmap pp.1443-1444]
 - For a share extension that accepts images, share the largest photo in the camera roll to it. Too large an allocation crashes the extension immediately. [@tech-extensions pp.1322-1323]
+
+## Since the book
+
+- **Book gap:** To keep decoding off the main thread, `prepareThumbnail(of:completionHandler:)` (or `byPreparingThumbnail(ofSize:)` with `await`) makes the thumbnail on a background thread and calls back on that thread, so update the image view on the main thread. `preparingForDisplay()` decodes an image synchronously ahead of display; for many images, as in a collection view, Apple suggests a serial queue rather than a concurrent one. ([Apple: prepareThumbnail(of:completionHandler:)](https://developer.apple.com/documentation/uikit/uiimage/preparethumbnail(of:completionhandler:)), [Apple: preparingForDisplay()](https://developer.apple.com/documentation/uikit/uiimage/preparingfordisplay()), checked 2026-12-01)
+- **Book gap:** Apple's page for `preparingThumbnail(of:)` does not say whether the size is in points or pixels. `kCGImageSourceThumbnailMaxPixelSize` is in pixels, and so is `preferredThumbnailSize` of `UIImageReader.Configuration` (iOS 17), a reader that loads an image at a thumbnail size. ([Apple: preparingThumbnail(of:)](https://developer.apple.com/documentation/uikit/uiimage/preparingthumbnail(of:)), [Apple: kCGImageSourceThumbnailMaxPixelSize](https://developer.apple.com/documentation/imageio/kcgimagesourcethumbnailmaxpixelsize), [Apple: preferredThumbnailSize](https://developer.apple.com/documentation/uikit/uiimagereader-swift.struct/configuration-swift.struct/preferredthumbnailsize), checked 2026-12-01)
+- **Book gap:** Apple's memory guide says large images, especially at high color depths, use a lot of memory. It asks you to size the assets bundled with the app for the size at which they are displayed, and to scale images from the network or the photo library with Image I/O. ([Apple: Making changes to reduce memory use](https://developer.apple.com/documentation/xcode/making-changes-to-reduce-memory-use), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cksyncengine pp.1078-1080, tech-cksyncengine pp.1085-1086, tech-cksyncengine pp.1097-1102]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -86,6 +87,12 @@ Saving the state token on `.stateUpdate`, and reading it back into the engine's 
 - The record-mapping tip points to an `.update(text:updateRecord:)` method in the park example to keep fields current; no listing in the book prints a method of that name. [@tech-cksyncengine p.1101]
 - `fetchChanges()` and `sendChanges()` are printed without `try` or `await`; the cited page does not say whether they are asynchronous or can throw. Not compiled. [@tech-cksyncengine p.1099]
 - **Not in the book:** the clearing after a reset, and when to create the new engine; see [iCloud account status and changes](cloudkit-account-status.md#gotchas). [@tech-cksyncengine p.1099]
+
+## Since the book
+
+- **Book gap:** By default the engine schedules sync through the system scheduler, and Apple suggests keeping that. To take over, set `automaticallySync` to false in the configuration and call `fetchChanges(_:)` and `sendChanges(_:)` yourself. Both are `async throws`, take options, and return once your delegate has handled the related events. ([Apple: automaticallySync](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/configuration/automaticallysync), [Apple: fetchChanges(_:)](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/fetchchanges(_:)), [Apple: sendChanges(_:)](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/sendchanges(_:)), checked 2026-12-01)
+- **Book gap:** Apple says not to use `CKSyncEngine` for the public database; it syncs private and shared databases, one engine per database. It does not say what happens with the default zone. The engine retries transient errors itself (network, rate limit, account temporarily unavailable, zone busy), but app-specific errors such as `serverRecordChanged` are yours to handle. ([Apple: CKSyncEngine](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5), checked 2026-12-01)
+- **Book gap:** Encrypt only new fields: CloudKit does not allow encryption on fields already in the schema or on records in the public database, and cannot index encrypted fields. `CKAsset` is encrypted by default and `CKRecord.Reference` is never encrypted. ([Apple: encryptedValues](https://developer.apple.com/documentation/cloudkit/ckrecord/encryptedvalues), checked 2026-12-01)
 
 ## Related
 

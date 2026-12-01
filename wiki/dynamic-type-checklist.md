@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.191-227, ux-text pp.924-945, a11y-images pp.160-161]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,16 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 
 - [ ] SwiftUI views, and UIKit views wrapped for Xcode Previews, have previews at the smallest and the largest size category, or one per `ContentSizeCategory`. **Not in the book:** a Dynamic Type preview written with the `#Preview` macro; other chapters print `#Preview`, but none sets a size category. [@a11y-dynamic-type p.225; @ux-text pp.943-944] → [Testing Dynamic Type](dynamic-type-testing.md)
 - [ ] **Run:** The screen was checked at the smallest and at the largest text size. [@a11y-dynamic-type p.222] → [Testing Dynamic Type](dynamic-type-testing.md)
+
+## Since the book
+
+- **iOS 18, iOS 26:** The UIKit live-size-change item: UIKit tracks the traits that supported update methods read, such as `layoutSubviews()` (iOS 18) and `updateProperties()` (iOS 26), so code there that reads the size category follows changes without a manual registration. See [Dynamic Type in UIKit text controls](dynamic-type-uikit.md). ([Apple: Automatic trait tracking](https://developer.apple.com/documentation/uikit/automatic-trait-tracking), [Apple: layoutSubviews()](https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()), [Apple: updateProperties()](https://developer.apple.com/documentation/uikit/uiview/updateproperties()), checked 2026-12-01)
+- **Book gap:** The flexible-height item in SwiftUI: text wraps by default, since the `lineLimit` environment value defaults to `nil`. See [Wrap text instead of truncating it](text-truncation-and-wrapping.md). ([Apple: lineLimit](https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit), checked 2026-12-01)
+- **iOS 27.3 (beta):** The `isAccessibilityCategory` item and the previews item: Apple's documentation marks SwiftUI's `sizeCategory` environment value and `ContentSizeCategory` deprecated (iOS 27.3, in beta on the check date). In SwiftUI, check `dynamicTypeSize` and its `isAccessibilitySize`; UIKit's `isAccessibilityCategory` is unaffected. See [Layouts that survive large text](dynamic-type-layout.md). ([Apple: sizeCategory](https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory), [Apple: ContentSizeCategory](https://developer.apple.com/documentation/swiftui/contentsizecategory), [Apple: isAccessibilitySize](https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize), [Apple: UIContentSizeCategory.isAccessibilityCategory](https://developer.apple.com/documentation/uikit/uicontentsizecategory/isaccessibilitycategory), checked 2026-12-01)
+- **Book gap:** The scroll view item in UIKit: constrain the content to the scroll view's `contentLayoutGuide`, and use `frameLayoutGuide` for constraints on the scroll view's own frame. See [Layouts that survive large text](dynamic-type-layout.md). ([Apple: contentLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide), [Apple: frameLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/framelayoutguide), checked 2026-12-01)
+- **iOS 16:** The `ViewThatFits` item: Apple's documentation says `ViewThatFits` constrains both axes by default and shows the first child whose ideal size fits on them; the order is usually largest to smallest, but not always. See [ViewThatFits](viewthatfits.md). ([Apple: ViewThatFits](https://developer.apple.com/documentation/swiftui/viewthatfits), checked 2026-12-01)
+- **iOS 27:** The previews item: Apple's documentation marks `PreviewProvider` and `previewLayout(_:)` deprecated; write previews with the `#Preview` macro (`Preview(_:body:)`). See [Testing Dynamic Type](dynamic-type-testing.md). ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: previewLayout(_:)](https://developer.apple.com/documentation/swiftui/view/previewlayout(_:)), checked 2026-12-01)
+- **iOS 27:** The edit menu item: Apple deprecates `textView(_:editMenuForTextIn:suggestedActions:)` on iOS and iPadOS; implement `textView(_:editMenuForTextInRanges:suggestedActions:)` (iOS 26), which receives the selected ranges and the same `suggestedActions`. See [Custom actions in the text edit menu](edit-menu-custom-actions.md). ([Apple: textView(_:editMenuForTextIn:suggestedActions:)](https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:editmenufortextin:suggestedactions:)), [Apple: textView(_:editMenuForTextInRanges:suggestedActions:)](https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:editmenufortextinranges:suggestedactions:)), checked 2026-12-01)
 
 ## Related
 

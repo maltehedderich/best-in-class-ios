@@ -47,7 +47,9 @@ REQUIRED_KEYS = ("type", "title", "summary", "aliases", "domains", "frameworks",
 OPTIONAL_KEYS = ("currency_checked",)
 LIST_KEYS = ("aliases", "domains", "frameworks", "platforms", "sources")
 MAX_LINES = 150
+MAX_SINCE_LINES = 20             # `## Since the book` has its own limit and does not count toward MAX_LINES
 SINCE = "Since the book"
+GAP_LABEL = "**Book gap:**"     # a `## Since the book` bullet that answers what the book leaves out; no change of iOS
 
 # Sections of each page type, in order, with whether the page must have them. A page may leave out an
 # optional section and may add `## Since the book` right before `## Related`; nothing else is allowed.
@@ -387,8 +389,16 @@ class Repo:
         self.check_meta(d, e)
 
         n = len(d.lines) - (1 if d.lines[-1] == "" else 0)
-        if n > MAX_LINES:
-            f.err(rel, MAX_LINES + 1, f"{n} lines, limit {MAX_LINES}: move depth to an api page or propose a split in backlog.md")
+        h2 = d.h2
+        since = 0
+        for i, (no, t) in enumerate(h2):
+            if t == SINCE:
+                since = (h2[i + 1][0] if i + 1 < len(h2) else n + 1) - no
+                if since > MAX_SINCE_LINES:
+                    f.err(rel, no, f"`## {SINCE}` has {since} lines, limit {MAX_SINCE_LINES}: merge bullets or keep the most important")
+        since += any(l.startswith("currency_checked:") for l in d.lines[:40])   # the currency check's own line
+        if n - since > MAX_LINES:
+            f.err(rel, MAX_LINES + 1, f"{n - since} lines without `## {SINCE}`, limit {MAX_LINES}: move depth to an api page or propose a split in backlog.md")
         if d.open_fence:
             f.err(rel, d.open_fence, "code fence is never closed")
         comments = [ln.no for ln in d.scan if ln.kind in ("comment", "prose") and "<!--" in ln.text]
@@ -478,8 +488,13 @@ class Repo:
                 f.warn(rel, 1, "`currency_checked` is set but `currency` is still `unchecked`")
             if cur in ("updated", "superseded") and not has_since:
                 f.err(rel, 1, f"`currency: {cur}` needs a `## {SINCE}` section")
-            if cur in ("unchecked", "current") and has_since:
-                f.warn(rel, 1, f"`## {SINCE}` on a page whose currency is `{cur}`; set `updated` or `superseded` after a check")
+            changes = [it for it in claim_items(d, sections={SINCE})
+                       if it["kind"] == "item" and not it["text"].lstrip("- ").startswith(GAP_LABEL)]
+            if cur == "unchecked" and has_since:
+                f.warn(rel, 1, f"`## {SINCE}` on a page whose currency is `unchecked`; set `currency` after a check")
+            elif cur == "current" and changes:
+                f.err(rel, changes[0]["no"], f"`currency: current` with a `## {SINCE}` bullet that reports a change; "
+                                              f"set `updated`, or label a bullet that only fills a book gap `{GAP_LABEL}`")
             if cur == "superseded":
                 first_h2 = d.h2[0][0] if d.h2 else 10 ** 9
                 if not any(ln.text.lstrip().startswith("> **Superseded.**") for ln, _ in d.prose() if ln.no < first_h2):

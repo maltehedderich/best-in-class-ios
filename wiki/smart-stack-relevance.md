@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1402-1406]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -104,6 +105,13 @@ struct FavoriteTeamEntry: TimelineEntry {
 - The relevant-intent sample passes the widget's kind (`"WidgetExample"`) as `widgetKind`, so the string has to match the widget's `kind`. [@tech-widgetkit p.1404]
 - **Not in the book:** where to call the donation (the book says "as you see fit" while users navigate), how the system weighs the three signals against each other, and whether a score outside the entry's own timeline matters. [@tech-widgetkit pp.1403-1405]
 - **Not in the book:** the bodies of `FavoriteTeamScoreIntent`, `GameStatus` and `Team`, and how a relevance score maps to a place in the stack. [@tech-widgetkit pp.1404-1405]
+
+## Since the book
+
+- **Apple docs:** Apple's Smart Stack article lists only two clues for iPhone and iPad: a relevance score (and duration) on timeline entries, and donated intents. `RelevantIntent` with `RelevantIntentManager`, and the provider's `relevance()` callback, are clues for Apple Watch only; RelevanceKit, which supplies `RelevantContext`, says its API has no effect on other platforms. Don't count on the book's relevant-intent sample to move a widget in an iPhone or iPad Smart Stack. ([Apple: Increasing the visibility of widgets in Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks), [Apple: RelevanceKit](https://developer.apple.com/documentation/relevancekit), checked 2026-12-01)
+- **iOS 26:** `RelevantContext.date(from:to:)`, the relevance value the sample passes, is deprecated; use `date(interval:kind:)` or `date(range:kind:)`. ([Apple: date(from:to:)](https://developer.apple.com/documentation/relevancekit/relevantcontext/date(from:to:)), checked 2026-12-01)
+- **Book gap:** For a donation to raise a widget, the intent conforms to `PredictableIntent`; for a configurable widget, its `predictionConfiguration` maps the intent's values to the widget's parameters. Donate only after the person completes the action in the app, and delete donations that no longer apply. ([Apple: Increasing the visibility of widgets in Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks), [Apple: IntentDonationManager](https://developer.apple.com/documentation/appintents/intentdonationmanager), checked 2026-12-01)
+- **Book gap:** WidgetKit compares scores only relative to each other, across all of the provider's timelines, so keep one scale; a score of 0 or lower means the widget is not relevant and is never rotated to the top. The score is one factor among others the system weighs. ([Apple: Increasing the visibility of widgets in Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks), [Apple: TimelineEntryRelevance](https://developer.apple.com/documentation/widgetkit/timelineentryrelevance), checked 2026-12-01)
 
 ## Related
 

@@ -46,7 +46,7 @@ The chapter has no takeaways section; the points below are its main ideas.
 
 <!-- generated:derived -->
 - [Dates, numbers and plurals in copy](../wiki/formatting-dates-numbers-plurals.md) · topic · pp.547-551
-- [Interface copy](../wiki/interface-copy.md) · topic · pp.541-547
-- [Localize an app](../wiki/localize-an-app.md) · playbook · pp.547-551
-- [Copy review checklist](../wiki/copy-review-checklist.md) · checklist · pp.541-551
+- [Interface copy](../wiki/interface-copy.md) (updated) · topic · pp.541-547
+- [Localize an app](../wiki/localize-an-app.md) (updated) · playbook · pp.547-551
+- [Copy review checklist](../wiki/copy-review-checklist.md) (updated) · checklist · pp.541-551
 <!-- /generated:derived -->

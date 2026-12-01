@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.197-201, a11y-dynamic-type pp.208-209, a11y-inspector pp.368-369]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -101,6 +102,10 @@ The book then returns `self` and a `UILabel` from the same function, so calls ch
 - The `registerForTraitChanges` sample is printed with a line break inside the closure's parameter list (`(self: Self,` then `previousTraitCollection`); the layout above joins it. [@a11y-dynamic-type p.200]
 - **Not in the book:** the Combine samples use `subs` without declaring it; the pages do not show its type. [@a11y-dynamic-type p.200]
 - **Not in the book:** the pages do not say which of the two observation routes runs first, or whether `adjustsFontForContentSizeCategory` has updated the font by the time your closure runs. [@a11y-dynamic-type pp.199-201]
+
+## Since the book
+
+- **iOS 18, iOS 26:** UIKit tracks the traits that supported update methods read, such as `layoutSubviews()` (iOS 18) and `updateProperties()` (iOS 26), so code there that reads the trait collection's `preferredContentSizeCategory` follows size changes without a manual `registerForTraitChanges` call. ([Apple: Automatic trait tracking](https://developer.apple.com/documentation/uikit/automatic-trait-tracking), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: updateProperties()](https://developer.apple.com/documentation/uikit/uiview/updateproperties()), checked 2026-12-01)
 
 ## Related
 

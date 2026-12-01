@@ -47,8 +47,8 @@ Switch Control lets people with limited mobility operate iOS through external sw
 
 <!-- generated:derived -->
 - [Running actions when an element gains focus](../wiki/actions-on-accessibility-focus.md) · topic · pp.96-98
-- [Switch Control](../wiki/switch-control.md) · topic · pp.88-91, pp.94-96, pp.98-99
+- [Switch Control](../wiki/switch-control.md) (updated) · topic · pp.88-91, pp.94-96, pp.98-99
 - [accessibilityNavigationStyle](../wiki/accessibilitynavigationstyle.md) · api · pp.91-94
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.94-95
-- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.89-90
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.94-95
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.89-90
 <!-- /generated:derived -->

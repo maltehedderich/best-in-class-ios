@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-context-menus pp.832-835, ux-context-menus pp.854-856]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -40,6 +41,12 @@ A pull-down button is a button that opens a menu. It is built on the same API as
 - The two menus look alike and share an API, which makes them easy to confuse. Decide by what the actions act on: the pressed item, or the button's element and the screen. [@ux-context-menus pp.833-834]
 - Habit pulls toward presenting a new view for every different context; check first whether a menu would do. [@ux-context-menus p.854]
 - **Not in the book:** code for a pull-down button. The context menu chapter prints neither a UIKit button that shows a menu nor a SwiftUI control for it; the menu building blocks are on [UIMenu and UIAction](uimenu.md). [@ux-context-menus pp.832-835; @ux-context-menus pp.854-856] The nearest sample elsewhere is a SwiftUI `Menu` inside a `.toolbar`, which the PencilKit chapter calls the top menu in the navigation bar, not a pull-down button: see [PencilKit](pencilkit.md) and its [full listing](../raw/chapters/tech-pencilkit.md#p1251).
+
+## Since the book
+
+- **iOS 26:** Menus have a refreshed look on Liquid Glass, and buttons morph into the menus they open. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 27:** In a SwiftUI toolbar, actions inside a `ToolbarOverflowMenu` always go to the toolbar's overflow menu, which on iOS sits in the navigation bar, whatever the toolbar's mode or customization. ([Apple: ToolbarOverflowMenu](https://developer.apple.com/documentation/swiftui/toolbaroverflowmenu), checked 2026-12-01)
+- **Book gap:** In UIKit, give a `UIButton` a `menu` and set `showsMenuAsPrimaryAction` to `true`, so that a tap opens the menu; in SwiftUI, use `Menu`. ([Apple: UIButton.menu](https://developer.apple.com/documentation/uikit/uibutton/menu), [Apple: showsMenuAsPrimaryAction](https://developer.apple.com/documentation/uikit/uicontrol/showsmenuasprimaryaction), [Apple: Menu](https://developer.apple.com/documentation/swiftui/menu), checked 2026-12-01)
 
 ## Related
 

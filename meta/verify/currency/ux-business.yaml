@@ -1,0 +1,104 @@
+cluster: ux-business
+checked: 2026-12-01
+pages:
+  - slug: paywall-design
+    currency: current
+    claims:
+      - id: ux-purchases:V1
+        verdict: not-on-page
+        note: "The page does not name the refund API; subscription-management owns it."
+      - id: ux-purchases:V2
+        verdict: not-on-page
+        note: "The page gives no refund URL; subscription-management owns refunds."
+      - id: ux-purchases:V3
+        verdict: holds
+        note: "StoreKit Testing in Xcode and the sandbox both test purchase states, including resetting intro offer eligibility and speeding up renewals. A Book gap bullet says how."
+        source: https://developer.apple.com/documentation/storekit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox
+    questions:
+      - id: Q-fbfa8a
+        verdict: answered
+        note: "isEligibleForIntroOffer, Transaction.currentEntitlements, Transaction.updates, the subscription status and subscriptionStatusTask(for:priority:action:) read the purchase state."
+        source: https://developer.apple.com/documentation/storekit/product/subscriptioninfo/iseligibleforintrooffer
+      - id: Q-30800a
+        verdict: answered
+        note: "Apple documents how to present price and terms (HIG sign-up screen contents, total billing price, intro price details; App Review 3.1.2(c)); pricing strategy and conversion tuning are not in Apple's documentation."
+        source: https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
+    extra: 2
+  - slug: paywall-timing
+    currency: current
+    claims: []
+    questions:
+      - id: Q-80b493
+        verdict: undocumented
+        note: "The HIG (Apple In-App Purchase, 2026-09) backs freemium, metered paywalls, prompts near a monthly limit and a sign-up option in settings, but gives no thresholds and nothing on storing counts or labelling paid features."
+    extra: 0
+  - slug: subscription-management
+    currency: updated
+    claims:
+      - id: ux-purchases:V1
+        verdict: holds
+        note: "beginRefundRequest(in:) and beginRefundRequest(for:in:) exist since iOS 15 and are not deprecated; SwiftUI apps should use refundRequestSheet(for:isPresented:onDismiss:). Signatures given in a Book gap bullet."
+        source: https://developer.apple.com/documentation/storekit/transaction/beginrefundrequest(for:in:)-65tph
+      - id: ux-purchases:V2
+        verdict: not-on-page
+        note: "The page mentions Apple's refund page but not its URL. HT204084 now redirects to support.apple.com/en-us/118223, which the refund bullet links."
+      - id: ux-purchases:V4
+        verdict: holds
+        note: "The HIG still says to describe clearly how a free trial works, with the Ocean Journal screen stating trial length and billed amount, and to list intro price, duration and standard price."
+        source: https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
+      - id: ux-purchases:V5
+        verdict: holds
+        note: "Renewal date and state come from Product.SubscriptionInfo, but Apple spells the Product property `subscription`, not `subscriptionInfo`; the Book gap bullet names the real path."
+        source: https://developer.apple.com/documentation/storekit/product/subscription
+    questions:
+      - id: Q-a18280
+        verdict: answered
+        note: "Refund call signatures and status meaning, Product.subscription and its status/renewalInfo properties, and the offer code redemption sheet are documented; the reminder scheduling lives on local-notifications."
+        source: https://developer.apple.com/documentation/storekit/supporting-offer-codes-in-your-app
+    extra: 2
+  - slug: app-website
+    currency: updated
+    claims:
+      - id: ux-website:V1
+        verdict: not-on-page
+        note: "The site association JSON is on universal-links."
+      - id: ux-website:V3
+        verdict: changed
+        note: "TN3156 still asks for an icon in addition to og:image, but names no video network: point og:video at the file itself; video that needs embedding HTML does not play inline. The poor-network icon preference is not documented."
+        source: https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages
+      - id: ux-website:V4
+        verdict: changed
+        note: "tools.applemediaservices.com redirects to toolbox.marketingtools.apple.com; Apple's marketing page still describes badges, app icon and QR code generation."
+        source: https://developer.apple.com/app-store/marketing/guidelines/
+      - id: ux-website:V5
+        verdict: holds
+        note: "Apple's Smart App Banner article still describes an unobtrusive banner at the top of the page with a View/Open action and the apple-itunes-app meta tag; it shows no iOS 26 look."
+        source: https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners
+      - id: ux-website:V2
+        verdict: not-on-page
+        note: "Associated Domains setup is on universal-links."
+    questions:
+      - id: Q-3553f1
+        verdict: answered
+        note: "TN3156 gives icon and image sizes; the Smart App Banner article says where to find the app ID. Where a large company's press contact should live is not documented."
+        source: https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages
+      - id: Q-4dcdca
+        verdict: answered
+        note: "Apple's technote writes the tags with the property attribute (meta property=\"og:title\"), not name."
+        source: https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages
+    extra: 0
+  - slug: add-a-paywall
+    currency: updated
+    questions:
+      - id: Q-fbfa8a
+        verdict: answered
+        note: "Answered on paywall-design: isEligibleForIntroOffer, Transaction.currentEntitlements, Transaction.updates and the subscription status read the purchase state. No bullet here."
+        source: https://developer.apple.com/documentation/storekit/product/subscriptioninfo/iseligibleforintrooffer
+      - id: Q-30800a
+        verdict: answered
+        note: "Answered on paywall-design: the HIG and App Review say how to present price and terms; pricing strategy and conversion tuning are not in Apple's documentation. No bullet here."
+        source: https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
+    extra: 2
+  - slug: paywall-checklist
+    currency: updated
+    extra: 2

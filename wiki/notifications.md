@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-notifications pp.1222-1225, tech-notifications pp.1233-1235]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -65,6 +66,12 @@ localPushContents.interruptionLevel = .passive
 ## How to test
 
 To try a payload without a server, send it to the Simulator with [simctl](simctl.md) or drop a `.apns` file on it, as [UNUserNotificationCenter and its delegate](unusernotificationcenter.md) describes.
+
+## Since the book
+
+- **HIG:** The HIG does not ban marketing notifications outright: send them only to people who explicitly opted in, through an interface that says what you will send, offer an in-app setting to change that choice, and never send them as Time Sensitive. Keep Time Sensitive for events happening now or within an hour; the system lets people turn it off. ([Apple: Managing notifications](https://developer.apple.com/design/human-interface-guidelines/managing-notifications), checked 2026-12-01)
+- **Book gap:** The levels are `UNNotificationInterruptionLevel` cases `.passive`, `.active`, `.timeSensitive` and `.critical`; a remote payload sets them with the `interruption-level` key inside `aps` (`"passive"`, `"active"`, `"time-sensitive"`, `"critical"`). Critical needs an entitlement Apple approves (Critical Alerts); for Time Sensitive, the deprecated `timeSensitive` authorization option points to a time-sensitive entitlement instead. ([Apple: UNNotificationInterruptionLevel](https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel), [Apple: Generating a remote notification](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification), [Apple: critical](https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel/critical), [Apple: timeSensitive](https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/timesensitive), checked 2026-12-01)
+- **Book gap:** Action buttons come from categories registered at launch: build `UNNotificationAction` objects (`init(identifier:title:options:)`, or with `icon:`), group them in a `UNNotificationCategory`, register it with `setNotificationCategories(_:)`, and put the category's identifier in the content or payload; `didReceive` gets the chosen action's identifier. The HIG allows up to four buttons and advises against an action that only opens the app. ([Apple: Declaring your actionable notification types](https://developer.apple.com/documentation/usernotifications/declaring-your-actionable-notification-types), [Apple: UNNotificationAction](https://developer.apple.com/documentation/usernotifications/unnotificationaction), [Apple: Notifications](https://developer.apple.com/design/human-interface-guidelines/notifications), checked 2026-12-01)
 
 ## Related
 

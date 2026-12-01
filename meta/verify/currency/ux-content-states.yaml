@@ -1,0 +1,189 @@
+cluster: ux-content-states
+checked: 2026-12-01
+pages:
+  - slug: loading-states
+    currency: updated
+    claims:
+      - id: ux-loading-states:V1
+        verdict: not-on-page
+        note: "Safari's bar appears only as an illustration of determinate loading; no rule depends on where the bar sits."
+      - id: ux-loading-states:V3
+        verdict: not-on-page
+        note: "The page prints no ObservableObject or Combine code; the Progress samples and their bullet are on progress."
+    questions:
+      - id: Q-2d24e5
+        verdict: answered
+        note: "Apple recommends ContentUnavailableView for content that cannot be shown, a network error included; the HIG asks for feedback on a stalled process. Answered here; empty-states points to it."
+        source: https://developer.apple.com/documentation/swiftui/contentunavailableview
+      - id: Q-3a8a94
+        verdict: answered
+        note: "Background Tasks: BGAppRefreshTaskRequest, or SwiftUI's backgroundTask(_:action:) on a scene; iOS 26 adds BGContinuedProcessingTask for foreground-started work."
+        source: https://developer.apple.com/documentation/backgroundtasks
+    extra: 2
+  - slug: loading-controls
+    currency: updated
+    claims:
+      - id: ux-loading-states:V1
+        verdict: not-on-page
+        note: "Safari's progress line is an example only; no rule relies on the current Safari layout."
+      - id: ux-loading-states:V2
+        verdict: not-on-page
+        note: "The Software Update spinner is an example only; no rule relies on the current Settings wording."
+    questions:
+      - id: Q-5894df
+        verdict: answered
+        note: "Named the controls (ProgressView, UIProgressView, UIActivityIndicatorView, refreshable(action:), UIRefreshControl). For a failed or empty refresh Apple only says to call endRefreshing() at the end of every refresh; nothing on what to show."
+        source: https://developer.apple.com/documentation/uikit/uirefreshcontrol
+    extra: 1
+  - slug: progress
+    currency: updated
+    claims:
+      - id: ux-loading-states:V3
+        verdict: changed
+        note: "Since iOS 17 Apple's migration guide moves SwiftUI models from ObservableObject/StateObject to the Observable macro and State; the old types are not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro
+    questions:
+      - id: Q-8d29da
+        verdict: answered
+        note: "Progress trees with addChild(_:withPendingUnitCount:), cancel/pause/resume with handlers, and URLSessionTask.progress for a download."
+        source: https://developer.apple.com/documentation/foundation/progress
+    extra: 1
+  - slug: reloading-data
+    currency: current
+    claims:
+      - id: ux-reloading-data:V3
+        verdict: not-on-page
+        note: "The page names no system app's empty screen; empty data views are on empty-states."
+    questions:
+      - id: Q-211b1b
+        verdict: not-currency
+        note: "About the book's unprinted three-tier sample file."
+    extra: 0
+  - slug: animated-list-updates
+    currency: current
+    claims:
+      - id: ux-reloading-data:V2
+        verdict: unverified
+        note: "Apple's transition(_:) and List pages do not say whether List overrides a view's transition."
+    questions:
+      - id: Q-96ec1b
+        verdict: answered
+        note: "Creating the diffable data source and building snapshots is documented (Book gap bullet). Food, Place.places() and VideoGameCell are the book's own code, not a currency question."
+        source: https://developer.apple.com/documentation/uikit/uicollectionviewdiffabledatasource-9tqpa
+    extra: 0
+  - slug: empty-states
+    currency: updated
+    claims:
+      - id: ux-reloading-data:V1
+        verdict: changed
+        note: "UIKit's automatic observation tracking (default in iOS 26, opt-in in iOS 18) covers updateContentUnavailableConfiguration(using:), an alternative to Combine; Combine is not deprecated."
+        source: https://developer.apple.com/documentation/uikit/updating-views-automatically-with-observation-tracking-in-uikit
+      - id: ux-search:V7
+        verdict: outdated
+        note: "Book error: SwiftUI's ContentUnavailableView.search(text:) and UIKit's UIContentUnavailableConfiguration.search() have covered empty search results since iOS 17."
+        source: https://developer.apple.com/documentation/uikit/uicontentunavailableconfiguration-swift.struct/search()
+      - id: ux-reloading-data:V3
+        verdict: not-on-page
+        note: "The page does not name the system apps' empty screens."
+    questions:
+      - id: Q-2d24e5
+        verdict: answered
+        note: "Answered on loading-states (ContentUnavailableView for a network error)."
+        source: https://developer.apple.com/documentation/swiftui/contentunavailableview
+      - id: Q-4d42b9
+        verdict: answered
+        note: "setNeedsUpdateContentUnavailableConfiguration() reruns the update, or observation tracking does it automatically. createDrawing and emptyView are the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdatecontentunavailableconfiguration()
+      - id: Q-f42571
+        verdict: not-currency
+        note: "About the wiki's page split, not about iOS."
+    extra: 1
+  - slug: search
+    currency: updated
+    claims:
+      - id: design-bars:V3
+        verdict: changed
+        note: "iOS 26 HIG: search in a bottom toolbar if there is room, as a button in the top toolbar, as a tab, or inline; the stacked bar under the title is one UIKit placement among several."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: ux-search:V1
+        verdict: changed
+        note: "The navigation-bar drawer still exists (stacked, navigationBarDrawer), but iOS 26 prefers a bottom toolbar and adds integrated placements; inline is deprecated."
+        source: https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum
+      - id: ux-search:V2
+        verdict: changed
+        note: "The search tab is a system role (TabRole.search, UISearchTab, iOS 18); since iOS 26 it sits apart at the trailing end and the HIG offers a standard or button style."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: ux-search:V3
+        verdict: changed
+        note: "The HIG no longer lists a bottom sheet among iOS search placements; search in a bottom toolbar now covers bottom-anchored search."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: ux-search:V4
+        verdict: holds
+        note: "The HIG still uses a scope bar for clearly defined categories; UISearchBar.scopeButtonTitles is current. Detail on search-refinements."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: ux-search:V5
+        verdict: holds
+        note: "Apple: placement depends on the platform, where the modifier sits and its configuration."
+        source: https://developer.apple.com/documentation/swiftui/adding-a-search-interface-to-your-app
+      - id: ux-search:V6
+        verdict: not-on-page
+        note: "Tokens are on search-refinements, which carries the SwiftUI tokens bullet."
+    questions:
+      - id: Q-23e3a2
+        verdict: answered
+        note: "UISearchController(searchResultsController:), navigationItem.searchController and searchResultsUpdater. The VoiceOver branch's missing body is the book's code."
+        source: https://developer.apple.com/documentation/uikit/uisearchcontroller/init(searchresultscontroller:)
+      - id: Q-9bd787
+        verdict: answered
+        note: "Apple: you keep the text and update results as it changes. How the book's own places and suggestions are built is about the book."
+        source: https://developer.apple.com/documentation/swiftui/performing-a-search-operation
+      - id: Q-14088a
+        verdict: answered
+        note: "Placement, search tab and scope bar checked against the HIG and the UIKit/SwiftUI references; bullets on this page."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+    extra: 1
+  - slug: search-refinements
+    currency: updated
+    claims:
+      - id: design-bars:V2
+        verdict: not-on-page
+        note: "The page says nothing about bar background materials."
+      - id: ux-search:V4
+        verdict: holds
+        note: "The HIG still recommends a scope bar for clearly defined categories; UIKit scopeButtonTitles, SwiftUI searchScopes(_:scopes:)."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+      - id: design-bars:V6
+        verdict: holds
+        note: "UISearchTextField and UISearchToken are documented as introduced in iOS 13."
+        source: https://developer.apple.com/documentation/uikit/uisearchtextfield
+      - id: ux-search:V6
+        verdict: outdated
+        note: "Book error: SwiftUI has had searchable(text:tokens:placement:prompt:token:) since iOS 16."
+        source: https://developer.apple.com/documentation/swiftui/view/searchable(text:tokens:placement:prompt:token:)
+      - id: ux-search:V7
+        verdict: not-on-page
+        note: "The page does not claim there is no system empty view; empty-states owns the claim."
+      - id: ux-search:V8
+        verdict: holds
+        note: "UISearchBar exposes its field publicly as searchTextField (iOS 13)."
+        source: https://developer.apple.com/documentation/uikit/uisearchbar/searchtextfield
+    questions:
+      - id: Q-91acb2
+        verdict: answered
+        note: "UISearchTextField tokens, scopeButtonTitles, scopeBarActivation, searchTextField; SwiftUI tokens and searchScopes. Apple has no dedicated filter-button API."
+        source: https://developer.apple.com/documentation/uikit/uisearchtextfield
+      - id: Q-14088a
+        verdict: answered
+        note: "Answered on search, which owns placement and the search tab."
+        source: https://developer.apple.com/design/human-interface-guidelines/search-fields
+    extra: 1
+  - slug: polish-a-list-screen
+    currency: updated
+    extra: 5
+handoff:
+  - slug: empty-states
+    note: "Did not fit (page at 150 lines): UIContentUnavailableConfiguration has button and secondaryButton (UIButton.Configuration) for a call to action, and contentUnavailableConfiguration also takes a UIHostingConfiguration to show a SwiftUI view. Book gap bullet."
+    source: https://developer.apple.com/documentation/uikit/uiviewcontroller/contentunavailableconfiguration-4b95e
+  - slug: facts
+    note: "searchable(text:placement:prompt:suggestions:) (the trailing-closure suggestions form) is marked deprecated 27.3; use searchable(text:placement:prompt:) plus searchSuggestions(_:). The deprecations tool does not catch it because the call is written .searchable(text:) { }."
+    source: https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:suggestions:)

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.41-42, a11y-navigation p.189, a11y-shortcuts p.382, a11y-mindset pp.19-20]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

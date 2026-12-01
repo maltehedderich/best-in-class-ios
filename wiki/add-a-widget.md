@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1406]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -47,6 +48,14 @@ When this playbook is done, the app ships one widget that shows timely informati
 - A signed-out user and empty data each get their own view. [@tech-widgetkit p.1397]
 - Data the app changes reaches the widget after a reload of its kind, and an interactive widget shows the new value after its button runs. [@tech-widgetkit p.1396; @tech-widgetkit p.1399]
 - The [Widget checklist](widget-checklist.md) passes.
+
+## Since the book
+
+- **iOS 26:** Step 6: in the clear and tinted Home Screen appearances (Liquid Glass), the system renders the widget in the `accented` rendering mode, removes its background and tints its content white. Read `widgetRenderingMode` from the environment, adjust the layout for that mode, and group views with `widgetAccentable(_:)`; see [Widgets](widgets.md). ([Apple: Optimizing your widget for accented rendering mode and Liquid Glass](https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass), checked 2026-12-01)
+- **iOS 27:** Step 7: an intent can restrict which process runs it with `allowedExecutionTargets` (the main app, an App Intents extension or a WidgetKit extension); by default any target may. See [Interactive widgets](interactive-widgets.md). ([Apple: allowedExecutionTargets](https://developer.apple.com/documentation/appintents/appintent/allowedexecutiontargets), checked 2026-12-01)
+- **iOS 26:** Step 8: a server can also ask for a reload with a WidgetKit push notification (`WidgetPushHandler`), which reloads timelines like `reloadAllTimelines()`. The system budgets these pushes too; they add to timeline updates and do not replace them. See [TimelineProvider and the widget building blocks](timelineprovider.md). ([Apple: Updating widgets with WidgetKit push notifications](https://developer.apple.com/documentation/widgetkit/updating-widgets-with-widgetkit-push-notifications), checked 2026-12-01)
+- **Apple docs:** Step 9: Apple's Smart Stack article lists only relevance scores on timeline entries and donated intents as clues on iPhone and iPad; `RelevantIntent` with `RelevantIntentManager` is a clue for Apple Watch only. See [Smart Stack relevance](smart-stack-relevance.md). ([Apple: Increasing the visibility of widgets in Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks), checked 2026-12-01)
+- **iOS 18:** Done when (adding the widget): Apple's guide adds a widget through Edit, not a + button: touch and hold the Home Screen background until the apps jiggle, tap Edit, then Add Widget. See [Widgets](widgets.md). ([Apple Support: Add, edit, and remove widgets on iPhone](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [ipad]
 sources: [ux-keyboards pp.878-881, ux-keyboards pp.887-893]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -116,6 +117,12 @@ The `cut(_:)` override is one method: `override func cut(_ sender: Any?)` that s
 - The `validate(_:)` sample reads `isShowingWhiteBackground`, which the earlier samples never define; they use `showGreenBackground`. [@ux-keyboards p.893; @ux-keyboards p.879]
 - **Not in the book:** every sample binds the bare space bar, so the pages do not show how to add modifier flags such as Command. [@ux-keyboards pp.879-881]
 - **Not in the book:** the listing of `KeyboardFig2ViewController`, whose `changeBackground` the menu route's selector names. p.881 says you only have to define the function to be called; the `keyCommands` sample declares its action as `@objc func changeBackground()`. [@ux-keyboards p.879; @ux-keyboards p.881]
+
+## Since the book
+
+- **iPadOS 26:** The menus you insert in `buildMenu(with:)` also make up the iPad menu bar, which people reveal by swiping down from the top edge or moving the pointer there. `UIMainMenuSystem` configures that main menu: `setBuildConfiguration(_:buildHandler:)` on its `shared` instance takes a `UIMainMenuSystem.Configuration`, which sets which standard elements (find, printing, sidebar, toolbar and others) appear, and a builder handler. Neither `buildMenu(with:)` nor `keyCommands` is deprecated. ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: UIMainMenuSystem](https://developer.apple.com/documentation/uikit/uimainmenusystem), [Apple: UIMainMenuSystem.Configuration](https://developer.apple.com/documentation/uikit/uimainmenusystem/configuration), [Apple: The menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [Apple: buildMenu(with:)](https://developer.apple.com/documentation/uikit/uiresponder/buildmenu(with:)), [Apple: keyCommands](https://developer.apple.com/documentation/uikit/uiresponder/keycommands), checked 2026-12-01)
+- **Book gap:** To bind Command or another modifier, pass `modifierFlags:` with `UIKeyModifierFlags` values such as `.command`, `.shift`, `.alternate` (Option) and `.control`; Apple's menu sample binds Command-O with `input: "o"` and `modifierFlags: .command`. ([Apple: UIKeyCommand.modifierFlags](https://developer.apple.com/documentation/uikit/uikeycommand/modifierflags), [Apple: UIKeyModifierFlags](https://developer.apple.com/documentation/uikit/uikeymodifierflags), [Apple: Adding menus and shortcuts to the menu bar and user interface](https://developer.apple.com/documentation/uikit/adding-menus-and-shortcuts-to-the-menu-bar-and-user-interface), checked 2026-12-01)
+- **Book gap:** Since iOS 15 the system offers hardware key presses to text input and the focus system first, and only then to key commands; `wantsPriorityOverSystemBehavior` reverses that order. A key that a text field or the focus system handles never reaches your command. ([Apple: wantsPriorityOverSystemBehavior](https://developer.apple.com/documentation/uikit/uikeycommand/wantspriorityoversystembehavior), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.227-246, a11y-preferences pp.272-285]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -42,6 +43,14 @@ When this playbook is done, every element of a screen follows the accessibility 
 - With Reduce Motion on, the screen appears in its final state, with no animation. [@a11y-adaptable p.237]
 - No text on the screen uses a hardcoded font size. [@a11y-adaptable p.244]
 - The settings items of the [Accessibility audit checklist](accessibility-audit-checklist.md) and the [Dynamic Type and text checklist](dynamic-type-checklist.md) pass.
+
+## Since the book
+
+- **iOS 26:** Step 2's UIKit change notifications also come as typed messages, such as `UIAccessibility.ReduceTransparencyStatusDidChangeMessage`. The notification and the Combine route the book uses, `publisher(for:object:)`, are not deprecated. See [Reacting to accessibility settings](accessibility-preferences.md). ([Apple: UIAccessibility.ReduceTransparencyStatusDidChangeMessage](https://developer.apple.com/documentation/uikit/uiaccessibility/reducetransparencystatusdidchangemessage), [Apple: publisher(for:object:)](https://developer.apple.com/documentation/foundation/notificationcenter/publisher(for:object:)), [Apple: reduceTransparencyStatusDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/reducetransparencystatusdidchangenotification), checked 2026-12-01)
+- **iOS 26:** Steps 3 and 4: Reduce Transparency and Reduce Motion can remove or modify Liquid Glass effects. Standard components adapt automatically; test your custom elements, colors and animations with the settings on. See [Reduce Transparency](reduce-transparency.md) and [Reduce Motion](reduce-motion.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 26.4:** Step 4 has a second setting to follow: SwiftUI's `accessibilityPrefersCrossFadeTransitions` is true when Reduce Motion and Prefer Cross-Fade Transitions are both on, and then the UI should avoid slide animations and prefer cross-fades. UIKit reports it as `UIAccessibility.prefersCrossFadeTransitions` (iOS 14). See [Reduce Motion](reduce-motion.md). ([Apple: accessibilityPrefersCrossFadeTransitions](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitypreferscrossfadetransitions), [Apple: prefersCrossFadeTransitions](https://developer.apple.com/documentation/uikit/uiaccessibility/preferscrossfadetransitions), checked 2026-12-01)
+- **Book gap:** Step 6 in UIKit: read Differentiate Without Color from `UIAccessibility.shouldDifferentiateWithoutColor` and observe `differentiateWithoutColorDidChangeNotification`. See [Differentiate Without Color, Invert Colors and Increase Contrast](accessibility-color-settings.md). ([Apple: shouldDifferentiateWithoutColor](https://developer.apple.com/documentation/uikit/uiaccessibility/shoulddifferentiatewithoutcolor), [Apple: differentiateWithoutColorDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/differentiatewithoutcolordidchangenotification), checked 2026-12-01)
+- **iOS 26.1:** Apple's newer APIs call step 7's Button Shapes setting Show Borders. Read `accessibilityShowBorders` in SwiftUI (back-deployed to iOS 14); Apple's documentation marks `accessibilityShowButtonShapes` deprecated, without a release number. In UIKit, `UIAccessibility.buttonShapesEnabled` is deprecated as of iOS 26.1; read `AccessibilitySettings.showBordersEnabled` and observe `showBordersEnabledStatusDidChangeNotification`. The rule stays: while it is on, draw custom buttons with clearly visible edges. See [Bold Text and Button Shapes](bold-text-and-button-shapes.md). ([Apple: accessibilityShowBorders](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowborders), [Apple: accessibilityShowButtonShapes](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowbuttonshapes), [Apple: buttonShapesEnabled](https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled), [Apple: showBordersEnabled](https://developer.apple.com/documentation/accessibility/accessibilitysettings/showbordersenabled), [Apple: showBordersEnabledStatusDidChangeNotification](https://developer.apple.com/documentation/accessibility/accessibilitysettings/showbordersenabledstatusdidchangenotification), checked 2026-12-01)
 
 ## Related
 

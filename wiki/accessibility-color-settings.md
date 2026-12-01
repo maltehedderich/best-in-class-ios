@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-preferences pp.278-282, a11y-notifications pp.259-261, design-color pp.537-538]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -92,6 +93,13 @@ let invertedColorsChanged = axPublisher.invertedColorStatusChanged
 - **Not in the book:** the Increase Contrast and Grayscale samples only carry comments ("Increase the contrast of interface elements", "Perform any considerations for gray scale"); what to change is not shown. [@a11y-notifications p.260]
 - **Not in the book:** the pages name no API to observe Differentiate Without Color in UIKit. [@a11y-preferences pp.278-279; @a11y-notifications pp.259-261]
 - **Not in the book:** with the setting off, the trash sample passes an empty string as `systemImage`; the page does not say what `Label` shows for it. [@a11y-preferences p.279]
+
+## Since the book
+
+- **Book gap:** In UIKit, read Differentiate Without Color from `UIAccessibility.shouldDifferentiateWithoutColor` and observe `differentiateWithoutColorDidChangeNotification`. ([Apple: shouldDifferentiateWithoutColor](https://developer.apple.com/documentation/uikit/uiaccessibility/shoulddifferentiatewithoutcolor), [Apple: differentiateWithoutColorDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/differentiatewithoutcolordidchangenotification), checked 2026-12-01)
+- **Book gap:** To keep a view out of Smart Invert, set `accessibilityIgnoresInvertColors` to `true` on a `UIView` (it covers the subviews too), or apply `accessibilityIgnoresInvertColors(_:)` in SwiftUI. ([Apple: UIView.accessibilityIgnoresInvertColors](https://developer.apple.com/documentation/uikit/uiview/accessibilityignoresinvertcolors), [Apple: accessibilityIgnoresInvertColors(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityignoresinvertcolors(_:)), checked 2026-12-01)
+- **Book gap:** For Increase Contrast, the HIG says to prefer system colors, which adapt on their own, and to offer a higher-contrast color scheme where your colors miss the minimum contrast. Where only colors or images differ, put the increased-contrast variants in the asset catalog; for anything else, SwiftUI reports the setting as `colorSchemeContrast`, with the value `.increased`. Apple's pages give no guidance for Grayscale. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Apple: colorSchemeContrast](https://developer.apple.com/documentation/swiftui/environmentvalues/colorschemecontrast), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)` deprecated (iOS 27.3, in beta on the check date) in favor of `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

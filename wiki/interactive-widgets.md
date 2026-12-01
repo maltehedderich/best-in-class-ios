@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1382-1385, tech-widgetkit pp.1393-1396, tech-widgetkit p.1406, tech-siri-shortcuts pp.1303-1305]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,12 @@ VStack {
 - The book's app sample keeps the placeholder `"CHANGE_TO_YOUR_APP_GROUP_NAME"`; it leaves App Groups off in the sample project because they need a team identifier. [@tech-widgetkit pp.1393-1394]
 - **Not in the book:** the pages do not print a `Toggle(intent:)` sample, nor how an intent asks the widget to reload when the app is not running. [@tech-widgetkit pp.1384-1385; @tech-widgetkit p.1396]
 - **Not in the book:** the Siri Shortcuts chapter says the in-app `Button(intent:label:)` is copied into a widget later, but the pages cited here print no widget version of it. [@tech-siri-shortcuts p.1304]
+
+## Since the book
+
+- **iOS 27:** An intent can say which process may run it: set `allowedExecutionTargets` to an `IntentExecutionTargets` value (the main app, an App Intents extension, the WidgetKit extension); by default any target may. A widget `Button` can also run `RunSystemShortcutIntent` to open another app or perform an App Shortcut, a custom shortcut or a system action. ([Apple: allowedExecutionTargets](https://developer.apple.com/documentation/appintents/appintent/allowedexecutiontargets), [Apple: RunSystemShortcutIntent](https://developer.apple.com/documentation/appintents/runsystemshortcutintent), [Apple: App Intents updates](https://developer.apple.com/documentation/updates/appintents), checked 2026-12-01)
+- **Book gap:** A toggle takes the intent through `Toggle(isOn:intent:label:)`, with a plain `Bool` for `isOn`; it shows its new state at once, before `perform()` finishes. When `perform()` returns, the system reloads the widget's timeline, whether or not the app runs: a button or toggle interaction always guarantees a reload. The intent runs in the widget extension's process unless it opens the app or is, for example, a `LiveActivityIntent` or `AudioPlaybackIntent`. ([Apple: Adding interactivity to widgets and Live Activities](https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities), checked 2026-12-01)
+- **Book gap:** On a locked device, buttons and toggles stay inactive until the person unlocks it. Of the accessory families, only `accessoryCircular` and `accessoryRectangular` (on iPhone and iPad) can hold them. ([Apple: Adding interactivity to widgets and Live Activities](https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities), checked 2026-12-01)
 
 ## Related
 

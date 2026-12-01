@@ -46,9 +46,9 @@ Safari Services and `SFSafariViewController` give an app an in-app Safari browse
 ## Derived pages
 
 <!-- generated:derived -->
-- [In-app browsing with Safari](../wiki/safari-view-controller.md) · topic · pp.1275-1276, pp.1280-1282, pp.1289-1291
-- [Text content types](../wiki/text-content-types.md) · topic · pp.1287-1289
-- [SFSafariViewController](../wiki/sfsafariviewcontroller.md) · api · pp.1276-1280, pp.1282-1289
-- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.1278-1280
-- [Privacy and security checklist](../wiki/privacy-and-security-checklist.md) · checklist · p.1290
+- [In-app browsing with Safari](../wiki/safari-view-controller.md) (updated) · topic · pp.1275-1276, pp.1280-1282, pp.1289-1291
+- [Text content types](../wiki/text-content-types.md) (updated) · topic · pp.1287-1289
+- [SFSafariViewController](../wiki/sfsafariviewcontroller.md) (updated) · api · pp.1276-1280, pp.1282-1289
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) (updated) · api · pp.1278-1280
+- [Privacy and security checklist](../wiki/privacy-and-security-checklist.md) (updated) · checklist · p.1290
 <!-- /generated:derived -->

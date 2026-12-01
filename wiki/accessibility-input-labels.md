@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voice-control pp.104-110]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -126,6 +127,11 @@ view.accessibilityUserInputLabels = [localizedHeader]
 ## How to test
 
 Turn on Voice Control and show item names. Each element should show its first input label, such as "Espresso Starbucks" in place of the full sentence, and saying any of its names should activate it [@a11y-voice-control p.106; @a11y-voice-control p.109]. Setup and the other overlays: [Voice Control](voice-control.md#how-to-test).
+
+## Since the book
+
+- **Book gap:** Apple says Full Keyboard Access uses input labels as well as Voice Control, and asks for them in descending order of importance. ([Apple: accessibilityInputLabels(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityinputlabels(_:)), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, used in the gear sample, deprecated (iOS 27.3, in beta on the check date); use `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

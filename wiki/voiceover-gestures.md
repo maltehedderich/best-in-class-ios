@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.36-37, a11y-voiceover p.46, a11y-voiceover p.48, a11y-rotor pp.50-52, a11y-actions p.78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-navigation pp.177-178, a11y-navigation pp.180-184]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,11 @@ The gestures that reach your code:
 1. Turn VoiceOver on, open Settings, open an option that pushes a new screen, and do the escape gesture: VoiceOver goes back one level. [@a11y-navigation pp.177-178]
 2. In Settings, swipe up or down with three fingers: the list scrolls and VoiceOver reads the row position. [@a11y-navigation p.180]
 3. Do the same in your own app, then turn the display off with a three-finger triple tap and repeat a task. [@a11y-voiceover p.37] See [Screen Curtain](screen-curtain.md).
+
+## Since the book
+
+- **Book gap:** Apple's VoiceOver gesture guide settles the two-finger swipe down: it speaks the whole screen from the selected item, while a two-finger swipe up speaks it from the top. ([Apple: Use VoiceOver gestures on iPhone](https://support.apple.com/guide/iphone/use-voiceover-gestures-iph3e2e2281/ios), checked 2026-12-01)
+- **Book gap:** Apple's VoiceOver testing guide settles the activate gesture as a one-finger double tap, on which the system calls `accessibilityActivate()`; a two-finger tap stops and resumes speaking. Its five key gestures for testing are swipe left or right, one-finger double tap, two-finger tap, two-finger swipe up to read everything, and three-finger triple tap for Screen Curtain. ([Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), [Apple: accessibilityActivate()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()), checked 2026-12-01)
 
 ## Related
 

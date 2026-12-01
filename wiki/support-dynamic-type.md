@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.191-227, ux-text pp.927-935]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -43,6 +44,16 @@ When this playbook is done, every piece of text on a screen follows the user's t
 - At accessibility sizes, rows that no longer fit side by side stack vertically, and all content can be scrolled to. [@a11y-dynamic-type p.215]
 - A size change made in Control Center shows on the open screen at once. [@a11y-dynamic-type p.224]
 - The [Dynamic Type and text checklist](dynamic-type-checklist.md) passes.
+
+## Since the book
+
+- **Book gap:** Step 3's font file: add the `.ttf` or `.otf` file to the project with the app target checked, and list it with its extension under `UIAppFonts` ("Fonts provided by application") in the Info.plist. See [Custom fonts and weights with Dynamic Type](dynamic-type-custom-fonts.md). ([Apple: Adding a custom font to your app](https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app), checked 2026-12-01)
+- **iOS 18, iOS 26:** Step 4: UIKit tracks the traits that supported update methods read, such as `layoutSubviews()` (iOS 18) and `updateProperties()` (iOS 26), so values computed there from the trait collection follow size changes without a manual registration. See [Dynamic Type in UIKit text controls](dynamic-type-uikit.md). ([Apple: Automatic trait tracking](https://developer.apple.com/documentation/uikit/automatic-trait-tracking), [Apple: layoutSubviews()](https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()), [Apple: updateProperties()](https://developer.apple.com/documentation/uikit/uiview/updateproperties()), checked 2026-12-01)
+- **Book gap:** Step 5 in SwiftUI: text wraps by default, since the `lineLimit` environment value defaults to `nil`; UIKit's `numberOfLines` defaults to 1, and 0 removes the limit. See [Wrap text instead of truncating it](text-truncation-and-wrapping.md). ([Apple: lineLimit](https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit), [Apple: numberOfLines](https://developer.apple.com/documentation/uikit/uilabel/numberoflines), checked 2026-12-01)
+- **iOS 27.3 (beta):** Steps 6 and 9 use SwiftUI's `sizeCategory` environment value and `ContentSizeCategory`, which Apple's documentation marks deprecated (iOS 27.3, in beta on the check date). Read and set `dynamicTypeSize` instead, and check `isAccessibilitySize` for the axis flip; UIKit's `isAccessibilityCategory` is unaffected. See [Layouts that survive large text](dynamic-type-layout.md). ([Apple: sizeCategory](https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory), [Apple: ContentSizeCategory](https://developer.apple.com/documentation/swiftui/contentsizecategory), [Apple: isAccessibilitySize](https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize), [Apple: UIContentSizeCategory.isAccessibilityCategory](https://developer.apple.com/documentation/uikit/uicontentsizecategory/isaccessibilitycategory), checked 2026-12-01)
+- **Book gap:** Step 7 in UIKit: constrain the content to the scroll view's `contentLayoutGuide`, and use `frameLayoutGuide` for constraints on the scroll view's own frame. See [Layouts that survive large text](dynamic-type-layout.md). ([Apple: contentLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide), [Apple: frameLayoutGuide](https://developer.apple.com/documentation/uikit/uiscrollview/framelayoutguide), checked 2026-12-01)
+- **iOS 27:** Step 9's previews: Apple's documentation marks `PreviewProvider` and `previewLayout(_:)` deprecated; write them with the `#Preview` macro (`Preview(_:body:)`). See [Testing Dynamic Type](dynamic-type-testing.md). ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: previewLayout(_:)](https://developer.apple.com/documentation/swiftui/view/previewlayout(_:)), checked 2026-12-01)
+- **Xcode 27:** Step 9: simulated devices run in Device Hub; select one, set Text Size in its Settings inspector, then run the app and check that it adjusts. See [Testing Dynamic Type](dynamic-type-testing.md). ([Apple: Configuring the environment of a simulated device](https://developer.apple.com/documentation/xcode/configuring-the-environment-of-a-simulated-device), [Apple: Xcode updates](https://developer.apple.com/documentation/updates/xcode), checked 2026-12-01)
 
 ## Related
 

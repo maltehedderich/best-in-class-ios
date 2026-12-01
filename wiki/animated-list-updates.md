@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-reloading-data pp.861-864, ux-reloading-data pp.874-876]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -100,6 +101,10 @@ datasource.apply(snap, animatingDifferences: true)
 - The diffable data source does not rebuild everything: it works out what changed between the old and the new snapshot and animates only that. So the book sees (mostly) no issue with running similar update code every time, and unless the data set is especially large, no need to work out the differences yourself. [@ux-reloading-data p.863]
 - The prose says to create a new snapshot for each update, but the sample starts from `datasource.snapshot()` and appends section `0` and the items to it. Run a second time as printed, it probably appends them to a snapshot that already holds them. Not run here. [@ux-reloading-data p.863]
 - **Not in the book:** `Food`, `Food.random()`, `Place.places()`, `games`, `VideoGameCell` and the creation of `datasource` are not printed in these pages; p.862 points to the book's other UIKit samples for diffable data sources. [@ux-reloading-data pp.862-863; @ux-reloading-data pp.874-875]
+
+## Since the book
+
+- **Book gap:** Create the data source with `init(collectionView:cellProvider:)` on `UICollectionViewDiffableDataSource` (or use `UITableViewDiffableDataSource` for a table view). Apple documents two ways to build a snapshot: start from an empty `NSDiffableDataSourceSnapshot` and append sections and items, or change the one `snapshot()` returns; every section and item needs a unique identifier. ([Apple: UICollectionViewDiffableDataSource](https://developer.apple.com/documentation/uikit/uicollectionviewdiffabledatasource-9tqpa), [Apple: NSDiffableDataSourceSnapshot](https://developer.apple.com/documentation/uikit/nsdiffabledatasourcesnapshot-swift.struct), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1059-1078, tech-cksyncengine pp.1097-1102]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -68,6 +69,10 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] `CKSharingSupported` is enabled in the app's Info.plist. [@tech-cloudkit p.1068] → [Sharing CloudKit data](cloudkit-sharing.md)
 - [ ] Records are shared either as hierarchies or as a whole zone, never both within one zone. [@tech-cloudkit p.1069] → [Sharing CloudKit data](cloudkit-sharing.md)
 - [ ] **Run:** Accepting a share on a second account reaches `userDidAcceptCloudKitShareWith` in the scene delegate. **Not in the book:** how to run `CKAcceptSharesOperation` there. [@tech-cloudkit pp.1071-1072] → [Sharing CloudKit data](cloudkit-sharing.md)
+
+## Since the book
+
+- **Apple docs:** The `qualityOfService` item: Apple documents a different default than the book's `.utility`: a `CKOperation` runs at `QualityOfService.default`, which is discretionary, so the system schedules it by battery level and other factors and pauses it in Low Power Mode on iPhone. See [CloudKit](cloudkit.md). ([Apple: CKOperation](https://developer.apple.com/documentation/cloudkit/ckoperation), checked 2026-12-01)
 
 ## Related
 

@@ -43,11 +43,11 @@ Voice Control lets users operate iOS by speech alone, which matters most to peop
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessibility input labels](../wiki/accessibility-input-labels.md) · topic · pp.104-110
-- [Switch Control](../wiki/switch-control.md) · topic · p.111
-- [Voice Control](../wiki/voice-control.md) · topic · pp.99-104, pp.110-112
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.104-106
-- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) · playbook · pp.106-110
-- [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.100-103, pp.110-111
-- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.106-111
+- [Accessibility input labels](../wiki/accessibility-input-labels.md) (updated) · topic · pp.104-110
+- [Switch Control](../wiki/switch-control.md) (updated) · topic · p.111
+- [Voice Control](../wiki/voice-control.md) (updated) · topic · pp.99-104, pp.110-112
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.104-106
+- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) (updated) · playbook · pp.106-110
+- [Test a screen with assistive technologies](../wiki/test-accessibility.md) (updated) · playbook · pp.100-103, pp.110-111
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.106-111
 <!-- /generated:derived -->

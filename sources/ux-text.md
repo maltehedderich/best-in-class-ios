@@ -49,17 +49,17 @@ Text handling in iOS apps: respect accessibility settings, wrap instead of clip,
 ## Derived pages
 
 <!-- generated:derived -->
-- [Custom fonts and weights with Dynamic Type](../wiki/dynamic-type-custom-fonts.md) · topic · pp.934-935
+- [Custom fonts and weights with Dynamic Type](../wiki/dynamic-type-custom-fonts.md) (updated) · topic · pp.934-935
 - [Dynamic Type](../wiki/dynamic-type.md) · topic · pp.927-929
-- [Layouts that survive large text](../wiki/dynamic-type-layout.md) · topic · pp.929-931
-- [Safe areas](../wiki/safe-area.md) · topic · pp.942-943
-- [Text content types](../wiki/text-content-types.md) · topic · pp.937-940
-- [Text that works](../wiki/text-principles.md) · topic · pp.924-927, pp.941-942
+- [Layouts that survive large text](../wiki/dynamic-type-layout.md) (updated) · topic · pp.929-931
+- [Safe areas](../wiki/safe-area.md) (updated) · topic · pp.942-943
+- [Text content types](../wiki/text-content-types.md) (updated) · topic · pp.937-940
+- [Text that works](../wiki/text-principles.md) (updated) · topic · pp.924-927, pp.941-942
 - [Wrap text instead of truncating it](../wiki/text-truncation-and-wrapping.md) · topic · p.928, pp.932-934
-- [Custom actions in the text edit menu](../wiki/edit-menu-custom-actions.md) · api · p.927, pp.935-937
+- [Custom actions in the text edit menu](../wiki/edit-menu-custom-actions.md) (updated) · api · p.927, pp.935-937
 - [UIFontMetrics](../wiki/uifontmetrics.md) · api · pp.934-935
-- [ViewThatFits](../wiki/viewthatfits.md) · api · p.927, pp.940-941
-- [Support Dynamic Type on a screen](../wiki/support-dynamic-type.md) · playbook · pp.927-935
-- [Dynamic Type and text checklist](../wiki/dynamic-type-checklist.md) · checklist · pp.924-945
-- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) · tool · pp.943-945
+- [ViewThatFits](../wiki/viewthatfits.md) (updated) · api · p.927, pp.940-941
+- [Support Dynamic Type on a screen](../wiki/support-dynamic-type.md) (updated) · playbook · pp.927-935
+- [Dynamic Type and text checklist](../wiki/dynamic-type-checklist.md) (updated) · checklist · pp.924-945
+- [Testing Dynamic Type](../wiki/dynamic-type-testing.md) (updated) · tool · pp.943-945
 <!-- /generated:derived -->

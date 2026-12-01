@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-url-schemes pp.1406-1411, tech-url-schemes pp.1414-1415]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,14 @@ Section("Opening our own custom URL Scheme") {
 - Set a breakpoint in the scene delegate's URL handler and open a link. The debugger shows the `UIOpenURLContext` with the URL and its options, such as the app that sent it. [@tech-url-schemes p.1411]
 
 To open a URL in the Simulator from Terminal, use `simctl openurl`, on [simctl](simctl.md).
+
+## Since the book
+
+- **Apple docs:** Apple calls custom schemes an acceptable form of deep linking but strongly recommends Universal Links. A reverse DNS identifier does not stop other apps from registering the same scheme; Universal Links are tied to your website. ([Apple: Defining a custom URL scheme for your app](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app), checked 2026-12-01)
+- **iOS 27:** `canOpenURL(_:)` is deprecated: Apple says to attempt the open and handle the failure instead of checking first. When no installed app handles the scheme, `open(_:options:completionHandler:)` calls its completion handler with `false` (an async variant returns the `Bool`). Apps linked on iOS 27 may list at most 25 schemes under `LSApplicationQueriesSchemes`. ([Apple: canOpenURL(_:)](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)), [Apple: open(_:options:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplication/open(_:options:completionhandler:)), checked 2026-12-01)
+- **iOS 26:** The app delegate's URL function is `application(_:open:options:)`, and it is deprecated; use the scene life cycle and `scene(_:openURLContexts:)`. Since iOS 27, apps built with the latest SDK must use the scene-based life cycle or they fail to launch. ([Apple: application(_:open:options:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **Book gap:** In SwiftUI, open a URL with the `openURL` environment value, an `OpenURLAction`; call it with a completion handler to learn whether it was accepted. ([Apple: openURL](https://developer.apple.com/documentation/swiftui/environmentvalues/openurl), checked 2026-12-01)
+- **Book gap:** Apple's archived URL Scheme Reference writes an email with fields as `mailto:foo@example.com?cc=bar@example.com&subject=…&body=…`, following RFC 2368. ([Apple: Mail Links](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MailLinks/MailLinks.html), checked 2026-12-01)
 
 ## Related
 

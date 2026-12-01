@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type pp.191-197, a11y-dynamic-type pp.207-210, ux-text pp.927-929, a11y-adaptable pp.242-244, a11y-inspector pp.365-368]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -105,6 +106,10 @@ textLabel.font = UIFont.preferredFont(forTextStyle: .title2)
 - Run the Audit in Accessibility Inspector: text that ignores Dynamic Type shows up as "Dynamic Text font sizes are unsupported". [@a11y-inspector pp.366-368] See [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md).
 
 To change the text size while the app runs, see [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Since the book
+
+- **Book gap:** The HIG's Typography specifications list the weight, size and leading of every text style at every iOS setting, from xSmall to AX5, not only Large; body runs from 14 points at xSmall to 53 at AX5. Apple Design Resources offer the same tables for download. ([Apple: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), checked 2026-12-01)
 
 ## Related
 

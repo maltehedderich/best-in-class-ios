@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-safari pp.1276-1280, tech-safari pp.1282-1289]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -138,6 +139,12 @@ self.token = token
 - **Not in the book:** the type of the prewarm token and the call that cancels it; p.1285 says only that you get a token to cancel with. [@tech-safari p.1285]
 - **Not in the book:** how to add `UIActivity` items to the share sheet; p.1286 says the delegate can, with no sample. [@tech-safari p.1286]
 - **Not in the book:** how `ASWebAuthenticationSession` is called. [@tech-safari p.1278]
+
+## Since the book
+
+- **iOS 26:** `preferredBarTintColor` and `preferredControlTintColor` are deprecated: tinting the bars and controls interferes with the background effects the system provides. Leave the Safari view's bars untinted. ([Apple: preferredBarTintColor](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor), [Apple: preferredControlTintColor](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredcontroltintcolor), checked 2026-12-01)
+- **iOS 26:** SwiftUI can now open links in an in-app browser without a wrapper: `onOpenURL(prefersInApp:)` sets an open-URL action that prefers one, a custom `OpenURLAction` can return `systemAction(_:prefersInApp:)`, and the `openURL` action takes `callAsFunction(_:prefersInApp:)`. WebKit also adds a SwiftUI `WebView` for web content inside your own views. The book's line that SwiftUI has no browser view describes iOS 18. ([Apple: onOpenURL(prefersInApp:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)), [Apple: callAsFunction(_:prefersInApp:)](https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:prefersinapp:)), [Apple: WebView](https://developer.apple.com/documentation/webkit/webview-swift.struct), checked 2026-12-01)
+- **Book gap:** `prewarmConnections(to:)` returns an `SFSafariViewController.PrewarmingToken`, which has an `invalidate()` method. Share-sheet services come from the delegate's `safariViewController(_:activityItemsFor:title:)`, which returns `[UIActivity]`. `ASWebAuthenticationSession` (iOS 12) runs a web sign-in in a secure embedded browser and hands the callback URL with its token to your completion handler; it shares cookies with the user's browser session unless you set `prefersEphemeralWebBrowserSession`. ([Apple: prewarmConnections(to:)](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/prewarmconnections(to:)), [Apple: PrewarmingToken](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/prewarmingtoken), [Apple: safariViewController(_:activityItemsFor:title:)](https://developer.apple.com/documentation/safariservices/sfsafariviewcontrollerdelegate/safariviewcontroller(_:activityitemsfor:title:)), [Apple: ASWebAuthenticationSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession), [Apple: prefersEphemeralWebBrowserSession](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession/prefersephemeralwebbrowsersession), checked 2026-12-01)
 
 ## Related
 

@@ -1,0 +1,179 @@
+cluster: ux-menus-text
+checked: 2026-12-01
+pages:
+  - slug: context-menus
+    currency: updated
+    claims:
+      - id: ux-context-menus:V3
+        verdict: changed
+        note: "iOS 26 menus adopt Liquid Glass and show icons for common actions; Apple adds that the top menu actions should match the item's swipe actions."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+    questions:
+      - id: Q-c1a2a5
+        verdict: answered
+        note: "collectionView(_:contextMenuConfigurationForItemsAt:point:) gets an empty index path array on blank space; SwiftUI's contextMenu(forSelectionType:menu:primaryAction:) gets an empty set. Book gap bullet."
+        source: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfigurationforitemsat:point:)
+      - id: Q-ccfe38
+        verdict: not-currency
+        note: "About the wiki's page granularity (keeping pull-down-buttons as its own page), not about iOS."
+    extra: 2
+  - slug: context-menu-previews
+    currency: updated
+    claims:
+      - id: ux-context-menus:V1
+        verdict: not-on-page
+        note: "The page does not describe element sizes; uimenu owns them."
+      - id: ux-context-menus:V2
+        verdict: holds
+        note: "In UIKit only the collection view delegate has a multi-item method; UITableViewDelegate still has only the single-row contextMenuConfigurationForRowAt. SwiftUI's contextMenu(forSelectionType:menu:primaryAction:) (iOS 16) covers List and Table; sent as a handoff because the page has no room."
+        source: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:contextmenuconfigurationforrowat:point:)
+      - id: ux-context-menus:V4
+        verdict: unverified
+        note: "Apple documents no dismissal duration for context menus; UIContextMenuInteractionAnimating offers addCompletion(_:) instead of a fixed delay."
+    questions:
+      - id: Q-d8500c
+        verdict: answered
+        note: "Targeted previews for a plain view come from contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:), for a collection view from collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:); in the bullet. Waiting for dismissal via willEnd + addCompletion(_:) went to a handoff for lack of room; size and data.fetch are the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:configuration:highlightpreviewforitemwithidentifier:)
+      - id: Q-6c3949
+        verdict: not-currency
+        note: "About page length near the 150-line limit, not about iOS."
+    extra: 2
+  - slug: uimenu
+    currency: updated
+    claims:
+      - id: ux-context-menus:V3
+        verdict: not-on-page
+        note: "The page relies on no backdrop or lifted-preview look; its description of the size layouts still matches the HIG. context-menus carries the Liquid Glass bullet."
+      - id: ux-context-menus:V1
+        verdict: holds
+        note: "UIMenu.ElementSize and preferredElementSize (iOS 16) are current; small shows four items in the top row, medium three. iOS 17 made automatic the default (extra bullet)."
+        source: https://developer.apple.com/documentation/uikit/uimenu/preferredelementsize
+      - id: ux-context-menus:V2
+        verdict: not-on-page
+        note: "The page does not make the multi-selection claim; context-menu-previews owns it."
+    questions:
+      - id: Q-842e1c
+        verdict: answered
+        note: "Answered on pull-down-buttons (UIButton.menu with showsMenuAsPrimaryAction, SwiftUI Menu)."
+        source: https://developer.apple.com/documentation/uikit/uicontrol/showsmenuasprimaryaction
+      - id: Q-d8500c
+        verdict: answered
+        note: "Answered on context-menu-previews; size and data.fetch are the book's own unprinted code."
+        source: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:configuration:highlightpreviewforitemwithidentifier:)
+    extra: 2
+  - slug: pull-down-buttons
+    currency: updated
+    claims:
+      - id: ux-context-menus:V3
+        verdict: changed
+        note: "Menus have a refreshed Liquid Glass look in iOS 26 and buttons morph into their menus; the HIG still suggests a More pull-down button."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+    questions:
+      - id: Q-842e1c
+        verdict: answered
+        note: "UIKit: UIButton.menu plus showsMenuAsPrimaryAction; SwiftUI: Menu. Book gap bullet."
+        source: https://developer.apple.com/documentation/uikit/uibutton/menu
+      - id: Q-ccfe38
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: text-principles
+    currency: updated
+    claims:
+      - id: ux-text:V6
+        verdict: changed
+        note: "SwiftUI still documents no TextKit 2 API, but iOS 26 TextEditor edits AttributedString with AttributedTextSelection and system formatting controls."
+        source: https://developer.apple.com/documentation/swiftui/texteditor/init(text:selection:)
+      - id: ux-text:V3
+        verdict: holds
+        note: "fontWidth(_:) and UIFont.systemFont(ofSize:weight:width:) (iOS 16) are current and not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/view/fontwidth(_:)
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page names the notch and Dynamic Island only in a Related link to safe-area."
+    questions:
+      - id: Q-74186c
+        verdict: answered
+        note: "SwiftUI Font.width(_:) works on a text style font; UIKit scales a width font with UIFontMetrics scaledFont(for:). Book gap bullet."
+        source: https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:)
+    extra: 1
+  - slug: edit-menu-custom-actions
+    currency: updated
+    claims:
+      - id: ux-text:V5
+        verdict: outdated
+        note: "The edit menu chrome (compact list with a chevron) still matches the HIG, but textView(_:editMenuForTextIn:suggestedActions:) is deprecated on iOS 27 in favor of textView(_:editMenuForTextInRanges:suggestedActions:) (iOS 26)."
+        source: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:editmenufortextin:suggestedactions:)
+      - id: ux-text:V6
+        verdict: not-on-page
+        note: "The page cites p.927 only for the Dynamic Type advice, not for TextKit 2."
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page says nothing about device cutouts."
+    questions:
+      - id: Q-529c74
+        verdict: undocumented
+        note: "Searched the SwiftUI index for edit menu, TextSelection and formatting APIs: TextSelection bindings (iOS 18) and textInputFormattingControlVisibility (iOS 26) exist, but no SwiftUI API to add custom edit menu actions; what happens to the selection after an action is the book's own code."
+    extra: 0
+  - slug: text-content-types
+    currency: updated
+    claims:
+      - id: ux-text:V5
+        verdict: not-on-page
+        note: "The edit menu belongs to edit-menu-custom-actions."
+      - id: tech-safari:V6
+        verdict: not-on-page
+        note: "The page does not cite the HIG's web browsing advice."
+      - id: ux-text:V2
+        verdict: not-on-page
+        note: "ViewThatFits belongs to viewthatfits."
+      - id: ux-text:V7
+        verdict: changed
+        note: "UITextContentType gained birthdate and card-detail values in iOS 17, cellularEID/cellularIMEI in 17.4, and cellularIMEI1/2 and cellularNAL in iOS 27; the book's values are all still current."
+        source: https://developer.apple.com/documentation/uikit/uitextcontenttype
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page says nothing about device cutouts."
+    questions:
+      - id: Q-53158a
+        verdict: answered
+        note: "The system picks the keyboard from the content type only by default and in some cases; set keyboardType too to define it explicitly."
+        source: https://developer.apple.com/documentation/security/enabling-password-autofill-on-a-text-input-view
+      - id: Q-c6b2b5
+        verdict: answered
+        note: "Password AutoFill needs associated domains (strong passwords only with one), passwordRules for formats, SMS codes show for three minutes and not with a custom input view. Hide My Email has no developer documentation here."
+        source: https://developer.apple.com/documentation/security/about-the-password-autofill-workflow
+    extra: 0
+  - slug: viewthatfits
+    currency: updated
+    claims:
+      - id: ux-text:V6
+        verdict: not-on-page
+        note: "The page cites p.927 only for the Dynamic Type advice."
+      - id: ux-text:V2
+        verdict: holds
+        note: "ViewThatFits is iOS 16 and not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/viewthatfits
+      - id: ux-text:V3
+        verdict: not-on-page
+        note: "Font widths belong to text-principles."
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page says nothing about device cutouts."
+    questions:
+      - id: Q-d6842e
+        verdict: answered
+        note: "init(in:content:) takes an Axis.Set that defaults to both axes, against the book's horizontal default. Dynamic Type behavior is not documented beyond fitting ideal sizes."
+        source: https://developer.apple.com/documentation/swiftui/viewthatfits/init(in:content:)
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 0
+handoff:
+  - slug: context-menu-previews
+    note: "Did not fit (page at 150 lines). Book gap: to know when the menu has finished dismissing, implement contextMenuInteraction(_:willEndFor:animator:) (or the collection/table view willEndContextMenuInteraction variant) and run the navigation in the animator's addCompletion(_:), instead of a fixed 0.33 s delay."
+    source: https://developer.apple.com/documentation/uikit/uicontextmenuinteractionanimating/addcompletion(_:)
+  - slug: context-menu-previews
+    note: "Did not fit. Book gap: SwiftUI clips the lifted preview with contentShape(.contextMenuPreview, …) (ContentShapeKinds.contextMenuPreview, iOS 15); SwiftUI's contextMenu(forSelectionType:menu:primaryAction:) (iOS 16) gives List and Table one menu for several selected items."
+    source: https://developer.apple.com/documentation/swiftui/contentshapekinds/contextmenupreview

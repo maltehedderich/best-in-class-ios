@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-voice pp.443-447]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -50,6 +51,10 @@ Only the lively voice comes with a list of the elements that create it. For the 
 
 - **Not in the book:** when each voice fits. Apart from the casual voice suiting just about anyone, the section names no audience or kind of app for a voice. Choosing by audience and purpose is on [App voice](app-voice.md). [@design-voice pp.443-447]
 - The book shows a sarcastic voice only as an opt-in persona: the first stop on Carrot's Personality slider is Professional, where the app behaves like a normal weather app. [@design-voice pp.445-446] Where playful copy fails, errors among them, is on [Playfulness](playfulness.md).
+
+## Since the book
+
+- **Book gap:** Apple's Writing guidelines do not sort apps into voices either, but tie the voice to the audience and the app's values: think about who you are talking to and how you want them to feel; a banking app's words might convey trust and stability, a game's excitement and fun. ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
 
 ## Related
 

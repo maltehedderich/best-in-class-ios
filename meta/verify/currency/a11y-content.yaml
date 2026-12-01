@@ -1,0 +1,172 @@
+cluster: a11y-content
+checked: 2026-12-01
+pages:
+  - slug: uiaccessibilityreadingcontent
+    currency: current
+    claims:
+      - id: a11y-reading:V1
+        verdict: holds
+        note: "Page turning still works through accessibilityScroll(_:), causesPageTurn and the page-scrolled notification; none is deprecated. The Swift spelling is UIAccessibility.Notification.pageScrolled, given in a Book gap bullet."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pagescrolled
+    questions:
+      - id: Q-5256ca
+        verdict: not-currency
+        note: "About the bodies of the book's own helpers, which the book leaves to its demo project."
+    extra: 1
+  - slug: accessibility-speech-attributes
+    currency: updated
+    claims:
+      - id: ux-localization:V5
+        verdict: unverified
+        note: "Apple documents accessibilitySpeechLanguage as a BCP 47 code that governs pronunciation for assistive technologies; its pages say nothing about Siri."
+      - id: a11y-reading:V1
+        verdict: not-on-page
+        note: "Page turning is on uiaccessibilityreadingcontent; this page does not mention it."
+    questions:
+      - id: Q-18e79d
+        verdict: answered
+        note: "Apple documents the values: punctuation is an NSNumber Boolean, language a BCP 47 code, IPA a string of IPA symbols, pitch 0.0 to 2.0. The bodies of the attributed content functions are the book's own code."
+        source: https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechpunctuation
+    extra: 4
+  - slug: textual-context
+    currency: current
+    claims: []
+    questions:
+      - id: Q-596905
+        verdict: undocumented
+        note: "The modifier's page gives the same single example (VoiceOver may speak all punctuation for source code); the value pages only name each context."
+      - id: Q-337e55
+        verdict: undocumented
+        note: "AccessibilityTextContentType says assistive technologies can use the context to choose how to output text, without naming any besides VoiceOver."
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: axnamefromcolor
+    currency: updated
+    claims:
+      - id: a11y-convenience:V1
+        verdict: not-on-page
+        note: "The claim is about AXMFiHearingDevice, which this page does not describe."
+    questions:
+      - id: Q-1b3ae3
+        verdict: answered
+        note: "AXNameFromColor is in the Accessibility framework and returns a localized description. How fine the names are is not documented."
+        source: https://developer.apple.com/documentation/accessibility/axnamefromcolor(_:)
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: axmfihearingdevice
+    currency: current
+    claims:
+      - id: a11y-convenience:V1
+        verdict: holds
+        note: "The API is still a small namespace in the Accessibility framework with the same streaming, bidirectional and paired-device symbols the book shows; none is deprecated."
+        source: https://developer.apple.com/documentation/accessibility/axmfihearingdevice
+      - id: a11y-convenience:V2
+        verdict: not-on-page
+        note: "Zoom settings are on zoom-support; this page does not mention Zoom."
+    questions:
+      - id: Q-34421e
+        verdict: answered
+        note: "Ear has the constants both, left and right; pairedDeviceIdentifiers() returns [UUID] of Core Bluetooth peripherals matching the hearing.aid.app entitlement's manufacturer; the framework is Accessibility. How to request the entitlement is not documented on these pages."
+        source: https://developer.apple.com/documentation/accessibility/axmfihearingdevice/paireddeviceidentifiers()
+    extra: 0
+  - slug: zoom-support
+    currency: current
+    claims:
+      - id: a11y-convenience:V3
+        verdict: holds
+        note: "SwiftUI's only Zoom-related accessibility API is still accessibilityZoomAction(_:); no SwiftUI or UIKit symbol reports whether Zoom is on, and zoomFocusChanged stays UIKit-only."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityzoomaction(_:)
+      - id: a11y-convenience:V2
+        verdict: holds
+        note: "The iOS 27 iPhone User Guide still says Settings > Accessibility > Zoom, and double-tap the screen with three fingers."
+        source: https://support.apple.com/guide/iphone/zoom-in-iph3e2e367e/ios
+    questions:
+      - id: Q-4578cf
+        verdict: undocumented
+        note: "The zoomFocusChanged(zoomType:toFrame:in:) page has a one-line abstract and no discussion of the frame's coordinate space."
+      - id: Q-529648
+        verdict: undocumented
+        note: "Searching SwiftUI's symbols finds no Zoom focus API, and Apple prints no representable sample for Zoom."
+      - id: Q-702187
+        verdict: answered
+        note: "Answered per part: the tab bar on custom-tab-bar-accessibility, drag descriptors on accessible-drag-and-drop; for Zoom, SwiftUI still has no API beyond accessibilityZoomAction (claim a11y-convenience:V3)."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityzoomaction(_:)
+    extra: 1
+  - slug: accessibilitypath
+    currency: updated
+    claims:
+      - id: a11y-scenarios:V1
+        verdict: outdated
+        note: "Since iOS 17 SwiftUI sets an element's accessibility path with contentShape(.accessibility, shape); the drag and drop part is answered on accessible-drag-and-drop."
+        source: https://developer.apple.com/documentation/swiftui/contentshapekinds/accessibility
+    questions:
+      - id: Q-4fdeaf
+        verdict: answered
+        note: "contentShape(_:_:eoFill:) with ContentShapeKinds.accessibility (iOS 17) shapes the focus ring without changing hit-testing."
+        source: https://developer.apple.com/documentation/swiftui/contentshapekinds/accessibility
+    extra: 1
+  - slug: accessible-drag-and-drop
+    currency: updated
+    claims:
+      - id: a11y-scenarios:V1
+        verdict: outdated
+        note: "Since iOS 16 SwiftUI has accessibilityDragPoint(_:description:) and accessibilityDropPoint(_:description:)."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilitydragpoint(_:description:)
+    questions:
+      - id: Q-b7376a
+        verdict: answered
+        note: "A location descriptor's point is in the coordinate space of its view; init(name:view:) uses the view's activation point."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitylocationdescriptor/point
+      - id: Q-bfa83b
+        verdict: undocumented
+        note: "The descriptor and UIAccessibilityDragging pages do not describe how a VoiceOver user finishes a drop, or the default names of table and collection view drags; overriding the properties is plain Swift."
+      - id: Q-702187
+        verdict: answered
+        note: "Drag part answered here in the iOS 16 bullet; the other parts on custom-tab-bar-accessibility and zoom-support."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilitydroppoint(_:description:)
+    extra: 0
+  - slug: accessibilityrepresentation
+    currency: updated
+    claims:
+      - id: a11y-swiftui:V2
+        verdict: not-on-page
+        note: "The page does not mention the Xcode Previews accessibility inspector."
+    questions:
+      - id: Q-c6357b
+        verdict: undocumented
+        note: "Apple documents accessibilityRepresentation for SwiftUI only and names no UIKit counterpart."
+    extra: 2
+  - slug: custom-tab-bar-accessibility
+    currency: updated
+    claims:
+      - id: a11y-swiftui:V1
+        verdict: changed
+        note: "iOS 26: the system tab bar itself floats on Liquid Glass and adapts to accessibility settings; the HIG keeps standard materials such as ultraThinMaterial for the content layer and glass for controls and navigation."
+        source: https://developer.apple.com/design/human-interface-guidelines/materials
+    questions:
+      - id: Q-cddf89
+        verdict: answered
+        note: "The HIG says to include tab labels; isSelected marks the current element as selected."
+        source: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+      - id: Q-702187
+        verdict: answered
+        note: "Tab part answered here in the iOS 26 bullet: Apple does not forbid custom bars, but the standard tab bar now floats on Liquid Glass and adapts automatically."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+handoff:
+  - slug: facts
+    note: "Two more deprecations in the book's code: Color.cgColor (DEPRECATED 27.3; nil for dynamic colors, Apple points to resolve(in:) and Color.Resolved.cgColor) and cornerRadius(_:antialiased:) (DEPRECATED 27.3; use clipShape(_:style:) or fill(style:))."
+    source: https://developer.apple.com/documentation/swiftui/view/cornerradius(_:antialiased:)
+  - slug: facts
+    note: "iOS 27: accessibilitySpeechSSML on AttributedString and the AXSpeechAttributeSSML key take an SSML fragment that overrides the single-purpose speech attributes. Also, the isTabBar page says introduced iOS 17.0, while facts.md lists it under iOS 18 (from the June 2024 updates page)."
+    source: https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/speechssmlattribute
+  - slug: voiceover-announcements
+    note: "If the page covers attributed announcements: accessibilitySpeechAnnouncementPriority with UIAccessibilityPriority (iOS 17), the queue key's semantics (true queues, false interrupts, default interrupts), and the iOS 27 SSML attribute."
+    source: https://developer.apple.com/documentation/uikit/uiaccessibilitypriority

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-maps pp.1193-1197]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -101,6 +102,10 @@ Map(selection: $selection) {
 - In the tag sample, `.tag(0)` marks Apple Park and the results are tagged by their index in `parking`, so a result at index 0 shares a tag with Apple Park. As printed, the first result and Apple Park both use 0. [@tech-maps p.1197]
 - **Not in the book:** `.applePark` and `.searchSpan` are used but never defined. [@tech-maps pp.1194-1195]
 - **Not in the book:** code that reacts to the selection changing, beyond the binding itself. The Look Around page's fetch runs when the selection changes, but its trigger is not printed either; see [Look Around previews](lookaroundpreview.md). [@tech-maps pp.1196-1197]
+
+## Since the book
+
+- **iOS 18:** To show a place card (hours, phone number, address) for a selected map item, apply `mapItemDetailSelectionAccessory(_:)` to the marker; `mapItemDetailPopover(isPresented:item:displaysMap:attachmentAnchor:)` presents one from any view. The Maps guidelines added place cards in December 2024. ([Apple: mapItemDetailSelectionAccessory(_:)](https://developer.apple.com/documentation/mapkit/mapcontent/mapitemdetailselectionaccessory(_:)), [Apple: mapItemDetailPopover](https://developer.apple.com/documentation/swiftui/view/mapitemdetailpopover(ispresented:item:displaysmap:attachmentanchor:)), [Apple: Maps](https://developer.apple.com/design/human-interface-guidelines/maps), checked 2026-12-01)
 
 ## Related
 

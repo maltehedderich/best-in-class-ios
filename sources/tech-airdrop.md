@@ -43,10 +43,10 @@ AirDrop has no framework of its own; apps reach it through the share sheet. Text
 
 <!-- generated:derived -->
 - [AirDrop](../wiki/airdrop.md) · topic · pp.1042-1046, pp.1049-1053
-- [The share sheet](../wiki/share-sheet.md) · topic · pp.1042-1045, p.1049
-- [Content types and custom UTTypes](../wiki/uttype.md) · api · pp.1046-1049
-- [Transferable](../wiki/transferable.md) · api · pp.1048-1049, pp.1053-1054
+- [The share sheet](../wiki/share-sheet.md) (updated) · topic · pp.1042-1045, p.1049
+- [Content types and custom UTTypes](../wiki/uttype.md) (updated) · api · pp.1046-1049
+- [Transferable](../wiki/transferable.md) (updated) · api · pp.1048-1049, pp.1053-1054
 - [UIActivityItemSource](../wiki/uiactivityitemsource.md) · api · pp.1050-1052, pp.1054-1055
-- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.1049-1052
-- [Let people share and export content](../wiki/share-content.md) · playbook · pp.1042-1053
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) (updated) · api · pp.1049-1052
+- [Let people share and export content](../wiki/share-content.md) (updated) · playbook · pp.1042-1053
 <!-- /generated:derived -->

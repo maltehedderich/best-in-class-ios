@@ -37,6 +37,6 @@ The chapter has no takeaways section; the points below come from its TL;DR.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Design](../wiki/design.md) · hub · pp.395-398
-- [Learning design](../wiki/learning-design.md) · topic · pp.387-395
+- [Design](../wiki/design.md) (updated) · hub · pp.395-398
+- [Learning design](../wiki/learning-design.md) (updated) · topic · pp.387-395
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [design-navigation pp.464-466]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -62,6 +63,10 @@ extension UIViewController {
 
 - Open Settings, tap any row, then slide back with the back gesture: the row's highlight fades as you go. Your screen should do the same. [@design-navigation p.465]
 - Push a view from your list and look back at the list during the pop: the tapped row should still be highlighted, as the About row is in the book's screenshots. [@design-navigation pp.464-465]
+
+## Since the book
+
+- **Book gap:** `UITableViewController` and `UICollectionViewController` clear the selection when they receive `viewWillAppear(_:)`; `clearsSelectionOnViewWillAppear` is `true` by default, and `false` keeps the selection. For a collection view you embed yourself, the counterparts of the table view calls are `indexPathsForSelectedItems` and `deselectItem(at:animated:)`. ([Apple: UITableViewController.clearsSelectionOnViewWillAppear](https://developer.apple.com/documentation/uikit/uitableviewcontroller/clearsselectiononviewwillappear), [Apple: UICollectionViewController.clearsSelectionOnViewWillAppear](https://developer.apple.com/documentation/uikit/uicollectionviewcontroller/clearsselectiononviewwillappear), [Apple: UICollectionView.indexPathsForSelectedItems](https://developer.apple.com/documentation/uikit/uicollectionview/indexpathsforselecteditems), [Apple: UICollectionView.deselectItem](https://developer.apple.com/documentation/uikit/uicollectionview/deselectitem%28at:animated:%29), checked 2026-12-01)
 
 ## Related
 

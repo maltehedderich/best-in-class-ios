@@ -42,5 +42,5 @@ Micro animations are sub-second animations that add confirmation and delight whe
 ## Derived pages
 
 <!-- generated:derived -->
-- [Micro animations](../wiki/micro-animations.md) · topic · pp.791-802
+- [Micro animations](../wiki/micro-animations.md) (updated) · topic · pp.791-802
 <!-- /generated:derived -->

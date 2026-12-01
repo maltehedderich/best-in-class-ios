@@ -7,7 +7,8 @@ domains: [design, ux, technologies]
 frameworks: []
 platforms: [ipad]
 sources: [design-devices pp.578-583, design-your-app pp.414-415]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -88,6 +89,10 @@ The book has no iPad volume: its iPad advice is spread over the design, user exp
 - On iPhone people want to see or do something quickly; on iPad they want to see and do more, often with a keyboard, a mouse or Apple Pencil. Optimize for that. [@design-devices p.580]
 - Design for "a lot of space" and "limited space", not for iPhone and iPad: multitasking brings the "iPhone" design to iPad, and size classes express the same idea in code. [@design-devices pp.581-583]
 - Flatten navigation: saving taps is one of the highest-impact changes a design can make. [@design-devices p.583]
+
+## Since the book
+
+- **iPadOS 26:** People choose full-screen or windowed apps; windowed apps resize freely, two apps can tile side by side, and Slide Over remains as one window kept on top. Opting out with `UIRequiresFullScreen` is deprecated, so every iPad layout must handle any window size. ([Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), [Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), [Apple Support: Change the layout of windows on iPad](https://support.apple.com/guide/ipad/change-the-layout-of-windows-ipadfe7c65e9/27/ipados/27), checked 2026-12-01)
 
 ## Related
 

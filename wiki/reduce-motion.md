@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.236-238, a11y-preferences pp.277-278, a11y-notifications pp.267-268]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -89,6 +90,13 @@ if !axSettings.prefersReducedMotion {
 ## How to test
 
 Turn Reduce Motion on and open the screen: it should appear at once in its final state, with no animation. Turn it off and the animation should play again. [@a11y-adaptable p.237]
+
+## Since the book
+
+- **iOS 15:** Apple's documentation marks the `animation(_:)` form without a value deprecated since iOS 15 and names `animation(_:value:)` or `withAnimation(_:_:)` instead; the splash sample already passes `value:`. ([Apple: animation(_:) (deprecated)](https://developer.apple.com/documentation/swiftui/view/animation(_:)-1hc0p), checked 2026-12-01)
+- **iOS 26:** Reduce Motion can remove or modify Liquid Glass effects such as its fluid morphing; standard components adapt on their own, so test your custom elements and animations with the setting on. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple Support: Customize onscreen motion on iPhone](https://support.apple.com/guide/iphone/customize-onscreen-motion-iph0b691d3ed/ios), checked 2026-12-01)
+- **iOS 26.4:** SwiftUI adds `accessibilityPrefersCrossFadeTransitions`, true when Reduce Motion and Prefer Cross-Fade Transitions are both on; then avoid slide animations and prefer cross-fades. UIKit has reported the same as `UIAccessibility.prefersCrossFadeTransitions` since iOS 14. ([Apple: accessibilityPrefersCrossFadeTransitions](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitypreferscrossfadetransitions), [Apple: prefersCrossFadeTransitions](https://developer.apple.com/documentation/uikit/uiaccessibility/preferscrossfadetransitions), checked 2026-12-01)
+- **Book gap:** Apple treats the two settings separately: with Reduce Motion on, the HIG says to avoid animating into and out of blurs; with Reduce Transparency on, backgrounds should be opaque. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Apple: accessibilityReduceTransparency](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency), checked 2026-12-01)
 
 ## Related
 

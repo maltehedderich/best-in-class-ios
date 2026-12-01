@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-settings pp.344-345, a11y-settings pp.347-353, a11y-settings p.355, a11y-notifications pp.258-259]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -126,6 +127,15 @@ let closedCaptioningChanged = axPublisher.prefersNonBlinkingCursorChanged
 - **Not in the book:** p.353 says every property in the chapter has a change notification, but names only the animated-images one; the cursor one comes from the notifications chapter (p.258). The names for `prefersHorizontalTextLayout` and `isAssistiveAccessEnabled` are not printed. [@a11y-settings p.353; @a11y-notifications p.258]
 - **Not in the book:** p.258 prints the cursor notification as a bare `static let` of type `NSNotification.Name`, without the type that declares it, and the `prefersNonBlinkingCursorChanged` publisher the sample reads is not printed. [@a11y-notifications pp.258-259]
 - The UIKit sample stores its subscription in `closedCaptioningChanged`, the variable name of the Closed Captioning sample before it. [@a11y-notifications pp.258-259]
+
+## Since the book
+
+- **Book gap:** Apple lists the struct itself, and `init()`, from iOS 14, but every member this page names from iOS 18, the later of the book's two dates; `allowAppsToAddAudioToCalls` needs iOS 18.2, and `prefersHeadAnchorAlternative` exists on visionOS only. Apple's pages show no iOS 17 availability for these members. ([Apple: AccessibilitySettings](https://developer.apple.com/documentation/accessibility/accessibilitysettings), [Apple: openSettings(for:)](https://developer.apple.com/documentation/accessibility/accessibilitysettings/opensettings(for:)), checked 2026-12-01)
+- **iOS 26:** `Feature` has more cases: `assistiveTouch`, `assistiveTouchDevices` and `dwellControl` (iOS 26), and `captionStyles` (iOS 26.4). `canOpenSettings(for:)` (iOS 26.4) returns whether a case can be opened. A hand-written `allCases` and `description` like the sample's need each new case added. ([Apple: AccessibilitySettings.Feature](https://developer.apple.com/documentation/accessibility/accessibilitysettings/feature), [Apple: canOpenSettings(for:)](https://developer.apple.com/documentation/accessibility/accessibilitysettings/canopensettings(for:)), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
+- **iOS 26.1, 26.4 and 27:** New read-only preferences, each with a change notification: `showBordersEnabled` and `prefersActionSliderAlternative` (iOS 26.1), `isReduceHighlightingEffectsEnabled` (iOS 26.4) and `isApplicationAccessibilityEnabled` (iOS 27; see [Detecting assistive technologies](assistive-technology-status.md)). ([Apple: AccessibilitySettings](https://developer.apple.com/documentation/accessibility/accessibilitysettings), checked 2026-12-01)
+- **Book gap:** `AccessibilitySettings` declares the change notifications itself: `prefersHorizontalTextLayoutDidChangeNotification` and `prefersNonBlinkingTextInsertionIndicatorDidChangeNotification` (an `NSNotification.Name`), next to `animatedImagesEnabledDidChangeNotification`. `isAssistiveAccessEnabled` has none; see [Assistive Access](assistive-access.md). ([Apple: AccessibilitySettings](https://developer.apple.com/documentation/accessibility/accessibilitysettings), [Apple: prefersNonBlinkingTextInsertionIndicatorDidChangeNotification](https://developer.apple.com/documentation/accessibility/accessibilitysettings/prefersnonblinkingtextinsertionindicatordidchangenotification), checked 2026-12-01)
+- **Book gap:** `prefersHeadAnchorAlternative` is `true` when the person does not want content anchored to their head position; then show that content another way, such as in a regular window. SwiftUI reads it as `accessibilityPrefersHeadAnchorAlternative`. ([Apple: prefersHeadAnchorAlternative](https://developer.apple.com/documentation/accessibility/accessibilitysettings/prefersheadanchoralternative), [Apple: accessibilityPrefersHeadAnchorAlternative](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityprefersheadanchoralternative), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, used in the text-preferences sample, deprecated (iOS 27.3, in beta on the check date); use `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

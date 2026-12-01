@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-convenience pp.289-292]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -53,6 +54,11 @@ let colorName: String = AXNameFromColor(blueColorRef)
 - The book's own sample passes `.cgColor` straight in without such a check. [@a11y-convenience pp.290-292]
 - The function takes a `CGColorRef`, which the book names for the `CGColor` parameter. [@a11y-convenience p.290]
 - **Not in the book:** which framework to import, whether the name follows the device language, and how fine the names are beyond the examples (Blue, Dark Magenta, Vibrant Cyan). [@a11y-convenience pp.290-292]
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks SwiftUI's `Color.cgColor` deprecated (iOS 27.3, in beta on the check date). It is `nil` for dynamic colors such as asset-catalog colors; to evaluate all kinds of colors, Apple points to `resolve(in:)` (iOS 17), whose resolved color has a non-optional `cgColor`. `UIColor.cgColor` is not optional. ([Apple: Color.cgColor](https://developer.apple.com/documentation/swiftui/color/cgcolor), [Apple: resolve(in:)](https://developer.apple.com/documentation/swiftui/color/resolve(in:)), [Apple: Color.Resolved.cgColor](https://developer.apple.com/documentation/swiftui/color/resolved/cgcolor), [Apple: UIColor.cgColor](https://developer.apple.com/documentation/uikit/uicolor/cgcolor), checked 2026-12-01)
+- **Book gap:** `AXNameFromColor(_:)` is part of the Accessibility framework (iOS 14) and returns a localized description of the color. `UIColor` offers the same kind of description as `accessibilityName` (iOS 14), and in SwiftUI the interpolation `"\(accessibilityName: color)"` (iOS 18) puts one into a string for any accessibility modifier. ([Apple: AXNameFromColor(_:)](https://developer.apple.com/documentation/accessibility/axnamefromcolor(_:)), [Apple: UIColor.accessibilityName](https://developer.apple.com/documentation/uikit/uicolor/accessibilityname), [Apple: appendInterpolation(accessibilityName:)](https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(accessibilityname:)), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
 
 ## Related
 

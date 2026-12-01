@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.737-743, ux-state-restoration pp.747-750]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,11 @@ func scene(_ scene: UIScene, restoreInteractionStateWith stateRestorationActivit
 - **Not in the book:** the extension sample's work is only a comment. Also missing: how this callback is ordered against `scene(_:willConnectTo:options:)`, and what happens if the work never signals completion. [@ux-state-restoration pp.749-750]
 - **Not in the book:** `GlossaryViewController`, `BookChapter`, `InterfaceFramework` and `pushBookChapter(chapter:with:)` come from the sample project and are not printed. [@ux-state-restoration pp.741-742]
 - The activity itself is created and updated as the user opens an item: see the helper on [NSUserActivity](nsuseractivity.md). [@ux-state-restoration pp.740-741]
+
+## Since the book
+
+- **iOS 27:** Apps built with the latest SDK must use the UIKit scene-based life cycle or they fail to launch, so the scene delegate route above is the one left for UIKit apps built that way. ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **Book gap:** The system encrypts the restoration data on disk. If it is unavailable when the scene connects, for example while the device is still locked, `session.stateRestorationActivity` starts out `nil`, and the system updates it once the data becomes available. ([Apple: UISceneSession.stateRestorationActivity](https://developer.apple.com/documentation/uikit/uiscenesession/staterestorationactivity), checked 2026-12-01)
 
 ## Related
 

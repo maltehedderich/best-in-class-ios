@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-textual-context pp.162-172]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -128,6 +129,10 @@ textView.attributedText = attributedText
 ## How to test
 
 Turn on [VoiceOver](voiceover.md) and listen to each element with and without its context; the book's demo project has a toggle at the top for this comparison [@a11y-textual-context p.164]. For `.sourceCode`, listen for the change the book names: VoiceOver may speak all of the punctuation [@a11y-textual-context p.163].
+
+## Since the book
+
+- **Book gap:** In UIKit, `accessibilityTextualContextBlock` (iOS 17) takes a closure that returns the context, one of the block-based setters for accessibility attributes, as an alternative to assigning `accessibilityTextualContext`. ([Apple: accessibilityTextualContextBlock](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitytextualcontextblock), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
 
 ## Related
 

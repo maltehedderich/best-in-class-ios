@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [ux-keyboards pp.877-885, ux-keyboards pp.890-893]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -69,6 +70,13 @@ Sidebars, text fields and text views follow these conventions without extra code
 - Press Tab, the arrow keys, Return and Space through each screen and compare with the conventions table. [@ux-keyboards p.885; @ux-keyboards p.890]
 
 When focus lands in the wrong place, the focus debugger on [Keyboard focus and selection](keyboard-focus-navigation.md) shows why.
+
+## Since the book
+
+- **iPadOS 26:** iPad apps get a menu bar, revealed by swiping down from the top edge or moving the pointer there. It holds the main menu you build in `buildMenu(with:)` (configure its standard menus with `UIMainMenuSystem`) and is another place people discover shortcuts. The HIG asks for the Mac's menu order, for unavailable items to be disabled rather than hidden, and for every function to stay reachable in the app's own UI, because the menu bar is hidden until revealed. ([Apple: The menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: UIMenuBuilder](https://developer.apple.com/documentation/uikit/uimenubuilder), checked 2026-12-01)
+- **Book gap:** The HIG narrows the rule to make elements focusable: on iPad, support focus for content elements such as list items, text fields and search fields, not for controls such as buttons, segmented controls, sliders and switches; people reach those with Full Keyboard Access. ([Apple: Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards), [Apple: Focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection), checked 2026-12-01)
+- **Book gap:** For custom shortcuts the HIG prefers Command as the main modifier, Shift as a secondary one and Option sparingly, and says to avoid Control and to leave standard shortcuts (Command-Space, Command-Z and the rest) with their usual actions. ([Apple: Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards), checked 2026-12-01)
+- **Book gap:** SwiftUI's counterpart to `pressesBegan` is `onKeyPress(_:action:)` (iOS 17) on a view that has focus; the action returns whether it handled the key. ([Apple: onKeyPress(_:action:)](https://developer.apple.com/documentation/swiftui/view/onkeypress(_:action:)), checked 2026-12-01)
 
 ## Related
 

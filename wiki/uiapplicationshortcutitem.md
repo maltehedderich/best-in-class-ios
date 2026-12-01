@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-quick-actions pp.1343-1352]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -123,6 +124,10 @@ func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UI
 - The SwiftUI scene delegate prints the `willConnectTo` signature with `options` and `connectionOptions:` on separate lines, which does not read as a valid argument label. The book's UIKit sample has `options connectionOptions:`. Not compiled. [@tech-quick-actions p.1351; @tech-quick-actions p.1348]
 - **Not in the book:** the body of `handleShortcutItem(_:)` in the SwiftUI setup, and how that scene delegate reaches the SwiftUI views. [@tech-quick-actions p.1351]
 - **Not in the book:** how a SwiftUI `App` hands the shortcut item to its state; the book calls the adaptor the only way "until there is a SwiftUI-first way". [@tech-quick-actions p.1352]
+
+## Since the book
+
+- **iOS 26:** The app delegate's `application(_:performActionFor:completionHandler:)` is deprecated; use the scene delegate's `windowScene(_:performActionFor:completionHandler:)`, as this page does. That method also has an async variant that returns the `Bool`. Since iOS 27, apps built with the latest SDK must use the scene-based life cycle or they fail to launch. ([Apple: application(_:performActionFor:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)), [Apple: windowScene(_:performActionFor:completionHandler:)](https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:performactionfor:completionhandler:)), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
 
 ## Related
 

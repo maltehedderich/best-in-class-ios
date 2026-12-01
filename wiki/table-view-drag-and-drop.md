@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1128-1133]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -115,6 +116,13 @@ extension DragDropFig1ViewController: UITableViewDropDelegate {
 - The `moveRowAt` sample re-applies the snapshot without animation (`animatingDifferences: false`). [@tech-drag-and-drop p.1130]
 - The book's sample sets the drag item's `localObject` and an NSString of the item's id as the payload. **Not in the book:** how a drop from another app would be consumed in this table. [@tech-drag-and-drop p.1131]
 - The prose says collection views work the same with different naming, but prints no collection view code or names. **Not in the book:** the collection view protocol names. [@tech-drag-and-drop p.1129]
+
+## Since the book
+
+- **iOS 14:** A diffable collection view can reorder without a subclass: set the data source's `reorderingHandlers` (`canReorderItem`, `willReorder`, `didReorder`). `UITableViewDiffableDataSource` documents no such handlers, so tables still use the move methods in a subclass. ([Apple: UICollectionViewDiffableDataSource.ReorderingHandlers](https://developer.apple.com/documentation/uikit/uicollectionviewdiffabledatasource-9tqpa/reorderinghandlers-swift.struct), [Apple: UITableViewDiffableDataSource](https://developer.apple.com/documentation/uikit/uitableviewdiffabledatasource-2euir), checked 2026-12-01)
+- **iOS 15:** `dragInteractionEnabled` defaults to `true` on iPhone and iPad. Through iOS 14 it defaulted to `false` on iPhone, and iPhone could not drag to other apps. ([Apple: dragInteractionEnabled](https://developer.apple.com/documentation/uikit/uitableview/draginteractionenabled), checked 2026-12-01)
+- **Book gap:** Collection views use `UICollectionViewDragDelegate` (required: `collectionView(_:itemsForBeginning:at:)`) and `UICollectionViewDropDelegate` (required: `collectionView(_:performDropWith:)`). The only required table drop method is `tableView(_:performDropWith:)`. ([Apple: UICollectionViewDragDelegate](https://developer.apple.com/documentation/uikit/uicollectionviewdragdelegate), [Apple: UICollectionViewDropDelegate](https://developer.apple.com/documentation/uikit/uicollectionviewdropdelegate), [Apple: UITableViewDropDelegate](https://developer.apple.com/documentation/uikit/uitableviewdropdelegate), checked 2026-12-01)
+- **Book gap:** To take a drop from another app, iterate the coordinator's `items` in `tableView(_:performDropWith:)`, load each drag item's data, and insert placeholder rows with `drop(_:toPlaceholderInsertedAt:withReuseIdentifier:rowHeight:cellUpdateHandler:)` while it loads; a drag item's `localObject` serves drags from your own app. ([Apple: tableView(_:performDropWith:)](https://developer.apple.com/documentation/uikit/uitableviewdropdelegate/tableview(_:performdropwith:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1055-1078, tech-cksyncengine pp.1078-1102]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -47,6 +48,11 @@ When this playbook is done, what someone enters on one Apple device shows up on 
 - A relaunch does not fetch the whole record zone again. [@tech-cksyncengine p.1098]
 - Operations succeed in production because the schema is deployed. [@tech-cloudkit p.1072]
 - The [CloudKit sync checklist](cloudkit-sync-checklist.md) passes.
+
+## Since the book
+
+- **Apple docs:** Step 9 (by hand, `qualityOfService`): Apple documents a different default than the book's `.utility`: a `CKOperation` runs at `QualityOfService.default`, which is discretionary, so the system schedules it by battery level and other factors and pauses it in Low Power Mode on iPhone. See [CloudKit](cloudkit.md). ([Apple: CKOperation](https://developer.apple.com/documentation/cloudkit/ckoperation), checked 2026-12-01)
+- **iOS 26:** Step 12: a share can let uninvited people who have its URL ask to join: set `allowsAccessRequests` on the `CKShare` (off by default); the requester's app sends a `CKShareRequestAccessOperation`, and the owner or an administrator reviews the share's `requesters`. See [Sharing CloudKit data](cloudkit-sharing.md). ([Apple: allowsAccessRequests](https://developer.apple.com/documentation/cloudkit/ckshare/allowsaccessrequests), [Apple: CKShareRequestAccessOperation](https://developer.apple.com/documentation/cloudkit/cksharerequestaccessoperation), [Apple: requesters](https://developer.apple.com/documentation/cloudkit/ckshare/requesters), checked 2026-12-01)
 
 ## Related
 

@@ -47,13 +47,13 @@ Multiple windows on iPadOS: what they are, the multitasking modes that produce t
 ## Derived pages
 
 <!-- generated:derived -->
-- [Adapt with size classes, not device checks](../wiki/size-classes.md) · topic · pp.1216-1217
-- [Drag and drop](../wiki/drag-and-drop.md) · topic · pp.1220-1221
-- [Multiple windows](../wiki/multiple-windows.md) · topic · pp.1205-1210, pp.1216-1222
-- [NSUserActivity](../wiki/nsuseractivity.md) · api · pp.1213-1214
+- [Adapt with size classes, not device checks](../wiki/size-classes.md) (updated) · topic · pp.1216-1217
+- [Drag and drop](../wiki/drag-and-drop.md) (updated) · topic · pp.1220-1221
+- [Multiple windows](../wiki/multiple-windows.md) (updated) · topic · pp.1205-1210, pp.1216-1222
+- [NSUserActivity](../wiki/nsuseractivity.md) (updated) · api · pp.1213-1214
 - [QLPreviewController and quickLookPreview](../wiki/qlpreviewcontroller.md) · api · p.1210
-- [Scenes in SwiftUI](../wiki/multiple-windows-swiftui.md) · api · pp.1214-1216, pp.1219-1220
-- [Scenes in UIKit](../wiki/multiple-windows-uikit.md) · api · pp.1210-1214
-- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.1205-1221
-- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) · checklist · pp.1205-1222
+- [Scenes in SwiftUI](../wiki/multiple-windows-swiftui.md) (updated) · api · pp.1214-1216, pp.1219-1220
+- [Scenes in UIKit](../wiki/multiple-windows-uikit.md) (updated) · api · pp.1210-1214
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) (updated) · playbook · pp.1205-1221
+- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) (updated) · checklist · pp.1205-1222
 <!-- /generated:derived -->

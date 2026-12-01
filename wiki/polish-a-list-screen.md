@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-loading-states pp.722-733, ux-reloading-data pp.856-877, ux-search pp.706-722, ux-context-menus pp.840-849, ux-scrolling pp.660-664]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -43,6 +44,14 @@ When this playbook is done, a list that already shows its data also tells people
 - With VoiceOver running, the search bar can be reached. [@ux-search p.708]
 - The same item offers the same context menu on every screen where it appears. [@ux-context-menus pp.840-841]
 - Each row passes [Make a list cell accessible](make-a-list-cell-accessible.md).
+
+## Since the book
+
+- **Book gap:** Step 2: the refresh control is `refreshable(action:)` in SwiftUI, which shows the indicator while the async action runs, or a `UIRefreshControl` set as the scroll view's `refreshControl` in UIKit, ended with `endRefreshing()`. See [Loading controls](loading-controls.md). ([Apple: refreshable(action:)](https://developer.apple.com/documentation/swiftui/view/refreshable(action:)), [Apple: UIRefreshControl](https://developer.apple.com/documentation/uikit/uirefreshcontrol), checked 2026-12-01)
+- **iOS 26:** Step 4: don't call `updateContentUnavailableConfiguration(using:)` yourself; call `setNeedsUpdateContentUnavailableConfiguration()`, or read an `Observable` model inside the method and UIKit reruns it when the model changes. See [Empty states](empty-states.md). ([Apple: updateContentUnavailableConfiguration(using:)](https://developer.apple.com/documentation/uikit/uiviewcontroller/updatecontentunavailableconfiguration(using:)), [Apple: Updating views automatically with observation tracking in UIKit](https://developer.apple.com/documentation/uikit/updating-views-automatically-with-observation-tracking-in-uikit), checked 2026-12-01)
+- **iOS 26:** Step 5: the HIG now places search on iPhone in a tab, in a toolbar at the bottom (preferred if there's room) or at the top, where it appears as a button, or inline with the content; a bottom sheet is not among them. UIKit adds integrated search bar placements and SwiftUI `searchToolbarBehavior(_:)`. See [Search](search.md). ([Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), [Apple: UINavigationItem.SearchBarPlacement](https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum), [Apple: SearchBarPlacement.integrated](https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/integrated), [Apple: searchToolbarBehavior(_:)](https://developer.apple.com/documentation/swiftui/view/searchtoolbarbehavior(_:)), checked 2026-12-01)
+- **iOS 26:** Step 7: menus adopt Liquid Glass and show icons for common actions (use standard selectors such as Cut, Copy and Paste); make the actions at the top of a row's context menu match its swipe actions. See [Context menus](context-menus.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Xcode 26:** Step 8: the SwiftUI template now holds a new SwiftUI instrument that marks long view body updates (over 500 microseconds orange, over 1000 red) and shows which data change caused each update. See [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md). ([Apple: Understanding and improving SwiftUI performance](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance), checked 2026-12-01)
 
 ## Related
 

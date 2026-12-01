@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-live-photos pp.1149-1152, tech-live-photos pp.1158-1163]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -108,6 +109,12 @@ livePhotoView.startPlayback(with: .hint)
 
 - Pick a Live Photo and press and hold it: it should play, as it does in Photos. [@tech-live-photos p.1158]
 - Scroll a Live Photo into view: with the hint in place, a little of its motion plays without sound. [@tech-live-photos p.1160]
+
+## Since the book
+
+- **HIG:** The Live Photos guidelines call a hint of movement the best way to tell a Live Photo from a still, and note that apps get no built-in motion effect like the one in Photos, so you design your own. Show the system badge only where movement isn't possible, in the same place on every photo (typically a corner), and never add a button that reads as video playback. ([Apple: Live Photos](https://developer.apple.com/design/human-interface-guidelines/live-photos), checked 2026-12-01)
+- **HIG:** Keep a Live Photo intact: don't present its frames or audio separately, apply edits to every frame (or offer to convert it to a still), let people preview it before they share it and always offer to share it as a still photo, show progress while it downloads, and show a still where Live Photos aren't supported. ([Apple: Live Photos](https://developer.apple.com/design/human-interface-guidelines/live-photos), checked 2026-12-01)
+- **Book gap:** To rebuild a Live Photo from its files, such as the photo and paired video you uploaded, `PHLivePhoto.request(withResourceFileURLs:placeholderImage:targetSize:contentMode:resultHandler:)` loads one asynchronously; cancel it with `cancelRequest(withRequestID:)`. ([Apple: request(withResourceFileURLs:placeholderImage:targetSize:contentMode:resultHandler:)](https://developer.apple.com/documentation/photos/phlivephoto/request(withresourcefileurls:placeholderimage:targetsize:contentmode:resulthandler:)), checked 2026-12-01)
 
 ## Related
 

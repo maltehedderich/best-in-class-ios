@@ -7,7 +7,8 @@ domains: [design, accessibility]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-color p.533, design-color pp.537-538, a11y-inspector pp.367-369, a11y-inspector pp.375-376, tech-dark-mode p.1109]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -56,6 +57,11 @@ The Color Contrast Calculator, as the book's screenshot shows it [@a11y-inspecto
 - After the fix, run the audit again to confirm the warnings are gone. [@a11y-inspector pp.368-369]
 
 The full audit workflow is on [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md).
+
+## Since the book
+
+- **Book gap:** Accessibility Inspector judges contrast by WCAG Level AA: 4.5:1 for text up to 17 pt, 3:1 for text at 18 pt, and 3:1 for bold text, below the 7:1 the book aims for. If an app misses the minimum by default, the HIG asks at least for a higher-contrast color scheme under Increase Contrast, checked in light and dark. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), checked 2026-12-01)
+- **Book gap:** Open the calculator in Accessibility Inspector with Window > Show Color Contrast Calculator (⌥⌘C). ([Apple: Testing system accessibility features in your app](https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app), checked 2026-12-01)
 
 ## Related
 

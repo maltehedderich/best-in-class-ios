@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [ipad]
 sources: [tech-scenes pp.1210-1214]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -111,6 +112,11 @@ The matching `Info.plist` entry lists `com.bic.demo.openWindow` as a string insi
 - **Not in the book:** the bodies of `GlossaryViewController`, `CustomNavController` and `openBookChapter(with:)`. [@tech-scenes p.1212]
 - **Not in the book:** code that reads the opening activity in `scene(_:willConnectTo:options:)` to set the new scene up differently; the prose only says you could. [@tech-scenes p.1213]
 - **Not in the book:** what `NSUserActivity` needs beyond `activityType` and `title` for a window that shows specific data, apart from the user info dictionary. [@tech-scenes pp.1213-1214]
+
+## Since the book
+
+- **iOS 27:** Apps built with the latest SDK must use the scene-based life cycle or they fail to launch (UIKit has logged a warning since iOS 18.4). A missing `UIApplicationSceneManifest`, or no `application(_:configurationForConnecting:options:)`, means the app must migrate. Only the life cycle is required; supporting multiple scenes is encouraged. ([Apple: TN3187](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **Book gap:** To set up a new window from the activity that opened it, read `userActivities` (a `Set<NSUserActivity>`) from the `UIScene.ConnectionOptions` passed to `scene(_:willConnectTo:options:)`; the same object carries `urlContexts`, `shortcutItem` and `notificationResponse`. ([Apple: UIScene.ConnectionOptions](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions), [Apple: userActivities](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/useractivities), checked 2026-12-01)
 
 ## Related
 

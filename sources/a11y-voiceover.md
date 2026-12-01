@@ -45,20 +45,20 @@ VoiceOver support means exposing accurate accessibility elements and keeping the
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessibility traits](../wiki/accessibility-traits.md) · topic · pp.39-41
-- [Dismissing modals with VoiceOver](../wiki/accessible-modal-dismissal.md) · topic · pp.45-47
+- [Accessibility traits](../wiki/accessibility-traits.md) (updated) · topic · pp.39-41
+- [Dismissing modals with VoiceOver](../wiki/accessible-modal-dismissal.md) (updated) · topic · pp.45-47
 - [Flattening the accessibility hierarchy](../wiki/flattening-accessibility-hierarchy.md) · topic · pp.43-45
 - [Gesture-driven controls and navigation](../wiki/accessible-gesture-controls.md) · topic · pp.47-49
-- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.42-43
+- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) (updated) · topic · pp.42-43
 - [Magic Tap](../wiki/magic-tap.md) · topic · p.36
-- [Screen and layout change notifications](../wiki/screen-change-notifications.md) · topic · pp.37-39
+- [Screen and layout change notifications](../wiki/screen-change-notifications.md) (updated) · topic · pp.37-39
 - [VoiceOver](../wiki/voiceover.md) · topic · pp.34-39, pp.45-50
 - [VoiceOver gestures](../wiki/voiceover-gestures.md) · topic · pp.36-37, p.46, p.48
-- [What the book covers and what it leaves out](../wiki/book-scope.md) · topic · p.50
+- [What the book covers and what it leaves out](../wiki/book-scope.md) (updated) · topic · p.50
 - [UIAccessibilityAction](../wiki/uiaccessibilityaction.md) · api · p.36, p.41, pp.48-49
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · p.40, pp.47-49
-- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) · playbook · pp.43-45
-- [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.36-42
-- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) · checklist · pp.39-50
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · p.40, pp.47-49
+- [Make a list cell accessible](../wiki/make-a-list-cell-accessible.md) (updated) · playbook · pp.43-45
+- [Test a screen with assistive technologies](../wiki/test-accessibility.md) (updated) · playbook · pp.36-42
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.39-50
 - [Screen Curtain](../wiki/screen-curtain.md) · tool · pp.41-42
 <!-- /generated:derived -->

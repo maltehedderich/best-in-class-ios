@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1327-1329, tech-spotlight pp.1333-1336]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -130,6 +131,13 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 - **Not in the book:** how to read the item's identifier from the incoming activity; the sample prints the activity's description only. [@tech-spotlight p.1329]
 - **Not in the book:** indexing many items at once (the sample passes `indexSearchableItems(_:)` an array of one item and says nothing about batches), or what happens to items when the app is deleted. [@tech-spotlight pp.1327-1329; @tech-spotlight pp.1333-1335]
 - **Not in the book:** the text never names the two reindex actions; they appear only in a partly cut-off Settings screenshot. [@tech-spotlight p.1336]
+
+## Since the book
+
+- **Apple docs:** Use `CSSearchableIndex.default()` only for prototyping and testing: it neither protects data nor supports batches. In production, create a named index with `init(name:)` or `init(name:protectionClass:)`. ([Apple: default()](https://developer.apple.com/documentation/corespotlight/cssearchableindex/default%28%29), checked 2026-12-01)
+- **Apple docs:** `indexSearchableItems(_:)` takes an array of `CSSearchableItem`, so the update sample's `[docID]` only fits if `docID` is an item. ([Apple: indexSearchableItems(_:completionHandler:)](https://developer.apple.com/documentation/corespotlight/cssearchableindex/indexsearchableitems%28_:completionhandler:%29), checked 2026-12-01)
+- **Book gap:** A tapped item's identifier is in the activity's `userInfo` under `CSSearchableItemActivityIdentifier`. For many items, use `beginBatch()`, `endBatch(withClientState:completionHandler:)` and `fetchLastClientState(completionHandler:)` on a named index; set `expirationDate` on long-lived items, and provide a reindexing app extension so the index stays current while the app is not running. ([Apple: CSSearchableItemActivityIdentifier](https://developer.apple.com/documentation/corespotlight/cssearchableitemactivityidentifier), [Apple: Adding your app's content to Spotlight indexes](https://developer.apple.com/documentation/corespotlight/adding-your-app-s-content-to-spotlight-indexes), checked 2026-12-01)
+- **iOS 18:** App Intents entities that adopt `IndexedEntity` can be indexed directly with `indexAppEntities(_:priority:)` and removed with `deleteAppEntities(identifiedBy:ofType:)`. ([Apple: indexAppEntities(_:priority:)](https://developer.apple.com/documentation/corespotlight/cssearchableindex/indexappentities%28_:priority:%29), [Apple: CSSearchableIndex](https://developer.apple.com/documentation/corespotlight/cssearchableindex), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1325-1327, tech-spotlight pp.1329-1334, tech-spotlight pp.1336-1338]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -101,6 +102,13 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 ## How to test
 
 Reindexing from the developer settings while you test, without code, is on [Core Spotlight indexing](cssearchableindex.md).
+
+## Since the book
+
+- **Apple docs:** `isEligibleForPrediction` lets Siri suggest the activity as a shortcut, in places like Spotlight and the Lock Screen (default false). Apple now says to set it, and `isEligibleForSearch`, only if the app is not yet using App Intents, and to leave them false when the app already donates App Intents or indexes `AppEntity` types. ([Apple: isEligibleForPrediction](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction), [Apple: isEligibleForSearch](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforsearch), checked 2026-12-01)
+- **Apple docs:** `NSUserActivity` documents `contentAttributeSet`; Apple lists no `attributeSet` property on it. Set `relatedUniqueIdentifier` on the activity's attribute set to avoid duplicate results; if no Core Spotlight item with that identifier is indexed yet, the activity is not indexed, and deleting the item deletes the activity. ([Apple: contentAttributeSet](https://developer.apple.com/documentation/foundation/nsuseractivity/contentattributeset), [Apple: relatedUniqueIdentifier](https://developer.apple.com/documentation/corespotlight/cssearchableitemattributeset/relateduniqueidentifier), checked 2026-12-01)
+- **Book gap:** For the public index, set `isEligibleForPublicIndexing` to true and give the activity a `webpageURL` or `requiredUserInfoKeys`, with the same content on your website; keep a strong reference to any searchable activity. In SwiftUI, `userActivity(_:isActive:_:)` advertises an activity for the view's scene. ([Apple: isEligibleForPublicIndexing](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforpublicindexing), [Apple: userActivity(_:isActive:_:)](https://developer.apple.com/documentation/swiftui/view/useractivity%28_:isactive:_:%29), checked 2026-12-01)
+- **iOS 26:** The app delegate's `application(_:willContinueUserActivityWithType:)` and `application(_:continue:restorationHandler:)` are deprecated; use the scene delegate's `scene(_:willContinueUserActivityWithType:)` and `scene(_:continue:)`, as the book's sample does. Apple's `CSQueryContinuationActionType` page still describes the app delegate route. ([Apple: application(_:willContinueUserActivityWithType:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application%28_:willcontinueuseractivitywithtype:%29), [Apple: CSQueryContinuationActionType](https://developer.apple.com/documentation/corespotlight/csquerycontinuationactiontype), checked 2026-12-01)
 
 ## Related
 

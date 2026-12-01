@@ -50,7 +50,7 @@ First-run onboarding in an iOS app should show just enough, be quick, and feel p
 <!-- generated:derived -->
 - [Deferring sign-up and login](../wiki/deferred-login.md) · topic · p.625
 - [Onboarding](../wiki/onboarding.md) · topic · pp.612-620, pp.624-625
-- [Showing onboarding once](../wiki/onboarding-state.md) · topic · pp.620-624
-- [Build the first-run experience](../wiki/first-run-experience.md) · playbook · pp.612-627
-- [Stress-test a design against real data](../wiki/design-robustness-checklist.md) · checklist · pp.618-619
+- [Showing onboarding once](../wiki/onboarding-state.md) (updated) · topic · pp.620-624
+- [Build the first-run experience](../wiki/first-run-experience.md) (superseded) · playbook · pp.612-627
+- [Stress-test a design against real data](../wiki/design-robustness-checklist.md) (updated) · checklist · pp.618-619
 <!-- /generated:derived -->

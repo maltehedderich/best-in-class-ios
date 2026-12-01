@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-actions p.78, a11y-actions pp.81-83, a11y-actions pp.85-88, a11y-voiceover p.36]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -85,6 +86,10 @@ class CustomAndSystemActionsFig2ViewController: BaseSampleViewController {
 ## How to test
 
 Turn VoiceOver on, put focus on any element of the screen, and perform the Magic Tap gesture: the screen's main action should run wherever focus is [@a11y-actions p.87]. The book gives the gesture as a double tap with two fingers (pp.81-82) and as a two-finger tap (p.87), so the Pitfalls above apply [@a11y-actions pp.81-82; @a11y-actions p.87]. See [VoiceOver gestures](voiceover-gestures.md).
+
+## Since the book
+
+- **Book gap:** Apple's VoiceOver testing guide lists a two-finger tap as the gesture that stops and resumes speaking, and a one-finger double tap as the one that activates the selected element; it does not name the Magic Tap gesture. ([Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), checked 2026-12-01)
 
 ## Related
 

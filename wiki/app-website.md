@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-website pp.999-1004, ux-website pp.1006-1010]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -76,6 +77,14 @@ The Smart Banner tag, with the app's identifier [@ux-website p.1009]:
 - **Not in the book:** sizes or formats for `og:image` and the icon. [@ux-website p.1007]
 - **Not in the book:** where to find the app's identifier for the Smart Banner; the book says only to hunt it down. [@ux-website p.1009]
 - **Not in the book:** where a large company's press contact should live on the site, or what it should hold. [@ux-website p.1002]
+
+## Since the book
+
+- **Book gap:** Apple's technote on link previews writes the Open Graph tags with the `property` attribute (`<meta property="og:title" content="iPhone" />`), not `name`. It also asks for the same metadata for every user agent, a short `og:title` without the site name (that goes in `og:site_name`), and metadata on the linked page itself: previews follow server-side redirects but not `meta` redirects. ([Apple: TN3156: Create rich previews for Messages](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages), checked 2026-12-01)
+- **Book gap:** Sizes: icons square and at least 108 pixels per side, images at least 900 pixels wide (under 150 pixels they may be ignored or shown as an icon), the page itself at most 1 MB and its icons, images and videos at most 10 MB together. Avoid text in the preview image; if you have no image of sufficient size or quality, use an `apple-touch-icon` instead. ([Apple: TN3156: Create rich previews for Messages](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages), checked 2026-12-01)
+- **TN3156, 2024-04:** Apple's technote names no video network. It says to point `og:video` at the video file itself rather than an embeddable video page: a downloadable file such as MPEG-4 plays automatically, an HLS stream needs a tap, and video that needs embedding HTML does not play inline. ([Apple: TN3156: Create rich previews for Messages](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages), checked 2026-12-01)
+- **Book gap:** The Smart App Banner's `app-id` is the app's Apple ID in App Store Connect (App Information, General Information), or the number between `id` and `?` in the app's link in App Store Marketing Tools. An optional `app-argument` passes a URL to the installed app, for example to open the page's content there. The banner does not appear in a frame or in the iOS simulator, nor on devices or in regions where the app is unavailable. ([Apple: Promoting Apps with Smart App Banners](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners), checked 2026-12-01)
+- **By 2026-12:** The marketing guidelines now link Apple's marketing tools at `toolbox.marketingtools.apple.com`. They generate embeddable code that leads to the App Store product page with a badge, the app icon or a QR code. ([Apple: Marketing Resources and Identity Guidelines](https://developer.apple.com/app-store/marketing/guidelines/), checked 2026-12-01)
 
 ## Related
 

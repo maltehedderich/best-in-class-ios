@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.39-41, a11y-rotor pp.52-53, a11y-inspector pp.363-365]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -100,6 +101,11 @@ The Inspector chapter's header fix in UIKit is one assignment, `summaryLabel.acc
 
 - In [Accessibility Inspector](accessibility-inspector.md), pick the element and read its traits under Basic. Before the fix the "Summary" label shows only Static Text; after it, the header trait is there. [@a11y-inspector pp.364-365]
 - With VoiceOver on, turn the rotor to Headings and move through the screen: every element that works as a heading should be reached. [@a11y-rotor pp.52-53]
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks the SwiftUI modifier `accessibility(addTraits:)` deprecated (iOS 27.3, in beta on the check date). Use `accessibilityAddTraits(_:)` instead. ([Apple: accessibility(addTraits:)](https://developer.apple.com/documentation/swiftui/view/accessibility(addtraits:)), checked 2026-12-01)
+- **Book gap:** An element with the UIKit `adjustable` trait must also implement `accessibilityIncrement()` and `accessibilityDecrement()`; Apple names sliders and picker views as examples. SwiftUI's `AccessibilityTraits` lists no adjustable trait; add `accessibilityAdjustableAction(_:)`, whose handler gets an increment or decrement direction. ([Apple: adjustable](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable), [Apple: accessibilityIncrement()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityincrement()), [Apple: accessibilityAdjustableAction(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:)), [Apple: AccessibilityTraits](https://developer.apple.com/documentation/swiftui/accessibilitytraits), checked 2026-12-01)
 
 ## Related
 

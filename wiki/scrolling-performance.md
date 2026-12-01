@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-scrolling pp.653-660, ux-scrolling pp.664-666, ux-scrolling pp.670-671]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -112,6 +113,13 @@ A `body` that checks `post.hasImages` runs that work on every evaluation; in a l
 - Watch the console: creating interface on a background thread logs a warning. [@ux-scrolling p.657]
 
 For SwiftUI, the SwiftUI template is on [Prefetching, cell reuse and lazy stacks](list-prefetching-and-lazy-stacks.md#how-to-test); Color Blended Layers is on [Cell layout cost and blended layers](cell-layout-and-blending.md#how-to-test).
+
+## Since the book
+
+- **iPhone 17:** ProMotion displays, which run at up to 120 Hz during interaction, now include iPhone 17 and later and iPhone Air as well as iPhone 13 Pro and later; among iPads, only iPad Pro models have one. Plan for the 8.3 ms frame on current iPhones, not only on Pro models. ([Apple: Optimizing iPhone and iPad apps to support ProMotion displays](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays), [Apple: Understanding hitches in your app](https://developer.apple.com/documentation/xcode/understanding-hitches-in-your-app), checked 2026-12-01)
+- **Book gap:** Hop back to the main thread with `DispatchQueue.main`, the queue associated with the main thread; `global(qos:)` returns a global queue whose tasks run concurrently. ([Apple: main](https://developer.apple.com/documentation/dispatch/dispatchqueue/main), [Apple: global(qos:)](https://developer.apple.com/documentation/dispatch/dispatchqueue/global(qos:)), checked 2026-12-01)
+- **Book gap:** Swift concurrency is the language-level alternative to dispatch queues: run asynchronous work in a `Task`, with a `TaskPriority` if needed, and update the interface on the `MainActor`, whose executor is the main dispatch queue. Apple's sample "Updating an app to use Swift concurrency" converts completion handlers and dispatch queues piece by piece. ([Apple: Task](https://developer.apple.com/documentation/swift/task), [Apple: MainActor](https://developer.apple.com/documentation/swift/mainactor), [Apple: Updating an app to use Swift concurrency](https://developer.apple.com/documentation/swift/updating-an-app-to-use-swift-concurrency), checked 2026-12-01)
+- **Book gap:** For the `BlogPost` case, Apple's SwiftUI guidance is to move business logic and long-running work out of views into model types, and to perform an expensive calculation asynchronously and cache its result instead of repeating it in `body`. Apple gives no size for splitting long text. ([Apple: Understanding and improving SwiftUI performance](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance), checked 2026-12-01)
 
 ## Related
 

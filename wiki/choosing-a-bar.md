@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-bars pp.469-470, design-bars p.475, design-bars p.477, design-bars pp.480-481, design-bars p.483, design-bars pp.485-486, design-bars p.488]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -52,6 +53,15 @@ Wallet shows the sparse end of the scale: a title and one bold add item in the t
 
 - **Not in the book:** the chapter recommends a toolbar for actions at compact size classes and forbids a toolbar next to a tab bar, but does not say where the actions go on a compact screen that has a tab bar. [@design-bars p.481; @design-bars p.488]
 - **Not in the book:** the item counts above are for navigation bars only. For toolbars the chapter says only "not too many" and gives no number. Tab bars get their own limit, fewer than five ([Tab bars](tab-bars.md)). [@design-bars p.475; @design-bars p.481; @design-bars p.485]
+
+## Since the book
+
+- **iOS 26:** Bars now float above the content on Liquid Glass. The HIG covers the bar at the top on its Toolbars page (a navigation-specific toolbar is "sometimes called a navigation bar"), and the tab bar floats at the bottom of an iPhone screen. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), checked 2026-12-01)
+- **iPadOS 18:** On iPad the tab bar sits near the top and can turn into a sidebar (`sidebarAdaptable`, `UITabBarController.Mode.tabSidebar`). The HIG now suggests considering this tab bar first, and its sidebar form when the app has more areas than fit in a tab bar. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **iPadOS 18:** The iPad tab bar shares space with the navigation bar, and the HIG suggests considering a toolbar and a tab bar in the same horizontal space at the top of an iPad view, which runs against the rule above for iPad. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **iOS 26:** The HIG gives search new places: a tab in the tab bar, a toolbar at the bottom (preferred when there is room) or at the top, or a field inline with the content it searches. Details are on [Search](search.md). ([Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **iOS 26:** The HIG prefers simple symbols over text for toolbar items, except for actions such as Edit that symbols do not represent well, which runs against the caution about glyphs above. It still says not to mix text and icons among items that share a background, and to aim for at most three groups of items. ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 27.1:** On devices that support it, bar content and the status bar can move to a vertical bar at the side of the screen. Opt a screen out with `preferredVerticalBarBehavior` in UIKit or `toolbarVerticalBehavior(_:)` in SwiftUI, only where horizontal bars serve it better. ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: preferredVerticalBarBehavior](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredverticalbarbehavior), [Apple: toolbarVerticalBehavior(_:)](https://developer.apple.com/documentation/swiftui/view/toolbarverticalbehavior(_:)), checked 2026-12-01)
 
 ## Related
 

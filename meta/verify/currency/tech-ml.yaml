@@ -1,0 +1,160 @@
+cluster: tech-ml
+checked: 2026-12-01
+pages:
+  - slug: machine-learning-frameworks
+    currency: updated
+    claims:
+      - id: tech-machine-learning:V3
+        verdict: changed
+        note: "SFSpeechRecognizer may still need the network for some languages, but iOS 26's SpeechAnalyzer transcriber modules do not send the user's audio to Apple's servers."
+        source: https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition
+      - id: tech-machine-learning:V5
+        verdict: changed
+        note: "Vision gained a Swift-only API and aesthetics scores (iOS 18), document recognition and lens smudge detection (iOS 26); animal recognition is still cats and dogs, with head identifiers added in iOS 27."
+        source: https://developer.apple.com/documentation/updates/vision
+      - id: tech-machine-learning:V4
+        verdict: holds
+        note: "Apple's iOS 27 live speech sample says it does not run in the iOS Simulator and needs a physical device."
+        source: https://developer.apple.com/documentation/speech/recognizing-speech-in-live-audio
+      - id: tech-machine-learning:V6
+        verdict: unverified
+        note: "Apple's Create ML framework documentation describes neither the app's template count nor Continuity input."
+      - id: tech-machine-learning:V7
+        verdict: holds
+        note: "Apple documents model encryption at compile time and Core ML performance reports in Xcode's model viewer."
+        source: https://developer.apple.com/documentation/coreml/analyzing-a-core-ml-model-s-performance-in-xcode
+    questions:
+      - id: Q-1d253a
+        verdict: answered
+        note: "Xcode generates a class with an initializer and prediction method for an added model; Vision capabilities map to request types, and CoreMLRequest runs a custom model."
+        source: https://developer.apple.com/documentation/coreml/integrating-a-core-ml-model-into-your-app
+    extra: 2
+  - slug: vnimagerequesthandler
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-d2864d
+        verdict: answered
+        note: "Orientation: init(cgImage:orientation:options:) takes a CGImagePropertyOrientation. The missing no-face handling is about the book's sample, not currency."
+        source: https://developer.apple.com/documentation/vision/vnimagerequesthandler/init(cgimage:orientation:options:)-63ojm
+    extra: 1
+  - slug: nllanguagerecognizer
+    currency: current
+    claims:
+      - id: tech-machine-learning:V3
+        verdict: not-on-page
+        note: "Speech's server use is on sfspeechrecognizer and machine-learning-frameworks."
+      - id: tech-machine-learning:V5
+        verdict: not-on-page
+        note: "The Vision request list is on machine-learning-frameworks."
+      - id: tech-machine-learning:V4
+        verdict: not-on-page
+        note: "The Simulator limit for live speech is on sfspeechrecognizer."
+      - id: tech-machine-learning:V9
+        verdict: not-on-page
+        note: "The page only links the view's listing and prints no toolbar code. Apple's documentation marks navigationBarTrailing deprecated (27.3, beta) in favor of topBarTrailing, should the listing ever be quoted."
+        source: https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigationbartrailing
+    questions:
+      - id: Q-285b22
+        verdict: answered
+        note: "reset() returns the recognizer to its initial state for reuse on new text. The undeclared resOne to resThree are about the book."
+        source: https://developer.apple.com/documentation/naturallanguage/nllanguagerecognizer/reset()
+    extra: 1
+  - slug: sfspeechrecognizer
+    currency: updated
+    claims:
+      - id: tech-machine-learning:V2
+        verdict: not-on-page
+        note: "The sound classifier is on snclassifysoundrequest."
+      - id: tech-machine-learning:V3
+        verdict: changed
+        note: "SFSpeechRecognizer still may need the network for some languages; iOS 26 adds SpeechAnalyzer, whose transcriber modules keep the audio off Apple's servers."
+        source: https://developer.apple.com/documentation/speech/speechanalyzer
+      - id: tech-machine-learning:V4
+        verdict: holds
+        note: "Apple's live speech sample states it does not run in the Simulator; iOS 27 adds CaptureInputSequenceProvider for microphone input."
+        source: https://developer.apple.com/documentation/speech/recognizing-speech-in-live-audio
+    questions:
+      - id: Q-1c8878
+        verdict: answered
+        note: "requestAuthorization(_:), NSSpeechRecognitionUsageDescription and NSMicrophoneUsageDescription are documented. The book's audio engine setup and tearDown(with:) helper are about the book."
+        source: https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition
+    extra: 2
+  - slug: snclassifysoundrequest
+    currency: current
+    claims:
+      - id: tech-machine-learning:V1
+        verdict: holds
+        note: "SNClassifierIdentifier still lists only version1 (iOS 15)."
+        source: https://developer.apple.com/documentation/soundanalysis/snclassifieridentifier
+      - id: tech-machine-learning:V2
+        verdict: holds
+        note: "The framework page still says sound requests identify over 300 sounds, or a custom Core ML model."
+        source: https://developer.apple.com/documentation/soundanalysis
+      - id: tech-machine-learning:V8
+        verdict: unverified
+        note: "Apple's Sound Analysis documentation does not mention a SoundNames table or any display-name API for classification labels."
+    questions:
+      - id: Q-3af840
+        verdict: answered
+        note: "Apple's article shows SNAudioStreamAnalyzer with an AVAudioEngine input tap. The body of the book's getVideoURL() is about the book."
+        source: https://developer.apple.com/documentation/soundanalysis/classifying-sounds-in-an-audio-stream
+    extra: 0
+  - slug: visionkit
+    currency: current
+    claims:
+      - id: tech-visionkit:V1
+        verdict: holds
+        note: "VisionKit still lists only UIKit controllers and interactions on iOS; its one SwiftUI view, CameraRegionView, is visionOS-only."
+        source: https://developer.apple.com/documentation/visionkit
+      - id: tech-visionkit:V2
+        verdict: not-on-page
+        note: "The page lists no barcode symbologies; datascannerviewcontroller does."
+      - id: tech-visionkit:V3
+        verdict: not-on-page
+        note: "The page names no text content types; datascannerviewcontroller does."
+    questions:
+      - id: Q-1a432d
+        verdict: answered
+        note: "Still no native SwiftUI views on iOS; bridge with UIViewControllerRepresentable or UIViewRepresentable. The missing bridging code itself is about the book."
+        source: https://developer.apple.com/documentation/visionkit
+    extra: 0
+  - slug: datascannerviewcontroller
+    currency: current
+    claims:
+      - id: tech-visionkit:V1
+        verdict: holds
+        note: "DataScannerViewController has no SwiftUI counterpart in VisionKit's documentation."
+        source: https://developer.apple.com/documentation/visionkit
+      - id: tech-visionkit:V2
+        verdict: holds
+        note: "VNBarcodeSymbology lists the same symbologies, msiPlessey since iOS 17; barcode request revision 2 is deprecated since iOS 18 in favor of revision 3, which the page does not name."
+        source: https://developer.apple.com/documentation/vision/vnbarcodesymbology
+      - id: tech-visionkit:V3
+        verdict: holds
+        note: "TextContentType still has the same eight cases."
+        source: https://developer.apple.com/documentation/visionkit/datascannerviewcontroller/textcontenttype
+    questions:
+      - id: Q-c5dc95
+        verdict: answered
+        note: "RecognizedDataType.barcode(symbologies:) takes VNBarcodeSymbology values."
+        source: https://developer.apple.com/documentation/visionkit/datascannerviewcontroller/recognizeddatatype/barcode(symbologies:)
+    extra: 0
+  - slug: imageanalysisinteraction
+    currency: current
+    claims: []
+    questions:
+      - id: Q-1b83d3
+        verdict: answered
+        note: "Interaction types imageSubject, visualLookUp, dataDetectors and analysis type machineReadableCode are documented; init(_:) takes the delegate."
+        source: https://developer.apple.com/documentation/visionkit/imageanalysisinteraction/init(_:)
+    extra: 0
+  - slug: vndocumentcameraviewcontroller
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-3d70e8
+        verdict: undocumented
+        note: "VNDocumentCameraViewController's page and Apple's document sample mention no camera key; NSCameraUsageDescription only says it is required for APIs that access the camera."
+    extra: 2
+handoff: []

@@ -7,7 +7,8 @@ domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-inspector pp.356-365, a11y-inspector pp.372-374, a11y-inspector pp.376-378, a11y-swiftui pp.335-336]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -71,6 +72,10 @@ Then choose a process in the field at the top: the Simulator, or your device. No
 - A Shortcut can make the routine concrete: the book's "AX Testing" shortcut turns on Do Not Disturb, plays music, opens Xcode and runs a shell script that opens the Inspector. [@a11y-inspector pp.376-377]
 - The Xcode inspector for SwiftUI previews shows label, value, identifier, traits, children count and sort order, updated live as you change code. Its panel shows different fields for different controls. [@a11y-swiftui pp.335-336]
 - **Not in the book:** the screenshots on p.358 show the fields Label, Title, Value and Type, while pp.364 and 374 show Label, Value, Traits, Identifier, Hint and User Input Labels. The text does not say which fields appear when. [@a11y-inspector p.358; @a11y-inspector p.364; @a11y-inspector p.374]
+
+## Since the book
+
+- **Xcode 27:** Xcode runs simulated devices in Device Hub, which also manages paired physical devices. Apple's article on inspecting screens has you pick the device in the Inspector's target menu and then your app from its processes menu (by default the Inspector targets the foreground app). The Xcode 27.2 release notes list a known issue: VoiceOver, the Inspector and other accessibility tools cannot convey screen content on an iPhone Duo in Device Hub. ([Apple: Device Hub](https://developer.apple.com/documentation/xcode/device-hub), [Apple: Inspecting the accessibility of the screens in your app](https://developer.apple.com/documentation/accessibility/inspecting-the-accessibility-of-screens), [Apple: Xcode 27.2 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes), checked 2026-12-01)
 
 ## Related
 

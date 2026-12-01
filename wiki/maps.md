@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-maps pp.1188-1193, tech-maps pp.1200-1205]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -139,6 +140,13 @@ map.addAnnotation(ap)
 - **Not in the book:** `.applePark` is a coordinate the sample project defines; the cited pages do not print its definition. [@tech-maps p.1189]
 - **Not in the book:** the cited pages show `UserAnnotation` and `MapUserLocationButton` without any location permission request or Info.plist key. [@tech-maps pp.1200-1201]
 - **Not in the book:** p.1191 names UIKit's default and muted emphasis styles but prints no UIKit code that sets them. [@tech-maps p.1191]
+
+## Since the book
+
+- **iOS 18, iOS 27:** `MKPointOfInterestCategory` now lists more than 80 categories, not the 39 the book counts: iOS 18 added ones such as `castle` and `animalService`, iOS 27 ones such as `airportTerminal` and `scenicView`. Check Apple's list before you filter points of interest. ([Apple: MKPointOfInterestCategory](https://developer.apple.com/documentation/mapkit/mkpointofinterestcategory), checked 2026-12-01)
+- **Book gap:** The system gives an app no location data until it is authorized: add `NSLocationWhenInUseUsageDescription` to the Info.plist (requests fail at once without it) and ask with `CLLocationManager`'s `requestWhenInUseAuthorization()` when people reach the feature that needs it, not at launch. ([Apple: Requesting authorization to use location services](https://developer.apple.com/documentation/corelocation/requesting-authorization-to-use-location-services), [Apple: NSLocationWhenInUseUsageDescription](https://developer.apple.com/documentation/bundleresources/information-property-list/nslocationwheninuseusagedescription), checked 2026-12-01)
+- **HIG, 2024-12:** The Maps guidelines suggest 7 points of padding beside the Apple logo and legal link and 10 points above and below, allow parts of the interface to cover them temporarily but not all the time, and say they aren't shown on maps smaller than 200x100 pixels, so the book's "now shown" reads as "not shown". ([Apple: Maps](https://developer.apple.com/design/human-interface-guidelines/maps), checked 2026-12-01)
+- **Book gap:** In UIKit, set the emphasis with a `MKStandardMapConfiguration` created with `init(emphasisStyle:)` (`MKStandardMapConfiguration.EmphasisStyle`, default or muted) and assign it to the map view's `preferredConfiguration` (iOS 16). ([Apple: init(emphasisStyle:)](https://developer.apple.com/documentation/mapkit/mkstandardmapconfiguration/init(emphasisstyle:)), [Apple: preferredConfiguration](https://developer.apple.com/documentation/mapkit/mkmapview/preferredconfiguration), checked 2026-12-01)
 
 ## Related
 

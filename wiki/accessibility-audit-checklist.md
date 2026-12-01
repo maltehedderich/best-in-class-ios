@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -77,6 +78,13 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The screen observes these settings, so a change made while it is open takes effect without a relaunch. [@a11y-adaptable p.230] → [Reacting to accessibility settings](accessibility-preferences.md)
 - [ ] All text follows Dynamic Type: UIKit labels set `adjustsFontForContentSizeCategory`, and SwiftUI text uses a text style such as `.title` instead of a fixed `.system(size:)`. [@a11y-inspector pp.365-369] → [Dynamic Type in UIKit text controls](dynamic-type-uikit.md) · [Dynamic Type](dynamic-type.md)
 - [ ] **Run:** Accessibility Inspector's audit reports no contrast or Dynamic Type issue. Warnings that begin with "Potentially" may be false positives; read each one. [@a11y-inspector pp.365-368] → [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md)
+
+## Since the book
+
+- **iOS 27.3 (beta):** The decorative-images item and the traits item name `accessibility(hidden:)` and `accessibility(addTraits:)`, which Apple's documentation marks deprecated (iOS 27.3, in beta on the check date); check for `accessibilityHidden(_:)` and `accessibilityAddTraits(_:)` instead. See [VoiceOver reading order and grouping](voiceover-reading-order.md) and [Accessibility traits](accessibility-traits.md). ([Apple: accessibility(hidden:)](https://developer.apple.com/documentation/swiftui/view/accessibility(hidden:)), [Apple: accessibility(addTraits:)](https://developer.apple.com/documentation/swiftui/view/accessibility(addtraits:)), checked 2026-12-01)
+- **iOS 13:** The escape items name only `accessibilityPerformEscape`; a SwiftUI popup or sheet answers the escape gesture with `accessibilityAction(_:_:)` and the `escape` kind, the action that dismisses a modal view or cancels an operation. See [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). ([Apple: escape](https://developer.apple.com/documentation/swiftui/accessibilityactionkind/escape), [Apple: accessibilityAction(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)), checked 2026-12-01)
+- **Book gap:** The `accessibilityViewIsModal` item in SwiftUI: the `isModal` trait; while a modal element is visible, sibling elements that are not modal are ignored. See [Dismissing modals with VoiceOver](accessible-modal-dismissal.md). ([Apple: isModal](https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal), checked 2026-12-01)
+- **iOS 26:** The Reduce Transparency and Reduce Motion items: these settings can remove or modify Liquid Glass effects. Standard components adapt automatically; check the screen's custom elements, colors and animations with each setting on. See [Reduce Transparency](reduce-transparency.md) and [Reduce Motion](reduce-motion.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
 
 ## Related
 

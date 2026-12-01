@@ -7,7 +7,8 @@ domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-dynamic-type p.197, a11y-dynamic-type p.207, a11y-dynamic-type pp.222-227, ux-text pp.943-945, a11y-shortcuts pp.380-382]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,14 @@ TextThatWorksFig1View()
 - The prose on p.380 says the Accessibility Shortcuts menu changes Dynamic Type, but the menu in the screenshot lists Background Sounds, VoiceOver, Switch Control and Voice Control. The Text Size control on p.381 is a separate button. [@a11y-shortcuts pp.380-381]
 - The previews use `PreviewProvider`, `ContentSizeCategory` and the `sizeCategory` key, as printed. **Not in the book:** a Dynamic Type preview written with the `#Preview` macro or `dynamicTypeSize`; other chapters print `#Preview`, but none sets a size. [@a11y-dynamic-type p.225; @ux-text p.943]
 - **Not in the book:** the Preview Helpers code for UIKit views is not printed; only its location in the sample project. [@ux-text p.944]
+
+## Since the book
+
+- **Apple docs:** Control Center is customized in Control Center itself: open it, tap the button at its top left, tap Add a Control, then choose a control from the gallery, which includes categories of accessibility controls. Touching and holding a control still shows its options. ([Apple: Use and customize Control Center on iPhone](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios), [Apple: Quickly turn accessibility features on or off on iPhone](https://support.apple.com/guide/iphone/quickly-turn-accessibility-features-on-or-off-iph3e2e31a5/ios), checked 2026-12-01)
+- **iOS 27:** Apple's documentation marks `PreviewProvider`, `previewLayout(_:)` and `previewDisplayName(_:)` deprecated; write previews with the `#Preview` macro (`Preview(_:body:)`), pass the name as its first argument and the `sizeThatFitsLayout` trait for the layout. `#Preview` also takes a `UIView` body, and iOS 26 adds `Preview(_:traits:arguments:body:)` for a group of previews over a list of arguments. ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: previewLayout(_:)](https://developer.apple.com/documentation/swiftui/view/previewlayout(_:)), [Apple: previewDisplayName(_:)](https://developer.apple.com/documentation/swiftui/view/previewdisplayname(_:)), [Apple: Preview(_:traits:arguments:body:)](https://developer.apple.com/documentation/swiftui/preview(_:traits:arguments:body:)), [Apple: Preview init for UIView](https://developer.apple.com/documentation/developertoolssupport/preview/init(_:traits:body:)-3i54d), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks the `sizeCategory` environment value and `ContentSizeCategory` deprecated (iOS 27.3, in beta on the check date); set `dynamicTypeSize` in the environment with a `DynamicTypeSize` value instead. ([Apple: sizeCategory](https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory), [Apple: ContentSizeCategory](https://developer.apple.com/documentation/swiftui/contentsizecategory), [Apple: dynamicTypeSize](https://developer.apple.com/documentation/swiftui/environmentvalues/dynamictypesize), checked 2026-12-01)
+- **Book gap:** The Xcode preview canvas has a Dynamic Type Variants mode that shows a view at different accessibility text sizes side by side, and its Device Settings have a Dynamic Type slider. ([Apple: Interacting with previews in the canvas](https://developer.apple.com/documentation/xcode/interacting-with-previews-in-the-canvas), checked 2026-12-01)
+- **Xcode 27:** Simulated devices run in Device Hub. To change the text size of a simulated device, select it in the sidebar and set Text Size in the Settings inspector, then run the app and check that it adjusts. ([Apple: Configuring the environment of a simulated device](https://developer.apple.com/documentation/xcode/configuring-the-environment-of-a-simulated-device), [Apple: Device Hub](https://developer.apple.com/documentation/xcode/device-hub), [Apple: Xcode updates](https://developer.apple.com/documentation/updates/xcode), checked 2026-12-01)
 
 ## Related
 

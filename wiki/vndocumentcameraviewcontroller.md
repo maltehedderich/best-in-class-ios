@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-visionkit pp.1370-1376]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -107,6 +108,11 @@ textRequest.usesLanguageCorrection = true
 - On the author's pamphlet, with text at many positions and no natural reading order, Vision returned the text top to bottom and left to right; his first scan had only a few misreads. [@tech-visionkit pp.1375-1376]
 - The accuracy tip names `.balanced`, `.fast` and `.accurate` for the "document scanner", but the sample sets `recognitionLevel` on the text request, and the document camera has no quality argument in the sample. See [VisionKit](visionkit.md). [@tech-visionkit pp.1371-1374; @tech-visionkit p.1376]
 - **Not in the book:** the delegate's error callbacks are left to the sample project, and the pages say nothing on a camera usage key for the document scanner. [@tech-visionkit pp.1370-1374]
+
+## Since the book
+
+- **iOS 18:** Vision's Swift-only API reads text with `RecognizeTextRequest`, performed with Swift concurrency; `VNRecognizeTextRequest`, which the sample uses, stays in the original API and is not deprecated. ([Apple: Vision](https://developer.apple.com/documentation/vision), [Apple: RecognizeTextRequest](https://developer.apple.com/documentation/vision/recognizetextrequest), checked 2026-12-01)
+- **iOS 26:** For scanned documents, `RecognizeDocumentsRequest` returns a `DocumentObservation` that groups the text by words, lines and paragraphs and holds tables, lists and barcodes, instead of a flat list of text observations. ([Apple: RecognizeDocumentsRequest](https://developer.apple.com/documentation/vision/recognizedocumentsrequest), [Apple: Vision updates](https://developer.apple.com/documentation/updates/vision), checked 2026-12-01)
 
 ## Related
 

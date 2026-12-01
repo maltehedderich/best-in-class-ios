@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-notifications pp.246-270]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -103,6 +104,11 @@ let closedCaptioningChanged = axPublisher.closedCaptioningStatusChanged
 - The Speak Selection text calls the two features "Screen Selection" and "Screen Speak"; the headings and the properties say Speak Screen and Speak Selection. [@a11y-notifications p.266]
 - Two samples keep a variable name from the sample before them: the grayscale sample's `darkerSystemColorsChanged` (p.260) and the cursor sample's `closedCaptioningChanged` (p.259). The publishers they read are the right ones. [@a11y-notifications pp.259-260]
 - The cursor sample reads `AccessibilitySettings`, not `UIAccessibility` like the other samples. See [AccessibilitySettings](accessibilitysettings.md). [@a11y-notifications p.259]
+
+## Since the book
+
+- **iOS 26:** Most notifications the table marks "observe" now have a typed message on `UIAccessibility`, such as `UIAccessibility.VoiceOverStatusDidChangeMessage`, `UIAccessibility.ElementFocusedMessage` (the focused element is its `element` property) and `UIAccessibility.AnnouncementDidFinishMessage`. Observe a message with `NotificationCenter`'s `addObserver(of:for:using:)`, which delivers it on the main actor; the Combine route through `publisher(for:object:)` is not deprecated. ([Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), [Apple: UIAccessibility](https://developer.apple.com/documentation/uikit/uiaccessibility), [Apple: UIAccessibility.ElementFocusedMessage](https://developer.apple.com/documentation/uikit/uiaccessibility/elementfocusedmessage), [Apple: addObserver(of:for:using:)](https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-56bn4), checked 2026-12-01)
+- **iOS 17:** `UIAccessibility.post` is no longer the only way to post: the Accessibility framework's `AccessibilityNotification` posts announcements, layout changes, screen changes and page scrolls as a multiplatform Swift type, with `post()`. ([Apple: AccessibilityNotification](https://developer.apple.com/documentation/accessibility/accessibilitynotification), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
 
 ## Related
 

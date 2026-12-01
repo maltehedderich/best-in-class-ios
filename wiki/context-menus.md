@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-context-menus pp.831-836, ux-context-menus pp.840-841, ux-context-menus pp.843-850]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,13 @@ UIKit builds the same groups from one `UIMenu` with the `.displayInline` option 
 
 - Touch and hold, and on iPad right-click, each kind of item that holds data, on every screen where it appears: each should offer its menu. [@ux-context-menus p.832; @ux-context-menus pp.840-841]
 - For each action in a menu, look for another route to it in the interface; an action found only in the menu is hidden away. [@ux-context-menus pp.844-845]
+
+## Since the book
+
+- **iOS 26:** Menus have a refreshed look on Liquid Glass, and items for common actions show icons; use the standard selectors for actions such as Cut, Copy and Paste so the system applies its icons. Apple also says to make the actions at the top of an item's context menu match the swipe actions of the same item. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **HIG, 2026-06:** Use menu item icons sparingly, only where an icon clearly represents the item, and give every item of a group an icon or none of them. ([Apple: Menus](https://developer.apple.com/design/human-interface-guidelines/menus), checked 2026-12-01)
+- **HIG, 2023-12:** Hide context menu items that are unavailable instead of dimming them; a context menu shows only what applies to the item. The HIG's other context menu advice still matches the rules above: few items, one submenu level, about three groups, destructive items marked, a title only when it clarifies. ([Apple: Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus), checked 2026-12-01)
+- **Book gap:** For a menu on blank space, a collection view's `collectionView(_:contextMenuConfigurationForItemsAt:point:)` receives an empty array of index paths when people open the menu on empty space, and SwiftUI's `contextMenu(forSelectionType:menu:primaryAction:)` on a `List` or `Table` receives an empty set; return the "New …" menu for that case. ([Apple: collectionView(_:contextMenuConfigurationForItemsAt:point:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfigurationforitemsat:point:)), [Apple: contextMenu(forSelectionType:menu:primaryAction:)](https://developer.apple.com/documentation/swiftui/view/contextmenu(forselectiontype:menu:primaryaction:)), checked 2026-12-01)
 
 ## Related
 

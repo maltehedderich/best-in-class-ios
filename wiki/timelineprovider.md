@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1382-1384, tech-widgetkit pp.1387-1392, tech-widgetkit p.1396, tech-widgetkit pp.1398-1400]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -132,6 +133,13 @@ An Objective-C app calls `WidgetCenter` through a Swift class marked `@objc` who
 - **Not in the book:** the code for a dynamic configuration, and what a `Context` offers beyond being a parameter of the three provider methods. [@tech-widgetkit pp.1388-1391]
 - **Not in the book:** how `WidgetBundle` is declared; the page names it and prints no sample. [@tech-widgetkit p.1388]
 - **Not in the book:** the declarations of `Book`, with the `allCases` and `chapters()` that `randomData()` calls, and of `BookChapter`, and where the reload helper is called from. [@tech-widgetkit pp.1388-1389; @tech-widgetkit p.1399]
+
+## Since the book
+
+- **iOS 26:** In the clear and tinted Home Screen appearances (Liquid Glass), the system renders widgets in the `accented` rendering mode and removes the widget's background, as it does in StandBy and CarPlay; the widget's views have to read well without it. Details are on [Widgets](widgets.md). ([Apple: Optimizing your widget for accented rendering mode and Liquid Glass](https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass), [Apple: Widgets (HIG)](https://developer.apple.com/design/human-interface-guidelines/widgets), checked 2026-12-01)
+- **iOS 26:** A server can also ask for a reload with a WidgetKit push notification: a `WidgetPushHandler`, attached with `pushHandler(_:)`, receives the push token. The system budgets these pushes too and reloads as with `reloadAllTimelines()`; they add to timeline updates and do not replace them. ([Apple: Updating widgets with WidgetKit push notifications](https://developer.apple.com/documentation/widgetkit/updating-widgets-with-widgetkit-push-notifications), checked 2026-12-01)
+- **Apple docs:** The list of reloads that cost no budget now also includes reloads while the app is the current Now Playing app (`MPNowPlayingInfoCenter`); in StandBy the system refreshes the widget at its own rate, also free. Don't request a reload for locale or appearance changes: the system updates widgets itself. ([Apple: Keeping a widget up to date](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date), checked 2026-12-01)
+- **Book gap:** A configurable widget uses `AppIntentConfiguration` with an intent that conforms to `WidgetConfigurationIntent` and an `AppIntentTimelineProvider`; before iOS 17 it used SiriKit intents. Several widgets ship from one extension through a `@main` struct that conforms to `WidgetBundle`. The provider's `Context` (`TimelineProviderContext`) offers `family`, `displaySize`, `isPreview` and `environmentVariants`. ([Apple: Making a configurable widget](https://developer.apple.com/documentation/widgetkit/making-a-configurable-widget), [Apple: WidgetBundle](https://developer.apple.com/documentation/swiftui/widgetbundle), [Apple: TimelineProviderContext](https://developer.apple.com/documentation/widgetkit/timelineprovidercontext), checked 2026-12-01)
 
 ## Related
 

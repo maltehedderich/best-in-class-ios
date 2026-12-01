@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1171-1172, tech-machine-learning pp.1176-1179]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -68,6 +69,11 @@ recognizer.languageConstraints = [.korean, .polish]
 - The prose says to constrain the `processString()` function, but the sample sets `languageConstraints` on the recognizer. The book does not say where in the loop it goes. [@tech-machine-learning p.1178]
 - The book calls Natural Language small, with only what you need to identify a language, while its overview lists seven capabilities. See [Apple's machine learning frameworks](machine-learning-frameworks.md). [@tech-machine-learning pp.1171-1172; @tech-machine-learning p.1176]
 - **Not in the book:** the declarations of `resOne`, `resTwo` and `resThree` are not printed. Neither is why `reset()` is needed between strings. [@tech-machine-learning pp.1177-1178]
+
+## Since the book
+
+- **Book gap:** `reset()` returns the recognizer to its initial state so you can reuse it for new text; `processString(_:)` updates `dominantLanguage` and the language hypotheses. For a single string, `dominantLanguage(for:)` needs no instance. Don't use one recognizer from more than one thread at a time. ([Apple: NLLanguageRecognizer](https://developer.apple.com/documentation/naturallanguage/nllanguagerecognizer), [Apple: reset()](https://developer.apple.com/documentation/naturallanguage/nllanguagerecognizer/reset()), checked 2026-12-01)
+- **Book gap:** Identification is less reliable for short text; there, inspect `languageHypotheses(withMaximum:)` instead of relying on `dominantLanguage`. Bias the recognizer with `languageHints`, or limit it with `languageConstraints`. ([Apple: NLLanguageRecognizer](https://developer.apple.com/documentation/naturallanguage/nllanguagerecognizer), [Apple: languageHints](https://developer.apple.com/documentation/naturallanguage/nllanguagerecognizer/languagehints-7dwgv), checked 2026-12-01)
 
 ## Related
 

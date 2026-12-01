@@ -7,7 +7,8 @@ domains: [design, ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [design-modality pp.503-505, ux-transitions pp.771-772, ux-search pp.710-711]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -57,6 +58,13 @@ self.present(vc, animated: true, completion: nil)
 - **Not in the book:** the cited pages do not say how the user dismisses a half-height sheet, or whether the content behind it stays interactive while the sheet is up. [@design-modality p.503; @ux-transitions pp.771-772]
 
 VoiceOver dismissal of a bottom sheet is on [Dismissing modals with VoiceOver](accessible-modal-dismissal.md).
+
+## Since the book
+
+- **iOS 26:** Sheets adopt Liquid Glass with a larger corner radius. Half sheets are inset from the edge of the display so content peeks through beneath them, and turn more opaque when expanded to full height. Check content near the rounder corners and in the gap around an inset sheet. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Book gap:** The system detents are `.medium()` (about half the screen, inactive in compact height) and `.large()`; `custom(identifier:resolver:)` (iOS 16) computes another height. `detents` defaults to `[.large()]` and lists detents from smallest to largest. The HIG says to include a grabber (`prefersGrabberVisible`) in a resizable sheet and to support swiping down to dismiss. ([Apple: UISheetPresentationController.Detent.medium()](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/detent/medium()), [Apple: detents](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/detents), [Apple: custom(identifier:resolver:)](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/detent/custom(identifier:resolver:)), [Apple: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), checked 2026-12-01)
+- **Book gap:** By default a noninteractive dimming view sits under the sheet at every detent. Set `largestUndimmedDetentIdentifier` (to `.medium`, say) to leave the content behind undimmed and interactive up to that detent. ([Apple: largestUndimmedDetentIdentifier](https://developer.apple.com/documentation/uikit/uisheetpresentationcontroller/largestundimmeddetentidentifier), checked 2026-12-01)
+- **Book gap:** In SwiftUI, set detents on the sheet's content with `presentationDetents(_:)` (iOS 16), let people use the view behind with `presentationBackgroundInteraction(_:)` (iOS 16.4), and show the grabber with `presentationDragIndicator(_:)`. ([Apple: presentationDetents](https://developer.apple.com/documentation/swiftui/view/presentationdetents(_:)), [Apple: presentationBackgroundInteraction](https://developer.apple.com/documentation/swiftui/view/presentationbackgroundinteraction(_:)), checked 2026-12-01)
 
 ## Related
 

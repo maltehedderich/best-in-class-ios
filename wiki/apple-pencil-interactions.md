@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-pencilkit pp.1252-1255]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -95,6 +96,13 @@ func screenshotService( UIScreenshotService, generatePDFRepresentationWithComple
 - If you target iOS 16 or later, the blurred navigation bar toggle of older PencilKit samples (`updateNavigationBarBackground()`) is no longer necessary: PencilKit's own optimizations account for the latency, so blur and visual effect views need no performance worry. [@tech-pencilkit pp.1252-1253]
 - **Not in the book:** `UIIndirectScribbleInteraction` has no sample and the book does not name its delegate methods. [@tech-pencilkit p.1255]
 - **Not in the book:** the helper calls `switchEraser()`, `enablePreviousTool()`, `toggleColorPallete()` and `presentInkingMetadata()` are not printed. p.1252 says to assign to `drawingPolicy` but prints no code for it and no Swift names for the three policies. [@tech-pencilkit pp.1252-1253]
+
+## Since the book
+
+- **iOS 17.5:** Apple deprecates `pencilInteractionDidTap(_:)`; implement `pencilInteraction(_:didReceiveTap:)` instead. People set the preference in Settings > Apple Pencil > Actions > Double Tap, and `UIPencilPreferredAction` adds `showContextualPalette` and `runSystemShortcut`. ([Apple: pencilInteractionDidTap(_:)](https://developer.apple.com/documentation/uikit/uipencilinteractiondelegate/pencilinteractiondidtap(_:)), [Apple: Handling double taps from Apple Pencil](https://developer.apple.com/documentation/applepencil/handling-double-taps-from-apple-pencil), [Apple: UIPencilPreferredAction](https://developer.apple.com/documentation/uikit/uipencilpreferredaction), checked 2026-12-01)
+- **iOS 17.5:** Apple Pencil Pro adds squeeze: handle it in `pencilInteraction(_:didReceiveSqueeze:)` and read `preferredSqueezeAction`. SwiftUI has `onPencilDoubleTap(perform:)`, `onPencilSqueeze(perform:)` and the `preferredPencilDoubleTapAction` environment value. ([Apple: Apple Pencil updates](https://developer.apple.com/documentation/updates/applepencil), [Apple: Apple Pencil interactions](https://developer.apple.com/documentation/uikit/apple-pencil-interactions), [Apple: Handling squeezes from Apple Pencil](https://developer.apple.com/documentation/applepencil/handling-squeezes-from-apple-pencil), [Apple: Handling double taps from Apple Pencil](https://developer.apple.com/documentation/applepencil/handling-double-taps-from-apple-pencil), checked 2026-12-01)
+- **Book gap:** The drawing policies are `PKCanvasViewDrawingPolicy.default`, `.anyInput` and `.pencilOnly`, assigned to the canvas's `drawingPolicy`. ([Apple: PKCanvasViewDrawingPolicy](https://developer.apple.com/documentation/pencilkit/pkcanvasviewdrawingpolicy), checked 2026-12-01)
+- **Book gap:** `UIIndirectScribbleInteraction` takes a delegate that adopts `UIIndirectScribbleInteractionDelegate`: it lists the writable elements (`indirectScribbleInteraction(_:requestElementsIn:completion:)`, `indirectScribbleInteraction(_:frameForElement:)`) and focuses one when writing starts (`indirectScribbleInteraction(_:focusElementIfNeeded:referencePoint:completion:)`). ([Apple: UIIndirectScribbleInteractionDelegate](https://developer.apple.com/documentation/uikit/uiindirectscribbleinteractiondelegate-hdh), checked 2026-12-01)
 
 ## Related
 

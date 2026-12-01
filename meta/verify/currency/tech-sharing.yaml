@@ -1,0 +1,168 @@
+cluster: tech-sharing
+checked: 2026-12-01
+pages:
+  - slug: technologies
+    currency: current
+    claims: []
+    questions:
+      - id: Q-8b2cd9
+        verdict: not-currency
+        note: "About the hub's length and shortened summaries, a wiki-structure question."
+    extra: 0
+  - slug: airprint
+    currency: updated
+    claims:
+      - id: tech-airprint:V1
+        verdict: holds
+        note: "SwiftUI still has no printing API on iOS (only the macOS-oriented CommandGroupPlacement.printItem); UIPrintInteractionController remains the central class for printing."
+        source: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller
+      - id: tech-airprint:V3
+        verdict: holds
+        note: "present(animated:completionHandler:) shows the iPhone UI sliding up from the bottom; present(from:in:animated:completionHandler:) shows the iPad UI in a popover. Apple's note on calling the iPhone variant on iPad gets an Apple docs bullet (extra)."
+        source: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(from:in:animated:completionhandler:)
+      - id: tech-airprint:V4
+        verdict: holds
+        note: "UIApplicationSupportsPrintCommand adds Command-P and calls printContent(_:) on the first responder; iPad shows Print in the discoverability HUD, a Mac with Apple silicon adds Print and Export to PDF to the File menu."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationsupportsprintcommand
+      - id: tech-airprint:V2
+        verdict: outdated
+        note: "ToolbarItemPlacement.navigationBarTrailing is marked deprecated (27.3, beta); topBarTrailing replaces it."
+        source: https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigationbartrailing
+    questions:
+      - id: Q-42b62e
+        verdict: answered
+        note: "Currency part: Apple documents present(from:animated:completionHandler:) for a popover from a UIBarButtonItem, and the rect variant animates from an area of a view. The unprinted generateShoppingList() and UIPrintPageRenderer subclass are about the book."
+        source: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(from:animated:completionhandler:)
+    extra: 2
+  - slug: uiprintinteractioncontroller
+    currency: updated
+    claims:
+      - id: tech-airprint:V1
+        verdict: holds
+        note: "No SwiftUI printing API on iOS; the UIKit class is current and not deprecated."
+        source: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller
+      - id: tech-airprint:V3
+        verdict: holds
+        note: "Both present methods are current: the iPhone sheet sliding up from the bottom, the iPad popover from an area of a view."
+        source: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/present(animated:completionhandler:)
+      - id: tech-airprint:V4
+        verdict: holds
+        note: "The page names printContent(_:) and the print command key, both still documented as the page says; the Command-P detail lives on airprint."
+        source: https://developer.apple.com/documentation/uikit/uiresponderstandardeditactions/printcontent(_:)
+      - id: tech-airprint:V2
+        verdict: not-on-page
+        note: "The SwiftUI toolbar sample with navigationBarTrailing is on airprint, not here."
+    questions:
+      - id: Q-b366af
+        verdict: answered
+        note: "Duplex is UIPrintInfo.duplex (UIPrintInfo.Duplex); the formatters are UIViewPrintFormatter and UIMarkupTextPrintFormatter. The AirPrintFig3 setup is the book's own unprinted code."
+        source: https://developer.apple.com/documentation/uikit/uiprintinfo/duplex-swift.property
+    extra: 1
+  - slug: airdrop
+    currency: current
+    claims:
+      - id: tech-airdrop:V1
+        verdict: unverified
+        note: "Apple documents editing Info.plist values in the target's Info pane and the UTExportedTypeDeclarations and CFBundleDocumentTypes keys, but not the labels or fields Xcode shows for them."
+    questions:
+      - id: Q-85b08b
+        verdict: answered
+        note: "Apple says to balance every successful startAccessingSecurityScopedResource() with stopAccessingSecurityScopedResource(). Telling an AirDropped URL from other URLs is undocumented: UIScene.OpenURLOptions has no AirDrop marker."
+        source: https://developer.apple.com/documentation/foundation/url/startaccessingsecurityscopedresource()
+    extra: 1
+  - slug: uiactivityitemsource
+    currency: current
+    claims: []
+    questions:
+      - id: Q-46325a
+        verdict: answered
+        note: "Placeholder semantics answered from Apple's reference (match the real item closely, something the activity can handle). The undeclared UTType.bestInClassChapter is about the book."
+        source: https://developer.apple.com/documentation/uikit/uiactivityitemsource/activityviewcontrollerplaceholderitem(_:)
+    extra: 1
+  - slug: share-and-action-extensions
+    currency: updated
+    claims:
+      - id: tech-extensions:V2
+        verdict: holds
+        note: "The HIG still says a share extension uses the app icon automatically and an action extension should use a symbol or interface icon; it documents no change to the share sheet layout."
+        source: https://developer.apple.com/design/human-interface-guidelines/activity-views
+      - id: tech-extensions:V3
+        verdict: unverified
+        note: "The HIG says people can edit the list of actions and add new ones, but the Edit and Edit Actions labels are not documented on the pages I could read; the iPhone User Guide was rate-limited."
+      - id: tech-extensions:V4
+        verdict: unverified
+        note: "SLComposeServiceViewController is current and not deprecated, but Apple does not document the Xcode share extension template's contents."
+      - id: tech-extensions:V6
+        verdict: unverified
+        note: "Only the retired App Extension Programming Guide (updated 2017) lists sharedApplication, NS_EXTENSION_UNAVAILABLE, the microphone and HealthKit/EventKit UI; current reference pages do not state extension availability."
+      - id: tech-extensions:V7
+        verdict: unverified
+        note: "No current Apple page states the one-share-extension-per-target limit."
+      - id: tech-extensions:V8
+        verdict: holds
+        note: "Apple's jetsam article says extensions have a much lower per-process memory limit than foreground apps and gives no number."
+        source: https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports
+      - id: tech-extensions:V1
+        verdict: holds
+        note: "NSExtensionContext and SLComposeServiceViewController are introduced in iOS 8.0."
+        source: https://developer.apple.com/documentation/foundation/nsextensioncontext
+    questions:
+      - id: Q-99f3bf
+        verdict: answered
+        note: "Answered on image-downsampling (the ux-performance checker), not here; Apple's jetsam article confirms the lower extension memory limit behind the question."
+        source: https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports
+      - id: Q-518fc3
+        verdict: undocumented
+        note: "Searched SwiftUI and UIKit: Apple documents the context only as UIViewController.extensionContext and offers no SwiftUI route to it; ExtensionKit's AppExtensionScene is for app-defined extension points, not share extensions."
+    extra: 2
+  - slug: nsextensioncontext
+    currency: updated
+    claims:
+      - id: journal-plist-keys:V3
+        verdict: not-on-page
+        note: "The page does not mention ITSAppUsesNonExemptEncryption."
+      - id: tech-extensions:V3
+        verdict: not-on-page
+        note: "Enabling extensions in the share sheet is on share-and-action-extensions."
+      - id: tech-extensions:V4
+        verdict: not-on-page
+        note: "The template and SLComposeServiceViewController are on share-and-action-extensions."
+      - id: tech-extensions:V5
+        verdict: unverified
+        note: "NSExtensionActivationRule's reference does not mention TRUEPREDICATE, App Review rejection or an Xcode warning."
+      - id: tech-extensions:V6
+        verdict: not-on-page
+        note: "Unavailable APIs are on share-and-action-extensions."
+      - id: journal-plist-keys:V4
+        verdict: not-on-page
+        note: "The page does not describe the Info.plist editor's key list (Apple's Editing property list files still shows readable key names by default)."
+    questions:
+      - id: Q-46712b
+        verdict: answered
+        note: "Apple lists the activation rule keys for text, web URLs, web pages, files, movies and attachments. The JavaScript key's reference only says it names a JavaScript file a share or action extension supplies; no sample."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/nsextension/nsextensionattributes/nsextensionactivationrule
+    extra: 1
+  - slug: app-groups
+    currency: current
+    claims:
+      - id: tech-widgetkit:V9
+        verdict: not-on-page
+        note: "The page does not discuss App Intents for widget buttons; interactive-widgets owns that."
+      - id: tech-extensions:V3
+        verdict: not-on-page
+        note: "Enabling extensions in the share sheet is on share-and-action-extensions."
+      - id: tech-extensions:V7
+        verdict: not-on-page
+        note: "The share extension limit is on share-and-action-extensions."
+      - id: tech-widgetkit:V7
+        verdict: not-on-page
+        note: "containerBackground and the TimelineProvider template are on the widget pages."
+    questions:
+      - id: Q-976aa3
+        verdict: answered
+        note: "Identifier format group.<name>, registered on the developer website; containerURL(forSecurityApplicationGroupIdentifier:) for the file container. Observing changes across processes is not documented on these pages."
+        source: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups
+    extra: 0
+  - slug: share-content
+    currency: updated
+    extra: 2

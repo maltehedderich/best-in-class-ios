@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.238-242]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -75,6 +76,11 @@ extension View {
 - The two-view sample names its state `hidden` (p.238), the fix names it `isHidden` (p.239), and the fix uses `WhatsNewView2()` where the other samples use `WhatsNewView()`. [@a11y-adaptable pp.238-240]
 - These samples call `.animation(_:)` with an animation only, no `value:`. The form with `value:` is on [Reduce Motion](reduce-motion.md#swiftui). [@a11y-adaptable pp.238-240]
 - **Not in the book:** the pages say an `.if` branch breaks identity but do not show the case where returning two views is the right call, or how to tell. [@a11y-adaptable p.241]
+
+## Since the book
+
+- **iOS 15:** Apple's documentation marks the `animation(_:)` form without a value deprecated since iOS 15 and names `animation(_:value:)` or `withAnimation(_:_:)` instead. `animation(_:value:)` takes an optional `Animation` too, so `nil` stays the inert value. ([Apple: animation(_:) (deprecated)](https://developer.apple.com/documentation/swiftui/view/animation(_:)-1hc0p), [Apple: animation(_:value:)](https://developer.apple.com/documentation/swiftui/view/animation(_:value:)), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)` deprecated (iOS 27.3, in beta on the check date) in favor of `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), [Apple: foregroundStyle(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)), checked 2026-12-01)
 
 ## Related
 

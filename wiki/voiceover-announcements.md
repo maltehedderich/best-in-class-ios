@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-notifications pp.254-257, a11y-swiftui pp.339-340]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -82,6 +83,12 @@ let announcementFinished = axPublisher.announcementFinished
 - The sample spells the type `AccessibilityNotificatio` (missing the final "n"); the prose on the same page spells `AccessibilityNotification`. [@a11y-swiftui p.340]
 - **Not in the book:** pp.255-257 do not say whether an announcement interrupts what VoiceOver is speaking or waits for it, or how long one may be. Queueing speech for attributed strings is on [Speech attributes for attributed strings](accessibility-speech-attributes.md). [@a11y-notifications pp.255-257]
 - **Not in the book:** p.340 shows no SwiftUI way to learn that an announcement finished or failed. [@a11y-swiftui p.340]
+
+## Since the book
+
+- **Book gap:** By default an announcement interrupts what is being spoken. To control that, post an attributed string whose `accessibilitySpeechAnnouncementPriority` is `UIAccessibilityPriority` `.high` (interrupts and cannot be interrupted once it starts), `.default` (interrupts, but a new utterance can interrupt it) or `.low` (queued until other speech is done); `AccessibilityNotification.Announcement` takes an `AttributedString` with the same attribute. The older `accessibilitySpeechQueueAnnouncement` key queues an announcement instead of interrupting. Apple's pages give no length limit. ([Apple: UIAccessibilityPriority](https://developer.apple.com/documentation/uikit/uiaccessibilitypriority), [Apple: AccessibilityNotification.Announcement](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement), [Apple: accessibilitySpeechQueueAnnouncement](https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechqueueannouncement), checked 2026-12-01)
+- **Book gap:** Apple's reference describes `announcement` as the notification for events that don't update the app's UI, or update it only briefly. ([Apple: announcement](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/announcement), checked 2026-12-01)
+- **iOS 26:** `UIAccessibility.AnnouncementDidFinishMessage` is a typed form of `announcementDidFinishNotification`: its `announcement` and `wasSuccessful` properties stand in for the notification's two `userInfo` keys. Observe it with `NotificationCenter`'s `addObserver(of:for:using:)`. ([Apple: UIAccessibility.AnnouncementDidFinishMessage](https://developer.apple.com/documentation/uikit/uiaccessibility/announcementdidfinishmessage), [Apple: announcementDidFinishNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/announcementdidfinishnotification), [Apple: Foundation updates](https://developer.apple.com/documentation/updates/foundation), checked 2026-12-01)
 
 ## Related
 

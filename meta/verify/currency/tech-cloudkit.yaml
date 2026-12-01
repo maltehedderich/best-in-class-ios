@@ -1,0 +1,228 @@
+cluster: tech-cloudkit
+checked: 2026-12-01
+pages:
+  - slug: cloudkit
+    currency: updated
+    claims:
+      - id: tech-cloudkit:V3
+        verdict: holds
+        note: "Apple's CloudKit page still prints no price and offers up to 1 PB of storage for an app's public data."
+        source: https://developer.apple.com/icloud/cloudkit/
+      - id: tech-cloudkit:V4
+        verdict: holds
+        note: "App Store Connect help says iCloud user data, containers and KVS identifiers move with a transferred app; other apps that share the container lose access to it."
+        source: https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer
+      - id: tech-cloudkit:V7
+        verdict: holds
+        note: "Schema deployment is still in the CloudKit Database app of CloudKit Console at icloud.developer.apple.com (Deploy Schema Changes)."
+        source: https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema
+      - id: tech-cloudkit:V8
+        verdict: changed
+        note: "Apple documents a CKOperation default QoS of .default (discretionary, paused in Low Power Mode), not .utility; seven days is the default resource timeout. Apple docs bullet, both stated."
+        source: https://developer.apple.com/documentation/cloudkit/ckoperation
+      - id: tech-cksyncengine:V1
+        verdict: holds
+        note: "CKSyncEngine is available from iOS 17 and Apple lists it as one of three ways to sync model objects with CloudKit."
+        source: https://developer.apple.com/documentation/cloudkit/deciding-whether-cloudkit-is-right-for-your-app
+      - id: tech-cloudkit:V2
+        verdict: not-on-page
+    questions:
+      - id: Q-349f70
+        verdict: answered
+        note: "Enabling CloudKit in Your App gives the capability and container setup; Book gap bullet. The complete sync layer is about the book."
+        source: https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app
+      - id: Q-3c7948
+        verdict: answered
+        note: "Apple says when to prefer NSPersistentCloudKitContainer over CKSyncEngine or raw operations; SwiftData syncs through it. Book gap bullet."
+        source: https://developer.apple.com/documentation/cloudkit/deciding-whether-cloudkit-is-right-for-your-app
+    extra: 0
+  - slug: cloudkit-data-model
+    currency: updated
+    claims:
+      - id: tech-cloudkit:V1
+        verdict: holds
+        note: "The async CKDatabase modify calls (iOS 15) and the operations both exist and neither is deprecated."
+        source: https://developer.apple.com/documentation/cloudkit/ckdatabase/modifyrecords(saving:deleting:savepolicy:atomically:)
+      - id: tech-cloudkit:V9
+        verdict: not-on-page
+    questions:
+      - id: Q-28459c
+        verdict: answered
+        note: "databaseChanges(since:) and recordZoneChanges(inZoneWith:since:...) or the fetch operations take the token; CKServerChangeToken is NSSecureCoding for storage; modifyRecordZones saves a zone. Book gap bullet."
+        source: https://developer.apple.com/documentation/cloudkit/ckserverchangetoken
+    extra: 1
+  - slug: cloudkit-subscriptions
+    currency: current
+    claims:
+      - id: tech-cloudkit:V1
+        verdict: not-on-page
+      - id: tech-cloudkit:V9
+        verdict: holds
+        note: "Apple: a content-available subscription notification is delivered silently and needs no permission. Apple gives no delivery time and says notifications are coalesced (Book gap bullet)."
+        source: https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription
+    questions:
+      - id: Q-872978
+        verdict: answered
+        note: "Apple shows creating a CKDatabaseSubscription with shouldSendContentAvailable, saving it on first launch, and the Background Modes options. Book gap bullet."
+        source: https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription
+    extra: 2
+  - slug: cloudkit-sharing
+    currency: updated
+    claims:
+      - id: tech-cloudkit:V5
+        verdict: holds
+        note: "UICloudSharingController is current and SwiftUI still has no view for it. iOS 16's CKShareTransferRepresentation offers a share-sheet route; it did not fit on the page and is in handoff."
+        source: https://developer.apple.com/documentation/uikit/uicloudsharingcontroller
+      - id: tech-cloudkit:V6
+        verdict: holds
+        note: "Apple's SwiftUI route is a scene delegate plus an app delegate installed with UIApplicationDelegateAdaptor; covered in the Book gap bullet."
+        source: https://developer.apple.com/documentation/coredata/accepting-share-invitations-in-a-swiftui-app
+      - id: tech-cloudkit:V7
+        verdict: not-on-page
+      - id: tech-cloudkit:V8
+        verdict: not-on-page
+      - id: tech-cloudkit:V2
+        verdict: holds
+        note: "Zone shares (CKShare(recordZoneID:), iOS 15) are newer than hierarchical shares (CKShare(rootRecord:), iOS 10); both current."
+        source: https://developer.apple.com/documentation/cloudkit/ckshare/init(recordzoneid:)
+    questions:
+      - id: Q-9178db
+        verdict: answered
+        note: "Shared Records gives the root share, saving it with the records, CKAcceptSharesOperation and distributing the URL. Book gap bullet."
+        source: https://developer.apple.com/documentation/cloudkit/shared-records
+      - id: Q-810c41
+        verdict: answered
+        note: "Apple's SwiftUI route needs a scene and an app delegate via UIApplicationDelegateAdaptor; CKReference is CKRecord.Reference(record:action:) in Swift. Book gap bullet."
+        source: https://developer.apple.com/documentation/coredata/accepting-share-invitations-in-a-swiftui-app
+      - id: Q-0afa3e
+        verdict: not-currency
+        note: "About the page's length and a possible split, not about iOS."
+      - id: Q-6d8acd
+        verdict: not-currency
+        note: "About Related lines and page length, not about iOS."
+    extra: 3
+  - slug: cloudkit-account-status
+    currency: current
+    claims:
+      - id: tech-cksyncengine:V2
+        verdict: not-on-page
+      - id: tech-cksyncengine:V3
+        verdict: not-on-page
+      - id: tech-cksyncengine:V4
+        verdict: not-on-page
+      - id: tech-cksyncengine:V5
+        verdict: unverified
+        note: "Apple documents the account-change event for sign-in, sign-out and account switches (one event for changes while quit), but not that it fires when the engine first starts."
+      - id: tech-cksyncengine:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-c7b655
+        verdict: answered
+        note: "Apple explains restricted, noAccount and temporarilyUnavailable and the re-check after CKAccountChanged; CKSyncEngine resets its own state on an account change. Two Book gap bullets. The handleStatus body is about the book."
+        source: https://developer.apple.com/documentation/cloudkit/ckaccountstatus/temporarilyunavailable
+    extra: 0
+  - slug: cksyncengine-rules
+    currency: current
+    claims:
+      - id: tech-cksyncengine:V2
+        verdict: holds
+        note: "Apple presents CKSyncEngine for its performance and reliability with private and shared databases. Freeform as a user is not documented."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V1
+        verdict: holds
+        note: "Available from iOS 17, not deprecated."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V3
+        verdict: holds
+        note: "Apple: don't use CKSyncEngine for the public database. Apple says nothing about the default zone or how misuse fails (in the Book gap bullet)."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V4
+        verdict: holds
+        note: "By default the system scheduler decides by battery, network and account; automaticallySync = false (iOS 17) hands control to the app, which a Book gap bullet adds."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/configuration/automaticallysync
+      - id: tech-cksyncengine:V5
+        verdict: unverified
+        note: "Saving the state serialization and passing it back at launch holds; that the account-change event fires at first start is not documented."
+      - id: tech-cksyncengine:V6
+        verdict: holds
+        note: "Apple lists the same twelve event cases; fetchChanges(_:) and sendChanges(_:) now take options and are async throws."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event
+    questions:
+      - id: Q-645a6e
+        verdict: answered
+        note: "fetchChanges(_:) and sendChanges(_:) are async throws; the public database is unsupported; the default zone is not documented. Clearing caches is about the book."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/fetchchanges(_:)
+    extra: 2
+  - slug: cksyncengine
+    currency: current
+    claims:
+      - id: tech-cksyncengine:V2
+        verdict: not-on-page
+      - id: tech-cksyncengine:V1
+        verdict: holds
+        note: "CKSyncEngine is available from iOS 17 and not deprecated."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V3
+        verdict: holds
+        note: "Apple: don't use the engine for the public database. The default zone is not documented."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V4
+        verdict: holds
+        note: "Adding pending changes schedules a sync, and the system scheduler picks the time by default."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+      - id: tech-cksyncengine:V5
+        verdict: unverified
+        note: "That the account-change event fires at engine start is not documented; the state-update event and passing the saved serialization back hold."
+      - id: tech-cksyncengine:V6
+        verdict: holds
+        note: "The event enum still has the twelve cases the page lists."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event
+    questions:
+      - id: Q-4b4c32
+        verdict: answered
+        note: "CKSyncEngine.State.Serialization is Codable (and Sendable), so it is encoded (as the JSON example does) before it is written; the page is at 150 lines, so the bullet is in handoff. The helper bodies are about the book."
+        source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/state-swift.class/serialization
+      - id: Q-a3aa07
+        verdict: not-currency
+        note: "About page granularity, not about iOS."
+    extra: 2
+  - slug: cksyncengine-sync-layer
+    currency: current
+    claims:
+      - id: tech-cksyncengine:V2
+        verdict: not-on-page
+      - id: tech-cksyncengine:V3
+        verdict: not-on-page
+      - id: tech-cksyncengine:V4
+        verdict: not-on-page
+      - id: tech-cksyncengine:V5
+        verdict: not-on-page
+      - id: tech-cksyncengine:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-60be75
+        verdict: not-currency
+        note: "Who posts the book's park notifications and how its app creates the store are about the book's unprinted code. The capability part is answered in the Book gap bullet."
+      - id: Q-a3aa07
+        verdict: not-currency
+        note: "About page granularity, not about iOS."
+    extra: 1
+  - slug: sync-data-with-cloudkit
+    currency: updated
+    extra: 2
+  - slug: cloudkit-sync-checklist
+    currency: updated
+    extra: 1
+handoff:
+  - slug: cksyncengine
+    note: "Did not fit (page at 150 lines). Book gap for Q-4b4c32: CKSyncEngine.State.Serialization conforms to Codable and Sendable, so encode it (as the example's JSONEncoder does) before writing it to UserDefaults or a file; the engine does not persist it, so save it with the fetched changes it belongs to."
+    source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event/stateupdate
+  - slug: cksyncengine
+    note: "Did not fit (page at 150 lines). Book gap: each send batch is one request capped at 250 records (saves plus deletes); RecordZoneChangeBatch(pendingChanges:recordProvider:) stops when a batch is full and leaves the rest pending. Changes outside context.options.scope fail the send with invalidArguments."
+    source: https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5
+  - slug: cloudkit-sharing
+    note: "Did not fit (page at 150 lines). Book gap: since iOS 16, a Transferable item can offer a CKShareTransferRepresentation (exportedShare existing(_:container:allowedSharingOptions:) or prepareShare(container:allowedSharingOptions:preparationHandler:)), so the system share sheet starts or manages a CloudKit share without UICloudSharingController."
+    source: https://developer.apple.com/documentation/cloudkit/cksharetransferrepresentation/exportedshare/prepareshare(container:allowedsharingoptions:preparationhandler:)
+  - slug: cloudkit-sharing
+    note: "Handoff from ux-continuity checked: application(_:userDidAcceptCloudKitShareWith:) is deprecated in iOS 26 for windowScene(_:userDidAcceptCloudKitShareWith:). The page already uses the scene callback and never names the app-delegate one, so it got no deprecation bullet; the SwiftUI delegates and cold-launch metadata are in its Book gap bullet."
+    source: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)

@@ -7,7 +7,8 @@ domains: [technologies, ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-website pp.1004-1006, tech-url-schemes pp.1417-1419, tech-app-clips p.1025, tech-app-clips p.1027]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -82,6 +83,14 @@ The first sample has only `applinks`, with `"paths": ["*"]` and the team ID plac
 - Run `SWCutil dl -d <domain>` to print what the domain's association file declares: the `appclips` and `applinks` entries with their app IDs and paths. [@tech-app-clips p.1027]
 
 The full `SWCutil` output is on [Testing App Clips and their size](app-clip-testing-and-size.md). To open a link in the Simulator, use `simctl openurl`, on [simctl](simctl.md).
+
+## Since the book
+
+- **iOS 13:** Apple's documentation describes each `details` entry with `appIDs` (an array; `appID` still works) and a `components` array of pattern dictionaries keyed `/` (path), `?` (query) and `#` (fragment). It no longer documents `paths`, or an `apps` array under `applinks`. Components are matched in order and the first match wins, so the ordering rule above still applies. ([Apple: applinks.Details](https://developer.apple.com/documentation/bundleresources/applinks/details-swift.dictionary), [Apple: applinks.Details.Components](https://developer.apple.com/documentation/bundleresources/applinks/details-swift.dictionary/components-swift.dictionary), checked 2026-12-01)
+- **Book gap:** Name the file `apple-app-site-association`, without an extension, and serve it at `https://<domain>/.well-known/apple-app-site-association` over HTTPS with a valid certificate and no redirects. To exclude part of the site, add a component with `"exclude": true`. In the Associated Domains capability, add one `<service>:<domain>` entry per domain, such as `applinks:example.com`; each subdomain needs its own entry and its own file. ([Apple: Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains), checked 2026-12-01)
+- **iOS 14:** Devices fetch the file from an Apple CDN, not from your server. The CDN requests it within 24 hours, and devices check for updates about once a week. For a server the internet cannot reach, or to skip the CDN while testing, append `?mode=developer` to the entitlement entry. ([Apple: Associated Domains Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-domains), [Apple: Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains), checked 2026-12-01)
+- **Book gap:** A UIKit app receives a Universal Link as an `NSUserActivity` of type `NSUserActivityTypeBrowsingWeb`, with the URL in `webpageURL`. With scenes it arrives in `scene(_:continue:)`; the app delegate's `application(_:continue:restorationHandler:)` is deprecated since iOS 26. SwiftUI hands a Universal Link to `onOpenURL(perform:)` as a URL, the same modifier that receives custom-scheme URLs. Validate its parameters as you would a scheme URL. ([Apple: Supporting universal links in your app](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app), [Apple: application(_:continue:restorationHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)), [Apple: onOpenURL(perform:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(perform:)), checked 2026-12-01)
+- **Apple docs:** To test on a device, turn on Developer Mode, then Settings > Developer > Associated Domains Development, and enter a URL under Diagnostics. On a Mac, `sudo swcutil dl -d <domain>` downloads the file and `swcutil verify` checks a URL against it. ([Apple: TN3155: Debugging universal links](https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links), checked 2026-12-01)
 
 ## Related
 

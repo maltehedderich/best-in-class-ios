@@ -46,8 +46,8 @@ Security and privacy on iOS are a mindset plus a handful of APIs, not one framew
 
 <!-- generated:derived -->
 - [Privacy principles and permissions](../wiki/privacy-principles.md) · topic · pp.1257-1265, pp.1273-1275
-- [Text content types](../wiki/text-content-types.md) · topic · pp.1265-1266
+- [Text content types](../wiki/text-content-types.md) (updated) · topic · pp.1265-1266
 - [Biometric authentication with LAContext](../wiki/lacontext.md) · api · pp.1268-1273
 - [Keychain storage](../wiki/keychain.md) · api · pp.1266-1268
-- [Privacy and security checklist](../wiki/privacy-and-security-checklist.md) · checklist · pp.1257-1275
+- [Privacy and security checklist](../wiki/privacy-and-security-checklist.md) (updated) · checklist · pp.1257-1275
 <!-- /generated:derived -->

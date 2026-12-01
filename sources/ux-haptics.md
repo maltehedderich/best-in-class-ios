@@ -47,5 +47,5 @@ Haptic feedback gives an app a physical response, and the stock UIKit feedback g
 
 <!-- generated:derived -->
 - [Haptics](../wiki/haptics.md) · topic · pp.802-805, pp.807-809, pp.810-812
-- [Feedback generators](../wiki/haptic-feedback-generators.md) · api · pp.805-807, pp.809-811
+- [Feedback generators](../wiki/haptic-feedback-generators.md) (updated) · api · pp.805-807, pp.809-811
 <!-- /generated:derived -->

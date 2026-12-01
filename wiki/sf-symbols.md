@@ -7,7 +7,8 @@ domains: [ux, design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.945-949, ux-sf-symbols pp.953-955, ux-sf-symbols pp.959-961, ux-sf-symbols pp.963-964, ux-sf-symbols p.968, design-bars p.475]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -106,6 +107,12 @@ UIImage(systemName: "heart.circle")
 ## How to test
 
 - Open the symbol in the SF Symbols app and read its inspector: rendering previews, localization previews for left-to-right and right-to-left, and the OS versions each mode is available in. [@ux-sf-symbols p.960]
+
+## Since the book
+
+- **iOS 27:** The set has grown to over 7,000 symbols. A symbol added in a given year is not available on earlier systems, so check its availability in the SF Symbols app against your deployment target. ([Apple: SF Symbols](https://developer.apple.com/sf-symbols/), [Apple: SF Symbols (HIG)](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), checked 2026-12-01)
+- **Apple docs:** Apple documents nine symbol weights, from ultralight to black, each matching a weight of the San Francisco font; the book's figure stops at heavy. ([Apple: SF Symbols (HIG)](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), [Apple: Configuring and displaying symbol images in your UI](https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui), checked 2026-12-01)
+- **Book gap:** To set a weight in code, use `fontWeight(_:)` or a font with a weight in SwiftUI, and `UIImage.SymbolConfiguration(weight:)` or `init(pointSize:weight:)` in UIKit. SwiftUI's `SymbolVariants` offers `none`, `circle`, `square`, `rectangle`, `fill` and `slash`. ([Apple: fontWeight(_:)](https://developer.apple.com/documentation/swiftui/view/fontweight(_:)), [Apple: init(weight:)](https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(weight:)), [Apple: SymbolVariants](https://developer.apple.com/documentation/swiftui/symbolvariants), checked 2026-12-01)
 
 ## Related
 

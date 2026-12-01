@@ -1,0 +1,141 @@
+cluster: a11y-settings-apis
+checked: 2026-12-01
+pages:
+  - slug: uiaccessibility-notifications
+    currency: updated
+    claims:
+      - id: a11y-notifications:V2
+        verdict: not-on-page
+        note: "The page only lists reduceTransparencyStatusDidChangeNotification and its status property; the advice to skip blurs belongs to reduce-transparency, which gets a handoff."
+      - id: a11y-notifications:V1
+        verdict: changed
+        note: "The page's samples observe through Combine (the book's AXPublisher). iOS 26 adds typed messages such as UIAccessibility.VoiceOverStatusDidChangeMessage, observed with addObserver(of:for:using:); publisher(for:object:) is not deprecated."
+        source: https://developer.apple.com/documentation/updates/foundation
+      - id: a11y-notifications:V3
+        verdict: unverified
+        note: "The Guided Access condition for AssistiveTouch still holds in Apple's reference. Apple no longer says pausing works for Switch Control only: AssistiveTechnologyIdentifier lists notificationVoiceOver next to notificationSwitchControl for pausing and resuming, but no page says whether pausing VoiceOver works."
+    questions:
+      - id: Q-92eb7c
+        verdict: not-currency
+        note: "About the publishers of the book's own AXPublisher wrapper, which the book leaves unprinted."
+    extra: 1
+  - slug: voiceover-announcements
+    currency: updated
+    claims:
+      - id: a11y-notifications:V2
+        verdict: not-on-page
+        note: "The page says nothing about Reduce Transparency; its sources only overlap p.254-255."
+    questions:
+      - id: Q-4ec0cb
+        verdict: answered
+        note: "Announcements interrupt by default; since iOS 17 an announcement priority (high, default, low) on an attributed string controls interrupting and queueing, and accessibilitySpeechQueueAnnouncement queues. No length limit is documented."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitypriority
+      - id: Q-5226a6
+        verdict: undocumented
+        note: "AccessibilityNotification has only Announcement, LayoutChanged, ScreenChanged and PageScrolled, with no finished counterpart; the SwiftUI and Accessibility references name no completion API. Only UIKit's announcementDidFinishNotification and its iOS 26 message are documented."
+    extra: 2
+  - slug: assistive-technology-status
+    currency: updated
+    claims:
+      - id: a11y-notifications:V2
+        verdict: not-on-page
+        note: "The page does not mention Reduce Transparency or blur."
+      - id: a11y-notifications:V3
+        verdict: unverified
+        note: "AssistiveTouch still needs Guided Access per Apple's reference (written as a Book gap bullet). Whether pause and resume still affect only Switch Control is not stated: the identifier type lists VoiceOver too, without saying that pausing it works."
+    questions:
+      - id: Q-66824d
+        verdict: answered
+        note: "Apple documents that accessibilityVoiceOverEnabled changes as VoiceOver turns on or off, while the isVoiceOverRunning reference points to the notification for changes. Answered here; accessibility-environment-values gets a handoff."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled
+      - id: Q-e98fb7
+        verdict: undocumented
+        note: "SwiftUI's environment values include VoiceOver and Switch Control but none for AssistiveTouch or Guided Access, and no SwiftUI pause call exists; the pauseAssistiveTechnology and resumeAssistiveTechnology pages do not say what users notice or what happens without a resume."
+    extra: 3
+  - slug: accessibilitysettings
+    currency: updated
+    claims:
+      - id: a11y-settings:V1
+        verdict: holds
+        note: "Every member the book uses is iOS 18 (allowAppsToAddAudioToCalls 18.2), the book's later date; the struct shell and init() are listed from iOS 14. No iOS 17 availability is documented."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings
+      - id: a11y-settings:V2
+        verdict: changed
+        note: "Feature gained assistiveTouch, assistiveTouchDevices and dwellControl in iOS 26 and captionStyles in iOS 26.4; canOpenSettings(for:) arrived in iOS 26.4."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings/feature
+      - id: a11y-settings:V3
+        verdict: not-on-page
+        note: "The page only lists isAssistiveAccessEnabled and links to assistive-access, which owns the claim."
+    questions:
+      - id: Q-92eb7c
+        verdict: not-currency
+        note: "About the publishers of the book's own AXPublisher wrapper, which the book leaves unprinted."
+      - id: Q-77bbe3
+        verdict: answered
+        note: "AccessibilitySettings declares prefersHorizontalTextLayoutDidChangeNotification and prefersNonBlinkingTextInsertionIndicatorDidChangeNotification; isAssistiveAccessEnabled has none because it does not change during a process's lifetime (bullet on assistive-access)."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings
+      - id: Q-b8bce7
+        verdict: undocumented
+        note: "The property pages describe static values with change notifications and say nothing about whether a SwiftUI view that reads them in body refreshes."
+      - id: Q-a1eff7
+        verdict: answered
+        note: "iOS 18 for every member the book uses (18.2 for allowAppsToAddAudioToCalls); the struct is listed from iOS 14; no iOS 17 backport is documented."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings/animatedimagesenabled
+    extra: 3
+  - slug: animated-images-preference
+    currency: current
+    claims:
+      - id: a11y-settings:V1
+        verdict: holds
+        note: "animatedImagesEnabled and its change notification are iOS 18, as the page's p.345 says; the full availability note is on accessibilitysettings."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings/animatedimagesenabled
+      - id: a11y-settings:V2
+        verdict: not-on-page
+        note: "The page does not cover the Feature enum or openSettings(for:)."
+    questions:
+      - id: Q-de185b
+        verdict: answered
+        note: "Apple's Animated images article: the setting covers animated images like GIFs on the web and in apps; on a change, pause their animations. It gives no mechanism for stopping a running ImageIO animation."
+        source: https://developer.apple.com/documentation/accessibility/animated-images
+    extra: 1
+  - slug: assistive-access
+    currency: updated
+    claims:
+      - id: a11y-settings:V3
+        verdict: changed
+        note: "Detection is still iOS 18 and apps still get a reduced frame by default. iOS 26 adds UISupportsAssistiveAccess and the SwiftUI AssistiveAccess scene for a streamlined UI."
+        source: https://developer.apple.com/documentation/accessibility/optimizing-your-app-for-assistive-access
+    questions:
+      - id: Q-9a4de6
+        verdict: answered
+        note: "Since the book now carries Apple's guidance: the plist keys, the AssistiveAccess scene, detection, HIG guidance and testing steps."
+        source: https://developer.apple.com/documentation/accessibility/optimizing-your-app-for-assistive-access
+      - id: Q-77bbe3
+        verdict: answered
+        note: "Answered on accessibilitysettings; the isAssistiveAccessEnabled part (no notification, the value never changes during a process) is in the bullet that answers Q-8a231d."
+        source: https://developer.apple.com/documentation/accessibility/accessibilitysettings/isassistiveaccessenabled
+      - id: Q-8a231d
+        verdict: answered
+        note: "Apple's article prints the SwiftUI and Accessibility checks with a branch, the testing article lists the setup steps, the HIG says what to keep, and the reduced frame matches a smaller iPhone or iPad screen."
+        source: https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app
+      - id: Q-873a9d
+        verdict: answered
+        note: "Apple spells the key UISupportsFullScreenInAssistiveAccess (iOS 17); the book's double s is a typo."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uisupportsfullscreeninassistiveaccess
+    extra: 0
+handoff:
+  - slug: reduce-transparency
+    note: "iOS 26: the HIG says Liquid Glass variants change in response to settings that reduce transparency or increase contrast, so standard glass components adapt on their own; the a11y-notifications:V2 advice to skip custom blurs is that page's to check."
+    source: https://developer.apple.com/design/human-interface-guidelines/materials
+  - slug: accessibility-preferences
+    note: "iOS 26: Foundation adds typed NotificationCenter messages and UIKit pairs most accessibility notifications with one (UIAccessibility.VoiceOverStatusDidChangeMessage and others), observed with addObserver(of:for:using:) on the main actor. This is newer than the Combine route the book calls most modern (a11y-notifications:V1); publisher(for:object:) is not deprecated."
+    source: https://developer.apple.com/documentation/updates/foundation
+  - slug: accessibility-environment-values
+    note: "Q-66824d answered on assistive-technology-status: accessibilityVoiceOverEnabled and accessibilitySwitchControlEnabled are documented to change as the user toggles the feature. Also new: accessibilityShowBorders (back-deployed before iOS 26.1), accessibilityReduceHighlightingEffects (iOS 26.4); accessibilityShowButtonShapes is marked deprecated."
+    source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowbuttonshapes
+  - slug: bold-text-and-button-shapes
+    note: "UIAccessibility.buttonShapesEnabled, buttonShapesEnabledStatusDidChangeNotification and its message are deprecated in iOS 26.1, and SwiftUI's accessibilityShowButtonShapes is marked deprecated. AccessibilitySettings.showBordersEnabled (iOS 26.1) and SwiftUI accessibilityShowBorders exist now; the deprecated pages name no replacement."
+    source: https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled
+  - slug: facts
+    note: "iOS 26: UIKit's accessibility notifications have typed NotificationCenter messages (UIAccessibility.*Message, MainActorMessage), observed with addObserver(of:for:using:); Combine's publisher(for:object:) remains."
+    source: https://developer.apple.com/documentation/updates/foundation

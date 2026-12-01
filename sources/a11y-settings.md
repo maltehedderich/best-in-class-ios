@@ -43,7 +43,7 @@ Raw text: [raw/chapters/a11y-settings.md](../raw/chapters/a11y-settings.md) · D
 
 <!-- generated:derived -->
 - [Animated images preference](../wiki/animated-images-preference.md) · topic · pp.345-347, pp.353-354
-- [Assistive Access](../wiki/assistive-access.md) · topic · pp.351-353
-- [Reacting to accessibility settings](../wiki/accessibility-preferences.md) · topic · pp.353-355
-- [AccessibilitySettings](../wiki/accessibilitysettings.md) · api · pp.344-345, pp.347-353, p.355
+- [Assistive Access](../wiki/assistive-access.md) (updated) · topic · pp.351-353
+- [Reacting to accessibility settings](../wiki/accessibility-preferences.md) (updated) · topic · pp.353-355
+- [AccessibilitySettings](../wiki/accessibilitysettings.md) (updated) · api · pp.344-345, pp.347-353, p.355
 <!-- /generated:derived -->

@@ -1,0 +1,171 @@
+cluster: a11y-settings-core
+checked: 2026-12-01
+pages:
+  - slug: accessibility-preferences
+    currency: updated
+    claims:
+      - id: a11y-adaptable:V2
+        verdict: not-on-page
+        note: "The page sends blurs to Reduce Transparency but does not say that UIVisualEffectView ignores the setting; reduce-transparency owns that claim."
+      - id: a11y-adaptable:V1
+        verdict: holds
+        note: "Apple Support's iOS 27 guide still puts Reduce Transparency under Settings > Accessibility > Display & Text Size, next to Increase Contrast."
+        source: https://support.apple.com/guide/iphone/change-display-colors-iph3e2e1fb0/ios
+      - id: a11y-notifications:V1
+        verdict: changed
+        note: "iOS 26 adds typed NotificationCenter messages (addObserver(of:for:using:)) with UIAccessibility message types; publisher(for:object:) is not deprecated."
+        source: https://developer.apple.com/documentation/updates/foundation
+    questions:
+      - id: Q-aa6824
+        verdict: undocumented
+        note: "Apple documents the system AccessibilitySettings struct in the Accessibility framework (iOS 14) but says nothing about an app type of the same name; whether it compiles is a Swift name-shadowing question no Apple page answers."
+    extra: 0
+  - slug: reduce-motion
+    currency: updated
+    claims:
+      - id: a11y-preferences:V1
+        verdict: not-on-page
+        note: "The material swap and the floating bar screenshot are on reduce-transparency."
+      - id: a11y-adaptable:V3
+        verdict: outdated
+        note: "The animation(_:) form without a value is deprecated since iOS 15 in favor of animation(_:value:) or withAnimation(_:_:); the page mentions the first attempt under Pitfalls."
+        source: https://developer.apple.com/documentation/swiftui/view/animation(_:)-1hc0p
+      - id: a11y-preferences:V3
+        verdict: unverified
+        note: "Apple documents prefersCrossFadeTransitions (Reduce Motion plus Prefer Cross-Fade Transitions) and the HIG advises fades in place of slides, but no Apple page says what UINavigationController's push and pop do with Reduce Motion on."
+    questions:
+      - id: Q-dd72a2
+        verdict: answered
+        note: "Apple treats the settings separately: the HIG's Reduce Motion guidance says to avoid animating into and out of blurs, and accessibilityReduceTransparency says backgrounds should be opaque."
+        source: https://developer.apple.com/design/human-interface-guidelines/accessibility
+    extra: 2
+  - slug: reduce-transparency
+    currency: updated
+    claims:
+      - id: a11y-adaptable:V2
+        verdict: unverified
+        note: "UIVisualEffectView's and UIBlurEffect's reference pages say nothing about Reduce Transparency; Adopting Liquid Glass only says standard components adapt automatically and custom elements need testing."
+      - id: a11y-notifications:V2
+        verdict: changed
+        note: "Liquid Glass changes its appearance with Reduce Transparency and Increase Contrast and standard components adapt automatically; custom blurs still need testing with the setting on."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: a11y-preferences:V1
+        verdict: changed
+        note: "ultraThickMaterial still exists and is 'mostly opaque', but the HIG now puts floating controls and navigation on Liquid Glass and keeps standard materials for the content layer."
+        source: https://developer.apple.com/design/human-interface-guidelines/materials
+      - id: a11y-adaptable:V1
+        verdict: holds
+        note: "Apple Support's iOS 27 guide: Settings > Accessibility > Display & Text Size > Reduce Transparency."
+        source: https://support.apple.com/guide/iphone/change-display-colors-iph3e2e1fb0/ios
+      - id: a11y-preferences:V3
+        verdict: not-on-page
+        note: "The navigation fade is stated on reduce-motion, not here."
+    questions:
+      - id: Q-4b98b8
+        verdict: not-currency
+        note: "About the body of the book's unprinted VisualEffectView wrapper."
+      - id: Q-8a78a0
+        verdict: not-currency
+        note: "About sample content the book omits."
+    extra: 1
+  - slug: swiftui-conditional-modifiers
+    currency: updated
+    claims:
+      - id: a11y-adaptable:V3
+        verdict: outdated
+        note: "animation(_:) without a value is deprecated since iOS 15; Apple names animation(_:value:) or withAnimation(_:_:), and animation(_:value:) still takes an optional Animation."
+        source: https://developer.apple.com/documentation/swiftui/view/animation(_:)-1hc0p
+    questions:
+      - id: Q-a534af
+        verdict: undocumented
+        note: "Apple's reference has no article on view identity; the WWDC21 'Demystify SwiftUI' page description names identity but gives no such case."
+    extra: 1
+  - slug: accessibility-color-settings
+    currency: updated
+    claims:
+      - id: a11y-preferences:V2
+        verdict: not-on-page
+        note: "Button Shapes on system buttons is stated on bold-text-and-button-shapes."
+      - id: design-color:V5
+        verdict: not-on-page
+        note: "The page states no contrast ratio; color-contrast owns the 7:1 claim."
+    questions:
+      - id: Q-3fbe81
+        verdict: answered
+        note: "HIG: prefer system colors and offer a higher-contrast scheme with Increase Contrast; colorSchemeContrast and asset catalog variants. Nothing on Grayscale, which the bullet says."
+        source: https://developer.apple.com/design/human-interface-guidelines/accessibility
+      - id: Q-0f689e
+        verdict: answered
+        note: "UIAccessibility.shouldDifferentiateWithoutColor and differentiateWithoutColorDidChangeNotification, both iOS 13."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibility/shoulddifferentiatewithoutcolor
+      - id: Q-e50080
+        verdict: answered
+        note: "UIView.accessibilityIgnoresInvertColors (iOS 11, covers subviews) and SwiftUI accessibilityIgnoresInvertColors(_:) (iOS 14)."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityignoresinvertcolors(_:)
+      - id: Q-6488cf
+        verdict: undocumented
+        note: "Label's init(_:systemImage:) page does not say what an empty symbol name renders."
+    extra: 1
+  - slug: bold-text-and-button-shapes
+    currency: updated
+    claims:
+      - id: a11y-preferences:V2
+        verdict: changed
+        note: "iOS 26 renamed Button Shapes to Show Borders, which adds a border around controls and buttons (iOS 18 underlined tappable text); custom controls should still show clear edges."
+        source: https://support.apple.com/guide/iphone/make-onscreen-elements-easier-to-see-zokq2zmg6rn1/ios
+    questions:
+      - id: Q-8a7f65
+        verdict: answered
+        note: "UIKit had buttonShapesEnabled (deprecated 26.1; AccessibilitySettings.showBordersEnabled since 26.1) and reads Bold Text from UITraitCollection.legibilityWeight; Apple does not say whether UIKit fonts bolden on their own."
+        source: https://developer.apple.com/documentation/uikit/uitraitcollection/legibilityweight
+    extra: 2
+  - slug: accessibility-environment-values
+    currency: updated
+    claims:
+      - id: a11y-preferences:V1
+        verdict: not-on-page
+        note: "The page lists accessibilityReduceTransparency only; the material swap is on reduce-transparency."
+      - id: a11y-preferences:V2
+        verdict: not-on-page
+        note: "The page lists accessibilityShowButtonShapes but does not describe system buttons; its deprecation is an extra bullet here."
+      - id: a11y-preferences:V3
+        verdict: not-on-page
+        note: "The navigation fade is stated on reduce-motion."
+    questions:
+      - id: Q-7eee27
+        verdict: answered
+        note: "Increase Contrast is colorSchemeContrast (.increased), redrawn on change; EnvironmentValues lists no Grayscale value."
+        source: https://developer.apple.com/documentation/swiftui/colorschemecontrast
+      - id: Q-66824d
+        verdict: answered
+        note: "Answered here, where the sample lives: accessibilityVoiceOverEnabled changes as VoiceOver turns on or off; for isVoiceOverRunning Apple points to voiceOverStatusDidChangeNotification. Sent to assistive-technology-status as a handoff."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled
+    extra: 2
+  - slug: environmentkey
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-1a9488
+        verdict: answered
+        note: "Apple's EnvironmentKey example adds the setter and writes the value with environment(_:_:). Whether a defaultValue read from UIAccessibility follows a live change is not documented; the bullet says so."
+        source: https://developer.apple.com/documentation/swiftui/environmentkey
+    extra: 1
+handoff:
+  - slug: assistive-technology-status
+    note: "Q-66824d answered on accessibility-environment-values: accessibilityVoiceOverEnabled 'changes as the user turns on or off' VoiceOver; isVoiceOverRunning's page points to voiceOverStatusDidChangeNotification for changes. Give the question `answered` with a note naming that page."
+    source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled
+  - slug: uiaccessibility-notifications
+    note: "iOS 26: typed NotificationCenter messages (addObserver(of:for:using:)) with UIAccessibility message types, e.g. ReduceTransparencyStatusDidChangeMessage, BoldTextStatusDidChangeMessage. buttonShapesEnabledStatusDidChangeNotification is deprecated in iOS 26.1; AccessibilitySettings.showBordersEnabledStatusDidChangeNotification arrives in 26.1."
+    source: https://developer.apple.com/documentation/updates/foundation
+  - slug: accessibilitysettings
+    note: "iOS 26.1 adds showBordersEnabled and showBordersEnabledStatusDidChangeNotification (the Show Borders setting that replaced Button Shapes); the struct also lists isReduceHighlightingEffectsEnabled and prefersActionSliderAlternative."
+    source: https://developer.apple.com/documentation/accessibility/accessibilitysettings
+  - slug: facts
+    note: "iOS 26: the Button Shapes setting became Show Borders (border around controls, buttons and Control Center). SwiftUI accessibilityShowBorders (back-deployed to iOS 14) replaces accessibilityShowButtonShapes (marked deprecated, no release number); UIKit buttonShapesEnabled is deprecated in 26.1, AccessibilitySettings.showBordersEnabled is new in 26.1."
+    source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityshowborders
+  - slug: facts
+    note: "SwiftUI foregroundColor(_:) is marked deprecated (iOS 27.3, in beta) in favor of foregroundStyle(_:); the book's samples use it widely. Also: animation(_:) without value has been deprecated since iOS 15."
+    source: https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)
+  - slug: facts
+    note: "iOS 26.4 adds SwiftUI accessibilityPrefersCrossFadeTransitions and accessibilityReduceHighlightingEffects; UIKit prefersCrossFadeTransitions exists since iOS 14."
+    source: https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitypreferscrossfadetransitions

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-notifications pp.1225-1229, tech-notifications pp.1235-1239]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -134,6 +135,12 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, openSettingsFor 
 - **Not in the book:** the body of `didReceive` beyond reading `userInfo`; the sample leaves a "Show book chapter" comment, and the full routing code on pp.1231-1232 uses controllers the book does not show. [@tech-notifications pp.1228-1229]
 - **Not in the book:** how to send through APNS, including the server, certificates or tokens; the book has no server. [@tech-notifications p.1225]
 - **Not in the book:** the `Info.plist` and capability settings that remote notifications need. [@tech-notifications p.1225]
+
+## Since the book
+
+- **Apple docs:** iOS calls `userNotificationCenter(_:willPresent:withCompletionHandler:)` only for a notification that arrives while the app is in the foreground. A delegate without it gets no presentation then (as if it passed no options); with no delegate at all, the system uses the notification's own options. Outside the foreground the system presents the notification without asking. ([Apple: userNotificationCenter(_:willPresent:withCompletionHandler:)](https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)), checked 2026-12-01)
+- **Book gap:** The other `UNAuthorizationOptions` are `.badge`, `.criticalAlert` (critical alerts need an entitlement Apple issues) and `.provisional` (quiet delivery to Notification Center). For remote notifications, enable the Push Notifications capability (the APS Environment entitlement) and push for the App ID, call `registerForRemoteNotifications()` at each launch, and send the token from `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` to your server; handle `application(_:didFailToRegisterForRemoteNotificationsWithError:)`. ([Apple: UNAuthorizationOptions](https://developer.apple.com/documentation/usernotifications/unauthorizationoptions), [Apple: criticalAlert](https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/criticalalert), [Apple: provisional](https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/provisional), [Apple: Registering your app with APNs](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns), checked 2026-12-01)
+- **Book gap:** To send real pushes to a device without your own server, the web-based Push Notification Console sends test notifications to a device token, keeps a delivery log, and generates the matching cURL command. ([Apple: Testing notifications using the Push Notification Console](https://developer.apple.com/documentation/usernotifications/testing-notifications-using-the-push-notification-console), checked 2026-12-01)
 
 ## Related
 

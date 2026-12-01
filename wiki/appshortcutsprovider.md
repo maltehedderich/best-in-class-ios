@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1295-1298, tech-siri-shortcuts pp.1301-1303, tech-siri-shortcuts pp.1305-1307]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -93,6 +94,13 @@ static var appShortcuts: [AppShortcut] {
 - The book lists many places a shortcut can run, among them Spotlight, the Action Button on supported devices, the Shortcuts app, Apple Watch and HomePod. [@tech-siri-shortcuts pp.1296-1297]
 - **Not in the book:** how to write more than one phrase, or phrases with parameters; the sample has one phrase without parameters. [@tech-siri-shortcuts pp.1295-1296]
 - **Not in the book:** the argument that picks a light or dark style for `SiriTipView`, and any sample of `SiriTipUIView` or `ShortcutsUIButton`. [@tech-siri-shortcuts p.1307]
+
+## Since the book
+
+- **HIG:** Put the most generally useful shortcuts first; once people use them, the system reorders them to favor the ones they use most. ([Apple: App Shortcuts (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts), checked 2026-12-01)
+- **Book gap:** Apple declares `appShortcuts` as `[AppShortcut]` marked with the `AppShortcutsBuilder` result builder, the declaration both printed forms meet. ([Apple: appShortcuts](https://developer.apple.com/documentation/appintents/appshortcutsprovider/appshortcuts), [Apple: AppShortcutsBuilder](https://developer.apple.com/documentation/appintents/appshortcutsbuilder), checked 2026-12-01)
+- **Book gap:** `phrases` takes an array of `AppShortcutPhrase`, so a shortcut can have several phrases, each including the app's name. For a shortcut with a preconfigured parameter, use `init(intent:phrases:shortTitle:systemImageName:parameterPresentation:)`; Apple's `AppShortcutsProvider` reference lists `updateAppShortcutParameters()` under updating stored parameters, without describing it. ([Apple: AppShortcut](https://developer.apple.com/documentation/appintents/appshortcut), [Apple: AppShortcutsProvider](https://developer.apple.com/documentation/appintents/appshortcutsprovider), [Apple: init(intent:phrases:shortTitle:systemImageName:parameterPresentation:)](https://developer.apple.com/documentation/appintents/appshortcut/init%28intent:phrases:shorttitle:systemimagename:parameterpresentation:%29), [Apple: App Shortcuts (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts), checked 2026-12-01)
+- **Book gap:** Fix the tip's style with `siriTipViewStyle(_:)` (`automatic`, `light`, `dark`). A `SiriTipView` shows an empty view unless its intent is used in an `AppShortcut`. In UIKit, create `SiriTipUIView(style:)` and call `setIntent(intent:)` before showing it; `ShortcutsUIButton(style:)` is the link button. ([Apple: SiriTipView](https://developer.apple.com/documentation/appintents/siritipview), [Apple: siriTipViewStyle(_:)](https://developer.apple.com/documentation/swiftui/view/siritipviewstyle%28_:%29), [Apple: SiriTipViewStyle](https://developer.apple.com/documentation/appintents/siritipviewstyle), [Apple: SiriTipUIView](https://developer.apple.com/documentation/appintents/siritipuiview), [Apple: ShortcutsUIButton](https://developer.apple.com/documentation/appintents/shortcutsuibutton), checked 2026-12-01)
 
 ## Related
 

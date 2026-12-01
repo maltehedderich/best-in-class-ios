@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-custom-content pp.122-123, ux-quick-look pp.681-683, ux-data-io pp.984-985, tech-cloudkit pp.1070-1071, tech-live-photos pp.1156-1158, tech-safari pp.1278-1280, tech-pencilkit pp.1243-1245]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,11 @@ For a controller wrapper whose coordinator is both data source and delegate, see
 - **Not in the book:** a general explanation of when `updateUIViewController` runs, or of how the coordinator is created and kept. Each wrapper just implements the methods. [@ux-quick-look pp.681-682; @tech-live-photos p.1157]
 - **Not in the book:** a sample of the containing `UIView` that p.123 describes, which wraps a SwiftUI view to reach the custom content API. [@a11y-custom-content p.123] A SwiftUI view hosted in UIKit with `UIHostingController` is printed for extensions: see [Share and action extensions](share-and-action-extensions.md).
 - The cloud sharing wrapper's delegate callbacks sit in a coordinator; its accepted-share callback is handled in a scene delegate, not the wrapper. [@tech-cloudkit p.1071]
+
+## Since the book
+
+- **iOS 26:** A SwiftUI app can open a link in an in-app browser without wrapping `SFSafariViewController`: `onOpenURL(prefersInApp:)` sets an open-URL action that prefers the in-app browser, and the `openURL` action takes `prefersInApp` too (`callAsFunction(_:prefersInApp:)`). ([Apple: onOpenURL(prefersInApp:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)), [Apple: callAsFunction(_:prefersInApp:)](https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:prefersinapp:)), checked 2026-12-01)
+- **Book gap:** The other direction, a SwiftUI view inside UIKit, is `UIHostingController` (iOS 13), whose view is a `UIView`; `UIHostingConfiguration` (iOS 16) puts SwiftUI content in a collection or table view cell. ([Apple: UIHostingController](https://developer.apple.com/documentation/swiftui/uihostingcontroller), [Apple: UIHostingConfiguration](https://developer.apple.com/documentation/swiftui/uihostingconfiguration), checked 2026-12-01)
 
 ## Related
 

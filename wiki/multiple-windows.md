@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [tech-scenes pp.1205-1210, tech-scenes pp.1216-1222]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -90,6 +91,13 @@ The book's review questions [@tech-scenes pp.1206-1207]:
 - Do all open windows show the current data and state? [@tech-scenes p.1206]
 - Can users drag and drop between windows, and do context menus open new windows? [@tech-scenes p.1207]
 - Can flows that deserve their own window open in one? [@tech-scenes p.1207]
+
+## Since the book
+
+- **iPadOS 26:** The HIG no longer describes Split View and Slide Over. People choose full-screen apps, which they switch between in the app switcher, or windowed apps, which resize freely with macOS-like window controls at the leading edge of the toolbar; move leading toolbar buttons inward when those controls appear. Picture in Picture still works in both, and apps get no indication of the configuration people choose. ([Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), [Apple: Windows](https://developer.apple.com/design/human-interface-guidelines/windows), checked 2026-12-01)
+- **iOS 17:** `UIWindowScene.PresentationStyle` (`prominent`, `standard`, `automatic`) and `preferredPresentationStyle` are deprecated. Suggest a placement with `placement` on `UIWindowScene.ActivationRequestOptions`: `UIWindowSceneProminentPlacement`, `UIWindowSceneStandardPlacement`, or `nil` to let the system decide. `UIWindowScenePushPlacement` is visionOS only. ([Apple: UIWindowScene.PresentationStyle](https://developer.apple.com/documentation/uikit/uiwindowscene/presentationstyle), [Apple: UIWindowScene.ActivationRequestOptions](https://developer.apple.com/documentation/uikit/uiwindowscene/activationrequestoptions), [Apple: placement](https://developer.apple.com/documentation/uikit/uiwindowscene/activationrequestoptions/placement), [Apple: UIWindowScenePushPlacement](https://developer.apple.com/documentation/uikit/uiwindowscenepushplacement-swift.struct), checked 2026-12-01)
+- **Book gap:** For pinch to open, create `UIWindowScene.ActivationInteraction` with a closure that returns a `UIWindowScene.ActivationConfiguration` (a user activity plus optional request options); the collection view method returns one, or `nil` to block the gesture. For an "Open in New Window" menu item in UIKit, use `UIWindowScene.ActivationAction`, which can show an alternate action on iPhone and in apps without multiple windows. ([Apple: UIWindowScene.ActivationInteraction](https://developer.apple.com/documentation/uikit/uiwindowscene/activationinteraction), [Apple: UIWindowScene.ActivationAction](https://developer.apple.com/documentation/uikit/uiwindowscene/activationaction), [Apple: UIWindowScene.ActivationConfiguration](https://developer.apple.com/documentation/uikit/uiwindowscene/activationconfiguration), [Apple: collectionView(_:sceneActivationConfigurationForItemAt:point:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:sceneactivationconfigurationforitemat:point:)), checked 2026-12-01)
+- **Book gap:** Apple documents `supportsMultipleWindows` as `true` on macOS for SwiftUI-lifecycle apps and on iPadOS for SwiftUI-lifecycle apps with `UIApplicationSupportsMultipleScenes` set to `true`, and `false` for all other platforms and configurations; visionOS is not named as an exception. ([Apple: supportsMultipleWindows](https://developer.apple.com/documentation/swiftui/environmentvalues/supportsmultiplewindows), checked 2026-12-01)
 
 ## Related
 

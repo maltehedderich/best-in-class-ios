@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-live-photos pp.1152-1158, tech-live-photos pp.1160-1161]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -139,6 +140,11 @@ PHImageManager.default().requestLivePhoto(for: asset,
 - `let asset = PHAsset()` is a placeholder; the sample says the asset comes from the picker. [@tech-live-photos p.1155]
 - **Not in the book:** the picker's SwiftUI sample binds `$livePhoto`, but the page never prints that state's type or how the loaded `PHLivePhoto` reaches `LivePhotoView`'s binding. [@tech-live-photos pp.1152-1154; @tech-live-photos p.1157]
 - **Not in the book:** the delegate callbacks only print; the book names no use for them beyond reacting to the lifecycle. [@tech-live-photos pp.1157-1158; @tech-live-photos p.1160]
+
+## Since the book
+
+- **iOS 27:** Apple marks `UIImagePickerController`'s `photoLibrary` and `savedPhotosAlbum` source types deprecated and points to `PHPickerViewController`, so the route without the new picker is deprecated. In Swift, Apple's `mediaTypes` reference uses Uniform Type Identifiers (`UTType`; `UTType.livePhoto` since iOS 14) where the book uses `kUTType` constants. ([Apple: photoLibrary](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/sourcetype-swift.enum/photolibrary), [Apple: savedPhotosAlbum](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/sourcetype-swift.enum/savedphotosalbum), [Apple: mediaTypes](https://developer.apple.com/documentation/uikit/uiimagepickercontroller/mediatypes), [Apple: livePhoto](https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/livephoto), checked 2026-12-01)
+- **Book gap:** The `PhotosPicker` initializer that takes `maxSelectionCount` binds `selection` to an array of `PhotosPickerItem`, and `loadTransferable(type:completionHandler:)` on an item delivers an optional `PHLivePhoto`, which you then store in the state the `LivePhotoView` binding reads. ([Apple: PhotosPicker init](https://developer.apple.com/documentation/photosui/photospicker/init(_:selection:maxselectioncount:selectionbehavior:matching:preferreditemencoding:)-8ac23), [Apple: loadTransferable(type:completionHandler:)](https://developer.apple.com/documentation/photosui/photospickeritem/loadtransferable(type:completionhandler:)), [Apple: PHLivePhoto](https://developer.apple.com/documentation/photos/phlivephoto), checked 2026-12-01)
 
 ## Related
 

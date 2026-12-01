@@ -1,0 +1,127 @@
+cluster: ux-performance
+checked: 2026-12-01
+pages:
+  - slug: scrolling-performance
+    currency: updated
+    claims:
+      - id: ux-scrolling:V4
+        verdict: not-on-page
+        note: "The Auto Layout O(n) claim lives on cell-layout-and-blending; this page only links there."
+      - id: ux-scrolling:V5
+        verdict: not-on-page
+        note: "Color Blended Layers is on cell-layout-and-blending; this page only links there."
+      - id: ux-scrolling:V1
+        verdict: changed
+        note: "120 Hz still means about 8.3 ms per frame, but ProMotion now includes iPhone 17 and later and iPhone Air besides the Pro iPhones since 13 Pro; among iPads only iPad Pro has it."
+        source: https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays
+      - id: ux-scrolling:V6
+        verdict: holds
+        note: "Apple still documents the hitches instrument (the hitches article calls it the Hitches instrument, the preparingForDisplay() page the Animation Hitches instrument) and the SwiftUI template. Xcode Organizer also has a Hitches metric in ms/s; when it arrived is not documented, so no bullet."
+        source: https://developer.apple.com/documentation/xcode/understanding-hitches-in-your-app
+    questions:
+      - id: Q-01dedc
+        verdict: answered
+        note: "Apple's SwiftUI performance article says to move business logic into model types and to compute expensive results asynchronously and cache them. It gives no size for splitting long text."
+        source: https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance
+      - id: Q-a4e863
+        verdict: answered
+        note: "Task, TaskPriority and MainActor (executor = main dispatch queue) are the Swift concurrency route; Apple's sample shows converting dispatch queues and completion handlers."
+        source: https://developer.apple.com/documentation/swift/mainactor
+    extra: 1
+  - slug: list-prefetching-and-lazy-stacks
+    currency: updated
+    claims:
+      - id: ux-scrolling:V3
+        verdict: holds
+        note: "LazyVStack and LazyHStack are current. Apple's article says to start with a standard stack and switch to a lazy one when profiling shows a gain, which fits the book's advice to try it when scrolling falls short."
+        source: https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks
+      - id: ux-scrolling:V2
+        verdict: unverified
+        note: "The prefetching protocol pages describe advance warning of data needs but say nothing about how far ahead cells are prepared compared with earlier iOS versions."
+      - id: ux-scrolling:V6
+        verdict: changed
+        note: "Xcode 26 brought a new SwiftUI instrument (WWDC25 306), still opened from the SwiftUI template, with update-group and long-body lanes and a cause-and-effect graph."
+        source: https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance
+    questions:
+      - id: Q-ff19fb
+        verdict: answered
+        note: "The table view protocol is UITableViewDataSourcePrefetching; Apple suggests one Operation per row, cancelled in the cancel method. The book's unprinted data, someAPIObject and cache are not a currency question."
+        source: https://developer.apple.com/documentation/uikit/uitableviewdatasourceprefetching
+      - id: Q-df34fa
+        verdict: answered
+        note: "Wrap with UIViewRepresentable or UIViewControllerRepresentable; reduce updates per Apple's SwiftUI performance article; the horizontal lazy stack is LazyHStack. Three Book gap bullets."
+        source: https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance
+    extra: 0
+  - slug: cell-layout-and-blending
+    currency: updated
+    claims:
+      - id: ux-scrolling:V4
+        verdict: unverified
+        note: "No Apple documentation page found on the Auto Layout engine's complexity or the iOS 12 gains."
+      - id: ux-scrolling:V5
+        verdict: unverified
+        note: "Apple's Simulator and Xcode articles do not name Color Blended Layers; the rendering article names only Xcode's Debug > View Debugging > Rendering > Flash Updated Regions."
+      - id: ux-scrolling:V6
+        verdict: not-on-page
+        note: "The page names neither the Animation Hitches nor the SwiftUI template; it links scrolling-performance."
+    questions:
+      - id: Q-fd48d5
+        verdict: undocumented
+        note: "The storage and calculatedHeightsFor(_:) are the book's unprinted code. Apple's heightForRowAt page says the method runs each time a row appears, and nothing about invalidating an app's own height cache; automatic trait and observation tracking (bullet) rerun layout methods but do not clear such a cache."
+      - id: Q-e2531b
+        verdict: undocumented
+        note: "Apple's Xcode performance and Instruments articles found (hitches, SwiftUI, rendering, CPU profiles) name no Auto Layout solver instrument."
+    extra: 3
+  - slug: image-downsampling
+    currency: current
+    claims:
+      - id: journal-vmmap:V2
+        verdict: not-on-page
+        note: "The page gives no page size; vmmap owns it."
+      - id: tech-extensions:V3
+        verdict: not-on-page
+        note: "Enabling extensions in the share sheet is on share-and-action-extensions."
+      - id: tech-extensions:V7
+        verdict: not-on-page
+        note: "The one-share-extension limit is on share-and-action-extensions."
+      - id: tech-extensions:V8
+        verdict: holds
+        note: "Apple's jetsam article says extensions have a much lower per-process memory limit than foreground apps and still gives no number."
+        source: https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports
+      - id: journal-vmmap:V1
+        verdict: not-on-page
+        note: "The page does not mention compressed memory."
+      - id: journal-vmmap:V4
+        verdict: not-on-page
+        note: "The page uses vmmap --summary and sends the reader to vmmap, which owns the flags and columns."
+      - id: journal-vmmap:V5
+        verdict: not-on-page
+        note: "The page names neither Allocations nor VM Tracker."
+      - id: ux-scrolling:V6
+        verdict: not-on-page
+        note: "The page names no Instruments template."
+      - id: ux-scrolling:V7
+        verdict: holds
+        note: "Apple says large images, especially at high color depths, use a lot of memory, and asks apps to size bundled assets for display; it gives no bytes-per-pixel figure. Book gap bullet for the asset advice."
+        source: https://developer.apple.com/documentation/xcode/making-changes-to-reduce-memory-use
+    questions:
+      - id: Q-99f3bf
+        verdict: answered
+        note: "Thread: prepareThumbnail(of:completionHandler:) works on a background thread; units: ImageIO's max pixel size and UIImageReader's preferredThumbnailSize are pixels, while preparingThumbnail(of:) does not say. The cache and the extension's code are the book's. Answered here for share-and-action-extensions too."
+        source: https://developer.apple.com/documentation/uikit/uiimage/preparethumbnail(of:completionhandler:)
+    extra: 1
+  - slug: performance-checklist
+    currency: updated
+    questions:
+      - id: Q-cc19f3
+        verdict: answered
+        note: "Answered on launch-time: a SwiftUI App uses UIApplicationDelegateAdaptor for app delegate callbacks and ScenePhase for life-cycle changes. No bullet here."
+        source: https://developer.apple.com/documentation/swiftui/migrating-to-the-swiftui-life-cycle
+    extra: 4
+handoff:
+  - slug: share-and-action-extensions
+    note: "Q-99f3bf is answered on image-downsampling (thread and pixel units for thumbnails); give it `answered` with a note naming that page. Apple's jetsam article confirms that extensions have a much lower per-process memory limit than foreground apps and gives no number (tech-extensions:V8 holds)."
+    source: https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports
+  - slug: vmmap
+    note: "journal-vmmap:V2: Apple's jetsam article shows a page size of 16,384 bytes (16 KB) in its example report header. Apple's memory article still says to export a memory graph (File > Export Memory Graph) and explore it with vmmap and leaks, and documents the Allocations instrument; it does not name VM Tracker."
+    source: https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use

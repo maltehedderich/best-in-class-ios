@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-actions pp.77-78, a11y-actions pp.81-82, a11y-actions pp.85-87, a11y-voiceover p.36, a11y-voiceover p.41, a11y-voiceover pp.48-49]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -69,6 +70,11 @@ class SlideControl: UIView {
 - The Magic Tap gesture is printed as a two-finger double tap and as a two-finger tap; both, with pages, are on [Magic Tap](magic-tap.md#pitfalls). [@a11y-actions pp.81-82; @a11y-actions p.87]
 - Magic Tap stands for the whole view, not for one element; which action to give it is on [Magic Tap](magic-tap.md). [@a11y-actions p.87]
 - Printed typos: `UIAccessibilitySCrollDirection` is `UIAccessibilityScrollDirection`, `UIAccessiblityAction` is `UIAccessibilityAction`, and `accessibilityMagicTap` is `accessibilityPerformMagicTap`. [@a11y-actions p.78; @a11y-actions p.81; @a11y-actions p.87]
+
+## Since the book
+
+- **Book gap:** Apple ties the two together: an element such as a slider or picker view gets the `adjustable` trait, and an element with that trait must implement both `accessibilityIncrement()` and `accessibilityDecrement()`; assistive technology users then adjust it with their own gestures. The SwiftUI counterpart is `accessibilityAdjustableAction(_:)`, whose closure receives an increment or decrement direction. ([Apple: UIAccessibilityAction](https://developer.apple.com/documentation/objectivec/uiaccessibilityaction), [Apple: adjustable](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable), [Apple: accessibilityAdjustableAction(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityadjustableaction(_:)), checked 2026-12-01)
+- **Book gap:** Apple's documentation settles the activate gesture: the system calls `accessibilityActivate()` when a VoiceOver user double taps the selected element. Apple's VoiceOver testing guide lists a one-finger double tap to activate, and a two-finger tap to stop and resume speaking. ([Apple: accessibilityActivate()](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()), [Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), checked 2026-12-01)
 
 ## Related
 

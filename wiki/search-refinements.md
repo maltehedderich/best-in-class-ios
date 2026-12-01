@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-search pp.713-714, ux-search pp.716-722, design-bars pp.489-492]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,12 @@ How far to go when narrowing results, as the book scales it [@ux-search pp.713-7
 - **Not in the book:** no code and no API names for search tokens, the scope bar's setup, the filter button or the search bar's text label. `UISegmentedControl` is the only class named. [@ux-search pp.713-714; @ux-search pp.716-721; @design-bars pp.489-490]
 - **Not in the book:** the book presents search tokens as a UIKit feature and gives no SwiftUI route. [@ux-search p.716]
 - **Not in the book:** p.717 recommends a view of common searches on focus but prints no code for it. The nearest samples, the SwiftUI suggestions closure and the UIKit results-controller flag, are on [Search](search.md). [@ux-search p.717]
+
+## Since the book
+
+- **iOS 16:** SwiftUI has search tokens too: `searchable(text:tokens:placement:prompt:token:)`, and scope bars through `searchScopes(_:scopes:)`. The HIG suggests pairing tokens with search suggestions, since people may not know which tokens exist. ([Apple: searchable(text:tokens:placement:prompt:token:)](https://developer.apple.com/documentation/swiftui/view/searchable(text:tokens:placement:prompt:token:)), [Apple: searchScopes(_:scopes:)](https://developer.apple.com/documentation/swiftui/view/searchscopes(_:scopes:)), [Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **Book gap:** In UIKit the search bar exposes its field as `searchTextField`, a `UISearchTextField` (iOS 13) that holds `UISearchToken` objects in its `tokens` array. A scope bar comes from `scopeButtonTitles` on `UISearchBar` (shown with two or more titles); `UISearchController.scopeBarActivation` sets when it appears. ([Apple: UISearchTextField](https://developer.apple.com/documentation/uikit/uisearchtextfield), [Apple: UISearchBar.searchTextField](https://developer.apple.com/documentation/uikit/uisearchbar/searchtextfield), [Apple: scopeBarActivation](https://developer.apple.com/documentation/uikit/uisearchcontroller/scopebaractivation-swift.property), checked 2026-12-01)
+- **Book gap:** For common searches on focus, set `searchSuggestions` on `UISearchController` (iOS 16) or use the `searchSuggestions(_:)` modifier in SwiftUI. The HIG suggests recent searches before search begins and predictive suggestions as people type. ([Apple: UISearchController.searchSuggestions](https://developer.apple.com/documentation/uikit/uisearchcontroller/searchsuggestions), [Apple: searchSuggestions(_:)](https://developer.apple.com/documentation/swiftui/view/searchsuggestions(_:)), [Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-convenience pp.292-295, a11y-notifications p.267]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,10 @@ let hasBidirectionalStreaming = AXMFiHearingDevice.supportsBidirectionalStreamin
 - The `UIAccessibility` sample on p.267 compares `hearingDevicePairedEar` with `.both` and reads its publisher from `axPublisher.hearingDeviceConnectionStatusChanged`, a name the book does not declare there. [@a11y-notifications p.267]
 - **Not in the book:** the values `streamingEar()` returns besides `.both`, `.left` and `.right`, the return type of `pairedDeviceIdentifiers()`, and the frameworks to import (the sample uses `CBCentralManager`). [@a11y-convenience pp.293-294]
 - **Not in the book:** how to set up the `hearing.aid.app` entitlement. [@a11y-convenience p.294]
+
+## Since the book
+
+- **Book gap:** The API is part of the Accessibility framework, and Apple documents the same symbols the book shows. `streamingEar()` returns an `AXMFiHearingDevice.Ear` with the constants `both`, `left` and `right`. `pairedDeviceIdentifiers()` returns `[UUID]`, the Core Bluetooth identifiers of hearing-device peripherals whose manufacturer matches the app's `hearing.aid.app` entitlement; for bimodal hearing devices, the entitlement lists several manufacturers. ([Apple: AXMFiHearingDevice](https://developer.apple.com/documentation/accessibility/axmfihearingdevice), [Apple: AXMFiHearingDevice.Ear](https://developer.apple.com/documentation/accessibility/axmfihearingdevice/ear), [Apple: pairedDeviceIdentifiers()](https://developer.apple.com/documentation/accessibility/axmfihearingdevice/paireddeviceidentifiers()), checked 2026-12-01)
 
 ## Related
 

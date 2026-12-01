@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-scenarios p.303, a11y-scenarios pp.307-311, a11y-scenarios pp.314-318]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -99,6 +100,11 @@ accessibilityDropPointDescriptors = [leftCoefficientDropDescriptor, rightCoeffic
 ## How to test
 
 With VoiceOver on, focus each drag source, select the Actions rotor and check that your drag is offered under its name; then carry out the whole drag and drop with VoiceOver [@a11y-scenarios pp.310-311]. Do it in every area that uses `UIDragInteraction` or `UIDropInteraction` [@a11y-scenarios p.318].
+
+## Since the book
+
+- **iOS 16:** SwiftUI has its own modifiers: `accessibilityDragPoint(_:description:)` and `accessibilityDropPoint(_:description:)` take a `UnitPoint` and a description. Drag and drop interactions in a view are exposed to assistive technologies automatically; when a view has more than one, give each a description. One element can have several points, each with its own description. ([Apple: accessibilityDragPoint(_:description:)](https://developer.apple.com/documentation/swiftui/view/accessibilitydragpoint(_:description:)), [Apple: accessibilityDropPoint(_:description:)](https://developer.apple.com/documentation/swiftui/view/accessibilitydroppoint(_:description:)), checked 2026-12-01)
+- **Book gap:** A descriptor's `point` is in the coordinate space of the view it is created with, and `init(name:view:)` uses that view's activation point. Assigning `nil` to `accessibilityDragSourceDescriptors` or `accessibilityDropPointDescriptors` restores the automatic behavior, while an empty array says the element has no drags or drops. ([Apple: UIAccessibilityLocationDescriptor.point](https://developer.apple.com/documentation/uikit/uiaccessibilitylocationdescriptor/point), [Apple: init(name:view:)](https://developer.apple.com/documentation/uikit/uiaccessibilitylocationdescriptor/init(name:view:)), [Apple: accessibilityDragSourceDescriptors](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitydragsourcedescriptors), [Apple: accessibilityDropPointDescriptors](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitydroppointdescriptors), checked 2026-12-01)
 
 ## Related
 

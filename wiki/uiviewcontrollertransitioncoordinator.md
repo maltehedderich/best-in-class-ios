@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [ux-transitions pp.767-771, design-navigation pp.465-466]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -73,6 +74,10 @@ The book's deselect-on-pop helper uses the same call to fade a table row's highl
 - The red-background sample's `tv` is not declared on the cited pages (the text says "presenting controller's view"). **Not in the book:** what `tv` is. [@ux-transitions p.770]
 - **Not in the book:** a rule for where to call it. pp.767-768 and p.770 do not say in which method the call goes, and the call site of the helper on pp.465-466 is not printed. One printed call site, inside a presentation controller, is on [UIPresentationController](uipresentationcontroller.md). [@ux-transitions pp.767-768; @ux-transitions p.770; @design-navigation pp.465-466]
 - The book's helper reads `self.transitionCoordinator` in a `guard` and returns when it is `nil`. [@design-navigation pp.465-466]
+
+## Since the book
+
+- **Book gap:** Apple names no fixed call site either. `transitionCoordinator` returns a coordinator only while a presentation or dismissal is in progress (UIKit also checks the ancestors) and `nil` otherwise, so read it from code that runs during the transition. Apple prefers it to making the same changes in `viewWillAppear(_:)`. ([Apple: transitionCoordinator](https://developer.apple.com/documentation/uikit/uiviewcontroller/transitioncoordinator), [Apple: UIViewControllerTransitionCoordinator](https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator), checked 2026-12-01)
 
 ## Related
 

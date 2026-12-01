@@ -7,7 +7,8 @@ domains: [technologies, ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-url-schemes pp.1406-1419, ux-website pp.1004-1006, journal-simctl p.1439]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -44,6 +45,13 @@ When this playbook is done, a link opens the right screen of your app, whether i
 - No URL can delete data, do damage or reach user data. [@tech-url-schemes p.1414]
 - With Universal Links, a link or QR code to your site opens the app. [@ux-website p.1005]
 - The URL items of the [Privacy and security checklist](privacy-and-security-checklist.md) pass.
+
+## Since the book
+
+- **Apple docs:** Before you start: Apple calls custom URL schemes an acceptable form of deep linking but strongly recommends Universal Links; a reverse DNS identifier does not stop other apps from registering the same scheme. See [Custom URL schemes](custom-url-schemes.md). ([Apple: Defining a custom URL scheme for your app](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app), checked 2026-12-01)
+- **iOS 13:** Step 3: Apple's documentation describes each `details` entry with `appIDs` (an array; `appID` still works) and a `components` array of URL patterns; it no longer documents `paths`. See [Universal Links and the site association file](universal-links.md). ([Apple: applinks.Details](https://developer.apple.com/documentation/bundleresources/applinks/details-swift.dictionary), [Apple: applinks.Details.Components](https://developer.apple.com/documentation/bundleresources/applinks/details-swift.dictionary/components-swift.dictionary), checked 2026-12-01)
+- **iOS 14:** Steps 3 and 11: devices request the site association file from an Apple-managed CDN, not from your server. For a development server the internet cannot reach, append `?mode=developer` to the Associated Domains entry to bypass the CDN. See [Universal Links and the site association file](universal-links.md). ([Apple: Associated Domains Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.associated-domains), checked 2026-12-01)
+- **iOS 26:** Step 5: the app delegate's URL function, `application(_:open:options:)`, is deprecated; use the scene life cycle and `scene(_:openURLContexts:)`. Since iOS 27, apps built with the latest SDK must use the scene-based life cycle or they fail to launch. See [Handling incoming URLs](url-scheme-handling.md). ([Apple: application(_:open:options:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
 
 ## Related
 

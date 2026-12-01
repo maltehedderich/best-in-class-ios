@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [ipad]
 sources: [design-bars pp.477-480, design-devices pp.583-585]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -52,6 +53,13 @@ Nesting lets one sidebar use flat and hierarchical navigation together, as Mail 
 ## How to test
 
 - Count the taps it takes to reach each high-impact flow. Fewer taps is the book's measure of easier navigation. [@design-devices p.584]
+
+## Since the book
+
+- **iPadOS 18:** The tab bar can turn into a sidebar (`sidebarAdaptable` in SwiftUI, `UITabBarController.Mode.tabSidebar` in UIKit), and people switch between the two with a button. The HIG now says to consider a tab bar first and use its sidebar form when the app has more areas than fit in a tab bar; for a sidebar alone, use `NavigationSplitView` or `UISplitViewController`. The HIG still advises no more than two levels of hierarchy in a sidebar. ([Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iOS 26:** Sidebars float above the content in the Liquid Glass layer. Extend visually rich content beneath them, by letting it scroll horizontally or with a background extension effect (`backgroundExtensionEffect()` in SwiftUI, `UIBackgroundExtensionView` in UIKit). ([Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Book gap:** On some platforms, `NavigationSplitView` adds a `sidebarToggle` toolbar item by default; it takes a `columnVisibility` binding; `UISplitViewController` shows a sidebar toggle button while `presentsWithGesture` is `true`, and exposes it as `displayModeButtonItem`. The HIG adds that people on iPad expect the built-in edge swipe to show and hide a sidebar, and says to avoid hiding the sidebar by default. ([Apple: NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview), [Apple: UISplitViewController](https://developer.apple.com/documentation/uikit/uisplitviewcontroller), [Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), checked 2026-12-01)
+- **Book gap:** In a tab view that adapts to a sidebar, `TabSection` (SwiftUI) or `UITabGroup` (UIKit) nests items, and `tabViewCustomization(_:)` with `TabViewCustomization`, or `UITab.Placement`, lets people choose which items appear. ([Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), [Apple: TabSection](https://developer.apple.com/documentation/swiftui/tabsection), [Apple: TabViewCustomization](https://developer.apple.com/documentation/swiftui/tabviewcustomization), checked 2026-12-01)
 
 ## Related
 

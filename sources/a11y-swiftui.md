@@ -48,14 +48,14 @@ SwiftUI accessibility techniques that have no direct UIKit counterpart, or that 
 <!-- generated:derived -->
 - [Accessibility](../wiki/accessibility.md) · hub · pp.318-323
 - [Accessibility elements](../wiki/accessibility-elements.md) · topic · pp.321-324
-- [Accessible custom tab bars](../wiki/custom-tab-bar-accessibility.md) · topic · pp.340-342
+- [Accessible custom tab bars](../wiki/custom-tab-bar-accessibility.md) (updated) · topic · pp.340-342
 - [Flattening the accessibility hierarchy](../wiki/flattening-accessibility-hierarchy.md) · topic · pp.324-326
-- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) · topic · pp.342-343
+- [Labels, hints and values](../wiki/accessibility-labels-hints-values.md) (updated) · topic · pp.342-343
 - [Supporting Zoom](../wiki/zoom-support.md) · topic · pp.339-340
-- [VoiceOver announcements](../wiki/voiceover-announcements.md) · topic · pp.339-340
-- [VoiceOver reading order and grouping](../wiki/voiceover-reading-order.md) · topic · pp.336-339
+- [VoiceOver announcements](../wiki/voiceover-announcements.md) (updated) · topic · pp.339-340
+- [VoiceOver reading order and grouping](../wiki/voiceover-reading-order.md) (updated) · topic · pp.336-339
 - [accessibilityElement(children:)](../wiki/accessibilityelement-children.md) · api · pp.324-329
-- [accessibilityRepresentation](../wiki/accessibilityrepresentation.md) · api · pp.329-335
-- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) · playbook · pp.329-332
-- [Accessibility Inspector](../wiki/accessibility-inspector.md) · tool · pp.335-336
+- [accessibilityRepresentation](../wiki/accessibilityrepresentation.md) (updated) · api · pp.329-335
+- [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.329-332
+- [Accessibility Inspector](../wiki/accessibility-inspector.md) (updated) · tool · pp.335-336
 <!-- /generated:derived -->

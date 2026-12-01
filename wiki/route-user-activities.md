@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.741-745, ux-state-restoration pp.747-748, ux-handoff pp.919-923, tech-spotlight pp.1328-1329, tech-url-schemes pp.1412-1416, tech-quick-actions pp.1346-1352]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -44,6 +45,14 @@ When this playbook is done, every way into the app (a restored scene, a Handoff,
 - A URL with a missing or unknown parameter opens nothing, and the handler reports that it did not handle it. [@tech-url-schemes pp.1412-1413]
 - A quick action works from a cold launch and in a running app, and `completionHandler` gets the handler's result. [@tech-quick-actions pp.1348-1350]
 - No activity carries a whole model, only just enough to route: an identifier, plus a version number if you chose one. [@ux-state-restoration p.748; @ux-handoff pp.922-923]
+
+## Since the book
+
+- **iOS 26:** Before you start: the app delegate's entry callbacks, such as `application(_:continue:restorationHandler:)` and `application(_:performActionFor:completionHandler:)`, are deprecated in favor of the scene delegate callbacks this playbook uses, and since iOS 27 apps built with the latest SDK must use the scene-based life cycle or they fail to launch. See [Where launches and hand-ins arrive](scene-entry-points.md). ([Apple: application(_:continue:restorationHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)), [Apple: application(_:performActionFor:completionHandler:)](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)), [Apple: TN3187: Migrating to the UIKit scene-based life cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle), checked 2026-12-01)
+- **iOS 26:** A new entry point: app intents that open the app. In UIKit, the scene delegate adopts `AppIntentSceneDelegate` and receives the intent before its `perform()` runs; a scene created for an intent also finds it in `connectionOptions.appIntent`. SwiftUI handles it with `onAppIntentExecution(_:perform:)`. Route it through the same code. See [Where launches and hand-ins arrive](scene-entry-points.md). ([Apple: AppIntentSceneDelegate](https://developer.apple.com/documentation/appintents/appintentscenedelegate), [Apple: onAppIntentExecution(_:perform:)](https://developer.apple.com/documentation/swiftui/view/onappintentexecution(_:perform:)), [Apple: appIntent](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/appintent), checked 2026-12-01)
+- **Book gap:** Steps 6 and 9: a URL that launches the app arrives in `connectionOptions.urlContexts` of `scene(_:willConnectTo:options:)`, so route it there as well as in `scene(_:openURLContexts:)`. A pending Handoff arrives only as a type in `handoffUserActivityType`; UIKit delivers the activity after connection through the continue callbacks of step 8. See [Where launches and hand-ins arrive](scene-entry-points.md). ([Apple: urlContexts](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/urlcontexts), [Apple: handoffUserActivityType](https://developer.apple.com/documentation/uikit/uiscene/connectionoptions/handoffuseractivitytype), checked 2026-12-01)
+- **Book gap:** Step 8: a tapped Spotlight item's identifier is in the activity's `userInfo` under `CSSearchableItemActivityIdentifier`. See [Core Spotlight indexing](cssearchableindex.md). ([Apple: CSSearchableItemActivityIdentifier](https://developer.apple.com/documentation/corespotlight/cssearchableitemactivityidentifier), checked 2026-12-01)
+- **Book gap:** Step 9: SwiftUI's modifier for incoming URLs is `onOpenURL(perform:)`; it also receives Universal Links as URLs, which `onContinueUserActivity(_:perform:)` does not. See [Handling incoming URLs](url-scheme-handling.md). ([Apple: onOpenURL(perform:)](https://developer.apple.com/documentation/swiftui/view/onopenurl(perform:)), checked 2026-12-01)
 
 ## Related
 

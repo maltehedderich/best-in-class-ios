@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-rotor pp.53-58, a11y-rotor pp.68-73]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,10 @@ textView.attributedText.enumerateAttribute(.versionHeader, in: NSMakeRange(0, te
 - Rotors sit on a view and are offered while that view is focused, so attach them where the content is. [@a11y-rotor p.68]
 - p.68 says a parent can collect its children's rotors into its own array, and prints `[view1.accessibilityCustomRotors, view2.accessibilityCustomRotors, view3.accessibilityCustomRotors].flatMap { $0 }`. On an array of optional arrays, `flatMap { $0 }` drops the nils but does not flatten, so as printed the line probably does not type-check against `[UIAccessibilityCustomRotor]?`. Not compiled here. [@a11y-rotor p.68]
 - A rotor that never shows up usually returns elements that aren't accessible. See [The VoiceOver rotor](voiceover-rotor.md). [@a11y-rotor p.73]
+
+## Since the book
+
+- **Book gap:** For the step from a matched `NSRange` to the `UITextRange` that `UIAccessibilityCustomRotorItemResult(targetElement:targetRange:)` takes, Apple documents the `UITextInput` methods: `position(from:offset:)` returns the text position at an offset from another text position, and `textRange(from:to:)` returns the range between two positions. ([Apple: position(from:offset:)](https://developer.apple.com/documentation/uikit/uitextinput/position(from:offset:)), [Apple: textRange(from:to:)](https://developer.apple.com/documentation/uikit/uitextinput/textrange(from:to:)), [Apple: UIAccessibilityCustomRotorItemResult](https://developer.apple.com/documentation/uikit/uiaccessibilitycustomrotoritemresult), checked 2026-12-01)
 
 ## Related
 

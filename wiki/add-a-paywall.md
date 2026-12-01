@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-purchases pp.688-706]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -45,6 +46,11 @@ When this playbook is done, the app asks for money at a moment people accept, on
 - People see what a trial will do before it starts, and a used trial is no longer offered. [@ux-purchases pp.703-705]
 - Refunds, the renewal date and the tier are reachable inside the app. [@ux-purchases pp.701-702]
 - The [Paywall checklist](paywall-checklist.md) passes.
+
+## Since the book
+
+- **iOS 27:** Step 10: offer codes are redeemed through a system sheet, `offerCodeRedemption(options:isPresented:onCompletion:)` in SwiftUI and `AppStore.presentOfferCodeRedeemSheet(from:options:)` in UIKit; Apple marks the earlier `offerCodeRedemption(isPresented:onCompletion:)` deprecated in iOS 27. Codes redeemed outside the app arrive through `Transaction.updates`. See [Refunds, subscription status and trial timelines](subscription-management.md). ([Apple: Supporting offer codes in your app](https://developer.apple.com/documentation/storekit/supporting-offer-codes-in-your-app), [Apple: offerCodeRedemption(isPresented:onCompletion:)](https://developer.apple.com/documentation/swiftui/view/offercoderedemption(ispresented:oncompletion:)), checked 2026-12-01)
+- **Book gap:** Step 9: `.success` means the App Store has received the refund request, not that it granted the refund, so word the copy for a pending request. In SwiftUI, Apple presents the refund sheet with `refundRequestSheet(for:isPresented:onDismiss:)`. See [Refunds, subscription status and trial timelines](subscription-management.md). ([Apple: RefundRequestStatus.success](https://developer.apple.com/documentation/storekit/transaction/refundrequeststatus/success), [Apple: refundRequestSheet(for:isPresented:onDismiss:)](https://developer.apple.com/documentation/swiftui/view/refundrequestsheet(for:ispresented:ondismiss:)), checked 2026-12-01)
 
 ## Related
 

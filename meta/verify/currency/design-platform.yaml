@@ -1,0 +1,181 @@
+cluster: design-platform
+checked: 2026-12-01
+pages:
+  - slug: gesture-design
+    currency: updated
+    claims:
+      - id: design-gestures:V3
+        verdict: holds
+        note: "The iOS 27 iPhone User Guide still opens Control Center from the top-right corner, Notification Center from the top-left, and goes Home with a swipe up from the bottom edge."
+        source: https://support.apple.com/guide/iphone/learn-gestures-to-navigate-iphone-iphfdf164cac/ios
+      - id: design-gestures:V1
+        verdict: unverified
+        note: "Neither the HIG nor the iOS 27 Mail support pages document Mail's multi-finger bulk-select swipe; the HIG lists a three-finger swipe as systemwide undo and redo."
+      - id: design-gestures:V2
+        verdict: holds
+        note: "UIDragInteraction was introduced in iOS 11 and is current."
+        source: https://developer.apple.com/documentation/uikit/uidraginteraction
+    questions:
+      - id: Q-eee1c5
+        verdict: answered
+        note: "preferredScreenEdgesDeferringSystemGestures (UIKit) and defersSystemGestures(on:) (SwiftUI). Owned by system-chrome-preferences (handed off there by design-navigation); no bullet here."
+        source: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures
+      - id: Q-57f943
+        verdict: answered
+        note: "Default long press duration is 0.5 s in UILongPressGestureRecognizer.minimumPressDuration and SwiftUI onLongPressGesture(minimumDuration:)."
+        source: https://developer.apple.com/documentation/uikit/uilongpressgesturerecognizer/minimumpressduration
+      - id: Q-325fbd
+        verdict: answered
+        note: "TipKit (iOS 17): Tip with rules, TipView or popoverTip, displayFrequency; Apple says to use tips sparingly."
+        source: https://developer.apple.com/documentation/tipkit
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: safe-area
+    currency: updated
+    claims:
+      - id: design-devices:V1
+        verdict: not-on-page
+        note: "The page leaves hiding and styling the status bar, and the blur under it, to status-bar."
+      - id: ux-text:V1
+        verdict: not-on-page
+        note: "The page does not mention previews or the sizeCategory key."
+      - id: ux-text:V3
+        verdict: not-on-page
+        note: "The page does not mention font widths."
+      - id: ux-text:V8
+        verdict: changed
+        note: "iOS 27.1 adds reserved regions: occlusion (Dynamic Island, camera, window controls) and division (the iPhone Duo hinge), queried with reservedRegions(kind:options:)."
+        source: https://developer.apple.com/documentation/uikit/uiview/reservedregion
+    questions:
+      - id: Q-7d13bb
+        verdict: answered
+        note: "ignoresSafeArea(_:edges:) with SafeAreaRegions (iOS 14); edgesIgnoringSafeArea is marked deprecated (27.3 beta) in its favor."
+        source: https://developer.apple.com/documentation/swiftui/view/ignoressafearea(_:edges:)
+      - id: Q-e218aa
+        verdict: answered
+        note: "safeAreaInsets gives the raw values and additionalSafeAreaInsets extends a child's safe area; Apple prints no per-device margin values."
+        source: https://developer.apple.com/documentation/uikit/positioning-content-relative-to-the-safe-area
+    extra: 1
+  - slug: ipad-design
+    currency: updated
+    claims:
+      - id: design-devices:V1
+        verdict: not-on-page
+        note: "The page says nothing about the status bar."
+      - id: design-devices:V2
+        verdict: changed
+        note: "Since iPadOS 18 the HIG suggests a top tab bar that converts to a sidebar first; the sidebar form for apps with more areas."
+        source: https://developer.apple.com/design/human-interface-guidelines/sidebars
+      - id: design-devices:V3
+        verdict: changed
+        note: "iPadOS 26: full-screen or windowed apps, freely resizable windows, tiling; Slide Over remains as a window on top. UIRequiresFullScreen is deprecated."
+        source: https://developer.apple.com/design/human-interface-guidelines/multitasking
+      - id: design-your-app:V2
+        verdict: changed
+        note: "The HIG Layout page (2026-09) no longer prints a per-device table; it lists the characteristics to adapt to and points to Apple Design Resources."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+      - id: design-your-app:V1
+        verdict: holds
+        note: "The HIG Layout page still says to use SwiftUI or Auto Layout so the interface adapts to sizes, windows and multitasking."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+    questions:
+      - id: Q-baed1f
+        verdict: answered
+        note: "No fixed widths: windows resize freely and size classes come from device, window configuration and multitasking state. Answered on size-classes."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+    extra: 0
+  - slug: size-classes
+    currency: updated
+    claims:
+      - id: design-navigation:V2
+        verdict: changed
+        note: "Since iPadOS 18 a sidebarAdaptable / tabSidebar tab view shows a top tab bar convertible to a sidebar on iPad and the regular tab bar at compact size, so the switch need not be hand-coded."
+        source: https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar
+      - id: tech-scenes:V7
+        verdict: not-on-page
+        note: "The page does not mention supportsMultipleWindows."
+    questions:
+      - id: Q-549447
+        verdict: answered
+        note: "SplitView() maps to NavigationSplitView; answered on navigation-on-ipad, which the page's pitfall already links. Handoff verified, no bullet here."
+        source: https://developer.apple.com/documentation/swiftui/navigationsplitview
+      - id: Q-baed1f
+        verdict: answered
+        note: "iPadOS 26 windows resize freely; the HIG says apps can get every combination of size classes and get no indication of the multitasking configuration."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+      - id: Q-5c33b0
+        verdict: answered
+        note: "UIKit registerForTraitChanges(_:handler:) (iOS 17) or automatic trait tracking in layoutSubviews(); SwiftUI updates views that read horizontalSizeClass."
+        source: https://developer.apple.com/documentation/uikit/automatic-trait-tracking
+    extra: 0
+  - slug: ios-design-themes
+    currency: updated
+    claims:
+      - id: design-home:V2
+        verdict: changed
+        note: "iOS 26: controls and navigation float in a Liquid Glass layer above content, which peeks through; standard materials stay for the content layer."
+        source: https://developer.apple.com/design/human-interface-guidelines/materials
+      - id: design-home:V3
+        verdict: changed
+        note: "iOS 26: sheets, action sheets, menus and alerts adopt Liquid Glass; half sheets are inset, action sheets originate from their control."
+        source: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+      - id: design-home:V1
+        verdict: outdated
+        note: "The HIG reintroduced design principles on 2026-06-08 (purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight) and no longer names clarity, deference and depth. Confirms the design-process handoff."
+        source: https://developer.apple.com/design/human-interface-guidelines/design-principles
+    questions:
+      - id: Q-3cd941
+        verdict: answered
+        note: "Icons: the HIG says to use vector PDF or SVG (or a custom SF Symbol) so the system scales them; it gives no numbers for insets or shadows."
+        source: https://developer.apple.com/design/human-interface-guidelines/icons
+    extra: 0
+  - slug: breaking-conventions
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-c05e55
+        verdict: answered
+        note: "The HIG gives no test either, but its design principles (familiarity, purpose) and its custom-gesture criteria are the frame Apple offers for weighing a departure."
+        source: https://developer.apple.com/design/human-interface-guidelines/design-principles
+    extra: 0
+  - slug: ipad
+    currency: updated
+    claims:
+      - id: design-devices:V1
+        verdict: not-on-page
+        note: "The hub says nothing about the status bar."
+      - id: design-devices:V2
+        verdict: not-on-page
+        note: "The hub's principles do not mention Calendar or Apple's sidebars; navigation-on-ipad and sidebars carry the iPadOS 18 change."
+      - id: design-devices:V3
+        verdict: changed
+        note: "iPadOS 26: full-screen or windowed apps, freely resizable windows; Slide Over remains; UIRequiresFullScreen deprecated."
+        source: https://developer.apple.com/design/human-interface-guidelines/multitasking
+      - id: design-your-app:V2
+        verdict: not-on-page
+        note: "The hub does not print the device table."
+      - id: design-your-app:V1
+        verdict: holds
+        note: "The HIG Layout page still says to use SwiftUI or Auto Layout to adapt to every size and window."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+    questions: []
+    extra: 0
+  - slug: design-review-checklist
+    currency: updated
+    questions: []
+    extra: 9
+  - slug: design-robustness-checklist
+    currency: updated
+    questions: []
+    extra: 3
+  - slug: polish-for-ipad
+    currency: updated
+    questions: []
+    extra: 6
+  - slug: ipad-readiness-checklist
+    currency: updated
+    questions: []
+    extra: 7
+handoff: []

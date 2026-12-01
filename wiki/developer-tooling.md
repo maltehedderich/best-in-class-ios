@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [journal-intro pp.1421-1422]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---

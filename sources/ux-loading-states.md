@@ -52,10 +52,10 @@ Loading feedback for network fetches and large data loads: when to show determin
 
 <!-- generated:derived -->
 - [Dates, numbers and plurals in copy](../wiki/formatting-dates-numbers-plurals.md) · topic · pp.732-733
-- [Empty states](../wiki/empty-states.md) · topic · pp.728-729
-- [Loading controls](../wiki/loading-controls.md) · topic · pp.725-728
-- [Loading states](../wiki/loading-states.md) · topic · pp.722-725, pp.728-733
-- [Widgets](../wiki/widgets.md) · topic · p.731
-- [Progress, ProgressView and UIProgressView](../wiki/progress.md) · api · pp.733-736
-- [Polish a list screen](../wiki/polish-a-list-screen.md) · playbook · pp.722-733
+- [Empty states](../wiki/empty-states.md) (updated) · topic · pp.728-729
+- [Loading controls](../wiki/loading-controls.md) (updated) · topic · pp.725-728
+- [Loading states](../wiki/loading-states.md) (updated) · topic · pp.722-725, pp.728-733
+- [Widgets](../wiki/widgets.md) (updated) · topic · p.731
+- [Progress, ProgressView and UIProgressView](../wiki/progress.md) (updated) · api · pp.733-736
+- [Polish a list screen](../wiki/polish-a-list-screen.md) (updated) · playbook · pp.722-733
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-security pp.1268-1273]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -112,6 +113,12 @@ Form {
 - **Not in the book:** code that covers the content again when the app moves to the background; p.1273 only says to detect the scene change and put the blur back. [@tech-security p.1273]
 - **Not in the book:** a Face ID button flow, and what to show when authentication fails. In the sample, a failed attempt leaves the cover in place with no retry. [@tech-security pp.1272-1273]
 - **Not in the book:** what `localizedReason` on the context does apart from the reason passed to `evaluatePolicy`; the sample sets both. [@tech-security p.1269]
+
+## Since the book
+
+- **Book gap:** With `.deviceOwnerAuthentication` the system tries biometry first and falls back to the passcode itself; evaluation fails with `passcodeNotSet` when no passcode is set and with `userCancel` when the user cancels. With `.deviceOwnerAuthenticationWithBiometrics`, the fallback button fails the evaluation with `userFallback`, and the app must offer its own alternative, such as a password. Don't store the result of `canEvaluatePolicy(_:error:)`: it can change. ([Apple: LAPolicy.deviceOwnerAuthentication](https://developer.apple.com/documentation/localauthentication/lapolicy/deviceownerauthentication), [Apple: LAPolicy.deviceOwnerAuthenticationWithBiometrics](https://developer.apple.com/documentation/localauthentication/lapolicy/deviceownerauthenticationwithbiometrics), [Apple: canEvaluatePolicy(_:error:)](https://developer.apple.com/documentation/localauthentication/lacontext/canevaluatepolicy(_:error:)), checked 2026-12-01)
+- **Book gap:** `localizedReason` on the context is overwritten by the reason passed to `evaluatePolicy(_:localizedReason:reply:)`. In iOS it appears as the dialog's subtitle; keep it short and leave out the app name, which the dialog already shows. ([Apple: localizedReason](https://developer.apple.com/documentation/localauthentication/lacontext/localizedreason), checked 2026-12-01)
+- **Book gap:** In SwiftUI, read `scenePhase` from the environment to notice the scene leaving the foreground. A scene in `inactive` may already be visible in the app switcher, so cover the content again when the phase leaves `active`. ([Apple: ScenePhase](https://developer.apple.com/documentation/swiftui/scenephase), [Apple: ScenePhase.inactive](https://developer.apple.com/documentation/swiftui/scenephase/inactive), checked 2026-12-01)
 
 ## Related
 

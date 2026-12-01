@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-navigation pp.450-461, design-navigation pp.466-469]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -71,6 +72,12 @@ Stock controls also bring later system features for free. When iOS added a long 
 
 - Ask of the design whether anyone would get lost, or have to think about how to get around. If so, simplify it. [@design-navigation p.451; @design-navigation p.458]
 - Push a screen in a left-to-right locale and compare it with Podcasts: the new screen should slide in from the right edge. [@design-navigation pp.459-460]
+
+## Since the book
+
+- **iOS 26:** Bars, tab bars and sidebars now float in a Liquid Glass layer above the content, so the navigation chrome looks different from the book's screenshots. Standard components from SwiftUI and UIKit pick up the new look automatically, and Apple asks for a clear navigation structure kept apart from the content. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Book gap:** The SwiftUI containers for the structures are `NavigationStack` (hierarchical), `TabView` with `Tab` (flat), `TabView` with the `page` style (paging), and `NavigationSplitView` (a sidebar with columns). ([Apple: NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack), [Apple: Tab](https://developer.apple.com/documentation/swiftui/tab), [Apple: TabViewStyle.page](https://developer.apple.com/documentation/swiftui/tabviewstyle/page), [Apple: NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `NavigationView` deprecated in favor of `NavigationStack` and `NavigationSplitView`. ([Apple: NavigationView](https://developer.apple.com/documentation/swiftui/navigationview), checked 2026-12-01)
 
 ## Related
 

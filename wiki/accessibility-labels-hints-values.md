@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-basics pp.23-34, a11y-voiceover pp.42-43, a11y-swiftui pp.342-343, a11y-inspector pp.361-363]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -119,6 +120,12 @@ textField.accessibilityValue = textField.text
 ## How to test
 
 In [Accessibility Inspector](accessibility-inspector.md), start auto navigation. It reads out what VoiceOver would pick up, in the order the elements reach the accessibility engine, and skips what the engine does not see. Or click the target icon to pick one element [@a11y-inspector p.362].
+
+## Since the book
+
+- **iOS 27.3 (beta):** Apple's documentation marks the SwiftUI modifiers `accessibility(label:)`, `accessibility(hint:)`, `accessibility(value:)` and `accessibility(hidden:)` deprecated (iOS 27.3, in beta on the check date). Use `accessibilityLabel(_:)`, `accessibilityHint(_:)`, `accessibilityValue(_:)` and `accessibilityHidden(_:)` instead. ([Apple: accessibility(label:)](https://developer.apple.com/documentation/swiftui/view/accessibility(label:)), [Apple: accessibility(hint:)](https://developer.apple.com/documentation/swiftui/view/accessibility(hint:)), [Apple: accessibility(value:)](https://developer.apple.com/documentation/swiftui/view/accessibility(value:)), [Apple: accessibility(hidden:)](https://developer.apple.com/documentation/swiftui/view/accessibility(hidden:)), checked 2026-12-01)
+- **Book gap:** Since iOS 17, UIKit has block-based setters for accessibility attributes: `accessibilityValueBlock` takes a closure that returns the string (`AXStringReturnBlock`), in place of a value assigned once. ([Apple: UIAccessibility](https://developer.apple.com/documentation/uikit/uiaccessibility-protocol), [Apple: accessibilityValueBlock](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityvalueblock), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, used in the samples, deprecated (iOS 27.3, in beta on the check date); use `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

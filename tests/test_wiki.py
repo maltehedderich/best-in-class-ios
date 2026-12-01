@@ -388,11 +388,20 @@ def test_currency_rules(root):
     assert errors(run(root)) == []
 
 
+def test_current_page_may_carry_only_book_gap_bullets(root):
+    since = "## Since the book\n\n- **Book gap:** The API is `x`. ([Apple: x](https://developer.apple.com/x), checked 2026-11-30)\n\n## Related"
+    edit(root, "voiceover", "currency: unchecked", "currency: current\ncurrency_checked: 2026-11-30")
+    edit(root, "voiceover", "## Related", since)
+    assert errors(run(root)) == [] and not hits(run(root), "warning", "Since the book")
+    edit(root, "voiceover", "- **Book gap:**", "- **iOS 26:** Changed.\n- **Book gap:**")
+    assert hits(run(root), "error", "with a `## Since the book` bullet that reports a change")
+
+
 def test_since_bullets_need_source_and_date(root):
     edit(root, "voiceover", "## Related", "## Since the book\n\n- **iOS 26:** New, no source.\n\n## Related")
     items = run(root)
     assert hits(items, "error", "need an Apple source link and `checked YYYY-MM-DD`")
-    assert hits(items, "warning", "set `updated` or `superseded` after a check")
+    assert hits(items, "warning", "set `currency` after a check")
 
 
 # ---------------------------------------------------------------- structure
@@ -435,6 +444,20 @@ def test_empty_section_warns(root):
 def test_line_limit(root):
     edit(root, "voiceover", "## Related", "\n".join(f"- Rule {i}. [@a11y-one p.16]" for i in range(150)) + "\n\n## Related")
     assert hits(run(root), "error", "limit 150")
+
+
+def test_since_section_does_not_count_toward_the_line_limit(root):
+    filler = "\n".join(f"- Rule {i}. [@a11y-one p.16]" for i in range(140 - len((root / "wiki/voiceover.md").read_text().splitlines())))
+    since = "\n".join(f"- **iOS 26:** Change {i}. ([Apple: X](https://developer.apple.com/x), checked 2026-12-01)" for i in range(15))
+    edit(root, "voiceover", "## Related", filler + "\n\n## Since the book\n\n" + since + "\n\n## Related")
+    out = run(root)
+    assert not hits(out, "error", "limit 150") and not hits(out, "error", "limit 20")
+
+
+def test_since_section_limit(root):
+    since = "\n".join(f"- **iOS 26:** Change {i}. ([Apple: X](https://developer.apple.com/x), checked 2026-12-01)" for i in range(25))
+    edit(root, "voiceover", "## Related", "## Since the book\n\n" + since + "\n\n## Related")
+    assert hits(run(root), "error", "limit 20")
 
 
 def test_unclosed_fence(root):

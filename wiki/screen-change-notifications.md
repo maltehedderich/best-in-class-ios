@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-voiceover pp.37-39, a11y-navigation pp.186-188, a11y-notifications pp.251-252]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -89,6 +90,11 @@ override func viewDidAppear(_ animated: Bool) {
 ## How to test
 
 With VoiceOver on, trigger each change and listen. After a layout change, the new control should be announced or focused. After a screen appears, the first element focused should help you orient and get the task done; if it doesn't, move focus as above [@a11y-voiceover p.38; @a11y-navigation p.187].
+
+## Since the book
+
+- **Book gap:** Since iOS 17 the Accessibility framework's `AccessibilityNotification` offers `ScreenChanged` and `LayoutChanged` as a multiplatform way to post the same two notifications; each takes an optional element for VoiceOver to move to. Apple's documentation does not say what happens when that element is a SwiftUI view. ([Apple: AccessibilityNotification](https://developer.apple.com/documentation/accessibility/accessibilitynotification), [Apple: AccessibilityNotification.ScreenChanged](https://developer.apple.com/documentation/accessibility/accessibilitynotification/screenchanged), checked 2026-12-01)
+- **iOS 26:** In SwiftUI, `accessibilityDefaultFocus(_:_:)` with an `AccessibilityFocusState` binding names the element an assistive technology such as VoiceOver lands on first: when a scene appears, when a focus state update moves focus, and when the layout changes and focus must move to new content. Use it in SwiftUI where the rule above posts `.screenChanged` with the element to focus. ([Apple: accessibilityDefaultFocus(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilitydefaultfocus(_:_:)), checked 2026-12-01)
 
 ## Related
 

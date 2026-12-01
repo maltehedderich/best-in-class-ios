@@ -26,6 +26,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `meta/manifest.yaml` | Every wiki page, planned before it is written: type, sources, links, writing batch | agent, human approves |
 | `meta/templates/` | Starting point for every card and page, one per page type | human + agent |
 | `meta/verify/` | Faithfulness check: one report per cluster in `reports/` (findings, not edits), one decision per finding in `decisions/`, and the merged `report.md` (generated) | agent, `tools/faithfulness.py merge` |
+| `meta/verify/currency/` | Currency pass: `facts.md` (cross-cutting changes since the book, with their Apple sources) and one report per cluster (a verdict for every version-sensitive claim and open question of its pages); the merged `meta/verify/currency.md` (generated) | agent, `tools/currency.py merge` |
 | `meta/verify/coverage/` | Coverage check: one report per batch of chapters (a verdict for every takeaway and Tips section, with the gaps and, later, how each was resolved), and the merged `meta/verify/coverage.md` (generated) | agent, `tools/coverage.py merge` |
 | `meta/evals/` | Eval questions and scores. `runs/` is gitignored | agent |
 | `wiki/<slug>.md` | Knowledge pages | agent |
@@ -33,8 +34,8 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
-| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `build_skill.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py` for the two checks | agent |
+| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py` | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -201,7 +202,7 @@ Copy `type`, `title`, `summary`, `aliases`, `domains`, `frameworks`, `platforms`
 
 ### Writing a page
 
-- A page has at most 150 lines, frontmatter included. If the content does not fit, the page holds more than one concept: move depth to its api page, or list the page as a split candidate instead of cutting rules (see [Compile a cluster](#compile-a-cluster), step 6).
+- A page has at most 150 lines, frontmatter included; `## Since the book` and the `currency_checked` line are left out. That section has its own limit of 20 lines, so a currency check never pushes book content off a page. If the content does not fit, the page holds more than one concept: move depth to its api page, or list the page as a split candidate instead of cutting rules (see [Compile a cluster](#compile-a-cluster), step 6).
 - Every rule, number, API name and snippet carries a citation that lies inside the page's `sources`. If the page needs another page of the same chapter, widen the range, or add a second range of that chapter, in the manifest and the frontmatter in the same change. A claim from a chapter the page was not given goes to `backlog.md`. One exception: a contradiction about, or a second spelling of, an API in the page's `aliases` goes on the page even from another chapter; add that range to the manifest and the frontmatter.
 - Navigation is not a claim. A sentence that only sends the reader to another page (``"`.isTabBar` is on [Accessible custom tab bars](custom-tab-bar-accessibility.md)."``) needs no citation, and may name an API or a page title outside the page's `sources`. It says nothing about the API except where to find it.
 - A table carries its citations in a Page column, or in the sentence that introduces it when every row rests on the same pages. A table row is a claim: a route with no citable page goes in a sentence under the table.
@@ -269,7 +270,7 @@ A page that is silent about a gap reads as complete, and the agent fills the gap
 
 - `## Since the book` holds dated bullets, each with its source: `- **iOS 26:** what changed. ([Apple: <page title>](https://developer.apple.com/…), checked YYYY-MM-DD)`.
 - The callout is one line: `> **Superseded.** <what no longer applies>. See [Since the book](#since-the-book).`
-- A playbook or checklist takes the worst value among the pages it links to.
+- A playbook or checklist takes the worst value among the topic, api and tool pages its body links to (`## Related` aside): `superseded` over `updated` over `current`. `uv run tools/currency.py rollup` computes it.
 - `uv run tools/manifest.py risk` lists the pages whose cited book pages hold high-risk version-sensitive claims.
 
 ## The manifest
@@ -342,7 +343,7 @@ When the installed skill consults this wiki from another project, the wiki is re
    | Frontmatter: every field present and valid, no unknown field, and `type`, `title`, `summary`, `aliases`, `domains`, `frameworks`, `platforms`, `sources` equal to the manifest entry | error |
    | Headings: one `# Title` that repeats `title`; only the `##` sections of the page's type, in template order, the required ones present, `## Related` last | error |
    | An empty `##` section | warning |
-   | At most 150 lines, balanced code fences, no `<!-- -->` template comment left in | error |
+   | At most 150 lines without `## Since the book`, at most 20 in it, balanced code fences, no `<!-- -->` template comment left in | error |
    | Citations: syntax, known chapter id, pages inside the chapter and inside the page's `sources`, at least one per page | error |
    | A `sources` range that no citation touches | warning |
    | A list item under Rules, Pitfalls, Gotchas, Tips, Principles, When to use, Checks, Steps, How to test or Examples, or a table row under Symbols, Usage, How it works, Reading the result or Examples, with no citation. A sentence that only sends the reader to another page is written as a paragraph, not a list item. A `> Source:` line under a heading covers the items below it; a citation in the sentence right above a table covers its rows | warning |
@@ -386,10 +387,12 @@ The faithfulness check goes from the page to the book. This check goes the other
 
 ### Check currency
 
-1. Take the page's version-sensitive claims from the digests of its cited chapters (`version_sensitive`, by page), highest risk first.
-2. Check each one against current Apple documentation (`ctx7`, developer.apple.com, WWDC session pages).
-3. Leave the book's claims as written. Add `## Since the book` where something changed, set `currency` and `currency_checked`, and add the callout for `superseded`.
-4. A claim you could not verify goes under "Unverified currency checks" in `backlog.md`.
+A checker compares each page with Apple's current documentation, one manifest cluster at a time. Rubric: [meta/templates/currency.md](meta/templates/currency.md). Only Apple's documentation is a source (developer.apple.com, the Human Interface Guidelines, technotes, release notes, WWDC session pages); memory is not.
+
+1. `uv run tools/currency.py prep [cluster-id …]` writes `meta/work/currency/<cluster>/pages.md`: each page with its **claims** (the digests' `version_sensitive` items on its cited pages, id `<chapter-id>:V<n>`, highest risk first) and the backlog's open questions that name it (id `Q-…`). Read [meta/verify/currency/facts.md](meta/verify/currency/facts.md) first: the cross-cutting changes, already checked.
+2. Look each claim and each API the page names up with `uv run tools/currency.py apple <path or URL>`: availability, deprecation and replacement, the guideline's current text. `--refs <regex>` finds a symbol's path from its parent.
+3. Leave the book's claims as written. Add `## Since the book` where something changed, set `currency` and `currency_checked`, and add the callout for `superseded`. Write a verdict for every claim and question in `meta/verify/currency/<cluster>.yaml`.
+4. `uv run tools/currency.py check [cluster-id …]` validates the reports against the pages (`--complete`: no page left `unchecked`), `links` fetches every Apple link, `rollup` gives each playbook and checklist its currency, and `merge` writes `meta/verify/currency.md` and the unverified claims into `backlog.md` ("Unverified currency checks").
 5. Log it: `## [YYYY-MM-DD] currency | <pages or cluster>`.
 
 A new Apple release, WWDC session or documentation change is handled the same way: it becomes a dated `## Since the book` entry on the pages it affects, not a source card.
@@ -439,6 +442,7 @@ uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, 
 uv run tools/wiki.py lint      # structure, citation and link rules; exit 1 on errors (also: lint <slug|cluster>, lint --complete)
 uv run tools/faithfulness.py check     # validate the checkers' reports and the 6.3 decisions (also: check --decided, prep, merge, codediff, digest-prep)
 uv run tools/coverage.py check         # validate the coverage reports (also: units, batches, prep, check --resolved, merge)
+uv run tools/currency.py apple <path>  # an Apple documentation page as text: availability, deprecation, body (also: prep, check, links, rollup, status, merge)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios
 grep "^## \[" log.md | tail    # recent operations

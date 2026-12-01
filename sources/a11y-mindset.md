@@ -34,7 +34,7 @@ Accessibility work starts as a habit of thought before it is a set of APIs. The 
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessibility mindset](../wiki/accessibility-mindset.md) · topic · pp.16-21
-- [Test a screen with assistive technologies](../wiki/test-accessibility.md) · playbook · pp.19-20
+- [Accessibility mindset](../wiki/accessibility-mindset.md) (updated) · topic · pp.16-21
+- [Test a screen with assistive technologies](../wiki/test-accessibility.md) (updated) · playbook · pp.19-20
 - [Screen Curtain](../wiki/screen-curtain.md) · tool · pp.19-20
 <!-- /generated:derived -->

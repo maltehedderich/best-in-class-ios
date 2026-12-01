@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-devices pp.572-575, ux-text pp.942-943]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -62,6 +63,13 @@ NSLayoutConstraint.activate([
 - **Not in the book:** p.943 mentions the SwiftUI opt-out but neither names its API nor says when to use it. Samples in other chapters call `.ignoresSafeArea()` without explaining it (one is on [Safari view controller](safari-view-controller.md)). [@ux-text p.943]
 - **Not in the book:** the margin values of each device; the figures show the safe area only as a colored fill. [@design-devices pp.573-575]
 - **Not in the book:** the cited pages name "safe area margins" next to the layout guide, but print no API for the margins. Elsewhere the book reads `view.safeAreaInsets.left` once, unexplained, in a label sample ([a11y-basics p.22](../raw/chapters/a11y-basics.md#p22)). [@design-devices p.573; @ux-text p.942]
+
+## Since the book
+
+- **iOS 27.1:** Reserved regions describe the parts of a view that hardware or the system takes: `occlusion` regions (the Dynamic Island, a camera, window controls) cover content, and `division` regions (the hinge of iPhone Duo) split it. Framework views such as split views and sheets adjust for them; a custom view that places its own content queries them with `reservedRegions(kind:options:)` on `UIView` or `reservedRegions(kind:options:layoutDirectionBehavior:)` on SwiftUI's `GeometryProxy`. ([Apple: UIView.ReservedRegion](https://developer.apple.com/documentation/uikit/uiview/reservedregion), [Apple: ReservedRegion](https://developer.apple.com/documentation/swiftui/reservedregion), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **iOS 26:** The HIG now says to extend full-screen background content beneath sidebars, toolbars and tab bars to fill the screen or window. Where a sidebar or inspector would cover important parts of an image, a background extension effect mirrors and blurs it beneath them (`backgroundExtensionEffect()` in SwiftUI, `UIBackgroundExtensionView` in UIKit). ([Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple: backgroundExtensionEffect](https://developer.apple.com/documentation/swiftui/view/backgroundextensioneffect%28%29), checked 2026-12-01)
+- **Book gap:** SwiftUI's opt-out is `ignoresSafeArea(_:edges:)` (iOS 14), which extends a view into the safe area for the given `SafeAreaRegions` and edges, for example so a background reaches the screen edges. ([Apple: ignoresSafeArea](https://developer.apple.com/documentation/swiftui/view/ignoressafearea%28_:edges:%29), checked 2026-12-01)
+- **Book gap:** Without Auto Layout, read the raw values from a view's `safeAreaInsets`; a container view controller that covers part of a child adds to the child's safe area with `additionalSafeAreaInsets`. The HIG Layout page prints no per-device margins. ([Apple: Positioning content relative to the safe area](https://developer.apple.com/documentation/uikit/positioning-content-relative-to-the-safe-area), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
 
 ## Related
 

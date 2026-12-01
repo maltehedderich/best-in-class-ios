@@ -38,15 +38,15 @@ SwiftUI exposes the user's accessibility settings as read-only `EnvironmentValue
 ## Derived pages
 
 <!-- generated:derived -->
-- [Bold Text and Button Shapes](../wiki/bold-text-and-button-shapes.md) · topic · pp.282-285
-- [Custom accessibility actions](../wiki/custom-accessibility-actions.md) · topic · pp.273-274
-- [Detecting assistive technologies](../wiki/assistive-technology-status.md) · topic · pp.272-274
-- [Differentiate Without Color, Invert Colors and Increase Contrast](../wiki/accessibility-color-settings.md) · topic · pp.278-282
-- [Reacting to accessibility settings](../wiki/accessibility-preferences.md) · topic · pp.270-272
-- [Reduce Motion](../wiki/reduce-motion.md) · topic · pp.277-278
-- [Reduce Transparency](../wiki/reduce-transparency.md) · topic · pp.275-277
-- [Switch Control](../wiki/switch-control.md) · topic · pp.274-275
-- [Accessibility environment values in SwiftUI](../wiki/accessibility-environment-values.md) · api · pp.270-286
-- [Custom environment keys](../wiki/environmentkey.md) · api · pp.285-289
-- [Adapt a screen to accessibility settings](../wiki/adapt-to-accessibility-settings.md) · playbook · pp.272-285
+- [Bold Text and Button Shapes](../wiki/bold-text-and-button-shapes.md) (updated) · topic · pp.282-285
+- [Custom accessibility actions](../wiki/custom-accessibility-actions.md) (updated) · topic · pp.273-274
+- [Detecting assistive technologies](../wiki/assistive-technology-status.md) (updated) · topic · pp.272-274
+- [Differentiate Without Color, Invert Colors and Increase Contrast](../wiki/accessibility-color-settings.md) (updated) · topic · pp.278-282
+- [Reacting to accessibility settings](../wiki/accessibility-preferences.md) (updated) · topic · pp.270-272
+- [Reduce Motion](../wiki/reduce-motion.md) (updated) · topic · pp.277-278
+- [Reduce Transparency](../wiki/reduce-transparency.md) (updated) · topic · pp.275-277
+- [Switch Control](../wiki/switch-control.md) (updated) · topic · pp.274-275
+- [Accessibility environment values in SwiftUI](../wiki/accessibility-environment-values.md) (updated) · api · pp.270-286
+- [Custom environment keys](../wiki/environmentkey.md) (updated) · api · pp.285-289
+- [Adapt a screen to accessibility settings](../wiki/adapt-to-accessibility-settings.md) (updated) · playbook · pp.272-285
 <!-- /generated:derived -->

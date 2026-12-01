@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-airdrop pp.1042-1046, tech-airdrop pp.1049-1053]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -92,6 +93,11 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 - In UIKit, the item source returns the `BookChapter` struct for the activity, but the receiver decodes `BookChapterContainer`. As printed, the shared payload and the decoded type differ. Not compiled. [@tech-airdrop pp.1051-1052]
 - The AirDrop samples start security-scoped access to the URL and never end it, and the AirDrop chapter does not say when to release it. [@tech-airdrop p.1050; @tech-airdrop p.1052] The Handoff chapter covers ending it with `stopAccessingSecurityScopedResource()`: see [Handoff](handoff.md).
 - **Not in the book:** how to tell an AirDropped file from other URLs that reach the same `onOpenURL`. [@tech-airdrop pp.1049-1050] For the UIKit scene delegate, the URL schemes chapter tries the custom scheme first and treats what is left as AirDrop: see [Handling incoming URLs](url-scheme-handling.md). Where URLs arrive in general: [Where launches and hand-ins arrive](scene-entry-points.md).
+
+## Since the book
+
+- **Book gap:** Balance each successful `startAccessingSecurityScopedResource()` with `stopAccessingSecurityScopedResource()` as soon as you finish with the file. Access that is never released leaks kernel resources; enough leaks stop the app from adding file locations to its sandbox until it relaunches. ([Apple: startAccessingSecurityScopedResource()](https://developer.apple.com/documentation/foundation/url/startaccessingsecurityscopedresource()), checked 2026-12-01)
+- **Book gap:** Apple's article on custom types says a document type should conform to `public.content`, directly or through a type that does, so people can share it over AirDrop, and to `public.data` so the Files app can represent it. `public.json` conforms to `public.text`, which conforms to both. ([Apple: Defining file and data types for your app](https://developer.apple.com/documentation/uniformtypeidentifiers/defining-file-and-data-types-for-your-app), [Apple: UTType.text](https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/text), checked 2026-12-01)
 
 ## Related
 

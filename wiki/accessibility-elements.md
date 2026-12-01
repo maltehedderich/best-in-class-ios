@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-basics pp.21-30, a11y-swiftui pp.321-324]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -80,6 +81,10 @@ view.accessibilityElements = customElements
 ## How to test
 
 Turn VoiceOver on and swipe through the screen. Each grouped pair should be one stop, read the way a sighted user reads the screen [@a11y-basics pp.25-27]. Nothing replaces trying it on a device [@a11y-swiftui p.324]. For a run without the screen, use [Screen Curtain](screen-curtain.md).
+
+## Since the book
+
+- **Book gap:** `accessibilityFrameInContainerSpace` is the element's frame in the coordinate space of its container view. Setting it adjusts `accessibilityFrame` automatically, and Apple suggests it for elements whose frame the container can move, such as content in a scroll view. ([Apple: accessibilityFrameInContainerSpace](https://developer.apple.com/documentation/uikit/uiaccessibilityelement/accessibilityframeincontainerspace), checked 2026-12-01)
 
 ## Related
 

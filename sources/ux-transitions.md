@@ -55,9 +55,9 @@ Custom view controller transitions in UIKit: how modal presentation styles and t
 ## Derived pages
 
 <!-- generated:derived -->
-- [Custom view controller transitions](../wiki/custom-view-controller-transitions.md) · topic · pp.752-756, pp.758-761, pp.767-774
-- [Half-height sheets and detents](../wiki/sheets-and-detents.md) · topic · pp.771-772
-- [Modal presentation styles](../wiki/modal-presentation-styles.md) · topic · pp.756-758, p.761, p.768, p.772
+- [Custom view controller transitions](../wiki/custom-view-controller-transitions.md) (updated) · topic · pp.752-756, pp.758-761, pp.767-774
+- [Half-height sheets and detents](../wiki/sheets-and-detents.md) (updated) · topic · pp.771-772
+- [Modal presentation styles](../wiki/modal-presentation-styles.md) (updated) · topic · pp.756-758, p.761, p.768, p.772
 - [Transition coordinator](../wiki/uiviewcontrollertransitioncoordinator.md) · api · pp.767-771
 - [Transitioning delegate and animators](../wiki/uiviewcontrolleranimatedtransitioning.md) · api · pp.759-764, pp.768-771
 - [UIPresentationController](../wiki/uipresentationcontroller.md) · api · pp.764-768

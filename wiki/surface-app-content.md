@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-spotlight pp.1325-1333, tech-siri-shortcuts pp.1291-1298, tech-widgetkit pp.1378-1382, tech-quick-actions pp.1338-1340, ux-handoff pp.913-916, tech-heart pp.1014-1016, tech-notifications p.1222]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -48,6 +49,15 @@ Pick the surface by what the content is. One piece of content can use several su
 - Touching and holding the app icon shows the quick actions above the system's own rows. [@tech-quick-actions p.1338]
 - With the prerequisites met, the other device offers the Handoff prompt while the flow is open. [@ux-handoff pp.914-915]
 - Any widget passes the [Widget checklist](widget-checklist.md).
+
+## Since the book
+
+- **Apple docs:** Before you start (SiriKit): Apple now describes SiriKit, Intents and IntentsUI as legacy support and points modern Siri and Apple Intelligence integration to the App Intents framework. See [App Shortcuts](app-shortcuts.md). ([Apple: SiriKit](https://developer.apple.com/documentation/sirikit), checked 2026-12-01)
+- **Book gap:** Before you start (Live Activities): ActivityKit (iOS 16.1) shares live updates of an event over a few hours as a Live Activity on the Lock Screen, in the Dynamic Island and in other places. Its interface is built in a widget extension with WidgetKit and SwiftUI, but it gets updates from the app through ActivityKit or from a server through ActivityKit push notifications, not from a timeline. ([Apple: ActivityKit](https://developer.apple.com/documentation/activitykit), [Apple: Live Activities](https://developer.apple.com/design/human-interface-guidelines/live-activities), checked 2026-12-01)
+- **Apple docs:** Step 1: use `CSSearchableIndex.default()` only for prototyping and testing: it neither protects data nor supports batch updates. In production, create a named index with `init(name:)` or `init(name:protectionClass:)`. See [Core Spotlight indexing](cssearchableindex.md). ([Apple: default()](https://developer.apple.com/documentation/corespotlight/cssearchableindex/default()), checked 2026-12-01)
+- **Apple docs:** Step 2: Apple now says to set `isEligibleForSearch` only if the app is not yet using App Intents, and to set it to false when the app already indexes `AppEntity` types. See [Spotlight search](spotlight.md). ([Apple: isEligibleForSearch](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforsearch), checked 2026-12-01)
+- **HIG, 2026-06:** Steps 4 and 5: to surface functionality common to many apps, the HIG now says to consider adopting app schemas, so Siri and Apple Intelligence can surface the actions without individual App Shortcuts; App Shortcuts stay useful for unique features or content no schema covers. See [App Shortcuts](app-shortcuts.md). ([Apple: App Shortcuts (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts), checked 2026-12-01)
+- **iOS 26:** Step 9: app intents that open the app are a new arrival to route: a UIKit scene delegate adopts `AppIntentSceneDelegate` to receive them, and SwiftUI handles a `TargetContentProvidingIntent` with `onAppIntentExecution(_:perform:)`. See [Where launches and hand-ins arrive](scene-entry-points.md). ([Apple: AppIntentSceneDelegate](https://developer.apple.com/documentation/appintents/appintentscenedelegate), [Apple: onAppIntentExecution(_:perform:)](https://developer.apple.com/documentation/swiftui/view/onappintentexecution(_:perform:)), checked 2026-12-01)
 
 ## Related
 

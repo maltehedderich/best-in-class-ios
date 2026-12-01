@@ -1,0 +1,173 @@
+cluster: tech-drag-drop
+checked: 2026-12-01
+pages:
+  - slug: drag-and-drop
+    currency: updated
+    claims:
+      - id: tech-drag-and-drop:V1
+        verdict: changed
+        note: "SwiftUI drag and drop has grown since iOS 16: DropSession-based dropDestination (iOS 26); drag containers, drag and drop configurations and reorderContainer (iOS 27)."
+        source: https://developer.apple.com/documentation/swiftui/drag-and-drop
+      - id: tech-drag-and-drop:V5
+        verdict: not-on-page
+        note: "The page only links Spring loading; it does not describe the back button."
+      - id: tech-scenes:V8
+        verdict: not-on-page
+        note: "The page does not mention newDocument or openDocument."
+      - id: tech-drag-and-drop:V4
+        verdict: holds
+        note: "The HIG sets no cap: on iPadOS people add items to a drag, gathering as many as their fingers can handle; the delegate method documents none either."
+        source: https://developer.apple.com/design/human-interface-guidelines/drag-and-drop
+      - id: tech-drag-and-drop:V6
+        verdict: not-on-page
+        note: "The page does not describe preview shapes or the copy badge."
+      - id: tech-scenes:V9
+        verdict: not-on-page
+        note: "The page does not mention pinch-to-open or UIWindowScene.ActivationInteraction."
+    questions:
+      - id: Q-9e8911
+        verdict: answered
+        note: "Undo part: register the drop's reverse with UndoManager registerUndo(withTarget:handler:); the HIG prefers undoable drops. The flocking sample's empty-string provider is about the book's code."
+        source: https://developer.apple.com/documentation/foundation/undomanager/registerundo(withtarget:handler:)
+    extra: 0
+  - slug: uidraginteraction
+    currency: updated
+    claims:
+      - id: tech-drag-and-drop:V1
+        verdict: not-on-page
+        note: "The page routes SwiftUI screens to another page without comparing the frameworks."
+      - id: tech-drag-and-drop:V2
+        verdict: not-on-page
+        note: "drag-and-drop-swiftui owns the Transferable preference."
+      - id: tech-drag-and-drop:V4
+        verdict: holds
+        note: "dragInteraction(_:itemsForAddingTo:withTouchAt:) is current and documents no limit; the HIG speaks of as many items as fingers can handle."
+        source: https://developer.apple.com/documentation/uikit/uidraginteractiondelegate/draginteraction(_:itemsforaddingto:withtouchat:)
+      - id: tech-drag-and-drop:V6
+        verdict: unverified
+        note: "UIDropOperation.copy and UIDragPreviewParameters do not describe the copy badge or the default preview shape."
+    questions:
+      - id: Q-51a144
+        verdict: answered
+        note: "UITargetedDragPreview is returned from dragInteraction(_:previewForLifting:session:), dragInteraction(_:previewForCancelling:withDefault:) and dropInteraction(_:previewForDropping:withDefault:). The page is at 150 lines, so the bullet is in handoff."
+        source: https://developer.apple.com/documentation/uikit/uidropinteractiondelegate/dropinteraction(_:previewfordropping:withdefault:)
+      - id: Q-cd9540
+        verdict: not-currency
+        note: "About splitting the wiki page, not about iOS."
+      - id: Q-6d8acd
+        verdict: not-currency
+        note: "About Related lines and page length, not about iOS."
+    extra: 2
+  - slug: drag-and-drop-swiftui
+    currency: updated
+    claims:
+      - id: tech-drag-and-drop:V2
+        verdict: holds
+        note: "SwiftUI's Drag and drop collection still says to prefer transferable items in Swift."
+        source: https://developer.apple.com/documentation/swiftui/drag-and-drop
+      - id: tech-drag-and-drop:V6
+        verdict: not-on-page
+        note: "The page does not describe default preview shapes or the copy badge."
+    questions:
+      - id: Q-ef3d2a
+        verdict: not-currency
+        note: "About the bodies of the book's own samples (the comment in onDrop, the ignored items and location)."
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About page line counts in the wiki, not about iOS."
+    extra: 4
+  - slug: table-view-drag-and-drop
+    currency: updated
+    claims:
+      - id: tech-drag-and-drop:V3
+        verdict: changed
+        note: "Tables still need the subclass (UITableViewDiffableDataSource has no reorder handlers), but a diffable collection view reorders through reorderingHandlers since iOS 14."
+        source: https://developer.apple.com/documentation/uikit/uicollectionviewdiffabledatasource-9tqpa/reorderinghandlers-swift.struct
+      - id: tech-drag-and-drop:V4
+        verdict: not-on-page
+        note: "The page does not mention an item limit."
+      - id: tech-drag-and-drop:V6
+        verdict: unverified
+        note: "The page implies square default row previews; UIDragPreviewParameters does not document the default shape."
+    questions:
+      - id: Q-a9f5a3
+        verdict: answered
+        note: "UICollectionViewDragDelegate and UICollectionViewDropDelegate; outside drops are consumed in performDropWith from the coordinator's items, with placeholder rows while data loads."
+        source: https://developer.apple.com/documentation/uikit/uitableviewdropdelegate/tableview(_:performdropwith:)
+    extra: 1
+  - slug: nsitemprovider
+    currency: updated
+    claims:
+      - id: tech-drag-and-drop:V1
+        verdict: not-on-page
+        note: "The page does not compare SwiftUI and UIKit drag and drop."
+      - id: tech-extensions:V3
+        verdict: not-on-page
+        note: "The page does not describe enabling extensions in the share sheet."
+      - id: tech-extensions:V4
+        verdict: not-on-page
+        note: "The page does not describe Xcode's share extension template."
+      - id: tech-live-photos:V3
+        verdict: not-on-page
+        note: "The page names no kUTType constants or UIImagePickerController media types."
+    questions:
+      - id: Q-09dc41
+        verdict: answered
+        note: "NSItemProviderWriting needs writableTypeIdentifiersForItemProvider and loadData(withTypeIdentifier:forItemProviderCompletionHandler:); NSItemProviderReading needs readableTypeIdentifiersForItemProvider and object(withItemProviderData:typeIdentifier:); register(_:) takes a Transferable."
+        source: https://developer.apple.com/documentation/foundation/nsitemproviderwriting
+    extra: 1
+  - slug: uiviewcontrollerrepresentable
+    currency: updated
+    claims:
+      - id: tech-safari:V3
+        verdict: not-on-page
+        note: "The page does not describe the Safari view's bars."
+      - id: ux-quick-look:V2
+        verdict: not-on-page
+        note: "The page does not describe Quick Look's bars."
+      - id: tech-cloudkit:V5
+        verdict: holds
+        note: "UICloudSharingController is current and SwiftUI has no view for it; CKShareTransferRepresentation (iOS 16) offers a ShareLink route, sent to cloudkit-sharing."
+        source: https://developer.apple.com/documentation/uikit/uicloudsharingcontroller
+      - id: tech-cloudkit:V6
+        verdict: holds
+        note: "windowScene(_:userDidAcceptCloudKitShareWith:) is current; its page says a SwiftUI app must add scene and application delegates to use it."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:userdidacceptcloudkitsharewith:)
+      - id: tech-live-photos:V4
+        verdict: not-on-page
+        note: "The page does not describe the Photos app."
+      - id: tech-pencilkit:V2
+        verdict: holds
+        note: "PencilKit documents no SwiftUI canvas view; PKCanvasView remains a UIKit view."
+        source: https://developer.apple.com/documentation/pencilkit/pkcanvasview
+      - id: tech-safari:V4
+        verdict: not-on-page
+        note: "The page links the Safari page for why the controller is not pushed."
+      - id: a11y-custom-content:V2
+        verdict: not-on-page
+        note: "axcustomcontent owns the iOS 15 modifier claim."
+      - id: ux-data-io:V5
+        verdict: not-on-page
+        note: "The page does not name the share glyph."
+    questions:
+      - id: Q-496628
+        verdict: answered
+        note: "UIHostingController (iOS 13) hosts a SwiftUI view in UIKit; UIHostingConfiguration (iOS 16) for cells."
+        source: https://developer.apple.com/documentation/swiftui/uihostingcontroller
+    extra: 1
+handoff:
+  - slug: uidraginteraction
+    note: "Did not fit (page at 150 lines). Book gap for Q-51a144: a UITargetedDragPreview (a preview plus its UIDragPreviewTarget) is what the delegates return from dragInteraction(_:previewForLifting:session:), dragInteraction(_:previewForCancelling:withDefault:) and dropInteraction(_:previewForDropping:withDefault:); returning nil skips the lift animation or fades the drop preview."
+    source: https://developer.apple.com/documentation/uikit/uidraginteractiondelegate/draginteraction(_:previewforlifting:session:)
+  - slug: uidraginteraction
+    note: "Did not fit. iOS 27: UIDragInteraction.allowsPointerDragBeforeLiftDelay controls whether pointer-initiated drags begin before the lift delay; set it to false in gesture-rich views such as a canvas. Default true on iOS."
+    source: https://developer.apple.com/documentation/uikit/uidraginteraction/allowspointerdragbeforeliftdelay
+  - slug: nsextensioncontext
+    note: "iOS 27: Apple's documentation marks NSItemProvider loadItem(forTypeIdentifier:options:completionHandler:), which the extension sample prints, deprecated and names loadObject(ofClass:completionHandler:) instead."
+    source: https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)
+  - slug: cloudkit-sharing
+    note: "Book gap: since iOS 16 a Transferable item can offer a CKShare through CKShareTransferRepresentation, a SwiftUI route to share CloudKit data next to the wrapped UICloudSharingController."
+    source: https://developer.apple.com/documentation/cloudkit/cksharetransferrepresentation
+  - slug: sfsafariviewcontroller
+    note: "iOS 26: SwiftUI opens links in an in-app browser without a wrapper via onOpenURL(prefersInApp:) and OpenURLAction callAsFunction(_:prefersInApp:). Also relevant to safari-view-controller."
+    source: https://developer.apple.com/documentation/swiftui/view/onopenurl(prefersinapp:)

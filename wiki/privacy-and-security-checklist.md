@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-security pp.1257-1275, tech-url-schemes pp.1414-1415, tech-safari p.1290]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,11 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Every URL the app handles is checked for malformation, and each of its parameters is validated before the app acts on it. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md) · [Handling incoming URLs](url-scheme-handling.md)
 - [ ] No URL, including ones the app never documented, can do damage or reach user data. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md)
 - [ ] No URL scheme deletes or removes an account; the book advises against such schemes, since anyone could call them. [@tech-url-schemes p.1414] → [Custom URL schemes](custom-url-schemes.md)
+
+## Since the book
+
+- **iOS 17:** The text input item: `UITextContentType` gained birthdate and card types (`birthdate`, `creditCardExpiration`, `creditCardSecurityCode` and others), so more inputs now have a type to set. See [Text content types](text-content-types.md). ([Apple: UITextContentType](https://developer.apple.com/documentation/uikit/uitextcontenttype), checked 2026-12-01)
+- **Apple docs:** The Incoming URLs items: a reverse DNS identifier does not stop other apps from registering the same scheme and handling its links; Apple strongly recommends Universal Links for links that belong to your website. See [Custom URL schemes](custom-url-schemes.md). ([Apple: Defining a custom URL scheme for your app](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app), checked 2026-12-01)
 
 ## Related
 

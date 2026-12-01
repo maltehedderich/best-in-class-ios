@@ -1,0 +1,211 @@
+cluster: tooling-journal
+checked: 2026-12-01
+pages:
+  - slug: developer-tooling
+    currency: current
+    claims: []
+    questions: []
+    extra: 0
+  - slug: launch-arguments
+    currency: updated
+    claims:
+      - id: journal-environment:V2
+        verdict: holds
+        note: "Apple's focus article documents only -UIFocusLoggingEnabled; the other arguments on the page appear on no Apple documentation page, so they remain undocumented."
+        source: https://developer.apple.com/documentation/uikit/debugging-focus-issues-in-your-app
+      - id: ux-keyboards:V8
+        verdict: unverified
+        note: "Neither -UIFocusLookDebuggerEnabled nor -UIFocusLoopDebuggerEnabled appears in Apple's documentation; the bullet adds what Apple documents (-UIFocusLoggingEnabled, UIFocusDebugger)."
+      - id: ux-localization:V2
+        verdict: changed
+        note: "Run > Options names the menus App Language and App Region (the screenshot's spelling), not Application Region."
+        source: https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app
+      - id: journal-environment:V1
+        verdict: holds
+        note: "Launch arguments and environment variables go on the Arguments tab of the Run (also Test, Profile) action of Edit Scheme."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+      - id: ux-localization:V3
+        verdict: unverified
+        note: "Apple's localization articles do not document -AppleLocale, -AppleLanguages, -NSForceRightToLeftWritingDirection, -NSShowNonLocalizedStrings or -NSDoubleLocalizedString; they document scheme options and pseudolanguages for the same tests."
+      - id: ux-localization:V4
+        verdict: unverified
+        note: "Apple says a device's Language & Region change applies system-wide but says nothing about a reboot."
+      - id: ux-localization:V7
+        verdict: not-on-page
+        note: "The page says nothing about PreviewProvider; previews belong to testing-localization."
+    questions:
+      - id: Q-0c33c3
+        verdict: undocumented
+        note: "Apple's scheme article says only that Xcode passes the arguments to the process; the one argument Apple documents (-UIFocusLoggingEnabled) takes YES. No list of valueless arguments."
+    extra: 2
+  - slug: environment-variables
+    currency: current
+    claims:
+      - id: journal-environment:V2
+        verdict: not-on-page
+        note: "The claim is about launch arguments, which launch-arguments owns."
+      - id: journal-environment:V3
+        verdict: unverified
+        note: "Apple documents _XCAppClipURL (App Clip testing article) and a Zombie Objects scheme option, but no page names NSZombieEnabled, LIBDISPATCH_COOPERATIVE_POOL_STRICT or CI_PRINT_TREE."
+      - id: ux-launch-time:V7
+        verdict: not-on-page
+        note: "The page does not mention MetricKit."
+      - id: ux-launch-time:V8
+        verdict: not-on-page
+        note: "The page makes no claim about SwiftUI launch documentation."
+      - id: ux-launch-time:V9
+        verdict: unverified
+        note: "The DYLD_ variables live in the dyld man page; Apple's launch-time article covers dyld and the dyld Activity instrument but lists no variables."
+      - id: journal-environment:V1
+        verdict: holds
+        note: "Environment variables go on the Arguments tab of the scheme's Run, Test or Profile action; Xcode exports them before it runs the process."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+    questions: []
+    extra: 1
+  - slug: info-plist-keys
+    currency: updated
+    claims:
+      - id: journal-plist-keys:V2
+        verdict: changed
+        note: "Apple: alternative names work only for apps with an Intents extension; array of up to three dictionaries per localization. SiriKit now gives legacy support, App Intents is the modern route."
+        source: https://developer.apple.com/documentation/sirikit/specifying-synonyms-for-your-app-name
+      - id: journal-plist-keys:V3
+        verdict: holds
+        note: "Without the key App Store Connect asks the export compliance questions on every upload; NO means no or only exempt encryption."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption
+      - id: journal-plist-keys:V5
+        verdict: changed
+        note: "Apple lists platforms iphoneos, macos, tvos, visionos, watchos (and others) and devices including applevision; both qualifiers are optional."
+        source: https://developer.apple.com/documentation/bundleresources/managing-your-app-s-information-property-list
+      - id: journal-plist-keys:V1
+        verdict: changed
+        note: "Xcode generates the property list from INFOPLIST_KEY_ build settings, so most projects have no file; keys are edited in the target's Info pane, purpose strings in Signing & Capabilities."
+        source: https://developer.apple.com/documentation/bundleresources/managing-your-app-s-information-property-list
+      - id: journal-plist-keys:V4
+        verdict: holds
+        note: "Xcode shows readable key names by default; Control-click and check Raw Keys and Values for the raw ones."
+        source: https://developer.apple.com/documentation/xcode/editing-property-list-files
+    questions:
+      - id: Q-4298b6
+        verdict: answered
+        note: "Apple gives the introducing release for six keys (bullet). INAlternativeAppNames, UIDocumentPickerModes and CoreSpotlightContinuation have no key page; the samples part is about the book."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uiwhitepointadaptivitystyle
+    extra: 2
+  - slug: simctl
+    currency: updated
+    claims:
+      - id: tech-notifications:V1
+        verdict: holds
+        note: "Xcode 11.4 added simulated pushes: drag an APNs file with a Simulator Target Bundle key onto the simulator, or use simctl push. No later note removes it."
+        source: https://developer.apple.com/documentation/xcode-release-notes/xcode-11_4-release-notes
+    questions:
+      - id: Q-f57357
+        verdict: answered
+        note: "xcode-select --print-path prints the developer directory; Xcode > Settings > Locations shows the version. Apple documents no simctl version command."
+        source: https://developer.apple.com/documentation/xcode/configuring-command-line-tools-settings
+      - id: Q-f22b6e
+        verdict: undocumented
+        note: "developer.apple.com documents none of these outputs or where diagnose writes; Apple points to xcrun simctl help."
+    extra: 1
+  - slug: vmmap
+    currency: current
+    claims:
+      - id: journal-vmmap:V2
+        verdict: holds
+        note: "Apple: iOS measures memory as pages in use times the page size, typically 16 KB; jetsam reports show 16,384 bytes."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-memory-use
+      - id: journal-vmmap:V1
+        verdict: unverified
+        note: "No Apple page dates compressed memory to iOS 7."
+      - id: journal-vmmap:V3
+        verdict: unverified
+        note: "No Apple documentation page describes Debug > Attach to Process."
+      - id: journal-vmmap:V4
+        verdict: unverified
+        note: "vmmap's flags and columns are in its man page, not on developer.apple.com."
+      - id: journal-vmmap:V5
+        verdict: holds
+        note: "Apple's memory article documents the Allocations instrument; the Xcode 27 release notes still name the VM Tracker instrument."
+        source: https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes
+    questions:
+      - id: Q-4bf7bd
+        verdict: answered
+        note: "Export: Debug Memory Graph, then File > Export Memory Graph (also the ux-performance handoff). The summary columns are not documented on developer.apple.com."
+        source: https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use
+    extra: 0
+  - slug: plutil
+    currency: current
+    claims:
+      - id: journal-plutil:V1
+        verdict: unverified
+        note: "plutil is documented only in its man page; no developer.apple.com page covers its location or its swift and objc output."
+    questions:
+      - id: Q-c727e0
+        verdict: undocumented
+        note: "Searched Xcode and Bundle Resources documentation and the property list articles; none documents plutil's options."
+    extra: 0
+  - slug: xcode-schemes
+    currency: updated
+    claims:
+      - id: journal-schemes:V1
+        verdict: holds
+        note: "Apple: Manual Order is deprecated, don't use it; choose Dependency Order."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+      - id: journal-schemes:V2
+        verdict: holds
+        note: "Apple still lists the building, testing, running, analyzing, profiling and archiving actions of a scheme."
+        source: https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback
+      - id: journal-schemes:V3
+        verdict: changed
+        note: "Since Xcode 16 a new project asks for a testing system (Swift Testing or XCTest); a default test plan still covers the scheme's tests."
+        source: https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project
+      - id: journal-schemes:V4
+        verdict: changed
+        note: "Apple ties the APNs environment to the aps-environment entitlement set from the provisioning profile, not to the build configuration."
+        source: https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment
+      - id: journal-schemes:V5
+        verdict: holds
+        note: "Instruments has a SwiftUI template and Swift Concurrency instruments; Time Profiler remains."
+        source: https://developer.apple.com/documentation/updates/xcode
+      - id: tech-quick-actions:V6
+        verdict: holds
+        note: "Run > Info still has a Launch attribute to launch the app at another time than after the build, plus Debug Executable."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+    questions:
+      - id: Q-953e21
+        verdict: answered
+        note: "Default test plan, Edit Test Plan, New Test Plan and Manage Test Plans menu paths."
+        source: https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback
+    extra: 0
+  - slug: development-assets
+    currency: current
+    claims:
+      - id: journal-assets:V1
+        verdict: unverified
+        note: "Apple's preview article documents Development Assets but not whether a new project gets a Preview Assets catalog by default."
+      - id: journal-assets:V2
+        verdict: holds
+        note: "General tab of the target, scroll down to Development Assets, click Add."
+        source: https://developer.apple.com/documentation/xcode/adding-previews-to-your-interface-files
+    questions:
+      - id: Q-47e2b8
+        verdict: answered
+        note: "Archive and install builds exclude DEVELOPMENT_ASSET_PATHS content, and NSDataAsset(name:bundle:) returns nil when the data set is missing."
+        source: https://developer.apple.com/documentation/xcode/build-settings-reference
+    extra: 0
+  - slug: focus-for-side-projects
+    currency: current
+    claims: []
+    questions: []
+    extra: 0
+  - slug: book-scope
+    currency: updated
+    claims:
+      - id: intro-how-to-use:V1
+        verdict: unverified
+        note: "Whether SwiftUI still 'lacks in areas' is a judgment no Apple page settles; the page already reads it as the state of SwiftUI at the time."
+    questions:
+      - id: Q-66a85a
+        verdict: not-currency
+        note: "Which iOS release the edition targets is about the book; the bullet gives the releases since and the current one."
+    extra: 1

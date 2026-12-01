@@ -50,9 +50,9 @@ User experience of in-app purchases and subscriptions: sell the value of the pai
 
 <!-- generated:derived -->
 - [Paywall design](../wiki/paywall-design.md) · topic · pp.688-693, pp.700-701, pp.704-706
-- [Refunds, subscription status and trial timelines](../wiki/subscription-management.md) · topic · pp.701-704
+- [Refunds, subscription status and trial timelines](../wiki/subscription-management.md) (updated) · topic · pp.701-704
 - [When to show the paywall](../wiki/paywall-timing.md) · topic · pp.693-700
-- [Add a paywall](../wiki/add-a-paywall.md) · playbook · pp.688-706
-- [Build the first-run experience](../wiki/first-run-experience.md) · playbook · pp.693-704
-- [Paywall checklist](../wiki/paywall-checklist.md) · checklist · pp.688-706
+- [Add a paywall](../wiki/add-a-paywall.md) (updated) · playbook · pp.688-706
+- [Build the first-run experience](../wiki/first-run-experience.md) (superseded) · playbook · pp.693-704
+- [Paywall checklist](../wiki/paywall-checklist.md) (updated) · checklist · pp.688-706
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-images pp.152-162, a11y-dynamic-type p.203]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -83,6 +84,12 @@ imgView.heightAnchor.constraint(greaterThanOrEqualToConstant: 64).isActive = tru
 - At an accessibility size, touch and hold a bar button item: the modal should show its glyph and title. [@a11y-images p.155]
 
 The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Since the book
+
+- **Book gap:** Apple's reference settles what image adjusting covers: when `adjustsImageSizeForAccessibilityContentSizeCategory` is `true`, the object scales its image to the accessibility content size categories; when `false`, it shows the image at the regular content sizes. Set it to `true` typically only when the image contains vector data that scales well. ([Apple: adjustsImageSizeForAccessibilityContentSizeCategory](https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting/adjustsimagesizeforaccessibilitycontentsizecategory), [Apple: UIAccessibilityContentSizeCategoryImageAdjusting](https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting), checked 2026-12-01)
+- **Book gap:** `largeContentSizeImage` on `UIBarItem` defaults to `nil`, and UIKit then scales the item's `image`. Any other view joins the large content viewer with `showsLargeContentViewer`, `largeContentImage` and a `UILargeContentViewerInteraction`; SwiftUI has `accessibilityShowsLargeContentViewer()`. Apple reserves the viewer for items that must stay small, such as tab bar buttons. ([Apple: largeContentSizeImage](https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimage), [Apple: UILargeContentViewerInteraction](https://developer.apple.com/documentation/uikit/uilargecontentviewerinteraction), [Apple: UILargeContentViewerItem](https://developer.apple.com/documentation/uikit/uilargecontentvieweritem), [Apple: accessibilityShowsLargeContentViewer()](https://developer.apple.com/documentation/swiftui/view/accessibilityshowslargecontentviewer()), checked 2026-12-01)
+- **Book gap:** In SwiftUI, SF Symbols scale with Dynamic Type automatically; to scale the frame of another image, use a `ScaledMetric` value, optionally relative to a text style. ([Apple: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Apple: ScaledMetric](https://developer.apple.com/documentation/swiftui/scaledmetric), checked 2026-12-01)
 
 ## Related
 

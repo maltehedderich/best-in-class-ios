@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-adaptable pp.232-236, a11y-preferences pp.275-277, a11y-notifications pp.254-255]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -103,6 +104,12 @@ The view controller subscribes to the same publisher and picks the text color: `
 ## How to test
 
 Open the screen on a device, switch to Settings, toggle Reduce Transparency and return: the blur should go, or come back, at once, and the text should stay readable [@a11y-adaptable p.234; @a11y-adaptable p.236]. Check the text against its new background with [Color contrast](color-contrast.md).
+
+## Since the book
+
+- **iOS 26:** Liquid Glass changes its appearance when Reduce Transparency or Increase Contrast is on, and standard components adapt automatically. Test your own blurs and custom elements with the setting on. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), checked 2026-12-01)
+- **iOS 26:** In the HIG, controls and navigation that float above content, like the book's bar, form a functional layer on Liquid Glass; standard materials remain for the content layer, where thicker ones give better contrast. SwiftUI's `Material` still offers `ultraThinMaterial` and `ultraThickMaterial`. ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple: ultraThinMaterial](https://developer.apple.com/documentation/swiftui/shapestyle/ultrathinmaterial), [Apple: ultraThickMaterial](https://developer.apple.com/documentation/swiftui/shapestyle/ultrathickmaterial), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)` deprecated (iOS 27.3, in beta on the check date) in favor of `foregroundStyle(_:)`. ([Apple: foregroundColor(_:)](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)), checked 2026-12-01)
 
 ## Related
 

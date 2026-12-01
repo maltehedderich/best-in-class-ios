@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1406]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -67,6 +68,12 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] An intent that people run over and over and that powers the widget is donated, through `IntentDonationManager` or `donate()` on the intent. [@tech-widgetkit pp.1402-1403] → [Smart Stack relevance](smart-stack-relevance.md)
 - [ ] **Consider:** An intent that will matter at a known later time is declared as a `RelevantIntent` with that date range. [@tech-widgetkit pp.1403-1404] → [Smart Stack relevance](smart-stack-relevance.md)
 - [ ] **Consider:** Entries whose importance changes over time carry a `TimelineEntryRelevance` score. [@tech-widgetkit p.1405] → [Smart Stack relevance](smart-stack-relevance.md)
+
+## Since the book
+
+- **iOS 26:** The `widgetFamily` layout item: in the clear and tinted Home Screen appearances (Liquid Glass), the system renders the widget in the `accented` rendering mode, removes its background and tints its content white. Read `widgetRenderingMode` from the environment, adjust the layout for that mode, and group views with `widgetAccentable(_:)`; see [Widgets](widgets.md). ([Apple: Optimizing your widget for accented rendering mode and Liquid Glass](https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass), checked 2026-12-01)
+- **Apple docs:** The `RelevantIntent` item: Apple's Smart Stack article lists only relevance scores on timeline entries and donated intents as clues on iPhone and iPad; `RelevantIntent` with `RelevantIntentManager` is a clue for Apple Watch only. See [Smart Stack relevance](smart-stack-relevance.md). ([Apple: Increasing the visibility of widgets in Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks), checked 2026-12-01)
+- **iOS 18:** The **Run:** item on adding the widget: Apple's guide adds a widget through Edit, not a + button: touch and hold the Home Screen background until the apps jiggle, tap Edit, then Add Widget. See [Widgets](widgets.md). ([Apple Support: Add, edit, and remove widgets on iPhone](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios), checked 2026-12-01)
 
 ## Related
 

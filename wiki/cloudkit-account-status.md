@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cloudkit p.1059, tech-cloudkit pp.1074-1075, tech-cksyncengine p.1086, tech-cksyncengine p.1096, tech-cksyncengine pp.1099-1100]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,11 @@ case .accountChange(let change):
 - The status query is printed as `try?` on p.1059 and `try` on p.1075. Both forms read the same status; the first drops the error. [@tech-cloudkit p.1059; @tech-cloudkit p.1075]
 - **Not in the book:** the body of the `handleStatus` selector, and what to do for `restricted` or `noAccount` beyond not syncing. [@tech-cloudkit pp.1074-1075]
 - **Not in the book:** the clearing itself ("clear caches, reset store") and when to create the new engine after the reset. [@tech-cksyncengine p.1099]
+
+## Since the book
+
+- **Book gap:** `restricted` means Parental Controls or device management block the account; `noAccount` means the device has no iCloud account. On `temporarilyUnavailable`, do not delete cached data and do not queue CloudKit operations; wait for `CKAccountChanged` to report `available`. After each `CKAccountChanged`, call `accountStatus()` again. The container posts the notification on an arbitrary queue, and only once you have created a `CKContainer`. ([Apple: CKAccountStatus.temporarilyUnavailable](https://developer.apple.com/documentation/cloudkit/ckaccountstatus/temporarilyunavailable), [Apple: CKAccountStatus.restricted](https://developer.apple.com/documentation/cloudkit/ckaccountstatus/restricted), [Apple: CKAccountChanged](https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/ckaccountchanged), checked 2026-12-01)
+- **Book gap:** With `CKSyncEngine`, the change type is `signIn(currentUser:)`, `signOut(previousUser:)` or `switchAccounts(previousUser:currentUser:)`. On any account change the engine resets its own state and drops pending database and record zone changes, so queue them again where the new account needs them. Changes while the app was quit arrive as one event. The engine can be created with no account; it stays dormant until one signs in. ([Apple: CKSyncEngine.Event.AccountChange](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event/accountchange), [Apple: CKSyncEngine.Event.AccountChange.ChangeType](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5/event/accountchange/changetype-swift.enum), [Apple: CKSyncEngine](https://developer.apple.com/documentation/cloudkit/cksyncengine-5sie5), checked 2026-12-01)
 
 ## Related
 

@@ -47,9 +47,9 @@ A survey of Apple's machine learning frameworks rather than a deep dive into one
 ## Derived pages
 
 <!-- generated:derived -->
-- [Apple's machine learning frameworks](../wiki/machine-learning-frameworks.md) · topic · pp.1163-1172, p.1176, p.1179, p.1188
+- [Apple's machine learning frameworks](../wiki/machine-learning-frameworks.md) (updated) · topic · pp.1163-1172, p.1176, p.1179, p.1188
 - [Language identification with Natural Language](../wiki/nllanguagerecognizer.md) · api · pp.1171-1172, pp.1176-1179
 - [Sound classification](../wiki/snclassifysoundrequest.md) · api · pp.1181-1188
-- [Speech recognition](../wiki/sfspeechrecognizer.md) · api · pp.1179-1181
-- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) · api · pp.1172-1176
+- [Speech recognition](../wiki/sfspeechrecognizer.md) (updated) · api · pp.1179-1181
+- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) (updated) · api · pp.1172-1176
 <!-- /generated:derived -->

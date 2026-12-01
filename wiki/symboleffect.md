@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [ux-sf-symbols pp.964-968]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -74,6 +75,12 @@ Image(systemName: showSmartReplace ? "pencil.slash" : "pencil")
 - **Not in the book:** the declarations of `disappear`, `breathe` and `showSmartReplace`, what changes them, and what `isActive` and `value` do beyond the book's "on/off" and "a value and options suffice". The demo of every effect is in `SFSymbolsFig4View.swift`, which is named but not printed. [@ux-sf-symbols p.966]
 - **Not in the book:** how to choose the layers an effect animates; p.964 says effects can, and prints no API for it. [@ux-sf-symbols p.964]
 - **Not in the book:** code for `.variableColor` or its options; p.965 only lists them. [@ux-sf-symbols p.965]
+
+## Since the book
+
+- **iOS 26:** SF Symbols 7 adds Draw On and Draw Off, which draw a symbol in or out along its paths (`drawOn`, `drawOff`; whole symbol, by layer or individually). The HIG suggests them for progress, such as a download, or to reinforce a symbol's meaning. ([Apple: SF Symbols (HIG)](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), [Apple: drawOn](https://developer.apple.com/documentation/symbols/symboleffect/drawon), checked 2026-12-01)
+- **Book gap:** In code, magic replace is `magic(fallback:)` on `ReplaceSymbolEffect` (iOS 18): it prefers magic replace and plays the replace effect you pass when it is not possible. The HIG calls magic replace the default replace animation between related symbols. ([Apple: magic(fallback:)](https://developer.apple.com/documentation/symbols/replacesymboleffect/magic(fallback:)), [Apple: SF Symbols (HIG)](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), checked 2026-12-01)
+- **Book gap:** Most effects choose their layers with a `byLayer` or `wholeSymbol` variant. In SwiftUI, `symbolEffect(_:options:value:)` plays a discrete effect each time `value` changes, and `symbolEffect(_:options:isActive:)` runs an indefinite one while `isActive` is true. `variableColor` takes `iterative`, `cumulative`, `reversing`, `nonReversing`, `dimInactiveLayers` and `hideInactiveLayers`, and only affects symbols with variable color layers. ([Apple: symbolEffect(_:options:value:)](https://developer.apple.com/documentation/swiftui/view/symboleffect(_:options:value:)), [Apple: symbolEffect(_:options:isActive:)](https://developer.apple.com/documentation/swiftui/view/symboleffect(_:options:isactive:)), [Apple: VariableColorSymbolEffect](https://developer.apple.com/documentation/symbols/variablecolorsymboleffect), checked 2026-12-01)
 
 ## Related
 

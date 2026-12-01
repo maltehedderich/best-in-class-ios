@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-data-io pp.970-975, tech-airdrop pp.1046-1049, tech-spotlight pp.1333-1334]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -78,6 +79,11 @@ let attributeSet = CSSearchableItemAttributeSet(contentType: .bestInClassChapter
 - Receivers use the first type in your `Transferable` list that they support. The book's example puts the custom type first, and says you can start general or specific, depending on the use case. [@ux-data-io pp.974-975]
 - The Info tab steps are shown as screenshots; the exported identifier in them is `com.bicBookSeries2023.A-Best-in-Class-Tour`. [@tech-airdrop pp.1047-1048]
 - **Not in the book:** the p.975 `Transferable` sample uses a `.blogPost` type that the book never declares; the prose only says a custom type can be created. [@ux-data-io p.975]
+
+## Since the book
+
+- **iOS 17:** People can drop supported files onto the app's icon on the Home Screen to open them in the app; the file types come from the document types the `Info.plist` declares (`CFBundleDocumentTypes`). ([Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
+- **Book gap:** The Info tab writes `Info.plist` keys: exported types go in `UTExportedTypeDeclarations` (`UTTypeIdentifier`, `UTTypeConformsTo`, `UTTypeDescription`, `UTTypeTagSpecification` with `public.filename-extension`), document types in `CFBundleDocumentTypes` (`LSItemContentTypes`, `LSHandlerRank`). Apple adds: never prefix your own identifier with `public`, `dyn` or `com.apple`. ([Apple: Defining file and data types for your app](https://developer.apple.com/documentation/uniformtypeidentifiers/defining-file-and-data-types-for-your-app), [Apple: CFBundleDocumentTypes](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundledocumenttypes), checked 2026-12-01)
 
 ## Related
 

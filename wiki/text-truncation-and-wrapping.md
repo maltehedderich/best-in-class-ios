@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-text p.928, ux-text pp.932-934, a11y-dynamic-type pp.192-193]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -65,6 +66,11 @@ someLbl.minimumScaleFactor = 0.4
 ## How to test
 
 Compare the screen at a small and at a large text size. Everything readable at the small size must still be readable at the large one, without a trailing ellipsis as in "Customize Fe..". [@a11y-dynamic-type p.193] The ways to change the size are on [Testing Dynamic Type](dynamic-type-testing.md).
+
+## Since the book
+
+- **Book gap:** On a `UILabel`, `minimumScaleFactor` takes effect only when `adjustsFontSizeToFitWidth` is `true` (both default to off), and Apple intends this autoshrinking for single-line labels. ([Apple: adjustsFontSizeToFitWidth](https://developer.apple.com/documentation/uikit/uilabel/adjustsfontsizetofitwidth), [Apple: UILabel.minimumScaleFactor](https://developer.apple.com/documentation/uikit/uilabel/minimumscalefactor), checked 2026-12-01)
+- **Book gap:** SwiftUI text wraps by default: the `lineLimit` environment value is `nil`, so text uses as many lines as it needs until `lineLimit(_:)` caps it. In UIKit, `numberOfLines` defaults to 1, and 0 removes the limit. ([Apple: lineLimit](https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit), [Apple: numberOfLines](https://developer.apple.com/documentation/uikit/uilabel/numberoflines), checked 2026-12-01)
 
 ## Related
 

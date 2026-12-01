@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-purchases pp.688-693, ux-purchases pp.700-701, ux-purchases pp.704-706]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,13 @@ The book's reasoning behind the rules:
 
 - Ask of the paywall: does it only say "here is a price", or does it tell people why they would love the product? [@ux-purchases p.691]
 - Walk the copy through each purchase state (eligible for a trial, trial used, in a trial, up for reactivation). The book says StoreKit 2 makes these states easier to test than before. [@ux-purchases pp.704-705]
+
+## Since the book
+
+- **Book gap:** To read the purchase state, StoreKit offers `isEligibleForIntroOffer` on a product's `subscription` (it can be `true` even when no introductory offer is set up in App Store Connect), `Transaction.currentEntitlements` for what the customer is entitled to now, `Transaction.updates` for transactions made outside the app or on another device (Ask to Buy, offer codes, App Store purchases), and the subscription's `status`. A SwiftUI view can follow that status with `subscriptionStatusTask(for:priority:action:)`. ([Apple: isEligibleForIntroOffer](https://developer.apple.com/documentation/storekit/product/subscriptioninfo/iseligibleforintrooffer), [Apple: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements), [Apple: updates](https://developer.apple.com/documentation/storekit/transaction/updates), [Apple: subscriptionStatusTask(for:priority:action:)](https://developer.apple.com/documentation/swiftui/view/subscriptionstatustask(for:priority:action:)), checked 2026-12-01)
+- **Book gap:** The HIG lists what an in-app sign-up screen needs: the subscription's name, duration and what each period provides; the billing amount, localized for every territory; a way for existing subscribers to sign in or restore purchases; and links to the Terms of Service and Privacy Policy. With an introductory price, list that price, its duration and the standard price after it. It also says to show the total billing price of every purchase, use the system confirmation sheet without changing or copying it, and encourage a new subscription only from people who are not subscribers already. App Review asks apps to describe clearly what people get for the price before asking them to subscribe. ([Apple: Apple In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase), [Apple: App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), checked 2026-12-01)
+- **Book gap:** StoreKit has SwiftUI views that merchandise products with their localized names, descriptions, prices and a purchase button: `SubscriptionStoreView` for the options of one subscription group, `StoreView` for a set of products, `ProductView` for one (iOS 17). Since June 2024 the subscription store view takes custom control styles and picker layouts that leave room for taller marketing content. ([Apple: SubscriptionStoreView](https://developer.apple.com/documentation/storekit/subscriptionstoreview), [Apple: StoreKit updates](https://developer.apple.com/documentation/updates/storekit), [Apple: StoreView](https://developer.apple.com/documentation/storekit/storeview), [Apple: ProductView](https://developer.apple.com/documentation/storekit/productview), checked 2026-12-01)
+- **Book gap:** StoreKit Testing in Xcode (no App Store Connect setup, works offline) and the sandbox can both reset eligibility for introductory offers, clear the purchase history and speed up renewals, which lets you walk the copy through each purchase state. ([Apple: Testing at all stages of development with Xcode and the sandbox](https://developer.apple.com/documentation/storekit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox), checked 2026-12-01)
 
 ## Related
 

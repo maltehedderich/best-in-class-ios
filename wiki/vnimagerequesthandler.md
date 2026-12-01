@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [tech-machine-learning pp.1172-1176, tech-visionkit pp.1357-1358, tech-visionkit pp.1376-1378]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -73,6 +74,11 @@ do {
 - The sample's guard prints `error!` when `error == nil` but the results hold no face (the guard's other condition fails), which would force-unwrap `nil`. Not compiled here; kept as printed. [@tech-machine-learning p.1173]
 - The sample takes only `req.results?.first`, so it marks one face. [@tech-machine-learning p.1173]
 - **Not in the book:** the face sample sets no image orientation, and the chapter prints no code for the other Vision requests listed on pp.1169-1171. See [Apple's machine learning frameworks](machine-learning-frameworks.md). The VisionKit chapter prints one more, a text recognition request; see [Document scanning and text recognition](vndocumentcameraviewcontroller.md). [@tech-machine-learning pp.1173-1176]
+
+## Since the book
+
+- **iOS 18:** Vision's Swift-only API does the same work with `ImageRequestHandler` and `DetectFaceRectanglesRequest` on Swift concurrency, and converts a box with `NormalizedRect`'s `toImageCoordinates(_:origin:)`, whose origin defaults to the lower left. Apple files the sample's `VNImageRequestHandler`, `VNDetectFaceRectanglesRequest` and `VNImageRectForNormalizedRect` under the original API, which is not deprecated. ([Apple: Vision](https://developer.apple.com/documentation/vision), [Apple: ImageRequestHandler](https://developer.apple.com/documentation/vision/imagerequesthandler), [Apple: toImageCoordinates](https://developer.apple.com/documentation/vision/normalizedrect/toimagecoordinates(_:origin:)), checked 2026-12-01)
+- **Book gap:** For an image with a known orientation, create the handler with `init(cgImage:orientation:options:)` and pass its `CGImagePropertyOrientation`. ([Apple: init(cgImage:orientation:options:)](https://developer.apple.com/documentation/vision/vnimagerequesthandler/init(cgimage:orientation:options:)-63ojm), checked 2026-12-01)
 
 ## Related
 

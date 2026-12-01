@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-color pp.534-536]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -40,6 +41,11 @@ The book's reasoning: themes are fun for designers, who get to try many ideas, b
 - Don't judge the cost of a theme by screens like Fantastical's Appearance settings. Those are the cheap picker, not a theme. [@design-color p.535]
 - **Not in the book:** which edge cases make themes hard, or how to build one. [@design-color p.534]
 - **Not in the book:** code for the picker on these pages. The SwiftUI modifier that forces a scheme is on [Reading the interface style](interface-style.md). [@design-color p.535]
+
+## Since the book
+
+- **HIG:** The HIG says to avoid an app-specific appearance setting: people then have to adjust more than one setting, and may think the app is broken when it ignores their system choice. That is firmer than the author's preference for following the system. In rare cases, such as immersive media viewing, the HIG suggests a permanently dark appearance. ([Apple: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode), checked 2026-12-01)
+- **Book gap:** A light, dark or system picker maps to `preferredColorScheme(_:)` in SwiftUI, where `nil` defers to the system, and to `overrideUserInterfaceStyle` in UIKit, where `.unspecified` inherits the system style. ([Apple: preferredColorScheme](https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme%28_:%29), [Apple: overrideUserInterfaceStyle](https://developer.apple.com/documentation/uikit/uiviewcontroller/overrideuserinterfacestyle), checked 2026-12-01)
 
 ## Related
 

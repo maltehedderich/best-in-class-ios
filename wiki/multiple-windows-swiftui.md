@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [ipad]
 sources: [tech-scenes pp.1214-1216, tech-scenes pp.1219-1220]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -89,6 +90,11 @@ WindowGroup("Recipe Detail", for: Recipe.ID.self) { $recipeID in
 - The book prints `.\supportsMultipleWindows` for the key path; it means `\.supportsMultipleWindows`. The author could not confirm the value on visionOS. [@tech-scenes p.1216]
 - **Not in the book:** a sample of `openWindow(id:)` for a `Window`; p.1219 says `openWindow` can open a single window, and the only call printed passes a value. [@tech-scenes p.1219]
 - **Not in the book:** how the opened window's state is restored, beyond the `Hashable` and `Codable` requirement. [@tech-scenes pp.1219-1220]
+
+## Since the book
+
+- **Apple docs:** Apple documents `Window` for macOS and, since visionOS 26, visionOS only; it is not available on iOS or iPadOS. On iPad, use a `WindowGroup` with an `id` and open it with `openWindow(id:)`. ([Apple: Window](https://developer.apple.com/documentation/swiftui/window), checked 2026-12-01)
+- **Book gap:** `openWindow(id:)` opens the scene declared with the same `id`, and brings an open `Window` to the front. For a value-based `WindowGroup`, SwiftUI brings an existing window for the same value to the front, persists the binding's value for state restoration, and passes `nil` (or a default value you give the initializer) when it has no value. ([Apple: WindowGroup](https://developer.apple.com/documentation/swiftui/windowgroup), [Apple: openWindow](https://developer.apple.com/documentation/swiftui/environmentvalues/openwindow), checked 2026-12-01)
 
 ## Related
 

@@ -49,11 +49,11 @@ Hardware keyboard support on iPad rests on two things: keyboard shortcuts that p
 ## Derived pages
 
 <!-- generated:derived -->
-- [Hardware keyboard support](../wiki/hardware-keyboard-support.md) · topic · pp.877-885, pp.890-893
+- [Hardware keyboard support](../wiki/hardware-keyboard-support.md) (updated) · topic · pp.877-885, pp.890-893
 - [Keyboard focus and selection](../wiki/keyboard-focus-navigation.md) · topic · pp.886-887, pp.893-897
 - [keyboardShortcut](../wiki/keyboardshortcut.md) · api · pp.881-886
-- [UIKeyCommand and the menu builder](../wiki/uikeycommand.md) · api · pp.878-881, pp.887-893
-- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.877-887
-- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) · checklist · pp.877-897
-- [Launch arguments](../wiki/launch-arguments.md) · tool · pp.894-895
+- [UIKeyCommand and the menu builder](../wiki/uikeycommand.md) (updated) · api · pp.878-881, pp.887-893
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) (updated) · playbook · pp.877-887
+- [iPad readiness checklist](../wiki/ipad-readiness-checklist.md) (updated) · checklist · pp.877-897
+- [Launch arguments](../wiki/launch-arguments.md) (updated) · tool · pp.894-895
 <!-- /generated:derived -->

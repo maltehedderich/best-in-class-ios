@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [design-navigation pp.461-464]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -75,6 +76,13 @@ splitVc.setViewController(tabVC, for: .compact)
 
 - Run the app as the small Slide Over window on iPad: it should show the compact navigation, not the layout meant for a full screen. [@design-navigation p.464]
 - Compare with Photos: a sidebar at full width, a tab bar in a narrow window. [@design-navigation p.463]
+
+## Since the book
+
+- **iPadOS 18:** The iPad tab bar floats at the top and shares space with the navigation bar. With `sidebarAdaptable` in SwiftUI or `UITabBarController.Mode.tabSidebar` in UIKit, one list of tabs (`UITab`, grouped with `UITabGroup`) shows as a tab bar or a sidebar, and people can switch between the two. The HIG now suggests considering this tab bar first. For a sidebar without the tab bar option, it points to `NavigationSplitView` or `UISplitViewController`. ([Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), [Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), checked 2026-12-01)
+- **iPadOS 26:** Windows resize fluidly instead of snapping to preset sizes. Design the split view for narrow, compact and intermediate widths, and keep moving between the panes logical at each width. ([Apple: Split views](https://developer.apple.com/design/human-interface-guidelines/split-views), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **Book gap:** A plain `UISplitViewController()` has the classic `unspecified` style, and `setViewController(_:for:)` does not apply to it. Create a three-column split view with `init(style:)` and `tripleColumn`. The `compact` column takes any view controller, but a `UITabBarController` cannot go in the primary or supplementary column. ([Apple: UISplitViewController](https://developer.apple.com/documentation/uikit/uisplitviewcontroller), checked 2026-12-01)
+- **Book gap:** SwiftUI's split view is `NavigationSplitView`, with two or three columns. At narrow sizes, including Slide Over on iPad, it collapses its columns into one stack. On some platforms it adds a `sidebarToggle` toolbar item by default. ([Apple: NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview), checked 2026-12-01)
 
 ## Related
 

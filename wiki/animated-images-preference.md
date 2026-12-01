@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-settings pp.345-347, a11y-settings pp.353-354]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -98,6 +99,11 @@ var body: some View {
 ## How to test
 
 Switch off Settings → Accessibility → Motion → Animated Images, then open the screen: the GIF should hold still on its first frame [@a11y-settings p.345].
+
+## Since the book
+
+- **Book gap:** Apple's article on the setting says it controls animated images like GIFs, on the web and in apps. Register for `animatedImagesEnabledDidChangeNotification` and, when it fires, pause the animations of animated images if `animatedImagesEnabled` is `false`; the article does not say how to stop a running animation. `CGAnimateImageAtURLWithBlock` plays GIF and APNG files. ([Apple: Animated images](https://developer.apple.com/documentation/accessibility/animated-images), [Apple: CGAnimateImageAtURLWithBlock](https://developer.apple.com/documentation/imageio/cganimateimageaturlwithblock(_:_:_:)), checked 2026-12-01)
+- **Book gap:** SwiftUI has an environment value for the setting, `accessibilityPlayAnimatedImages` (iOS 17): when it is `false`, any presented image that contains animation should not play automatically. ([Apple: accessibilityPlayAnimatedImages](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityplayanimatedimages), checked 2026-12-01)
 
 ## Related
 

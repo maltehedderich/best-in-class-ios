@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-schemes pp.1448-1453", "journal-intro p.1421", "tech-quick-actions pp.1354-1355"]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,12 @@ To debug an app launch that something else triggers, such as a quick action, cho
 - Learning schemes from a colleague saved the author time for over a decade; the book treats a custom scheme as a skill worth passing on. [@journal-intro p.1421]
 - The book's tour uses a new Mac app project. [@journal-schemes p.1449]
 - **Not in the book:** how to create and attach a test plan; p.1451 only says the Test action is where you manage it. [@journal-schemes p.1451]
+
+## Since the book
+
+- **Xcode 16:** A new project asks for a Testing System: Swift Testing with XCTest UI tests, or XCTest for unit and UI tests. Xcode adds a "Tests" and a "UITests" target either way. ([Apple: Adding tests to your Xcode project](https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project), checked 2026-12-01)
+- **Apple docs:** The push environment follows the `aps-environment` entitlement, which Xcode sets from the provisioning profile: a development profile uses `development` (sandbox), a production profile and TestFlight use `production`. Apple ties it to the profile, not to the build configuration. ([Apple: APS Environment Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment), checked 2026-12-01)
+- **Book gap:** Xcode creates a default test plan with all tests of the scheme's test targets. Edit it with Product > Scheme > Edit Test Plan, add one with Product > Test Plan > New Test Plan, and pick the scheme's default under Manage Test Plans. Since Xcode 16 a plan can select Swift Testing tests by tag. ([Apple: Improving code assessment by organizing tests into test plans](https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback), checked 2026-12-01)
 
 ## Related
 

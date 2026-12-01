@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-fidelity pp.433-434, ux-onboarding pp.618-619, a11y-dynamic-type pp.192-194, ux-reloading-data pp.866-867, ux-search p.718]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -54,6 +55,12 @@ The book asks these questions of Apple's "rule of three" onboarding, arguably th
 - [ ] **Run:** Launched in landscape, the first screen still reads and works. [@ux-onboarding p.618] → [Onboarding](onboarding.md)
 - [ ] **Run:** With the maximum Dynamic Type setting on, each screen still reads and scrolls. [@ux-onboarding pp.618-619] → [Onboarding](onboarding.md)
 - [ ] Each screen scrolls, responds to accessibility settings and adapts to different view sizes. [@ux-onboarding p.619] → [Onboarding](onboarding.md)
+
+## Since the book
+
+- **iOS 26:** For the design file items, draw the mockups from current components: standard bars, sheets and controls adopted Liquid Glass, so a file built from older ones no longer matches what the app will show. The HIG points to Apple Design Resources for templates; see [High or low fidelity](high-or-low-fidelity.md). ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
+- **HIG:** For the right-to-left item, align a paragraph (three or more lines) to match its own language, not the interface direction; one- and two-line text follows the current context; see [Text direction and length across languages](text-direction-and-length.md). ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), checked 2026-12-01)
+- **iOS 27.3 (beta):** For the layout items under Text size, in SwiftUI code Apple's documentation marks the `sizeCategory` environment value deprecated; read `dynamicTypeSize` instead, which offers `isAccessibilitySize`; see [Layouts that survive large text](dynamic-type-layout.md). ([Apple: sizeCategory](https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory), [Apple: isAccessibilitySize](https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize), checked 2026-12-01)
 
 ## Related
 

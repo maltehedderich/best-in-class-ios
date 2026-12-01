@@ -1,0 +1,186 @@
+cluster: tech-media
+checked: 2026-12-01
+pages:
+  - slug: live-photos
+    currency: updated
+    claims:
+      - id: tech-live-photos:V2
+        verdict: not-on-page
+        note: "The page never names UIImagePickerController; phlivephotoview owns the fallback route."
+      - id: tech-live-photos:V4
+        verdict: holds
+        note: "The HIG still recommends a hint of movement and a system badge, and says apps get no built-in motion effect like Photos. It prefers the hint, with the badge only where movement isn't possible; that is in a HIG bullet."
+        source: https://developer.apple.com/design/human-interface-guidelines/live-photos
+      - id: tech-live-photos:V5
+        verdict: holds
+        note: "LivePhotosKit JS still loads from https://cdn.apple-livephotoskit.com/lpk/1/livephotoskit.js or with npm install --save livephotoskit."
+        source: https://developer.apple.com/documentation/livephotoskitjs
+      - id: tech-live-photos:V1
+        verdict: holds
+        note: "PHPickerViewController (iOS 14) can be configured to show only Live Photos and hands out PHLivePhoto objects without library access."
+        source: https://developer.apple.com/documentation/photosui/phpickerviewcontroller
+      - id: tech-live-photos:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-f13aa4
+        verdict: answered
+        note: "The HIG places the badge in the same spot on every photo, typically a corner, and says the hint is a custom motion effect; PHLivePhoto.request(withResourceFileURLs:…) rebuilds one from its files. How the book's sample uses the resources is about the book."
+        source: https://developer.apple.com/design/human-interface-guidelines/live-photos
+    extra: 1
+  - slug: phlivephotoview
+    currency: updated
+    claims:
+      - id: tech-live-photos:V2
+        verdict: outdated
+        note: "UIImagePickerController itself is not deprecated, but its photoLibrary and savedPhotosAlbum source types are deprecated in iOS 27 with a pointer to PHPickerViewController."
+        source: https://developer.apple.com/documentation/uikit/uiimagepickercontroller/sourcetype-swift.enum/photolibrary
+      - id: tech-live-photos:V3
+        verdict: changed
+        note: "Apple's mediaTypes reference gives UTType identifiers for Swift and kUTType constants only for Objective-C; UTType.livePhoto exists since iOS 14. Merged into the iOS 27 bullet."
+        source: https://developer.apple.com/documentation/uikit/uiimagepickercontroller/mediatypes
+      - id: tech-live-photos:V4
+        verdict: not-on-page
+        note: "The page only says the view looks like a still until pressed; the badge and hint are on live-photos."
+      - id: tech-live-photos:V5
+        verdict: not-on-page
+      - id: tech-live-photos:V1
+        verdict: holds
+        note: "PHPickerViewController (iOS 14) and PhotosPicker are current; PhotosPicker's initializer with maxSelectionCount is iOS 16."
+        source: https://developer.apple.com/documentation/photosui/phpickerviewcontroller
+    questions:
+      - id: Q-cb2256
+        verdict: answered
+        note: "The selection binding is an array of PhotosPickerItem, and loadTransferable delivers an optional PHLivePhoto. Which state the book's sample stores it in is about the book."
+        source: https://developer.apple.com/documentation/photosui/photospicker/init(_:selection:maxselectioncount:selectionbehavior:matching:preferreditemencoding:)-8ac23
+      - id: Q-6c3949
+        verdict: not-currency
+        note: "About page length in the wiki, not current iOS."
+    extra: 0
+  - slug: maps
+    currency: updated
+    claims:
+      - id: tech-maps:V1
+        verdict: holds
+        note: "Map's MapContentBuilder initializers, Marker and MapStyle are iOS 17 and not deprecated."
+        source: https://developer.apple.com/documentation/mapkit/map
+      - id: tech-maps:V3
+        verdict: unverified
+        note: "Marker(item:) says MapKit composes the label from the map item; no Apple page says a parking search gets P glyphs."
+      - id: tech-maps:V5
+        verdict: holds
+        note: "The HIG (updated 2024-12-18) still asks for a visible logo and legal link with 7 pt side and 10 pt vertical padding, and says they aren't shown on maps smaller than 200x100 pixels. It frames this as design guidance, not a review rule."
+        source: https://developer.apple.com/design/human-interface-guidelines/maps
+      - id: tech-maps:V2
+        verdict: not-on-page
+      - id: tech-maps:V4
+        verdict: changed
+        note: "MKPointOfInterestCategory now has more than 80 categories; iOS 18 and iOS 27 added many (castle, animalService, airportTerminal, scenicView)."
+        source: https://developer.apple.com/documentation/mapkit/mkpointofinterestcategory
+    questions:
+      - id: Q-376176
+        verdict: not-currency
+        note: "The book's own sample constants, never printed."
+      - id: Q-377053
+        verdict: answered
+        note: "Core Location gives no location data before authorization; NSLocationWhenInUseUsageDescription plus requestWhenInUseAuthorization()."
+        source: https://developer.apple.com/documentation/corelocation/requesting-authorization-to-use-location-services
+      - id: Q-82102b
+        verdict: answered
+        note: "UIKit sets emphasis with MKStandardMapConfiguration(emphasisStyle:) on MKMapView.preferredConfiguration (iOS 16)."
+        source: https://developer.apple.com/documentation/mapkit/mkstandardmapconfiguration/init(emphasisstyle:)
+      - id: Q-6c3949
+        verdict: not-currency
+        note: "About page length in the wiki, not current iOS."
+    extra: 1
+  - slug: mklocalsearch
+    currency: updated
+    claims:
+      - id: tech-maps:V3
+        verdict: unverified
+        note: "The page states the P pins as a Gotcha; Marker(item:) only says MapKit composes the label from the item, and no page confirms the glyph."
+      - id: tech-maps:V2
+        verdict: not-on-page
+    questions:
+      - id: Q-376176
+        verdict: not-currency
+        note: "The book's own sample constants, never printed."
+    extra: 1
+  - slug: lookaroundpreview
+    currency: current
+    claims:
+      - id: tech-maps:V3
+        verdict: not-on-page
+      - id: tech-maps:V2
+        verdict: not-on-page
+        note: "The page does not call LookAroundPreview recent; it is iOS 17 and current."
+    questions:
+      - id: Q-9cdcf5
+        verdict: answered
+        note: "LookAroundPreview(scene:) binds an optional MKLookAroundScene and the request's async scene is optional, so look is MKLookAroundScene?. The onChange that calls the fetch is the book's code."
+        source: https://developer.apple.com/documentation/mapkit/lookaroundpreview/init(scene:allowsnavigation:showsroadlabels:pointsofinterest:badgeposition:)
+    extra: 1
+  - slug: pencilkit
+    currency: updated
+    claims:
+      - id: tech-pencilkit:V1
+        verdict: unverified
+        note: "No Apple page addresses bar blur and PencilKit latency."
+      - id: tech-pencilkit:V5
+        verdict: changed
+        note: "Since the book: barrel roll for Apple Pencil Pro (iOS 17.5), PaperKit on top of PencilKit (iOS 26), stroke ids, selection, erasing along a path and PKStrokeRecognizer (iOS 27)."
+        source: https://developer.apple.com/documentation/updates/pencilkit
+      - id: tech-pencilkit:V7
+        verdict: not-on-page
+        note: "Double tap is on apple-pencil-interactions."
+      - id: tech-pencilkit:V6
+        verdict: holds
+        note: "Apple: devices that work with Apple Pencil report touches at up to 240 Hz."
+        source: https://developer.apple.com/documentation/uikit/handling-input-from-apple-pencil
+      - id: tech-pencilkit:V8
+        verdict: not-on-page
+    questions:
+      - id: Q-985d42
+        verdict: answered
+        note: "PKToolPicker has its own overrideUserInterfaceStyle and colorUserInterfaceStyle; hover uses UIHoverGestureRecognizer.zOffset. The loading state is the book's unprinted code."
+        source: https://developer.apple.com/documentation/pencilkit/pktoolpicker/overrideuserinterfacestyle
+    extra: 0
+  - slug: pkcanvasview
+    currency: updated
+    claims:
+      - id: tech-pencilkit:V2
+        verdict: holds
+        note: "PencilKit still offers only the UIKit PKCanvasView; SwiftUI has no canvas for it."
+        source: https://developer.apple.com/documentation/pencilkit
+      - id: tech-pencilkit:V3
+        verdict: holds
+        note: "Each window manages its own tool picker; shared(for:) has been deprecated since iOS 14 in favour of init() (bullet)."
+        source: https://developer.apple.com/documentation/pencilkit/pktoolpicker
+      - id: tech-pencilkit:V4
+        verdict: unverified
+        note: "The reference describes a palette people can drag anywhere in the window; nothing on compact size classes or undo and redo."
+    questions:
+      - id: Q-b79007
+        verdict: answered
+        note: "frameObscured(in:) returns a non-optional CGRect in the view's coordinates. The override's body is the book's code."
+        source: https://developer.apple.com/documentation/pencilkit/pktoolpicker/frameobscured(in:)
+    extra: 3
+  - slug: apple-pencil-interactions
+    currency: updated
+    claims:
+      - id: tech-pencilkit:V1
+        verdict: unverified
+        note: "No Apple page addresses bar blur and PencilKit latency."
+      - id: tech-pencilkit:V7
+        verdict: changed
+        note: "preferredTapAction still holds the Settings choice (Settings > Apple Pencil > Actions > Double Tap), but pencilInteractionDidTap(_:) is deprecated since iOS 17.5 for pencilInteraction(_:didReceiveTap:), and new actions exist."
+        source: https://developer.apple.com/documentation/uikit/uipencilinteractiondelegate/pencilinteractiondidtap(_:)
+      - id: tech-pencilkit:V8
+        verdict: holds
+        note: "Apple's iPad guide: swipe up with Apple Pencil from either bottom corner to take a screenshot; UIScreenshotServiceDelegate still supplies the PDF."
+        source: https://support.apple.com/guide/ipad/mark-a-screenshot-apple-pencil-ipade3455d1c/ipados
+    questions:
+      - id: Q-d0ea8d
+        verdict: answered
+        note: "Apple documents the drawing policies and UIIndirectScribbleInteractionDelegate's methods. The helper bodies are the book's code."
+        source: https://developer.apple.com/documentation/uikit/uiindirectscribbleinteractiondelegate-hdh
+    extra: 1

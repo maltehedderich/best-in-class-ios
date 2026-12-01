@@ -1,0 +1,200 @@
+cluster: tech-system-surfaces
+checked: 2026-12-01
+pages:
+  - slug: app-shortcuts
+    currency: updated
+    claims:
+      - id: tech-siri-shortcuts:V1
+        verdict: holds
+        note: "Apple still names App Intents as the modern framework for Shortcuts, Siri and Apple Intelligence; SiriKit is described as legacy support."
+        source: https://developer.apple.com/documentation/sirikit
+      - id: tech-siri-shortcuts:V10
+        verdict: holds
+        note: "SiriTipView, SiriTipUIView, ShortcutsLink and ShortcutsUIButton are current and not deprecated. Apple's docs do not describe asking Siri what the app can do."
+        source: https://developer.apple.com/documentation/appintents/app-shortcuts
+      - id: tech-siri-shortcuts:V11
+        verdict: holds
+        note: "isDiscoverable false hides the intent from Siri, Spotlight and Shortcuts while it still runs from the app or a widget; App Shortcuts need it true (Book gap bullet)."
+        source: https://developer.apple.com/documentation/appintents/appintent/isdiscoverable
+      - id: tech-siri-shortcuts:V2
+        verdict: changed
+        note: "SiriKit is now legacy support; Apple points to App Intents and app schema domains, which cover audio, messages, notes, reminders and phone but list no payments, car or workout domain."
+        source: https://developer.apple.com/documentation/sirikit
+      - id: tech-siri-shortcuts:V3
+        verdict: holds
+        note: "HIG: App Shortcuts are available as soon as installation finishes and run from Siri, Spotlight, Shortcuts, the Action button and Apple Pencil squeeze."
+        source: https://developer.apple.com/design/human-interface-guidelines/app-shortcuts
+      - id: tech-siri-shortcuts:V5
+        verdict: holds
+        note: "HIG: each app can include up to 10 App Shortcuts. The HIG (2026-06) adds that common functionality should consider app schemas instead."
+        source: https://developer.apple.com/design/human-interface-guidelines/app-shortcuts
+      - id: tech-siri-shortcuts:V9
+        verdict: holds
+        note: "AppDependencyManager.shared.add(dependency:) and @Dependency are current, as in Apple's own article."
+        source: https://developer.apple.com/documentation/appintents/creating-your-first-app-intent
+      - id: tech-siri-shortcuts:V8
+        verdict: not-on-page
+        note: "The tile palette is stated on appshortcutsprovider."
+    questions:
+      - id: Q-14217c
+        verdict: answered
+        note: "Apple documents SiriKit's Intents framework as legacy and routes new work to App Intents and app schema domains; answered in the SiriKit bullet. How the book would adopt a predefined intent is not printed."
+        source: https://developer.apple.com/documentation/sirikit
+      - id: Q-2f2a6b
+        verdict: answered
+        note: "Answered on appintent (AppEntity/AppEnum Book gap bullet, dependency registration in app or extension and allowedExecutionTargets in an iOS 27 bullet)."
+        source: https://developer.apple.com/documentation/appintents/adding-parameters-to-an-app-intent
+    extra: 3
+  - slug: appintent
+    currency: updated
+    claims:
+      - id: tech-siri-shortcuts:V1
+        verdict: not-on-page
+        note: "The page does not argue for Shortcuts or App Intents as the future; app-shortcuts owns it."
+      - id: tech-siri-shortcuts:V10
+        verdict: not-on-page
+        note: "Tip and link views are on appshortcutsprovider."
+      - id: tech-siri-shortcuts:V2
+        verdict: not-on-page
+        note: "SiriKit domains are on app-shortcuts."
+      - id: tech-siri-shortcuts:V3
+        verdict: not-on-page
+        note: "The system surfaces are listed on app-shortcuts and appshortcutsprovider."
+      - id: tech-siri-shortcuts:V9
+        verdict: holds
+        note: "AppDependencyManager with add(key:dependency:) (key defaults to nil) and the @Dependency wrapper are current and not deprecated."
+        source: https://developer.apple.com/documentation/appintents/appdependencymanager
+      - id: tech-siri-shortcuts:V4
+        verdict: holds
+        note: "App Intents date from iOS 16; Apple keeps intent definition files under SiriKit as legacy, with a sample for migrating custom intents."
+        source: https://developer.apple.com/documentation/sirikit
+      - id: tech-siri-shortcuts:V6
+        verdict: changed
+        note: "init() is a protocol requirement, but Apple's examples declare no initializer and the docs do not say whether it is synthesized; both stated."
+        source: https://developer.apple.com/documentation/appintents/appintent
+      - id: tech-siri-shortcuts:V7
+        verdict: changed
+        note: "All result protocols refine IntentResult; Apple's IntentResult example combines result types without IntentResult, while its article lists it first. Both stated."
+        source: https://developer.apple.com/documentation/appintents/intentresult
+      - id: tech-siri-shortcuts:V12
+        verdict: holds
+        note: "Apple's verifying article still says to run the intent in a custom shortcut and break at the top of perform(); iOS 27 adds App Intents Testing (extra bullet)."
+        source: https://developer.apple.com/documentation/appintents/verifying-your-app-intents-implementation
+    questions:
+      - id: Q-2f2a6b
+        verdict: answered
+        note: "Apple's parameters article describes AppEntity and AppEnum as the types for app data; registration should happen early in the app or app extension, and iOS 27 adds allowedExecutionTargets. Widget-side sample code of the book is not printed (book part)."
+        source: https://developer.apple.com/documentation/appintents/adding-parameters-to-an-app-intent
+    extra: 3
+  - slug: appshortcutsprovider
+    currency: updated
+    claims:
+      - id: tech-siri-shortcuts:V10
+        verdict: holds
+        note: "SiriTipView(intent:isVisible:), SiriTipUIView, ShortcutsLink and ShortcutsUIButton are current; a SiriTipView is empty unless its intent is used in an AppShortcut."
+        source: https://developer.apple.com/documentation/appintents/siritipview
+      - id: tech-siri-shortcuts:V11
+        verdict: not-on-page
+        note: "isDiscoverable is on app-shortcuts."
+      - id: tech-siri-shortcuts:V3
+        verdict: holds
+        note: "HIG still lists Siri, Spotlight, Shortcuts and the Action button among the places App Shortcuts run, from installation."
+        source: https://developer.apple.com/design/human-interface-guidelines/app-shortcuts
+      - id: tech-siri-shortcuts:V5
+        verdict: holds
+        note: "HIG: up to 10 App Shortcuts per app."
+        source: https://developer.apple.com/design/human-interface-guidelines/app-shortcuts
+      - id: tech-siri-shortcuts:V9
+        verdict: not-on-page
+        note: "Dependencies are on appintent."
+      - id: tech-siri-shortcuts:V4
+        verdict: not-on-page
+        note: "The pre-iOS 16 history is on appintent."
+      - id: tech-siri-shortcuts:V8
+        verdict: holds
+        note: "ShortcutTileColor still lists exactly the 15 cases the page names."
+        source: https://developer.apple.com/documentation/appintents/shortcuttilecolor
+      - id: tech-siri-shortcuts:V12
+        verdict: not-on-page
+        note: "Debugging with LLDB is on appintent."
+    questions:
+      - id: Q-b9fa28
+        verdict: answered
+        note: "phrases is an array of AppShortcutPhrase; parameterized shortcuts use the parameterPresentation initializer; siriTipViewStyle(_:) sets automatic, light or dark; SiriTipUIView needs setIntent(intent:)."
+        source: https://developer.apple.com/documentation/appintents/app-shortcuts
+    extra: 2
+  - slug: spotlight
+    currency: updated
+    claims:
+      - id: tech-spotlight:V1
+        verdict: changed
+        note: "isEligibleForPrediction still lets Siri suggest the activity, but Apple now frames it, and isEligibleForSearch, as the route for apps not yet using App Intents."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction
+      - id: tech-spotlight:V2
+        verdict: holds
+        note: "Core Spotlight indexes stay on device; public indexing still goes through NSUserActivity isEligibleForPublicIndexing and web markup."
+        source: https://developer.apple.com/documentation/corespotlight
+      - id: tech-spotlight:V3
+        verdict: unverified
+        note: "Apple documents that relatedUniqueIdentifier avoids duplicate results, but says nothing about a boosted search weight when both APIs index the same item."
+      - id: tech-spotlight:V4
+        verdict: not-on-page
+        note: "The reindex setting is on cssearchableindex."
+      - id: tech-spotlight:V5
+        verdict: holds
+        note: "CoreSpotlightContinuation set to true, CSQueryContinuationActionType and CSSearchQueryString are current; the app delegate callbacks the docs mention are deprecated in iOS 26 (extra bullet)."
+        source: https://developer.apple.com/documentation/corespotlight/csquerycontinuationactiontype
+      - id: tech-spotlight:V6
+        verdict: holds
+        note: "Apple still names Spotlight, Safari search results, Handoff, Siri Suggestions and Reminders."
+        source: https://developer.apple.com/documentation/corespotlight/adding-your-app-s-content-to-spotlight-indexes
+    questions:
+      - id: Q-0651a5
+        verdict: answered
+        note: "It lets Siri suggest the activity as a shortcut (Spotlight, Lock Screen); default false; use it only without App Intents."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction
+      - id: Q-65500f
+        verdict: answered
+        note: "isEligibleForPublicIndexing with webpageURL or requiredUserInfoKeys, plus a strong reference; SwiftUI advertises activities with userActivity(_:isActive:_:)."
+        source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforpublicindexing
+    extra: 2
+  - slug: cssearchableindex
+    currency: updated
+    claims:
+      - id: tech-spotlight:V2
+        verdict: not-on-page
+        note: "Public indexing is on spotlight."
+      - id: tech-spotlight:V4
+        verdict: holds
+        note: "Apple's verifying article points to the CoreSpotlight Testing section of the device's Developer settings to reset and restart indexing."
+        source: https://developer.apple.com/documentation/appintents/verifying-your-app-intents-implementation
+      - id: tech-spotlight:V5
+        verdict: not-on-page
+        note: "Query continuation is on spotlight."
+    questions:
+      - id: Q-85adc8
+        verdict: answered
+        note: "The identifier is in userInfo under CSSearchableItemActivityIdentifier; batches use beginBatch/endBatch on a named index. What happens to items when the app is deleted is undocumented."
+        source: https://developer.apple.com/documentation/corespotlight/adding-your-app-s-content-to-spotlight-indexes
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About the wiki's page lengths, not about iOS."
+    extra: 3
+  - slug: surface-app-content
+    currency: updated
+    questions:
+      - id: Q-453266
+        verdict: answered
+        note: "ActivityKit (iOS 16.1) starts, updates and ends Live Activities, whose UI lives in a widget extension; they update through ActivityKit or ActivityKit pushes, not timelines. Book gap bullet."
+        source: https://developer.apple.com/documentation/activitykit
+    extra: 5
+handoff:
+  - slug: nsuseractivity
+    note: "isEligibleForSearch and isEligibleForPrediction are framed as the route for apps not yet using App Intents (leave false when donating App Intents or indexing AppEntity types); relatedUniqueIdentifier must name an already indexed Core Spotlight item or the activity is not indexed. Same wording as the spotlight bullets."
+    source: https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforsearch
+  - slug: facts
+    note: "facts.md lists IndexedEntity under iOS 26, but App Intents updates put 'find app entities in Spotlight by adopting IndexedEntity' in June 2024 and indexAppEntities(_:priority:) is introduced in iOS 18.0; June 2025 added the indexingKey property macros."
+    source: https://developer.apple.com/documentation/updates/appintents
+  - slug: facts
+    note: "CSSearchableIndex.default() is for prototyping and testing only; production code should use a named index (init(name:) or init(name:protectionClass:)). Relevant to any page that prints default()."
+    source: https://developer.apple.com/documentation/corespotlight/cssearchableindex/default()

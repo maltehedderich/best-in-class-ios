@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-bars pp.475-477, design-bars p.488, design-navigation pp.454-455]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -50,6 +51,15 @@ When the tab bar shows its background material, and how to change it: [Bar mater
 - The limit is fewer than five items, yet the chapter's own example, Apple News, shows five, and the navigation chapter lists News's five experiences without comment. The text gives the limit. [@design-bars p.475; @design-navigation pp.454-455]
 - **Not in the book:** the cited pages name no tab bar API and print no code for tab items, badges or the More button. [@design-bars pp.475-477] The UIKit split view that falls back to a tab bar controller at compact width is on [Navigation on iPad](navigation-on-ipad.md), the SwiftUI size-class switch on [Adapt with size classes](size-classes.md).
 - **Not in the book:** what the More button holds, and how people reach the items past the limit. [@design-bars pp.475-476]
+
+## Since the book
+
+- **iOS 26:** On iPhone the tab bar floats above the content at the bottom, on Liquid Glass. It can minimize on scroll and move an attached accessory, such as Music's MiniPlayer, inline with it (`tabBarMinimizeBehavior(_:)` and `tabViewBottomAccessory(content:)` in SwiftUI, `tabBarMinimizeBehavior` and `bottomAccessory` on `UITabBarController`). A dedicated search tab sits at the trailing end. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: tabViewBottomAccessory(content:)](https://developer.apple.com/documentation/swiftui/view/tabviewbottomaccessory(content:)), [Apple: UITabBarController.bottomAccessory](https://developer.apple.com/documentation/uikit/uitabbarcontroller/bottomaccessory), checked 2026-12-01)
+- **iOS 27:** The `prominent` tab role gives one tab a separate, trailing position in the tab bar; without one, a search tab may get that treatment. ([Apple: TabRole.prominent](https://developer.apple.com/documentation/swiftui/tabrole/prominent), [Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), checked 2026-12-01)
+- **iPadOS 18:** The iPad tab bar sits near the top, shares space with the navigation bar, and can turn into a sidebar (`sidebarAdaptable`, `UITabBarController.Mode.tabSidebar`). The HIG now says to prefer a tab bar for navigation on iPad and offer the sidebar form for complex apps, which runs against the advice above that a sidebar probably makes more sense there. If people can customize the tabs (`TabViewCustomization`, `UITab.Placement`), aim for a default of five or fewer. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **Book gap:** The HIG gives no item count, but still says to avoid overflow, where the trailing tab becomes a More tab. A `UITabBarController` with six or more view controllers shows the first four and a More item, which opens a list of the rest with an Edit button for rearranging them. Apple's article on the iPad tab bar says it takes any number of tabs and lets people scroll through those that do not fit, and still suggests keeping to the tabs that fit. ([Apple: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Apple: UITabBarController](https://developer.apple.com/documentation/uikit/uitabbarcontroller), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **Book gap:** In SwiftUI, build tabs with `Tab` inside a `TabView` and badge them with `badge(_:)`. In UIKit, set `tabs` on `UITabBarController` to `UITab` objects, or give each view controller a `UITabBarItem` and badge it with `badgeValue`. ([Apple: Tab](https://developer.apple.com/documentation/swiftui/tab), [Apple: badge(_:)](https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), [Apple: UITabBarItem.badgeValue](https://developer.apple.com/documentation/uikit/uitabbaritem/badgevalue), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `tabItem(_:)` deprecated in favor of `Tab`. ([Apple: tabItem](https://developer.apple.com/documentation/swiftui/view/tabitem%28_:%29), checked 2026-12-01)
 
 ## Related
 

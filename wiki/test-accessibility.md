@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [a11y-mindset pp.19-20, a11y-voiceover pp.36-42, a11y-voice-control pp.100-103, a11y-voice-control pp.110-111, a11y-navigation p.189, a11y-inspector pp.365-372, a11y-inspector pp.376-377, a11y-shortcuts pp.378-383]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -42,6 +43,15 @@ When this playbook is done, you have used a screen the way people who rely on as
 - A second audit run confirms the fixes, and every warning left over has been read and judged. [@a11y-inspector pp.368-369]
 - At the large end of the Dynamic Type slider, no text on the screen is cut off. [@a11y-inspector pp.370-372]
 - The [Accessibility audit checklist](accessibility-audit-checklist.md) and the [Dynamic Type and text checklist](dynamic-type-checklist.md) pass.
+
+## Since the book
+
+- **iOS 18:** Step 1: add accessibility controls in Control Center itself: open it, tap the Add button, then Add a Control, and pick a control from the gallery, which has categories for accessibility, hearing, mobility and vision. See [Accessibility shortcuts for testing](accessibility-shortcuts.md). ([Apple: Use and customize Control Center](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios), [Apple: iPhone User Guide (iOS 18): Quickly turn accessibility features on or off](https://support.apple.com/guide/iphone/quickly-turn-accessibility-features-on-or-off-iph3e2e31a5/18.0/ios/18.0), checked 2026-12-01)
+- **Book gap:** Step 2's activate gesture: Apple's VoiceOver testing guide lists a one-finger double tap to activate the selected element and a two-finger tap to stop and resume speaking. See [VoiceOver gestures](voiceover-gestures.md). ([Apple: Supporting VoiceOver in your app](https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app), checked 2026-12-01)
+- **iOS 27:** Step 3 can be backed by UI tests: `XCUIVoiceOverService`, reached through `XCUIDevice`'s `voiceOverService`, turns VoiceOver on and off in a test, moves its cursor and reads its current speech. It complements the manual pass; the audit's test counterpart is on [Auditing a screen with Accessibility Inspector](accessibility-inspector-audit.md). ([Apple: XCUIVoiceOverService](https://developer.apple.com/documentation/xcuiautomation/xcuivoiceoverservice), [Apple: voiceOverService](https://developer.apple.com/documentation/xcuiautomation/xcuidevice/voiceoverservice), checked 2026-12-01)
+- **Book gap:** Steps 2 to 4 need a device: VoiceOver and Voice Control are not available in Simulator. Apple suggests the Accessibility Shortcut to turn each on and off. See [Voice Control](voice-control.md). ([Apple: Performing accessibility testing for your app](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app), checked 2026-12-01)
+- **iOS 27:** Step 4: with Apple Intelligence (system and Voice Control language set to English, on supported iPhones), Flexible Item Names lets people refer to onscreen items in their own words instead of exact labels. It is on by default and can be turned off to use exact labels. See [Voice Control](voice-control.md). ([Apple: Use Voice Control to interact with iPhone](https://support.apple.com/guide/iphone/use-voice-control-iph2c21a3c88/ios), checked 2026-12-01)
+- **Book gap:** Step 6: each toggle in the Inspector's Settings pane updates the matching setting in the Accessibility section of the target device's system settings. Apple lists Invert colors, Increase contrast, Reduce transparency, Grayscale, Reduce motion, Full Keyboard Access, Differentiate without color, Button shapes, On/Off labels and Bold fonts. See [Toggling accessibility settings from the Mac](accessibility-inspector-settings.md). ([Apple: Testing system accessibility features in your app](https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [a11y-mindset pp.16-21, a11y-basics p.21, a11y-epilogue pp.384-386]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,10 @@ The epilogue grounds the work in people: imagine being blind, or unable to use y
 ## How to test
 
 There is no pass or fail for a mindset. The book's practice is to use the app with assistive technologies turned on [@a11y-mindset pp.19-20]: run a task with [Screen Curtain](screen-curtain.md), follow [Test a screen with assistive technologies](test-accessibility.md), and review each screen with the [Accessibility audit checklist](accessibility-audit-checklist.md). A clean audit is a step, not the end [@a11y-epilogue p.386].
+
+## Since the book
+
+- **HIG, 2025-06:** The App Store product page can show Accessibility Nutrition Labels, an Accessibility section that lists the features an app supports. The HIG suggests evaluating your app's support and communicating it there. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
 
 ## Related
 

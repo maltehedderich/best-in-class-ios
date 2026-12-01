@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-environment pp.1422-1427", "ux-localization pp.780-783", "ux-keyboards pp.894-895"]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -81,6 +82,12 @@ for key in defaults.keys {
 - **Not in the book:** which Apple arguments need no value; pp.1423-1424 say some exist and name none. [@journal-environment p.1424]
 - **Not in the book:** the book's `UserDefaults.standard["EnablePro"]` line on p.1424 is a sketch; the page prints no working lookup for a single key. [@journal-environment p.1424]
 - **Not in the book:** whether `-NSForceRightToLeftWritingDirection` takes a value; the book prints it with none. [@ux-localization p.782]
+
+## Since the book
+
+- **Apple docs:** In the Run action's Options tab the two menus are named App Language and App Region (the book's text says Application Region); System Language and System Region use the device's settings. Changing Language & Region on a simulated or physical device applies to the whole system, not just your app. ([Apple: Testing localizations when running your app](https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app), checked 2026-12-01)
+- **Book gap:** The scheme covers two of these tests without an argument: Run → Options → Localization Debugging → "Show non-localized strings" shows nonlocalized strings in all caps, and the bottom of the App Language menu offers pseudolanguages, among them Double-Length and Right-to-Left. ([Apple: Preparing your interface for localization](https://developer.apple.com/documentation/xcode/preparing-your-interface-for-localization), checked 2026-12-01)
+- **Apple docs:** For focus, Apple documents `-UIFocusLoggingEnabled YES` under Arguments Passed On Launch, which logs every focus event to the Xcode console and the Console app, and `UIFocusDebugger`, whose methods you call from LLDB (`po UIFocusDebugger.status()`). Neither of the book's spellings of the focus overlay argument appears in Apple's documentation. ([Apple: Debugging focus issues in your app](https://developer.apple.com/documentation/uikit/debugging-focus-issues-in-your-app), [Apple: UIFocusDebugger](https://developer.apple.com/documentation/uikit/uifocusdebugger), checked 2026-12-01)
 
 ## Related
 

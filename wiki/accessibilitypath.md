@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-scenarios pp.302-306, a11y-scenarios pp.311-314]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -71,6 +72,11 @@ The getter calls it with `convertToScreenCoordinates: true` and returns the path
 - The book's list on p.302 and its headings on pp.311 and 313 call this `UIAccessibilityPath`. No type of that name is printed; the API is the property `accessibilityPath`. [@a11y-scenarios pp.302-303; @a11y-scenarios p.311; @a11y-scenarios p.313]
 - The chapter's drag descriptors can be supplied "on demand" in the same way, by overriding instead of assigning. [@a11y-scenarios p.311]
 - **Not in the book:** a SwiftUI route for a custom focus shape. [@a11y-scenarios p.303]
+
+## Since the book
+
+- **iOS 17:** SwiftUI has a route for a custom focus shape: `contentShape(_:_:eoFill:)` with the `accessibility` kind makes the element's accessibility frame and path, and so the focus ring VoiceOver draws, match the shape without changing hit-testing; it also affects how the element is sorted. Apple says this is only needed when the hit-test shape differs significantly from the visual shape. ([Apple: ContentShapeKinds.accessibility](https://developer.apple.com/documentation/swiftui/contentshapekinds/accessibility), [Apple: contentShape(_:_:eoFill:)](https://developer.apple.com/documentation/swiftui/view/contentshape(_:_:eofill:)), checked 2026-12-01)
+- **Book gap:** In UIKit, `accessibilityPathBlock` (iOS 17) takes a closure that returns the path, one of the block-based setters for accessibility attributes. ([Apple: accessibilityPathBlock](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitypathblock), [Apple: Accessibility updates](https://developer.apple.com/documentation/updates/accessibility), checked 2026-12-01)
 
 ## Related
 

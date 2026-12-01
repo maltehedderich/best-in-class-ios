@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-drag-and-drop pp.1117-1119, tech-extensions pp.1315-1316, tech-live-photos pp.1153-1156]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -61,6 +62,11 @@ The loading calls have their own samples: `loadItem(forTypeIdentifier:…)` on [
 - The `loadObject` sample in the chapter's overview reads `{ result error in`, which lacks the comma that the end-to-end sample on p.1156 has (`{ result, error in`). [@tech-live-photos pp.1153-1156]
 - **Not in the book:** a sample of `NSItemProviderWriting` or `NSItemProviderReading` on a custom model. The book names them and prints no code. [@tech-drag-and-drop p.1118]
 - The book sends readers who need a breakdown of how item providers and `Transferable` work to its drag and drop and AirDrop chapters. [@tech-extensions p.1316]
+
+## Since the book
+
+- **iOS 27:** Apple's documentation marks `loadItem(forTypeIdentifier:options:completionHandler:)` deprecated and names `loadObject(ofClass:completionHandler:)` instead. ([Apple: loadItem(forTypeIdentifier:options:completionHandler:)](https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)), checked 2026-12-01)
+- **Book gap:** A custom class adopts `NSItemProviderWriting` with `writableTypeIdentifiersForItemProvider` and `loadData(withTypeIdentifier:forItemProviderCompletionHandler:)`, and `NSItemProviderReading` with `readableTypeIdentifiersForItemProvider` and `object(withItemProviderData:typeIdentifier:)`. A Swift type that adopts `Transferable` goes into a provider with `register(_:)` (iOS 16); SwiftUI's drag and drop documentation says to prefer transferable items in Swift. ([Apple: NSItemProviderWriting](https://developer.apple.com/documentation/foundation/nsitemproviderwriting), [Apple: NSItemProviderReading](https://developer.apple.com/documentation/foundation/nsitemproviderreading), [Apple: register(_:)](https://developer.apple.com/documentation/foundation/nsitemprovider/register(_:)), [Apple: Drag and drop](https://developer.apple.com/documentation/swiftui/drag-and-drop), checked 2026-12-01)
 
 ## Related
 

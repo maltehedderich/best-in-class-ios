@@ -1,0 +1,127 @@
+cluster: a11y-rotor-actions
+checked: 2026-12-01
+pages:
+  - slug: voiceover-rotor
+    currency: current
+    claims:
+      - id: a11y-rotor:V1
+        verdict: not-on-page
+        note: "The page does not mention entryLabel; accessibilityrotor owns it."
+      - id: a11y-rotor:V2
+        verdict: unverified
+        note: "SystemRotorType.image and init(systemType:itemSearch:) still exist, not deprecated, but Apple's documentation does not list which rotors VoiceOver offers by default."
+      - id: a11y-rotor:V3
+        verdict: not-on-page
+        note: "The page only points to accessibilityrotor for the container-trait detail."
+    questions: []
+    extra: 0
+  - slug: uiaccessibilitycustomrotor
+    currency: current
+    claims:
+      - id: a11y-rotor:V2
+        verdict: unverified
+        note: "init(systemType:itemSearch:) and SystemRotorType.image are current (iOS 11, not deprecated); Apple does not document the default rotor set, so whether Images is absent by default is not settled."
+    questions:
+      - id: Q-edc542
+        verdict: answered
+        note: "The helper bodies are the book's own; the NSRange-to-UITextRange step is UITextInput's position(from:offset:) from beginningOfDocument and textRange(from:to:), written as a Book gap bullet."
+        source: https://developer.apple.com/documentation/uikit/uitextinput/textrange(from:to:)
+    extra: 0
+  - slug: accessibilityrotor
+    currency: current
+    claims:
+      - id: a11y-rotor:V1
+        verdict: unverified
+        note: "Apple's pages for accessibilityRotor(_:entries:entryLabel:) and AccessibilityRotorEntry call the label user-visible but say nothing about which platforms use it."
+      - id: a11y-rotor:V3
+        verdict: unverified
+        note: "Apple documents no container trait on List or LazyVStack. Its rotor pages require a ScrollView (or an element directly in one) and use .accessibilityElement(children: .contain), not .combine; written as a Book gap bullet."
+    questions: []
+    extra: 2
+  - slug: custom-accessibility-actions
+    currency: updated
+    claims:
+      - id: a11y-actions:V1
+        verdict: holds
+        note: "The UIAccessibilityAction informal protocol still lists the same six methods: activate, increment, decrement, scroll, escape, magic tap."
+        source: https://developer.apple.com/documentation/objectivec/uiaccessibilityaction
+    questions:
+      - id: Q-188190
+        verdict: answered
+        note: "accessibilityAction(_:_:) defaults its kind to .default, the default accessibility action; a named action needs accessibilityAction(named:_:)."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)
+      - id: Q-748605
+        verdict: not-currency
+        note: "About the book's sample, which drops the favorite state from the label and value; not a question about current iOS."
+    extra: 1
+  - slug: uiaccessibilityaction
+    currency: current
+    claims:
+      - id: a11y-voiceover:V1
+        verdict: not-on-page
+        note: "The page does not describe the Home, App Switcher or Control Center gestures; voiceover-gestures owns them."
+      - id: a11y-actions:V1
+        verdict: holds
+        note: "Apple's UIAccessibilityAction collection still lists six methods, none deprecated."
+        source: https://developer.apple.com/documentation/objectivec/uiaccessibilityaction
+    questions:
+      - id: Q-49ffdc
+        verdict: answered
+        note: "An element with the adjustable trait must implement accessibilityIncrement() and accessibilityDecrement(); SwiftUI uses accessibilityAdjustableAction(_:). Answered here; accessibility-traits gets a handoff."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable
+    extra: 1
+  - slug: magic-tap
+    currency: current
+    claims:
+      - id: a11y-voiceover:V1
+        verdict: not-on-page
+        note: "The page does not describe the Home, App Switcher or Control Center gestures."
+      - id: a11y-actions:V1
+        verdict: holds
+        note: "accessibilityPerformMagicTap() is still one of the six UIAccessibilityAction methods; Apple's examples (Phone, Music, Clock, Camera) match the page's rule."
+        source: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityperformmagictap()
+    questions:
+      - id: Q-5e13c8
+        verdict: undocumented
+        note: "accessibilityPerformMagicTap(), the UIAccessibilityAction collection and Supporting VoiceOver in your app say nothing about which objects VoiceOver asks, or in what order."
+    extra: 1
+  - slug: accessibility-custom-content
+    currency: current
+    claims:
+      - id: a11y-custom-content:V3
+        verdict: unverified
+        note: "Apple's developer documentation does not describe how Photos presents its metadata to VoiceOver."
+      - id: a11y-custom-content:V1
+        verdict: holds
+        note: "AXCustomContent and AXCustomContentProvider are introduced in iOS 14.0 and not deprecated."
+        source: https://developer.apple.com/documentation/accessibility/axcustomcontent
+    questions:
+      - id: Q-f1763c
+        verdict: undocumented
+        note: "AXCustomContent says it lets people experience the content in a way suited to each assistive technology, but names none and says how none presents it; checked AXCustomContent, AXCustomContentProvider and the HIG VoiceOver page."
+    extra: 0
+  - slug: axcustomcontent
+    currency: current
+    claims:
+      - id: a11y-custom-content:V3
+        verdict: not-on-page
+        note: "The page does not mention the Photos app."
+      - id: a11y-custom-content:V2
+        verdict: holds
+        note: "The accessibilityCustomContent overload taking an AccessibilityCustomContentKey and a LocalizedStringKey is introduced in iOS 15.0, as is the key type; a LocalizedStringResource overload followed in iOS 16."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilitycustomcontent(_:_:importance:)-2km9f
+    questions:
+      - id: Q-f776da
+        verdict: undocumented
+        note: "The accessibilityCustomContent modifier page and AccessibilityChildBehavior do not say which element carries custom content placed on a stack without accessibilityElement(children:)."
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About page line counts in the wiki, not about iOS."
+    extra: 0
+handoff:
+  - slug: accessibility-traits
+    note: "Q-49ffdc is answered on uiaccessibilityaction: Apple says an element with the adjustable trait (a slider, a picker view) must implement accessibilityIncrement() and accessibilityDecrement(); SwiftUI's counterpart is accessibilityAdjustableAction(_:)."
+    source: https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/adjustable
+  - slug: voiceover-gestures
+    note: "Apple's VoiceOver testing guide lists five gestures: swipe left or right to move, one-finger double tap to activate, two-finger tap to stop and resume speaking, two-finger swipe up to read everything, three-finger triple tap for Screen Curtain. accessibilityActivate() is called on a VoiceOver double tap."
+    source: https://developer.apple.com/documentation/uikit/supporting-voiceover-in-your-app

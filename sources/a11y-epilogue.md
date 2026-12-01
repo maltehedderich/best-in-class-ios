@@ -32,5 +32,5 @@ The chapter has no sections in `raw/toc.yaml`.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Accessibility mindset](../wiki/accessibility-mindset.md) · topic · pp.384-386
+- [Accessibility mindset](../wiki/accessibility-mindset.md) (updated) · topic · pp.384-386
 <!-- /generated:derived -->

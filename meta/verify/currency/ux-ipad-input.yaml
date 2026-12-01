@@ -1,0 +1,184 @@
+cluster: ux-ipad-input
+checked: 2026-12-01
+pages:
+  - slug: hardware-keyboard-support
+    currency: updated
+    claims:
+      - id: ux-keyboards:V2
+        verdict: changed
+        note: "UIMenuBuilder and buildMenu(with:) are current and keyCommands is not deprecated, but iPadOS 26 adds a menu bar on iPad that shows the main menu built there (UIMainMenuSystem), a second place to discover shortcuts."
+        source: https://developer.apple.com/documentation/updates/uikit
+      - id: ux-keyboards:V3
+        verdict: holds
+        note: "Apple still documents the shortcut discoverability HUD that appears while people hold Command on iPadOS; the page only describes the Photos tabs as the book's example."
+        source: https://developer.apple.com/documentation/swiftui/scene/commands(content:)
+      - id: ux-keyboards:V4
+        verdict: holds
+        note: "UIKit's responder article still names the focused object as the first responder for press events."
+        source: https://developer.apple.com/documentation/uikit/using-responders-and-the-responder-chain-to-handle-events
+      - id: ux-keyboards:V7
+        verdict: not-on-page
+      - id: ux-keyboards:V1
+        verdict: holds
+        note: "Apple's pointer collection still dates the dynamic pointer and its APIs to iPadOS 13.4; UIKeyCommand and UIKey are current."
+        source: https://developer.apple.com/documentation/uikit/pointer-interactions
+      - id: ux-keyboards:V5
+        verdict: holds
+        note: "keyboardShortcut(_:modifiers:) still assigns a shortcut to the modified control and performs that control's primary action."
+        source: https://developer.apple.com/documentation/swiftui/view/keyboardshortcut(_:modifiers:)
+      - id: ux-keyboards:V6
+        verdict: holds
+        note: "Apple documents defaultAction as Return with no modifiers."
+        source: https://developer.apple.com/documentation/swiftui/keyboardshortcut/defaultaction
+    questions:
+      - id: Q-03d505
+        verdict: answered
+        note: "Answered on uikeycommand (modifierFlags with UIKeyModifierFlags). The undeclared changeBackground is the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uikeycommand/modifierflags
+      - id: Q-886eb8
+        verdict: answered
+        note: "Answered on keyboardshortcut (CommandMenu in commands(content:), EventModifiers, the localization parameter)."
+        source: https://developer.apple.com/documentation/swiftui/scene/commands(content:)
+    extra: 3
+  - slug: uikeycommand
+    currency: updated
+    claims:
+      - id: ux-keyboards:V2
+        verdict: changed
+        note: "The menus built in buildMenu(with:) now also fill the iPadOS 26 menu bar, configured with UIMainMenuSystem; keyCommands is not deprecated."
+        source: https://developer.apple.com/documentation/uikit/uimainmenusystem/configuration
+      - id: ux-keyboards:V3
+        verdict: holds
+        note: "discoverabilityTitle is still documented as the title the discoverability HUD shows; the page names the overlay only."
+        source: https://developer.apple.com/documentation/uikit/uikeycommand/discoverabilitytitle
+      - id: ux-keyboards:V4
+        verdict: holds
+        note: "Press events still go to the focused object as first responder, so menu actions need no becomeFirstResponder()."
+        source: https://developer.apple.com/documentation/uikit/using-responders-and-the-responder-chain-to-handle-events
+      - id: ux-keyboards:V7
+        verdict: not-on-page
+      - id: ux-keyboards:V5
+        verdict: not-on-page
+    questions:
+      - id: Q-03d505
+        verdict: answered
+        note: "Bind modifiers with modifierFlags (UIKeyModifierFlags .command, .shift, .alternate, .control); Apple's sample binds Command-O. The undeclared changeBackground is the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uikeycommand/modifierflags
+    extra: 1
+  - slug: keyboardshortcut
+    currency: current
+    claims:
+      - id: ux-keyboards:V4
+        verdict: not-on-page
+      - id: ux-keyboards:V5
+        verdict: holds
+        note: "The modifier still assigns a shortcut to a control and triggers its primary action; it takes no closure."
+        source: https://developer.apple.com/documentation/swiftui/view/keyboardshortcut(_:modifiers:)
+      - id: ux-keyboards:V6
+        verdict: holds
+        note: "defaultAction is documented as Return with no modifiers; Apple names no layout that maps it differently."
+        source: https://developer.apple.com/documentation/swiftui/keyboardshortcut/defaultaction
+    questions:
+      - id: Q-886eb8
+        verdict: answered
+        note: "Group with CommandMenu in commands(content:), which feeds the iPadOS HUD; modifiers are EventModifiers; keyboardShortcut(_:modifiers:localization:) adapts shortcuts to other layouts. Dimming a SwiftUI command in the HUD is undocumented."
+        source: https://developer.apple.com/documentation/swiftui/scene/commands(content:)
+    extra: 0
+  - slug: keyboard-focus-navigation
+    currency: current
+    claims:
+      - id: ux-keyboards:V7
+        verdict: holds
+        note: "The HIG still names the halo effect (UIFocusHaloEffect) and the highlighted appearance, automatic on collection view cells with content configurations, as the iPad focus looks."
+        source: https://developer.apple.com/design/human-interface-guidelines/focus-and-selection
+      - id: ux-keyboards:V8
+        verdict: unverified
+        note: "Apple's focus debugging article documents only -UIFocusLoggingEnabled and UIFocusDebugger; no Apple page names the focus overlay launch argument or its Option and Control keys."
+    questions:
+      - id: Q-72bf5e
+        verdict: answered
+        note: "The collection view counterpart is collectionView(_:performPrimaryActionForItemAt:) (iOS 16). The enclosing view class and its restyling are the book's unprinted code."
+        source: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:performprimaryactionforitemat:)
+    extra: 2
+  - slug: pointer-support
+    currency: updated
+    claims:
+      - id: ux-pointer:V1
+        verdict: changed
+        note: "Bar buttons, tab bars, segmented controls and edit menus still get highlight by default, but highlight is now a Liquid Glass shape; lift is the default for standalone Liquid Glass controls, app icons and Control Center buttons."
+        source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices
+      - id: ux-pointer:V2
+        verdict: holds
+        note: "The HIG still says standard non-list collection views support band selection by default and custom views need UIBandSelectionInteraction (iOS 15)."
+        source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices
+      - id: ux-pointer:V3
+        verdict: holds
+        note: "On iOS and iPadOS HoverEffect still offers automatic, highlight and lift; closure-based hover effects and pointerStyle(_:) are visionOS-only, and SwiftUI has no band selection API."
+        source: https://developer.apple.com/documentation/swiftui/hovereffect
+      - id: ux-pointer:V4
+        verdict: changed
+        note: "The HIG (updated 2026-10-28) gives the default pointer shape as an arrow, not a circle, and describes highlight as a Liquid Glass shape and lift with a specular highlight."
+        source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices
+      - id: ux-pointer:V5
+        verdict: changed
+        note: "Xcode 27 runs simulated devices in Device Hub; its interaction article names no pointer-capture control, so the Simulator circle icon is no longer documented."
+        source: https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub
+      - id: ux-pointer:V6
+        verdict: holds
+        note: "The HIG still cites revealing Safari's minimized toolbar by holding the pointer over it."
+        source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices
+    questions:
+      - id: Q-057cc6
+        verdict: answered
+        note: "SwiftUI pointerStyle(_:) is not available on iOS or iPadOS; in UIKit a style's shape (UIPointerShape.roundedRect) sets the effect's outline. hoverBackground's declaration is the book's own code."
+        source: https://developer.apple.com/documentation/swiftui/view/pointerstyle(_:)
+    extra: 1
+  - slug: uipointerinteraction
+    currency: current
+    claims:
+      - id: ux-pointer:V1
+        verdict: not-on-page
+      - id: ux-pointer:V3
+        verdict: not-on-page
+      - id: ux-pointer:V5
+        verdict: not-on-page
+      - id: ux-pointer:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-037f24
+        verdict: answered
+        note: "UIKit's hover effect is UIPointerEffect.hover(_:preferredTintMode:prefersShadow:prefersScaledContent:). The reveal sample's dynamicView setup is the book's own code."
+        source: https://developer.apple.com/documentation/uikit/uipointereffect-swift.enum/hover(_:preferredtintmode:prefersshadow:prefersscaledcontent:)
+    extra: 2
+  - slug: band-selection
+    currency: current
+    claims:
+      - id: ux-pointer:V2
+        verdict: holds
+        note: "UIBandSelectionInteraction (iOS 15) is current, and Apple notes collection views already support their own multiple selection."
+        source: https://developer.apple.com/documentation/uikit/uibandselectioninteraction
+      - id: ux-pointer:V3
+        verdict: holds
+        note: "SwiftUI still has no band selection API; Apple points only to UIBandSelectionInteraction."
+        source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices
+      - id: ux-pointer:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-9a2e1f
+        verdict: answered
+        note: "selectionRect, initialModifierFlags and shouldBeginHandler on UIBandSelectionInteraction; the bulk gesture is a two-finger pan that collection views scrolling in both directions never recognize."
+        source: https://developer.apple.com/documentation/uikit/uibandselectioninteraction
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 0
+handoff:
+  - slug: launch-arguments
+    note: "Apple's focus debugging article documents -UIFocusLoggingEnabled YES (live focus logging to the console) and no focus overlay argument; neither book spelling of the overlay argument appears in Apple's documentation."
+    source: https://developer.apple.com/documentation/uikit/debugging-focus-issues-in-your-app
+  - slug: facts
+    note: "Xcode 27 (June 2026) runs simulated and physical devices in the new Device Hub; Apple's interaction article no longer describes the Simulator app's controls. Relevant to every tool page that describes Simulator."
+    source: https://developer.apple.com/documentation/updates/xcode
+  - slug: facts
+    note: "HIG Pointing devices (updated 2026-10-28): the iPadOS pointer's default shape is an arrow; highlight is a Liquid Glass shape (default on bar buttons, tab bars, segmented controls, edit menus); lift is the default for standalone Liquid Glass controls."
+    source: https://developer.apple.com/design/human-interface-guidelines/pointing-devices

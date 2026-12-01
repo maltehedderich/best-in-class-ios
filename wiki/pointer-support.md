@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [ipad]
 sources: [ux-pointer pp.897-904, ux-pointer pp.907-913]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -101,6 +102,14 @@ Button("Hover") {
 - In Simulator, click the circle icon at the top right of the window: your Mac's trackpad or mouse becomes the iPad pointer. Press Escape to go back to touch. [@ux-pointer pp.911-912]
 - Move the pointer over every control. Look for effects wider than their content, missing padding, and custom controls with no effect or the wrong one. [@ux-pointer pp.900-902]
 - With a trackpad, pinch with two fingers in scroll views and swipe with two fingers on table rows. [@ux-pointer pp.901-902]
+
+## Since the book
+
+- **iPadOS 26:** The highlight effect now draws a Liquid Glass shape between the pointer and the control; iPadOS applies it by default to bar buttons, tab bars, segmented controls and edit menus. Lift (scale, a shadow and a specular highlight) is the default for standalone Liquid Glass controls, app icons and Control Center buttons. The HIG's matching rule: highlight for a group of controls in a Liquid Glass container, lift for a standalone Liquid Glass control or a small element with an opaque background, hover for large elements. ([Apple: Pointing devices](https://developer.apple.com/design/human-interface-guidelines/pointing-devices), checked 2026-12-01)
+- **HIG, 2026-10:** The HIG now describes the pointer's default shape as an arrow, not the book's fingertip-sized circle; it still changes to system or custom shapes, such as the I-beam over text. ([Apple: Pointing devices](https://developer.apple.com/design/human-interface-guidelines/pointing-devices), checked 2026-12-01)
+- **Xcode 27:** Simulated devices run in the new Device Hub. Apple's article on interacting with an iPad app there maps clicks to taps and names no control that turns the Mac's pointer into an iPad pointer, so the book's Simulator steps are no longer documented. ([Apple: Xcode updates](https://developer.apple.com/documentation/updates/xcode), [Apple: Interacting with your app in Device Hub](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub), checked 2026-12-01)
+- **Book gap:** The HIG gives padding numbers for the audit: about 12 points around elements with a bezel, about 24 points around the visible edges of elements without one. Make the hit regions of adjacent custom bar buttons touch, so the highlight does not vanish between them. ([Apple: Pointing devices](https://developer.apple.com/design/human-interface-guidelines/pointing-devices), checked 2026-12-01)
+- **Book gap:** SwiftUI's `pointerStyle(_:)` is not available on iOS or iPadOS (Apple lists it for visionOS), and on iPadOS `HoverEffect` still offers `automatic`, `highlight` and `lift`, with `hoverEffect(_:isEnabled:)` since iOS 17. In UIKit a `UIPointerShape` defines the shape of custom pointers; Apple recommends `UIPointerShape.roundedRect(_:radius:)` for any shape a rounded rectangle can express. ([Apple: pointerStyle(_:)](https://developer.apple.com/documentation/swiftui/view/pointerstyle(_:)), [Apple: HoverEffect](https://developer.apple.com/documentation/swiftui/hovereffect), [Apple: hoverEffect(_:isEnabled:)](https://developer.apple.com/documentation/swiftui/view/hovereffect(_:isenabled:)), [Apple: UIPointerShape](https://developer.apple.com/documentation/uikit/uipointershape-swift.enum), checked 2026-12-01)
 
 ## Related
 

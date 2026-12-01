@@ -38,7 +38,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 6.2 Faithfulness check
     - [x] 6.3 Adjudicate and fix
     - [x] 6.4 Coverage check
-- [ ] **Phase 7: Currency pass**
+- [x] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
     - [ ] 8.1 `SKILL.md`
     - [ ] 8.2 `tools/build_skill.py`
@@ -306,6 +306,14 @@ The book predates iOS 26. Agents building apps today need to know where it is ou
 - Put claims that couldn't be verified into `backlog.md`.
 
 **Done when:** every page with a version-sensitive claim has been checked and tagged.
+
+**Result:** All 295 pages are checked and tagged: 86 `current`, 206 `updated`, 3 `superseded` (On-Demand Resources is deprecated in iOS 27; first-run-experience takes `superseded` from its linked page). 837 claim verdicts (261 holds, 118 changed, 31 outdated, 342 not on the page, 85 unverified, all 85 in `backlog.md`) and 400 verdicts on backlog questions (279 answered). `meta/verify/currency.md` is the report.
+
+- **Method:** a pilot and two waves of Opus checkers, one per cluster, sharing the checked cross-cutting changes in `meta/verify/currency/facts.md`; a cleanup round between clusters; then the 32 playbooks and checklists from `rollup`.
+- **Verification:** 10 Sonnet batches checked all 827 `## Since the book` bullets against the Apple pages they link: 675 ok, 152 partly supported, none wrong. Opus fixers settled all 152.
+- **Tooling:** `tools/currency.py` reads Apple's documentation as text, sweeps for deprecated APIs no bullet names, checks every link (2378, all resolving), computes the rollup and merges the reports. 29 new tests (171 in all).
+- **Rule change:** `## Since the book` no longer counts toward the 150-line limit and has its own limit of 20 lines, so a currency check never pushes book content off a page.
+- **Gate:** `currency.py check --complete` 0 errors; `lint --complete` 0 errors and 0 warnings; `manifest.py check` 0 errors. Details are in `log.md` (`currency | Phase 7`).
 
 ## Phase 8: Build the skill
 

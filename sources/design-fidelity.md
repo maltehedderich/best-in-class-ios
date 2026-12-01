@@ -46,7 +46,7 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-- [High or low fidelity](../wiki/high-or-low-fidelity.md) · topic · pp.428-438
-- [Start an app design from nothing](../wiki/start-an-app-design.md) · playbook · pp.428-438
-- [Stress-test a design against real data](../wiki/design-robustness-checklist.md) · checklist · pp.433-434
+- [High or low fidelity](../wiki/high-or-low-fidelity.md) (updated) · topic · pp.428-438
+- [Start an app design from nothing](../wiki/start-an-app-design.md) (updated) · playbook · pp.428-438
+- [Stress-test a design against real data](../wiki/design-robustness-checklist.md) (updated) · checklist · pp.433-434
 <!-- /generated:derived -->

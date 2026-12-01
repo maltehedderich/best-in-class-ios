@@ -7,7 +7,8 @@ domains: [design, ux]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [design-modality pp.501-503, ux-transitions pp.756-758, ux-transitions p.761, ux-transitions p.768, ux-transitions p.772]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,16 @@ The presentation style tells the system where the controller begins and where it
 
 - The book's sample project shows every presentation style in `CVCTFig1View.swift` and every transition style in `CVCTFig2View.swift`; try them all to get a feel for them. [@ux-transitions pp.757-758]
 - Present a blurred or translucent controller full screen: with `fullScreen` the content underneath goes away, with `overFullScreen` it shows through. [@ux-transitions p.772]
+
+## Since the book
+
+- **iOS 18:** For most view controllers, `automatic` now maps to `formSheet` (to `pageSheet` before iOS 18); some system view controllers map it to another style. ([Apple: UIModalPresentationStyle.automatic](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/automatic), checked 2026-12-01)
+- **iOS 26:** Sheets adopt Liquid Glass with a larger corner radius. In a regular-width, regular-height size class, a form sheet is centered over a layer with a Liquid Glass effect, and a page sheet over a dimming layer. Check content near the rounder corners, and remove custom backgrounds from sheets and popovers. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: UIModalPresentationStyle.formSheet](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet), [Apple: UIModalPresentationStyle.pageSheet](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/pagesheet), checked 2026-12-01)
+- **Apple docs:** In a compact-height size class (an iPhone in landscape), `pageSheet` and `formSheet` behave like `fullScreen`, so there a sheet does cover the whole view. ([Apple: UIModalPresentationStyle.pageSheet](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/pagesheet), [Apple: UIModalPresentationStyle.formSheet](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet), checked 2026-12-01)
+- **Book gap:** Set the transition style with `modalTransitionStyle` before presenting; the default is `coverVertical`, and `crossDissolve` and `partialCurl` are values of `UIModalTransitionStyle`. `partialCurl` needs the `fullScreen` presentation style, and anything else raises an exception. ([Apple: modalTransitionStyle](https://developer.apple.com/documentation/uikit/uiviewcontroller/modaltransitionstyle), [Apple: UIModalTransitionStyle.partialCurl](https://developer.apple.com/documentation/uikit/uimodaltransitionstyle/partialcurl), checked 2026-12-01)
+- **Book gap:** For a popover, set `modalPresentationStyle` to `.popover` and anchor it through `popoverPresentationController` (`sourceItem`, `sourceView`). In a compact environment it behaves like `formSheet`; the HIG says to avoid popovers in compact views and use a sheet there. ([Apple: UIModalPresentationStyle.popover](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/popover), [Apple: Popovers](https://developer.apple.com/design/human-interface-guidelines/popovers), checked 2026-12-01)
+- **Book gap:** SwiftUI presents with `sheet(isPresented:onDismiss:content:)`, `fullScreenCover(isPresented:onDismiss:content:)` and `popover(isPresented:attachmentAnchor:arrowEdge:content:)`; `presentationSizing(_:)` (iOS 18) picks `form` or `page` sizing for a sheet. ([Apple: fullScreenCover](https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)), [Apple: presentationSizing](https://developer.apple.com/documentation/swiftui/view/presentationsizing(_:)), [Apple: PresentationSizing](https://developer.apple.com/documentation/swiftui/presentationsizing), [Apple: popover(isPresented:attachmentAnchor:arrowEdge:content:)](https://developer.apple.com/documentation/swiftui/view/popover(ispresented:attachmentanchor:arrowedge:content:)), checked 2026-12-01)
+- **iOS 27:** In SwiftUI, `navigationTransition(_:)` with `crossFade` makes a sheet fade in over the content instead of moving up. ([Apple: crossFade](https://developer.apple.com/documentation/swiftui/navigationtransition/crossfade), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-vmmap pp.1440-1444"]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,10 @@ The book's three kinds of memory, in its words: clean is allocated memory, dirty
 - The text says about 14 megabytes of dirty memory; the screenshot shows 13.4M. [@journal-vmmap p.1444]
 - **Not in the book:** how to export a `.memgraph` file; the book does not print the Xcode steps. [@journal-vmmap p.1441]
 - **Not in the book:** the columns of the summary beyond what the screenshot shows (virtual, resident, dirty, swapped, volatile, nonvolatile, empty, region count); the book does not define each one. [@journal-vmmap p.1444]
+
+## Since the book
+
+- **Book gap:** To get a memory graph, click Debug Memory Graph in Xcode's debug area, then choose File > Export Memory Graph; Apple names `vmmap` and `leaks` for exploring the file. Check Malloc Stack in the scheme's Run diagnostics to record allocation stack traces. ([Apple: Gathering information about memory use](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use), checked 2026-12-01)
 
 ## Related
 

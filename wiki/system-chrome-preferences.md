@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-controllers pp.987-999, journal-plist-keys pp.1431-1432]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -141,6 +142,12 @@ override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation {
 - The plist key is listed twice, with the same text. [@journal-plist-keys pp.1431-1432]
 - **Not in the book:** the `childFor…` override for the home indicator and the status bar style property itself (`preferredStatusBarStyle`) are not printed; the book names only `childForStatusBarStyle` and `childForStatusBarHidden`. [@ux-controllers pp.991-992]
 - **Not in the book:** a sample for `modalPresentationCapturesStatusBarAppearance`, and an API for deferring system gestures at the screen edges, which the list names. [@ux-controllers pp.989-990; @ux-controllers p.994]
+
+## Since the book
+
+- **Book gap:** To defer system gestures at the screen edges in UIKit, override `preferredScreenEdgesDeferringSystemGestures` to return the edges where your gestures take precedence, and call `setNeedsUpdateOfScreenEdgesDeferringSystemGestures()` when they change; in SwiftUI, use `defersSystemGestures(on:)` (iOS 16). Apple says to let the system gestures take precedence whenever possible. ([Apple: preferredScreenEdgesDeferringSystemGestures](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures), [Apple: defersSystemGestures(on:)](https://developer.apple.com/documentation/swiftui/view/deferssystemgestures(on:)), checked 2026-12-01)
+- **iOS 27.1:** `preferredVerticalBarBehavior` follows the same preference pattern, with `childForPreferredVerticalBarBehavior` and `setNeedsUpdateOfVerticalBarConfiguration()`; when the vertical bar configuration changes, the status bar changes axis. Disable the vertical bar only for screens that horizontal bars serve better, as a stable choice, and use the visibility APIs to hide the bars and the status bar instead. ([Apple: preferredVerticalBarBehavior](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredverticalbarbehavior), [Apple: childForPreferredVerticalBarBehavior](https://developer.apple.com/documentation/uikit/uiviewcontroller/childforpreferredverticalbarbehavior), [Apple: setNeedsUpdateOfVerticalBarConfiguration()](https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofverticalbarconfiguration()), checked 2026-12-01)
+- **Apple docs:** `UIViewControllerBasedStatusBarAppearance` defaults to `YES`, so the Info.plist step is needed only where a project set it to `NO`; with `NO`, the system uses the status bar style of the `UIApplication` object. ([Apple: UIViewControllerBasedStatusBarAppearance](https://developer.apple.com/documentation/bundleresources/information-property-list/uiviewcontrollerbasedstatusbarappearance), checked 2026-12-01)
 
 ## Related
 

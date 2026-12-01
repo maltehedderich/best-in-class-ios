@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [ipad]
 sources: [design-devices p.572, design-devices pp.578-583, design-your-app pp.414-415]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -71,6 +72,12 @@ Auto Layout, SwiftUI and UIKit make iPadOS support easier than it has ever been 
 - Ask of each iPad screen whether it lets people see and do more than the iPhone screen does. [@design-devices p.580]
 - Look at the design in limited space as well: the app as the Slide Over window and as one side of a split. [@design-devices pp.581-583]
 - Count the taps to the app's highest-impact flows and look for ones to save. [@design-devices p.583]
+
+## Since the book
+
+- **iPadOS 26:** People choose full-screen or windowed apps. Windowed apps resize freely, with window controls at the leading edge of the toolbar; two apps can tile side by side, and Slide Over remains as one resizable window kept on top in Windowed Apps or Stage Manager. Apps get no indication of the configuration people choose. Opting out with `UIRequiresFullScreen` is deprecated: support resizing, and use `UISceneSizeRestrictions` and `prefersInterfaceOrientationLocked` where needed. ([Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), [Apple: Windows](https://developer.apple.com/design/human-interface-guidelines/windows), [Apple: UIRequiresFullScreen](https://developer.apple.com/documentation/bundleresources/information-property-list/uirequiresfullscreen), [Apple Support: Change the layout of windows on iPad](https://support.apple.com/guide/ipad/change-the-layout-of-windows-ipadfe7c65e9/27/ipados/27), checked 2026-12-01)
+- **iPadOS 18:** The iPad tab bar sits at the top and can turn into a sidebar (`sidebarAdaptable` in SwiftUI, `UITabBarController.Mode.tabSidebar` in UIKit). The HIG now says to consider this tab bar first and use its sidebar form when the app has more areas than fit in a tab bar. ([Apple: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **HIG, 2026-09:** The HIG Layout page prints no per-device table of screen sizes; it lists the characteristics a layout must handle (size classes, screen sizes and orientations, the Dynamic Island, resizable windows on iPad, text size) and points to Apple Design Resources for templates. ([Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple: Apple Design Resources](https://developer.apple.com/design/resources/), checked 2026-12-01)
 
 ## Related
 

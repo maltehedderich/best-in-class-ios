@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [a11y-focus pp.128-130, a11y-focus pp.134-136]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -99,6 +100,11 @@ To limit the same state to VoiceOver [@a11y-focus p.135]:
 - p.135 prints `init(for:)` with `where Value == Bool`, yet the example right after it passes an optional enum type. One of the two is probably wrong; not compiled here. [@a11y-focus p.135]
 - **Not in the book:** why the `onAppear` assignment waits 0.35 seconds, and whether a shorter delay or none works. [@a11y-focus p.130]
 - **Not in the book:** p.129 compares moving focus here with what the Switch Control chapter did in UIKit, but the cited pages print no UIKit code that moves focus. See [Screen and layout change notifications](screen-change-notifications.md). [@a11y-focus p.129]
+
+## Since the book
+
+- **iOS 17:** Apple's documentation marks the one-parameter `onChange(of:perform:)` used in the first sample deprecated; use `onChange(of:initial:_:)`, whose closure takes zero or two parameters. Apple notes that the replacement captures values from the new state, not the state before the change. ([Apple: onChange(of:perform:)](https://developer.apple.com/documentation/swiftui/view/onchange(of:perform:)), checked 2026-12-01)
+- **iOS 26:** `accessibilityDefaultFocus(_:_:)` names the element an assistive technology such as VoiceOver lands on first: when a scene appears, when a focus state update moves focus, and when the layout changes and focus must move to new content. Apple's documentation mentions no delay. ([Apple: accessibilityDefaultFocus(_:_:)](https://developer.apple.com/documentation/swiftui/view/accessibilitydefaultfocus(_:_:)), checked 2026-12-01)
 
 ## Related
 

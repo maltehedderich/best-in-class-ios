@@ -1,0 +1,60 @@
+cluster: a11y-playbooks
+checked: 2026-12-01
+pages:
+  - slug: make-a-custom-control-accessible
+    currency: updated
+    questions:
+      - id: Q-da3bdf
+        verdict: answered
+        note: "SwiftUI route for step 6: accessibilityAction(_:_:) with the default kind; Apple's own example stands a Slider in for a custom slider. Bullet on this page (step 6); accessible-gesture-controls carries it too."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityaction(_:_:)
+      - id: Q-ff2634
+        verdict: answered
+        note: "SwiftUI has accessibilityRespondsToUserInteraction(_:) since iOS 15. Bullet on this page (step 9); switch-control owns it."
+        source: https://developer.apple.com/documentation/swiftui/view/accessibilityrespondstouserinteraction(_:)
+    extra: 5
+  - slug: make-a-list-cell-accessible
+    currency: updated
+    questions:
+      - id: Q-41036e
+        verdict: not-currency
+        note: "About the book's unprinted BasicTableViewCell and how it applies the long label."
+    extra: 3
+  - slug: adapt-to-accessibility-settings
+    currency: updated
+    questions:
+      - id: Q-748605
+        verdict: not-currency
+        note: "About the book's game-list sample, which puts the favorite state in no label or value; nothing for this pass."
+      - id: Q-0f689e
+        verdict: answered
+        note: "UIKit reads UIAccessibility.shouldDifferentiateWithoutColor and observes differentiateWithoutColorDidChangeNotification. Owned by accessibility-color-settings; a bullet on step 6 here too."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibility/shoulddifferentiatewithoutcolor
+      - id: Q-4b98b8
+        verdict: not-currency
+        note: "About the body of the book's unprinted VisualEffectView(visualFX:) wrapper."
+    extra: 4
+  - slug: support-dynamic-type
+    currency: updated
+    questions:
+      - id: Q-86ca7d
+        verdict: answered
+        note: "Add the .ttf or .otf file to the target and list it under UIAppFonts. Owned by dynamic-type-custom-fonts; a bullet on step 3 here too."
+        source: https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app
+    extra: 6
+  - slug: test-accessibility
+    currency: updated
+    questions:
+      - id: Q-2da0cd
+        verdict: answered
+        note: "Apple's article lists the toggles and says each updates the matching setting in the target device's Accessibility settings. Owned by accessibility-inspector-settings; a bullet on step 6 here too. Whether they reset when the Inspector closes is not documented."
+        source: https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app
+    extra: 5
+  - slug: accessibility-audit-checklist
+    currency: updated
+    questions: []
+    extra: 4
+  - slug: dynamic-type-checklist
+    currency: updated
+    questions: []
+    extra: 7

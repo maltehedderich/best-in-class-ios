@@ -7,7 +7,8 @@ domains: [ux, tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-launch-time pp.635-641]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -84,6 +85,14 @@ The App Launch template has three goals [@ux-launch-time pp.638-639]:
 - **Not in the book:** any MetricKit code beyond the protocol name, and which payload holds the launch data. [@ux-launch-time p.639]
 - **Not in the book:** which build configuration the XCTest measurement uses. The figure sets only the Run action to Release and leaves Test on Debug. [@ux-launch-time p.635]
 - **Not in the book:** what each dyld variable prints; the list has no descriptions. [@ux-launch-time pp.639-640]
+
+## Since the book
+
+- **iOS 14:** `XCTOSSignpostMetric.applicationLaunch` is deprecated: use `XCTApplicationLaunchMetric`; `init(waitUntilResponsive:)` can also wait until the app is responsive. ([Apple: applicationLaunch](https://developer.apple.com/documentation/xctest/xctossignpostmetric/applicationlaunch), [Apple: XCTApplicationLaunchMetric](https://developer.apple.com/documentation/xctest/xctapplicationlaunchmetric), checked 2026-12-01)
+- **Book gap:** The scheme's Run, Test and Profile actions each have their own Build Configuration, so set Release on the action you measure with. ([Apple: Customizing the build schemes for a project](https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project), checked 2026-12-01)
+- **Xcode 26 and 27:** Organizer's Launch Time shows a recommended value on the chart when it has enough data (Xcode 26); Xcode 27 refines its similar-app goals and adds Generate Recommendations for Launch diagnostics. The Launches pane lists the longest-running functions at launch with their stack traces. ([Apple: Xcode 26 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-26-release-notes), [Apple: Xcode 27 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes), [Apple: Reducing your app’s launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), checked 2026-12-01)
+- **iOS 27:** `MetricManager` replaces `MXMetricManager` and its subscriber protocol: hold one instance and iterate `metricReports` with `for await`. Apple's documentation marks `MXAppLaunchMetric` deprecated (iOS 27.3, in beta on the check date). Launch data comes as `TimeToFirstDrawMetric`, `OptimizedTimeToFirstDrawMetric`, `ApplicationResumeTimeMetric` and `ExtendedLaunchMetric`, which covers work you wrap in `trackLaunchTask(id:onTrackingError:_:)`. ([Apple: MetricKit updates](https://developer.apple.com/documentation/updates/metrickit), [Apple: MetricManager](https://developer.apple.com/documentation/metrickit/metricmanager), [Apple: MXAppLaunchMetric](https://developer.apple.com/documentation/metrickit/mxapplaunchmetric), [Apple: ExtendedLaunchMetric](https://developer.apple.com/documentation/metrickit/extendedlaunchmetric), checked 2026-12-01)
+- **Book gap:** The App Launch template records a time profile, which shows the code running during launch, and a thread-state trace, which shows when threads are active or blocked and why. Time the main thread spends running or preempted is time it cannot draw or handle input. ([Apple: Reducing your app’s launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), checked 2026-12-01)
 
 ## Related
 

@@ -58,17 +58,17 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Bar materials and appearance](../wiki/bar-material-appearance.md) · topic · pp.487-489
-- [Choosing the right bar](../wiki/choosing-a-bar.md) · topic · pp.469-470, p.475, p.477, pp.480-481, p.483, pp.485-486, p.488
-- [Navigation bars](../wiki/navigation-bars.md) · topic · pp.470-475, pp.486-487
-- [Search](../wiki/search.md) · topic · pp.481-483
-- [Search tokens, scopes, suggestions and filters](../wiki/search-refinements.md) · topic · pp.489-492
-- [SF Symbols](../wiki/sf-symbols.md) · topic · p.475
-- [Sidebars](../wiki/sidebars.md) · topic · pp.477-480
+- [Bar materials and appearance](../wiki/bar-material-appearance.md) (updated) · topic · pp.487-489
+- [Choosing the right bar](../wiki/choosing-a-bar.md) (updated) · topic · pp.469-470, p.475, p.477, pp.480-481, p.483, pp.485-486, p.488
+- [Navigation bars](../wiki/navigation-bars.md) (updated) · topic · pp.470-475, pp.486-487
+- [Search](../wiki/search.md) (updated) · topic · pp.481-483
+- [Search tokens, scopes, suggestions and filters](../wiki/search-refinements.md) (updated) · topic · pp.489-492
+- [SF Symbols](../wiki/sf-symbols.md) (updated) · topic · p.475
+- [Sidebars](../wiki/sidebars.md) (updated) · topic · pp.477-480
 - [Spring loading](../wiki/spring-loading.md) · topic · pp.486-487
-- [Tab bars](../wiki/tab-bars.md) · topic · pp.475-477, p.488
-- [The status bar and home indicator in design](../wiki/status-bar.md) · topic · pp.483-485
-- [Toolbars](../wiki/toolbars.md) · topic · pp.470-471, pp.480-481, pp.487-488
-- [Choose navigation and bars for an app](../wiki/choose-navigation-and-bars.md) · playbook · pp.469-492
-- [Design review checklist](../wiki/design-review-checklist.md) · checklist · pp.480-488
+- [Tab bars](../wiki/tab-bars.md) (updated) · topic · pp.475-477, p.488
+- [The status bar and home indicator in design](../wiki/status-bar.md) (updated) · topic · pp.483-485
+- [Toolbars](../wiki/toolbars.md) (updated) · topic · pp.470-471, pp.480-481, pp.487-488
+- [Choose navigation and bars for an app](../wiki/choose-navigation-and-bars.md) (updated) · playbook · pp.469-492
+- [Design review checklist](../wiki/design-review-checklist.md) (updated) · checklist · pp.480-488
 <!-- /generated:derived -->

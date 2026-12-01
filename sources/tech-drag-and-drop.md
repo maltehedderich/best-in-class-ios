@@ -46,14 +46,14 @@ Drag and drop gives people three flows (move, copy, reorder) through a drag sour
 ## Derived pages
 
 <!-- generated:derived -->
-- [Drag and drop](../wiki/drag-and-drop.md) · topic · pp.1115-1118, pp.1133-1134, pp.1135-1137, pp.1139-1140
+- [Drag and drop](../wiki/drag-and-drop.md) (updated) · topic · pp.1115-1118, pp.1133-1134, pp.1135-1137, pp.1139-1140
 - [Spring loading](../wiki/spring-loading.md) · topic · pp.1134-1135
-- [Undo and redo](../wiki/undo-and-redo.md) · topic · pp.1139-1140
-- [Drag and drop in SwiftUI](../wiki/drag-and-drop-swiftui.md) · api · pp.1122-1128
-- [Drag and drop in table and collection views](../wiki/table-view-drag-and-drop.md) · api · pp.1128-1133
-- [NSItemProvider](../wiki/nsitemprovider.md) · api · pp.1117-1119
-- [Transferable](../wiki/transferable.md) · api · pp.1122-1124
-- [UIDragInteraction and UIDropInteraction](../wiki/uidraginteraction.md) · api · pp.1117-1122, pp.1133-1134, pp.1137-1139
-- [Let people share and export content](../wiki/share-content.md) · playbook · pp.1115-1117
-- [Polish an app for iPad](../wiki/polish-for-ipad.md) · playbook · pp.1115-1123
+- [Undo and redo](../wiki/undo-and-redo.md) (updated) · topic · pp.1139-1140
+- [Drag and drop in SwiftUI](../wiki/drag-and-drop-swiftui.md) (updated) · api · pp.1122-1128
+- [Drag and drop in table and collection views](../wiki/table-view-drag-and-drop.md) (updated) · api · pp.1128-1133
+- [NSItemProvider](../wiki/nsitemprovider.md) (updated) · api · pp.1117-1119
+- [Transferable](../wiki/transferable.md) (updated) · api · pp.1122-1124
+- [UIDragInteraction and UIDropInteraction](../wiki/uidraginteraction.md) (updated) · api · pp.1117-1122, pp.1133-1134, pp.1137-1139
+- [Let people share and export content](../wiki/share-content.md) (updated) · playbook · pp.1115-1117
+- [Polish an app for iPad](../wiki/polish-for-ipad.md) (updated) · playbook · pp.1115-1123
 <!-- /generated:derived -->

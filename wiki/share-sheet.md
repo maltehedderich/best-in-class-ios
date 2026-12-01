@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-data-io pp.982-986, tech-airdrop pp.1042-1045, tech-airdrop p.1049, design-modality pp.496-497]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -99,6 +100,13 @@ private func shareTextViaAirDrop() {
 - The wrapper declares `excludedActivityTypes` as a `let` with the value `nil`, and its initializer has no parameter for it, so as printed it probably never excludes anything. Not compiled. [@ux-data-io pp.984-985]
 - **Not in the book:** custom activities. The wrapper accepts `applicationActivities`, but no custom `UIActivity` is shown. [@ux-data-io pp.984-985]
 - **Not in the book:** the UIKit sample sets `popoverPresentationController?.sourceItem` to a bar button item, but the cited pages do not say why or when that is needed. [@tech-airdrop p.1044]
+
+## Since the book
+
+- **iOS 16:** Reading the pasteboard in code (such as `UIPasteboard.general.string`) asks people to approve before the app gets the contents; since iOS 14 the system already notified them when an app read another app's pasteboard content without their intent. To paste without a prompt, use the system paste button: `UIPasteControl` in UIKit (Apple documents no `UIPasteButton` class) or `PasteButton` in SwiftUI, which delivers a `Transferable` type. ([Apple: UIPasteControl](https://developer.apple.com/documentation/uikit/uipastecontrol), [Apple: PasteButton](https://developer.apple.com/documentation/swiftui/pastebutton), [Apple: UIPasteboard](https://developer.apple.com/documentation/uikit/uipasteboard), checked 2026-12-01)
+- **Book gap:** On iPad, `UIActivityViewController` must be presented in a popover (on iPhone, modally), so anchor its `popoverPresentationController`: `sourceItem` for a bar button item, or `sourceView` and `sourceRect`. ([Apple: UIActivityViewController](https://developer.apple.com/documentation/uikit/uiactivityviewcontroller), [Apple: sourceItem](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourceitem), checked 2026-12-01)
+- **iOS 26:** A popover anchored with `sourceItem` animates from and replaces the bar button item until it is dismissed; in iOS 18 and earlier its arrow pointed at the item. ([Apple: sourceItem](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller/sourceitem), checked 2026-12-01)
+- **Book gap:** For a custom activity, subclass `UIActivity` (override `activityType`, `activityTitle`, `activityImage`, `canPerform(withActivityItems:)`, `prepare(withActivityItems:)`, `activityCategory`, then `perform()` or `activityViewController`) and pass instances in `applicationActivities`. The HIG says not to duplicate a system action, and to give a custom one a short verb title. ([Apple: UIActivity](https://developer.apple.com/documentation/uikit/uiactivity), [Apple: Activity views](https://developer.apple.com/design/human-interface-guidelines/activity-views), checked 2026-12-01)
 
 ## Related
 

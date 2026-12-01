@@ -44,8 +44,8 @@ Live Photos pair a still image with a short video and audio captured just before
 ## Derived pages
 
 <!-- generated:derived -->
-- [Live Photos](../wiki/live-photos.md) · topic · pp.1149-1152, pp.1158-1163
-- [Loading and showing Live Photos](../wiki/phlivephotoview.md) · api · pp.1152-1158, pp.1160-1161
-- [NSItemProvider](../wiki/nsitemprovider.md) · api · pp.1153-1156
-- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) · api · pp.1156-1158
+- [Live Photos](../wiki/live-photos.md) (updated) · topic · pp.1149-1152, pp.1158-1163
+- [Loading and showing Live Photos](../wiki/phlivephotoview.md) (updated) · api · pp.1152-1158, pp.1160-1161
+- [NSItemProvider](../wiki/nsitemprovider.md) (updated) · api · pp.1153-1156
+- [Wrapping UIKit controllers and views for SwiftUI](../wiki/uiviewcontrollerrepresentable.md) (updated) · api · pp.1156-1158
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [tech-cloudkit pp.1060-1064]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -83,6 +84,11 @@ let _ = try await database.modifyRecordZones(saving: [someRecord], deleting: [])
 - **Not in the book:** how to pass a change token to a fetch. The pages explain the token and `nil`, but print no fetch call or operation. [@tech-cloudkit pp.1062-1063]
 - **Not in the book:** how to save a new zone to the server with plain CloudKit calls; these pages print no zone sample but the `modifyRecordZones` call above. [@tech-cloudkit p.1064] A `CKRecordZone(zoneName:)` built for a zone share is on [Sharing CloudKit data](cloudkit-sharing.md), and queuing `.saveZone` for the engine is on [CKSyncEngine](cksyncengine.md).
 - **Not in the book:** how to store the token between launches. [@tech-cloudkit p.1063]
+
+## Since the book
+
+- **Apple docs:** The concurrency call for records is `modifyRecords(saving:deleting:savePolicy:atomically:)`; `modifyRecordZones(saving:deleting:)` takes `CKRecordZone` objects and zone IDs, and is the call that saves a new zone. The one-off delete is `deleteRecord(withID:)`, and `perRecordSaveBlock` receives two values, the record's `CKRecord.ID` and a `Result<CKRecord, Error>`. In Swift the identifier type is `CKRecord.ID`. All since iOS 15 or earlier. ([Apple: modifyRecords(saving:deleting:savePolicy:atomically:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/modifyrecords(saving:deleting:savepolicy:atomically:)), [Apple: modifyRecordZones(saving:deleting:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/modifyrecordzones(saving:deleting:)), [Apple: deleteRecord(withID:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/deleterecord(withid:)), [Apple: perRecordSaveBlock](https://developer.apple.com/documentation/cloudkit/ckmodifyrecordsoperation/perrecordsaveblock-7yq9d), checked 2026-12-01)
+- **Book gap:** To fetch with a token, call `databaseChanges(since:resultsLimit:)` for the changed zones, then `recordZoneChanges(inZoneWith:since:desiredKeys:resultsLimit:)` per zone (or `CKFetchDatabaseChangesOperation` and `CKFetchRecordZoneChangesOperation`); each returns a new token and `moreComing`. Keep database and zone tokens apart, as they are not interchangeable. `CKServerChangeToken` conforms to `NSSecureCoding`, so archive it with `NSKeyedArchiver` and write it to disk. ([Apple: CKServerChangeToken](https://developer.apple.com/documentation/cloudkit/ckserverchangetoken), [Apple: recordZoneChanges(inZoneWith:since:desiredKeys:resultsLimit:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/recordzonechanges(inzonewith:since:desiredkeys:resultslimit:)), [Apple: databaseChanges(since:resultsLimit:)](https://developer.apple.com/documentation/cloudkit/ckdatabase/databasechanges(since:resultslimit:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [a11y-reading pp.136-147, a11y-reading pp.149-152]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -116,6 +117,10 @@ func accessibilityPageContent() -> String? {
 - `accessibilityPageContent()` concatenates the label's `text` with no separators, while the per-line function returns its `accessibilityLabel`; the two can differ. [@a11y-reading pp.143-146]
 - The `translateLineNumberToTextViewLineNumber` listing on p.144 ends without its closing brace as printed. [@a11y-reading p.144]
 - **Not in the book:** the bodies of `lineNumberInTextView(atTouchPoint:)`, `textAndRectForLinesInTextView()` and `textForLineNumber(_:)`; the book points to the demo project's `MenuItemView.swift`. [@a11y-reading p.142; @a11y-reading pp.143-145]
+
+## Since the book
+
+- **Book gap:** In Swift the page-scroll notification is `UIAccessibility.Notification.pageScrolled`. The app posts it with `post(notification:argument:)` after `accessibilityScroll(_:)` succeeds, with a string that describes the new position, such as "Page 19 of 27". For an element with the `causesPageTurn` trait, VoiceOver calls `accessibilityScroll(_:)` with `.next` when it finishes reading the page. ([Apple: pageScrolled](https://developer.apple.com/documentation/uikit/uiaccessibility/notification/pagescrolled), [Apple: accessibilityScroll(_:)](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityscroll(_:)), [Apple: post(notification:argument:)](https://developer.apple.com/documentation/uikit/uiaccessibility/post(notification:argument:)), [Apple: causesPageTurn](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/causespageturn), checked 2026-12-01)
 
 ## Related
 

@@ -54,6 +54,6 @@ Undo and redo on iOS: the shake alert, the three-finger swipe, keyboard shortcut
 ## Derived pages
 
 <!-- generated:derived -->
-- [Undo and redo](../wiki/undo-and-redo.md) · topic · pp.812-817, pp.823-831
-- [UndoManager](../wiki/undomanager.md) · api · pp.817-824, pp.828-829
+- [Undo and redo](../wiki/undo-and-redo.md) (updated) · topic · pp.812-817, pp.823-831
+- [UndoManager](../wiki/undomanager.md) (updated) · api · pp.817-824, pp.828-829
 <!-- /generated:derived -->

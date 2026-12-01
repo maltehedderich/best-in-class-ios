@@ -47,8 +47,8 @@ Handoff lets a person start an activity on one Apple device and resume it on ano
 
 <!-- generated:derived -->
 - [Handoff](../wiki/handoff.md) · topic · pp.913-924
-- [NSUserActivity](../wiki/nsuseractivity.md) · api · pp.916-918, pp.922-923
-- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) · api · pp.919-921
-- [Route every entry point through one function](../wiki/route-user-activities.md) · playbook · pp.919-923
-- [Surface app content across the system](../wiki/surface-app-content.md) · playbook · pp.913-916
+- [NSUserActivity](../wiki/nsuseractivity.md) (updated) · api · pp.916-918, pp.922-923
+- [Where launches and hand-ins arrive](../wiki/scene-entry-points.md) (updated) · api · pp.919-921
+- [Route every entry point through one function](../wiki/route-user-activities.md) (updated) · playbook · pp.919-923
+- [Surface app content across the system](../wiki/surface-app-content.md) (updated) · playbook · pp.913-916
 <!-- /generated:derived -->

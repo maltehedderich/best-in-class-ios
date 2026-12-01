@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-environment pp.1422-1430", "ux-launch-time pp.639-641"]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,10 @@ For the dynamic linker, `man dyld` in Terminal lists the variables, and you add 
 - The book names its Pro flag two ways: `ForcePro` with `true` in the prose and `checkIsPro()`, and `SHOULD_FORCE_PLUS` with `1` in `EnvironmentConfig`. Use the name you set in the scheme. [@journal-environment pp.1427-1428]
 - The struct reads `SHOLD_CREATE_DEMO_DATA`, with a missing U, while the next property reads `SHOULD_CREATE_DEMO_TEAM`. The name in code must match the scheme exactly. [@journal-environment p.1428]
 - Earlier the book shows the Pro toggle as the launch argument `-EnablePro YES`, then says it is better as an environment variable. [@journal-environment p.1424; @journal-environment p.1427]
+
+## Since the book
+
+- **Book gap:** The scheme's Diagnostics tab has a Zombie Objects option that detects code that tries to access an already released object, and Apple's crash article sends you to the Zombies instrument to find where a zombie came from. Xcode exports the scheme's environment variables before it runs the process, and the Test and Profile actions have an Arguments tab too. ([Apple: Customizing the build schemes for a project](https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project), [Apple: Investigating crashes for zombie objects](https://developer.apple.com/documentation/xcode/investigating-crashes-for-zombie-objects), checked 2026-12-01)
 
 ## Related
 

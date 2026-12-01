@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [uikit]
 platforms: [ipad]
 sources: [ux-keyboards pp.886-887, ux-keyboards pp.893-897]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -117,6 +118,12 @@ func didUpdateFocus(in context: UIFocusUpdateContext, withAnimationCoordinator c
 - Run `po UIFocusDebugger.checkFocusGroupTree(for:)` to list the item's focus groups, which shows why another part of the screen takes focus first. [@ux-keyboards p.895]
 - Add the focus debugger launch argument to the scheme, then hold Option for an overlay of the tab order, or Option and Control for all focus groups. The book spells the argument two ways; see [Launch arguments](launch-arguments.md#usage). [@ux-keyboards p.895]
 - Arrow through a list with a keyboard: the selection should move without opening anything until you press the enter key. [@ux-keyboards pp.886-887]
+
+## Since the book
+
+- **Book gap:** The collection view counterpart of the primary-action callback is `collectionView(_:performPrimaryActionForItemAt:)` (iOS 16). Apple gives the same split as the book: `didSelectItemAt` updates the screen's state, the primary action navigates. ([Apple: collectionView(_:performPrimaryActionForItemAt:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:performprimaryactionforitemat:)), checked 2026-12-01)
+- **Book gap:** Apple's documentation declares the focus callback as `didUpdateFocus(in:with:)`, with the parameters `context` and `coordinator`: the prose's label, not the sample's `withAnimationCoordinator:`. ([Apple: didUpdateFocus(in:with:)](https://developer.apple.com/documentation/uikit/uifocusenvironment/didupdatefocus(in:with:)), checked 2026-12-01)
+- **Book gap:** `UIFocusDebugger` as Apple documents it offers `status()`, `checkFocusability(for:)`, `focusGroups(for:)`, `preferredFocusEnvironments(for:)` and `simulateFocusUpdateRequest(from:)`; it lists no `checkFocusGroupTree(for:)`, so use `focusGroups(for:)` to see an item's focus groups. Apple's focus debugging article also documents the launch argument `-UIFocusLoggingEnabled YES`, which logs every focus update to the console. ([Apple: UIFocusDebugger](https://developer.apple.com/documentation/uikit/uifocusdebugger), [Apple: Debugging focus issues in your app](https://developer.apple.com/documentation/uikit/debugging-focus-issues-in-your-app), checked 2026-12-01)
 
 ## Related
 

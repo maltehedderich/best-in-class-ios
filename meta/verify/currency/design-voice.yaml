@@ -1,0 +1,101 @@
+cluster: design-voice
+checked: 2026-12-01
+pages:
+  - slug: app-voice
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-ccda0e
+        verdict: answered
+        note: "Partly: the HIG maps voice to capitalization (title case formal, sentence case casual) and, for an encouraging voice, to plain words, occasional exclamation marks and emoji; it maps no voice to colors or corner radii, and limits brand color and custom fonts."
+        source: https://developer.apple.com/design/human-interface-guidelines/writing
+    extra: 2
+  - slug: voice-types
+    currency: current
+    claims: []
+    questions:
+      - id: Q-42872e
+        verdict: answered
+        note: "The HIG names no voice types but ties the voice to the audience and the app's values (banking: trust and stability; a game: excitement and fun). Book gap bullet."
+        source: https://developer.apple.com/design/human-interface-guidelines/writing
+    extra: 0
+  - slug: interface-copy
+    currency: updated
+    claims: []
+    questions:
+      - id: Q-5aba12
+        verdict: not-currency
+        note: "About the book's unshown tech-savvy copy on its slide, not about current iOS."
+    extra: 2
+  - slug: formatting-dates-numbers-plurals
+    currency: current
+    claims:
+      - id: design-copy:V1
+        verdict: holds
+        note: "NumberFormatter.Style still has the same ten cases (none through currencyAccounting) and is not deprecated; Apple's own examples match the book's outputs."
+        source: https://developer.apple.com/documentation/foundation/numberformatter/style
+      - id: ux-loading-states:V3
+        verdict: not-on-page
+        note: "The page shows no code and names neither ObservableObject, StateObject nor Combine."
+    questions:
+      - id: Q-b8fd84
+        verdict: answered
+        note: "NumberFormatter.Style cases via numberStyle; in Swift the FormatStyle types (iOS 15), with currency notation(_:) such as compactName since iOS 18."
+        source: https://developer.apple.com/documentation/foundation/numberformatter/style
+      - id: Q-cd823c
+        verdict: answered
+        note: "ByteCountFormatter, or ByteCountFormatStyle in Swift, for sizes; counts get plural variants through string catalogs."
+        source: https://developer.apple.com/documentation/foundation/bytecountformatter
+      - id: Q-4cdf44
+        verdict: answered
+        note: "doesRelativeDateFormatting (locale-dependent today/tomorrow phrases), RelativeDateTimeFormatter and Date.RelativeFormatStyle (use the strings standalone); Date.FormatStyle uses the current time zone and takes a timeZone. Apple gives no design guidance on time zones."
+        source: https://developer.apple.com/documentation/foundation/dateformatter/doesrelativedateformatting
+      - id: Q-4bc253
+        verdict: answered
+        note: "Since Xcode 15 string catalogs are the recommended way to localize plurals, with per-language plural variants; stringsdict files before that."
+        source: https://developer.apple.com/documentation/xcode/localizing-strings-that-contain-plurals
+    extra: 0
+  - slug: playfulness
+    currency: current
+    claims:
+      - id: design-playfulness:V1
+        verdict: not-on-page
+        note: "The page names the bounce only as the iOS 7 Lock Screen, a dated illustration; no rule depends on the current Lock Screen."
+    questions:
+      - id: Q-a96027
+        verdict: answered
+        note: "UIDynamicAnimator with its six behaviors, CMMotionManager for the accelerometer, SwiftUI isPressed for a pressed style; Apple gives no scale or duration for the pressed effect."
+        source: https://developer.apple.com/documentation/uikit/uidynamicanimator
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 0
+  - slug: feedback-and-reinforcement
+    currency: updated
+    claims:
+      - id: design-feedback:V1
+        verdict: holds
+        note: "The HIG Feedback page still cites Mail showing the latest update and unread count in the mailbox toolbar as unobtrusive status feedback."
+        source: https://developer.apple.com/design/human-interface-guidelines/feedback
+      - id: design-feedback:V2
+        verdict: unverified
+        note: "No developer documentation describes the Silent Mode or AirPods banners; the iPhone User Guide fetched for silent mode does not describe an on-screen banner."
+      - id: design-feedback:V3
+        verdict: unverified
+        note: "PKToolPicker is documented as a draggable palette of tools, colors and additional options; its documentation does not mention undo and redo buttons."
+    questions:
+      - id: Q-2695ed
+        verdict: not-currency
+        note: "About the wiki's page granularity, not about iOS."
+    extra: 1
+  - slug: copy-review-checklist
+    currency: updated
+    questions: []
+    extra: 2
+handoff:
+  - slug: tint-and-accent-color
+    note: "HIG Branding (updated 2026-09-09, brand color guidance refined): apply the accent color judiciously, minimize it on controls, use it for primary actions or status (badges, selected tab), and consider moving brand color into the content layer beneath Liquid Glass controls."
+    source: https://developer.apple.com/design/human-interface-guidelines/branding
+  - slug: facts
+    note: "HIG Writing (updated 2025-12-16): voice stays, tone matches the context; title case formal, sentence case casual; use possessive pronouns sparingly and avoid 'we' ('Unable to load content'). HIG Branding (updated 2026-09-09): brand color into the content layer beneath Liquid Glass."
+    source: https://developer.apple.com/design/human-interface-guidelines/writing

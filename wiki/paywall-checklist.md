@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-purchases pp.688-706]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -60,6 +61,11 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The app shows when the subscription renews. [@ux-purchases p.702] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] The app shows which subscription tier people are on. [@ux-purchases p.702] → [Refunds, subscription status and trial timelines](subscription-management.md)
 - [ ] Offer codes, if the app has any, are listed in the app. **Not in the book:** an API for them. [@ux-purchases p.702] → [Refunds, subscription status and trial timelines](subscription-management.md)
+
+## Since the book
+
+- **iOS 27:** The offer codes item: offer codes are redeemed through a system sheet, `offerCodeRedemption(options:isPresented:onCompletion:)` in SwiftUI and `AppStore.presentOfferCodeRedeemSheet(from:options:)` in UIKit; Apple marks the earlier `offerCodeRedemption(isPresented:onCompletion:)` deprecated in iOS 27. Codes redeemed outside the app arrive through `Transaction.updates`. See [Refunds, subscription status and trial timelines](subscription-management.md). ([Apple: Supporting offer codes in your app](https://developer.apple.com/documentation/storekit/supporting-offer-codes-in-your-app), [Apple: offerCodeRedemption(isPresented:onCompletion:)](https://developer.apple.com/documentation/swiftui/view/offercoderedemption(ispresented:oncompletion:)), checked 2026-12-01)
+- **Book gap:** The refund result item: `.success` means the App Store has received the refund request, not that it granted the refund, so the copy should treat it as pending. In SwiftUI, Apple presents the refund sheet with `refundRequestSheet(for:isPresented:onDismiss:)`. See [Refunds, subscription status and trial timelines](subscription-management.md). ([Apple: RefundRequestStatus.success](https://developer.apple.com/documentation/storekit/transaction/refundrequeststatus/success), [Apple: refundRequestSheet(for:isPresented:onDismiss:)](https://developer.apple.com/documentation/swiftui/view/refundrequestsheet(for:ispresented:ondismiss:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-color pp.530-532, tech-dark-mode p.1104, tech-dark-mode pp.1106-1109]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -102,6 +103,14 @@ Reading the style itself, and reacting when it changes, is on [Reading the inter
 ## How to test
 
 Run the app and switch Dark Mode on and off while you watch the screen: backgrounds and label colors should flip at once [@tech-dark-mode p.1107]. The ways to switch it are on [Dark Mode](dark-mode.md#how-to-test).
+
+## Since the book
+
+- **HIG, 2025-06:** Apple updated the system color values in June 2025 and says not to hard-code them, because they may change from release to release. Apply system colors through the APIs (`Color`, `UIColor`) instead of copying the RGB values above; each system color still has default and increased-contrast values for light and dark. ([Apple: Color](https://developer.apple.com/design/human-interface-guidelines/color), checked 2026-12-01)
+- **iOS 26:** The HIG asks for a light and a dark value for every custom color, even in an app that ships in one appearance, to support Liquid Glass adaptivity, and for an increased-contrast option of each that differs markedly. ([Apple: Color](https://developer.apple.com/design/human-interface-guidelines/color), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `foregroundColor(_:)`, which the SwiftUI snippet uses, deprecated; use `foregroundStyle(_:)`. ([Apple: foregroundColor](https://developer.apple.com/documentation/swiftui/view/foregroundcolor%28_:%29), checked 2026-12-01)
+- **Book gap:** Load an asset catalog color by name with `Color(_:bundle:)` in SwiftUI or `UIColor(named:)` in UIKit. The color resolves to the matching variant when it is drawn, so you need not recreate it when the appearance changes. In Xcode, the Appearances field of the Attributes inspector adds the dark well, and the High Contrast checkbox adds the high-contrast wells. ([Apple: Color init(_:bundle:)](https://developer.apple.com/documentation/swiftui/color/init%28_:bundle:%29), [Apple: UIColor init(named:)](https://developer.apple.com/documentation/uikit/uicolor/init%28named:%29), [Apple: Specifying your app's color scheme](https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme), [Apple: Supporting Dark Mode in your interface](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface), checked 2026-12-01)
+- **Book gap:** `colorSchemeContrast` is read-only and follows the Increase Contrast setting. Apple says that if you only need different colors for higher contrast, supply them as the high-contrast variants in the asset catalog instead of reading the value. ([Apple: colorSchemeContrast](https://developer.apple.com/documentation/swiftui/environmentvalues/colorschemecontrast), checked 2026-12-01)
 
 ## Related
 

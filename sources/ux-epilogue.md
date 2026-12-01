@@ -34,5 +34,5 @@ The chapter has no sections in `raw/toc.yaml`.
 
 <!-- generated:derived -->
 - [User experience](../wiki/user-experience.md) · hub · pp.1010-1011
-- [Breaking conventions tactfully](../wiki/breaking-conventions.md) · topic · pp.1010-1011
+- [Breaking conventions tactfully](../wiki/breaking-conventions.md) (updated) · topic · pp.1010-1011
 <!-- /generated:derived -->

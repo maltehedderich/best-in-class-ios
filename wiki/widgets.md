@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-widgetkit pp.1378-1387, tech-widgetkit p.1391, tech-widgetkit pp.1396-1398, tech-widgetkit pp.1400-1402, ux-loading-states p.731]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -92,6 +93,17 @@ var body: some View {
 
 - Run the widget and look for the red X: it marks a view the widget does not support. [@tech-widgetkit p.1384]
 - Add the widget the way a user would: press and hold the Home Screen, tap the + button, find the app and choose a widget. Buffer prints these steps in its own widget guide. [@tech-widgetkit p.1402]
+
+## Since the book
+
+- **iOS 26:** Widgets reach more places: small system widgets also appear in CarPlay, where, as in StandBy, the system scales the small family up and removes its background, and widgets run on Apple Vision Pro. The HIG (updated 2026-10) adds Apple HomeView, which shows small widgets on its Home Screen and Modular face. ([Apple: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets), [Apple: WidgetKit updates](https://developer.apple.com/documentation/updates/widgetkit), checked 2026-12-01)
+- **iOS 27:** `WidgetFamily` gains `systemExtraLargePortrait`. Its reference says it can appear on the iOS Home Screen, while the HIG's table (updated 2026-10) still lists both extra-large sizes as not supported on iPhone. ([Apple: WidgetFamily.systemExtraLargePortrait](https://developer.apple.com/documentation/widgetkit/widgetfamily/systemextralargeportrait), [Apple: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets), checked 2026-12-01)
+- **Book gap:** The family cases the book does not spell are `systemExtraLarge` (iPadOS and macOS), `accessoryCircular`, `accessoryRectangular`, `accessoryInline` (Lock Screen) and `accessoryCorner` (watchOS only). ([Apple: WidgetFamily](https://developer.apple.com/documentation/widgetkit/widgetfamily), [Apple: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets), checked 2026-12-01)
+- **iOS 26:** With Liquid Glass, people choose a light, dark, clear or tinted look for Home Screen widgets. In clear and tinted the system renders the widget in the `accented` rendering mode: it removes the background, replaces it with glass or a tint, and tints content white. Read `widgetRenderingMode` from the environment, group views with `widgetAccentable(_:)`, set `widgetAccentedRenderingMode(_:)` on images, and keep full-color images for media such as album art. ([Apple: Optimizing your widget for accented rendering mode and Liquid Glass](https://developer.apple.com/documentation/widgetkit/optimizing-your-widget-for-accented-rendering-mode-and-liquid-glass), [Apple: Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets), checked 2026-12-01)
+- **Apple docs:** The list of reloads that cost no budget now also includes reloads while the app is the current Now Playing app (`MPNowPlayingInfoCenter`); in StandBy the system refreshes the widget at its own rate, also free. Don't request a reload for locale or appearance changes: the system updates widgets itself. ([Apple: Keeping a widget up to date](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date), checked 2026-12-01)
+- **Book gap:** Apple puts numbers on the budget: a widget the user views often typically gets 40 to 70 refreshes a day, roughly every 15 to 60 minutes, and timeline entries should be at least about 5 minutes apart. ([Apple: Keeping a widget up to date](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date), checked 2026-12-01)
+- **Book gap:** To open a screen from a tap, put `widgetURL(_:)` on one view of the widget (more than one is undefined); from `systemSmall` and `accessoryRectangular` up, `Link` views can target several screens. Without either, the app gets an `NSUserActivity` whose `userInfo` names the widget's kind and family. ([Apple: Linking to specific app scenes from your widget or Live Activity](https://developer.apple.com/documentation/widgetkit/linking-to-specific-app-scenes-from-your-widget-or-live-activity), checked 2026-12-01)
+- **iOS 18:** Apple's guide adds a widget through Edit, not a + button: touch and hold the Home Screen background until the apps jiggle, tap Edit, then Add Widget. Since iOS 26 people can also touch and hold an app icon and pick a widget size to turn it into a widget. ([Apple Support: Add, edit, and remove widgets on iPhone](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios), checked 2026-12-01)
 
 ## Related
 

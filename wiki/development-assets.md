@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: ["journal-assets pp.1453-1456"]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -61,6 +62,10 @@ The book's habit is to reference development assets only from preview code [@jou
 - Add as many preview assets as you want while developing; the book's point is that nothing reaches users. [@journal-assets p.1456]
 - Previews replaced the code, build, run and navigate loop, which is why mock data and test assets matter more now. [@journal-assets p.1453]
 - **Not in the book:** what happens when code that ships loads a development asset; the book only says it references them from `#Preview` code as a habit. [@journal-assets p.1456]
+
+## Since the book
+
+- **Book gap:** Development Assets is the `DEVELOPMENT_ASSET_PATHS` build setting: files and directories used only for development, which archive and install builds exclude. `NSDataAsset(name:bundle:)` returns `nil` when it finds no data set, so code that ships must not count on one. ([Apple: Build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference), [Apple: init(name:bundle:)](https://developer.apple.com/documentation/uikit/nsdataasset/init(name:bundle:)), [Apple: Adding previews to your interface files](https://developer.apple.com/documentation/xcode/adding-previews-to-your-interface-files), checked 2026-12-01)
 
 ## Related
 

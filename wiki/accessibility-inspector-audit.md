@@ -7,7 +7,8 @@ domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-inspector p.359, a11y-inspector pp.365-369, a11y-inspector pp.374-375]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,11 @@ The UIKit fix sets each label's color to `.label` and turns on `adjustsFontForCo
 - Audit on SwiftUI can give unexpected results, the book says. Check the Xcode inspector pane too, and run on a device. [@a11y-inspector p.365]
 - **Not in the book:** the seven option categories appear only in a screenshot; the text does not say what each one checks. [@a11y-inspector p.375]
 - **Not in the book:** the SwiftUI Fix 3 listing is headed `AXInspectorFig4ViewController.swift`, a name that does not match the other SwiftUI files, and it shows `textColor` declared but not applied to a view. [@a11y-inspector p.368]
+
+## Since the book
+
+- **Book gap:** Apple's article on audits says what each option checks. Element description: every element has a descriptive label. Hit region: elements too small to interact with. Contrast: color contrast between overlapping elements. Element detection: content that may need to be exposed as separate accessibility children. Clipped text: labels that may clip at larger Dynamic Type sizes. Traits: the element implements what its traits require. Dynamic Type (the book's screenshot shows Large Text): text supports Dynamic Type. Clearing every issue does not guarantee an accessible app, so still test with VoiceOver. ([Apple: Performing accessibility audits for your app](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app), checked 2026-12-01)
+- **Book gap:** `performAccessibilityAudit(for:_:)` on `XCUIApplication` (iOS 17) runs the same audit in a UI test, and the test fails on any issue it finds. File > Save Audit Report As… exports the Inspector's audit results as one HTML file to share. ([Apple: performAccessibilityAudit(for:_:)](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)), [Apple: Performing accessibility audits for your app](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app), checked 2026-12-01)
 
 ## Related
 

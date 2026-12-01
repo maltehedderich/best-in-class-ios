@@ -42,7 +42,7 @@ VisionKit is the high-level companion to the Vision framework: ready-made UIKit 
 <!-- generated:derived -->
 - [VisionKit](../wiki/visionkit.md) · topic · pp.1356-1359, pp.1362-1363, p.1370, pp.1376-1378
 - [DataScannerViewController](../wiki/datascannerviewcontroller.md) · api · pp.1358-1366, pp.1376-1377
-- [Document scanning and text recognition](../wiki/vndocumentcameraviewcontroller.md) · api · pp.1370-1376
+- [Document scanning and text recognition](../wiki/vndocumentcameraviewcontroller.md) (updated) · api · pp.1370-1376
 - [Live Text with ImageAnalysisInteraction](../wiki/imageanalysisinteraction.md) · api · pp.1366-1370
-- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) · api · pp.1357-1358, pp.1376-1378
+- [Vision requests and bounding boxes](../wiki/vnimagerequesthandler.md) (updated) · api · pp.1357-1358, pp.1376-1378
 <!-- /generated:derived -->

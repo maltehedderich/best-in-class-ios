@@ -50,10 +50,10 @@ SF Symbols are Apple's bundled vector icon set, which is sized and styled throug
 ## Derived pages
 
 <!-- generated:derived -->
-- [SF Symbols](../wiki/sf-symbols.md) · topic · pp.945-949, pp.953-955, pp.959-961, pp.963-964, p.968
-- [SF Symbols rendering modes](../wiki/sf-symbols-rendering-modes.md) · topic · pp.949-951, pp.955-958
-- [Text direction and length across languages](../wiki/text-direction-and-length.md) · topic · pp.947-948
-- [Variable-value symbols](../wiki/sf-symbols-variable-value.md) · topic · pp.951-953, pp.958-959, pp.961-963
-- [symbolEffect and magic replace](../wiki/symboleffect.md) · api · pp.964-968
-- [Localize an app](../wiki/localize-an-app.md) · playbook · p.947
+- [SF Symbols](../wiki/sf-symbols.md) (updated) · topic · pp.945-949, pp.953-955, pp.959-961, pp.963-964, p.968
+- [SF Symbols rendering modes](../wiki/sf-symbols-rendering-modes.md) (updated) · topic · pp.949-951, pp.955-958
+- [Text direction and length across languages](../wiki/text-direction-and-length.md) (updated) · topic · pp.947-948
+- [Variable-value symbols](../wiki/sf-symbols-variable-value.md) (updated) · topic · pp.951-953, pp.958-959, pp.961-963
+- [symbolEffect and magic replace](../wiki/symboleffect.md) (updated) · api · pp.964-968
+- [Localize an app](../wiki/localize-an-app.md) (updated) · playbook · p.947
 <!-- /generated:derived -->

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-security pp.1257-1265, tech-security pp.1273-1275]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -104,6 +105,12 @@ func getTodaysCaffeine() async throws -> Double {
 ## How to test
 
 - Revoke a permission in Settings under Privacy and Security, then return to the app: it should notice the lost access and say so in context, not fail silently. [@tech-security p.1260; @tech-security p.1263]
+
+## Since the book
+
+- **Book gap:** Every protected resource needs a purpose string (the matching `Info.plist` usage description key, entered in the Signing and Capabilities editor). Without it, access fails and may crash the app, and App Review rejects code, including third-party SDK code, that references the resource without one. Tracking authorization is requested with `ATTrackingManager.requestTrackingAuthorization(completionHandler:)` and needs `NSUserTrackingUsageDescription`. ([Apple: Requesting access to protected resources](https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources), [Apple: requestTrackingAuthorization(completionHandler:)](https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/requesttrackingauthorization(completionhandler:)), [Apple: NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information-property-list/nsusertrackingusagedescription), checked 2026-12-01)
+- **Book gap:** `LocationButton` (SwiftUI) and `CLLocationButton` (UIKit) are in the Core Location UI framework and grant one-time location authorization. ([Apple: LocationButton](https://developer.apple.com/documentation/corelocationui/locationbutton), [Apple: CLLocationButton](https://developer.apple.com/documentation/corelocationui/cllocationbutton), checked 2026-12-01)
+- **Book gap:** For the SDK audit, apps and third-party SDKs carry a privacy manifest, `PrivacyInfo.xcprivacy`, that records the data they collect and the required-reason APIs they use; the App Store privacy details must also cover the data your third-party partners collect. ([Apple: Privacy manifest files](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), [Apple: App privacy details on the App Store](https://developer.apple.com/app-store/app-privacy-details/), checked 2026-12-01)
 
 ## Related
 

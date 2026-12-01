@@ -7,7 +7,8 @@ domains: [ux, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.737-740, ux-state-restoration p.748, ux-handoff pp.916-918, ux-handoff pp.922-923, tech-spotlight pp.1329-1331, tech-scenes pp.1213-1214]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -96,6 +97,12 @@ myActivity.addUserInfoEntries(from: data)
 - **Not in the book:** the sample types `BookChapter` and `InterfaceFramework` are not printed. [@ux-state-restoration pp.739-740]
 - **Not in the book:** the activity's `keywords` line (p.1330) uses a cast with no type argument as printed; the sample is not compiled here. [@tech-spotlight p.1330]
 - The prose on p.748 calls the enum `Book`; the samples use `BookChapter`. [@ux-state-restoration p.748]
+
+## Since the book
+
+- **iOS 18.2:** Set `appEntityIdentifier` to the app entity an activity shows to make it available to Siri and Apple Intelligence. Apple's reference now describes `isEligibleForSearch` and `isEligibleForPrediction` as the route for apps not yet using App Intents, and says to set them to `false` when the app already indexes `AppEntity` types or donates App Intents. ([Apple: isEligibleForPrediction](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction), [Apple: isEligibleForSearch](https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforsearch), [Apple: appEntityIdentifier](https://developer.apple.com/documentation/foundation/nsuseractivity/appentityidentifier), checked 2026-12-01)
+- **Book gap:** Apple keeps the Handoff payload under 3 KB and names continuation streams as the API for more data: set `supportsContinuationStreams` and open them with `getContinuationStreams(completionHandler:)`. Apple also suggests a key that versions the `userInfo` dictionary, and `requiredUserInfoKeys` for the minimal keys that make the activity restorable. ([Apple: Implementing Handoff in Your App](https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app), [Apple: supportsContinuationStreams](https://developer.apple.com/documentation/foundation/nsuseractivity/supportscontinuationstreams), [Apple: getContinuationStreams(completionHandler:)](https://developer.apple.com/documentation/foundation/nsuseractivity/getcontinuationstreams(completionhandler:)), checked 2026-12-01)
+- **Book gap:** Apple documents the activity's Spotlight metadata property as `contentAttributeSet`; it lists no `attributeSet` on `NSUserActivity`. When an activity and a Core Spotlight item describe the same content, set `relatedUniqueIdentifier` in the activity's attribute set to the item's identifier to avoid duplicate results; the activity is not indexed until that item is. ([Apple: contentAttributeSet](https://developer.apple.com/documentation/foundation/nsuseractivity/contentattributeset), [Apple: relatedUniqueIdentifier](https://developer.apple.com/documentation/corespotlight/cssearchableitemattributeset/relateduniqueidentifier), checked 2026-12-01)
 
 ## Related
 

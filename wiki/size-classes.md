@@ -7,7 +7,8 @@ domains: [design, technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [design-navigation pp.463-464, tech-scenes pp.1216-1217]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -88,6 +89,12 @@ if traitCollection.horizontalSizeClass == .regular {
 
 - Run the iPad app as the small Slide Over app: it must not show the navigation meant for large screens. [@design-navigation p.464]
 - Open the app in a narrow window next to another app: the layout should fit the window, not the iPad. [@tech-scenes p.1217]
+
+## Since the book
+
+- **iPadOS 18:** A tab view can do the compact/regular switch itself: with `sidebarAdaptable` (SwiftUI) or `UITabBarController.Mode.tabSidebar` (UIKit), iPad shows a top tab bar that can turn into a sidebar, and iPhone, or iPad at a compact size, shows the regular tab bar. The HIG says to keep functionality the same as size classes change, and to consider switching from a tab bar to a sidebar in larger spaces. ([Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), [Apple: sidebarAdaptable](https://developer.apple.com/documentation/swiftui/tabviewstyle/sidebaradaptable), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
+- **iPadOS 26:** Windowed apps resize freely, so there are no fixed multitasking widths. The system sets size classes from the device type, the window configuration and the multitasking state, and an app can get every combination of size classes; the HIG says to determine layout by size class, not by device type or orientation. ([Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple: Multitasking](https://developer.apple.com/design/human-interface-guidelines/multitasking), checked 2026-12-01)
+- **Book gap:** To update when the size class changes in UIKit, register with `registerForTraitChanges(_:handler:)` (iOS 17) for `UITraitHorizontalSizeClass`, or read the trait in a method with automatic trait tracking such as `layoutSubviews()`, which UIKit calls again when the trait changes. In SwiftUI, a view that reads `horizontalSizeClass` from the environment is updated when it changes; Apple says to be prepared for changes while the app runs. ([Apple: registerForTraitChanges](https://developer.apple.com/documentation/uikit/uitraitchangeobservable-67e94/registerfortraitchanges%28_:handler:%29), [Apple: Automatic trait tracking](https://developer.apple.com/documentation/uikit/automatic-trait-tracking), [Apple: horizontalSizeClass](https://developer.apple.com/documentation/swiftui/environmentvalues/horizontalsizeclass), checked 2026-12-01)
 
 ## Related
 

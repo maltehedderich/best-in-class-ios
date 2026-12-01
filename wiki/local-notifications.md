@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-notifications pp.1229-1233]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -77,6 +78,11 @@ When the notification is tapped, the app delegate reads `userInfo["chapter"]`, b
 - The key in `userInfo` is the book's own (`chapter`); the tap handler reads the same key. [@tech-notifications pp.1230-1231]
 - **Not in the book:** code for the calendar and location triggers; the pages describe them in a sentence each. [@tech-notifications p.1233]
 - **Not in the book:** the controllers the tap sample uses, `CustomNavController` and `GlossaryViewController`, and its `pushBookChapter(chapter:with:)`. [@tech-notifications pp.1231-1232]
+
+## Since the book
+
+- **Book gap:** A calendar trigger takes `DateComponents`, not a `Date`: `UNCalendarNotificationTrigger(dateMatching:repeats:)` matches only the fields you set (hour 8 and minute 30 with `repeats: true` fires every morning). A location trigger is `UNLocationNotificationTrigger(region:repeats:)`; Apple's example passes a `CLCircularRegion` and sets `notifyOnEntry` and `notifyOnExit`. The app needs when-in-use location permission, not always, and the system limits how many location triggers it schedules at once. ([Apple: UNCalendarNotificationTrigger](https://developer.apple.com/documentation/usernotifications/uncalendarnotificationtrigger), [Apple: UNLocationNotificationTrigger](https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger), checked 2026-12-01)
+- **iOS 27.3 (beta):** Apple's documentation marks `CLCircularRegion` deprecated in favor of `CLCircularGeographicCondition`. `UNLocationNotificationTrigger(region:repeats:)` still takes a `CLRegion` and is not marked deprecated, and its page still builds the region from `CLCircularRegion`. ([Apple: CLCircularRegion](https://developer.apple.com/documentation/corelocation/clcircularregion), [Apple: init(region:repeats:)](https://developer.apple.com/documentation/usernotifications/unlocationnotificationtrigger/init(region:repeats:)), checked 2026-12-01)
 
 ## Related
 

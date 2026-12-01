@@ -35,5 +35,5 @@ The chapter opens Book Three and defines user experience as how an app feels (sp
 
 <!-- generated:derived -->
 - [User experience](../wiki/user-experience.md) · hub · pp.606-612
-- [Build the first-run experience](../wiki/first-run-experience.md) · playbook · pp.608-610
+- [Build the first-run experience](../wiki/first-run-experience.md) (superseded) · playbook · pp.608-610
 <!-- /generated:derived -->

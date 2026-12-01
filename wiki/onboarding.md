@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [ux-onboarding pp.612-620, ux-onboarding pp.624-625]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -69,6 +70,10 @@ Downloads that hold up onboarding are on [Showing onboarding once](onboarding-st
 - Rotate the device while the onboarding is up, launch the app in landscape, and turn on the largest Dynamic Type size. Each screen should still read and scroll. [@ux-onboarding pp.618-619]
 - Check the finished design against the three goals: just enough, quick, a reason to smile. [@ux-onboarding p.613; @ux-onboarding p.618]
 - Confirm that a skip button is there and that a settings or help screen brings the onboarding back. [@ux-onboarding pp.619-620]
+
+## Since the book
+
+- **Book gap:** The HIG suggests teaching through interactivity, and considering context-specific tips instead of a single onboarding flow, built with TipKit (`Tip`, `TipView`). TipKit's own documentation says to use tips sparingly and not to use them to guide people through the app. ([Apple: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), [Apple: TipKit](https://developer.apple.com/documentation/tipkit), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1293-1295, tech-siri-shortcuts pp.1298-1301, tech-siri-shortcuts p.1304, tech-siri-shortcuts p.1306]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -124,6 +125,15 @@ struct MyIntent: AppIntent {
 - **Not in the book:** a widget-side dependency registration; p.1306 only says it is likely needed. [@tech-siri-shortcuts p.1306]
 - **Not in the book:** what `DataAccessObject` and `myDataManager` are, or where the `init()` lives; the sample prints only the two snippets. [@tech-siri-shortcuts p.1306]
 - **Not in the book:** how `AppEnum` and `AppEntity` types are written. p.1295 names them as parameter types and prints no sample. [@tech-siri-shortcuts p.1295]
+
+## Since the book
+
+- **Apple docs:** The result protocols `ProvidesDialog` and `ReturnsValue` refine `IntentResult`, and `perform()` returns a `PerformResult` that conforms to `IntentResult`. Apple's `IntentResult` example combines `ReturnsValue<Int> & OpensAppIntent` without `IntentResult`, while its "Creating your first app intent" article lists `IntentResult` first in a combined type. ([Apple: IntentResult](https://developer.apple.com/documentation/appintents/intentresult), [Apple: ProvidesDialog](https://developer.apple.com/documentation/appintents/providesdialog), [Apple: ReturnsValue](https://developer.apple.com/documentation/appintents/returnsvalue), [Apple: PerformResult](https://developer.apple.com/documentation/appintents/appintent/performresult), [Apple: Creating your first app intent](https://developer.apple.com/documentation/appintents/creating-your-first-app-intent), checked 2026-12-01)
+- **Apple docs:** `init()` is a requirement of the `AppIntent` protocol, yet Apple's own intent examples declare no initializer; the documentation does not say whether it is synthesized. ([Apple: AppIntent](https://developer.apple.com/documentation/appintents/appintent), [Apple: init()](https://developer.apple.com/documentation/appintents/appintent/init%28%29), checked 2026-12-01)
+- **iOS 26, iOS 27:** `allowedExecutionTargets` (iOS 27) restricts which target may run an intent (the main app, an App Intents extension or a widget extension), and `supportedModes` says whether it runs in the foreground, the background or both; its reference gives iOS 26, while the App Intents updates page lists it under June 2026. Apple says to register dependencies with `AppDependencyManager` as early as possible, because the system can run intents soon after the app or an app extension launches. ([Apple: allowedExecutionTargets](https://developer.apple.com/documentation/appintents/appintent/allowedexecutiontargets), [Apple: supportedModes](https://developer.apple.com/documentation/appintents/appintent/supportedmodes), [Apple: App Intents updates](https://developer.apple.com/documentation/updates/appintents), [Apple: Creating your first app intent](https://developer.apple.com/documentation/appintents/creating-your-first-app-intent), checked 2026-12-01)
+- **iOS 27:** The App Intents Testing framework runs intents out of process, as Siri and Shortcuts do, for integration tests; Apple still recommends breaking on `perform()` while the intent runs from the Shortcuts app. ([Apple: App Intents Testing](https://developer.apple.com/documentation/appintentstesting), [Apple: Verifying your App Intents implementation](https://developer.apple.com/documentation/appintents/verifying-your-app-intents-implementation), checked 2026-12-01)
+- **iOS 27:** `EntityCollection` and `SystemShortcut` join the supported parameter types. ([Apple: Adding parameters to an app intent](https://developer.apple.com/documentation/appintents/adding-parameters-to-an-app-intent), [Apple: EntityCollection](https://developer.apple.com/documentation/appintents/entitycollection), [Apple: SystemShortcut](https://developer.apple.com/documentation/appintents/systemshortcut), checked 2026-12-01)
+- **Book gap:** Model app-specific parameter data as an `AppEntity`, which the system resolves through your queries, or an `AppEnum`, a static set of options; Apple's "Adding parameters to an app intent" lists every supported type. ([Apple: Adding parameters to an app intent](https://developer.apple.com/documentation/appintents/adding-parameters-to-an-app-intent), checked 2026-12-01)
 
 ## Related
 

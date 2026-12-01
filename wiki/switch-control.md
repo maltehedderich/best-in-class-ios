@@ -7,7 +7,8 @@ domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-switch-control pp.88-91, a11y-switch-control pp.94-96, a11y-switch-control pp.98-99, a11y-preferences pp.274-275, a11y-voice-control p.111]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -110,6 +111,14 @@ NotificationCenter.default
 - Use Voice Control as a quick first pass: anything you can activate with Voice Control you can activate with Switch Control, and the reverse. It does not replace going through the flows yourself. [@a11y-voice-control p.111]
 
 Turning Voice Control on and reading its overlays is on [Voice Control](voice-control.md) and [Test a screen with assistive technologies](test-accessibility.md).
+
+## Since the book
+
+- **Book gap:** In SwiftUI, mark a view as interactive with the `accessibilityRespondsToUserInteraction(_:)` modifier (iOS 15). Apple says that without it the value is inferred from the element's traits, its accessibility actions and gestures on it or its containers, and that Switch Control, Voice Control and Full Keyboard Access use it. ([Apple: accessibilityRespondsToUserInteraction(_:)](https://developer.apple.com/documentation/swiftui/view/accessibilityrespondstouserinteraction(_:)), checked 2026-12-01)
+- **Book gap:** SwiftUI needs no change notification: Apple says the `accessibilitySwitchControlEnabled` environment value changes as the user turns Switch Control on or off. ([Apple: accessibilitySwitchControlEnabled](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityswitchcontrolenabled), checked 2026-12-01)
+- **iOS 26:** UIKit notification payloads are strongly typed (`NotificationCenter.MessageIdentifier`), and the status change also comes as the message `UIAccessibility.SwitchControlStatusDidChangeMessage`. `switchControlStatusDidChangeNotification` is not deprecated. ([Apple: UIAccessibility.SwitchControlStatusDidChangeMessage](https://developer.apple.com/documentation/uikit/uiaccessibility/switchcontrolstatusdidchangemessage), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), [Apple: switchControlStatusDidChangeNotification](https://developer.apple.com/documentation/uikit/uiaccessibility/switchcontrolstatusdidchangenotification), checked 2026-12-01)
+- **HIG, 2025-06:** The HIG gives no timeout length either. It says to minimize time-boxed interface elements, because people using assistive technologies may need more time to traverse the interface, and to prefer dismissing views with an explicit action. ([Apple: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), checked 2026-12-01)
+- **Book gap:** Switch Control is not available in Simulator, so test on a device. Add a switch under Settings › Accessibility › Switch Control › Switches, and set up the Accessibility Shortcut to turn Switch Control off again. ([Apple: Performing accessibility testing for your app](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app), checked 2026-12-01)
 
 ## Related
 

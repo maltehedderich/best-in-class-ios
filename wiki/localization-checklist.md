@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-localization pp.774-791]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -63,6 +64,16 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] The project can run in each territory you ship to: launch arguments such as `-AppleLocale` and `-AppleLanguages`, or a dedicated scheme with Application Region set for a region you test often. [@ux-localization pp.780-783] → [Testing other languages and regions](testing-localization.md), [Launch arguments](launch-arguments.md)
 - [ ] **Run:** The app was run in each territory you ship to, early and throughout the work rather than once at the end. [@ux-localization pp.779-783] → [Testing other languages and regions](testing-localization.md)
 - [ ] Each territory you ship to was prepared on purpose, not added because the App Store offers it. [@ux-localization p.791] → [Internationalization](internationalization.md)
+
+## Since the book
+
+- **Book gap:** The strings item: localize strings with a string catalog (`Localizable.xcstrings`), which Xcode fills from your code at each build; most SwiftUI strings inside views are localizable as they stand; elsewhere use a localizable API. See [Internationalization](internationalization.md). ([Apple: Localizing and varying text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog), checked 2026-12-01)
+- **HIG:** The `.natural` alignment item: align a paragraph (three or more lines) to match its own language, not the interface direction; one- and two-line text follows the current context. See [Text direction and length across languages](text-direction-and-length.md). ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), checked 2026-12-01)
+- **HIG:** The icon meaning item: in right-to-left languages, flip icons that represent text or reading direction or show forward or backward motion; don't flip logos, universal marks such as the checkmark, or most icons of real-world objects. See [Internationalization](internationalization.md). ([Apple: Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left), checked 2026-12-01)
+- **iOS 27:** The SwiftUI previews item: `PreviewProvider` is deprecated; preview with the `#Preview` macro (`Preview(_:body:)`) and set `layoutDirection` with `environment(_:_:)`. See [Testing other languages and regions](testing-localization.md). ([Apple: PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider), [Apple: Previewing localizations](https://developer.apple.com/documentation/xcode/previewing-localizations), checked 2026-12-01)
+- **Apple docs:** The metric region and scheme items: Xcode names the scheme's menus App Language and App Region (Run, Options). See [Launch arguments](launch-arguments.md). ([Apple: Testing localizations when running your app](https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app), checked 2026-12-01)
+- **iOS 15:** The `Measurement` item: `Measurement.FormatStyle`, through `formatted(_:)`, also formats a measurement for the locale; `MeasurementFormatter` is not deprecated. See [Measurement and MeasurementFormatter](measurement.md). ([Apple: Measurement.FormatStyle](https://developer.apple.com/documentation/foundation/measurement/formatstyle), [Apple: MeasurementFormatter](https://developer.apple.com/documentation/foundation/measurementformatter), checked 2026-12-01)
+- **iOS 27:** The speech item: an SSML fragment (`accessibilitySpeechSSML`, or the `AXSpeechAttributeSSML` key) can set a range's language, and when present it takes precedence over the language attribute. See [Speech attributes for attributed strings](accessibility-speech-attributes.md). ([Apple: SpeechSSMLAttribute](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/speechssmlattribute), [Apple: accessibilitySpeechSSML](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechssml), [Apple: AXSpeechAttributeSSML](https://developer.apple.com/documentation/foundation/nsattributedstring/key/axspeechattributessml), checked 2026-12-01)
 
 ## Related
 

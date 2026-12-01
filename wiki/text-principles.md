@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-text pp.924-927, ux-text pp.941-942]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -72,6 +73,12 @@ someLbl.font = .systemFont(ofSize: 20,
 - The SwiftUI counterpart of `UITextView` is printed as `TextEntry`, a name that appears nowhere else in the chapter. [@ux-text p.927]
 - The author is not sure whether SwiftUI uses TextKit 2 for rendering under the hood. [@ux-text p.927]
 - **Not in the book:** the UIKit width sample uses a fixed 20-point size; the cited pages do not show a width on a font that also follows Dynamic Type. [@ux-text p.942]
+
+## Since the book
+
+- **iOS 26:** SwiftUI's `TextEditor` edits styled text: `init(text:selection:)` takes an `AttributedString` and an `AttributedTextSelection`, and the editor shows the system formatting controls in the context menu and the keyboard toolbar (`textInputFormattingControlVisibility(_:for:)`). ([Apple: TextEditor](https://developer.apple.com/documentation/swiftui/texteditor), [Apple: init(text:selection:)](https://developer.apple.com/documentation/swiftui/texteditor/init(text:selection:)), [Apple: SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui), checked 2026-12-01)
+- **Book gap:** SwiftUI's view for multi-line, long-form editing is `TextEditor`; Apple documents no `TextEntry`. ([Apple: TextEditor](https://developer.apple.com/documentation/swiftui/texteditor), checked 2026-12-01)
+- **Book gap:** SwiftUI's `width(_:)` sets the width of a `Font` (iOS 16); in UIKit, pass a font through a `UIFontMetrics` object's `scaledFont(for:)`, which scales it to the current Dynamic Type setting. ([Apple: Font.width(_:)](https://developer.apple.com/documentation/swiftui/font/width(_:)), [Apple: scaledFont(for:)](https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:)), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-copy pp.541-547, design-voice p.439]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -62,6 +63,11 @@ Short labels let people get a feel for an interface by scanning it [@design-copy
 - Skim the screen: the labels alone should give a feel for what the interface does. [@design-copy p.545]
 
 The full review is [Copy review checklist](copy-review-checklist.md).
+
+## Since the book
+
+- **HIG:** Apple's Writing guidelines ask error messages to appear as close to the problem as possible, avoid blame and say what people can do to fix it ("Choose a password with at least 8 characters"), and call interjections such as "oops!" or "uh-oh" typically unnecessary and possibly insincere, which runs against a "Yikes!!!" alert. They also warn against labels that are too cute or clever ("Send" over "Let's do it!") and against robotic errors such as "Invalid name". ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
+- **HIG, 2025-12:** Use possessive pronouns sparingly ("Favorites" rather than "Your Favorites") and avoid "we" altogether, because it is unclear who "we" is: "Unable to load content" rather than "We're having trouble loading this content." ([Apple: Writing](https://developer.apple.com/design/human-interface-guidelines/writing), checked 2026-12-01)
 
 ## Related
 

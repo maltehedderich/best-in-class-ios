@@ -44,9 +44,9 @@ Dark Mode support in UIKit and SwiftUI, treated as a user preference for interfa
 
 <!-- generated:derived -->
 - [Color contrast](../wiki/color-contrast.md) · topic · p.1109
-- [Dark Mode](../wiki/dark-mode.md) · topic · pp.1102-1104, p.1106, pp.1113-1115
-- [Materials and vibrancy](../wiki/materials-and-vibrancy.md) · topic · pp.1109-1113
-- [Semantic colors](../wiki/semantic-colors.md) · topic · p.1104, pp.1106-1109
-- [Reading the interface style](../wiki/interface-style.md) · api · pp.1104-1106, p.1113
-- [Dark Mode checklist](../wiki/dark-mode-checklist.md) · checklist · pp.1102-1115
+- [Dark Mode](../wiki/dark-mode.md) (updated) · topic · pp.1102-1104, p.1106, pp.1113-1115
+- [Materials and vibrancy](../wiki/materials-and-vibrancy.md) (updated) · topic · pp.1109-1113
+- [Semantic colors](../wiki/semantic-colors.md) (updated) · topic · p.1104, pp.1106-1109
+- [Reading the interface style](../wiki/interface-style.md) (updated) · api · pp.1104-1106, p.1113
+- [Dark Mode checklist](../wiki/dark-mode-checklist.md) (updated) · checklist · pp.1102-1115
 <!-- /generated:derived -->

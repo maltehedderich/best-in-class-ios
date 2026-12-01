@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-context-menus pp.836-840, ux-context-menus pp.841-843, ux-context-menus pp.850-851]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -137,6 +138,12 @@ return UITargetedPreview(view: cell.contentView,
 - **Not in the book:** a way to detect that the menu has finished dismissing; the samples wait a fixed 0.33 seconds. [@ux-context-menus pp.842-843]
 - **Not in the book:** the first UIKit listing on p.837 is only a file-path comment; the sample project holds its code. [@ux-context-menus p.837]
 - **Not in the book:** which delegate method returns the `UITargetedPreview` for a plain view or a table view, or the SwiftUI way to clip. The book says to look for any delegate method that returns one. [@ux-context-menus p.850]
+
+## Since the book
+
+- **iOS 16:** Apple deprecates `collectionView(_:contextMenuConfigurationForItemAt:point:)`, which the UIKit example implements; use `collectionView(_:contextMenuConfigurationForItemsAt:point:)`. The highlight preview moved too: return the `UITargetedPreview` from `collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)`, or for a custom view from `contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)`; a table view still uses `tableView(_:previewForHighlightingContextMenuWithConfiguration:)`. ([Apple: collectionView(_:contextMenuConfigurationForItemAt:point:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfigurationforitemat:point:)), [Apple: collectionView(_:contextMenuConfiguration:highlightPreviewForItemAt:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfiguration:highlightpreviewforitemat:)), [Apple: contextMenuInteraction(_:configuration:highlightPreviewForItemWithIdentifier:)](https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:configuration:highlightpreviewforitemwithidentifier:)), [Apple: tableView(_:previewForHighlightingContextMenuWithConfiguration:)](https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:previewforhighlightingcontextmenuwithconfiguration:)), checked 2026-12-01)
+- **Book gap:** UIKit tells the delegate when a menu display ends: `contextMenuInteraction(_:willEndFor:animator:)`, or `collectionView(_:willEndContextMenuInteraction:animator:)` and `tableView(_:willEndContextMenuInteraction:animator:)`; the animator's `addCompletion(_:)` adds a completion block to that animation. Apple's reference does not describe starting a presentation from there. ([Apple: contextMenuInteraction(_:willEndFor:animator:)](https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:willendfor:animator:)), [Apple: collectionView(_:willEndContextMenuInteraction:animator:)](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:willendcontextmenuinteraction:animator:)), [Apple: tableView(_:willEndContextMenuInteraction:animator:)](https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:willendcontextmenuinteraction:animator:)), [Apple: addCompletion(_:)](https://developer.apple.com/documentation/uikit/uicontextmenuinteractionanimating/addcompletion(_:)), checked 2026-12-01)
+- **Book gap:** In SwiftUI, shape the lifted preview with `contentShape(_:_:eoFill:)` and the `contextMenuPreview` kind (iOS 15), which affects only the preview, not the hit-testing. For a `List` or `Table` with selection, `contextMenu(forSelectionType:menu:primaryAction:)` (iOS 16) builds one menu from the selected items. ([Apple: contextMenuPreview](https://developer.apple.com/documentation/swiftui/contentshapekinds/contextmenupreview), [Apple: contentShape(_:_:eoFill:)](https://developer.apple.com/documentation/swiftui/view/contentshape(_:_:eofill:)), [Apple: contextMenu(forSelectionType:menu:primaryAction:)](https://developer.apple.com/documentation/swiftui/view/contextmenu(forselectiontype:menu:primaryaction:)), checked 2026-12-01)
 
 ## Related
 

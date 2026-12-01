@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-onboarding pp.620-624]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -121,6 +122,12 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 - **Not in the book:** where `markOnboardingViewed()` is called (when onboarding ends, or when it is skipped), and how `OnboardingView` sets `hasViewedOnboarding`. Neither call is printed. [@ux-onboarding pp.621-622]
 - **Not in the book:** reading the synced flag back from `NSUbiquitousKeyValueStore` at launch, and combining it with the local flag. Only the write is printed. [@ux-onboarding p.623]
 - **Not in the book:** how to fetch onboarding media in the background with your own networking; the chapter only points to on-demand resources. [@ux-onboarding p.623]
+
+## Since the book
+
+- **iOS 27:** On-demand resources are deprecated in favor of Background Assets. For onboarding media, an asset pack with the `essential` policy downloads as part of the installation and a `prefetch` pack continues in the background after it; packs can be Apple-hosted or on your own servers. The HIG also suggests including enough media in the app package that people need not wait for downloads. ([Apple: Background Assets](https://developer.apple.com/documentation/backgroundassets), [Apple: Creating managed asset packs](https://developer.apple.com/documentation/backgroundassets/creating-managed-asset-packs), [Apple: Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), [Apple: NSBundleResourceRequest](https://developer.apple.com/documentation/foundation/nsbundleresourcerequest), checked 2026-12-01)
+- **iOS 17:** SwiftUI's Observation is the newer route for a shared store: mark the model with `@Observable`, hold it in `@State` and pass it with `environment(_:)`. `StateObject` and `environmentObject(_:)` are not deprecated and are declared for `ObservableObject` types; the migration guide notes that `StateObject` and `EnvironmentObject` also support `Observable` types, so you can migrate step by step. ([Apple: Migrating from the Observable Object protocol to the Observable macro](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro), [Apple: StateObject](https://developer.apple.com/documentation/swiftui/stateobject), [Apple: environmentObject(_:)](https://developer.apple.com/documentation/swiftui/view/environmentobject(_:)), checked 2026-12-01)
+- **Book gap:** Read the synced flag with `NSUbiquitousKeyValueStore.default.bool(forKey:)`. Call `synchronize()` sparingly, typically at launch or on return to the foreground, and observe `didChangeExternallyNotification` for values that arrive from other devices later; Apple says not to rely on values being on other devices immediately. The store needs the iCloud Key-Value Store entitlement. ([Apple: NSUbiquitousKeyValueStore](https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore), [Apple: synchronize()](https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/synchronize()), checked 2026-12-01)
 
 ## Related
 

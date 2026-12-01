@@ -1,0 +1,212 @@
+cluster: ux-first-run
+checked: 2026-12-01
+pages:
+  - slug: user-experience
+    currency: current
+    claims: []
+    questions:
+      - id: Q-109ee4
+        verdict: not-currency
+        note: "About the hub's length and the wiki's hub rule, not about iOS."
+      - id: Q-8b2cd9
+        verdict: not-currency
+        note: "About the size of the technologies hub, a wiki-structure question."
+    extra: 0
+  - slug: onboarding
+    currency: current
+    claims:
+      - id: ux-onboarding:V1
+        verdict: unverified
+        note: "Apple's documentation does not describe its own apps' onboarding screens; the HIG Onboarding page names no layout such as the rule of three."
+      - id: ux-onboarding:V2
+        verdict: unverified
+        note: "A third-party app's menu path (Things 3); Apple's documentation cannot settle it."
+    questions:
+      - id: Q-85ede6
+        verdict: not-currency
+        note: "Asks for the book's unprinted view, skip button and settings entry; Apple has no onboarding-screen API, only HIG guidance (noted in the TipKit bullet)."
+    extra: 1
+  - slug: onboarding-state
+    currency: updated
+    claims:
+      - id: ux-onboarding:V2
+        verdict: not-on-page
+      - id: ux-onboarding:V3
+        verdict: changed
+        note: "StateObject and environmentObject(_:) are not deprecated, but since iOS 17 Observation (@Observable with @State and environment(_:)) is the newer route."
+        source: https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro
+      - id: ux-onboarding:V4
+        verdict: holds
+        note: "Apple still says not to rely on key-value store values being on other devices immediately; iCloud decides when to sync."
+        source: https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/synchronize()
+    questions:
+      - id: Q-6da4f1
+        verdict: answered
+        note: "Reading back is documented: bool(forKey:), synchronize() at launch, didChangeExternallyNotification, and the entitlement. Where the book's own code sets the flag is not-currency."
+        source: https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore
+      - id: Q-26be70
+        verdict: answered
+        note: "Background Assets downloads onboarding media during installation (essential or prefetch asset packs), Apple-hosted or self-hosted; ODR is deprecated in iOS 27."
+        source: https://developer.apple.com/documentation/backgroundassets
+    extra: 0
+  - slug: deferred-login
+    currency: current
+    claims: []
+    questions:
+      - id: Q-dfe82f
+        verdict: answered
+        note: "The HIG answers where to ask: delay sign-in until a feature needs it, such as a purchase. What to keep and how to move guest data into the account is not documented."
+        source: https://developer.apple.com/design/human-interface-guidelines/managing-accounts
+    extra: 1
+  - slug: launch-time
+    currency: updated
+    claims:
+      - id: ux-launch-time:V1
+        verdict: unverified
+        note: "Apple's launch-time article and the HIG Launching page give no millisecond target; Organizer now shows a recommended value per app, not a fixed number."
+      - id: ux-launch-time:V3
+        verdict: holds
+        note: "Apple still describes prewarming: the system creates the process and loads linked libraries, then suspends it before any app code runs."
+        source: https://developer.apple.com/documentation/uikit/about-the-app-launch-sequence
+      - id: ux-launch-time:V5
+        verdict: not-on-page
+      - id: ux-launch-time:V10
+        verdict: changed
+        note: "Scenes are no longer just preferred: from iOS 27, apps built with the latest SDK must adopt the scene-based life cycle or fail to launch."
+        source: https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle
+      - id: ux-launch-time:V4
+        verdict: not-on-page
+      - id: ux-launch-time:V6
+        verdict: not-on-page
+    questions:
+      - id: Q-cc19f3
+        verdict: answered
+        note: "A SwiftUI App uses UIApplicationDelegateAdaptor for app delegate callbacks and ScenePhase for life-cycle changes."
+        source: https://developer.apple.com/documentation/swiftui/migrating-to-the-swiftui-life-cycle
+      - id: Q-b8a038
+        verdict: answered
+        note: "Apple's launch article says to prepare only the data for the restored view (or the default view), which keeps launch work small."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+      - id: Q-fd024d
+        verdict: answered
+        note: "cachesDirectory for discardable caches, FileManager.temporaryDirectory for temporary files, and URL shortcuts since iOS 16."
+        source: https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/cachesdirectory
+    extra: 1
+  - slug: cold-launch-phases
+    currency: updated
+    claims:
+      - id: ux-launch-time:V2
+        verdict: holds
+        note: "Apple still says dyld caches much of the linking work in a launch closure at install time, while each extra library still costs launch time."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+      - id: ux-launch-time:V10
+        verdict: not-on-page
+    questions:
+      - id: Q-b3acfd
+        verdict: answered
+        note: "Apple lists what runs before main() and names the dyld Activity instrument for static initializers. A Swift counterpart of +load is not documented."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+    extra: 1
+  - slug: measuring-launch-time
+    currency: updated
+    claims:
+      - id: ux-launch-time:V5
+        verdict: changed
+        note: "Launch Time in Organizer still shows time to first frame at the 50th and 90th percentile; Xcode 26 adds recommended values and Xcode 27 launch recommendations. The opt-in share is not documented."
+        source: https://developer.apple.com/documentation/xcode-release-notes/xcode-26-release-notes
+      - id: ux-launch-time:V7
+        verdict: changed
+        note: "Daily 24-hour reports still hold, but iOS 27 MetricManager with async sequences replaces MXMetricManager and its subscriber, marked deprecated in 27.3 (beta)."
+        source: https://developer.apple.com/documentation/updates/metrickit
+      - id: ux-launch-time:V8
+        verdict: holds
+        note: "Apple's launch-time article and its SwiftUI life-cycle article still describe no launch difference for SwiftUI apps; the same tools apply."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+      - id: ux-launch-time:V9
+        verdict: unverified
+        note: "The dyld variables are documented in the dyld man page, not on developer.apple.com."
+      - id: ux-launch-time:V4
+        verdict: holds
+        note: "The Run, Test and Profile scheme actions each still have a Build Configuration attribute."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+      - id: ux-launch-time:V6
+        verdict: holds
+        note: "Apple still recommends profiling launch with the App Launch template in Instruments."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+    questions:
+      - id: Q-e1833e
+        verdict: answered
+        note: "App Launch records a time profile and a thread-state trace; Apple explains what each shows."
+        source: https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time
+      - id: Q-0163d2
+        verdict: answered
+        note: "iOS 27 MetricKit delivers launch data as TimeToFirstDrawMetric and related MetricResult cases; the Test action has its own Build Configuration."
+        source: https://developer.apple.com/documentation/metrickit/metricmanager
+      - id: Q-8529f4
+        verdict: undocumented
+        note: "Looked at the launch-time article and Xcode docs; the variables are described only in the dyld man page."
+    extra: 1
+  - slug: on-demand-resources
+    currency: superseded
+    claims:
+      - id: ux-on-demand-resources:V1
+        verdict: unverified
+        note: "The ODR size limits live in App Store Connect Help, which the lookup tool cannot open; the system is deprecated anyway (see V2)."
+      - id: ux-on-demand-resources:V2
+        verdict: outdated
+        note: "ODR is deprecated in iOS 27; Apple's migration says to remove the tags and turn off the Enable On-Demand Resources setting, and to use Background Assets asset packs with download policies."
+        source: https://developer.apple.com/documentation/backgroundassets
+      - id: ux-on-demand-resources:V3
+        verdict: unverified
+        note: "No Apple documentation page for Xcode's Disk Report could be opened."
+      - id: ux-on-demand-resources:V4
+        verdict: not-on-page
+    questions:
+      - id: Q-a4a371
+        verdict: answered
+        note: "Background Assets, the replacement, supports self-hosted and Apple-hosted packs and a prefetch policy; ODR purge timing stays undocumented."
+        source: https://developer.apple.com/documentation/backgroundassets/creating-managed-asset-packs
+    extra: 0
+  - slug: nsbundleresourcerequest
+    currency: superseded
+    claims:
+      - id: ux-on-demand-resources:V1
+        verdict: not-on-page
+      - id: ux-on-demand-resources:V2
+        verdict: not-on-page
+      - id: ux-on-demand-resources:V3
+        verdict: not-on-page
+      - id: ux-on-demand-resources:V4
+        verdict: outdated
+        note: "The documented range and default are unchanged, but loadingPriority is deprecated in iOS 27 with the rest of NSBundleResourceRequest."
+        source: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/loadingpriority
+    questions:
+      - id: Q-281573
+        verdict: answered
+        note: "The low-disk API is the NSBundleResourceRequestLowDiskSpace notification. The no-network error name and retry advice are not documented."
+        source: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsbundleresourcerequestlowdiskspace
+    extra: 1
+  - slug: first-run-experience
+    currency: superseded
+    questions:
+      - id: Q-85ede6
+        verdict: not-currency
+        note: "Asks for the book's unprinted onboarding view, skip button and settings entry; Apple has no onboarding-screen API. Recorded on onboarding."
+      - id: Q-cc19f3
+        verdict: answered
+        note: "Answered on launch-time: a SwiftUI App uses UIApplicationDelegateAdaptor for app delegate callbacks and ScenePhase for life-cycle changes. No bullet here."
+        source: https://developer.apple.com/documentation/swiftui/migrating-to-the-swiftui-life-cycle
+    extra: 2
+handoff:
+  - slug: facts
+    note: "iOS 27: On-Demand Resources are deprecated (NSBundleResourceRequest, Bundle preservation priority): 'Use Background Assets instead'. Managed asset packs (iOS 26, AssetPackManager) have essential, prefetch and onDemand download policies."
+    source: https://developer.apple.com/documentation/backgroundassets
+  - slug: facts
+    note: "iOS 27: MetricKit's MetricManager (async metricReports, diagnosticReports) replaces MXMetricManager and MXMetricManagerSubscriber, marked deprecated in 27.3 (beta); launch metrics are TimeToFirstDrawMetric, OptimizedTimeToFirstDrawMetric, ExtendedLaunchMetric."
+    source: https://developer.apple.com/documentation/updates/metrickit
+  - slug: first-run-experience
+    note: "Step 2 names on-demand resources for onboarding media; ODR is deprecated in iOS 27 in favor of Background Assets (essential or prefetch asset packs). For the playbook round."
+    source: https://developer.apple.com/documentation/backgroundassets
+  - slug: scrolling-performance
+    note: "Xcode 27: Organizer's Hitches metric replaces the Scrolling metric and covers all animations, if the page or the performance checklist mentions Organizer."
+    source: https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes

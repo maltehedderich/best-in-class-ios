@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-notifications pp.1222-1239]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,11 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] **Run:** The same payload with a `Simulator Target Bundle` key, saved with the `.apns` extension and dropped on the Simulator, shows its banner. [@tech-notifications pp.1237-1238] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md) · [simctl](simctl.md)
 - [ ] **Run:** Tapping a delivered notification opens the content its metadata names. [@tech-notifications p.1231] → [Local notifications and triggers](local-notifications.md)
 - [ ] **Run:** With permission granted, a notification that fires shows its banner, with the options the app passes in `willPresent`. [@tech-notifications pp.1228-1229; @tech-notifications p.1231] → [UNUserNotificationCenter and its delegate](unusernotificationcenter.md)
+
+## Since the book
+
+- **HIG:** The first item under What gets sent: the HIG does not ban marketing notifications outright. Send them only to people who explicitly opted in through an interface that says what you will send, offer an in-app setting to change that choice, and never send them as Time Sensitive. See [Notifications](notifications.md). ([Apple: Managing notifications](https://developer.apple.com/design/human-interface-guidelines/managing-notifications), checked 2026-12-01)
+- **Apple docs:** The `willPresent` items: iOS calls `userNotificationCenter(_:willPresent:withCompletionHandler:)` only for a notification that arrives while the app is in the foreground. A delegate without it gets no presentation then, as if it passed no options; with no delegate at all, the system uses the notification's own options. See [UNUserNotificationCenter and its delegate](unusernotificationcenter.md). ([Apple: userNotificationCenter(_:willPresent:withCompletionHandler:)](https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)), checked 2026-12-01)
 
 ## Related
 

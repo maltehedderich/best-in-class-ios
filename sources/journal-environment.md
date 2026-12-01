@@ -43,7 +43,7 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-- [ProcessInfo](../wiki/processinfo.md) · api · pp.1427-1428
+- [ProcessInfo](../wiki/processinfo.md) (updated) · api · pp.1427-1428
 - [Environment variables](../wiki/environment-variables.md) · tool · pp.1422-1430
-- [Launch arguments](../wiki/launch-arguments.md) · tool · pp.1422-1427
+- [Launch arguments](../wiki/launch-arguments.md) (updated) · tool · pp.1422-1427
 <!-- /generated:derived -->

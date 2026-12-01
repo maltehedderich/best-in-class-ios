@@ -1,0 +1,181 @@
+cluster: tech-entry-points
+checked: 2026-12-01
+pages:
+  - slug: app-clips
+    currency: updated
+    claims:
+      - id: tech-app-clips:V3
+        verdict: holds
+        note: "Apple still lists App Clip Codes, NFC tags, QR codes, Siri Suggestions, Maps, Safari, Messages and Spotlight as invocations; iOS 17 adds links and previews in other apps."
+        source: https://developer.apple.com/documentation/appclip/configuring-the-launch-experience-of-your-app-clip
+      - id: tech-app-clips:V4
+        verdict: holds
+        note: "HealthKit and motion and fitness data are unavailable to clips; since iOS 16 a clip can read but not write its public CloudKit database. Apple's full list is in a Book gap bullet."
+        source: https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip
+      - id: tech-app-clips:V5
+        verdict: holds
+        note: "The system removes a clip after a period of inactivity; the HIG says it may have deleted all of the clip's data between launches."
+        source: https://developer.apple.com/design/human-interface-guidelines/app-clips
+      - id: tech-app-clips:V6
+        verdict: changed
+        note: "Apple requires a default App Clip experience with the card's image, subtitle and verb; since iOS 16.4 its default link needs no server change, so the association file is only needed for advanced experiences, website banners or older iOS."
+        source: https://developer.apple.com/documentation/appclip/configuring-the-launch-experience-of-your-app-clip
+    questions:
+      - id: Q-063f2e
+        verdict: answered
+        note: "Apple's article reads the invocation in scene(_:willConnectTo:options:) and scene(_:willContinueUserActivityWithType:) and gives the launch cases; App Store Connect setup is in Configuring App Clip experiences (iOS 16.4 bullet)."
+        source: https://developer.apple.com/documentation/appclip/responding-to-invocations
+      - id: Q-bd86c6
+        verdict: answered
+        note: "Apple lists every framework without runtime functionality in clips and the data routes to the full app (App Group, shared UserDefaults, keychain since iOS 15.4, Sign in with Apple)."
+        source: https://developer.apple.com/documentation/appclip/sharing-data-between-your-app-clip-and-your-full-app
+    extra: 2
+  - slug: app-clip-testing-and-size
+    currency: updated
+    claims:
+      - id: tech-app-clips:V1
+        verdict: changed
+        note: "Apple names the path Settings > Developer > Local Experiences > Register Local Experience, with URL, bundle ID, card text, verb and image; local experiences only launch Development, Ad Hoc or TestFlight builds."
+        source: https://developer.apple.com/documentation/appclip/testing-the-launch-experience-of-your-app-clip
+      - id: tech-app-clips:V2
+        verdict: holds
+        note: "Apple still says to archive, Distribute App, export the clip as Ad Hoc or Development with App Thinning, and read App Thinning Size Report.txt."
+        source: https://developer.apple.com/documentation/appclip/creating-an-app-clip-with-xcode
+      - id: tech-app-clips:V6
+        verdict: not-on-page
+        note: "The page does not describe App Store Connect setup or the App Clip card; app-clips owns it."
+    questions:
+      - id: Q-419b8a
+        verdict: answered
+        note: "Apple documents registering a local experience on the device and the size limits (10, 15, 100 MB; 25 MB listed for iOS 27.3 beta)."
+        source: https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip
+    extra: 3
+  - slug: custom-url-schemes
+    currency: updated
+    claims:
+      - id: tech-url-schemes:V1
+        verdict: unverified
+        note: "Twitter's (X's) scheme is a third party's; Apple's documentation cannot settle whether twitter://status?id= still works."
+      - id: tech-url-schemes:V2
+        verdict: holds
+        note: "Apple still supports mailto, tel, sms and facetime for system apps and points to its URL Scheme Reference."
+        source: https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app
+      - id: tech-url-schemes:V3
+        verdict: holds
+        note: "Apple registers schemes in the target's Info tab under URL Types, with URL Schemes, a role (editor or viewer) and an identifier."
+        source: https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app
+      - id: tech-url-schemes:V4
+        verdict: holds
+        note: "Apple: if several apps register a scheme, the target app is undefined and there is no mechanism to change it."
+        source: https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app
+    questions:
+      - id: Q-2e6dfa
+        verdict: answered
+        note: "open(_:options:completionHandler:) reports false when no app handles the URL; canOpenURL(_:) is deprecated in iOS 27 in favor of trying the open."
+        source: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)
+      - id: Q-b764c8
+        verdict: answered
+        note: "The app delegate function is application(_:open:options:), deprecated since iOS 26 in favor of scene(_:openURLContexts:)."
+        source: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)
+    extra: 3
+  - slug: url-scheme-handling
+    currency: updated
+    claims:
+      - id: tech-url-schemes:V3
+        verdict: not-on-page
+        note: "The page does not cover registering the scheme in Xcode; custom-url-schemes owns it."
+      - id: tech-url-schemes:V4
+        verdict: not-on-page
+        note: "The page does not discuss scheme collisions."
+    questions:
+      - id: Q-60d908
+        verdict: answered
+        note: "SwiftUI receives URLs with onOpenURL(perform:); Markdown links in Text open through the openURL environment value, which a custom OpenURLAction can intercept."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/openurl
+    extra: 2
+  - slug: universal-links
+    currency: updated
+    claims:
+      - id: tech-app-clips:V2
+        verdict: not-on-page
+        note: "The page does not describe the size report export."
+      - id: ux-website:V1
+        verdict: changed
+        note: "Since iOS 13 Apple documents details entries with appIDs and a components array (with exclude); paths and the applinks apps array are no longer documented."
+        source: https://developer.apple.com/documentation/bundleresources/applinks/details-swift.dictionary
+      - id: tech-app-clips:V6
+        verdict: not-on-page
+        note: "The page names only the appclips key, not App Store Connect setup or the card."
+      - id: ux-website:V2
+        verdict: holds
+        note: "Apple still adds the Associated Domains capability in the target's Signing & Capabilities tab."
+        source: https://developer.apple.com/documentation/xcode/supporting-associated-domains
+    questions:
+      - id: Q-b5f629
+        verdict: answered
+        note: "File name without extension in /.well-known/ over HTTPS without redirects, exclude components, service:domain entitlement entries per subdomain. The empty apps array is absent from Apple's current format."
+        source: https://developer.apple.com/documentation/xcode/supporting-associated-domains
+      - id: Q-a5b4c5
+        verdict: answered
+        note: "UIKit gets an NSUserActivityTypeBrowsingWeb activity with webpageURL (scene(_:continue:)); SwiftUI passes Universal Links to onOpenURL(perform:), the modifier that also receives scheme URLs. The deep-linking playbook is left to the later round."
+        source: https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app
+    extra: 2
+  - slug: quick-actions
+    currency: updated
+    claims:
+      - id: tech-quick-actions:V2
+        verdict: holds
+        note: "The HIG still says you can provide a total of four quick actions."
+        source: https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions
+      - id: tech-quick-actions:V3
+        verdict: holds
+        note: "SwiftUI's symbol index has no quick-action handler; the scene delegate's windowScene(_:performActionFor:completionHandler:) and connectionOptions.shortcutItem remain the route."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:performactionfor:completionhandler:)
+      - id: tech-quick-actions:V4
+        verdict: holds
+        note: "The HIG says the menu lists the app's actions plus items for removing the app and editing the Home Screen."
+        source: https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions
+      - id: tech-quick-actions:V1
+        verdict: not-on-page
+        note: "The page states nothing about iOS 12 or 3D Touch."
+      - id: tech-quick-actions:V5
+        verdict: holds
+        note: "UIApplicationShortcutIcon.IconType has 29 cases, matching the book's list."
+        source: https://developer.apple.com/documentation/uikit/uiapplicationshortcuticon/icontype
+      - id: tech-quick-actions:V6
+        verdict: holds
+        note: "The scheme's Run action Info tab still has a Launch option to choose when the app launches."
+        source: https://developer.apple.com/documentation/xcode/customizing-the-build-schemes-for-a-project
+    questions:
+      - id: Q-521a7f
+        verdict: answered
+        note: "Info.plist has UIApplicationShortcutItemSubtitle and UIApplicationShortcutItemUserInfo; assigning shortcutItems registers the new array, which removes stale actions."
+        source: https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationshortcutitems
+    extra: 2
+  - slug: uiapplicationshortcutitem
+    currency: updated
+    claims:
+      - id: tech-quick-actions:V2
+        verdict: not-on-page
+        note: "The page does not state the four-action limit; quick-actions owns it."
+      - id: tech-quick-actions:V3
+        verdict: holds
+        note: "No SwiftUI quick-action handler exists; the scene delegate callbacks remain the route."
+        source: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:performactionfor:completionhandler:)
+    questions:
+      - id: Q-906b0d
+        verdict: not-currency
+        note: "About the body of the book's unprinted handleShortcutItem(_:) and its hand-off to SwiftUI state; Apple still documents no SwiftUI handler (claim V3)."
+    extra: 1
+  - slug: deep-linking
+    currency: updated
+    questions:
+      - id: Q-a5b4c5
+        verdict: answered
+        note: "Answered on universal-links: UIKit gets the link as an NSUserActivityTypeBrowsingWeb activity in scene(_:continue:), SwiftUI in onOpenURL(perform:), the same modifier as scheme URLs. No bullet here."
+        source: https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app
+    extra: 4
+handoff:
+  - slug: on-demand-resources
+    note: "Apple's App Clip docs now point clips that need more content to Background Assets (iOS 26, June 2025 App Clips update), and reserve On-Demand Resources and Background Assets for the full app when a clip is in-the-moment."
+    source: https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip

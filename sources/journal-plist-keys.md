@@ -54,7 +54,7 @@ The chapter has no takeaways section; the points below are its main ideas.
 ## Derived pages
 
 <!-- generated:derived -->
-- [Extension activation rules and input handling](../wiki/nsextensioncontext.md) · api · pp.1433-1434
-- [Info.plist keys](../wiki/info-plist-keys.md) · api · pp.1430-1435
-- [Status bar and home indicator preferences](../wiki/system-chrome-preferences.md) · api · pp.1431-1432
+- [Extension activation rules and input handling](../wiki/nsextensioncontext.md) (updated) · api · pp.1433-1434
+- [Info.plist keys](../wiki/info-plist-keys.md) (updated) · api · pp.1430-1435
+- [Status bar and home indicator preferences](../wiki/system-chrome-preferences.md) (updated) · api · pp.1431-1432
 <!-- /generated:derived -->

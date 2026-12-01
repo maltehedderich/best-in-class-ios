@@ -1,0 +1,233 @@
+cluster: a11y-dynamic-type
+checked: 2026-12-01
+pages:
+  - slug: dynamic-type
+    currency: current
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control; dynamic-type-testing owns how to change the size."
+      - id: a11y-dynamic-type:V3
+        verdict: not-on-page
+        note: "The page's samples use text styles and fonts only, no size category environment or PreviewProvider."
+      - id: ux-text:V4
+        verdict: holds
+        note: "The HIG's iOS Dynamic Type tables still give body 14 pt at xSmall and 53 pt at AX5; the Large table matches the page's table."
+        source: https://developer.apple.com/design/human-interface-guidelines/typography
+      - id: ux-text:V6
+        verdict: not-on-page
+        note: "The page says nothing about TextKit 2."
+    questions:
+      - id: Q-f8a897
+        verdict: answered
+        note: "The HIG Typography specifications list every text style at every setting from xSmall to AX5."
+        source: https://developer.apple.com/design/human-interface-guidelines/typography
+    extra: 0
+  - slug: dynamic-type-uikit
+    currency: updated
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: not-on-page
+        note: "The page names only the dynamicTypeSize environment value, which is current; it uses no sizeCategory or PreviewProvider."
+      - id: a11y-inspector:V4
+        verdict: not-on-page
+        note: "The page cites the Inspector chapter only for the demo's label fix, not for the Settings mode."
+    questions:
+      - id: Q-5fd6c3
+        verdict: undocumented
+        note: "The adjustsFontForContentSizeCategory reference says the control adjusts on didChangeNotification; neither it nor registerForTraitChanges(_:handler:) says which runs first."
+    extra: 1
+  - slug: uifontmetrics
+    currency: current
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: not-on-page
+        note: "The page is UIKit only and uses no SwiftUI environment or previews."
+      - id: ux-text:V5
+        verdict: not-on-page
+        note: "The edit menu is not on this page."
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page mentions no device or screen cutout."
+    questions:
+      - id: Q-394e47
+        verdict: not-currency
+        note: "About the book's unprinted declarations of its own ScaledControl sample."
+      - id: Q-0bcc84
+        verdict: undocumented
+        note: "scaledValue(for:) is described for heights of elements that contain text and UIFontMetrics.default uses body; Apple names no style for a border width or corner radius."
+    extra: 3
+  - slug: dynamic-type-custom-fonts
+    currency: updated
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: not-on-page
+        note: "The page's SwiftUI samples use custom(_:size:relativeTo:) and fontWeight(_:), both current; no size category environment."
+      - id: ux-text:V5
+        verdict: not-on-page
+        note: "The edit menu is not on this page."
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page mentions no device or screen cutout."
+    questions:
+      - id: Q-86ca7d
+        verdict: answered
+        note: "Add the file to the target and list it under UIAppFonts in the Info.plist; load it by PostScript name."
+        source: https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app
+      - id: Q-d16463
+        verdict: answered
+        note: "Apple's UIKit articles load the weighted face by name (CustomFont-Light) and scale it with UIFontMetrics; SwiftUI styles a custom font's variants with weight(_:)."
+        source: https://developer.apple.com/documentation/uikit/scaling-fonts-automatically
+    extra: 2
+  - slug: dynamic-type-layout
+    currency: updated
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: outdated
+        note: "The AdaptableStack sample reads sizeCategory and ContentSizeCategory.isAccessibilityCategory, which Apple marks deprecated (iOS 27.3, beta); dynamicTypeSize and isAccessibilitySize replace them."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory
+      - id: a11y-inspector:V4
+        verdict: holds
+        note: "Accessibility Inspector's Settings pane still has a Dynamic type option next to the other setting toggles."
+        source: https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app
+      - id: ux-text:V4
+        verdict: not-on-page
+        note: "The page gives no point sizes."
+      - id: ux-text:V8
+        verdict: holds
+        note: "The HIG Layout page still says to test the largest and smallest layouts first, with different text sizes."
+        source: https://developer.apple.com/design/human-interface-guidelines/layout
+    questions:
+      - id: Q-7eb84f
+        verdict: answered
+        note: "UIScrollView's contentLayoutGuide and frameLayoutGuide constrain content to a scroll view; the page is at 150 lines, so the bullet is in handoff."
+        source: https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About the wiki's page lengths, not about iOS."
+    extra: 1
+  - slug: dynamic-type-size-limits
+    currency: current
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: holds
+        note: "The page uses dynamicTypeSize(_:) and DynamicTypeSize, which are current and not deprecated."
+        source: https://developer.apple.com/documentation/swiftui/view/dynamictypesize(_:)
+    questions:
+      - id: Q-054d00
+        verdict: not-currency
+        note: "The book names its SwiftUI route (onReceive and State) and leaves out its own code; Apple documents no SwiftUI point cap for fonts."
+      - id: Q-5ae0d0
+        verdict: answered
+        note: "UIFontMetrics.scaledFont(for:maximumPointSize:) caps a scaled font of any face or weight."
+        source: https://developer.apple.com/documentation/uikit/uifontmetrics/scaledfont(for:maximumpointsize:)
+    extra: 1
+  - slug: dynamic-type-testing
+    currency: updated
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: holds
+        note: "Control Center still has a Text Size control, opened by swiping down from the top right; Larger Text is still under Settings > Accessibility > Display & Text Size."
+        source: https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios
+      - id: a11y-dynamic-type:V2
+        verdict: holds
+        note: "Xcode's Environment Overrides button on the debugging toolbar still offers Appearance, a Dynamic Type slider and Accessibility checkboxes."
+        source: https://developer.apple.com/documentation/xcode/diagnosing-issues-in-the-appearance-of-your-running-app
+      - id: a11y-dynamic-type:V3
+        verdict: outdated
+        note: "PreviewProvider, previewLayout and previewDisplayName are marked deprecated in iOS 27 in favor of #Preview; sizeCategory and ContentSizeCategory in iOS 27.3 (beta) in favor of dynamicTypeSize."
+        source: https://developer.apple.com/documentation/swiftui/previewprovider
+      - id: a11y-shortcuts:V2
+        verdict: not-on-page
+        note: "The page does not describe the triple-click setup; accessibility-shortcuts owns it."
+      - id: a11y-shortcuts:V3
+        verdict: changed
+        note: "The current iPhone User Guide adds controls in Control Center's own edit mode (Add a Control); the iOS 18 edition of the guide (cited on accessibility-shortcuts) describes it; this page's bullet is labelled Apple docs because it cites only the unversioned guide."
+        source: https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios
+      - id: ux-text:V1
+        verdict: outdated
+        note: "Same deprecations as a11y-dynamic-type:V3: PreviewProvider (iOS 27) and the sizeCategory key (iOS 27.3 beta)."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory
+    questions:
+      - id: Q-32032c
+        verdict: answered
+        note: "Previews use the #Preview macro, which also takes UIView and UIViewController bodies; the Preview Helpers' own code stays a book gap."
+        source: https://developer.apple.com/documentation/developertoolssupport/preview/init(_:traits:body:)-3i54d
+    extra: 2
+  - slug: image-scaling-for-accessibility-sizes
+    currency: current
+    claims:
+      - id: a11y-dynamic-type:V1
+        verdict: not-on-page
+        note: "The page names no Settings path or Control Center control."
+      - id: a11y-dynamic-type:V3
+        verdict: not-on-page
+        note: "The page is UIKit only and uses no SwiftUI environment or previews."
+      - id: a11y-images:V2
+        verdict: holds
+        note: "largeContentSizeImage on UIBarItem is current, and the large content viewer still serves small bar items such as tab bar buttons."
+        source: https://developer.apple.com/documentation/uikit/uibaritem/largecontentsizeimage
+      - id: a11y-images:V1
+        verdict: unverified
+        note: "Apple's Xcode articles on asset catalogs and image sets do not describe the Preserve Vector Data or Single Scale options; the HIG still recommends PDF or SVG for interface icons."
+    questions:
+      - id: Q-8196d3
+        verdict: answered
+        note: "The reference gives the property's effect and advises setting it to true for vector images; covered by the image-adjusting bullet. The demo file's code itself stays a book gap."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting
+      - id: Q-10c5ac
+        verdict: answered
+        note: "When true the object scales its image to the accessibility content size categories; when false it shows it at regular content sizes."
+        source: https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting/adjustsimagesizeforaccessibilitycontentsizecategory
+      - id: Q-f34270
+        verdict: answered
+        note: "largeContentSizeImage defaults to nil and UIKit scales the item's image; other views use showsLargeContentViewer and UILargeContentViewerInteraction, SwiftUI accessibilityShowsLargeContentViewer()."
+        source: https://developer.apple.com/documentation/uikit/uilargecontentviewerinteraction
+      - id: Q-fee90e
+        verdict: answered
+        note: "SF Symbols scale with Dynamic Type automatically; other image sizes scale with ScaledMetric."
+        source: https://developer.apple.com/documentation/swiftui/scaledmetric
+    extra: 0
+  - slug: text-truncation-and-wrapping
+    currency: current
+    claims:
+      - id: ux-text:V8
+        verdict: not-on-page
+        note: "The page mentions no device or screen cutout."
+    questions:
+      - id: Q-650784
+        verdict: undocumented
+        note: "Apple says autoshrinking is meant for single-line labels and the HIG asks to keep truncation minimal at large sizes; neither weighs shrinking below the user's chosen size."
+      - id: Q-71857d
+        verdict: answered
+        note: "SwiftUI text uses as many lines as needed while lineLimit is nil (the default); UIKit numberOfLines 0 removes the limit."
+        source: https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit
+    extra: 1
+handoff:
+  - slug: dynamic-type-layout
+    note: "Did not fit (page at 150 lines). Book gap for Q-7eb84f: to put a UIKit screen in a scroll view, constrain the content to the scroll view's contentLayoutGuide for the scrollable area and to its frameLayoutGuide for the visible frame, such as an equal width for vertical-only scrolling. Both since iOS 11."
+    source: https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide
+  - slug: accessibility-shortcuts
+    note: "iOS 18: Control Center is customized in Control Center itself (tap the button at the top left, Add a Control), no longer under Settings > Control Center; accessibility controls sit in the gallery's accessibility, hearing, mobility and vision categories. Triple-click of the side or Home button for the Accessibility Shortcut still holds."
+    source: https://support.apple.com/guide/iphone/quickly-turn-accessibility-features-on-or-off-iph3e2e31a5/ios
+  - slug: facts
+    note: "SwiftUI previews: PreviewProvider, previewLayout(_:) and previewDisplayName(_:) are marked deprecated in iOS 27.0 (a released version), replaced by #Preview / Preview(_:traits:_:body:) with traits such as sizeThatFitsLayout. The sizeCategory environment value, ContentSizeCategory and its isAccessibilityCategory are marked deprecated in iOS 27.3 (beta), replaced by dynamicTypeSize, DynamicTypeSize and isAccessibilitySize. Many chapters print PreviewProvider."
+    source: https://developer.apple.com/documentation/swiftui/previewprovider
+  - slug: facts
+    note: "Settings paths: since iOS 18 Control Center is edited in Control Center (Add a Control), not Settings > Control Center. In iOS 27 the standard Text Size slider moved to Settings > Appearance > Text Size (iOS 26: Display & Brightness > Text Size); Larger Text with Larger Accessibility Sizes stays under Settings > Accessibility > Display & Text Size."
+    source: https://support.apple.com/guide/iphone/adjust-iphone-display-and-text-settings-iphd6804774e/ios

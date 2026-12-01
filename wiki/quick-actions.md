@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-quick-actions pp.1338-1346, tech-quick-actions pp.1352-1356]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -92,6 +93,12 @@ The dynamic action (a vendor that builds a `UIApplicationShortcutItem` for each 
 - To debug an action that launches the app, set the scheme's Run action to wait for the executable to be launched, and break in `scene(_:willConnectTo:options:)`. [@tech-quick-actions pp.1354-1355]
 
 The scheme setting is on [Xcode schemes](xcode-schemes.md).
+
+## Since the book
+
+- **Apple docs:** Apple says the system fills the menu with static actions first, then dynamic ones in the order of the `shortcutItems` array, while positions remain up to a system limit. It does not say that the most recent dynamic actions are the ones shown, as the book does. ([Apple: shortcutItems](https://developer.apple.com/documentation/uikit/uiapplication/shortcutitems), checked 2026-12-01)
+- **Book gap:** `Info.plist` has keys for a static subtitle (`UIApplicationShortcutItemSubtitle`), custom data (`UIApplicationShortcutItemUserInfo`) and a custom icon file (`UIApplicationShortcutItemIconFile`). Assigning `shortcutItems` registers the new array, which is how you drop stale dynamic actions. Apple's sample rebuilds the whole array in `sceneWillResignActive(_:)`. ([Apple: UIApplicationShortcutItems](https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationshortcutitems), [Apple: Add Home Screen quick actions](https://developer.apple.com/documentation/uikit/add-home-screen-quick-actions), checked 2026-12-01)
+- **HIG:** Prefer SF Symbols for quick action icons, and don't use an emoji in place of a symbol. ([Apple: Home Screen quick actions](https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions), checked 2026-12-01)
 
 ## Related
 

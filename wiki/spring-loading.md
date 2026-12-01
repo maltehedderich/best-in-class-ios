@@ -7,7 +7,8 @@ domains: [design]
 frameworks: [uikit]
 platforms: [iphone, ipad]
 sources: [design-bars pp.486-487, tech-drag-and-drop pp.1134-1135]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -49,6 +50,11 @@ view.addInteraction(spring)
 ## How to test
 
 - Drag something over a spring-loaded back button and hold it there: after about a second the button blinks and the view pops off the navigation stack. The book's sample project shows this in `DragDropFig3ViewController.swift`. [@tech-drag-and-drop p.1135]
+
+## Since the book
+
+- **Book gap:** A type that adopts `UISpringLoadedInteractionSupporting`, such as `UIBarButtonItem`, takes part in spring loading while its `isSpringLoaded` property is `true`. ([Apple: isSpringLoaded](https://developer.apple.com/documentation/uikit/uispringloadedinteractionsupporting/isspringloaded), checked 2026-12-01)
+- **Book gap:** In SwiftUI, `springLoadingBehavior(_:)` with `.enabled` lets a view, such as a button that reveals a list of folders, activate when people pause on it with dragged content. ([Apple: springLoadingBehavior](https://developer.apple.com/documentation/swiftui/view/springloadingbehavior%28_:%29), checked 2026-12-01)
 
 ## Related
 

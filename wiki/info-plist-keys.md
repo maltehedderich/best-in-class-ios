@@ -7,7 +7,8 @@ domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
 sources: ["journal-plist-keys pp.1430-1435"]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -73,6 +74,15 @@ A key can apply to one platform or device. The book's example is `UISupportedInt
 - The book says "Array or strings" for `UIDocumentPickerModes`; read it as an array of strings. [@journal-plist-keys p.1434]
 - The book calls it a bad idea to limit the iPad app to portrait; its example is only an example. [@journal-plist-keys pp.1434-1435]
 - **Not in the book:** on these pages, more than one line per key, a sample for any of them, or the iOS version that introduced them. [@journal-plist-keys pp.1431-1434] Other chapters go further for three keys: `NSExtensionActivationRule` on [Extension activation rules and input handling](nsextensioncontext.md), `NSExtensionPrincipalClass` on [Share and action extensions](share-and-action-extensions.md), and `CoreSpotlightContinuation` on [Spotlight search](spotlight.md).
+
+## Since the book
+
+- **Apple docs:** Xcode generates the information property list from the target's build settings (`INFOPLIST_KEY_` plus the key name), so most projects contain no `Info.plist` file. Edit the keys in the target's Info pane and the purpose strings in Signing & Capabilities; supply your own file only if you need it. ([Apple: Managing your app's information property list values](https://developer.apple.com/documentation/bundleresources/managing-your-app-s-information-property-list), checked 2026-12-01)
+- **Apple docs:** Siri recognizes alternative app names only for apps with an Intents app extension that supports at least one intent. `INAlternativeAppNames` is an array of at most three dictionaries per localization, each with `INAlternativeAppName` and an optional `INAlternativeAppNamePronunciationHint`. ([Apple: Specifying Synonyms for Your App Name](https://developer.apple.com/documentation/sirikit/specifying-synonyms-for-your-app-name), checked 2026-12-01)
+- **Apple docs:** SiriKit, Intents and IntentsUI now give legacy support; for modern Siri and Apple Intelligence integration Apple points to the App Intents framework. ([Apple: SiriKit](https://developer.apple.com/documentation/sirikit), checked 2026-12-01)
+- **Book gap:** Set `ITSAppUsesNonExemptEncryption` to `NO` when the app, with its libraries, uses no encryption or only exempt encryption; `YES` means non-exempt encryption and usually comes with `ITSEncryptionExportComplianceCode`. Without the key, App Store Connect asks the export compliance questions on every upload. ([Apple: ITSAppUsesNonExemptEncryption](https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption), checked 2026-12-01)
+- **Apple docs:** The qualified key syntax is `[key name]-[platform]~[device]`, and both qualifiers are optional, so `UISupportedInterfaceOrientations~ipad` is valid. Platforms now include `iphoneos`, `macos`, `tvos`, `visionos` and `watchos`; devices `iphone`, `ipad`, `mac`, `appletv`, `applewatch` and `applevision`. ([Apple: Managing your app's information property list values](https://developer.apple.com/documentation/bundleresources/managing-your-app-s-information-property-list), checked 2026-12-01)
+- **Book gap:** Apple gives these releases: `CFBundleShortVersionString` iOS 2.0, `UIViewControllerBasedStatusBarAppearance` iOS 7.0, `UIWhitePointAdaptivityStyle` iOS 9.3. `CFBundleShortVersionString` must be three period-separated integers, such as 10.14.1. ([Apple: CFBundleShortVersionString](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleshortversionstring), [Apple: UIViewControllerBasedStatusBarAppearance](https://developer.apple.com/documentation/bundleresources/information-property-list/uiviewcontrollerbasedstatusbarappearance), [Apple: UIWhitePointAdaptivityStyle](https://developer.apple.com/documentation/bundleresources/information-property-list/uiwhitepointadaptivitystyle), checked 2026-12-01)
 
 ## Related
 

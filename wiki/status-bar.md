@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-bars pp.483-485, design-devices pp.575-578, ux-controllers pp.994-996]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -52,6 +53,11 @@ The overrides behind these choices, including what a container or a modally pres
 - Content that scrolls under the status bar can be jarring and makes the status bar hard to read. [@design-devices pp.577-578]
 - **Not in the book:** the light and dark status bar styles are shown, but the cited pages do not say when to pick which. [@design-devices p.576]
 - **Not in the book:** the cited pages recommend deferring the system gestures at the screen edges for games but name no API for it. [@ux-controllers p.996]
+
+## Since the book
+
+- **iOS 26:** To keep content that scrolls under the status bar from obscuring it, the HIG now prefers a scroll edge effect, which places a blurred view behind the status bar (`scrollEdgeEffectStyle(_:for:)` with `ScrollEdgeEffectStyle` in SwiftUI, `UIScrollEdgeEffect` in UIKit). Its advice on hiding still matches: hide the status bar only for a while, for full-screen media, and let a simple gesture bring it back. ([Apple: Status bars](https://developer.apple.com/design/human-interface-guidelines/status-bars), [Apple: ScrollEdgeEffectStyle](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle), checked 2026-12-01)
+- **Book gap:** `UIStatusBarStyle.darkContent` is meant for light backgrounds and `lightContent` for dark ones. The `default` style now picks a light or dark appearance by itself and updates it to keep contrast with the content below. ([Apple: UIStatusBarStyle](https://developer.apple.com/documentation/uikit/uistatusbarstyle), [Apple: UIKit updates](https://developer.apple.com/documentation/updates/uikit), checked 2026-12-01)
 
 ## Related
 

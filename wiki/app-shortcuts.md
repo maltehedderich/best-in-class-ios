@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [tech-siri-shortcuts pp.1291-1293, tech-siri-shortcuts pp.1303-1308]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -93,6 +94,13 @@ struct ToggleQuoteIntent: AppIntent {
 - Look at the shortcuts in Spotlight and in the Shortcuts app: they should appear in the order the provider returns them. [@tech-siri-shortcuts p.1305]
 
 Breaking on `perform()` while an intent runs from the Shortcuts app is on [AppIntent](appintent.md).
+
+## Since the book
+
+- **HIG, 2026-06:** For functionality common to many apps, the HIG now says to consider adopting app schemas (`AppIntent(schema:)` and the other App schema domains macros), so Siri and Apple Intelligence can surface the actions without individual App Shortcuts. Keep App Shortcuts for unique features or content no schema covers; the limit of 10 per app still holds. ([Apple: App Shortcuts (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts), [Apple: App schema domains](https://developer.apple.com/documentation/appintents/app-schema-domains), checked 2026-12-01)
+- **Apple docs:** Apple now describes SiriKit, Intents and IntentsUI as legacy support and points modern Siri and Apple Intelligence integration to App Intents. App schema domains (since iOS 18) cover audio, messages, notes, reminders, phone and other areas; Apple lists no schema domain for payments, car commands or workouts. ([Apple: SiriKit](https://developer.apple.com/documentation/sirikit), [Apple: App schema domains](https://developer.apple.com/documentation/appintents/app-schema-domains), [Apple: AppIntent(schema:)](https://developer.apple.com/documentation/appintents/appintent(schema:)), checked 2026-12-01)
+- **HIG:** Put the most generally useful shortcuts first; once people use them, the system reorders them to favor the ones they use most. ([Apple: App Shortcuts (HIG)](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts), checked 2026-12-01)
+- **Book gap:** App Shortcuts require `isDiscoverable` to be true for the intents they use; an intent set to false can still run from the app's UI or a widget. ([Apple: isDiscoverable](https://developer.apple.com/documentation/appintents/appintent/isdiscoverable), checked 2026-12-01)
 
 ## Related
 

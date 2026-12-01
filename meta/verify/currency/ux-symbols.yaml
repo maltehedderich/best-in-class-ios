@@ -1,0 +1,119 @@
+cluster: ux-symbols
+checked: 2026-12-01
+pages:
+  - slug: sf-symbols
+    currency: updated
+    claims:
+      - id: design-bars:V1
+        verdict: not-on-page
+        note: "The page only asks for an image and a title on each tab, which the HIG still asks for; the bar layout and its Liquid Glass redesign belong to tab-bars."
+      - id: ux-sf-symbols:V1
+        verdict: holds
+        note: "The HIG still says an iOS tab bar prefers the fill variant and a toolbar the outline variant; Tab bars says to prefer filled symbols."
+        source: https://developer.apple.com/design/human-interface-guidelines/sf-symbols
+      - id: ux-sf-symbols:V2
+        verdict: holds
+        note: "thickMaterial is still a ShapeStyle, not deprecated; standard materials remain for the content layer."
+        source: https://developer.apple.com/documentation/swiftui/shapestyle/thickmaterial
+      - id: design-bars:V4
+        verdict: not-on-page
+        note: "The page states no tab count; tab-bars owns it."
+      - id: ux-sf-symbols:V10
+        verdict: holds
+        note: "The HIG's iOS Large (default) table still gives 34, 28, 22, 20, 17, 17, 16, 15, 13, 12, 11 points."
+        source: https://developer.apple.com/design/human-interface-guidelines/typography
+      - id: ux-sf-symbols:V4
+        verdict: changed
+        note: "Apple's SF Symbols page now says over 7,000 symbols, with new ones available from iOS 27; symbols are not available before the release that added them."
+        source: https://developer.apple.com/sf-symbols/
+      - id: ux-sf-symbols:V5
+        verdict: unverified
+        note: "The app is still downloaded from Apple's site (SF Symbols page, Apple Design Resources); the Cmd+Shift+V copy shortcut and the Prefer Magic Replace item are not in any Apple page I could read (no SF Symbols user guide on support.apple.com)."
+        source: https://developer.apple.com/sf-symbols/
+      - id: ux-sf-symbols:V7
+        verdict: not-on-page
+        note: "The page lists no effects; symboleffect owns them."
+      - id: ux-sf-symbols:V9
+        verdict: holds
+        note: "The HIG says the SF Symbols app badges symbols of Apple products and features with an Info icon and the inspector describes their usage restrictions; it does not mention app review."
+        source: https://developer.apple.com/design/human-interface-guidelines/sf-symbols
+      - id: ux-sf-symbols:V3
+        verdict: not-on-page
+        note: "The page does not state the default rendering mode; sf-symbols-rendering-modes owns it."
+      - id: ux-sf-symbols:V6
+        verdict: unverified
+        note: "UIImage(systemName:) still returns nil for an unknown name, but the Xcode Library shortcut and the console message are not documented on any Apple page I could reach."
+    questions:
+      - id: Q-db67ac
+        verdict: answered
+        note: "The unprinted figure listings are the book's; the currency part, how to set weights and variants in code, is answered in a Book gap bullet (fontWeight, SymbolConfiguration(weight:), SymbolVariants)."
+        source: https://developer.apple.com/documentation/swiftui/symbolvariants
+    extra: 1
+  - slug: sf-symbols-rendering-modes
+    currency: updated
+    claims:
+      - id: ux-sf-symbols:V4
+        verdict: not-on-page
+        note: "The page states no symbol count."
+      - id: ux-sf-symbols:V5
+        verdict: not-on-page
+        note: "The page names the SF Symbols Mac app but not where it comes from, the copy shortcut or Prefer Magic Replace."
+      - id: ux-sf-symbols:V3
+        verdict: changed
+        note: "Since iOS 16 a symbol without a mode renders in its preferred mode, not always monochrome; preferringMonochrome() asks for monochrome. The fallback to monochrome for an unsupported mode still holds."
+        source: https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui
+    questions:
+      - id: Q-da7f9e
+        verdict: answered
+        note: "Automatic is what a symbol gets when no mode is set (iOS 16); Apple points to the SF Symbols app's color sidebar to find a symbol's default mode. Answered in the iOS 16 bullet."
+        source: https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui
+      - id: Q-22ec23
+        verdict: not-currency
+        note: "About page length in the wiki, not about iOS."
+    extra: 2
+  - slug: sf-symbols-variable-value
+    currency: updated
+    claims:
+      - id: ux-sf-symbols:V2
+        verdict: not-on-page
+        note: "The page shows no material style; sf-symbols has it."
+      - id: ux-sf-symbols:V10
+        verdict: not-on-page
+        note: "The page has no text style table; sf-symbols has it."
+      - id: ux-sf-symbols:V4
+        verdict: not-on-page
+        note: "The page states no symbol count."
+      - id: ux-sf-symbols:V5
+        verdict: not-on-page
+        note: "The page does not mention the SF Symbols app."
+      - id: ux-sf-symbols:V9
+        verdict: not-on-page
+        note: "The page says nothing about reserved symbols."
+      - id: ux-sf-symbols:V6
+        verdict: not-on-page
+        note: "The page does not mention Xcode's symbol browser or missing names."
+    questions:
+      - id: Q-6a3a59
+        verdict: not-currency
+        note: "About the book's unprinted declarations, the caller of exportVideo() and its unprinted UIKit version; the UIKit variable-value initializer is already on the page and current."
+    extra: 2
+  - slug: symboleffect
+    currency: updated
+    claims:
+      - id: ux-sf-symbols:V5
+        verdict: unverified
+        note: "No Apple page I could read documents the SF Symbols app's Prefer Magic Replace item."
+      - id: ux-sf-symbols:V7
+        verdict: changed
+        note: "iOS 26 (SF Symbols 7) adds Draw On and Draw Off; the other effects the book lists still exist."
+        source: https://developer.apple.com/design/human-interface-guidelines/sf-symbols
+      - id: ux-sf-symbols:V8
+        verdict: holds
+        note: "MagicReplace (iOS 18) animates common elements of related symbols; the HIG calls it the default replace and falls back to down-up for unrelated symbols."
+        source: https://developer.apple.com/documentation/symbols/replacesymboleffect/magicreplace
+    questions:
+      - id: Q-0054b2
+        verdict: answered
+        note: "Layers: byLayer and wholeSymbol variants; value and isActive semantics and the variableColor options are documented. The undeclared state is the book's. Answered in a Book gap bullet."
+        source: https://developer.apple.com/documentation/symbols/variablecolorsymboleffect
+    extra: 1

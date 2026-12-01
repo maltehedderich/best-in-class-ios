@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
 sources: [ux-state-restoration pp.743-747, ux-state-restoration pp.750-752]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -106,6 +107,10 @@ try? userActivity.typedPayload(Book.self)
 - **Not in the book:** a SwiftUI counterpart of the UIKit opt-in (`stateRestorationActivity(for:)`); p.743 says only that you vend the activity with a modifier. [@ux-state-restoration p.743]
 - **Not in the book:** the typed payload lines are printed as bare expressions, with no surrounding closure, and neither `book` nor `Book` is declared as `Codable`. [@ux-state-restoration p.750]
 - Restoration matters most on iPadOS, where several windows are part of everyday work. [@ux-state-restoration p.752]
+
+## Since the book
+
+- **Book gap:** Apple's SwiftUI sample needs no counterpart of `stateRestorationActivity(for:)`: the system saves the activity that the `userActivity(_:isActive:_:)` modifier advertises for the scene and returns it at the next launch. Handlers run only while `isActive` is `true`, and when no modifier is active iOS advertises no activity. Apple's sample decodes a `Codable` model with `typedPayload(_:)` inside `onContinueUserActivity(_:perform:)`; both typed payload methods apply only to SwiftUI apps. ([Apple: Restoring your app’s state with SwiftUI](https://developer.apple.com/documentation/swiftui/restoring-your-app-s-state-with-swiftui), [Apple: setTypedPayload(_:)](https://developer.apple.com/documentation/foundation/nsuseractivity/settypedpayload(_:)), [Apple: typedPayload(_:)](https://developer.apple.com/documentation/foundation/nsuseractivity/typedpayload(_:)), checked 2026-12-01)
 
 ## Related
 

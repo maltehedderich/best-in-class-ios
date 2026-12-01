@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-home pp.585-597, design-bars pp.480-488, design-modality pp.498-501, design-gestures pp.563-565, design-color pp.520-530, design-color p.537, design-feedback pp.518-520]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -79,6 +80,18 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Routine input gets no celebration: entering a name brings no "Name Entered Successfully!" banner. [@design-feedback p.518] → [Feedback and reinforcement](feedback-and-reinforcement.md)
 - [ ] No alert appears without value to the user, and no reinforcement blocks an interaction. [@design-feedback p.518] → [Feedback and reinforcement](feedback-and-reinforcement.md)
 - [ ] Haptics are reserved for spots where a small bump makes an interaction livelier or reinforces it, not added to every control. [@design-feedback p.518] → [Feedback and reinforcement](feedback-and-reinforcement.md)
+
+## Since the book
+
+- **HIG, 2026-06:** The HIG's reintroduced design principles name eight principles: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft and delight; clarity, deference and depth, the yardstick of the first group of items, are not among them. Simplicity includes establishing hierarchy; see [Clarity, deference and depth](ios-design-themes.md). ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iOS 26:** For the items on the content as hero and on layers: controls and navigation such as tab bars and sidebars now float in a Liquid Glass layer above the content. Don't use Liquid Glass in the content layer, and use it sparingly on custom controls; see [Clarity, deference and depth](ios-design-themes.md). ([Apple: Materials](https://developer.apple.com/design/human-interface-guidelines/materials), checked 2026-12-01)
+- **HIG, 2026-06:** For the departure items, the design principles weigh both sides: familiarity says to ground the experience in established patterns and apply them consistently, purpose to find new ways to solve the problem and define what sets the product apart; see [Breaking conventions tactfully](breaking-conventions.md). ([Apple: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), checked 2026-12-01)
+- **iPadOS 18:** The iPad tab bar shares space with the navigation bar, and the HIG suggests considering a toolbar and a tab bar in the same horizontal space at the top of an iPad view, which runs against the toolbar-and-tab-bar item for iPad; see [Choosing the right bar](choosing-a-bar.md). ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Elevating your iPad app with a tab bar and sidebar](https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar), checked 2026-12-01)
+- **iOS 26:** For the glyphs-or-text item, the HIG prefers simple symbols over text for toolbar items, except for actions such as Edit that symbols do not represent well, which runs against the caution about glyphs. Apple still says not to mix text and icons across items that share a background; see [Choosing the right bar](choosing-a-bar.md). ([Apple: Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), [Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), checked 2026-12-01)
+- **iOS 26:** For the search item, the HIG places search in a tab of the tab bar, or in a toolbar at the bottom (preferred when there is room) or at the top, where it appears as a button; see [Search](search.md). ([Apple: Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields), checked 2026-12-01)
+- **iOS 26:** For the status bar item, the HIG now prefers a scroll edge effect, which places a blurred view behind the status bar (`ScrollEdgeEffectStyle`, `UIScrollEdgeEffect`); see [The status bar and home indicator in design](status-bar.md). ([Apple: Status bars](https://developer.apple.com/design/human-interface-guidelines/status-bars), checked 2026-12-01)
+- **HIG, 2026-03:** For the way-out item, the exit now has a set place in a sheet: in a single-view sheet, Cancel (or Close) goes on the leading edge of the top toolbar and Done on the trailing edge, and a Done button always comes with Cancel or Back; see [Modality](modality.md). ([Apple: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), checked 2026-12-01)
+- **HIG:** For the system-gesture item, the HIG lists more gestures people expect: a three-finger swipe for undo and redo, a three-finger pinch for copy and paste, a four-finger swipe to switch apps (iPadOS only), and shake for undo and redo. It also says a custom gesture is never the only way to perform an important action; see [Gesture design](gesture-design.md). ([Apple: Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures), checked 2026-12-01)
 
 ## Related
 

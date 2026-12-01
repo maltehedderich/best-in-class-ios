@@ -7,7 +7,8 @@ domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
 sources: [design-fidelity pp.428-438]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -66,6 +67,10 @@ SwiftUI suits low fidelity: it gives visual feedback while you code, and the boo
 ## How to test
 
 Fill the high fidelity design with real-world input: Dynamic Type, longer and shorter names, right-to-left text, dark mode, accessibility. Look for images that clip, layouts that have to stack and interface axes that change [@design-fidelity pp.433-434]. The full check is [Stress-test a design against real data](design-robustness-checklist.md).
+
+## Since the book
+
+- **iOS 26:** Standard bars, sheets and controls changed their look with Liquid Glass, so a high fidelity file drawn from older components no longer matches what the app will show. Build the file from Apple's current templates, which the HIG points to as Apple Design Resources. ([Apple: Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [Apple: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), checked 2026-12-01)
 
 ## Related
 

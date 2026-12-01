@@ -7,7 +7,8 @@ domains: [accessibility, tooling]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [a11y-inspector pp.369-373]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-11-30
 ---
@@ -62,6 +63,11 @@ label.numberOfLines = 0
 - For the full test routine across all sizes, see [Testing Dynamic Type](dynamic-type-testing.md). [@a11y-inspector p.370]
 - **Not in the book:** the list of settings appears only in a screenshot, and the text does not say which iOS settings they change or whether they persist after you close the Inspector. [@a11y-inspector p.369]
 - **Not in the book:** the book prints the Fix 4 constraint lines abbreviated and without `isActive` or an `activate` call. [@a11y-inspector p.371]
+
+## Since the book
+
+- **Book gap:** Each toggle updates the matching setting in the Accessibility section of the target device's system settings. Apple's article lists Invert colors, Increase contrast, Reduce transparency, Grayscale, Reduce motion, Full Keyboard Access, Differentiate without color, Button shapes, On/Off labels and Bold fonts, plus the Dynamic type control; Full Keyboard Access is not in the book's screenshot. The Color Contrast Calculator is under Window > Show Color Contrast Calculator. ([Apple: Testing system accessibility features in your app](https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app), checked 2026-12-01)
+- **Xcode 27:** Xcode runs simulated devices in Device Hub, whose Settings inspector changes environment settings of a simulated device, such as Appearance, Liquid Glass and Text Size; the Xcode 27 release notes also name VoiceOver and Color Filter options in its appearance settings inspector. It is a second way to change these settings while the app runs. ([Apple: Configuring the environment of a simulated device](https://developer.apple.com/documentation/xcode/configuring-the-environment-of-a-simulated-device), [Apple: Xcode 27 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes), checked 2026-12-01)
 
 ## Related
 

@@ -7,7 +7,8 @@ domains: [technologies]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [tech-extensions pp.1320-1321, tech-widgetkit pp.1393-1396]
-currency: unchecked
+currency: current
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -56,6 +57,11 @@ sharedDefaults.set(count, forKey: "count")
 - The book enables the capability on both the app and the extension target "so you'll have access" to the shared defaults. [@tech-widgetkit p.1393]
 - **Not in the book:** how to create or name the group identifier, and how to reach the group's file container. The book names "other stores" and group containers but prints no sample. [@tech-extensions p.1321]
 - The widget sample sets the `.never` reload policy: the book says the timeline reloads from within the app or when the button is tapped, and prints no reload call for this sample. The app reads the count when the scene phase changes. [@tech-widgetkit pp.1394-1396] Reloading widgets from the app with `WidgetCenter` is on [TimelineProvider and the widget building blocks](timelineprovider.md).
+
+## Since the book
+
+- **Book gap:** On iOS a group identifier has the form `group.<group name>`; Apple makes the name unique when you register the group on the developer website. Enable the App Groups capability in Xcode and add the groups the target belongs to. ([Apple: App Groups Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups), checked 2026-12-01)
+- **Book gap:** For shared files, `FileManager`'s `containerURL(forSecurityApplicationGroupIdentifier:)` returns the group's shared directory; on iOS it returns nil for an invalid identifier. `UserDefaults(suiteName:)` is Apple's route for settings shared between an app and its extension. ([Apple: containerURL(forSecurityApplicationGroupIdentifier:)](https://developer.apple.com/documentation/foundation/filemanager/containerurl(forsecurityapplicationgroupidentifier:)), [Apple: init(suiteName:)](https://developer.apple.com/documentation/foundation/userdefaults/init(suitename:)), checked 2026-12-01)
 
 ## Related
 

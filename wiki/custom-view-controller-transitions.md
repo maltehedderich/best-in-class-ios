@@ -7,7 +7,8 @@ domains: [ux]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
 sources: [ux-transitions pp.752-756, ux-transitions pp.758-761, ux-transitions pp.767-774]
-currency: unchecked
+currency: updated
+currency_checked: 2026-12-01
 status: draft
 last_reviewed: 2026-12-01
 ---
@@ -87,6 +88,11 @@ VoiceOver dismissal of a custom-transition sheet is on [Dismissing modals with V
 
 - Start the transition and swipe it back before it finishes: an interactive transition should cancel, as tapping the wrong photo in Photos does. [@ux-transitions p.754]
 - Compare the custom transition with the stock one it replaces: does it get in the way? The book's Spend Stack transition worked partly because it took no longer than UIKit's. [@ux-transitions p.756]
+
+## Since the book
+
+- **iOS 18:** A systemwide zoom transition gives the grow-from-the-thumbnail effect without a custom transition, and people can grab, slow or reverse it at any time. In UIKit, set the presented controller's `preferredTransition` to `zoom(options:sourceViewProvider:)`; in SwiftUI, apply `navigationTransition(_:)` with `zoom(sourceID:in:)` to the destination and `matchedTransitionSource(id:in:)` to the source, in a `NavigationStack` or a sheet. ([Apple: Enhancing your app with fluid transitions](https://developer.apple.com/documentation/uikit/enhancing-your-app-with-fluid-transitions), [Apple: navigationTransition(_:)](https://developer.apple.com/documentation/swiftui/view/navigationtransition(_:)), checked 2026-12-01)
+- **Book gap:** `matchedGeometryEffect(id:in:properties:anchor:isSource:)` links only the geometry of views that share an id in a namespace: when one is inserted as another is removed, SwiftUI interpolates their frames, while the usual transitions decide how each is drawn. Exactly one view in the group should be the source. ([Apple: matchedGeometryEffect](https://developer.apple.com/documentation/swiftui/view/matchedgeometryeffect(id:in:properties:anchor:issource:)), checked 2026-12-01)
 
 ## Related
 
