@@ -1,6 +1,6 @@
 # Overview
 
-This wiki turns Jordan Morgan's *A Best-in-Class iOS App* (the May 2025 edition) into 295 pages for an agent that is building, designing or reviewing an iOS app. Every rule, API name and code sample on a page cites the book page it comes from. The book predates iOS 26, and no page has been checked against current Apple documentation yet (`currency: unchecked` everywhere). Treat the advice as the book's, as of May 2025.
+This wiki turns Jordan Morgan's *A Best-in-Class iOS App* (the May 2025 edition) into 295 pages for an agent that is building, designing or reviewing an iOS app. Every rule, API name and code sample on a page cites the book page it comes from. The book predates iOS 26. Every page was compared with Apple's documentation on 2026-12-01: 86 are `current`, 206 `updated` and 3 `superseded`, and what changed sits in a dated `## Since the book` section on the page.
 
 ## Find a page
 
@@ -107,7 +107,7 @@ The book files a topic that spans areas in one part only. These threads tie page
 - **Code is the book's.** Snippets show what the cited pages print, shortened and marked `// Adapted from …` where lines were cut. Nobody has compiled them. A sample that looks wrong keeps its logic and is flagged under Pitfalls or Gotchas.
 - **`**Not in the book:**`** marks what an implementer needs that the cited pages leave out. The wiki has no answer there. Anything you add from your own knowledge is unverified; keep it apart from the cited advice and say so.
 - **Contradictions.** Where the book disagrees with itself, the page gives both versions with their pages under Pitfalls or Gotchas, and picks one only when the book does.
-- **Currency.** `## Since the book` will hold dated notes on what changed after the book, each with an Apple source. A `superseded` page carries a callout under its title. No page has either yet.
+- **Currency.** `currency` says how the advice has aged: `current` still holds, `updated` holds but `## Since the book` adds newer APIs or behavior, each note dated and linked to an Apple source, and `superseded` carries a callout under the title that names what no longer applies.
 
 ## Where the book disagrees with itself across chapters
 

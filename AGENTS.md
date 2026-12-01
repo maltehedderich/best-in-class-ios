@@ -34,6 +34,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
+| `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py` | agent |
 | `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
@@ -332,7 +333,7 @@ One writer takes one cluster of the manifest and writes all of its pages.
 6. Append a log entry: `## [YYYY-MM-DD] query | <question in a few words>`. Put uncovered parts under "Missing pages" or "Open questions" in `backlog.md`.
 7. File a good answer back. If the answer joined several pages into steps that no playbook has, add it as a `playbook`: put an entry in the manifest (cluster, `sources`, `links`), write the page from the template with a citation on every step, run `check`, `build` and `lint`. An answer that only repeats one page is not filed.
 
-When the installed skill consults this wiki from another project, the wiki is read-only: skip steps 6 and 7 and report gaps in the answer.
+When the installed skill consults this wiki from another project, the wiki is read-only: skip steps 6 and 7 and report gaps in the answer. There the answer follows `skill/SKILL.md`: it carries no book citations, which stay on the pages as internal sourcing.
 
 ### Lint: health check
 

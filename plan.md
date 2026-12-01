@@ -40,7 +40,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 6.4 Coverage check
 - [x] **Phase 7: Currency pass**
 - [ ] **Phase 8: Build the skill**
-    - [ ] 8.1 `SKILL.md`
+    - [x] 8.1 `SKILL.md`
     - [ ] 8.2 `tools/build_skill.py`
     - [ ] 8.3 Install and test from another project
 - [ ] **Phase 9: Evaluate and iterate**
@@ -101,6 +101,7 @@ best-in-class-ios/
 ├── overview.md                # map of the whole wiki
 ├── backlog.md                 # gaps, unverified currency checks, open questions
 ├── log.md                     # append-only: "## [YYYY-MM-DD] op | subject"
+├── skill/SKILL.md             # the skill's entry point (Phase 8.1); paths point into references/
 ├── tools/
 │   ├── extract.py             # PDF → raw/
 │   ├── manifest.py            # check the manifest, compare it with the digests
@@ -325,16 +326,20 @@ The book predates iOS 26. Agents building apps today need to know where it is ou
     - routing table from common tasks to pages;
     - lookup protocol: hub or index → page → source card → raw chapter, the last only when exact wording or full code is needed;
     - `rg` recipes over `aliases`;
-    - how to apply the guidance: cite pages, respect `currency` warnings, and say when advice comes from outside the wiki;
+    - how to apply the guidance: respect `currency` warnings and say when advice comes from outside the wiki. Answers carry no book citations: they stay on the pages as internal sourcing, for verification and evals;
     - read-only rule for use from other projects.
 
+**8.1 result:** `skill/SKILL.md`, 130 lines (8.8 KB); the description is 902 characters. It holds only what an agent needs to find and apply a page: nothing about the author, the edition or how the wiki was made, and answers carry no book page citations. Besides the list above it has a task table (31 tasks → build and review pages), how to read each page type and its markers, and rules for writing code, reviewing and answering (deployment target before a `## Since the book` API; `**Run:**` and `**Mockup:**` items "not verified" from code; the page's hedges and currency notes passed on). Paths point into `references/`, the layout 8.2 builds. The alias lookup table from Phase 4 is not needed: one `rg` over `title` and `aliases` lines does the job.
+
+- **Smoke test:** three tasks (a VoiceOver fix for a star rating, paywall placement in onboarding, CKSyncEngine with SwiftData) run by Sonnet against a temporary bundle, twice. Round 1 reached the answering page by read 4 or 5 but kept going (15 to 22 tool calls, about 88k tokens, raw chapters re-read to double-check). After the fixes (stop rule, a `paywall-timing` row, spelling tip, citation syntax), round 2 made 7, 8 and 14 reads, opened no raw chapter except to confirm that SwiftData is absent, and took 72 to 86 s instead of 93 to 100 s. All 132 citations in the six answers lie inside their chapters; round 1 had one malformed locator, round 2 none. Outputs are in `meta/work/skill-smoke/` (gitignored). The full benchmark with baselines and trigger accuracy is Phase 9.
+
 **8.2 Build script** · Sonnet
-`tools/build_skill.py` copies `wiki/`, `sources/`, `index.md`, `overview.md` and, depending on Decision 2, `raw/chapters/` into `dist/best-in-class-ios/references/`. It rewrites links to be relative inside the bundle, leaves out `log.md`, `backlog.md` and `meta/`, checks that every link resolves inside the bundle, and reports the size.
+`tools/build_skill.py` copies `skill/SKILL.md` to the bundle's root and `wiki/`, `sources/`, `index.md`, `overview.md` and, depending on Decision 2, `raw/chapters/` into `dist/best-in-class-ios/references/`. It rewrites links to be relative inside the bundle, leaves out `log.md`, `backlog.md` and `meta/`, checks that every link resolves inside the bundle, and reports the size.
 
 **8.3 Install**
 Symlink `dist/best-in-class-ios` into `~/.claude/skills/`, the same way your other skills are installed. Rebuilding updates the installed skill.
 
-**Done when:** the skill loads in a fresh session in another project and answers a sample question with valid page citations.
+**Done when:** the skill loads in a fresh session in another project and answers a sample question from the right wiki page (its read log shows which).
 
 ## Phase 9: Evaluate and iterate
 
@@ -348,7 +353,7 @@ Three conditions:
 - raw chapters plus grep only, which tests whether the compiled wiki beats plain retrieval;
 - no skill at all.
 
-Measure whether the right page was reached, answer correctness against the expected points, reads and tokens per answer, and citation validity. Use `skill-creator`'s benchmark and description-optimization tooling.
+Measure whether the right page was reached, answer correctness against the expected points, reads and tokens per answer, and whether every claim in the answer traces to a page the run read. Answers carry no book citations, so each run logs the files it read, as in the 8.1 smoke test. Use `skill-creator`'s benchmark and description-optimization tooling.
 
 **9.3 Grade and analyze** · Opus grades, **Fable** analyzes failures
 Fable turns the failures into structural fixes: missing pages, weak aliases, routing gaps, pages that are too long or too thin.
