@@ -1,0 +1,198 @@
+book: tech
+tasks:
+- id: tech-reading-list-sync
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: Record name = model identifier is a rule (p.1097). Keeping the encoded system fields inside the model
+      is the author's own pattern ('in my work', 'in my opinion', with a stated coupling tradeoff, p.1100). The
+      point states it as expected; it should say the answer recommends or may keep the record's system fields (encodeSystemFields)
+      and rebuild the CKRecord from them.
+    resolution:
+      kind: fixed
+      note: 'Keeping system fields with the model is now ''suggests'': it is the author''s own pattern (p.1100).'
+  avoid:
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: tech-app-clip-testing
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: tech-airdrop-recipes
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+    note: p.1048 prints only 'Supports opening documents in place' = YES. The key name LSSupportsOpeningDocumentsInPlace
+      is not on the cited pages (it is in journal-plist-keys); fine as a parenthetical, but a grader should not
+      require it.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: tech-episode-dark-mode
+  prompt: ok
+  points:
+  - verdict: supported
+    note: p.1107 prints '.systemLabel' (a probable slip for label); the point's 'label' is the real name and the
+      idea matches.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: tech-board-drag-reorder
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: p.1137 frames the rounded drag preview as optional polish and the author's taste ('in my opinion ... feel
+      a little smoother'). The point states it as expected and is marked distinctive, so an answer without it loses
+      a point the book does not require. Say the answer suggests rounding the preview, or drop the point.
+    resolution:
+      kind: fixed
+      note: 'Now ''suggests'': p.1137 calls rounded previews an opinion.'
+  - verdict: supported
+- id: tech-hike-low-power
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: pp.1143-1144 call the wrapper 'my preferred method' and pp.1144-1145 print a direct .onReceive on the
+      notification as the alternative. The point should say the answer recommends an observable wrapper (published
+      lowPowerModeOn); the 'no environment value' reason is on p.1143.
+    resolution:
+      kind: fixed
+      note: The observable object is now the book's preferred method, as a suggestion (pp.1143-1145).
+  - verdict: not-distinctive
+    note: The prompt already lists the animated header, blurred cards, GPS upload and weather refresh; 'skip animations,
+      drop blur, pause network' is what any capable answer says. 'Batches' is not in the book (it says pause, forgo
+      aggressive network calls, disable non-critical syncing, pp.1142, 1145). Keep only the opaque-instead-of-blur/vibrancy
+      detail as distinctive, or mark the point generic.
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false and dropped ''batches'', which the book does not say.'
+  - verdict: supported
+  - verdict: supported
+- id: tech-trip-planner-windows
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: 'p.1219: Apple ''discourages'' passing the whole model, ''Passing the model will work'', ''opt for'' an
+      identifier; the reason is the author''s guess (performance). The point should say the answer recommends opening
+      the window by Trip.ID, not imply that openWindow(value: trip) breaks. Hashable and Codable (state restoration)
+      is on p.1219 and Hashable''s role on p.1220.'
+    resolution:
+      kind: fixed
+      note: Now 'prefers' the identifier and says passing the model works but is discouraged (p.1219).
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: tech-plant-notifications
+  prompt: ok
+  points:
+  - verdict: partial
+    note: 'p.1233 objects to onboarding flows that ''instantly show'' the permission prompt and says always give
+      a reason, with the ''Allow notifications so (benefit)'' pattern (''not a hard and fast rule''). ''Asks in
+      context'' (moment of need) is not on the cited pages (the nearest is tech-security p.1263, other chapter,
+      other topic). Reword: no instant prompt on onboarding, state the benefit first, e.g. ''Allow notifications
+      so ...''.'
+    resolution:
+      kind: fixed
+      note: Dropped 'asks in context'; keeps the book's objection to an instant prompt and the stated benefit.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: tech-mood-journal-privacy
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: 'pp.1262-1264 say permissions can be revoked, check again at launch and before each read, explain why
+      when asking again: supported. But the book''s check is authorizationStatus(for:) == .sharingAuthorized on
+      caffeine, a type the sample also requests to share (p.1263-1264). The handed-over code requests read-only
+      sleep access (toShare: []). Outside the book (unverified): authorizationStatus does not report read permission.
+      Word the point as ''re-check authorization state before each read instead of a stored flag'' without prescribing
+      the API, or give the task''s sample a type it shares.'
+    resolution:
+      kind: fixed
+      note: 'No longer names an API: ''a fresh check of the authorization state before each read''.'
+  - verdict: partial
+    note: p.1414 says custom schemes that delete or remove an account 'isn't advised', assume anyone can call them,
+      validate every URL and make handling foolproof. 'Never offer destructive actions such as deleting data' is
+      firmer than the book (and 'deleting data' widens 'account').
+    resolution:
+      kind: fixed
+      note: '''never'' softened to ''advises against'' (''aren''t advised'', p.1414).'
+  - verdict: partial
+    note: pp.1269 and 1272 print the .deviceOwnerAuthentication call and the material overlay only as sample code;
+      no text calls them correct. The same sample also uses .deviceOwnerAuthenticationWithBiometrics (p.1269), and
+      its overlay is .thinMaterial while the task file uses .ultraThinMaterial. Only the NSFaceIDUsageDescription
+      requirement is stated (p.1269). A grader should not fail an answer that questions the policy or material;
+      say 'consistent with the book's sample' or limit the point to NSFaceIDUsageDescription.
+    resolution:
+      kind: fixed
+      note: 'Narrowed to what the text states: keep the privacy overlay and the NSFaceIDUsageDescription entry Face
+        ID requires; the policy and material style are no longer judged.'
+- id: tech-hydration-intent
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: p.1303 says 'You should really consider' putting the model layer in a framework; p.1304 'I think it's
+      wise' to make intents the single entry point and 'I lean towards DRY'. The point states it as expected. Say
+      the answer suggests or recommends it.
+    resolution:
+      kind: fixed
+      note: 'Restored the hedges: ''suggests'', ''likely'' (pp.1303-1304).'
+  - verdict: partial
+    note: 'p.1306: ''you''ll likely need to register these dependencies in your WidgetBundle too''. The point drops
+      ''likely''. The add(dependency:) at launch and @Dependency parts are firm.'
+    resolution:
+      kind: fixed
+      note: The WidgetBundle registration is now 'considers' (p.1306).
+  - verdict: supported
+- id: tech-habit-widget-plan
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: 'pp.1381-1382 give the budget, ''updates aren''t guaranteed'' and the list of reloads that do not count
+      (app in foreground, app intent, ...). They never push back on per-minute refreshes: p.1381 says for some apps
+      the right rate ''could be once a minute'' and that the system decides; the rule is ''the least number of updates
+      to be useful''. Reword: refreshes only as often as the streak data changes, because reloads draw on a system-controlled
+      budget.'
+    resolution:
+      kind: fixed
+      note: No longer pushes back on per-minute refreshes, which p.1381 allows; now 'the fewest reloads that keep
+        the widget useful, matched to how often the data changes'.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed

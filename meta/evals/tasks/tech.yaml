@@ -1,0 +1,377 @@
+book: tech
+tasks:
+  - id: tech-reading-list-sync
+    kind: build
+    frameworks: []
+    chapters: [tech-cksyncengine]
+    prompt: |
+      My reading-list app keeps everything in SwiftData locally:
+
+          @Model final class Book {
+              var id: UUID
+              var title: String
+              var author: String
+              var isFinished: Bool
+          }
+
+      I want iCloud sync between a user's iPhone and iPad. I've decided on CKSyncEngine rather than
+      SwiftData's automatic CloudKit sync because I want control over what gets sent. Minimum target is
+      iOS 17. Can you set up the sync layer for me: where the engine lives, how local edits and deletes
+      get to iCloud, and how changes from the other device get applied back into SwiftData?
+    files: []
+    expected_output: "A CKSyncEngine set up at launch on the private database with a persisted state token, a custom zone created on account change, changes queued on the engine state (saves and explicit deletes), the send batch and fetched changes handled in the delegate, and an honest note that SwiftData specifics are outside the guidance."
+    key_points:
+      - point: "Creates the engine early, at app launch, from a CKSyncEngine.Configuration that takes the private database, the cached state serialization and the delegate"
+        cite: "[@tech-cksyncengine pp.1080-1081]"
+        distinctive: false
+      - point: "Persists the stateSerialization from every .stateUpdate event somewhere durable and passes it back in at launch; without it the engine re-fetches the whole zone"
+        cite: "[@tech-cksyncengine p.1085; @tech-cksyncengine p.1098]"
+        distinctive: true
+      - point: "Creates a custom record zone itself (the engine does not), e.g. by adding a .saveZone pending database change when the account-change event arrives; the default zone and the public database are not supported"
+        cite: "[@tech-cksyncengine p.1086; @tech-cksyncengine p.1097; @tech-cksyncengine p.1099]"
+        distinctive: true
+      - point: "Reports local edits by adding .saveRecord and .deleteRecord pending changes to engine.state, states that deletions must be queued explicitly, and that the engine sends on system heuristics rather than immediately"
+        cite: "[@tech-cksyncengine pp.1081-1082; @tech-cksyncengine p.1098]"
+        distinctive: true
+      - point: "Implements nextRecordZoneChangeBatch (pending changes filtered by the context's scope, a CKRecord built per model, the pending change removed when the model no longer exists) and applies modifications and deletions from fetchedRecordZoneChanges to the local store"
+        cite: "[@tech-cksyncengine pp.1082-1085]"
+        distinctive: false
+      - point: "Uses the model's identifier as the record name and suggests keeping the record's system fields (encodeSystemFields with a secure-coding NSKeyedArchiver) with the model so a CKRecord can be rebuilt without fetching it again"
+        cite: "[@tech-cksyncengine p.1097; @tech-cksyncengine p.1100]"
+        distinctive: true
+    avoid:
+      - point: "Saves records to CloudKit directly (CKModifyRecordsOperation or database.save) instead of telling the engine what changed"
+        cite: "[@tech-cksyncengine p.1079]"
+    gaps:
+      - "How to wire CKSyncEngine to SwiftData (@Model objects, ModelContext, avoiding loops when applying remote changes): the guidance's example uses a hand-rolled UserDefaults store and never mentions SwiftData"
+
+  - id: tech-app-clip-testing
+    kind: explain
+    frameworks: [swiftui]
+    chapters: [tech-app-clips]
+    prompt: |
+      We're adding an App Clip to our bike-share app. Every bike has a sticker that opens
+      https://ride.example.com/clip?bike=4821 and the clip should jump straight to unlocking that bike.
+      Before we print thousands of stickers: how do I test different bike URLs from Xcode, how do I try
+      the real scan-to-launch flow on my phone, and how do I check the clip is small enough? What's the
+      size limit these days anyway?
+    files: []
+    expected_output: "Reads the bike from the invocation URL via the user activity in one clip target, sets _XCAppClipURL in the clip's scheme, enables Local Experiences on the device, checks the AASA with SWCutil, and measures size with the App Thinning Size Report from an exported archive; says the guidance gives no size number."
+    key_points:
+      - point: "Uses one App Clip target and reads the bike id from the invocation URL in the user activity (onContinueUserActivity with NSUserActivityTypeBrowsingWeb and webpageURL in SwiftUI, the scene's continue-user-activity method in UIKit)"
+        cite: "[@tech-app-clips pp.1024-1025]"
+        distinctive: false
+      - point: "Adds the _XCAppClipURL environment variable with the test URL to the App Clip's scheme so webpageURL is set when running from Xcode"
+        cite: "[@tech-app-clips pp.1025-1026]"
+        distinctive: true
+      - point: "Turns on Local Experiences in the device's Developer settings to test real invocations such as Safari, Messages, NFC, App Clip codes and QR codes"
+        cite: "[@tech-app-clips p.1026]"
+        distinctive: true
+      - point: "Checks the deployed apple-app-site-association file with SWCutil (dl -d <domain>) to confirm the clip's bundle identifier"
+        cite: "[@tech-app-clips p.1027]"
+        distinctive: true
+      - point: "Measures size by archiving the main app's scheme (not the clip's), distributing for Development, choosing the clip and the device variants under App Thinning, and reading App Thinning Size Report.txt in the export"
+        cite: "[@tech-app-clips pp.1027-1028]"
+        distinctive: true
+      - point: "To shrink the clip, suggests SF Symbols instead of icon packs, compressed audio (MP3 or AAC), and auditing dependencies dragged in from the main target"
+        cite: "[@tech-app-clips pp.1028-1029]"
+        distinctive: false
+    gaps:
+      - "The current App Clip size limit: the guidance explains how to measure and reduce the size but gives no number"
+
+  - id: tech-airdrop-recipes
+    kind: build
+    frameworks: [swiftui]
+    chapters: [tech-airdrop]
+    prompt: |
+      SwiftUI recipe app. `Recipe` is a Codable struct (title, ingredients, steps, photo data). Right now
+      the share button is `ShareLink(item: recipe.title)` so AirDrop only sends a line of text. I want
+      someone to AirDrop a whole recipe to a friend and have it open in our app on the friend's phone and
+      land in their collection. What do I need to set up?
+    files: []
+    expected_output: "Declares a custom exported UTType and a matching document type, enables opening documents in place, makes Recipe Transferable with a CodableRepresentation, shares it with ShareLink, and decodes it in onOpenURL."
+    key_points:
+      - point: "Declares an exported type identifier in the target's Info: a description, a reverse-DNS identifier, conformance to public.data and public.json, and a file extension"
+        cite: "[@tech-airdrop p.1046]"
+        distinctive: true
+      - point: "Adds a Document Type with the same identifier and handler rank Owner so the system offers the file to the app"
+        cite: "[@tech-airdrop p.1047]"
+        distinctive: true
+      - point: "Sets 'Supports opening documents in place' (LSSupportsOpeningDocumentsInPlace) to YES in the Info.plist"
+        cite: "[@tech-airdrop p.1048]"
+        distinctive: true
+      - point: "Declares the type in code with UTType(exportedAs:) and conforms Recipe to Transferable with CodableRepresentation(contentType:) of that type"
+        cite: "[@tech-airdrop pp.1048-1049]"
+        distinctive: false
+      - point: "Shares the model itself with ShareLink(item:preview:) and a SharePreview"
+        cite: "[@tech-airdrop p.1049]"
+        distinctive: false
+      - point: "Receives the file in onOpenURL, calls startAccessingSecurityScopedResource() on the URL, reads the data and decodes it with JSONDecoder"
+        cite: "[@tech-airdrop pp.1049-1050]"
+        distinctive: true
+
+  - id: tech-episode-dark-mode
+    kind: review
+    frameworks: [uikit]
+    chapters: [tech-dark-mode]
+    prompt: |
+      Some users say our podcast app's episode screen "looks off" at night. Can you review the attached
+      view controllers for Dark Mode problems? Tell me what to change and what's fine as it is.
+    files: [meta/evals/files/tech-episode-dark-mode.swift]
+    expected_output: "Replaces hand-switched black/white and fixed custom colors with semantic and dark-variant colors, flags the low-contrast notes text, the flat black modal, the analytics event in traitCollectionDidChange and the single-variant onboarding image, and keeps the material header."
+    key_points:
+      - point: "Replaces the hand-switched black and white with semantic colors (systemBackground, label) and gives the custom brand and notes colors dark variants through an asset catalog color set (Any and Dark appearances) or UIColor(dynamicProvider:)"
+        cite: "[@tech-dark-mode pp.1107-1108]"
+        distinctive: false
+      - point: "Flags the fixed gray notes text as a contrast risk on the dark background, naming at least 4.5:1 and about 7:1 for custom colors and small text"
+        cite: "[@tech-dark-mode p.1109]"
+        distinctive: true
+      - point: "Notes the presented transcript screen paints pure black, so it cannot be told apart from the screen below; system background colors get lighter in elevated (modal) contexts"
+        cite: "[@tech-dark-mode p.1113]"
+        distinctive: true
+      - point: "Warns that the appearance_changed analytics event will fire spuriously, because iOS switches the interface style back and forth when the app goes to the background to take snapshots"
+        cite: "[@tech-dark-mode p.1113]"
+        distinctive: true
+      - point: "Suggests a dark appearance variant of the bright onboarding illustration in the asset catalog, which iOS swaps automatically"
+        cite: "[@tech-dark-mode p.1114]"
+        distinctive: true
+      - point: "Keeps the blurred header with its vibrancy label: system materials and vibrancy adapt to Dark Mode on their own"
+        cite: "[@tech-dark-mode pp.1109-1111]"
+        distinctive: false
+    since_book:
+      - point: "Notes that traitCollectionDidChange(_:) is deprecated since iOS 17 in favour of registerForTraitChanges(_:handler:)"
+        source: "https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange(_:)"
+
+  - id: tech-board-drag-reorder
+    kind: build
+    frameworks: [uikit]
+    chapters: [tech-drag-and-drop]
+    prompt: |
+      UIKit task board. Each column is a UITableView backed by a
+      UITableViewDiffableDataSource<Section, TaskItem>. I want two things:
+      1. long-press and drag to reorder tasks inside a column, on iPhone too
+      2. an "Archive" view pinned at the bottom of the screen that you can drop a task onto to archive it
+      How would you build this?
+    files: []
+    expected_output: "Subclasses the diffable data source for moves, enables table drag and drop with delegates and the interaction flag, adds a UIDropInteraction to the archive view with clear enter/exit feedback, rounds the drag preview, and offers an undo after an archive."
+    key_points:
+      - point: "Subclasses UITableViewDiffableDataSource and overrides canMoveRowAt and moveRowAt to update the snapshot, since that is where reordering is exposed"
+        cite: "[@tech-drag-and-drop p.1129; @tech-drag-and-drop p.1132]"
+        distinctive: true
+      - point: "Sets the table view's dragDelegate and dropDelegate and dragInteractionEnabled = true, returns UIDragItems with an NSItemProvider from itemsForBeginning, and proposes a .move with .insertAtDestinationIndexPath"
+        cite: "[@tech-drag-and-drop pp.1131-1132]"
+        distinctive: false
+      - point: "Makes the archive view a drop target with a UIDropInteraction whose delegate implements canHandle, sessionDidUpdate (returning a UIDropProposal) and performDrop"
+        cite: "[@tech-drag-and-drop pp.1120-1121]"
+        distinctive: false
+      - point: "Makes the drop zone obvious: animates a highlight (scale, border) in sessionDidEnter, removes it in sessionDidExit, and resets it alongside the drop in willAnimateDropWith"
+        cite: "[@tech-drag-and-drop pp.1135-1137]"
+        distinctive: true
+      - point: "Suggests rounding the drag preview with UIDragPreviewParameters (a rounded UIBezierPath as visiblePath) in the drag item's previewProvider"
+        cite: "[@tech-drag-and-drop pp.1137-1138]"
+        distinctive: true
+      - point: "Offers an easy undo after the drop, e.g. a banner saying what moved where with an Undo button, besides system undo"
+        cite: "[@tech-drag-and-drop p.1139]"
+        distinctive: true
+
+  - id: tech-hike-low-power
+    kind: build
+    frameworks: [swiftui]
+    chapters: [tech-low-power]
+    prompt: |
+      Hiking tracker in SwiftUI. While a hike is recording we show an animated gradient header, a map
+      with blurred overlay cards, upload GPS points to our server every 10 seconds and refresh the
+      weather every few minutes. People keep complaining about battery. I'd like the app to back off
+      when the phone is in Low Power Mode. How should I wire that up, and what should actually change?
+    files: []
+    expected_output: "Reads isLowPowerModeEnabled and observes the power-state notification through a small observable object, then cuts animations, swaps blur for opaque fills and defers non-critical networking while it is on, and also watches thermal state."
+    key_points:
+      - point: "Reads ProcessInfo.processInfo.isLowPowerModeEnabled and also observes NSProcessInfoPowerStateDidChange so the app reacts while running, instead of checking once in onAppear"
+        cite: "[@tech-low-power pp.1142-1143]"
+        distinctive: false
+      - point: "Notes SwiftUI offers no environment value for it, and suggests (the book's preferred method) wrapping it in an observable object with a published lowPowerModeOn value that also serves UIKit"
+        cite: "[@tech-low-power pp.1143-1144]"
+        distinctive: true
+      - point: "While it is on: skips expensive animations, makes blur and vibrancy opaque, and pauses non-critical networking such as the weather refresh and sync"
+        cite: "[@tech-low-power p.1142; @tech-low-power p.1145]"
+        distinctive: false
+      - point: "Notes the mode can switch off by itself (iOS turns it off at an 80 percent charge) or from Control Center, so the app has to restore the full behaviour too"
+        cite: "[@tech-low-power p.1143]"
+        distinctive: true
+      - point: "Also watches ProcessInfo.thermalState with thermalStateDidChangeNotification, in the same object, to back off when the device runs hot"
+        cite: "[@tech-low-power pp.1146-1147]"
+        distinctive: true
+
+  - id: tech-trip-planner-windows
+    kind: review
+    frameworks: [swiftui]
+    chapters: [tech-scenes]
+    prompt: |
+      We're getting our SwiftUI trip planner ready for iPad and Stage Manager. Attached is the app
+      structure. Can you review it for multi-window support and tell me what will break and what's OK?
+    files: [meta/evals/files/tech-trip-planner-windows.swift]
+    expected_output: "Flags the idiom check, the per-window state in the shared singleton, opening windows with the whole model, the missing handling of a trip deleted in another window and the cover image that accepts no drops; keeps the Open in New Window context menu and the global units setting."
+    key_points:
+      - point: "Replaces the userInterfaceIdiom == .pad check with adaptive layout (size classes, ViewThatFits), since running on iPad does not promise a large window"
+        cite: "[@tech-scenes pp.1216-1217]"
+        distinctive: false
+      - point: "Flags selectedTripID and isEditingItinerary on the shared singleton: per-window state there makes every window share one selection; a setting every window honours, like the units, can stay"
+        cite: "[@tech-scenes p.1218]"
+        distinctive: true
+      - point: "Prefers opening the window with the trip's identifier rather than the whole Trip, which works but Apple discourages (WindowGroup(for: Trip.ID.self), the window fetches the model), and keeps the value Hashable and Codable"
+        cite: "[@tech-scenes pp.1219-1220]"
+        distinctive: true
+      - point: "Handles a trip deleted or changed from another window while its detail is open, e.g. an alert offering to restore it or closing the view"
+        cite: "[@tech-scenes pp.1217-1218]"
+        distinctive: true
+      - point: "Suggests the cover image control accept dropped photos, since controls with user-editable data should accept drops"
+        cite: "[@tech-scenes p.1220]"
+        distinctive: true
+      - point: "Keeps the 'Open in New Window' context menu item with openWindow as the right pattern"
+        cite: "[@tech-scenes p.1219]"
+        distinctive: false
+
+  - id: tech-plant-notifications
+    kind: decide
+    frameworks: []
+    chapters: [tech-notifications]
+    prompt: |
+      Product discussion for our plant care app, I want a second opinion before I build anything.
+      - PM wants the notification permission prompt on the first onboarding screen "to maximise opt-in"
+      - watering reminders follow each plant's schedule (e.g. every Tuesday and Friday at 8am)
+      - marketing wants a weekly push with care tips and new products from our shop
+      - users say reminders "disappear" when they have a Focus on
+      - we built an in-app screen for notification preferences, but nobody finds it
+      What would you do for each?
+    files: []
+    expected_output: "Moves the prompt to a moment with a stated benefit, schedules reminders with a calendar trigger, pushes back on promotional pushes, assigns interruption levels with tips passive, explains Focus only changes presentation, and links the in-app settings from the Settings app."
+    key_points:
+      - point: "Argues against prompting the moment the app opens, and states the benefit when asking, e.g. copy in the form 'Allow notifications so …'"
+        cite: "[@tech-notifications p.1233]"
+        distinctive: true
+      - point: "Pushes back on shop promotions as push notifications; notifications are for timely, important information"
+        cite: "[@tech-notifications p.1222]"
+        distinctive: false
+      - point: "Schedules the watering reminders as local notifications with UNCalendarNotificationTrigger"
+        cite: "[@tech-notifications p.1233]"
+        distinctive: false
+      - point: "Sets an interruption level per notification: tips as passive, reminders as active (or time-sensitive only if they need immediate action), critical kept for health and safety"
+        cite: "[@tech-notifications p.1234]"
+        distinctive: true
+      - point: "Explains that a Focus does not drop the notification: it is still delivered, and the Focus with the interruption level decides how it is presented"
+        cite: "[@tech-notifications p.1234]"
+        distinctive: true
+      - point: "Requests the providesAppNotificationSettings option and implements userNotificationCenter(_:openSettingsFor:) so the Settings app links to the in-app preferences screen"
+        cite: "[@tech-notifications pp.1235-1236]"
+        distinctive: true
+
+  - id: tech-mood-journal-privacy
+    kind: review
+    frameworks: [swiftui]
+    chapters: [tech-security, tech-url-schemes]
+    prompt: |
+      Before we submit, can you do a privacy and security pass on the core of our mood journal app?
+      It's attached. It locks behind Face ID, reads sleep data from HealthKit and has an account login.
+    files: [meta/evals/files/tech-mood-journal-privacy.swift]
+    expected_output: "Flags the automatic Face ID prompt, the journal visible in the app switcher, the token in UserDefaults, the one-time HealthKit permission flag and the destructive reset URL; keeps the material overlay, passcode fallback and usage description."
+    key_points:
+      - point: "Suggests a button that starts the Face ID unlock instead of scanning as soon as the view appears"
+        cite: "[@tech-security p.1273]"
+        distinctive: true
+      - point: "Puts the cover back when the app goes to the background (scene phase) so entries do not show in the app switcher"
+        cite: "[@tech-security p.1273]"
+        distinctive: true
+      - point: "Moves the session token from UserDefaults to the Keychain"
+        cite: "[@tech-security p.1266]"
+        distinctive: false
+      - point: "Replaces the stored 'healthAuthorized' flag with a fresh check of the authorization state before each read, since users can revoke access in Settings at any time, and explains the context when asking again"
+        cite: "[@tech-security pp.1262-1264]"
+        distinctive: true
+      - point: "Removes or locks down the moodjournal://reset URL: assume anyone can call a custom URL scheme, validate every URL, and advises against offering destructive actions such as deleting data through one"
+        cite: "[@tech-url-schemes p.1414]"
+        distinctive: true
+      - point: "Keeps the material privacy overlay and the NSFaceIDUsageDescription entry, which Face ID requires"
+        cite: "[@tech-security p.1269; @tech-security p.1272]"
+        distinctive: false
+
+  - id: tech-hydration-intent
+    kind: build
+    frameworks: [swiftui]
+    chapters: [tech-siri-shortcuts]
+    prompt: |
+      Water tracking app. I wrote this intent:
+
+          struct LogWaterIntent: AppIntent {
+              static var title: LocalizedStringResource = "Log Water"
+
+              @Parameter(title: "Amount (ml)")
+              var amount: Int
+
+              func perform() async throws -> some ReturnsValue<Int> & ProvidesDialog {
+                  let total = HydrationStore.shared.add(ml: amount)
+                  return .result(value: total, dialog: "Logged \(amount) ml. You're at \(total) ml today.")
+              }
+          }
+
+      I can add it to a shortcut in the Shortcuts app, but running it does nothing. I also want people
+      to say it to Siri or find it in Spotlight right after installing, without building a shortcut,
+      and the same action behind a button in my widget. HydrationStore is a singleton and the widget
+      extension currently has its own copy of it. Help me get this working.
+    files: []
+    expected_output: "Adds IntentResult to the return type and explicit initializers, registers an AppShortcutsProvider with phrases, reuses the intent through Button(intent:) in the widget with the store shared and injected as a dependency, and explains how to debug perform()."
+    key_points:
+      - point: "Adds IntentResult to the return type (some IntentResult & ReturnsValue<Int> & ProvidesDialog); without it the code compiles but perform() never runs"
+        cite: "[@tech-siri-shortcuts p.1300]"
+        distinctive: true
+      - point: "Adds an explicit init() that sets defaults and an init that takes the parameters, since missing initializers can stop the intent from running"
+        cite: "[@tech-siri-shortcuts p.1300]"
+        distinctive: true
+      - point: "Adds a struct conforming to AppShortcutsProvider whose appShortcuts return an AppShortcut with phrases that include \\(.applicationName), a shortTitle and a systemImageName; the system finds it without instantiating it"
+        cite: "[@tech-siri-shortcuts pp.1295-1296]"
+        distinctive: false
+      - point: "Suggests using the same intent in the widget through Button(intent:) as the single code path, with the model and store likely moved into a framework shared by the app and the widget"
+        cite: "[@tech-siri-shortcuts pp.1303-1304]"
+        distinctive: true
+      - point: "Registers the store at launch with AppDependencyManager.shared.add(dependency:) and reads it in the intent with @Dependency, and considers registering it in the WidgetBundle as well"
+        cite: "[@tech-siri-shortcuts p.1306]"
+        distinctive: true
+      - point: "Debugs by adding the intent to a shortcut in the Shortcuts app on the simulator and breaking in perform()"
+        cite: "[@tech-siri-shortcuts p.1298]"
+        distinctive: true
+
+  - id: tech-habit-widget-plan
+    kind: decide
+    frameworks: [swiftui]
+    chapters: [tech-widgetkit]
+    prompt: |
+      Planning the first widget for our habit tracker and I need to push back on some of this, or not:
+      PM wants every size at launch (Home Screen, Lock Screen, StandBy), a refresh every minute so the
+      streak count is always current, a button to check off today's habit right on the widget, and the
+      widget at the top of the Smart Stack in the morning when most people do their habits. Someone also
+      asked whether we could have a Control Center toggle for it. Give me a plan.
+    files: []
+    expected_output: "Starts with one widget in the sizes that fit, explains the reload budget and which reloads are free, uses an App Intent button and reloads only that widget's kind, uses relevance or intent donations for the Smart Stack, adds an in-app hint, and says Control Center controls are outside the guidance."
+    key_points:
+      - point: "Argues for starting small: decide what quick information to show, whether it should be interactive, and which sizes make sense, then add sizes and places later"
+        cite: "[@tech-widgetkit p.1400]"
+        distinctive: true
+      - point: "Aims for the fewest reloads that keep the widget useful, matched to how often the data changes: reloads come out of a budget the system controls and are not guaranteed, while reloads caused by the widget's own app intent or with the app in the foreground do not count"
+        cite: "[@tech-widgetkit pp.1381-1382]"
+        distinctive: true
+      - point: "Builds the check-off as a Button (or Toggle) taking an App Intent shared with the app; buttons and toggles are the only interactive controls"
+        cite: "[@tech-widgetkit pp.1384-1385]"
+        distinctive: false
+      - point: "When the app changes data, reloads only this widget with reloadTimelines(ofKind:) instead of reloadAllTimelines()"
+        cite: "[@tech-widgetkit p.1399]"
+        distinctive: true
+      - point: "For the morning Smart Stack, uses a RelevantIntent with a date relevance window via RelevantIntentManager, donates the check-off intent as people use it, or scores entries with TimelineEntryRelevance"
+        cite: "[@tech-widgetkit pp.1402-1405]"
+        distinctive: true
+      - point: "Adds an in-app callout or tip that tells people the widget exists and how to add it"
+        cite: "[@tech-widgetkit pp.1400-1401]"
+        distinctive: true
+    gaps:
+      - "A Control Center toggle (ControlWidget): the guidance covers Home Screen, Lock Screen and Smart Stack widgets but not controls"
+    since_book:
+      - point: "Notes that app controls for Control Center (ControlWidget) arrived in iOS 18 and could serve the toggle request"
+        source: "https://developer.apple.com/documentation/swiftui/controlwidget"

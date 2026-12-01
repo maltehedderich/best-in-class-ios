@@ -1,0 +1,192 @@
+book: ux
+tasks:
+- id: ux-onboarding-plan
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'plain: the plan itself (40 MB video fetched when the last page appears) makes any capable answer say
+      prefetch or do not block on it. Only the ''move it to a settings screen'' half (pp.622-623) is book-specific.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false.'
+  - verdict: supported
+  - verdict: supported
+  avoid:
+  - verdict: supported
+- id: ux-launch-time-measure
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: ux-photo-grid-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: pp.672-673 have the 4 bytes per pixel, 'dimensions not file size' and preparingThumbnail(of:). The second
+      route is called 'Core Image APIs' there (the printed code uses CGImageSource options); 'ImageIO' is not named
+      anywhere in the chapter.
+    resolution:
+      kind: fixed
+      note: '''ImageIO thumbnail'' replaced by the book''s ''Core Image route''.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: 'pp.666-668 present height caching as an option, not a first move: ''don''t start here'', use it ''if
+      you find that Auto Layout isn''t getting you the performance'', ''likely to make things smoother''. Word it
+      ''suggests caching the heights''. The printed cache sample is for a table view (p.668); p.668 says the same
+      idea applies to collection view layouts.'
+    resolution:
+      kind: fixed
+      note: Now 'suggests caching ... if profiling shows the layout is the bottleneck', as pp.666-668 hedge it.
+  - verdict: supported
+  avoid:
+  - verdict: supported
+- id: ux-paywall-timing
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: p.699 meters 'key actions' or time/days of use, not 'sessions'. The banner ('Explore Pro') is 'another
+      way you can handle this', offered because a modal without user action 'can cause frustration'; the book does
+      not call it the preferred form.
+    resolution:
+      kind: fixed
+      note: '''sessions'' replaced by the book''s ''key actions or days of use''; the banner is ''another way'',
+        not a preference.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  avoid:
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: ux-recipe-search
+  prompt: ok
+  points:
+  - verdict: partial
+    note: p.709 says nav-bar search is the usual choice, and p.712 that .searchable placement follows where the
+      modifier sits in body. Nothing on pp.709-712 ties it to a List inside a NavigationStack.
+    resolution:
+      kind: fixed
+      note: Dropped 'on the list inside the navigation stack', which pp.709-712 do not say.
+  - verdict: supported
+  - verdict: partial
+    note: 'The parts are there (p.714: more than three scope options has outgrown the bar; p.719: a filter icon;
+      a context menu for ''four to five'' options; pp.719-720: a sheet when it is ''more involved''), but the book
+      says ''no hard and fast rules'' and hedges (''probably'', ''consider''). Both the meal-type set and the diet
+      set have six options, so the book gives no basis for a menu for one and a sheet for the other. Say: a filter
+      button opening a menu or a sheet, the sheet suiting the larger combined set.'
+    resolution:
+      kind: fixed
+      note: Dropped the menu-for-one, sheet-for-the-other split; now a menu fine for four or five options, or a
+        sheet when filtering gets more involved, as a suggestion.
+  - verdict: partial
+    note: 'p.719: the progress view is ''be sure to''; the update after about four or five seconds is only ''a nice
+      touch''. Word the second half as ''suggests''.'
+    resolution:
+      kind: fixed
+      note: The 'Still searching' update is now a suggestion ('a nice touch', p.719).
+  - verdict: supported
+  - verdict: supported
+- id: ux-lesson-download-progress
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: ux-article-restoration
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+    note: The key name NSUserActivityTypes is in the p.739 screenshot and in the text of step 1 on p.742; the text
+      of p.738 only says to add the activity to the .plist. Consider citing p.742 as well.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: ux-run-summary-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  avoid:
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: ux-scanner-haptics
+  prompt: ok
+  points:
+  - verdict: not-distinctive
+    note: 'plain: success, error and warning on the notification generator map straight onto found, not found and
+      partial; any iOS developer says it. p.806 even uses a partial-OCR example for warning.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false; the task stays at half.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: ux-packing-list-undo
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'plain: undoManager.canUndo/canRedo is the obvious API; any capable answer to a plan of .disabled(store.items.isEmpty)
+      says it. The avoid item already carries the book''s warning (p.829).'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: p.825 calls highlighting the changed part 'a nice touch' and says it should 'ideally' be called out. Word
+      the point 'suggests'.
+    resolution:
+      kind: fixed
+      note: Now 'suggests' ('a nice touch', 'ideally', p.825).
+  avoid:
+  - verdict: supported
+- id: ux-note-menu-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+    note: The heading on p.846 says 'Limit Dividers to 3'; the text on p.848 says 'about three sections', and its
+      own example has three groups and two dividers. The point follows the text; a grader should accept 'about three
+      groups' and not demand exactly three dividers.
+  - verdict: supported
+    note: p.849 is about the title parameter of a context menu or pull-down button; the code's header is a Section
+      title. Close analogue, not the same API.
+  - verdict: supported
+  - verdict: supported
+- id: ux-ipad-shortcuts
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported

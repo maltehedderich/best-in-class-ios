@@ -44,7 +44,7 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 8.2 `tools/build_skill.py`
     - [x] 8.3 Install and test from another project
 - [ ] **Phase 9: Evaluate and iterate**
-    - [ ] 9.1 Eval set
+    - [x] 9.1 Eval set
     - [ ] 9.2 Runs (with skill, raw + grep, no skill)
     - [ ] 9.3 Grade and analyze failures
     - [ ] 9.4 Fix and rerun until the targets are met
@@ -107,7 +107,8 @@ best-in-class-ios/
 │   ├── manifest.py            # check the manifest, compare it with the digests
 │   ├── faithfulness.py        # 6.2: prep checker inputs, validate and merge their reports
 │   ├── wiki.py                # build (index, backlinks) + lint
-│   └── build_skill.py         # wiki → dist/
+│   ├── build_skill.py         # wiki → dist/
+│   └── evals.py               # 9.1: check the eval set, write targets and evals.json
 └── dist/best-in-class-ios/    # generated skill (Phase 8)
 ```
 
@@ -353,6 +354,8 @@ Symlink `dist/best-in-class-ios` into `~/.claude/skills/`, the same way your oth
 
 **9.1 Eval set** · Opus, written from the raw chapters, not from the wiki
 About 50 realistic agent tasks across the four books, each with expected key points and source pages. Examples: "make this custom rating control work with VoiceOver and Switch Control", "where should the paywall sit in onboarding?", "set up CKSyncEngine sync". Add about 20 prompts that should or shouldn't trigger the skill.
+
+**9.1 result:** 50 tasks in six files under `meta/evals/tasks/`: 12 Accessibility, 9 Design, 12 UX, 11 Technologies, 3 Journal and 3 cross-book. They span 57 chapters with 291 key points, 68% of them distinctive. `meta/evals/triggers.json` holds 20 trigger prompts, 10 that should load the skill and 10 that should not. Opus authors wrote the tasks from the raw chapters, never from the wiki. Fresh Opus checkers judged every key point against the cited pages: 238 were supported, 42 partial and 11 not distinctive, none unsupported, and one prompt leaked its answer. 53 findings were fixed and 1 rejected. `tools/evals.py` validates the tasks (`check --reviewed` is the gate). It also writes the pages each key point should reach (`targets.yaml`) and the skill-creator `evals.json` (50 evals, 322 expectations). `tests/test_evals.py` has 21 tests. Rubrics: `meta/templates/eval-task.md` and `eval-verification.md`. Details are in `log.md` (`eval | Phase 9.1`).
 
 **9.2 Runs** · Sonnet and Opus as consumers
 Three conditions:

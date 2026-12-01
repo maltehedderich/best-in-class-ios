@@ -28,15 +28,15 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `meta/verify/` | Faithfulness check: one report per cluster in `reports/` (findings, not edits), one decision per finding in `decisions/`, and the merged `report.md` (generated) | agent, `tools/faithfulness.py merge` |
 | `meta/verify/currency/` | Currency pass: `facts.md` (cross-cutting changes since the book, with their Apple sources) and one report per cluster (a verdict for every version-sensitive claim and open question of its pages); the merged `meta/verify/currency.md` (generated) | agent, `tools/currency.py merge` |
 | `meta/verify/coverage/` | Coverage check: one report per batch of chapters (a verdict for every takeaway and Tips section, with the gaps and, later, how each was resolved), and the merged `meta/verify/coverage.md` (generated) | agent, `tools/coverage.py merge` |
-| `meta/evals/` | Eval questions and scores. `runs/` is gitignored | agent |
+| `meta/evals/` | The eval set: `tasks/<book>.yaml` (tasks written from the raw chapters), `files/` (code the tasks hand over), `review/` (a fresh checker's verdicts), `triggers.json` (prompts that should and should not load the skill), the generated `targets.yaml` and `evals.json`. `runs/` is gitignored | agent, `tools/evals.py` |
 | `wiki/<slug>.md` | Knowledge pages | agent |
 | `index.md` | Catalog of all pages. **Generated** | `build` |
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
-| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build | agent |
+| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py` | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build, `test_evals.py` for the eval set | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -398,6 +398,15 @@ A checker compares each page with Apple's current documentation, one manifest cl
 
 A new Apple release, WWDC session or documentation change is handled the same way: it becomes a dated `## Since the book` entry on the pages it affects, not a source card.
 
+### Evaluate the skill
+
+The eval set measures whether an agent with the skill answers realistic tasks the way the book advises, better than with the raw chapters and `grep` or with nothing (Phase 9).
+
+1. Tasks are written from the raw chapters, never from the wiki, so the wiki's gaps show up as failures. Rubric: [meta/templates/eval-task.md](meta/templates/eval-task.md). One file per book in `meta/evals/tasks/`, plus `cross.yaml` for tasks that span books. Every key point cites the book pages it rests on; at least half of a task's points are marked `distinctive` (what a capable developer without the book would not say).
+2. A fresh checker verifies each file against the cited pages (`uv run tools/evals.py prep <book>`, rubric [meta/templates/eval-verification.md](meta/templates/eval-verification.md)) and writes `meta/evals/review/<book>.yaml`. Every finding then gets a `resolution` (fixed or rejected); `check --reviewed` is the gate.
+3. `uv run tools/evals.py targets` writes the wiki pages whose `sources` overlap each key point (the pages a run should reach); `export` writes `meta/evals/evals.json` in skill-creator's format. `meta/evals/triggers.json` is skill-creator's trigger set as is.
+4. Changing a task after the runs started makes old and new scores incomparable: log it as `eval`, and rerun the conditions it affects.
+
 ### Ingest a new edition of the book
 
 1. Put the new PDF in `raw/`. Extract it into a second directory (`uv run tools/extract.py --out <dir>`) and compare it with the current `raw/chapters/`, chapter by chapter.
@@ -446,5 +455,6 @@ uv run tools/coverage.py check         # validate the coverage reports (also: un
 uv run tools/currency.py apple <path>  # an Apple documentation page as text: availability, deprecation, body (also: prep, check, links, rollup, status, merge)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios (--no-raw: without the book's text, for sharing)
+uv run tools/evals.py check    # validate the eval tasks, triggers and reviews (also: check --reviewed, stats, prep, targets, export)
 grep "^## \[" log.md | tail    # recent operations
 ```

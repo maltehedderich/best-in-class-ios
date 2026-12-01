@@ -1,0 +1,429 @@
+book: a11y
+tasks:
+  - id: a11y-expense-sheet-review
+    kind: review
+    frameworks: [uikit]
+    chapters: [a11y-voiceover]
+    prompt: |
+      Can you review this view controller from our shared-expenses app before we ship the update?
+      Two people who use VoiceOver emailed support saying they got "stuck" on the totals screen and
+      had to force quit. I've attached the file: the expense cells, the totals sheet that slides up
+      over the list, our "slide to settle up" control, and the screen itself. Tell me what to fix and
+      what's fine as it is.
+    files: [meta/evals/files/a11y-expense-sheet-review.swift]
+    expected_output: "Finds the dead end in the totals sheet (no escape, list behind still reachable), the gesture-only settle control, the chatty cells and the silent layout change, and leaves the decorative divider and the Add button alone."
+    key_points:
+      - point: "The totals sheet can only be closed by tapping the dimmed area, so it needs a VoiceOver way out: override accessibilityPerformEscape() to dismiss it (and/or add a visible close button)"
+        cite: "[@a11y-voiceover pp.45-46]"
+        distinctive: true
+      - point: "Because the sheet is a plain UIView that behaves like a modal, set accessibilityViewIsModal = true on it so VoiceOver ignores the expense list underneath"
+        cite: "[@a11y-voiceover pp.46-47]"
+        distinctive: true
+      - point: "The slide-to-settle control works only by pan gesture; override accessibilityActivate() to run the same settle action on a VoiceOver double tap"
+        cite: "[@a11y-voiceover pp.47-49]"
+        distinctive: true
+      - point: "Flattens the expense cell: hides the title, payer, amount and settled icon from accessibility and gives the cell one combined label, so each expense is one swipe with its context"
+        cite: "[@a11y-voiceover pp.43-45]"
+        distinctive: false
+      - point: "When the split switch reveals the custom amount fields, posts a layoutChanged accessibility notification (optionally with the first new field), moving focus only if most users would go there next"
+        cite: "[@a11y-voiceover pp.37-38]"
+        distinctive: true
+      - point: "Suggests verifying the fixes with Screen Curtain on (three-finger triple tap), trying a real task such as adding and settling an expense without seeing the screen"
+        cite: "[@a11y-voiceover pp.41-42]"
+        distinctive: true
+
+  - id: a11y-recipe-rotor
+    kind: build
+    frameworks: [swiftui]
+    chapters: [a11y-rotor]
+    prompt: |
+      Our recipe detail screen is SwiftUI, a ScrollView with one big VStack:
+
+      ```swift
+      ScrollView {
+          VStack(alignment: .leading, spacing: 12) {
+              HeroImage(recipe.photo)
+              Text(recipe.title).font(.largeTitle.bold())
+              Text("Ingredients").font(.title2.bold())
+              ForEach(recipe.ingredients) { IngredientRow(ingredient: $0) }
+              Text("Method").font(.title2.bold())
+              MethodSection(steps: recipe.steps)   // own view file: step number, text, optional timer chip
+              NutritionFooter(recipe.nutrition)
+          }
+          .padding()
+      }
+      ```
+
+      Recipes have 15-25 ingredients. A blind user wrote in that getting to "step 6" means swiping
+      through every single ingredient first, and finding the steps that have a timer is basically
+      impossible. How do I make this screen quicker to move around with VoiceOver?
+    files: []
+    expected_output: "Adds header traits so the system Headings rotor works, plus a custom rotor for steps (or timed steps) tied to the step views, which scrolls offscreen steps into view."
+    key_points:
+      - point: "Marks the 'Ingredients' and 'Method' titles with the header accessibility trait so VoiceOver's built-in Headings rotor can jump between sections"
+        cite: "[@a11y-rotor pp.52-53; @a11y-rotor p.68]"
+        distinctive: false
+      - point: "Adds a custom rotor (e.g. 'Steps' or 'Timed steps') with .accessibilityRotor, built from the step data with AccessibilityRotorEntry items"
+        cite: "[@a11y-rotor pp.59-61]"
+        distinctive: true
+      - point: "Links each step view to the rotor entries, for example by id with .accessibilityRotorEntry(id:in:) and a shared @Namespace, which works across the separate child view"
+        cite: "[@a11y-rotor pp.62-64]"
+        distinctive: true
+      - point: "Because steps may be offscreen in the ScrollView, suggests scrolling to the step from the AccessibilityRotorEntry's trailing closure (for example with a ScrollViewReader)"
+        cite: "[@a11y-rotor pp.74-75]"
+        distinctive: true
+      - point: "If a composite StepView is not picked up by the rotor, applies accessibilityElement(children: .combine) to it, since rotors look for container-like elements"
+        cite: "[@a11y-rotor p.74]"
+        distinctive: true
+      - point: "Explains that with the rotor chosen, swiping up or down moves between its entries while left and right swipes still move through the screen normally"
+        cite: "[@a11y-rotor p.55]"
+        distinctive: false
+
+  - id: a11y-podcast-row-actions
+    kind: build
+    frameworks: [swiftui]
+    chapters: [a11y-actions]
+    prompt: |
+      SwiftUI podcast app. Each episode row is an HStack: artwork, title/date/duration, and three
+      small icon buttons (download, add to queue, mark as played). VoiceOver was stopping on like six
+      things per row, so I put `.accessibilityElement(children: .ignore)` on the row plus my own
+      label ("Episode 112, Interview with…, 48 minutes"). Reads great now, but our tester says she can't
+      download or queue episodes from the list anymore.
+
+      Second thing: on the Now Playing screen, what's the nicest way to let VoiceOver users
+      play/pause without hunting for the button?
+    files: []
+    expected_output: "Keeps the flattened row but exposes download, queue and mark-played as named accessibility actions, and puts play/pause on the Magic Tap of the Now Playing screen, reusing the existing functions."
+    key_points:
+      - point: "Exposes download, add to queue and mark as played as named custom actions on the flattened row with .accessibilityAction(named:) so they come back after flattening"
+        cite: "[@a11y-actions pp.80-81; @a11y-actions pp.83-84]"
+        distinctive: false
+      - point: "Notes that these custom actions also serve other assistive technologies, such as Switch Control and Voice Control, not just VoiceOver"
+        cite: "[@a11y-actions pp.76-77]"
+        distinctive: true
+      - point: "Uses Magic Tap (.accessibilityAction(.magicTap)) on the Now Playing screen for play/pause: a two-finger double tap anywhere, reserved for the screen's most important action"
+        cite: "[@a11y-actions pp.81-82; @a11y-actions p.87]"
+        distinctive: true
+      - point: "Has the accessibility action closures call the same existing functions the buttons use (download, toggle playback) instead of re-implementing that logic"
+        cite: "[@a11y-actions pp.85-87]"
+        distinctive: false
+    avoid:
+      - point: "Copies the download or playback logic into the accessibility action handlers"
+        cite: "[@a11y-actions pp.86-87]"
+
+  - id: a11y-banking-switch-control
+    kind: decide
+    frameworks: [uikit]
+    chapters: [a11y-switch-control]
+    prompt: |
+      Small team, UIKit banking app. An accessibility consultant told us that one of our customers
+      runs her phone with a switch mounted on her wheelchair and finds the app painful. We can't
+      rebuild screens right now, so I need to know where to spend a week. Things we know about:
+      on the transfer review screen, "Cancel transfer" and "Confirm" sit right next to each other;
+      the SMS code screen expires after 30 seconds; and the dashboard shows the full account balance
+      in big type at the top. What should we change?
+    files: []
+    expected_output: "Detects Switch Control at runtime and, while it runs, adds a confirmation step, relaxes the code timeout and offers a balance hide toggle; notes that VoiceOver work (labels, custom actions) carries over."
+    key_points:
+      - point: "Detects Switch Control with UIAccessibility.isSwitchControlRunning and reacts to switchControlStatusDidChangeNotification to apply the adjustments while it is on"
+        cite: "[@a11y-switch-control pp.89-90]"
+        distinctive: true
+      - point: "Adds a confirmation step before a consequential action on the transfer review screen, because timed scanning makes selecting the neighbouring button by mistake likely"
+        cite: "[@a11y-switch-control pp.89-90]"
+        distinctive: false
+      - point: "Relaxes the verification-code timeout when Switch Control is on, since switch users need more time to enter the code"
+        cite: "[@a11y-switch-control p.98]"
+        distinctive: true
+      - point: "Suggests a toggle to hide or show the balance, because people nearby can easily see a wheelchair-mounted screen"
+        cite: "[@a11y-switch-control p.98]"
+        distinctive: true
+      - point: "Notes that good VoiceOver groundwork (labels, values, hints, custom actions) carries straight over to Switch Control, whose menu lists custom actions"
+        cite: "[@a11y-switch-control p.90; @a11y-switch-control pp.95-96]"
+        distinctive: false
+
+  - id: a11y-voice-control-rows
+    kind: build
+    frameworks: [swiftui]
+    chapters: [a11y-voice-control]
+    prompt: |
+      Fitness log app in SwiftUI. For VoiceOver we combined each workout row into one element with a
+      label like "45 minute strength workout at Gym West on Tuesday, 320 calories". Now a user who
+      drives the phone with Voice Control (with the item names showing) says the name bubbles are
+      enormous and she has to say that whole sentence to open a workout. Also the toolbar has a
+      funnel icon button and people call it "filter", "funnel" or "sort", and only one works.
+      How do I fix this without making VoiceOver worse?
+    files: []
+    expected_output: "Adds short accessibility input labels to the rows and several input labels to the funnel button, keeps the VoiceOver label and the combined row, and checks the result with Voice Control's overlays."
+    key_points:
+      - point: "Adds .accessibilityInputLabels to each row with a short name to speak (e.g. workout type plus day) instead of the long label"
+        cite: "[@a11y-voice-control pp.107-108]"
+        distinctive: true
+      - point: "Keeps the long VoiceOver label: input labels do not affect it, and VoiceOver and Voice Control cannot run at the same time"
+        cite: "[@a11y-voice-control p.100; @a11y-voice-control p.109]"
+        distinctive: true
+      - point: "Gives the funnel button several input labels (e.g. Filter, Funnel, Sort); the first one is the name shown in the item-names overlay"
+        cite: "[@a11y-voice-control pp.105-106]"
+        distinctive: true
+      - point: "Keeps accessibilityElement(children: .combine) on the row; without it the input label ends up on every child view of the row"
+        cite: "[@a11y-voice-control pp.109-110]"
+        distinctive: true
+      - point: "Localizes input labels that are not derived from user content, such as the button's names"
+        cite: "[@a11y-voice-control p.110]"
+        distinctive: false
+      - point: "Checks the result with Voice Control's item-names and numbers overlays, which show missing labels and odd ordering or grouping"
+        cite: "[@a11y-voice-control pp.110-111]"
+        distinctive: false
+
+  - id: a11y-form-error-focus
+    kind: build
+    frameworks: [swiftui]
+    chapters: [a11y-focus]
+    prompt: |
+      SwiftUI sign-up form: email field, password field, "Create account" button. When validation
+      fails we show a red error message above the fields. VoiceOver users don't notice anything
+      happened, focus just sits on the button. And when the "Verify your email" screen appears I'd
+      like VoiceOver to start on the code field instead of the back button. How should I wire this up?
+    files: []
+    expected_output: "Drives VoiceOver focus with an optional AccessibilityFocusState enum: to the error text after a failed submit and to the code field shortly after the verify screen appears, only where that helps."
+    key_points:
+      - point: "Uses @AccessibilityFocusState with an enum of focusable elements and .accessibilityFocused($focus, equals:) on the error text and the code field, then assigns the value to move focus"
+        cite: "[@a11y-focus pp.128-130; @a11y-focus p.134]"
+        distinctive: false
+      - point: "Declares the focus state as an optional, because SwiftUI sets it to nil when focus leaves those elements"
+        cite: "[@a11y-focus p.134]"
+        distinctive: true
+      - point: "Moves VoiceOver focus to the first field or error when the form appears by setting the focus state in onAppear (the book's sample does it after a short asyncAfter delay of about 0.35 s)"
+        cite: "[@a11y-focus pp.129-130]"
+        distinctive: true
+      - point: "Moves focus automatically only where it is a low-cost step that helps every time rather than annoys"
+        cite: "[@a11y-focus pp.130-131]"
+        distinctive: true
+      - point: "Mentions that a Bool focus state can be limited to one technology, e.g. @AccessibilityFocusState(for: .voiceOver)"
+        cite: "[@a11y-focus pp.134-135]"
+        distinctive: true
+
+  - id: a11y-flashcard-paging
+    kind: build
+    frameworks: [uikit]
+    chapters: [a11y-navigation, a11y-notifications]
+    prompt: |
+      Language-learning app, UIKit. The study screen is a custom DeckView (just a UIView, not a scroll
+      view) showing one flashcard at a time; you pan left/right to get to the next or previous card.
+      Tapping the lightbulb shows a little tip popup over a dimmed background, and it closes when
+      you tap outside it. At the end of a session we sync results with a spinner overlay for a few
+      seconds. Please make this screen work properly with VoiceOver; right now it's basically unusable.
+    files: []
+    expected_output: "Adds accessibility scrolling with the page-turn trait and page-scrolled position announcements to the deck, an escape action to the tip popup, an announcement for the sync, and a Screen Curtain test."
+    key_points:
+      - point: "Implements accessibilityScroll(_:) on DeckView to go to the next or previous card, returning false at the first or last card"
+        cite: "[@a11y-navigation pp.181-184]"
+        distinctive: true
+      - point: "Adds the .causesPageTurn trait to the deck so VoiceOver's read-all continues onto the next card automatically"
+        cite: "[@a11y-navigation p.181; @a11y-navigation pp.183-184]"
+        distinctive: true
+      - point: "Posts the .pageScrolled notification after a successful scroll, ideally with a position string such as 'Card 3 of 20'"
+        cite: "[@a11y-navigation p.181; @a11y-notifications pp.252-253]"
+        distinctive: true
+      - point: "Implements accessibilityPerformEscape() on the tip popup to dismiss it, since only a tap outside closes it"
+        cite: "[@a11y-navigation pp.178-179]"
+        distinctive: false
+      - point: "Posts an .announcement (e.g. 'Syncing results') while the spinner overlay is up, and tells the user or moves focus when it finishes"
+        cite: "[@a11y-notifications pp.255-256]"
+        distinctive: false
+      - point: "Suggests testing with Screen Curtain from a cold launch with a concrete goal, such as studying a deck and opening a tip"
+        cite: "[@a11y-navigation p.189]"
+        distinctive: true
+
+  - id: a11y-dynamic-type-review
+    kind: review
+    frameworks: [uikit]
+    chapters: [a11y-dynamic-type]
+    prompt: |
+      We got an App Store review: "text is tiny and doesn't change with my settings, unusable". I was
+      sure we supported Dynamic Type. Can you look at our workout cell, the streak badge and the
+      About screen (attached) and tell me what's actually wrong? Point out what's already OK too so I
+      don't touch it.
+    files: [meta/evals/files/a11y-dynamic-type-review.swift]
+    expected_output: "Flags the missing adjustsFontForContentSizeCategory, the unscaled brand font, the fixed-size badge, the row that never flips, the truncating line limit and the non-scrolling About screen; leaves the notes and About labels alone."
+    key_points:
+      - point: "durationLabel gets a preferred font but not adjustsFontForContentSizeCategory, so it is right at load but does not follow a text-size change until the view is rebuilt"
+        cite: "[@a11y-dynamic-type pp.197-198; @a11y-dynamic-type p.206]"
+        distinctive: true
+      - point: "The brand font is fixed at 20 pt; scale it with UIFontMetrics(forTextStyle:).scaledFont(for:) and set adjustsFontForContentSizeCategory"
+        cite: "[@a11y-dynamic-type pp.201-203]"
+        distinctive: false
+      - point: "The badge's fixed width, height and corner radius should scale with UIFontMetrics scaledValue(for:) and be recomputed on UIContentSizeCategory.didChangeNotification"
+        cite: "[@a11y-dynamic-type pp.203-205; @a11y-dynamic-type pp.206-207]"
+        distinctive: true
+      - point: "The horizontal top row should flip to a vertical axis when the content size is an accessibility category (isAccessibilityCategory)"
+        cite: "[@a11y-dynamic-type pp.215-217]"
+        distinctive: true
+      - point: "The About screen should sit in a scroll view, because at large sizes its content no longer fits and clips"
+        cite: "[@a11y-dynamic-type p.218]"
+        distinctive: true
+      - point: "numberOfLines = 1 on the duration label truncates text at large sizes; let it wrap"
+        cite: "[@a11y-dynamic-type pp.192-193]"
+        distinctive: false
+
+  - id: a11y-icon-scaling
+    kind: decide
+    frameworks: [uikit]
+    chapters: [a11y-images]
+    prompt: |
+      Budget app, UIKit. Each category row has a little icon (PNGs from our designer, pinned to 24x24
+      with constraints) next to a label that does support Dynamic Type. At the biggest text sizes the
+      labels are huge and the icons are tiny, which looks broken. Which images should actually grow
+      with the text: the category icons, the large merchant photo at the top of the transaction detail
+      screen, the icons in our custom bottom tab bar? And how do I make the right ones do it, including
+      the long-press thing the system tab bar does at huge sizes?
+    files: []
+    expected_output: "Scales the navigational glyphs (category and tab icons), not the photo, by turning on image adjusting with vector assets and flexible constraints, and says where the guidance on custom tab bars stops."
+    key_points:
+      - point: "Scales glyphs and icons that help users navigate or show what a tap does, and asks whether Apple scales similar glyphs in its own apps"
+        cite: "[@a11y-images pp.160-161]"
+        distinctive: true
+      - point: "Sets adjustsImageSizeForAccessibilityContentSizeCategory = true on the UIImageView (or UIButton) showing the icon"
+        cite: "[@a11y-images pp.153-154; @a11y-images p.157]"
+        distinctive: false
+      - point: "Notes that images only resize when the setting is in the accessibility size range, not across the regular sizes"
+        cite: "[@a11y-images p.154]"
+        distinctive: true
+      - point: "Replaces the PNGs with vector assets (e.g. PDF with Preserve Vector Data and Single Scale) so they scale cleanly"
+        cite: "[@a11y-images pp.156-157]"
+        distinctive: true
+      - point: "Changes the fixed 24x24 width and height constraints to greater-than-or-equal constraints; fixed ones keep the image at 24 pt"
+        cite: "[@a11y-images p.160]"
+        distinctive: true
+      - point: "Mentions that bar button items can carry a largeContentSizeImage, shown enlarged on long press at accessibility sizes"
+        cite: "[@a11y-images p.155]"
+        distinctive: true
+    gaps:
+      - "How to get the long-press large content viewer on a custom tab bar that is not built from bar button items: the guidance only covers bar button items' large content image."
+
+  - id: a11y-onboarding-motion
+    kind: build
+    frameworks: [swiftui]
+    chapters: [a11y-adaptable]
+    prompt: |
+      Our SwiftUI "What's new" sheet: a full-bleed photo with `.ultraThinMaterial` over it, white text
+      on top, and the four feature rows fade and slide in one after the other on appear. A user with
+      vestibular issues complained about it. Simplified:
+
+      ```swift
+      struct WhatsNewView: View {
+          @State private var appeared = false
+          var body: some View {
+              ZStack {
+                  Image("whats-new-bg").resizable().ignoresSafeArea()
+                  Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()
+                  VStack(alignment: .leading, spacing: 24) {
+                      ForEach(Array(features.enumerated()), id: \.offset) { i, f in
+                          FeatureRow(feature: f)
+                              .font(.system(size: 20, weight: .semibold))
+                              .foregroundStyle(.white)
+                              .opacity(appeared ? 1 : 0)
+                              .offset(y: appeared ? 0 : 30)
+                              .animation(.easeOut.delay(Double(i) * 0.15), value: appeared)
+                      }
+                  }
+              }
+              .onAppear { appeared = true }
+          }
+      }
+      ```
+
+      I was going to add a `.if(condition) { ... }` View extension so I can skip the animation
+      modifiers when needed. Good idea? What else should this screen respect?
+    files: []
+    expected_output: "Respects Reduce Motion and Reduce Transparency from the environment with inline conditions on one view (no .if extension), starts from the visible end state, fixes the text contrast without the blur, and switches to text styles."
+    key_points:
+      - point: "Reads @Environment(\\.accessibilityReduceMotion) and skips the fade and slide when it is on"
+        cite: "[@a11y-adaptable pp.236-238]"
+        distinctive: false
+      - point: "Makes the finished, visible state the default and applies the hidden starting state only when motion is allowed, so Reduce Motion never leaves rows invisible"
+        cite: "[@a11y-adaptable p.237; @a11y-adaptable p.239]"
+        distinctive: true
+      - point: "Advises against the .if conditional-modifier extension because it creates two different view types (identity), which breaks animations; uses inline ternaries or inert modifiers on one view instead"
+        cite: "[@a11y-adaptable pp.239-241]"
+        distinctive: true
+      - point: "Reads @Environment(\\.accessibilityReduceTransparency) to drop the material blur, and changes the text color or background so the white text keeps its contrast without it"
+        cite: "[@a11y-adaptable pp.229-230; @a11y-adaptable pp.234-236]"
+        distinctive: true
+      - point: "Notes that the environment values update the view live when the user flips the setting, with no need to reopen the screen"
+        cite: "[@a11y-adaptable p.230; @a11y-adaptable p.235]"
+        distinctive: false
+      - point: "Replaces .system(size: 20, weight: .semibold) with a text style such as .title3 plus .fontWeight(.semibold) so the rows follow Dynamic Type"
+        cite: "[@a11y-adaptable pp.242-244]"
+        distinctive: false
+    avoid:
+      - point: "Adds a custom .if(condition) view extension to apply the animation modifiers conditionally"
+        cite: "[@a11y-adaptable pp.239-241]"
+
+  - id: a11y-menu-screen-review
+    kind: review
+    frameworks: [swiftui]
+    chapters: [a11y-swiftui]
+    prompt: |
+      Please do an accessibility review of this SwiftUI screen from our coffee-ordering app before we
+      submit: the drink detail page and our custom bottom bar (file attached). Also, I've seen that
+      some apps let VoiceOver users "listen" to a chart as sound. Should we do that for the caffeine
+      chart, and how?
+    files: [meta/evals/files/a11y-menu-screen-review.swift]
+    expected_output: "Flags the tap-only Add to Order card, its reading order, the inaccessible Canvas chart, the pinch-only zoom and the unmarked custom tab bar; leaves the Toggle, the favorites Button, the header and the hidden divider alone; says the audio-chart question is outside its guidance."
+    key_points:
+      - point: "The 'Add to Order' card is a ZStack with onTapGesture; give it .accessibilityRepresentation { Button(\"Add to Order\") { } } (keeping the tap gesture) so it is exposed as a button"
+        cite: "[@a11y-swiftui pp.329-332]"
+        distinctive: true
+      - point: "Inside the card, VoiceOver reads 'Add to Order' before the drink name; makes users hear what they are ordering first, e.g. a higher accessibilitySortPriority on the name"
+        cite: "[@a11y-swiftui pp.336-339]"
+        distinctive: true
+      - point: "The Canvas chart exposes nothing; add an accessibilityRepresentation with a ForEach over the same data, giving each bar a label (size) and value (mg)"
+        cite: "[@a11y-swiftui pp.332-335]"
+        distinctive: true
+      - point: "The photo zooms only by pinch; add accessibilityZoomAction to zoom in and out, and announce the new zoom level"
+        cite: "[@a11y-swiftui pp.339-340]"
+        distinctive: true
+      - point: "Marks the custom bottom bar with .accessibilityAddTraits(.isTabBar) (or uses an accessibility representation) so VoiceOver treats it as a tab bar"
+        cite: "[@a11y-swiftui pp.340-342]"
+        distinctive: true
+      - point: "Leaves the stock Toggle and Button as they are, since stock SwiftUI controls are likely already exposed to accessibility"
+        cite: "[@a11y-swiftui p.326]"
+        distinctive: false
+    gaps:
+      - "Whether and how to offer the chart as an audio graph for VoiceOver users: the guidance does not cover it."
+    since_book:
+      - point: "Notes that Apple's documentation marks accessibility(label:) deprecated, in favour of accessibilityLabel(_:)"
+        source: "https://developer.apple.com/documentation/swiftui/view/accessibility(label:)"
+
+  - id: a11y-inspector-routine
+    kind: explain
+    frameworks: []
+    chapters: [a11y-inspector]
+    prompt: |
+      Confession: I've never actually opened Accessibility Inspector. Before our next release I want a
+      repeatable routine to catch the obvious accessibility bugs in our app (it's a mix of UIKit and
+      SwiftUI screens). How do I use it properly, what should I be looking at, and can I make the
+      audit run automatically in our UI test suite on CI?
+    files: []
+    expected_output: "Walks through the three modes on a real device: auto-navigating Inspection, Audit with its location and fix hints and its false positives, Settings toggles and the contrast calculator; mentions the SwiftUI caveat; says CI automation is outside its guidance."
+    key_points:
+      - point: "Opens it from Xcode (Open Developer Tool) or the command line, picks the process, and uses its three modes: Inspection, Audit and Settings"
+        cite: "[@a11y-inspector pp.356-357; @a11y-inspector p.359]"
+        distinctive: false
+      - point: "Uses Inspection's auto-navigate (play) to hear what VoiceOver would read and in what order, catching skipped elements such as icon-only 'buttons' and missing header traits"
+        cite: "[@a11y-inspector pp.361-364]"
+        distinctive: true
+      - point: "Recommends inspecting a real device rather than the Simulator, because the inspector covers the whole process and picks up the Simulator's own elements"
+        cite: "[@a11y-inspector p.361]"
+        distinctive: true
+      - point: "In Audit, uses the eye icon to locate an issue and the question mark for a fix suggestion, treats 'Potentially…' warnings as possible false positives that still deserve a look, and can narrow the audit categories in its options"
+        cite: "[@a11y-inspector pp.366-368; @a11y-inspector pp.374-375]"
+        distinctive: true
+      - point: "Warns that the audit can give unexpected results for SwiftUI, so cross-checks with Xcode's SwiftUI accessibility inspector in the canvas and on device"
+        cite: "[@a11y-inspector p.357; @a11y-inspector p.365]"
+        distinctive: true
+      - point: "Uses the Settings mode to flip Dynamic Type, Reduce Motion and similar settings on the running app, and the Contrast Calculator to fix failing custom colors"
+        cite: "[@a11y-inspector pp.369-371; @a11y-inspector pp.375-376]"
+        distinctive: false
+    gaps:
+      - "Running accessibility audits automatically in UI tests on CI: the guidance does not cover it."

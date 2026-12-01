@@ -1,0 +1,86 @@
+book: cross
+tasks:
+- id: cross-journal-continuity
+  prompt: ok
+  points:
+  - verdict: partial
+    note: 'minor: p.1331 says user activity ''generally requires the user to view something before it is indexed'';
+      the point says ''only''. The class names CSSearchableItem and CSSearchableIndex are on pp.1328 and 1332, not
+      p.1331.'
+    resolution:
+      kind: fixed
+      note: '''only'' softened to ''generally ... only'', as p.1331 says.'
+  - verdict: partial
+    note: 'minor: pp.1331-1332 say to set relatedUniqueIdentifier on CSSearchableItemAttributeSet to the item''s
+      identifier; that the activity uses that attribute set (activity.contentAttributeSet) is shown on p.1333. Cite
+      pp.1331-1333.'
+    resolution:
+      kind: fixed
+      note: Cite widened to pp.1331-1333, where the activity's attribute set is shown.
+  - verdict: supported
+  - verdict: partial
+    note: '''plus a payload version number'' is firmer than the book: p.922 says ''consider versioning your payloads''.
+      A required version number would mark down an answer that omits it. Make it ''optionally a version number''.
+      The 3 KB limit (p.916) and ''just enough to route'' (p.923) are supported.'
+    resolution:
+      kind: fixed
+      note: The version number is now optional ('consider versioning', p.922).
+  - verdict: supported
+  - verdict: partial
+    note: 'p.915 lists three prerequisites (same Team ID, same Apple ID, Bluetooth and Wi-Fi) but never ties them
+      to a personal phone and a work Mac. The prompt''s plan has two other failure causes the book states: userInfo
+      holding photos far past the 3 KB limit (p.916) and no NSUserActivityTypes entry (p.917). As written, the point
+      makes Apple ID/team the explanation and would mark down an answer that diagnoses the payload. Reword: ''Lists
+      the Handoff prerequisites (same Apple ID, same team, Bluetooth and Wi-Fi) as likely causes, next to the oversized
+      payload and the missing Info.plist type''.'
+    resolution:
+      kind: fixed
+      note: 'Reworded: the prerequisites (Apple ID, team, Bluetooth and Wi-Fi) are among the likely causes, next
+        to the oversized payload and the missing NSUserActivityTypes entry.'
+  avoid:
+  - verdict: supported
+- id: cross-streak-celebration
+  prompt: ok
+  points:
+  - verdict: partial
+    note: 'p.797 says ''try to keep them [micro animations] within less than a second'' and p.793 ''usually less
+      than a second''. A 2.5 s full-screen confetti burst is not a micro animation in the chapter''s sense, so ''should
+      stay under a second'' and ''far too long'' go beyond the book. Reword: ''suggests keeping the check-off animation
+      short, ideally under a second as the book advises for micro animations''.'
+    resolution:
+      kind: fixed
+      note: Now 'suggests a much shorter animation, ideally under a second as the guidance advises for micro animations'.
+  - verdict: partial
+    note: p.557 and p.559 support 'must not get in the way' and 'too many novel little touches become annoying and
+      a roadblock for people who opened the app to get something done'. 'repeated on every routine action' and 'keeps
+      the bigger celebration for rare moments' are not in design-playfulness (nor in ux-micro-animations; 'celebrat'
+      and 'confetti' occur nowhere in these chapters). The book's examples (Christmas Day, birthday) are rare novelties,
+      but it never says to save big effects for rare moments. Drop the second clause or mark it as inference.
+    resolution:
+      kind: fixed
+      note: Dropped 'repeated on every routine action' and 'rare moments'; the point keeps p.557 and p.559.
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'Supported by the novelty section (pp.558-559: Christmas greeting, birthday balloons ''can be ignored'').
+      Any capable developer keeps a seasonal party hat unprompted. The book has no New Year example; the point applies
+      the Christmas one.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false; the task keeps 5 of 6.'
+  - verdict: supported
+  - verdict: supported
+- id: cross-grocery-quick-actions
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'The prompt itself says Reorder needs an account and that the app has a guest mode, so any capable answer
+      handles the guest case unprompted. The book''s advice (p.1353: do not assume the action is ready to perform)
+      is supported.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false: the prompt raises the guest case. The task keeps 5 of 6.'
+  - verdict: supported
+  - verdict: supported

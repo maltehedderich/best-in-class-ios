@@ -1,0 +1,205 @@
+book: a11y
+tasks:
+- id: a11y-expense-sheet-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: a11y-recipe-rotor
+  prompt: ok
+  points:
+  - verdict: partial
+    note: 'pp.52-53 and p.68 say heading-level elements need the heading trait for the Headings rotor, but the cited
+      pages never print .isHeader (it is on a11y-voiceover p.40 as .accessibility(addTraits: [.isHeader, ...]) and
+      a11y-inspector p.365 as .accessibilityAddTraits(.isHeader)). Cite one of those for the API name, or drop the
+      API from the point.'
+    resolution:
+      kind: fixed
+      note: Says 'the header accessibility trait' instead of .isHeader, which the cited rotor pages do not print.
+  - verdict: supported
+  - verdict: partial
+    note: 'Firmer than the book. pp.62-64 offer the namespace plus .accessibilityRotorEntry(id:in:) as the route
+      for views with no List, ForEach or ScrollView identity, or entries in another view; p.64 says ''for most views,
+      the first two approaches should suffice'' (pp.59-61: id-based entries over a ForEach or a ScrollView with
+      explicit ids). The user''s steps are in a ScrollView, so an id-based AccessibilityRotorEntry list is also
+      book-backed. Say the answer ''builds the rotor from the step ids, e.g. with a shared @Namespace so entries
+      in MethodSection work across view files''.'
+    resolution:
+      kind: fixed
+      note: The namespace route is now an example ('for example by id with ... @Namespace'), so an id-based answer
+        passes (p.64).
+  - verdict: partial
+    note: 'p.74 is hedged: ''we might add in an explicit scroll in case the user had a large list''; the section
+      applies ''if you''re using a ScrollViewReader along with a custom rotor''. The prompt has no ScrollViewReader.
+      Reword to ''suggests wrapping in ScrollViewReader and scrolling from the entry''s trailing closure if steps
+      can be offscreen'' so a rotor without a scroll is not penalised.'
+    resolution:
+      kind: fixed
+      note: Now a suggestion, with ScrollViewReader as an example ('we might add in an explicit scroll', pp.74-75).
+  - verdict: supported
+  - verdict: supported
+- id: a11y-podcast-row-actions
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'Plain: any capable iOS developer calls the existing download or playback function from the action closure.
+      The book (pp.85-87) argues the same, but nobody would re-implement the logic unprompted. Set distinctive:
+      false. The task still has two distinctive points of four.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false.'
+  avoid:
+  - verdict: supported
+- id: a11y-banking-switch-control
+  prompt: leak
+  prompt_note: '''do we need to detect anything at runtime?'' gives away point 1''s rule (detect Switch Control
+    and react), and the three screens the user lists (adjacent Cancel/Confirm, a 30-second SMS code, a visible balance)
+    map one-to-one onto points 2-4, which are the book''s own three examples (pp.90, 98). Drop the runtime question,
+    or ask ''what should we change?'' and keep the screens.'
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: 'p.90 says to confirm ''a destructive action'' / ''consequential action'' (its example: Delete next to
+      Save) and does not say which of two adjacent buttons is the consequential one. The point picks ''cancelling
+      a transfer''; in a Cancel/Confirm pair the money-moving Confirm is at least as consequential. Reword to ''adds
+      a confirmation step before the consequential action next to another button (here Confirm or Cancel transfer)''.'
+    resolution:
+      kind: fixed
+      note: 'No longer names which button is consequential: ''a consequential action on the transfer review screen''.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  prompt_resolution:
+    kind: fixed
+    note: 'Dropped the runtime-detection question, which gave point 1 away. Kept the three screens: a banking app
+      has them, and the points test the fix, not spotting them.'
+- id: a11y-voice-control-rows
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: a11y-form-error-focus
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: Only the sample on p.130 shows onAppear with asyncAfter(0.35); p.129 says 'pay attention to the onAppear
+      implementation' but the book states no rule that the delay is needed, gives no reason, and never contrasts
+      it with setting focus immediately. Reword to 'sets the initial focus from onAppear (the book's sample delays
+      it by about 0.35 s with asyncAfter)' or drop 'rather than immediately'.
+    resolution:
+      kind: fixed
+      note: The point is now the focus move in onAppear; the 0.35 s delay is described as what the sample does,
+        not a rule.
+  - verdict: supported
+  - verdict: supported
+    note: 'Informational: p.135 declares the init ''where Value == Bool'' but its own example pairs for: .voiceOver
+      with an optional enum, so the book contradicts itself; the point''s ''Bool'' follows the declaration.'
+- id: a11y-flashcard-paging
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: a11y-dynamic-type-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: a11y-icon-scaling
+  prompt: ok
+  points:
+  - verdict: partial
+    note: '''a content photo is not the target'' is the task''s inference. pp.160-161 say the protocol is meant
+      ''for glyphs and icons primarily'', hedge the two questions (''should probably'', ''There aren''t always cut
+      and dry rules''), and never mention photos. Say the answer ''suggests scaling the glyphs and icons (category
+      icons, tab bar icons) and treats the photo as not an obvious candidate''.'
+    resolution:
+      kind: fixed
+      note: Dropped 'a content photo is not the target', which the book does not say.
+  - verdict: supported
+  - verdict: supported
+    note: 'Informational: the book''s sentence on p.154 is garbled (''within the accessibility size ranges or it
+      falls outside of them''); the point follows the code comment on p.154 (''isAccessibilityCategory { Image will
+      be resized }'').'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+- id: a11y-onboarding-motion
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+    note: 'Informational: p.243''s table maps 20 pt to Title 3, so .title3 is the closer match for the user''s .system(size:
+      20); the point says ''such as .title2'', so accept either.'
+  avoid:
+  - verdict: supported
+- id: a11y-menu-screen-review
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: The problem (users hear 'Add to Order' before what they order) and the accessibilitySortPriority fix are
+      on pp.338-339, but only for a ZStack without a representation. 'or a button label that includes it' is not
+      on pp.336-339, and once point 1's accessibilityRepresentation replaces the card's children, a sort priority
+      on the inner Text no longer applies. Point 1 and point 2 should say which route they take, or cite the label
+      alternative.
+    resolution:
+      kind: fixed
+      note: Dropped '(or a button label that includes it)', which is not on the cited pages.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: Firmer than p.326, which says that with stock components 'it's likely that your work will be expressed
+      to the accessibility engine', in the context of a Button inside a .combine element, and 'the more custom you
+      go, the more work'. It does not mention Toggle or say stock controls need no work. Reword to 'does not flag
+      the stock Toggle and Button as problems' or cite pp.326-327 as a likelihood.
+    resolution:
+      kind: fixed
+      note: Now 'stock SwiftUI controls are likely already exposed', keeping p.326's hedge.
+  gaps:
+  - verdict: confirmed
+- id: a11y-inspector-routine
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: p.368 says 'some of the warnings can be false positives', usually those beginning 'Potentially', and adds
+      'still, it pays to read each warning'. 'treats ... as likely false positives' drops that and is firmer. Reword
+      to 'notes that warnings starting with Potentially may be false positives and still reads each one'. Eye icon,
+      question mark and the options tab are supported.
+    resolution:
+      kind: fixed
+      note: '''likely false positives'' now ''possible false positives that still deserve a look''.'
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed

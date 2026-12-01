@@ -1,0 +1,150 @@
+book: design
+tasks:
+- id: design-plant-app-bars
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: Compound point, and the two pages pull apart. p.485 supports 'no extra leading item next to a back button'
+      but says to 'consider' a tool bar instead; only p.488 ('don't use both at once', 'could be confusing') rules
+      the bottom toolbar out under a tab bar. The book gives Water no new home once both go, and its p.485 remedy
+      (tool bar) clashes with p.488. Split into two points, say 'suggests' for the leading item, and do not require
+      a destination.
+    resolution:
+      kind: fixed
+      note: The leading-item part is now a suggestion and names no home for Water, since the book's remedy (a toolbar,
+        p.485) clashes with p.488.
+- id: design-recipe-navigation
+  prompt: ok
+  points:
+  - verdict: not-distinctive
+    note: 'Supported (p.467), but plain: any capable developer flags a segmented control that pushes whole screens
+      and proposes a tab bar, which point 2 asks for as well. p.467 also lets a segmented control ''show something
+      different'' in the current context, so the argument rests on ''not meant for navigation''. Set distinctive:
+      false.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: design-budget-sheets
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'Supported (p.492), but plain: a detail screen with several onward paths belongs in push navigation, and
+      the prompt describes exactly that. p.492 frames it as the author''s opinion (''what I might consider wrong'')
+      and does not say where the screen goes instead; keep ''suggests''. Set distinctive: false.'
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false.'
+  - verdict: supported
+  - verdict: partial
+    note: pp.501-502 say people 'shouldn't try to rely on modals as much' on iPad and describe Calendar falling
+      back to a modal in compact sizes. They do not say a modal is used 'only' in compact width, and p.502 lists
+      popovers as a modal technique 'found primarily on iPadOS'. Say 'prefers inline or persistent placement on
+      iPad and uses a modal in compact width, as Calendar does'.
+    resolution:
+      kind: fixed
+      note: '''a modal only in compact width'' replaced by p.502''s ''rely less on modals'', with a popover as one
+        iPad option.'
+  - verdict: supported
+  - verdict: supported
+- id: design-workout-feedback
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: not-distinctive
+    note: 'Supported (pp.517-518), but plain: the prompt says the app ''buzzes constantly'', so any answer drops
+      most haptics and keeps one on success. With this change only 2 of 5 points stay distinctive, below the half
+      rule. Consider a sharper point from p.518 (the book''s three questions: what to reinforce, what to make undoable,
+      what state to show out of the way) or accept the task as is.'
+    resolution:
+      kind: rejected
+      note: 'The prompt''s ''buzzes constantly'' gives away cutting the haptics, but the point asks for more: keep
+        one haptic for a moment worth reinforcing, as Apple Pay does (pp.517-518). That part is not plain. Flipping
+        it would also drop the task below half distinctive.'
+- id: design-journal-colors
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: partial
+    note: p.529 supports the four text roles and 'start with your text'. The lighter subheading is the author's
+      preference on p.524 ('I like to make it a few shades lighter'); the point states it as part of the answer.
+      Say 'suggests'. EntryRow has no subheading, so the detail may not apply to this task.
+    resolution:
+      kind: fixed
+      note: The lighter subheading is now the author's habit ('I like to', p.524).
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: pp.522-523 say iOS usually needs fewer colors than web ('less'; 'upper and lower bounds') and that fewer
+      is 'a sign you're probably on the right path'. They give no number and never say 17 is too many or that one
+      should trim. Say 'notes that iOS palettes are usually smaller than web ones and asks whether 17 are needed'.
+    resolution:
+      kind: fixed
+      note: No longer says to trim; says iOS apps usually use fewer colors than web palettes (pp.522-523).
+  - verdict: supported
+- id: design-backup-copy
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+    note: Searched plural, pluraliz, stringsdict, String Catalog, inflect, Polish, Russian. design-copy pp.549-550
+      only shows English one/two/many copy for a menu; ux-localization has no plural rules (Russian appears only
+      as a text-length example, p.777).
+- id: design-grocery-gestures
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+    note: 'FYI for the grader: the text on pp.566 and 568 says Mail selects with three fingers; the figure and caption
+      on p.569 say two. Neither count changes the point.'
+  - verdict: supported
+  gaps:
+  - verdict: confirmed
+    note: No chapter covers a SwiftUI List or scroll coexistence. The book prints UIPanGestureRecognizer for other
+      jobs (ux-transitions p.766 with maximumNumberOfTouches = 1; a11y-actions p.85) and numberOfTouchesRequired
+      = 3 (a11y-convenience p.297), none for this.
+- id: design-article-status-bar
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: design-running-app-scope
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: p.599 allows 'one or two of these things, per release' ('a few, if that'), so the book permits both the
+      AI coach and the leaderboard; the parenthetical 'the AI coach or the leaderboard, not both plus more' is ambiguous,
+      and the book never names either as a differentiator. It also warns that many such items 'don't really reinforce
+      an app's mission statement' and 'can wait'. Say 'at most one or two, and be suspicious of what qualifies'.
+    resolution:
+      kind: fixed
+      note: Dropped the parenthetical naming the coach and the leaderboard; the book allows one or two.
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported

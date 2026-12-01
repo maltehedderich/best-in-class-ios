@@ -1,0 +1,905 @@
+{
+  "skill_name": "best-in-class-ios",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a11y-expense-sheet-review",
+      "book": "a11y",
+      "kind": "review",
+      "prompt": "Can you review this view controller from our shared-expenses app before we ship the update?\nTwo people who use VoiceOver emailed support saying they got \"stuck\" on the totals screen and\nhad to force quit. I've attached the file: the expense cells, the totals sheet that slides up\nover the list, our \"slide to settle up\" control, and the screen itself. Tell me what to fix and\nwhat's fine as it is.",
+      "expected_output": "Finds the dead end in the totals sheet (no escape, list behind still reachable), the gesture-only settle control, the chatty cells and the silent layout change, and leaves the decorative divider and the Add button alone.",
+      "files": [
+        "meta/evals/files/a11y-expense-sheet-review.swift"
+      ],
+      "expectations": [
+        "The totals sheet can only be closed by tapping the dimmed area, so it needs a VoiceOver way out: override accessibilityPerformEscape() to dismiss it (and/or add a visible close button)",
+        "Because the sheet is a plain UIView that behaves like a modal, set accessibilityViewIsModal = true on it so VoiceOver ignores the expense list underneath",
+        "The slide-to-settle control works only by pan gesture; override accessibilityActivate() to run the same settle action on a VoiceOver double tap",
+        "Flattens the expense cell: hides the title, payer, amount and settled icon from accessibility and gives the cell one combined label, so each expense is one swipe with its context",
+        "When the split switch reveals the custom amount fields, posts a layoutChanged accessibility notification (optionally with the first new field), moving focus only if most users would go there next",
+        "Suggests verifying the fixes with Screen Curtain on (three-finger triple tap), trying a real task such as adding and settling an expense without seeing the screen"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a11y-recipe-rotor",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "Our recipe detail screen is SwiftUI, a ScrollView with one big VStack:\n\n```swift\nScrollView {\n    VStack(alignment: .leading, spacing: 12) {\n        HeroImage(recipe.photo)\n        Text(recipe.title).font(.largeTitle.bold())\n        Text(\"Ingredients\").font(.title2.bold())\n        ForEach(recipe.ingredients) { IngredientRow(ingredient: $0) }\n        Text(\"Method\").font(.title2.bold())\n        MethodSection(steps: recipe.steps)   // own view file: step number, text, optional timer chip\n        NutritionFooter(recipe.nutrition)\n    }\n    .padding()\n}\n```\n\nRecipes have 15-25 ingredients. A blind user wrote in that getting to \"step 6\" means swiping\nthrough every single ingredient first, and finding the steps that have a timer is basically\nimpossible. How do I make this screen quicker to move around with VoiceOver?",
+      "expected_output": "Adds header traits so the system Headings rotor works, plus a custom rotor for steps (or timed steps) tied to the step views, which scrolls offscreen steps into view.",
+      "files": [],
+      "expectations": [
+        "Marks the 'Ingredients' and 'Method' titles with the header accessibility trait so VoiceOver's built-in Headings rotor can jump between sections",
+        "Adds a custom rotor (e.g. 'Steps' or 'Timed steps') with .accessibilityRotor, built from the step data with AccessibilityRotorEntry items",
+        "Links each step view to the rotor entries, for example by id with .accessibilityRotorEntry(id:in:) and a shared @Namespace, which works across the separate child view",
+        "Because steps may be offscreen in the ScrollView, suggests scrolling to the step from the AccessibilityRotorEntry's trailing closure (for example with a ScrollViewReader)",
+        "If a composite StepView is not picked up by the rotor, applies accessibilityElement(children: .combine) to it, since rotors look for container-like elements",
+        "Explains that with the rotor chosen, swiping up or down moves between its entries while left and right swipes still move through the screen normally"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a11y-podcast-row-actions",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "SwiftUI podcast app. Each episode row is an HStack: artwork, title/date/duration, and three\nsmall icon buttons (download, add to queue, mark as played). VoiceOver was stopping on like six\nthings per row, so I put `.accessibilityElement(children: .ignore)` on the row plus my own\nlabel (\"Episode 112, Interview with…, 48 minutes\"). Reads great now, but our tester says she can't\ndownload or queue episodes from the list anymore.\n\nSecond thing: on the Now Playing screen, what's the nicest way to let VoiceOver users\nplay/pause without hunting for the button?",
+      "expected_output": "Keeps the flattened row but exposes download, queue and mark-played as named accessibility actions, and puts play/pause on the Magic Tap of the Now Playing screen, reusing the existing functions.",
+      "files": [],
+      "expectations": [
+        "Exposes download, add to queue and mark as played as named custom actions on the flattened row with .accessibilityAction(named:) so they come back after flattening",
+        "Notes that these custom actions also serve other assistive technologies, such as Switch Control and Voice Control, not just VoiceOver",
+        "Uses Magic Tap (.accessibilityAction(.magicTap)) on the Now Playing screen for play/pause: a two-finger double tap anywhere, reserved for the screen's most important action",
+        "Has the accessibility action closures call the same existing functions the buttons use (download, toggle playback) instead of re-implementing that logic",
+        "Does not do this, which the guidance warns against: Copies the download or playback logic into the accessibility action handlers"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "a11y-banking-switch-control",
+      "book": "a11y",
+      "kind": "decide",
+      "prompt": "Small team, UIKit banking app. An accessibility consultant told us that one of our customers\nruns her phone with a switch mounted on her wheelchair and finds the app painful. We can't\nrebuild screens right now, so I need to know where to spend a week. Things we know about:\non the transfer review screen, \"Cancel transfer\" and \"Confirm\" sit right next to each other;\nthe SMS code screen expires after 30 seconds; and the dashboard shows the full account balance\nin big type at the top. What should we change?",
+      "expected_output": "Detects Switch Control at runtime and, while it runs, adds a confirmation step, relaxes the code timeout and offers a balance hide toggle; notes that VoiceOver work (labels, custom actions) carries over.",
+      "files": [],
+      "expectations": [
+        "Detects Switch Control with UIAccessibility.isSwitchControlRunning and reacts to switchControlStatusDidChangeNotification to apply the adjustments while it is on",
+        "Adds a confirmation step before a consequential action on the transfer review screen, because timed scanning makes selecting the neighbouring button by mistake likely",
+        "Relaxes the verification-code timeout when Switch Control is on, since switch users need more time to enter the code",
+        "Suggests a toggle to hide or show the balance, because people nearby can easily see a wheelchair-mounted screen",
+        "Notes that good VoiceOver groundwork (labels, values, hints, custom actions) carries straight over to Switch Control, whose menu lists custom actions"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "a11y-voice-control-rows",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "Fitness log app in SwiftUI. For VoiceOver we combined each workout row into one element with a\nlabel like \"45 minute strength workout at Gym West on Tuesday, 320 calories\". Now a user who\ndrives the phone with Voice Control (with the item names showing) says the name bubbles are\nenormous and she has to say that whole sentence to open a workout. Also the toolbar has a\nfunnel icon button and people call it \"filter\", \"funnel\" or \"sort\", and only one works.\nHow do I fix this without making VoiceOver worse?",
+      "expected_output": "Adds short accessibility input labels to the rows and several input labels to the funnel button, keeps the VoiceOver label and the combined row, and checks the result with Voice Control's overlays.",
+      "files": [],
+      "expectations": [
+        "Adds .accessibilityInputLabels to each row with a short name to speak (e.g. workout type plus day) instead of the long label",
+        "Keeps the long VoiceOver label: input labels do not affect it, and VoiceOver and Voice Control cannot run at the same time",
+        "Gives the funnel button several input labels (e.g. Filter, Funnel, Sort); the first one is the name shown in the item-names overlay",
+        "Keeps accessibilityElement(children: .combine) on the row; without it the input label ends up on every child view of the row",
+        "Localizes input labels that are not derived from user content, such as the button's names",
+        "Checks the result with Voice Control's item-names and numbers overlays, which show missing labels and odd ordering or grouping"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a11y-form-error-focus",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "SwiftUI sign-up form: email field, password field, \"Create account\" button. When validation\nfails we show a red error message above the fields. VoiceOver users don't notice anything\nhappened, focus just sits on the button. And when the \"Verify your email\" screen appears I'd\nlike VoiceOver to start on the code field instead of the back button. How should I wire this up?",
+      "expected_output": "Drives VoiceOver focus with an optional AccessibilityFocusState enum: to the error text after a failed submit and to the code field shortly after the verify screen appears, only where that helps.",
+      "files": [],
+      "expectations": [
+        "Uses @AccessibilityFocusState with an enum of focusable elements and .accessibilityFocused($focus, equals:) on the error text and the code field, then assigns the value to move focus",
+        "Declares the focus state as an optional, because SwiftUI sets it to nil when focus leaves those elements",
+        "Moves VoiceOver focus to the first field or error when the form appears by setting the focus state in onAppear (the book's sample does it after a short asyncAfter delay of about 0.35 s)",
+        "Moves focus automatically only where it is a low-cost step that helps every time rather than annoys",
+        "Mentions that a Bool focus state can be limited to one technology, e.g. @AccessibilityFocusState(for: .voiceOver)"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "a11y-flashcard-paging",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "Language-learning app, UIKit. The study screen is a custom DeckView (just a UIView, not a scroll\nview) showing one flashcard at a time; you pan left/right to get to the next or previous card.\nTapping the lightbulb shows a little tip popup over a dimmed background, and it closes when\nyou tap outside it. At the end of a session we sync results with a spinner overlay for a few\nseconds. Please make this screen work properly with VoiceOver; right now it's basically unusable.",
+      "expected_output": "Adds accessibility scrolling with the page-turn trait and page-scrolled position announcements to the deck, an escape action to the tip popup, an announcement for the sync, and a Screen Curtain test.",
+      "files": [],
+      "expectations": [
+        "Implements accessibilityScroll(_:) on DeckView to go to the next or previous card, returning false at the first or last card",
+        "Adds the .causesPageTurn trait to the deck so VoiceOver's read-all continues onto the next card automatically",
+        "Posts the .pageScrolled notification after a successful scroll, ideally with a position string such as 'Card 3 of 20'",
+        "Implements accessibilityPerformEscape() on the tip popup to dismiss it, since only a tap outside closes it",
+        "Posts an .announcement (e.g. 'Syncing results') while the spinner overlay is up, and tells the user or moves focus when it finishes",
+        "Suggests testing with Screen Curtain from a cold launch with a concrete goal, such as studying a deck and opening a tip"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "a11y-dynamic-type-review",
+      "book": "a11y",
+      "kind": "review",
+      "prompt": "We got an App Store review: \"text is tiny and doesn't change with my settings, unusable\". I was\nsure we supported Dynamic Type. Can you look at our workout cell, the streak badge and the\nAbout screen (attached) and tell me what's actually wrong? Point out what's already OK too so I\ndon't touch it.",
+      "expected_output": "Flags the missing adjustsFontForContentSizeCategory, the unscaled brand font, the fixed-size badge, the row that never flips, the truncating line limit and the non-scrolling About screen; leaves the notes and About labels alone.",
+      "files": [
+        "meta/evals/files/a11y-dynamic-type-review.swift"
+      ],
+      "expectations": [
+        "durationLabel gets a preferred font but not adjustsFontForContentSizeCategory, so it is right at load but does not follow a text-size change until the view is rebuilt",
+        "The brand font is fixed at 20 pt; scale it with UIFontMetrics(forTextStyle:).scaledFont(for:) and set adjustsFontForContentSizeCategory",
+        "The badge's fixed width, height and corner radius should scale with UIFontMetrics scaledValue(for:) and be recomputed on UIContentSizeCategory.didChangeNotification",
+        "The horizontal top row should flip to a vertical axis when the content size is an accessibility category (isAccessibilityCategory)",
+        "The About screen should sit in a scroll view, because at large sizes its content no longer fits and clips",
+        "numberOfLines = 1 on the duration label truncates text at large sizes; let it wrap"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a11y-icon-scaling",
+      "book": "a11y",
+      "kind": "decide",
+      "prompt": "Budget app, UIKit. Each category row has a little icon (PNGs from our designer, pinned to 24x24\nwith constraints) next to a label that does support Dynamic Type. At the biggest text sizes the\nlabels are huge and the icons are tiny, which looks broken. Which images should actually grow\nwith the text: the category icons, the large merchant photo at the top of the transaction detail\nscreen, the icons in our custom bottom tab bar? And how do I make the right ones do it, including\nthe long-press thing the system tab bar does at huge sizes?",
+      "expected_output": "Scales the navigational glyphs (category and tab icons), not the photo, by turning on image adjusting with vector assets and flexible constraints, and says where the guidance on custom tab bars stops.",
+      "files": [],
+      "expectations": [
+        "Scales glyphs and icons that help users navigate or show what a tap does, and asks whether Apple scales similar glyphs in its own apps",
+        "Sets adjustsImageSizeForAccessibilityContentSizeCategory = true on the UIImageView (or UIButton) showing the icon",
+        "Notes that images only resize when the setting is in the accessibility size range, not across the regular sizes",
+        "Replaces the PNGs with vector assets (e.g. PDF with Preserve Vector Data and Single Scale) so they scale cleanly",
+        "Changes the fixed 24x24 width and height constraints to greater-than-or-equal constraints; fixed ones keep the image at 24 pt",
+        "Mentions that bar button items can carry a largeContentSizeImage, shown enlarged on long press at accessibility sizes",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: How to get the long-press large content viewer on a custom tab bar that is not built from bar button items: the guidance only covers bar button items' large content image."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "a11y-onboarding-motion",
+      "book": "a11y",
+      "kind": "build",
+      "prompt": "Our SwiftUI \"What's new\" sheet: a full-bleed photo with `.ultraThinMaterial` over it, white text\non top, and the four feature rows fade and slide in one after the other on appear. A user with\nvestibular issues complained about it. Simplified:\n\n```swift\nstruct WhatsNewView: View {\n    @State private var appeared = false\n    var body: some View {\n        ZStack {\n            Image(\"whats-new-bg\").resizable().ignoresSafeArea()\n            Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()\n            VStack(alignment: .leading, spacing: 24) {\n                ForEach(Array(features.enumerated()), id: \\.offset) { i, f in\n                    FeatureRow(feature: f)\n                        .font(.system(size: 20, weight: .semibold))\n                        .foregroundStyle(.white)\n                        .opacity(appeared ? 1 : 0)\n                        .offset(y: appeared ? 0 : 30)\n                        .animation(.easeOut.delay(Double(i) * 0.15), value: appeared)\n                }\n            }\n        }\n        .onAppear { appeared = true }\n    }\n}\n```\n\nI was going to add a `.if(condition) { ... }` View extension so I can skip the animation\nmodifiers when needed. Good idea? What else should this screen respect?",
+      "expected_output": "Respects Reduce Motion and Reduce Transparency from the environment with inline conditions on one view (no .if extension), starts from the visible end state, fixes the text contrast without the blur, and switches to text styles.",
+      "files": [],
+      "expectations": [
+        "Reads @Environment(\\.accessibilityReduceMotion) and skips the fade and slide when it is on",
+        "Makes the finished, visible state the default and applies the hidden starting state only when motion is allowed, so Reduce Motion never leaves rows invisible",
+        "Advises against the .if conditional-modifier extension because it creates two different view types (identity), which breaks animations; uses inline ternaries or inert modifiers on one view instead",
+        "Reads @Environment(\\.accessibilityReduceTransparency) to drop the material blur, and changes the text color or background so the white text keeps its contrast without it",
+        "Notes that the environment values update the view live when the user flips the setting, with no need to reopen the screen",
+        "Replaces .system(size: 20, weight: .semibold) with a text style such as .title3 plus .fontWeight(.semibold) so the rows follow Dynamic Type",
+        "Does not do this, which the guidance warns against: Adds a custom .if(condition) view extension to apply the animation modifiers conditionally"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a11y-menu-screen-review",
+      "book": "a11y",
+      "kind": "review",
+      "prompt": "Please do an accessibility review of this SwiftUI screen from our coffee-ordering app before we\nsubmit: the drink detail page and our custom bottom bar (file attached). Also, I've seen that\nsome apps let VoiceOver users \"listen\" to a chart as sound. Should we do that for the caffeine\nchart, and how?",
+      "expected_output": "Flags the tap-only Add to Order card, its reading order, the inaccessible Canvas chart, the pinch-only zoom and the unmarked custom tab bar; leaves the Toggle, the favorites Button, the header and the hidden divider alone; says the audio-chart question is outside its guidance.",
+      "files": [
+        "meta/evals/files/a11y-menu-screen-review.swift"
+      ],
+      "expectations": [
+        "The 'Add to Order' card is a ZStack with onTapGesture; give it .accessibilityRepresentation { Button(\"Add to Order\") { } } (keeping the tap gesture) so it is exposed as a button",
+        "Inside the card, VoiceOver reads 'Add to Order' before the drink name; makes users hear what they are ordering first, e.g. a higher accessibilitySortPriority on the name",
+        "The Canvas chart exposes nothing; add an accessibilityRepresentation with a ForEach over the same data, giving each bar a label (size) and value (mg)",
+        "The photo zooms only by pinch; add accessibilityZoomAction to zoom in and out, and announce the new zoom level",
+        "Marks the custom bottom bar with .accessibilityAddTraits(.isTabBar) (or uses an accessibility representation) so VoiceOver treats it as a tab bar",
+        "Leaves the stock Toggle and Button as they are, since stock SwiftUI controls are likely already exposed to accessibility",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: Whether and how to offer the chart as an audio graph for VoiceOver users: the guidance does not cover it.",
+        "Notes that Apple's documentation marks accessibility(label:) deprecated, in favour of accessibilityLabel(_:)"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "a11y-inspector-routine",
+      "book": "a11y",
+      "kind": "explain",
+      "prompt": "Confession: I've never actually opened Accessibility Inspector. Before our next release I want a\nrepeatable routine to catch the obvious accessibility bugs in our app (it's a mix of UIKit and\nSwiftUI screens). How do I use it properly, what should I be looking at, and can I make the\naudit run automatically in our UI test suite on CI?",
+      "expected_output": "Walks through the three modes on a real device: auto-navigating Inspection, Audit with its location and fix hints and its false positives, Settings toggles and the contrast calculator; mentions the SwiftUI caveat; says CI automation is outside its guidance.",
+      "files": [],
+      "expectations": [
+        "Opens it from Xcode (Open Developer Tool) or the command line, picks the process, and uses its three modes: Inspection, Audit and Settings",
+        "Uses Inspection's auto-navigate (play) to hear what VoiceOver would read and in what order, catching skipped elements such as icon-only 'buttons' and missing header traits",
+        "Recommends inspecting a real device rather than the Simulator, because the inspector covers the whole process and picks up the Simulator's own elements",
+        "In Audit, uses the eye icon to locate an issue and the question mark for a fix suggestion, treats 'Potentially…' warnings as possible false positives that still deserve a look, and can narrow the audit categories in its options",
+        "Warns that the audit can give unexpected results for SwiftUI, so cross-checks with Xcode's SwiftUI accessibility inspector in the canvas and on device",
+        "Uses the Settings mode to flip Dynamic Type, Reduce Motion and similar settings on the running app, and the Contrast Calculator to fix failing custom colors",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: Running accessibility audits automatically in UI tests on CI: the guidance does not cover it."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "cross-journal-continuity",
+      "book": "cross",
+      "kind": "build",
+      "prompt": "Our journaling app runs on iPhone, iPad and Mac (SwiftUI everywhere). Two features for the next release:\n\n1. Every journal entry should be findable in system Spotlight search, including old entries the user\n   hasn't opened on this device, and tapping a result should open that entry.\n2. Handoff: if I'm writing an entry on my iPhone, my Mac should offer to continue it.\n\nMy plan was a single NSUserActivity per entry: encode the whole `Entry` struct (title, body, photos as\nData, tags) to JSON, put it in userInfo, set isEligibleForSearch and isEligibleForHandoff, and make it\ncurrent when the entry view appears. I tried the Handoff part with my iPhone and my work Mac and nothing\nshowed up. What's the right setup?",
+      "expected_output": "Indexes all entries with Core Spotlight and links them to a lightweight, versioned user activity carrying only an identifier, declared in Info.plist and handled on the receiving side, and explains why Handoff did not appear.",
+      "files": [],
+      "expectations": [
+        "Indexes every entry with Core Spotlight (CSSearchableItem in CSSearchableIndex), because a user activity generally gets indexed only once the user has viewed the content, while Core Spotlight can index anything at any time",
+        "Uses both APIs together and links them by setting relatedUniqueIdentifier on the activity's CSSearchableItemAttributeSet to the searchable item's identifier",
+        "Always sets displayName on the attribute set, since an item without it may not show up in Spotlight at all",
+        "Puts only an identifier (optionally with a payload version number) in the activity's userInfo instead of the encoded entry: an activity carries at most about 3 KB, and the receiver only needs enough to route to the entry",
+        "Declares the activity type (reverse-DNS) under NSUserActivityTypes in Info.plist, advertises it with .userActivity and handles it with .onContinueUserActivity, including CSSearchableItemActionType for Spotlight taps",
+        "Lists the Handoff prerequisites among the likely causes of the failed test: the same Apple ID on both devices, apps signed by the same team, Bluetooth and Wi-Fi (next to the oversized payload and a missing NSUserActivityTypes entry)",
+        "Does not do this, which the guidance warns against: Keeps the whole encoded entry, photos included, in the activity's userInfo"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "cross-streak-celebration",
+      "book": "cross",
+      "kind": "decide",
+      "prompt": "Product wants our habit tracker to feel more fun. The pitch from yesterday's meeting:\n\n- every time you check off a habit: a 2.5 second full-screen confetti burst with the mascot bouncing,\n  over a blurred copy of the screen\n- streak history moves behind the habit card and you reveal it by tilting the phone (no button,\n  \"keeps the UI clean\")\n- on New Year's Day the mascot wears a party hat\n\nIn a couple of views we already copy-paste the same two checks for Reduce Motion and Reduce\nTransparency before animating, and the confetti will need them too. Which of these ideas would you\nkeep, what would you change, and how would you structure the SwiftUI side?",
+      "expected_output": "Keeps the playful ideas that stay out of the way, shortens and tones down the per-check-off animation, gives the tilt reveal a conventional path, and folds the repeated accessibility checks into a custom environment key.",
+      "files": [],
+      "expectations": [
+        "Suggests a much shorter check-off animation, ideally under a second as the guidance advises for micro animations, instead of a 2.5-second takeover",
+        "Warns that playful touches must not get in the way: too many of them become annoying and a roadblock for people who opened the app to get something done",
+        "Rejects tilt as the only way to reach streak history: a playful interaction must not hide something important and needs a conventional alternative such as a swipe or a button",
+        "Keeps the New Year's party hat as a harmless novelty that can be ignored",
+        "Lets the check-off animation do more than one job, for example confirming the action and showing the new streak count",
+        "Suggests a custom EnvironmentKey (an EnvironmentValues extension) that combines Reduce Motion and Reduce Transparency, instead of repeating both checks in every view"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "cross-grocery-quick-actions",
+      "book": "cross",
+      "kind": "build",
+      "prompt": "Add Home Screen quick actions (long press on the app icon) to our SwiftUI grocery app. We want:\n\"New List\" always, \"Reorder\" (repeats your last delivery order; you need an account for that, the app\nalso has a guest mode), and one action per recently opened list. I was going to keep only the 3 most\nrecent lists so we never go over the limit. We have no AppDelegate or SceneDelegate, it's a pure\nSwiftUI App. The designer wants SF Symbols for the icons, can we use any symbol we like? And what should\nthe actions be called, I was thinking \"New\", \"Reorder\", and the list names.",
+      "expected_output": "Sets up static and dynamic shortcut items, handles them through an app delegate adaptor and a scene delegate, handles the guest case, uses SF Symbol icons with a reserved-symbol check, and gives clear titles.",
+      "files": [],
+      "expectations": [
+        "Declares New List as a static action in Info.plist (UIApplicationShortcutItems) and creates the recent lists as dynamic UIApplicationShortcutItem objects at runtime, updated as lists are opened",
+        "Notes the limit of four actions counts static and dynamic together, and that there is no need to trim the recent lists: the system shows only as many as there are free slots",
+        "Handles the actions in a pure SwiftUI app through an app delegate attached with @UIApplicationDelegateAdaptor that wires up a scene delegate, which receives the shortcut item",
+        "Handles Reorder for a guest user gracefully (for example by asking them to sign in) instead of assuming the action can run",
+        "Sets SF Symbol icons with UIApplicationShortcutItemIconSymbolName in Info.plist or UIApplicationShortcutIcon(systemImageName:) in code, and checks the SF Symbols app for reserved symbols that Apple allows only for a stated use",
+        "Makes the titles predictable rather than terse (\"New List\", not \"New\"), and uses a subtitle only where it adds essential context"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "design-plant-app-bars",
+      "book": "design",
+      "kind": "review",
+      "prompt": "Here's the root and the two main screens of our plant care app (SwiftUI), file attached.\nBefore we submit the update, can you give it a design review focused on the tab bar and the\nnavigation bars? Be blunt, I'd rather hear it from you than from App Store reviews.",
+      "expected_output": "A review that trims the six tabs, keeps the tab set stable instead of adding a premium-only tab, gives every tab an icon, questions the marketing badge, cuts the crowded trailing items to a consistent few, and moves the leading Water button and the bottom toolbar out of a screen that already has a back button and a tab bar.",
+      "files": [
+        "meta/evals/files/design-plant-app-bars.swift"
+      ],
+      "expectations": [
+        "Flags that premium users get six tabs: recommends staying under five, since more tabs push items into a More tab and signal that the top level needs rethinking",
+        "Flags the premium-only Diagnose tab: the set of tabs should not appear, disappear or move between sessions, and an unavailable section is neither hidden nor disabled but explained in its content view",
+        "Flags the text-only Schedule tab and gives every tab item both an image (an SF Symbol) and a title",
+        "Questions the marketing badge on Shop: badges are for something important waiting there, and because people cannot switch tab badges off, overusing them annoys",
+        "Flags the five trailing items on the plant list: suggests about three trailing items at most in compact width (four in regular) and sticking to either glyphs or text instead of mixing Sort and Select with icons",
+        "On the detail screen, suggests moving the leading Water item away from the back button, and drops the bottom toolbar, because a toolbar and a tab bar should not share the screen unless the toolbar is a keyboard accessory",
+        "Notes that since iOS 26 standard bars take the Liquid Glass material automatically and Apple advises removing custom bar backgrounds such as the opaque green UITabBarAppearance",
+        "Notes that Apple's documentation marks tabItem(_:) deprecated (iOS 27.3 beta) in favour of Tab inside TabView"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "design-recipe-navigation",
+      "book": "design",
+      "kind": "review",
+      "prompt": "We're about to ship the iPad version of our recipe app (UIKit). Attached is the router and the\nmain recipe list. Testers say getting around the app feels clunky on both devices, but nobody can\nsay exactly why. Can you review how navigation is set up and tell me what you'd change?",
+      "expected_output": "A review that turns Recipes, Meal Plan and Groceries into flat navigation (tab bar in compact width, split view in regular width) instead of a segmented control, chooses by size class rather than device idiom, keeps the selected row highlighted until the user comes back, and removes the chevron from the row that presents a sheet.",
+      "files": [
+        "meta/evals/files/design-recipe-navigation.swift"
+      ],
+      "expectations": [
+        "Says the segmented control should not drive navigation between the three sections: segmented controls switch or filter data within the current context",
+        "Treats Recipes, Meal Plan and Groceries as distinct content areas that call for flat navigation (a tab bar), with hierarchical push navigation still used inside Recipes",
+        "On iPad keeps the same flat structure in a split view and gives the split view a tab bar controller for compact width, e.g. setViewController(_:for: .compact)",
+        "Replaces the userInterfaceIdiom == .pad check with the horizontal size class, because an iPad app in Slide Over or another multitasking layout is compact",
+        "Stops deselecting the row right after the tap: keeps the highlight while the detail is pushed and deselects it as the user goes back, animated with the transition coordinator and restored if the swipe back is cancelled",
+        "Removes the disclosure chevron from the New Recipe row, because the chevron promises a push and that row presents a sheet",
+        "Notes that since iPadOS 18 the iPad tab bar sits at the top and can turn into a sidebar (UITab, sidebar-adaptable tab bar controller), an option for the same flat sections"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "design-budget-sheets",
+      "book": "design",
+      "kind": "decide",
+      "prompt": "Budget app question. SwiftUI, one codebase for iPhone and iPad, and somewhere along the way\neverything became a `.sheet`:\n- Add transaction (amount, payee, category, Save)\n- Rename a category (a sheet with one text field)\n- Transaction details: shows the transaction, and from there you can open the receipt, split it,\n  jump to the payee's history, edit the recurring rule... people stay in it for ages\n- The account filter (which accounts the main list shows)\n- \"What's new\" after an update: a `.fullScreenCover` with 4 pages and a Continue button on the last one\nOn iPad it all looks like small floating cards over a huge, mostly empty list. Which of these should\nactually be modal, and what should I do with the rest?",
+      "expected_output": "Keeps Add transaction modal, moves transaction details into the navigation stack, renames categories inline, puts the account filter somewhere persistent on iPad (half-height sheet on iPhone), and gives the What's New cover an explicit way out.",
+      "files": [],
+      "expectations": [
+        "Uses a test for modality: present modally when the user has a focused task that differs enough from the current context, so Add transaction (clear start and end, then dismiss) stays a sheet",
+        "Takes transaction details out of the sheet: a modal should hold one task and its exit, not a view people linger in with several onward paths",
+        "Lets people rename a category inline in the list instead of in a sheet",
+        "On iPad, where there is room, inlines or keeps controls persistent (for example the account filter in a sidebar, as Calendar shows its calendars) and relies less on modals there (a popover is one iPad option)",
+        "Gives the full-screen What's New an explicit close or skip control, since a full-screen presentation has no built-in way out",
+        "Suggests a half-height sheet for the account filter on iPhone, so the list it changes stays visible"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "design-workout-feedback",
+      "book": "design",
+      "kind": "build",
+      "prompt": "Our workout logger (UIKit) is getting reviews like \"swiped a set away by accident and it's gone\nforever\", \"this app buzzes and throws popups at me constantly\" and \"no idea if my workout ever\nsynced\". The log screen is attached. Can you rework how it gives feedback?",
+      "expected_output": "Adds a way to undo a deleted set and makes that option visible, removes the Saved alert and the haptic on every control, keeps tactile feedback for finishing a workout, and shows sync status in an unobtrusive status line.",
+      "files": [
+        "meta/evals/files/design-workout-feedback.swift"
+      ],
+      "expectations": [
+        "Gives a deleted set a way back (an Undo button or banner right after the delete, system undo, or a recently deleted grace period); offering it matters more than the exact mechanism",
+        "Tells people the undo exists (an on-screen Undo or a hint) instead of relying on shake to undo, which most people do not know about",
+        "Removes the Saved! alert after every edit: routine input needs no celebration, and feedback should never block what the user is doing",
+        "Shows sync state as out-of-the-way informational feedback, such as a status line in the bottom toolbar like Mail's last-updated text, rather than an alert",
+        "Stops firing a haptic on every button and stepper tap and keeps one for a moment worth reinforcing, such as finishing the workout (as Apple Pay plays one on success)"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "design-journal-colors",
+      "book": "design",
+      "kind": "build",
+      "prompt": "Our journaling app's colors are a mess. The designer's file has 17 named colors, and in code we do\nthis everywhere:\n\n```swift\nextension Color {\n    static let ink = Color(hex: \"#1B1B1F\")\n    static let inkDark = Color(hex: \"#F2F2F7\")\n    static let mutedInk = Color(hex: \"#8E8E93\")\n    static let mutedInkDark = Color(hex: \"#8E8E93\")\n    static let brandPlum = Color(hex: \"#6B3FA0\")\n    static let streakRed = Color(hex: \"#E5484D\")\n    static let streakGreen = Color(hex: \"#30A46C\")\n}\n\nstruct EntryRow: View {\n    @Environment(\\.colorScheme) var scheme\n    let entry: Entry\n    var body: some View {\n        VStack(alignment: .leading) {\n            Text(entry.title).foregroundStyle(scheme == .dark ? Color.inkDark : .ink)\n            Text(entry.preview).foregroundStyle(scheme == .dark ? Color.mutedInkDark : .mutedInk)\n            Text(entry.streakText).foregroundStyle(entry.streakBroken ? Color.streakRed : .streakGreen)\n        }\n    }\n}\n```\n\nDark mode got bolted on last month and looks muddy, and someone emailed that the preview text is\nhard to read. Can you set up a proper color system and redo this row with it?",
+      "expected_output": "Asset-catalog semantic colors with dark and high-contrast variants, text colors defined by role first, the brand color as the tint, a contrast check against a stated target, a smaller palette, and the streak state not carried by color alone.",
+      "files": [],
+      "expectations": [
+        "Moves colors into named asset-catalog colors with semantic names, each carrying light, dark and increased-contrast variants, instead of xDark twins switched on colorScheme",
+        "Defines the text colors by role first (heading, subheading, body, description or callout), and mentions the author's habit of a subheading a few shades lighter than the heading",
+        "Uses the brand plum as the app's tint color (and possibly the primary button fill), with light and dark versions that stay close to each other",
+        "Checks the preview text's contrast against a 7:1 target, for example with the Accessibility Inspector's color contrast calculator",
+        "Notes that iOS apps usually work with fewer colors than web palettes, which argues for a smaller set than the 17 colors",
+        "Pairs the red and green streak state with an icon, so the meaning does not rest on color alone"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "design-backup-copy",
+      "book": "design",
+      "kind": "review",
+      "prompt": "Doing a copy pass on our photo backup app before we send strings off for translation (12 languages,\nincluding Polish and Russian). File attached: the backup screen and storage settings. What would you\nchange? And how do I handle \"photos remaining\" in languages that have more than two plural forms?",
+      "expected_output": "Rewrites the jargon and the raw error into plain language, makes button labels verb-noun, cuts the cache footer to a sentence or two, formats backup dates for people, fixes the singular, and formats the price with the localized currency style; says the plural rules for Polish and Russian are outside what it can source.",
+      "files": [
+        "meta/evals/files/design-backup-copy.swift"
+      ],
+      "expectations": [
+        "Rewrites programmer wording (Initiate Full Re-Sync Sequence) and the raw NSURLErrorDomain error into plain language for a general audience, instead of letting the error text speak",
+        "Pairs the bare Delete button with its object in a verb-noun label such as Delete Album",
+        "Cuts the cache footer to one or two sentences that say why someone would clear it",
+        "Replaces the raw timestamp with a date formatted for people, suggesting friendly words such as Today or Yesterday where they fit and deciding deliberately whether the time is needed",
+        "Fixes the count string so one item reads in the singular (1 photo remaining, not 1 photos)",
+        "Formats the price with the system's localized currency style instead of a hand-built dollar string, and thinks about rounding and precision for money",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: How to set up plural variants for languages with several plural forms (Polish, Russian), for example in a String Catalog: no chapter covers plural rules beyond English singular and plural"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "design-grocery-gestures",
+      "book": "design",
+      "kind": "decide",
+      "prompt": "Grocery list app, SwiftUI. My cofounder pitched four gesture ideas for the next update and I'm not\nsold on any of them:\n1. Drop the + button; pulling down on the list adds an item. Cleaner UI.\n2. Swipe in from the left screen edge to open a drawer with your stores.\n3. Shake the phone to clear all checked-off items.\n4. Two-finger swipe down over rows to check off many items at once (tapping a row still works).\nWhich ones should we build? And for #4, how do I get a two-finger swipe on a List without breaking\nnormal scrolling?",
+      "expected_output": "Keeps a visible add button, drops the edge-swipe drawer and the shake gesture, and endorses the two-finger swipe as a complementary shortcut; is upfront that the SwiftUI gesture-versus-scroll implementation is beyond its sourced guidance.",
+      "files": [],
+      "expectations": [
+        "Rejects making pull-down the only way to add an item: a core action available only through a gesture is not discoverable, not conventional and not accessible, so the visible button stays",
+        "Advises against the left-edge drawer: gestures near the screen edges take over system gestures such as Control Center or going home, and are best avoided outside games",
+        "Rejects shake to clear items, because shake is reserved for undo and redo",
+        "Supports the two-finger swipe as a complementary shortcut, like Mail's multi-finger selection, because tapping remains the visible way to do the same thing, so the discoverability objection does not apply",
+        "Suggests checking each new interaction against the gestures iOS users already know and taking another route when it does not map to one",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: How to attach a two-finger swipe to a SwiftUI List without breaking its scrolling: no chapter gives gesture-recognition code for this"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "design-article-status-bar",
+      "book": "design",
+      "kind": "build",
+      "prompt": "Article screen in our magazine app. The hero image goes edge to edge, so I put `.ignoresSafeArea()`\non the whole ScrollView. Now when you scroll, the body text runs under the clock and battery and it\nlooks awful. Our designer's fix is to hide the status bar here and draw our own slim time + battery\nrow in the brand font so it \"feels like print\":\n\n```swift\nstruct ArticleView: View {\n    let article: Article\n    var body: some View {\n        ScrollView {\n            VStack(alignment: .leading, spacing: 16) {\n                AsyncImage(url: article.heroURL) { $0.resizable().scaledToFill() } placeholder: { Color.gray }\n                    .frame(height: 320).clipped()\n                Text(article.title).font(.largeTitle.bold()).padding(.horizontal)\n                Text(article.body).font(.body).padding(.horizontal)\n            }\n        }\n        .ignoresSafeArea()\n        .statusBar(hidden: true)\n        .overlay(alignment: .top) { BrandStatusRow() }   // our own clock + battery\n    }\n}\n```\n\nCan you fix this properly? Also, the PM wants to tick the iPad box for next week's release since\nthe layout \"just stretches\". Fine, right?",
+      "expected_output": "Keeps the system status bar, lets only the hero image run past the safe area, puts a blur behind the status bar for scrolling text, and pushes back on a stretched iPad release in favour of designing for large and small space.",
+      "files": [],
+      "expectations": [
+        "Advises against hiding the status bar and drawing a custom replacement: it makes the app feel off, like something that almost passes for an app",
+        "Keeps text legible under the status bar by placing a small blur (material) view behind it",
+        "Lets only the hero image extend past the safe area and keeps the text inside it; content outside the safe area is mostly for media and games",
+        "Recommends holding off on the iPad release until the iPad design has been thought through, rather than shipping a stretched iPhone layout",
+        "Suggests designing for lots of space versus limited space (size classes) rather than iPhone versus iPad, because the narrow layout also appears on iPad in Slide Over, Split View and extra windows",
+        "Notes that Apple's current guidance prefers a scroll edge effect behind the status bar to a solid or semi-opaque background"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "design-running-app-scope",
+      "book": "design",
+      "kind": "decide",
+      "prompt": "Solo-ish indie dev. My app gets people who've never run to their first 5K; that's literally the line\non our landing page. Launch is in three weeks and the list is too long. What makes 1.0?\n- Audio interval cues (\"run now\", \"walk now\"), half done\n- Heart-rate zone analysis with VO2max trend charts\n- AI coach chat\n- Friends leaderboard (my cofounder is adamant about this one)\n- Apple Watch app (my contractor says five weeks minimum)\n- Onboarding animation, redesigned three times and still feels off\n- Bug: shared run maps start at the runner's front door, so anyone with the link sees their home address\n- Custom alternate app icons\nAlso, how do I handle my cofounder on the leaderboard? We've argued about it twice already.",
+      "expected_output": "Ships the address-leak fix first, filters the rest through the beginner mission, allows one or two differentiators, defers the Watch app on the contractor's word, holds the onboarding animation back, and approaches the cofounder agreeably.",
+      "files": [],
+      "expectations": [
+        "Judges each item against the app's mission (beginners reaching a first 5K) and cuts expert features such as VO2max zone analysis from 1.0, possibly for good",
+        "Treats the home-address leak as a must-ship security fix and notes that design has a part in it, such as the copy or alert that explains the change to users",
+        "Allows only one or two standout differentiators in the release, warning that almost anything can be argued into that category",
+        "Takes the contractor's estimate at face value and defers the Watch app to a later release",
+        "Holds back the onboarding animation whose design isn't working rather than shipping it subpar, turning to other work until it comes together",
+        "On the cofounder, recommends being agreeable: questioning one's own position first and reframing objections as questions instead of defending a stance"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "journal-locale-pro-testing",
+      "book": "journal",
+      "kind": "build",
+      "prompt": "Two dev-workflow things for our budgeting app. I keep switching the simulator to Spanish in\nSettings to check translations, and I'd like to see how layouts hold up with much longer strings\n(German is coming next). Also, I'd like to unlock the Pro tier while developing without going\nthrough the purchase flow, and without any risk of that leaking into a release build. Set this up\nfor me in Xcode and code.",
+      "expected_output": "Uses scheme launch arguments for the language, doubled strings and non-localized string detection, suggests one scheme per language, and gates Pro on a scheme environment variable read from ProcessInfo.",
+      "files": [],
+      "expectations": [
+        "Adds the launch argument -AppleLanguages (es) under Edit Scheme > Run > Arguments to run in Spanish without touching Settings",
+        "Uses -NSDoubleLocalizedString YES to repeat every localized string and test long-text layouts",
+        "Uses -NSShowNonLocalizedStrings YES to make strings that are missing a translation stand out",
+        "Suggests a separate scheme per language so switching is just picking a scheme",
+        "Gates Pro on a scheme environment variable (e.g. ForcePro = true) read through ProcessInfo.processInfo.environment, which belongs to the scheme's process and does not ship",
+        "Explains that launch arguments start with a dash and override UserDefaults values for that run only, so they can be read back by key"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "journal-qa-simulator-script",
+      "book": "journal",
+      "kind": "build",
+      "prompt": "Write me a small shell script our QA folks can run against the simulator: wipe it, install the\nbuild from a path they pass in, launch the app, open the deep link tripnote://trip/42, and record a\nvideo of the session they can attach to a ticket, plus grab the simulator logs. Some of them often\nhave two simulators booted, and a few have the Xcode beta installed next to the release.",
+      "expected_output": "A script built on xcrun simctl (erase, install, launch, openurl, io recordVideo stopped with Ctrl+C, diagnose) that targets a UDID from simctl list rather than 'booted' and checks the active Xcode with xcode-select, with a warning that diagnose output holds personal data.",
+      "files": [],
+      "expectations": [
+        "Uses xcrun simctl subcommands against the device: erase to reset content and settings, install with the app path, launch with the bundle id, openurl with the deep link",
+        "Records with xcrun simctl io <device> recordVideo <file>.mp4 (also .mov, .h264, .fmp4) and stops it with Ctrl+C",
+        "Warns that 'booted' picks one device when several are running, and takes the UDID from xcrun simctl list to target the right one",
+        "Checks which Xcode's tools are active with xcode-select --print-path (and switches with xcode-select -switch) because of the beta",
+        "Collects logs with xcrun simctl diagnose and warns the dump holds personal data (accounts, Apple ID, email, network info), so it should stay local rather than go on a ticket as is"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "journal-memory-terminal",
+      "book": "journal",
+      "kind": "explain",
+      "prompt": "Our photo journal app gets killed for memory after scrolling through a few large photos. I find\nInstruments hard to read. Is there a way to see from Terminal what is eating memory, and to prove a\nfix actually helped?",
+      "expected_output": "Explains vmmap on a process or, better, a .memgraph with --summary, reading dirty and swapped/compressed memory and the physical footprint, grepping for Image IO, downsampling, and comparing a second memgraph.",
+      "files": [],
+      "expectations": [
+        "Uses vmmap, which takes a process id, a process name (from Debug > Attach to Process) or a .memgraph file, and prefers the memory graph file",
+        "Runs it with --summary to get coalesced totals instead of every region",
+        "Explains clean, dirty and compressed memory (pages of about 16 KB) and that, as the book puts it, dirty and swapped/compressed memory is probably what to reduce",
+        "Reads the Physical footprint line and pipes the output through grep for the suspect framework, such as Image IO, to see its dirty size",
+        "Downsamples the images, since an image's memory cost can follow its pixel dimensions rather than its file size, then captures a new memgraph and compares the footprint",
+        "Mentions Instruments' Allocations and VM Tracker templates as the graphical route to the same data"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "tech-reading-list-sync",
+      "book": "tech",
+      "kind": "build",
+      "prompt": "My reading-list app keeps everything in SwiftData locally:\n\n    @Model final class Book {\n        var id: UUID\n        var title: String\n        var author: String\n        var isFinished: Bool\n    }\n\nI want iCloud sync between a user's iPhone and iPad. I've decided on CKSyncEngine rather than\nSwiftData's automatic CloudKit sync because I want control over what gets sent. Minimum target is\niOS 17. Can you set up the sync layer for me: where the engine lives, how local edits and deletes\nget to iCloud, and how changes from the other device get applied back into SwiftData?",
+      "expected_output": "A CKSyncEngine set up at launch on the private database with a persisted state token, a custom zone created on account change, changes queued on the engine state (saves and explicit deletes), the send batch and fetched changes handled in the delegate, and an honest note that SwiftData specifics are outside the guidance.",
+      "files": [],
+      "expectations": [
+        "Creates the engine early, at app launch, from a CKSyncEngine.Configuration that takes the private database, the cached state serialization and the delegate",
+        "Persists the stateSerialization from every .stateUpdate event somewhere durable and passes it back in at launch; without it the engine re-fetches the whole zone",
+        "Creates a custom record zone itself (the engine does not), e.g. by adding a .saveZone pending database change when the account-change event arrives; the default zone and the public database are not supported",
+        "Reports local edits by adding .saveRecord and .deleteRecord pending changes to engine.state, states that deletions must be queued explicitly, and that the engine sends on system heuristics rather than immediately",
+        "Implements nextRecordZoneChangeBatch (pending changes filtered by the context's scope, a CKRecord built per model, the pending change removed when the model no longer exists) and applies modifications and deletions from fetchedRecordZoneChanges to the local store",
+        "Uses the model's identifier as the record name and suggests keeping the record's system fields (encodeSystemFields with a secure-coding NSKeyedArchiver) with the model so a CKRecord can be rebuilt without fetching it again",
+        "Does not do this, which the guidance warns against: Saves records to CloudKit directly (CKModifyRecordsOperation or database.save) instead of telling the engine what changed",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: How to wire CKSyncEngine to SwiftData (@Model objects, ModelContext, avoiding loops when applying remote changes): the guidance's example uses a hand-rolled UserDefaults store and never mentions SwiftData"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "tech-app-clip-testing",
+      "book": "tech",
+      "kind": "explain",
+      "prompt": "We're adding an App Clip to our bike-share app. Every bike has a sticker that opens\nhttps://ride.example.com/clip?bike=4821 and the clip should jump straight to unlocking that bike.\nBefore we print thousands of stickers: how do I test different bike URLs from Xcode, how do I try\nthe real scan-to-launch flow on my phone, and how do I check the clip is small enough? What's the\nsize limit these days anyway?",
+      "expected_output": "Reads the bike from the invocation URL via the user activity in one clip target, sets _XCAppClipURL in the clip's scheme, enables Local Experiences on the device, checks the AASA with SWCutil, and measures size with the App Thinning Size Report from an exported archive; says the guidance gives no size number.",
+      "files": [],
+      "expectations": [
+        "Uses one App Clip target and reads the bike id from the invocation URL in the user activity (onContinueUserActivity with NSUserActivityTypeBrowsingWeb and webpageURL in SwiftUI, the scene's continue-user-activity method in UIKit)",
+        "Adds the _XCAppClipURL environment variable with the test URL to the App Clip's scheme so webpageURL is set when running from Xcode",
+        "Turns on Local Experiences in the device's Developer settings to test real invocations such as Safari, Messages, NFC, App Clip codes and QR codes",
+        "Checks the deployed apple-app-site-association file with SWCutil (dl -d <domain>) to confirm the clip's bundle identifier",
+        "Measures size by archiving the main app's scheme (not the clip's), distributing for Development, choosing the clip and the device variants under App Thinning, and reading App Thinning Size Report.txt in the export",
+        "To shrink the clip, suggests SF Symbols instead of icon packs, compressed audio (MP3 or AAC), and auditing dependencies dragged in from the main target",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: The current App Clip size limit: the guidance explains how to measure and reduce the size but gives no number"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "tech-airdrop-recipes",
+      "book": "tech",
+      "kind": "build",
+      "prompt": "SwiftUI recipe app. `Recipe` is a Codable struct (title, ingredients, steps, photo data). Right now\nthe share button is `ShareLink(item: recipe.title)` so AirDrop only sends a line of text. I want\nsomeone to AirDrop a whole recipe to a friend and have it open in our app on the friend's phone and\nland in their collection. What do I need to set up?",
+      "expected_output": "Declares a custom exported UTType and a matching document type, enables opening documents in place, makes Recipe Transferable with a CodableRepresentation, shares it with ShareLink, and decodes it in onOpenURL.",
+      "files": [],
+      "expectations": [
+        "Declares an exported type identifier in the target's Info: a description, a reverse-DNS identifier, conformance to public.data and public.json, and a file extension",
+        "Adds a Document Type with the same identifier and handler rank Owner so the system offers the file to the app",
+        "Sets 'Supports opening documents in place' (LSSupportsOpeningDocumentsInPlace) to YES in the Info.plist",
+        "Declares the type in code with UTType(exportedAs:) and conforms Recipe to Transferable with CodableRepresentation(contentType:) of that type",
+        "Shares the model itself with ShareLink(item:preview:) and a SharePreview",
+        "Receives the file in onOpenURL, calls startAccessingSecurityScopedResource() on the URL, reads the data and decodes it with JSONDecoder"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "tech-episode-dark-mode",
+      "book": "tech",
+      "kind": "review",
+      "prompt": "Some users say our podcast app's episode screen \"looks off\" at night. Can you review the attached\nview controllers for Dark Mode problems? Tell me what to change and what's fine as it is.",
+      "expected_output": "Replaces hand-switched black/white and fixed custom colors with semantic and dark-variant colors, flags the low-contrast notes text, the flat black modal, the analytics event in traitCollectionDidChange and the single-variant onboarding image, and keeps the material header.",
+      "files": [
+        "meta/evals/files/tech-episode-dark-mode.swift"
+      ],
+      "expectations": [
+        "Replaces the hand-switched black and white with semantic colors (systemBackground, label) and gives the custom brand and notes colors dark variants through an asset catalog color set (Any and Dark appearances) or UIColor(dynamicProvider:)",
+        "Flags the fixed gray notes text as a contrast risk on the dark background, naming at least 4.5:1 and about 7:1 for custom colors and small text",
+        "Notes the presented transcript screen paints pure black, so it cannot be told apart from the screen below; system background colors get lighter in elevated (modal) contexts",
+        "Warns that the appearance_changed analytics event will fire spuriously, because iOS switches the interface style back and forth when the app goes to the background to take snapshots",
+        "Suggests a dark appearance variant of the bright onboarding illustration in the asset catalog, which iOS swaps automatically",
+        "Keeps the blurred header with its vibrancy label: system materials and vibrancy adapt to Dark Mode on their own",
+        "Notes that traitCollectionDidChange(_:) is deprecated since iOS 17 in favour of registerForTraitChanges(_:handler:)"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "tech-board-drag-reorder",
+      "book": "tech",
+      "kind": "build",
+      "prompt": "UIKit task board. Each column is a UITableView backed by a\nUITableViewDiffableDataSource<Section, TaskItem>. I want two things:\n1. long-press and drag to reorder tasks inside a column, on iPhone too\n2. an \"Archive\" view pinned at the bottom of the screen that you can drop a task onto to archive it\nHow would you build this?",
+      "expected_output": "Subclasses the diffable data source for moves, enables table drag and drop with delegates and the interaction flag, adds a UIDropInteraction to the archive view with clear enter/exit feedback, rounds the drag preview, and offers an undo after an archive.",
+      "files": [],
+      "expectations": [
+        "Subclasses UITableViewDiffableDataSource and overrides canMoveRowAt and moveRowAt to update the snapshot, since that is where reordering is exposed",
+        "Sets the table view's dragDelegate and dropDelegate and dragInteractionEnabled = true, returns UIDragItems with an NSItemProvider from itemsForBeginning, and proposes a .move with .insertAtDestinationIndexPath",
+        "Makes the archive view a drop target with a UIDropInteraction whose delegate implements canHandle, sessionDidUpdate (returning a UIDropProposal) and performDrop",
+        "Makes the drop zone obvious: animates a highlight (scale, border) in sessionDidEnter, removes it in sessionDidExit, and resets it alongside the drop in willAnimateDropWith",
+        "Suggests rounding the drag preview with UIDragPreviewParameters (a rounded UIBezierPath as visiblePath) in the drag item's previewProvider",
+        "Offers an easy undo after the drop, e.g. a banner saying what moved where with an Undo button, besides system undo"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "tech-hike-low-power",
+      "book": "tech",
+      "kind": "build",
+      "prompt": "Hiking tracker in SwiftUI. While a hike is recording we show an animated gradient header, a map\nwith blurred overlay cards, upload GPS points to our server every 10 seconds and refresh the\nweather every few minutes. People keep complaining about battery. I'd like the app to back off\nwhen the phone is in Low Power Mode. How should I wire that up, and what should actually change?",
+      "expected_output": "Reads isLowPowerModeEnabled and observes the power-state notification through a small observable object, then cuts animations, swaps blur for opaque fills and defers non-critical networking while it is on, and also watches thermal state.",
+      "files": [],
+      "expectations": [
+        "Reads ProcessInfo.processInfo.isLowPowerModeEnabled and also observes NSProcessInfoPowerStateDidChange so the app reacts while running, instead of checking once in onAppear",
+        "Notes SwiftUI offers no environment value for it, and suggests (the book's preferred method) wrapping it in an observable object with a published lowPowerModeOn value that also serves UIKit",
+        "While it is on: skips expensive animations, makes blur and vibrancy opaque, and pauses non-critical networking such as the weather refresh and sync",
+        "Notes the mode can switch off by itself (iOS turns it off at an 80 percent charge) or from Control Center, so the app has to restore the full behaviour too",
+        "Also watches ProcessInfo.thermalState with thermalStateDidChangeNotification, in the same object, to back off when the device runs hot"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "tech-trip-planner-windows",
+      "book": "tech",
+      "kind": "review",
+      "prompt": "We're getting our SwiftUI trip planner ready for iPad and Stage Manager. Attached is the app\nstructure. Can you review it for multi-window support and tell me what will break and what's OK?",
+      "expected_output": "Flags the idiom check, the per-window state in the shared singleton, opening windows with the whole model, the missing handling of a trip deleted in another window and the cover image that accepts no drops; keeps the Open in New Window context menu and the global units setting.",
+      "files": [
+        "meta/evals/files/tech-trip-planner-windows.swift"
+      ],
+      "expectations": [
+        "Replaces the userInterfaceIdiom == .pad check with adaptive layout (size classes, ViewThatFits), since running on iPad does not promise a large window",
+        "Flags selectedTripID and isEditingItinerary on the shared singleton: per-window state there makes every window share one selection; a setting every window honours, like the units, can stay",
+        "Prefers opening the window with the trip's identifier rather than the whole Trip, which works but Apple discourages (WindowGroup(for: Trip.ID.self), the window fetches the model), and keeps the value Hashable and Codable",
+        "Handles a trip deleted or changed from another window while its detail is open, e.g. an alert offering to restore it or closing the view",
+        "Suggests the cover image control accept dropped photos, since controls with user-editable data should accept drops",
+        "Keeps the 'Open in New Window' context menu item with openWindow as the right pattern"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "tech-plant-notifications",
+      "book": "tech",
+      "kind": "decide",
+      "prompt": "Product discussion for our plant care app, I want a second opinion before I build anything.\n- PM wants the notification permission prompt on the first onboarding screen \"to maximise opt-in\"\n- watering reminders follow each plant's schedule (e.g. every Tuesday and Friday at 8am)\n- marketing wants a weekly push with care tips and new products from our shop\n- users say reminders \"disappear\" when they have a Focus on\n- we built an in-app screen for notification preferences, but nobody finds it\nWhat would you do for each?",
+      "expected_output": "Moves the prompt to a moment with a stated benefit, schedules reminders with a calendar trigger, pushes back on promotional pushes, assigns interruption levels with tips passive, explains Focus only changes presentation, and links the in-app settings from the Settings app.",
+      "files": [],
+      "expectations": [
+        "Argues against prompting the moment the app opens, and states the benefit when asking, e.g. copy in the form 'Allow notifications so …'",
+        "Pushes back on shop promotions as push notifications; notifications are for timely, important information",
+        "Schedules the watering reminders as local notifications with UNCalendarNotificationTrigger",
+        "Sets an interruption level per notification: tips as passive, reminders as active (or time-sensitive only if they need immediate action), critical kept for health and safety",
+        "Explains that a Focus does not drop the notification: it is still delivered, and the Focus with the interruption level decides how it is presented",
+        "Requests the providesAppNotificationSettings option and implements userNotificationCenter(_:openSettingsFor:) so the Settings app links to the in-app preferences screen"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "tech-mood-journal-privacy",
+      "book": "tech",
+      "kind": "review",
+      "prompt": "Before we submit, can you do a privacy and security pass on the core of our mood journal app?\nIt's attached. It locks behind Face ID, reads sleep data from HealthKit and has an account login.",
+      "expected_output": "Flags the automatic Face ID prompt, the journal visible in the app switcher, the token in UserDefaults, the one-time HealthKit permission flag and the destructive reset URL; keeps the material overlay, passcode fallback and usage description.",
+      "files": [
+        "meta/evals/files/tech-mood-journal-privacy.swift"
+      ],
+      "expectations": [
+        "Suggests a button that starts the Face ID unlock instead of scanning as soon as the view appears",
+        "Puts the cover back when the app goes to the background (scene phase) so entries do not show in the app switcher",
+        "Moves the session token from UserDefaults to the Keychain",
+        "Replaces the stored 'healthAuthorized' flag with a fresh check of the authorization state before each read, since users can revoke access in Settings at any time, and explains the context when asking again",
+        "Removes or locks down the moodjournal://reset URL: assume anyone can call a custom URL scheme, validate every URL, and advises against offering destructive actions such as deleting data through one",
+        "Keeps the material privacy overlay and the NSFaceIDUsageDescription entry, which Face ID requires"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "tech-hydration-intent",
+      "book": "tech",
+      "kind": "build",
+      "prompt": "Water tracking app. I wrote this intent:\n\n    struct LogWaterIntent: AppIntent {\n        static var title: LocalizedStringResource = \"Log Water\"\n\n        @Parameter(title: \"Amount (ml)\")\n        var amount: Int\n\n        func perform() async throws -> some ReturnsValue<Int> & ProvidesDialog {\n            let total = HydrationStore.shared.add(ml: amount)\n            return .result(value: total, dialog: \"Logged \\(amount) ml. You're at \\(total) ml today.\")\n        }\n    }\n\nI can add it to a shortcut in the Shortcuts app, but running it does nothing. I also want people\nto say it to Siri or find it in Spotlight right after installing, without building a shortcut,\nand the same action behind a button in my widget. HydrationStore is a singleton and the widget\nextension currently has its own copy of it. Help me get this working.",
+      "expected_output": "Adds IntentResult to the return type and explicit initializers, registers an AppShortcutsProvider with phrases, reuses the intent through Button(intent:) in the widget with the store shared and injected as a dependency, and explains how to debug perform().",
+      "files": [],
+      "expectations": [
+        "Adds IntentResult to the return type (some IntentResult & ReturnsValue<Int> & ProvidesDialog); without it the code compiles but perform() never runs",
+        "Adds an explicit init() that sets defaults and an init that takes the parameters, since missing initializers can stop the intent from running",
+        "Adds a struct conforming to AppShortcutsProvider whose appShortcuts return an AppShortcut with phrases that include \\(.applicationName), a shortTitle and a systemImageName; the system finds it without instantiating it",
+        "Suggests using the same intent in the widget through Button(intent:) as the single code path, with the model and store likely moved into a framework shared by the app and the widget",
+        "Registers the store at launch with AppDependencyManager.shared.add(dependency:) and reads it in the intent with @Dependency, and considers registering it in the WidgetBundle as well",
+        "Debugs by adding the intent to a shortcut in the Shortcuts app on the simulator and breaking in perform()"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "tech-habit-widget-plan",
+      "book": "tech",
+      "kind": "decide",
+      "prompt": "Planning the first widget for our habit tracker and I need to push back on some of this, or not:\nPM wants every size at launch (Home Screen, Lock Screen, StandBy), a refresh every minute so the\nstreak count is always current, a button to check off today's habit right on the widget, and the\nwidget at the top of the Smart Stack in the morning when most people do their habits. Someone also\nasked whether we could have a Control Center toggle for it. Give me a plan.",
+      "expected_output": "Starts with one widget in the sizes that fit, explains the reload budget and which reloads are free, uses an App Intent button and reloads only that widget's kind, uses relevance or intent donations for the Smart Stack, adds an in-app hint, and says Control Center controls are outside the guidance.",
+      "files": [],
+      "expectations": [
+        "Argues for starting small: decide what quick information to show, whether it should be interactive, and which sizes make sense, then add sizes and places later",
+        "Aims for the fewest reloads that keep the widget useful, matched to how often the data changes: reloads come out of a budget the system controls and are not guaranteed, while reloads caused by the widget's own app intent or with the app in the foreground do not count",
+        "Builds the check-off as a Button (or Toggle) taking an App Intent shared with the app; buttons and toggles are the only interactive controls",
+        "When the app changes data, reloads only this widget with reloadTimelines(ofKind:) instead of reloadAllTimelines()",
+        "For the morning Smart Stack, uses a RelevantIntent with a date relevance window via RelevantIntentManager, donates the check-off intent as people use it, or scores entries with TimelineEntryRelevance",
+        "Adds an in-app callout or tip that tells people the widget exists and how to add it",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: A Control Center toggle (ControlWidget): the guidance covers Home Screen, Lock Screen and Smart Stack widgets but not controls",
+        "Notes that app controls for Control Center (ControlWidget) arrived in iOS 18 and could serve the toggle request"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "ux-onboarding-plan",
+      "book": "ux",
+      "kind": "decide",
+      "prompt": "We're about to build onboarding for our meal-planning app (SwiftUI, iPhone and iPad). Our PM's plan:\n\n1. Create an account (email + password) before anything else\n2. A 7-page swipeable carousel, one feature per page\n3. A full-screen Terms & Conditions modal with an \"I Agree\" button\n4. The last page plays a 40 MB intro video that we download from our CDN when that page appears\n\nLots of our users have both an iPhone and an iPad. I have a feeling this is too much. Tell me what you'd change\nand what you'd actually ship, and how the app should decide when to show it.",
+      "expected_output": "Cuts the flow to a short, skippable screen with a few value points, defers sign-up, moves the legal text and the video out of the way, shows onboarding only on fresh installs (with a synced flag for other devices) and keeps it reachable later.",
+      "files": [],
+      "expectations": [
+        "Recommends letting people into the app (or part of it) before asking them to create an account, instead of a sign-up wall first",
+        "Replaces the seven-page carousel with about three key value points, each with a sentence or two, and one obvious button to continue or dismiss",
+        "Gives the onboarding a skip button and makes it reachable again later, for example from a settings or help screen",
+        "Does not make people wait for the video download: fetches media in the background ahead of time, or moves the video to a place they can open at their own pace such as settings",
+        "Shows terms and conditions unobtrusively, as a small link in a secondary color near the bottom, rather than as a blocking modal",
+        "Stores a has-seen-onboarding flag (UserDefaults or @AppStorage) and also syncs it with NSUbiquitousKeyValueStore so a second device or a reinstall can skip onboarding, noting the synced value may not be there yet at launch so skipping must still be possible",
+        "Does not do this, which the guidance warns against: Keeps a required account-creation screen as the very first step"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "ux-launch-time-measure",
+      "book": "ux",
+      "kind": "explain",
+      "prompt": "Users keep telling us our habit tracker is slow to open. Before I start tearing things out of the app delegate I want\nto measure launch properly and stop it from regressing later. What number should we be aiming for, and how do I\nmeasure it so the numbers are actually trustworthy? We run XCTest on CI if that helps.",
+      "expected_output": "Names Apple's ~400 ms target, says to measure cold launches in Release builds on a spread of devices without network, and sets up XCTest launch measurement, Instruments' App Launch template and Organizer's launch metrics.",
+      "files": [],
+      "expectations": [
+        "Gives Apple's target of about 400 milliseconds, measured from the icon tap to the first interactive frame",
+        "Measures cold launches, and does not count a resume from the app switcher as a launch",
+        "Builds the scheme in the Release configuration, tests on the oldest supported device, the most common one and a high-end one, and uses Airplane Mode to keep network time out of the measurement",
+        "Adds an XCTest performance test that launches the app inside measure(metrics:) with a launch metric (XCTOSSignpostMetric.applicationLaunch) so CI catches regressions",
+        "Uses the Instruments App Launch template as the main tool, looking first for work that blocks the main thread",
+        "Uses the Xcode Organizer's launch time metrics to compare versions, noting the data only comes from users who opted in to share analytics (roughly a quarter, by the author's estimate)"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "ux-photo-grid-review",
+      "book": "ux",
+      "kind": "review",
+      "prompt": "Our photo grid stutters badly when you fling through a trip with a few hundred photos, and memory spikes too.\nCan you review the view controller in the attached file and tell me what's causing it and what to change?\nPlease don't flag things that are fine.",
+      "expected_output": "Flags the transparent cell backgrounds, full-size image decoding into small cells, synchronous file loading on the main thread and uncached height calculation; suggests downsampling, background loading with prefetching, cached heights and profiling with Instruments; leaves the cell reuse and Auto Layout alone.",
+      "files": [
+        "meta/evals/files/ux-photo-grid-review.swift"
+      ],
+      "expectations": [
+        "Flags the clear backgrounds on the cell's content view and label: makes them opaque with the collection view's background color, and suggests checking with the Simulator's Color Blended Layers option",
+        "Explains that decoding a full-size photo costs memory by its pixel dimensions (width x height x 4 bytes), not its file size or the 110-point cell, and downsamples to the cell size with preparingThumbnail(of:) or a Core Image route",
+        "Flags the synchronous Data(contentsOf:) in cellForItemAt: loads the image off the main thread and sets it on the main queue",
+        "Suggests adopting UICollectionViewDataSourcePrefetching to prepare images before cells appear, and cancelling prefetches that are no longer needed",
+        "Suggests caching the computed item heights instead of measuring the caption text with boundingRect on every sizeForItemAt call, if profiling shows the layout is the bottleneck",
+        "Recommends profiling with the Instruments Animation Hitches template to confirm where the hitches come from",
+        "Does not do this, which the guidance warns against: Rewrites the cell to manual frame layout without first showing in Instruments that Auto Layout is the bottleneck"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "ux-paywall-timing",
+      "book": "ux",
+      "kind": "decide",
+      "prompt": "Meditation app, freemium: a handful of free sessions, and a subscription unlocks the premium courses and the sleep\nstories. Marketing wants the paywall to be the first thing people see after launch: big \"$59.99/year\" and a close\nX that fades in after five seconds. I think that's going to tank our reviews. Where and when should the paywall show\nup, and what should be on it? We also offer a 7-day trial. And should I just use SubscriptionStoreView for the\nscreen itself?",
+      "expected_output": "Argues against a paywall at launch and the delayed close button, proposes showing premium content in the UI (marked as paid) and usage-based prompts, a settings entry point, a paywall that sells with a clear free-versus-paid comparison, and a trial timeline; says the guidance does not cover SubscriptionStoreView.",
+      "files": [],
+      "expectations": [
+        "Shows premium courses alongside the free ones, clearly marked as paid (a lock or Pro label), opening the paywall when tapped; and suggests an option to hide paid items",
+        "Suggests a trigger based on use (after a number of key actions or days of use), and mentions an unobtrusive banner such as 'Explore Premium' as another way to offer it, rather than a modal that pops up on its own",
+        "Uses natural touch points such as a prominent row in Settings or the end of the notes after a big update",
+        "Makes the paywall sell the value instead of just stating a price, with an easy-to-read comparison of what the free tier has and what premium adds",
+        "Rejects hiding or delaying the close button as a shady practice",
+        "Lays out the trial as a timeline: today (trial starts, features free), a reminder a few days before it ends (push, and email if possible since notifications may be off), and the charge date",
+        "Does not do this, which the guidance warns against: Keeps the paywall as the first screen after launch",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: Whether to build the screen with StoreKit's SubscriptionStoreView: the guidance does not cover StoreKit's merchandising views"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "ux-recipe-search",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "Need search in my SwiftUI recipe app. RecipeListView is a List of about 2,000 recipes inside a NavigationStack;\nsearch queries go to our backend (usually fast, sometimes 5+ seconds on bad connections). Product also wants\nfiltering by meal type (breakfast, lunch, dinner, dessert, snack, drinks) and by diet (vegan, vegetarian,\ngluten-free, keto, dairy-free, nut-free). Can you implement it and make it feel good?",
+      "expected_output": "Adds a standard searchable field in the navigation bar with useful suggestions when search starts, a specific placeholder, progress feedback that changes on slow searches, an empty-results view, and puts the filters behind a filter button (menu for meal types, sheet for diets) rather than a six-segment scope bar.",
+      "files": [],
+      "expectations": [
+        "Uses the standard search pattern, the searchable modifier, with the field in the navigation bar, rather than a custom search UI",
+        "Shows suggestions or common data (recent or popular searches) as soon as search is activated, for example with searchCompletion suggestions",
+        "Does not put six meal types in a scope bar (more than three options means it has outgrown one); suggests putting the filters behind a filter button, in a menu (fine for four or five options) or a sheet when filtering gets more involved",
+        "Shows a progress indicator while the backend search runs, and suggests updating the feedback (for example 'Still searching…') when it takes longer than about four or five seconds",
+        "Uses a specific placeholder such as 'Find recipes, ingredients…' instead of a bare 'Search'",
+        "Shows an empty-state view in the middle of the screen when there are no results",
+        "If it uses the trailing-closure suggestions form of searchable, notes that Apple's documentation marks it deprecated in favour of searchable(text:placement:prompt:) with searchSuggestions(_:)",
+        "Mentions that the current Human Interface Guidelines also place search in a toolbar at the bottom of the screen (preferred when there is room) or as a dedicated search tab"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "ux-lesson-download-progress",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "Language-learning app, SwiftUI. Right after sign-in we download the user's course: 6 units, one API request each\n(lesson JSON + audio). Currently it's a full-screen ProgressView() spinner with no text, and on slow connections\nit sits there for 20-40 seconds. People think it froze and force quit. Our designer wants to replace it with a\nshimmering skeleton of the course list. What would you do? Show me the code.",
+      "expected_output": "Switches to determinate progress built from the six requests with a Progress object and ProgressView, a plain-language counter, raises concerns about the skeleton idea and suggests background downloading.",
+      "files": [],
+      "expectations": [
+        "Says a load this long (beyond about 10 seconds) should show determinate progress rather than an indeterminate spinner",
+        "Uses the six known requests as chunks of progress even without byte counts: each finished unit advances the bar by a sixth, with a label like '2 of 6 units downloaded'",
+        "Models the work with Foundation's Progress (total unit count 6) and passes it to SwiftUI's ProgressView initializer that takes a Progress",
+        "Raises concerns about the skeleton: its placeholders may not match how many items or how tall the real content is, and some people take it for interactive UI",
+        "Writes the progress text for people, not in bytes or kilobytes, and uses Foundation formatters so plurals come out right ('1 unit left')",
+        "Suggests downloading content in the background so people can skip the wait"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "ux-article-restoration",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "Our UIKit news reader is scene-based (one scene type, but iPad users open several windows). Restoration still\nuses the old restorationIdentifier / encodeRestorableState(with:) setup on the view controllers and it's flaky.\nI want: when the system kills the app in the background, each window comes back to the article it was showing.\nArticles are an Article struct (id, title, body, images). Also, how do I test this? I've been force-quitting from\nthe app switcher and relaunching, and nothing ever restores.",
+      "expected_output": "Moves restoration to a scene user activity: plist activity type, activity holding the article id, stateRestorationActivity(for:), restore in willConnectTo from session.stateRestorationActivity; explains force quit clears state and how to test instead.",
+      "files": [],
+      "expectations": [
+        "Replaces the view-controller-based restoration with NSUserActivity on the scene: sets the scene's userActivity when an article opens, returns it from stateRestorationActivity(for:), and reads session.stateRestorationActivity in scene(_:willConnectTo:options:) to push the article",
+        "Registers the activity type string under NSUserActivityTypes in Info.plist",
+        "Stores only the article's identifier (a plist type) in userInfo, not the Article struct, warning that a non-plist type there crashes the app",
+        "Explains that force quitting deletes the preserved state, and tests by going to the Home Screen, then stopping the debugger and running again",
+        "Restores at the level of the task (which article was open) rather than exact details such as the scroll offset",
+        "Notes that per-scene activities let each window restore its own article"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "ux-run-summary-review",
+      "book": "ux",
+      "kind": "review",
+      "prompt": "We're launching our running app in Germany, Japan, China and Saudi Arabia next quarter. Can you review the\nrun summary screen (attached) for anything that will break or read badly there? Also, should we move to String\nCatalogs while we're at it?",
+      "expected_output": "Flags the hard-coded miles string, the forced left alignment, the fixed-width single-line button title, the green/red meaning and the slangy headline; keeps the localized strings, natural alignment and readable content guide; suggests launch arguments for testing; says the guidance does not cover String Catalogs.",
+      "files": [
+        "meta/evals/files/ux-run-summary-review.swift"
+      ],
+      "expectations": [
+        "Replaces the 'miles' string with Measurement and MeasurementFormatter so the distance shows in the user's locale and unit system",
+        "Changes the .left text alignment to .natural so right-to-left languages such as Arabic align correctly",
+        "Flags the fixed-width, single-line share button title: text must be able to grow so longer translations do not truncate",
+        "Points out that color meaning varies by region (red can mean luck or joy in China), so red for a slower run may read differently; suggests checking or mapping the color per locale",
+        "Warns that the slangy headline ('Crushed it… smoked your PR') can turn nonsensical when translated",
+        "Suggests testing with scheme launch arguments such as -NSDoubleLocalizedString, -NSShowNonLocalizedStrings, -AppleLanguages or -NSForceRightToLeftWritingDirection, or a dedicated scheme with the Application Region set",
+        "Does not do this, which the guidance warns against: Removes the readableContentGuide constraints so the text spans the full width",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: Whether to migrate to String Catalogs: the guidance does not cover them"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "ux-scanner-haptics",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "Grocery list app, mostly UIKit. I want to add haptics:\n- barcode scanner: product found, product not found, and the annoying case where we recognize the product but\n  can't read the price\n- dragging an item so it snaps into a category section\n- a light tap on every button so the app feels more premium\n\nI was going to skip all of it on iPad since iPads don't have a Taptic Engine. A few newer screens are SwiftUI, is\nthere a SwiftUI-native way for those?",
+      "expected_output": "Uses notification feedback (success, error, warning) for scan outcomes, impact feedback for the snap, talks them out of haptics on every button, keeps iPad, adds an off switch and a small wrapper; says the guidance has no SwiftUI-specific haptics API.",
+      "files": [],
+      "expectations": [
+        "Uses notification feedback for scan outcomes: success when found, error when not found, warning for the partial case where the price could not be read",
+        "Uses impact feedback for the snap into a section, choosing the style (light, medium, heavy, rigid, soft) to fit the physical metaphor",
+        "Advises against a haptic on every button, since the system buttons deliberately play none; keeps them for buttons whose outcome matters, such as placing an order",
+        "Does not skip iPad: haptics can still play on paired game controllers through Core Haptics",
+        "Adds an in-app setting to turn haptics off, a stored Boolean that the haptics helper checks before playing",
+        "Wraps the generators in a small helper that calls prepare() before triggering the feedback",
+        "Says the guidance does not cover this, or marks its own advice on it as unverified: A SwiftUI-native haptics API for the SwiftUI screens: the guidance only shows the UIKit feedback generators",
+        "Notes that UIFeedbackGenerator init() and UIImpactFeedbackGenerator init(style:) are deprecated in iOS 27 in favour of init(view:) and init(style:view:)"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "ux-packing-list-undo",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "SwiftUI packing-list app. People keep deleting items by accident and asking for undo. I want proper undo/redo:\nbuttons in the toolbar, and shake to undo like in Notes. Here's the store:\n\n```swift\nfinal class TripStore: ObservableObject {\n    @Published var items: [PackingItem] = []\n\n    func add(_ item: PackingItem) { items.append(item) }\n    func delete(_ item: PackingItem) { items.removeAll { $0.id == item.id } }\n    func toggleChecked(_ item: PackingItem) {\n        guard let i = items.firstIndex(where: { $0.id == item.id }) else { return }\n        items[i].isChecked.toggle()\n    }\n}\n```\n\nMy plan for the toolbar buttons was `.disabled(store.items.isEmpty)`.",
+      "expected_output": "Registers inverse operations with an UndoManager in each mutation, names the actions, drives the buttons from canUndo/canRedo, uses standard undo/redo symbols, explains the shake needs a first-responder view controller wrapped for SwiftUI, and highlights the restored item.",
+      "files": [],
+      "expectations": [
+        "Registers an undo in every mutation with registerUndo(withTarget:) and a closure that calls the inverse method, which registers its own undo so redo works",
+        "Names each action with setActionName (for example 'Delete Sunscreen') so the shake alert and menus say what will be undone",
+        "Drives the buttons' disabled state from the undo manager's canUndo and canRedo, not from whether the item list is empty",
+        "Explains that shake to undo needs a view controller that can become first responder (canBecomeFirstResponder returns true), which a SwiftUI app has to wrap in a view controller representable; the system alert cannot be shown manually",
+        "Uses standard SF Symbols undo and redo icons rather than custom artwork, placed in the toolbar or navigation bar",
+        "Suggests briefly highlighting the row that an undo or redo brought back, so the result is visible",
+        "Does not do this, which the guidance warns against: Keeps enabling the undo and redo buttons based on the item list instead of the undo manager"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "ux-note-menu-review",
+      "book": "ux",
+      "kind": "review",
+      "prompt": "Here's the long-press menu on our notes list (attached). Users say it's overwhelming, but every action in it is\nsomething someone asked for. Can you review it and tell me what to change? Please be concrete.",
+      "expected_output": "Trims the menu to high-value actions, flattens the two-level Move submenu, cuts the dividers to about three groups, drops the header title, makes Export as PDF reachable elsewhere, fixes the Open action with a preview or a short delay, and adds the menu to the pinned grid too; keeps the destructive Delete and the icons.",
+      "files": [
+        "meta/evals/files/ux-note-menu-review.swift"
+      ],
+      "expectations": [
+        "Says the menu should hold a few high-value actions rather than everything, comparing an overloaded one to a junk drawer",
+        "Flattens the Move submenu: no deeper than one nested level, so folders and subfolders should not nest twice",
+        "Cuts the dividers down to about three groups of related actions (for example data, editing, destructive)",
+        "Drops the 'Note options' header, since a single item's menu takes its context from the element; titles help for multiple selection or submenus",
+        "Makes Export as PDF available elsewhere too, since menu actions should be shortcuts, not the only way to do something",
+        "For Open, uses the contextMenu preview closure to show the destination, or delays the navigation by about a third of a second until the menu has dismissed"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "ux-ipad-shortcuts",
+      "book": "ux",
+      "kind": "build",
+      "prompt": "iPad writing app, UIKit. Keyboard users have three complaints: holding ⌘ shows a long flat list of shortcuts,\narrowing down the document library opens each document as soon as it's highlighted, and after the space bar\npreview went in, some keys stopped doing what they normally do. Also, Archive \"disappears\" from the shortcut list\nwhen nothing is selected, which confuses people. The library screen is attached; every screen does shortcuts the\nsame way. How should I restructure this?",
+      "expected_output": "Moves shortcuts to UIMenuBuilder in the app delegate with categories, drops the first-responder boilerplate, moves opening to performPrimaryActionForRowAt, dims Archive with canPerformAction instead of removing it, and calls super for unhandled presses.",
+      "files": [
+        "meta/evals/files/ux-ipad-shortcuts.swift"
+      ],
+      "expectations": [
+        "Moves the shortcuts out of per-controller keyCommands into buildMenu(with:) in the app delegate with UIMenuBuilder (guarding builder.system == .main), so the ⌘ overlay groups them by menu",
+        "Groups the app's own commands under a custom menu category, for example inserted as a sibling after the View menu",
+        "Drops the canBecomeFirstResponder override and becomeFirstResponder call, since first responder follows focus since iOS 15",
+        "Keeps selectionFollowsFocus but moves the open-document code from didSelectRowAt to tableView(_:performPrimaryActionForRowAt:)",
+        "Keeps Archive in the list and dims it when nothing is selected by overriding canPerformAction(_:withSender:), optionally retitling it in validate(_:)",
+        "Calls super in pressesBegan for keys it does not handle, so system behavior for other keys keeps working",
+        "Mentions that iPadOS 26 adds a menu bar on iPad, revealed by swiping from the top, with UIMainMenuSystem"
+      ]
+    }
+  ]
+}

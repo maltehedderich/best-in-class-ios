@@ -1,0 +1,109 @@
+book: cross
+tasks:
+  - id: cross-journal-continuity
+    kind: build
+    frameworks: [swiftui]
+    chapters: [tech-spotlight, ux-handoff]
+    prompt: |
+      Our journaling app runs on iPhone, iPad and Mac (SwiftUI everywhere). Two features for the next release:
+
+      1. Every journal entry should be findable in system Spotlight search, including old entries the user
+         hasn't opened on this device, and tapping a result should open that entry.
+      2. Handoff: if I'm writing an entry on my iPhone, my Mac should offer to continue it.
+
+      My plan was a single NSUserActivity per entry: encode the whole `Entry` struct (title, body, photos as
+      Data, tags) to JSON, put it in userInfo, set isEligibleForSearch and isEligibleForHandoff, and make it
+      current when the entry view appears. I tried the Handoff part with my iPhone and my work Mac and nothing
+      showed up. What's the right setup?
+    expected_output: "Indexes all entries with Core Spotlight and links them to a lightweight, versioned user activity carrying only an identifier, declared in Info.plist and handled on the receiving side, and explains why Handoff did not appear."
+    key_points:
+      - point: "Indexes every entry with Core Spotlight (CSSearchableItem in CSSearchableIndex), because a user activity generally gets indexed only once the user has viewed the content, while Core Spotlight can index anything at any time"
+        cite: "[@tech-spotlight p.1331]"
+        distinctive: true
+      - point: "Uses both APIs together and links them by setting relatedUniqueIdentifier on the activity's CSSearchableItemAttributeSet to the searchable item's identifier"
+        cite: "[@tech-spotlight pp.1331-1333]"
+        distinctive: true
+      - point: "Always sets displayName on the attribute set, since an item without it may not show up in Spotlight at all"
+        cite: "[@tech-spotlight p.1328]"
+        distinctive: true
+      - point: "Puts only an identifier (optionally with a payload version number) in the activity's userInfo instead of the encoded entry: an activity carries at most about 3 KB, and the receiver only needs enough to route to the entry"
+        cite: "[@ux-handoff p.916; @ux-handoff pp.922-923]"
+        distinctive: true
+      - point: "Declares the activity type (reverse-DNS) under NSUserActivityTypes in Info.plist, advertises it with .userActivity and handles it with .onContinueUserActivity, including CSSearchableItemActionType for Spotlight taps"
+        cite: "[@ux-handoff p.917; @ux-handoff p.921; @tech-spotlight p.1329]"
+        distinctive: false
+      - point: "Lists the Handoff prerequisites among the likely causes of the failed test: the same Apple ID on both devices, apps signed by the same team, Bluetooth and Wi-Fi (next to the oversized payload and a missing NSUserActivityTypes entry)"
+        cite: "[@ux-handoff p.915]"
+        distinctive: false
+    avoid:
+      - point: "Keeps the whole encoded entry, photos included, in the activity's userInfo"
+        cite: "[@ux-handoff p.923]"
+
+  - id: cross-streak-celebration
+    kind: decide
+    frameworks: [swiftui]
+    chapters: [design-playfulness, ux-micro-animations, a11y-preferences]
+    prompt: |
+      Product wants our habit tracker to feel more fun. The pitch from yesterday's meeting:
+
+      - every time you check off a habit: a 2.5 second full-screen confetti burst with the mascot bouncing,
+        over a blurred copy of the screen
+      - streak history moves behind the habit card and you reveal it by tilting the phone (no button,
+        "keeps the UI clean")
+      - on New Year's Day the mascot wears a party hat
+
+      In a couple of views we already copy-paste the same two checks for Reduce Motion and Reduce
+      Transparency before animating, and the confetti will need them too. Which of these ideas would you
+      keep, what would you change, and how would you structure the SwiftUI side?
+    expected_output: "Keeps the playful ideas that stay out of the way, shortens and tones down the per-check-off animation, gives the tilt reveal a conventional path, and folds the repeated accessibility checks into a custom environment key."
+    key_points:
+      - point: "Suggests a much shorter check-off animation, ideally under a second as the guidance advises for micro animations, instead of a 2.5-second takeover"
+        cite: "[@ux-micro-animations pp.797-798]"
+        distinctive: true
+      - point: "Warns that playful touches must not get in the way: too many of them become annoying and a roadblock for people who opened the app to get something done"
+        cite: "[@design-playfulness p.557; @design-playfulness p.559]"
+        distinctive: true
+      - point: "Rejects tilt as the only way to reach streak history: a playful interaction must not hide something important and needs a conventional alternative such as a swipe or a button"
+        cite: "[@design-playfulness p.557]"
+        distinctive: true
+      - point: "Keeps the New Year's party hat as a harmless novelty that can be ignored"
+        cite: "[@design-playfulness pp.558-559]"
+        distinctive: false
+      - point: "Lets the check-off animation do more than one job, for example confirming the action and showing the new streak count"
+        cite: "[@ux-micro-animations pp.798-799]"
+        distinctive: true
+      - point: "Suggests a custom EnvironmentKey (an EnvironmentValues extension) that combines Reduce Motion and Reduce Transparency, instead of repeating both checks in every view"
+        cite: "[@a11y-preferences pp.285-287]"
+        distinctive: true
+
+  - id: cross-grocery-quick-actions
+    kind: build
+    frameworks: [swiftui]
+    chapters: [tech-quick-actions, ux-sf-symbols]
+    prompt: |
+      Add Home Screen quick actions (long press on the app icon) to our SwiftUI grocery app. We want:
+      "New List" always, "Reorder" (repeats your last delivery order; you need an account for that, the app
+      also has a guest mode), and one action per recently opened list. I was going to keep only the 3 most
+      recent lists so we never go over the limit. We have no AppDelegate or SceneDelegate, it's a pure
+      SwiftUI App. The designer wants SF Symbols for the icons, can we use any symbol we like? And what should
+      the actions be called, I was thinking "New", "Reorder", and the list names.
+    expected_output: "Sets up static and dynamic shortcut items, handles them through an app delegate adaptor and a scene delegate, handles the guest case, uses SF Symbol icons with a reserved-symbol check, and gives clear titles."
+    key_points:
+      - point: "Declares New List as a static action in Info.plist (UIApplicationShortcutItems) and creates the recent lists as dynamic UIApplicationShortcutItem objects at runtime, updated as lists are opened"
+        cite: "[@tech-quick-actions pp.1340-1343]"
+        distinctive: false
+      - point: "Notes the limit of four actions counts static and dynamic together, and that there is no need to trim the recent lists: the system shows only as many as there are free slots"
+        cite: "[@tech-quick-actions pp.1352-1353]"
+        distinctive: true
+      - point: "Handles the actions in a pure SwiftUI app through an app delegate attached with @UIApplicationDelegateAdaptor that wires up a scene delegate, which receives the shortcut item"
+        cite: "[@tech-quick-actions pp.1350-1352]"
+        distinctive: true
+      - point: "Handles Reorder for a guest user gracefully (for example by asking them to sign in) instead of assuming the action can run"
+        cite: "[@tech-quick-actions p.1353]"
+        distinctive: false
+      - point: "Sets SF Symbol icons with UIApplicationShortcutItemIconSymbolName in Info.plist or UIApplicationShortcutIcon(systemImageName:) in code, and checks the SF Symbols app for reserved symbols that Apple allows only for a stated use"
+        cite: "[@tech-quick-actions pp.1342-1343; @ux-sf-symbols p.963]"
+        distinctive: true
+      - point: "Makes the titles predictable rather than terse (\"New List\", not \"New\"), and uses a subtitle only where it adds essential context"
+        cite: "[@tech-quick-actions pp.1353-1354]"
+        distinctive: true

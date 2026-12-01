@@ -1,0 +1,56 @@
+book: journal
+tasks:
+- id: journal-locale-pro-testing
+  prompt: ok
+  points:
+  - verdict: partial
+    note: 'minor: -AppleLanguages (es) and ''no need for Settings'' are on p.1426, but the Edit Scheme > Run > Arguments
+      path is on pp.1422-1423. Cite pp.1422-1423 and p.1426.'
+    resolution:
+      kind: fixed
+      note: Cite pp.1422-1423 for the Edit Scheme path, next to p.1426.
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: 'minor: p.1448 says to make a new scheme with the language as a launch argument and p.1453 says the author
+      does this most often. ''or per configuration'' is on neither page (p.1453 names the build configuration only
+      as a scheme option). Drop the parenthetical.'
+    resolution:
+      kind: fixed
+      note: Dropped 'or per configuration'.
+  - verdict: supported
+  - verdict: supported
+- id: journal-qa-simulator-script
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: not-distinctive
+    note: Recording the simulator with xcrun simctl io booted recordVideo and stopping with Ctrl+C is the standard
+      answer to 'record a video'; any capable agent writes it unprompted. The format list is a detail, not a discriminator.
+    resolution:
+      kind: fixed
+      note: 'Marked distinctive: false; the task keeps 3 of 5 distinctive.'
+  - verdict: supported
+  - verdict: supported
+  - verdict: supported
+- id: journal-memory-terminal
+  prompt: ok
+  points:
+  - verdict: supported
+  - verdict: supported
+  - verdict: partial
+    note: 'minor: p.1442 hedges (''it''s the dirty and swapped memory that you''re probably needing to address'')
+      and p.1443 says ''we want to track'' dirty and compressed. The book itself names swapped on p.1442 and compressed
+      on p.1443. Say ''the book points to dirty and swapped/compressed memory as the part to address''.'
+    resolution:
+      kind: fixed
+      note: 'Kept the book''s hedge: ''as the book puts it ... probably what to reduce''.'
+  - verdict: supported
+  - verdict: partial
+    note: 'minor: p.1443 says ''in some cases an image''s memory hit comes from its dimensions - not its file size''
+      and leaves the reason out. The point states it as a rule (''follows its pixel dimensions''). Soften to ''can
+      follow''.'
+    resolution:
+      kind: fixed
+      note: '''follows'' softened to ''can follow'', as p.1443 says ''in some cases''.'
+  - verdict: supported

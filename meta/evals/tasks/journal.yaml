@@ -1,0 +1,91 @@
+book: journal
+tasks:
+  - id: journal-locale-pro-testing
+    kind: build
+    frameworks: []
+    chapters: [journal-environment, journal-schemes]
+    prompt: |
+      Two dev-workflow things for our budgeting app. I keep switching the simulator to Spanish in
+      Settings to check translations, and I'd like to see how layouts hold up with much longer strings
+      (German is coming next). Also, I'd like to unlock the Pro tier while developing without going
+      through the purchase flow, and without any risk of that leaking into a release build. Set this up
+      for me in Xcode and code.
+    files: []
+    expected_output: "Uses scheme launch arguments for the language, doubled strings and non-localized string detection, suggests one scheme per language, and gates Pro on a scheme environment variable read from ProcessInfo."
+    key_points:
+      - point: "Adds the launch argument -AppleLanguages (es) under Edit Scheme > Run > Arguments to run in Spanish without touching Settings"
+        cite: "[@journal-environment pp.1422-1423; @journal-environment p.1426]"
+        distinctive: true
+      - point: "Uses -NSDoubleLocalizedString YES to repeat every localized string and test long-text layouts"
+        cite: "[@journal-environment pp.1425-1426]"
+        distinctive: true
+      - point: "Uses -NSShowNonLocalizedStrings YES to make strings that are missing a translation stand out"
+        cite: "[@journal-environment p.1426]"
+        distinctive: true
+      - point: "Suggests a separate scheme per language so switching is just picking a scheme"
+        cite: "[@journal-schemes p.1448; @journal-schemes p.1453]"
+        distinctive: true
+      - point: "Gates Pro on a scheme environment variable (e.g. ForcePro = true) read through ProcessInfo.processInfo.environment, which belongs to the scheme's process and does not ship"
+        cite: "[@journal-environment pp.1427-1428]"
+        distinctive: false
+      - point: "Explains that launch arguments start with a dash and override UserDefaults values for that run only, so they can be read back by key"
+        cite: "[@journal-environment pp.1423-1424]"
+        distinctive: false
+
+  - id: journal-qa-simulator-script
+    kind: build
+    frameworks: []
+    chapters: [journal-simctl]
+    prompt: |
+      Write me a small shell script our QA folks can run against the simulator: wipe it, install the
+      build from a path they pass in, launch the app, open the deep link tripnote://trip/42, and record a
+      video of the session they can attach to a ticket, plus grab the simulator logs. Some of them often
+      have two simulators booted, and a few have the Xcode beta installed next to the release.
+    files: []
+    expected_output: "A script built on xcrun simctl (erase, install, launch, openurl, io recordVideo stopped with Ctrl+C, diagnose) that targets a UDID from simctl list rather than 'booted' and checks the active Xcode with xcode-select, with a warning that diagnose output holds personal data."
+    key_points:
+      - point: "Uses xcrun simctl subcommands against the device: erase to reset content and settings, install with the app path, launch with the bundle id, openurl with the deep link"
+        cite: "[@journal-simctl pp.1439-1440]"
+        distinctive: false
+      - point: "Records with xcrun simctl io <device> recordVideo <file>.mp4 (also .mov, .h264, .fmp4) and stops it with Ctrl+C"
+        cite: "[@journal-simctl pp.1436-1437]"
+        distinctive: false
+      - point: "Warns that 'booted' picks one device when several are running, and takes the UDID from xcrun simctl list to target the right one"
+        cite: "[@journal-simctl pp.1437-1438]"
+        distinctive: true
+      - point: "Checks which Xcode's tools are active with xcode-select --print-path (and switches with xcode-select -switch) because of the beta"
+        cite: "[@journal-simctl p.1436]"
+        distinctive: true
+      - point: "Collects logs with xcrun simctl diagnose and warns the dump holds personal data (accounts, Apple ID, email, network info), so it should stay local rather than go on a ticket as is"
+        cite: "[@journal-simctl pp.1438-1439]"
+        distinctive: true
+
+  - id: journal-memory-terminal
+    kind: explain
+    frameworks: []
+    chapters: [journal-vmmap]
+    prompt: |
+      Our photo journal app gets killed for memory after scrolling through a few large photos. I find
+      Instruments hard to read. Is there a way to see from Terminal what is eating memory, and to prove a
+      fix actually helped?
+    files: []
+    expected_output: "Explains vmmap on a process or, better, a .memgraph with --summary, reading dirty and swapped/compressed memory and the physical footprint, grepping for Image IO, downsampling, and comparing a second memgraph."
+    key_points:
+      - point: "Uses vmmap, which takes a process id, a process name (from Debug > Attach to Process) or a .memgraph file, and prefers the memory graph file"
+        cite: "[@journal-vmmap pp.1440-1441]"
+        distinctive: true
+      - point: "Runs it with --summary to get coalesced totals instead of every region"
+        cite: "[@journal-vmmap p.1442]"
+        distinctive: true
+      - point: "Explains clean, dirty and compressed memory (pages of about 16 KB) and that, as the book puts it, dirty and swapped/compressed memory is probably what to reduce"
+        cite: "[@journal-vmmap pp.1442-1443]"
+        distinctive: true
+      - point: "Reads the Physical footprint line and pipes the output through grep for the suspect framework, such as Image IO, to see its dirty size"
+        cite: "[@journal-vmmap pp.1443-1444]"
+        distinctive: true
+      - point: "Downsamples the images, since an image's memory cost can follow its pixel dimensions rather than its file size, then captures a new memgraph and compares the footprint"
+        cite: "[@journal-vmmap pp.1443-1444]"
+        distinctive: false
+      - point: "Mentions Instruments' Allocations and VM Tracker templates as the graphical route to the same data"
+        cite: "[@journal-vmmap p.1444]"
+        distinctive: false

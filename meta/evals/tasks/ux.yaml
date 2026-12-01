@@ -1,0 +1,425 @@
+book: ux
+tasks:
+  - id: ux-onboarding-plan
+    kind: decide
+    frameworks: [swiftui]
+    chapters: [ux-onboarding]
+    prompt: |
+      We're about to build onboarding for our meal-planning app (SwiftUI, iPhone and iPad). Our PM's plan:
+
+      1. Create an account (email + password) before anything else
+      2. A 7-page swipeable carousel, one feature per page
+      3. A full-screen Terms & Conditions modal with an "I Agree" button
+      4. The last page plays a 40 MB intro video that we download from our CDN when that page appears
+
+      Lots of our users have both an iPhone and an iPad. I have a feeling this is too much. Tell me what you'd change
+      and what you'd actually ship, and how the app should decide when to show it.
+    files: []
+    expected_output: "Cuts the flow to a short, skippable screen with a few value points, defers sign-up, moves the legal text and the video out of the way, shows onboarding only on fresh installs (with a synced flag for other devices) and keeps it reachable later."
+    key_points:
+      - point: "Recommends letting people into the app (or part of it) before asking them to create an account, instead of a sign-up wall first"
+        cite: "[@ux-onboarding p.625]"
+        distinctive: false
+      - point: "Replaces the seven-page carousel with about three key value points, each with a sentence or two, and one obvious button to continue or dismiss"
+        cite: "[@ux-onboarding pp.614-615]"
+        distinctive: true
+      - point: "Gives the onboarding a skip button and makes it reachable again later, for example from a settings or help screen"
+        cite: "[@ux-onboarding pp.619-620]"
+        distinctive: true
+      - point: "Does not make people wait for the video download: fetches media in the background ahead of time, or moves the video to a place they can open at their own pace such as settings"
+        cite: "[@ux-onboarding pp.622-623]"
+        distinctive: false
+      - point: "Shows terms and conditions unobtrusively, as a small link in a secondary color near the bottom, rather than as a blocking modal"
+        cite: "[@ux-onboarding p.624]"
+        distinctive: true
+      - point: "Stores a has-seen-onboarding flag (UserDefaults or @AppStorage) and also syncs it with NSUbiquitousKeyValueStore so a second device or a reinstall can skip onboarding, noting the synced value may not be there yet at launch so skipping must still be possible"
+        cite: "[@ux-onboarding p.622; @ux-onboarding pp.623-624]"
+        distinctive: true
+    avoid:
+      - point: "Keeps a required account-creation screen as the very first step"
+        cite: "[@ux-onboarding p.625]"
+
+  - id: ux-launch-time-measure
+    kind: explain
+    frameworks: []
+    chapters: [ux-launch-time]
+    prompt: |
+      Users keep telling us our habit tracker is slow to open. Before I start tearing things out of the app delegate I want
+      to measure launch properly and stop it from regressing later. What number should we be aiming for, and how do I
+      measure it so the numbers are actually trustworthy? We run XCTest on CI if that helps.
+    files: []
+    expected_output: "Names Apple's ~400 ms target, says to measure cold launches in Release builds on a spread of devices without network, and sets up XCTest launch measurement, Instruments' App Launch template and Organizer's launch metrics."
+    key_points:
+      - point: "Gives Apple's target of about 400 milliseconds, measured from the icon tap to the first interactive frame"
+        cite: "[@ux-launch-time pp.627-628]"
+        distinctive: true
+      - point: "Measures cold launches, and does not count a resume from the app switcher as a launch"
+        cite: "[@ux-launch-time p.629]"
+        distinctive: true
+      - point: "Builds the scheme in the Release configuration, tests on the oldest supported device, the most common one and a high-end one, and uses Airplane Mode to keep network time out of the measurement"
+        cite: "[@ux-launch-time p.635]"
+        distinctive: true
+      - point: "Adds an XCTest performance test that launches the app inside measure(metrics:) with a launch metric (XCTOSSignpostMetric.applicationLaunch) so CI catches regressions"
+        cite: "[@ux-launch-time p.636]"
+        distinctive: false
+      - point: "Uses the Instruments App Launch template as the main tool, looking first for work that blocks the main thread"
+        cite: "[@ux-launch-time pp.637-638]"
+        distinctive: false
+      - point: "Uses the Xcode Organizer's launch time metrics to compare versions, noting the data only comes from users who opted in to share analytics (roughly a quarter, by the author's estimate)"
+        cite: "[@ux-launch-time pp.636-637]"
+        distinctive: true
+
+  - id: ux-photo-grid-review
+    kind: review
+    frameworks: [uikit]
+    chapters: [ux-scrolling]
+    prompt: |
+      Our photo grid stutters badly when you fling through a trip with a few hundred photos, and memory spikes too.
+      Can you review the view controller in the attached file and tell me what's causing it and what to change?
+      Please don't flag things that are fine.
+    files: [meta/evals/files/ux-photo-grid-review.swift]
+    expected_output: "Flags the transparent cell backgrounds, full-size image decoding into small cells, synchronous file loading on the main thread and uncached height calculation; suggests downsampling, background loading with prefetching, cached heights and profiling with Instruments; leaves the cell reuse and Auto Layout alone."
+    key_points:
+      - point: "Flags the clear backgrounds on the cell's content view and label: makes them opaque with the collection view's background color, and suggests checking with the Simulator's Color Blended Layers option"
+        cite: "[@ux-scrolling pp.668-670]"
+        distinctive: true
+      - point: "Explains that decoding a full-size photo costs memory by its pixel dimensions (width x height x 4 bytes), not its file size or the 110-point cell, and downsamples to the cell size with preparingThumbnail(of:) or a Core Image route"
+        cite: "[@ux-scrolling pp.672-673]"
+        distinctive: true
+      - point: "Flags the synchronous Data(contentsOf:) in cellForItemAt: loads the image off the main thread and sets it on the main queue"
+        cite: "[@ux-scrolling pp.658-659]"
+        distinctive: false
+      - point: "Suggests adopting UICollectionViewDataSourcePrefetching to prepare images before cells appear, and cancelling prefetches that are no longer needed"
+        cite: "[@ux-scrolling pp.660-661]"
+        distinctive: false
+      - point: "Suggests caching the computed item heights instead of measuring the caption text with boundingRect on every sizeForItemAt call, if profiling shows the layout is the bottleneck"
+        cite: "[@ux-scrolling pp.667-668]"
+        distinctive: true
+      - point: "Recommends profiling with the Instruments Animation Hitches template to confirm where the hitches come from"
+        cite: "[@ux-scrolling pp.670-671]"
+        distinctive: true
+    avoid:
+      - point: "Rewrites the cell to manual frame layout without first showing in Instruments that Auto Layout is the bottleneck"
+        cite: "[@ux-scrolling p.666]"
+
+  - id: ux-paywall-timing
+    kind: decide
+    frameworks: []
+    chapters: [ux-purchases]
+    prompt: |
+      Meditation app, freemium: a handful of free sessions, and a subscription unlocks the premium courses and the sleep
+      stories. Marketing wants the paywall to be the first thing people see after launch: big "$59.99/year" and a close
+      X that fades in after five seconds. I think that's going to tank our reviews. Where and when should the paywall show
+      up, and what should be on it? We also offer a 7-day trial. And should I just use SubscriptionStoreView for the
+      screen itself?
+    files: []
+    expected_output: "Argues against a paywall at launch and the delayed close button, proposes showing premium content in the UI (marked as paid) and usage-based prompts, a settings entry point, a paywall that sells with a clear free-versus-paid comparison, and a trial timeline; says the guidance does not cover SubscriptionStoreView."
+    key_points:
+      - point: "Shows premium courses alongside the free ones, clearly marked as paid (a lock or Pro label), opening the paywall when tapped; and suggests an option to hide paid items"
+        cite: "[@ux-purchases pp.694-695]"
+        distinctive: true
+      - point: "Suggests a trigger based on use (after a number of key actions or days of use), and mentions an unobtrusive banner such as 'Explore Premium' as another way to offer it, rather than a modal that pops up on its own"
+        cite: "[@ux-purchases p.699]"
+        distinctive: true
+      - point: "Uses natural touch points such as a prominent row in Settings or the end of the notes after a big update"
+        cite: "[@ux-purchases pp.695-696]"
+        distinctive: true
+      - point: "Makes the paywall sell the value instead of just stating a price, with an easy-to-read comparison of what the free tier has and what premium adds"
+        cite: "[@ux-purchases pp.690-692]"
+        distinctive: false
+      - point: "Rejects hiding or delaying the close button as a shady practice"
+        cite: "[@ux-purchases p.704]"
+        distinctive: false
+      - point: "Lays out the trial as a timeline: today (trial starts, features free), a reminder a few days before it ends (push, and email if possible since notifications may be off), and the charge date"
+        cite: "[@ux-purchases pp.703-704]"
+        distinctive: true
+    avoid:
+      - point: "Keeps the paywall as the first screen after launch"
+        cite: "[@ux-purchases pp.693-694]"
+    gaps:
+      - "Whether to build the screen with StoreKit's SubscriptionStoreView: the guidance does not cover StoreKit's merchandising views"
+
+  - id: ux-recipe-search
+    kind: build
+    frameworks: [swiftui]
+    chapters: [ux-search]
+    prompt: |
+      Need search in my SwiftUI recipe app. RecipeListView is a List of about 2,000 recipes inside a NavigationStack;
+      search queries go to our backend (usually fast, sometimes 5+ seconds on bad connections). Product also wants
+      filtering by meal type (breakfast, lunch, dinner, dessert, snack, drinks) and by diet (vegan, vegetarian,
+      gluten-free, keto, dairy-free, nut-free). Can you implement it and make it feel good?
+    files: []
+    expected_output: "Adds a standard searchable field in the navigation bar with useful suggestions when search starts, a specific placeholder, progress feedback that changes on slow searches, an empty-results view, and puts the filters behind a filter button (menu for meal types, sheet for diets) rather than a six-segment scope bar."
+    key_points:
+      - point: "Uses the standard search pattern, the searchable modifier, with the field in the navigation bar, rather than a custom search UI"
+        cite: "[@ux-search pp.709-712]"
+        distinctive: false
+      - point: "Shows suggestions or common data (recent or popular searches) as soon as search is activated, for example with searchCompletion suggestions"
+        cite: "[@ux-search pp.715-717]"
+        distinctive: true
+      - point: "Does not put six meal types in a scope bar (more than three options means it has outgrown one); suggests putting the filters behind a filter button, in a menu (fine for four or five options) or a sheet when filtering gets more involved"
+        cite: "[@ux-search p.714; @ux-search pp.719-720]"
+        distinctive: true
+      - point: "Shows a progress indicator while the backend search runs, and suggests updating the feedback (for example 'Still searching…') when it takes longer than about four or five seconds"
+        cite: "[@ux-search p.719]"
+        distinctive: true
+      - point: "Uses a specific placeholder such as 'Find recipes, ingredients…' instead of a bare 'Search'"
+        cite: "[@ux-search p.719]"
+        distinctive: true
+      - point: "Shows an empty-state view in the middle of the screen when there are no results"
+        cite: "[@ux-search p.718]"
+        distinctive: false
+    since_book:
+      - point: "If it uses the trailing-closure suggestions form of searchable, notes that Apple's documentation marks it deprecated in favour of searchable(text:placement:prompt:) with searchSuggestions(_:)"
+        source: "https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:suggestions:)"
+      - point: "Mentions that the current Human Interface Guidelines also place search in a toolbar at the bottom of the screen (preferred when there is room) or as a dedicated search tab"
+        source: "https://developer.apple.com/design/human-interface-guidelines/search-fields"
+
+  - id: ux-lesson-download-progress
+    kind: build
+    frameworks: [swiftui]
+    chapters: [ux-loading-states]
+    prompt: |
+      Language-learning app, SwiftUI. Right after sign-in we download the user's course: 6 units, one API request each
+      (lesson JSON + audio). Currently it's a full-screen ProgressView() spinner with no text, and on slow connections
+      it sits there for 20-40 seconds. People think it froze and force quit. Our designer wants to replace it with a
+      shimmering skeleton of the course list. What would you do? Show me the code.
+    files: []
+    expected_output: "Switches to determinate progress built from the six requests with a Progress object and ProgressView, a plain-language counter, raises concerns about the skeleton idea and suggests background downloading."
+    key_points:
+      - point: "Says a load this long (beyond about 10 seconds) should show determinate progress rather than an indeterminate spinner"
+        cite: "[@ux-loading-states pp.723-724]"
+        distinctive: true
+      - point: "Uses the six known requests as chunks of progress even without byte counts: each finished unit advances the bar by a sixth, with a label like '2 of 6 units downloaded'"
+        cite: "[@ux-loading-states p.729]"
+        distinctive: true
+      - point: "Models the work with Foundation's Progress (total unit count 6) and passes it to SwiftUI's ProgressView initializer that takes a Progress"
+        cite: "[@ux-loading-states pp.733-734]"
+        distinctive: true
+      - point: "Raises concerns about the skeleton: its placeholders may not match how many items or how tall the real content is, and some people take it for interactive UI"
+        cite: "[@ux-loading-states pp.730-732]"
+        distinctive: true
+      - point: "Writes the progress text for people, not in bytes or kilobytes, and uses Foundation formatters so plurals come out right ('1 unit left')"
+        cite: "[@ux-loading-states pp.732-733]"
+        distinctive: true
+      - point: "Suggests downloading content in the background so people can skip the wait"
+        cite: "[@ux-loading-states p.733]"
+        distinctive: false
+
+  - id: ux-article-restoration
+    kind: build
+    frameworks: [uikit]
+    chapters: [ux-state-restoration]
+    prompt: |
+      Our UIKit news reader is scene-based (one scene type, but iPad users open several windows). Restoration still
+      uses the old restorationIdentifier / encodeRestorableState(with:) setup on the view controllers and it's flaky.
+      I want: when the system kills the app in the background, each window comes back to the article it was showing.
+      Articles are an Article struct (id, title, body, images). Also, how do I test this? I've been force-quitting from
+      the app switcher and relaunching, and nothing ever restores.
+    files: []
+    expected_output: "Moves restoration to a scene user activity: plist activity type, activity holding the article id, stateRestorationActivity(for:), restore in willConnectTo from session.stateRestorationActivity; explains force quit clears state and how to test instead."
+    key_points:
+      - point: "Replaces the view-controller-based restoration with NSUserActivity on the scene: sets the scene's userActivity when an article opens, returns it from stateRestorationActivity(for:), and reads session.stateRestorationActivity in scene(_:willConnectTo:options:) to push the article"
+        cite: "[@ux-state-restoration pp.741-743]"
+        distinctive: false
+      - point: "Registers the activity type string under NSUserActivityTypes in Info.plist"
+        cite: "[@ux-state-restoration pp.738-739]"
+        distinctive: true
+      - point: "Stores only the article's identifier (a plist type) in userInfo, not the Article struct, warning that a non-plist type there crashes the app"
+        cite: "[@ux-state-restoration p.748]"
+        distinctive: true
+      - point: "Explains that force quitting deletes the preserved state, and tests by going to the Home Screen, then stopping the debugger and running again"
+        cite: "[@ux-state-restoration p.749]"
+        distinctive: true
+      - point: "Restores at the level of the task (which article was open) rather than exact details such as the scroll offset"
+        cite: "[@ux-state-restoration p.737]"
+        distinctive: true
+      - point: "Notes that per-scene activities let each window restore its own article"
+        cite: "[@ux-state-restoration p.743]"
+        distinctive: false
+
+  - id: ux-run-summary-review
+    kind: review
+    frameworks: [uikit]
+    chapters: [ux-localization]
+    prompt: |
+      We're launching our running app in Germany, Japan, China and Saudi Arabia next quarter. Can you review the
+      run summary screen (attached) for anything that will break or read badly there? Also, should we move to String
+      Catalogs while we're at it?
+    files: [meta/evals/files/ux-run-summary-review.swift]
+    expected_output: "Flags the hard-coded miles string, the forced left alignment, the fixed-width single-line button title, the green/red meaning and the slangy headline; keeps the localized strings, natural alignment and readable content guide; suggests launch arguments for testing; says the guidance does not cover String Catalogs."
+    key_points:
+      - point: "Replaces the 'miles' string with Measurement and MeasurementFormatter so the distance shows in the user's locale and unit system"
+        cite: "[@ux-localization pp.784-785]"
+        distinctive: false
+      - point: "Changes the .left text alignment to .natural so right-to-left languages such as Arabic align correctly"
+        cite: "[@ux-localization p.777; @ux-localization pp.787-788]"
+        distinctive: false
+      - point: "Flags the fixed-width, single-line share button title: text must be able to grow so longer translations do not truncate"
+        cite: "[@ux-localization p.788]"
+        distinctive: false
+      - point: "Points out that color meaning varies by region (red can mean luck or joy in China), so red for a slower run may read differently; suggests checking or mapping the color per locale"
+        cite: "[@ux-localization p.775; @ux-localization pp.789-790]"
+        distinctive: true
+      - point: "Warns that the slangy headline ('Crushed it… smoked your PR') can turn nonsensical when translated"
+        cite: "[@ux-localization p.778]"
+        distinctive: true
+      - point: "Suggests testing with scheme launch arguments such as -NSDoubleLocalizedString, -NSShowNonLocalizedStrings, -AppleLanguages or -NSForceRightToLeftWritingDirection, or a dedicated scheme with the Application Region set"
+        cite: "[@ux-localization pp.781-783]"
+        distinctive: true
+    avoid:
+      - point: "Removes the readableContentGuide constraints so the text spans the full width"
+        cite: "[@ux-localization pp.788-789]"
+    gaps:
+      - "Whether to migrate to String Catalogs: the guidance does not cover them"
+
+  - id: ux-scanner-haptics
+    kind: build
+    frameworks: [uikit]
+    chapters: [ux-haptics]
+    prompt: |
+      Grocery list app, mostly UIKit. I want to add haptics:
+      - barcode scanner: product found, product not found, and the annoying case where we recognize the product but
+        can't read the price
+      - dragging an item so it snaps into a category section
+      - a light tap on every button so the app feels more premium
+
+      I was going to skip all of it on iPad since iPads don't have a Taptic Engine. A few newer screens are SwiftUI, is
+      there a SwiftUI-native way for those?
+    files: []
+    expected_output: "Uses notification feedback (success, error, warning) for scan outcomes, impact feedback for the snap, talks them out of haptics on every button, keeps iPad, adds an off switch and a small wrapper; says the guidance has no SwiftUI-specific haptics API."
+    key_points:
+      - point: "Uses notification feedback for scan outcomes: success when found, error when not found, warning for the partial case where the price could not be read"
+        cite: "[@ux-haptics pp.806-807]"
+        distinctive: false
+      - point: "Uses impact feedback for the snap into a section, choosing the style (light, medium, heavy, rigid, soft) to fit the physical metaphor"
+        cite: "[@ux-haptics pp.805-806]"
+        distinctive: false
+      - point: "Advises against a haptic on every button, since the system buttons deliberately play none; keeps them for buttons whose outcome matters, such as placing an order"
+        cite: "[@ux-haptics pp.808-809]"
+        distinctive: true
+      - point: "Does not skip iPad: haptics can still play on paired game controllers through Core Haptics"
+        cite: "[@ux-haptics p.808]"
+        distinctive: true
+      - point: "Adds an in-app setting to turn haptics off, a stored Boolean that the haptics helper checks before playing"
+        cite: "[@ux-haptics pp.810-811]"
+        distinctive: true
+      - point: "Wraps the generators in a small helper that calls prepare() before triggering the feedback"
+        cite: "[@ux-haptics pp.809-810]"
+        distinctive: false
+    gaps:
+      - "A SwiftUI-native haptics API for the SwiftUI screens: the guidance only shows the UIKit feedback generators"
+    since_book:
+      - point: "Notes that UIFeedbackGenerator init() and UIImpactFeedbackGenerator init(style:) are deprecated in iOS 27 in favour of init(view:) and init(style:view:)"
+        source: "https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init()"
+
+  - id: ux-packing-list-undo
+    kind: build
+    frameworks: [swiftui]
+    chapters: [ux-undo]
+    prompt: |
+      SwiftUI packing-list app. People keep deleting items by accident and asking for undo. I want proper undo/redo:
+      buttons in the toolbar, and shake to undo like in Notes. Here's the store:
+
+      ```swift
+      final class TripStore: ObservableObject {
+          @Published var items: [PackingItem] = []
+
+          func add(_ item: PackingItem) { items.append(item) }
+          func delete(_ item: PackingItem) { items.removeAll { $0.id == item.id } }
+          func toggleChecked(_ item: PackingItem) {
+              guard let i = items.firstIndex(where: { $0.id == item.id }) else { return }
+              items[i].isChecked.toggle()
+          }
+      }
+      ```
+
+      My plan for the toolbar buttons was `.disabled(store.items.isEmpty)`.
+    files: []
+    expected_output: "Registers inverse operations with an UndoManager in each mutation, names the actions, drives the buttons from canUndo/canRedo, uses standard undo/redo symbols, explains the shake needs a first-responder view controller wrapped for SwiftUI, and highlights the restored item."
+    key_points:
+      - point: "Registers an undo in every mutation with registerUndo(withTarget:) and a closure that calls the inverse method, which registers its own undo so redo works"
+        cite: "[@ux-undo pp.818-820]"
+        distinctive: false
+      - point: "Names each action with setActionName (for example 'Delete Sunscreen') so the shake alert and menus say what will be undone"
+        cite: "[@ux-undo pp.823-824]"
+        distinctive: true
+      - point: "Drives the buttons' disabled state from the undo manager's canUndo and canRedo, not from whether the item list is empty"
+        cite: "[@ux-undo pp.828-829]"
+        distinctive: false
+      - point: "Explains that shake to undo needs a view controller that can become first responder (canBecomeFirstResponder returns true), which a SwiftUI app has to wrap in a view controller representable; the system alert cannot be shown manually"
+        cite: "[@ux-undo p.826]"
+        distinctive: true
+      - point: "Uses standard SF Symbols undo and redo icons rather than custom artwork, placed in the toolbar or navigation bar"
+        cite: "[@ux-undo pp.827-828]"
+        distinctive: false
+      - point: "Suggests briefly highlighting the row that an undo or redo brought back, so the result is visible"
+        cite: "[@ux-undo p.825]"
+        distinctive: true
+    avoid:
+      - point: "Keeps enabling the undo and redo buttons based on the item list instead of the undo manager"
+        cite: "[@ux-undo p.829]"
+
+  - id: ux-note-menu-review
+    kind: review
+    frameworks: [swiftui]
+    chapters: [ux-context-menus]
+    prompt: |
+      Here's the long-press menu on our notes list (attached). Users say it's overwhelming, but every action in it is
+      something someone asked for. Can you review it and tell me what to change? Please be concrete.
+    files: [meta/evals/files/ux-note-menu-review.swift]
+    expected_output: "Trims the menu to high-value actions, flattens the two-level Move submenu, cuts the dividers to about three groups, drops the header title, makes Export as PDF reachable elsewhere, fixes the Open action with a preview or a short delay, and adds the menu to the pinned grid too; keeps the destructive Delete and the icons."
+    key_points:
+      - point: "Says the menu should hold a few high-value actions rather than everything, comparing an overloaded one to a junk drawer"
+        cite: "[@ux-context-menus pp.843-844]"
+        distinctive: false
+      - point: "Flattens the Move submenu: no deeper than one nested level, so folders and subfolders should not nest twice"
+        cite: "[@ux-context-menus pp.845-846]"
+        distinctive: true
+      - point: "Cuts the dividers down to about three groups of related actions (for example data, editing, destructive)"
+        cite: "[@ux-context-menus pp.846-848]"
+        distinctive: true
+      - point: "Drops the 'Note options' header, since a single item's menu takes its context from the element; titles help for multiple selection or submenus"
+        cite: "[@ux-context-menus p.849]"
+        distinctive: true
+      - point: "Makes Export as PDF available elsewhere too, since menu actions should be shortcuts, not the only way to do something"
+        cite: "[@ux-context-menus pp.844-845]"
+        distinctive: true
+      - point: "For Open, uses the contextMenu preview closure to show the destination, or delays the navigation by about a third of a second until the menu has dismissed"
+        cite: "[@ux-context-menus pp.838-839; @ux-context-menus pp.841-842]"
+        distinctive: true
+
+  - id: ux-ipad-shortcuts
+    kind: build
+    frameworks: [uikit]
+    chapters: [ux-keyboards]
+    prompt: |
+      iPad writing app, UIKit. Keyboard users have three complaints: holding ⌘ shows a long flat list of shortcuts,
+      arrowing down the document library opens each document as soon as it's highlighted, and after the space bar
+      preview went in, some keys stopped doing what they normally do. Also, Archive "disappears" from the shortcut list
+      when nothing is selected, which confuses people. The library screen is attached; every screen does shortcuts the
+      same way. How should I restructure this?
+    files: [meta/evals/files/ux-ipad-shortcuts.swift]
+    expected_output: "Moves shortcuts to UIMenuBuilder in the app delegate with categories, drops the first-responder boilerplate, moves opening to performPrimaryActionForRowAt, dims Archive with canPerformAction instead of removing it, and calls super for unhandled presses."
+    key_points:
+      - point: "Moves the shortcuts out of per-controller keyCommands into buildMenu(with:) in the app delegate with UIMenuBuilder (guarding builder.system == .main), so the ⌘ overlay groups them by menu"
+        cite: "[@ux-keyboards pp.879-881]"
+        distinctive: true
+      - point: "Groups the app's own commands under a custom menu category, for example inserted as a sibling after the View menu"
+        cite: "[@ux-keyboards p.891]"
+        distinctive: true
+      - point: "Drops the canBecomeFirstResponder override and becomeFirstResponder call, since first responder follows focus since iOS 15"
+        cite: "[@ux-keyboards p.881]"
+        distinctive: true
+      - point: "Keeps selectionFollowsFocus but moves the open-document code from didSelectRowAt to tableView(_:performPrimaryActionForRowAt:)"
+        cite: "[@ux-keyboards pp.886-887]"
+        distinctive: true
+      - point: "Keeps Archive in the list and dims it when nothing is selected by overriding canPerformAction(_:withSender:), optionally retitling it in validate(_:)"
+        cite: "[@ux-keyboards pp.892-893]"
+        distinctive: true
+      - point: "Calls super in pressesBegan for keys it does not handle, so system behavior for other keys keeps working"
+        cite: "[@ux-keyboards pp.889-890]"
+        distinctive: false
+    since_book:
+      - point: "Mentions that iPadOS 26 adds a menu bar on iPad, revealed by swiping from the top, with UIMainMenuSystem"
+        source: "https://developer.apple.com/documentation/updates/uikit"

@@ -1,0 +1,22 @@
+[
+  {"query": "my SwiftUI habit tracker has a custom progress ring (a Circle trim with a gesture to change the daily goal). VoiceOver just reads it as \"image\". how do i make it say something useful and let people change the goal without the drag?", "should_trigger": true},
+  {"query": "We're designing onboarding for a meditation app on iOS. Marketing wants six intro screens explaining features, then account creation, then the paywall. Is that a good order, and should there be a skip button?", "should_trigger": true},
+  {"query": "Before we submit, can you go through Sources/Settings/SettingsView.swift and SettingsRow.swift for accessibility issues? We've had complaints that labels get cut off when people use bigger text sizes.", "should_trigger": true},
+  {"query": "how should I structure sync with CKSyncEngine for a notes app that already stores everything in Core Data? where does the engine's state serialization live, and how do I handle server record conflicts?", "should_trigger": true},
+  {"query": "the iPad version of our UIKit recipe app is basically the iPhone layout stretched. we want a sidebar, keyboard shortcuts, pointer hover effects and opening a recipe in its own window. where do I start?", "should_trigger": true},
+  {"query": "Add Spotlight indexing to our journaling app (SwiftUI, entries in SwiftData) so entries show up in system search, and make tapping a result open that entry.", "should_trigger": true},
+  {"query": "our search screen shows a spinner on every keystroke and a blank white screen before the first query, feels janky. how would you improve the experience? it's SwiftUI with .searchable", "should_trigger": true},
+  {"query": "tab bar in our iphone app has 7 items and product wants all of them visible at once. is there a good way to do that or should we push back?", "should_trigger": true},
+  {"query": "Users of our medication reminder app want a home screen widget where they can mark a dose as taken without opening the app. What's the right way to build that, and how should the widget look?", "should_trigger": true},
+  {"query": "add haptics to my UIKit timer app: when the countdown ends, and a tick each time the user drags the duration slider past a full minute. should I worry about overdoing it?", "should_trigger": true},
+  {"query": "Xcode says \"Type '()' cannot conform to 'View'\" on the ForEach in my SwiftUI list, here's the body: ForEach(items) { item in if item.isDone { print(\"done\") } Text(item.title) }. what's wrong?", "should_trigger": false},
+  {"query": "My iOS app crashes with EXC_BAD_ACCESS in UICollectionViewDiffableDataSource.apply when two snapshots are applied quickly from a background queue. Stack trace below, what is going on?", "should_trigger": false},
+  {"query": "after switching to Swift 6 language mode I get \"Sending 'self' risks causing data races\" in my ObservableObject view model when I call a URLSession task. how do I fix these properly?", "should_trigger": false},
+  {"query": "Our Jetpack Compose app has a custom star rating slider that TalkBack reads as nothing. How do I add semantics so it's announced and adjustable?", "should_trigger": false},
+  {"query": "Write a WCAG 2.2 AA audit checklist for our React admin dashboard covering contrast, keyboard focus order and ARIA roles for the data tables.", "should_trigger": false},
+  {"query": "can you explain the difference between some View and any View in Swift, and when I'd actually need AnyView type erasure in SwiftUI?", "should_trigger": false},
+  {"query": "Set up a GitHub Actions workflow that builds our iOS app with xcodebuild, runs the unit tests on an iPhone 16 simulator and uploads to TestFlight with fastlane.", "should_trigger": false},
+  {"query": "App Review rejected our iOS build under guideline 5.1.1, they say our purpose string for location isn't clear enough. how should I respond in Resolution Center and what should the Info.plist string say?", "should_trigger": false},
+  {"query": "I'm building a macOS AppKit app and need an NSToolbar with a search field and a sidebar toggle that remembers its state. How do I set that up?", "should_trigger": false},
+  {"query": "How do I unit test my CloudKit record mapping (CKRecord <-> my Trip struct) with XCTest without hitting the network? Should I wrap CKRecord in a protocol?", "should_trigger": false}
+]

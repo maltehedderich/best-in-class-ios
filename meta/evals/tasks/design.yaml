@@ -1,0 +1,346 @@
+book: design
+tasks:
+  - id: design-plant-app-bars
+    kind: review
+    frameworks: [swiftui]
+    chapters: [design-bars]
+    prompt: |
+      Here's the root and the two main screens of our plant care app (SwiftUI), file attached.
+      Before we submit the update, can you give it a design review focused on the tab bar and the
+      navigation bars? Be blunt, I'd rather hear it from you than from App Store reviews.
+    files: [meta/evals/files/design-plant-app-bars.swift]
+    expected_output: "A review that trims the six tabs, keeps the tab set stable instead of adding a premium-only tab, gives every tab an icon, questions the marketing badge, cuts the crowded trailing items to a consistent few, and moves the leading Water button and the bottom toolbar out of a screen that already has a back button and a tab bar."
+    key_points:
+      - point: "Flags that premium users get six tabs: recommends staying under five, since more tabs push items into a More tab and signal that the top level needs rethinking"
+        cite: "[@design-bars pp.475-476]"
+        distinctive: false
+      - point: "Flags the premium-only Diagnose tab: the set of tabs should not appear, disappear or move between sessions, and an unavailable section is neither hidden nor disabled but explained in its content view"
+        cite: "[@design-bars pp.476-477]"
+        distinctive: true
+      - point: "Flags the text-only Schedule tab and gives every tab item both an image (an SF Symbol) and a title"
+        cite: "[@design-bars p.475]"
+        distinctive: false
+      - point: "Questions the marketing badge on Shop: badges are for something important waiting there, and because people cannot switch tab badges off, overusing them annoys"
+        cite: "[@design-bars p.477]"
+        distinctive: true
+      - point: "Flags the five trailing items on the plant list: suggests about three trailing items at most in compact width (four in regular) and sticking to either glyphs or text instead of mixing Sort and Select with icons"
+        cite: "[@design-bars p.485]"
+        distinctive: true
+      - point: "On the detail screen, suggests moving the leading Water item away from the back button, and drops the bottom toolbar, because a toolbar and a tab bar should not share the screen unless the toolbar is a keyboard accessory"
+        cite: "[@design-bars p.485; @design-bars p.488]"
+        distinctive: true
+    since_book:
+      - point: "Notes that since iOS 26 standard bars take the Liquid Glass material automatically and Apple advises removing custom bar backgrounds such as the opaque green UITabBarAppearance"
+        source: "https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass"
+      - point: "Notes that Apple's documentation marks tabItem(_:) deprecated (iOS 27.3 beta) in favour of Tab inside TabView"
+        source: "https://developer.apple.com/documentation/swiftui/view/tabitem(_:)"
+
+  - id: design-recipe-navigation
+    kind: review
+    frameworks: [uikit]
+    chapters: [design-navigation]
+    prompt: |
+      We're about to ship the iPad version of our recipe app (UIKit). Attached is the router and the
+      main recipe list. Testers say getting around the app feels clunky on both devices, but nobody can
+      say exactly why. Can you review how navigation is set up and tell me what you'd change?
+    files: [meta/evals/files/design-recipe-navigation.swift]
+    expected_output: "A review that turns Recipes, Meal Plan and Groceries into flat navigation (tab bar in compact width, split view in regular width) instead of a segmented control, chooses by size class rather than device idiom, keeps the selected row highlighted until the user comes back, and removes the chevron from the row that presents a sheet."
+    key_points:
+      - point: "Says the segmented control should not drive navigation between the three sections: segmented controls switch or filter data within the current context"
+        cite: "[@design-navigation p.467]"
+        distinctive: false
+      - point: "Treats Recipes, Meal Plan and Groceries as distinct content areas that call for flat navigation (a tab bar), with hierarchical push navigation still used inside Recipes"
+        cite: "[@design-navigation p.457; @design-navigation p.466]"
+        distinctive: false
+      - point: "On iPad keeps the same flat structure in a split view and gives the split view a tab bar controller for compact width, e.g. setViewController(_:for: .compact)"
+        cite: "[@design-navigation p.462]"
+        distinctive: true
+      - point: "Replaces the userInterfaceIdiom == .pad check with the horizontal size class, because an iPad app in Slide Over or another multitasking layout is compact"
+        cite: "[@design-navigation pp.463-464]"
+        distinctive: false
+      - point: "Stops deselecting the row right after the tap: keeps the highlight while the detail is pushed and deselects it as the user goes back, animated with the transition coordinator and restored if the swipe back is cancelled"
+        cite: "[@design-navigation pp.465-466]"
+        distinctive: true
+      - point: "Removes the disclosure chevron from the New Recipe row, because the chevron promises a push and that row presents a sheet"
+        cite: "[@design-navigation p.467]"
+        distinctive: true
+    since_book:
+      - point: "Notes that since iPadOS 18 the iPad tab bar sits at the top and can turn into a sidebar (UITab, sidebar-adaptable tab bar controller), an option for the same flat sections"
+        source: "https://developer.apple.com/documentation/uikit/elevating-your-ipad-app-with-a-tab-bar-and-sidebar"
+
+  - id: design-budget-sheets
+    kind: decide
+    frameworks: [swiftui]
+    chapters: [design-modality]
+    prompt: |
+      Budget app question. SwiftUI, one codebase for iPhone and iPad, and somewhere along the way
+      everything became a `.sheet`:
+      - Add transaction (amount, payee, category, Save)
+      - Rename a category (a sheet with one text field)
+      - Transaction details: shows the transaction, and from there you can open the receipt, split it,
+        jump to the payee's history, edit the recurring rule... people stay in it for ages
+      - The account filter (which accounts the main list shows)
+      - "What's new" after an update: a `.fullScreenCover` with 4 pages and a Continue button on the last one
+      On iPad it all looks like small floating cards over a huge, mostly empty list. Which of these should
+      actually be modal, and what should I do with the rest?
+    files: []
+    expected_output: "Keeps Add transaction modal, moves transaction details into the navigation stack, renames categories inline, puts the account filter somewhere persistent on iPad (half-height sheet on iPhone), and gives the What's New cover an explicit way out."
+    key_points:
+      - point: "Uses a test for modality: present modally when the user has a focused task that differs enough from the current context, so Add transaction (clear start and end, then dismiss) stays a sheet"
+        cite: "[@design-modality pp.498-500]"
+        distinctive: true
+      - point: "Takes transaction details out of the sheet: a modal should hold one task and its exit, not a view people linger in with several onward paths"
+        cite: "[@design-modality p.492]"
+        distinctive: false
+      - point: "Lets people rename a category inline in the list instead of in a sheet"
+        cite: "[@design-modality p.502]"
+        distinctive: true
+      - point: "On iPad, where there is room, inlines or keeps controls persistent (for example the account filter in a sidebar, as Calendar shows its calendars) and relies less on modals there (a popover is one iPad option)"
+        cite: "[@design-modality pp.501-502]"
+        distinctive: true
+      - point: "Gives the full-screen What's New an explicit close or skip control, since a full-screen presentation has no built-in way out"
+        cite: "[@design-modality pp.501-502]"
+        distinctive: false
+      - point: "Suggests a half-height sheet for the account filter on iPhone, so the list it changes stays visible"
+        cite: "[@design-modality pp.503-504]"
+        distinctive: false
+
+  - id: design-workout-feedback
+    kind: build
+    frameworks: [uikit]
+    chapters: [design-feedback]
+    prompt: |
+      Our workout logger (UIKit) is getting reviews like "swiped a set away by accident and it's gone
+      forever", "this app buzzes and throws popups at me constantly" and "no idea if my workout ever
+      synced". The log screen is attached. Can you rework how it gives feedback?
+    files: [meta/evals/files/design-workout-feedback.swift]
+    expected_output: "Adds a way to undo a deleted set and makes that option visible, removes the Saved alert and the haptic on every control, keeps tactile feedback for finishing a workout, and shows sync status in an unobtrusive status line."
+    key_points:
+      - point: "Gives a deleted set a way back (an Undo button or banner right after the delete, system undo, or a recently deleted grace period); offering it matters more than the exact mechanism"
+        cite: "[@design-feedback pp.515-517]"
+        distinctive: false
+      - point: "Tells people the undo exists (an on-screen Undo or a hint) instead of relying on shake to undo, which most people do not know about"
+        cite: "[@design-feedback p.515]"
+        distinctive: true
+      - point: "Removes the Saved! alert after every edit: routine input needs no celebration, and feedback should never block what the user is doing"
+        cite: "[@design-feedback p.518]"
+        distinctive: false
+      - point: "Shows sync state as out-of-the-way informational feedback, such as a status line in the bottom toolbar like Mail's last-updated text, rather than an alert"
+        cite: "[@design-feedback p.509; @design-feedback p.514]"
+        distinctive: true
+      - point: "Stops firing a haptic on every button and stepper tap and keeps one for a moment worth reinforcing, such as finishing the workout (as Apple Pay plays one on success)"
+        cite: "[@design-feedback pp.517-518]"
+        distinctive: true
+
+  - id: design-journal-colors
+    kind: build
+    frameworks: [swiftui]
+    chapters: [design-color]
+    prompt: |
+      Our journaling app's colors are a mess. The designer's file has 17 named colors, and in code we do
+      this everywhere:
+
+      ```swift
+      extension Color {
+          static let ink = Color(hex: "#1B1B1F")
+          static let inkDark = Color(hex: "#F2F2F7")
+          static let mutedInk = Color(hex: "#8E8E93")
+          static let mutedInkDark = Color(hex: "#8E8E93")
+          static let brandPlum = Color(hex: "#6B3FA0")
+          static let streakRed = Color(hex: "#E5484D")
+          static let streakGreen = Color(hex: "#30A46C")
+      }
+
+      struct EntryRow: View {
+          @Environment(\.colorScheme) var scheme
+          let entry: Entry
+          var body: some View {
+              VStack(alignment: .leading) {
+                  Text(entry.title).foregroundStyle(scheme == .dark ? Color.inkDark : .ink)
+                  Text(entry.preview).foregroundStyle(scheme == .dark ? Color.mutedInkDark : .mutedInk)
+                  Text(entry.streakText).foregroundStyle(entry.streakBroken ? Color.streakRed : .streakGreen)
+              }
+          }
+      }
+      ```
+
+      Dark mode got bolted on last month and looks muddy, and someone emailed that the preview text is
+      hard to read. Can you set up a proper color system and redo this row with it?
+    files: []
+    expected_output: "Asset-catalog semantic colors with dark and high-contrast variants, text colors defined by role first, the brand color as the tint, a contrast check against a stated target, a smaller palette, and the streak state not carried by color alone."
+    key_points:
+      - point: "Moves colors into named asset-catalog colors with semantic names, each carrying light, dark and increased-contrast variants, instead of xDark twins switched on colorScheme"
+        cite: "[@design-color pp.530-531]"
+        distinctive: true
+      - point: "Defines the text colors by role first (heading, subheading, body, description or callout), and mentions the author's habit of a subheading a few shades lighter than the heading"
+        cite: "[@design-color p.524; @design-color p.529]"
+        distinctive: true
+      - point: "Uses the brand plum as the app's tint color (and possibly the primary button fill), with light and dark versions that stay close to each other"
+        cite: "[@design-color p.536]"
+        distinctive: true
+      - point: "Checks the preview text's contrast against a 7:1 target, for example with the Accessibility Inspector's color contrast calculator"
+        cite: "[@design-color p.537]"
+        distinctive: true
+      - point: "Notes that iOS apps usually work with fewer colors than web palettes, which argues for a smaller set than the 17 colors"
+        cite: "[@design-color pp.522-523]"
+        distinctive: true
+      - point: "Pairs the red and green streak state with an icon, so the meaning does not rest on color alone"
+        cite: "[@design-color pp.537-538]"
+        distinctive: false
+
+  - id: design-backup-copy
+    kind: review
+    frameworks: [swiftui]
+    chapters: [design-copy]
+    prompt: |
+      Doing a copy pass on our photo backup app before we send strings off for translation (12 languages,
+      including Polish and Russian). File attached: the backup screen and storage settings. What would you
+      change? And how do I handle "photos remaining" in languages that have more than two plural forms?
+    files: [meta/evals/files/design-backup-copy.swift]
+    expected_output: "Rewrites the jargon and the raw error into plain language, makes button labels verb-noun, cuts the cache footer to a sentence or two, formats backup dates for people, fixes the singular, and formats the price with the localized currency style; says the plural rules for Polish and Russian are outside what it can source."
+    key_points:
+      - point: "Rewrites programmer wording (Initiate Full Re-Sync Sequence) and the raw NSURLErrorDomain error into plain language for a general audience, instead of letting the error text speak"
+        cite: "[@design-copy pp.542-544]"
+        distinctive: false
+      - point: "Pairs the bare Delete button with its object in a verb-noun label such as Delete Album"
+        cite: "[@design-copy p.545]"
+        distinctive: true
+      - point: "Cuts the cache footer to one or two sentences that say why someone would clear it"
+        cite: "[@design-copy pp.545-546]"
+        distinctive: true
+      - point: "Replaces the raw timestamp with a date formatted for people, suggesting friendly words such as Today or Yesterday where they fit and deciding deliberately whether the time is needed"
+        cite: "[@design-copy pp.547-548]"
+        distinctive: true
+      - point: "Fixes the count string so one item reads in the singular (1 photo remaining, not 1 photos)"
+        cite: "[@design-copy pp.549-550]"
+        distinctive: false
+      - point: "Formats the price with the system's localized currency style instead of a hand-built dollar string, and thinks about rounding and precision for money"
+        cite: "[@design-copy pp.548-549]"
+        distinctive: false
+    gaps:
+      - "How to set up plural variants for languages with several plural forms (Polish, Russian), for example in a String Catalog: no chapter covers plural rules beyond English singular and plural"
+
+  - id: design-grocery-gestures
+    kind: decide
+    frameworks: [swiftui]
+    chapters: [design-gestures]
+    prompt: |
+      Grocery list app, SwiftUI. My cofounder pitched four gesture ideas for the next update and I'm not
+      sold on any of them:
+      1. Drop the + button; pulling down on the list adds an item. Cleaner UI.
+      2. Swipe in from the left screen edge to open a drawer with your stores.
+      3. Shake the phone to clear all checked-off items.
+      4. Two-finger swipe down over rows to check off many items at once (tapping a row still works).
+      Which ones should we build? And for #4, how do I get a two-finger swipe on a List without breaking
+      normal scrolling?
+    files: []
+    expected_output: "Keeps a visible add button, drops the edge-swipe drawer and the shake gesture, and endorses the two-finger swipe as a complementary shortcut; is upfront that the SwiftUI gesture-versus-scroll implementation is beyond its sourced guidance."
+    key_points:
+      - point: "Rejects making pull-down the only way to add an item: a core action available only through a gesture is not discoverable, not conventional and not accessible, so the visible button stays"
+        cite: "[@design-gestures pp.563-564]"
+        distinctive: false
+      - point: "Advises against the left-edge drawer: gestures near the screen edges take over system gestures such as Control Center or going home, and are best avoided outside games"
+        cite: "[@design-gestures pp.564-565]"
+        distinctive: true
+      - point: "Rejects shake to clear items, because shake is reserved for undo and redo"
+        cite: "[@design-gestures p.567]"
+        distinctive: true
+      - point: "Supports the two-finger swipe as a complementary shortcut, like Mail's multi-finger selection, because tapping remains the visible way to do the same thing, so the discoverability objection does not apply"
+        cite: "[@design-gestures pp.568-570]"
+        distinctive: true
+      - point: "Suggests checking each new interaction against the gestures iOS users already know and taking another route when it does not map to one"
+        cite: "[@design-gestures pp.565-566]"
+        distinctive: true
+    gaps:
+      - "How to attach a two-finger swipe to a SwiftUI List without breaking its scrolling: no chapter gives gesture-recognition code for this"
+
+  - id: design-article-status-bar
+    kind: build
+    frameworks: [swiftui]
+    chapters: [design-devices]
+    prompt: |
+      Article screen in our magazine app. The hero image goes edge to edge, so I put `.ignoresSafeArea()`
+      on the whole ScrollView. Now when you scroll, the body text runs under the clock and battery and it
+      looks awful. Our designer's fix is to hide the status bar here and draw our own slim time + battery
+      row in the brand font so it "feels like print":
+
+      ```swift
+      struct ArticleView: View {
+          let article: Article
+          var body: some View {
+              ScrollView {
+                  VStack(alignment: .leading, spacing: 16) {
+                      AsyncImage(url: article.heroURL) { $0.resizable().scaledToFill() } placeholder: { Color.gray }
+                          .frame(height: 320).clipped()
+                      Text(article.title).font(.largeTitle.bold()).padding(.horizontal)
+                      Text(article.body).font(.body).padding(.horizontal)
+                  }
+              }
+              .ignoresSafeArea()
+              .statusBar(hidden: true)
+              .overlay(alignment: .top) { BrandStatusRow() }   // our own clock + battery
+          }
+      }
+      ```
+
+      Can you fix this properly? Also, the PM wants to tick the iPad box for next week's release since
+      the layout "just stretches". Fine, right?
+    files: []
+    expected_output: "Keeps the system status bar, lets only the hero image run past the safe area, puts a blur behind the status bar for scrolling text, and pushes back on a stretched iPad release in favour of designing for large and small space."
+    key_points:
+      - point: "Advises against hiding the status bar and drawing a custom replacement: it makes the app feel off, like something that almost passes for an app"
+        cite: "[@design-devices p.577]"
+        distinctive: true
+      - point: "Keeps text legible under the status bar by placing a small blur (material) view behind it"
+        cite: "[@design-devices pp.577-578]"
+        distinctive: true
+      - point: "Lets only the hero image extend past the safe area and keeps the text inside it; content outside the safe area is mostly for media and games"
+        cite: "[@design-devices p.575]"
+        distinctive: false
+      - point: "Recommends holding off on the iPad release until the iPad design has been thought through, rather than shipping a stretched iPhone layout"
+        cite: "[@design-devices p.578]"
+        distinctive: true
+      - point: "Suggests designing for lots of space versus limited space (size classes) rather than iPhone versus iPad, because the narrow layout also appears on iPad in Slide Over, Split View and extra windows"
+        cite: "[@design-devices pp.581-583]"
+        distinctive: true
+    since_book:
+      - point: "Notes that Apple's current guidance prefers a scroll edge effect behind the status bar to a solid or semi-opaque background"
+        source: "https://developer.apple.com/design/human-interface-guidelines/status-bars"
+
+  - id: design-running-app-scope
+    kind: decide
+    frameworks: []
+    chapters: [design-keep-or-cut]
+    prompt: |
+      Solo-ish indie dev. My app gets people who've never run to their first 5K; that's literally the line
+      on our landing page. Launch is in three weeks and the list is too long. What makes 1.0?
+      - Audio interval cues ("run now", "walk now"), half done
+      - Heart-rate zone analysis with VO2max trend charts
+      - AI coach chat
+      - Friends leaderboard (my cofounder is adamant about this one)
+      - Apple Watch app (my contractor says five weeks minimum)
+      - Onboarding animation, redesigned three times and still feels off
+      - Bug: shared run maps start at the runner's front door, so anyone with the link sees their home address
+      - Custom alternate app icons
+      Also, how do I handle my cofounder on the leaderboard? We've argued about it twice already.
+    files: []
+    expected_output: "Ships the address-leak fix first, filters the rest through the beginner mission, allows one or two differentiators, defers the Watch app on the contractor's word, holds the onboarding animation back, and approaches the cofounder agreeably."
+    key_points:
+      - point: "Judges each item against the app's mission (beginners reaching a first 5K) and cuts expert features such as VO2max zone analysis from 1.0, possibly for good"
+        cite: "[@design-keep-or-cut p.598]"
+        distinctive: false
+      - point: "Treats the home-address leak as a must-ship security fix and notes that design has a part in it, such as the copy or alert that explains the change to users"
+        cite: "[@design-keep-or-cut pp.598-599]"
+        distinctive: true
+      - point: "Allows only one or two standout differentiators in the release, warning that almost anything can be argued into that category"
+        cite: "[@design-keep-or-cut p.599]"
+        distinctive: true
+      - point: "Takes the contractor's estimate at face value and defers the Watch app to a later release"
+        cite: "[@design-keep-or-cut pp.599-600]"
+        distinctive: false
+      - point: "Holds back the onboarding animation whose design isn't working rather than shipping it subpar, turning to other work until it comes together"
+        cite: "[@design-keep-or-cut p.600]"
+        distinctive: true
+      - point: "On the cofounder, recommends being agreeable: questioning one's own position first and reframing objections as questions instead of defending a stance"
+        cite: "[@design-keep-or-cut p.601]"
+        distinctive: true
