@@ -1,0 +1,19 @@
+{
+  "name": "maltehedderich",
+  "description": "Agent skills by Malte Hedderich.",
+  "owner": {
+    "name": "Malte Hedderich",
+    "url": "https://github.com/maltehedderich"
+  },
+  "plugins": [
+    {
+      "name": "best-in-class-ios",
+      "source": "./skills/best-in-class-ios",
+      "description": "Wiki of iOS app guidance from Jordan Morgan's book A Best-in-Class iOS App: accessibility, design, user experience, frameworks and developer tools, in SwiftUI and UIKit. Unofficial, shared with the author's permission.",
+      "homepage": "https://github.com/maltehedderich/best-in-class-ios",
+      "repository": "https://github.com/maltehedderich/best-in-class-ios",
+      "keywords": ["ios", "ipados", "swiftui", "uikit", "accessibility", "design", "ux"],
+      "category": "development"
+    }
+  ]
+}

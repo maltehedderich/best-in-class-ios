@@ -8,7 +8,8 @@ raw/chapters/
 raw/assets/
 
 # Generated output
-# The skill bundle may include raw/ text, so it stays local too.
+# Local skill builds may include raw/ text, so they stay local too. The shared build
+# without it is skills/best-in-class-ios/, which is committed.
 dist/
 meta/evals/runs/
 

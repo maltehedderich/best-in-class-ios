@@ -1,0 +1,3 @@
+# ripgrep skips the built skill: it copies wiki/, sources/, index.md and overview.md, and `uv run tools/wiki.py build`
+# overwrites it. Search and edit the originals.
+/skills/

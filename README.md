@@ -8,46 +8,67 @@ It's an unofficial project, published with Jordan's permission (see [Credit](#cr
 
 ## Install
 
-You need [git](https://git-scm.com/) and [Claude Code](https://code.claude.com/). You don't need the book.
+You don't need the book. The built skill lives in [`skills/best-in-class-ios`](skills/best-in-class-ios): the wiki without the book's text, rebuilt with every change to the wiki.
 
-```sh
-git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.claude/skills/best-in-class-ios
+### Claude Code
+
+In a Claude Code session:
+
+```
+/plugin install best-in-class-ios --marketplace maltehedderich/best-in-class-ios
 ```
 
-The `skill` branch holds the built skill. GitHub Actions rebuilds it after every change to `main`, once the wiki's checks pass. Cloning it into `~/.claude/skills/` makes it available in every project. Start a new Claude Code session afterwards; sessions that are already running don't pick it up.
+This adds the repository as a plugin marketplace named `maltehedderich` and installs the skill for all your projects. Run `/reload-plugins` or start a new session to load it. Claude Code before 2.1.275 needs two steps: `/plugin marketplace add maltehedderich/best-in-class-ios`, then `/plugin install best-in-class-ios@maltehedderich`.
 
-To install it for one project only, and share it with everyone who works on that project, download the files without a `.git` folder, so that your project's repository tracks them:
+To update, run `claude plugin update best-in-class-ios@maltehedderich`, or turn on auto-update for the `maltehedderich` marketplace under **Marketplaces** in `/plugin`. Claude Code leaves it off for marketplaces outside Anthropic's.
+
+To share the skill with everyone who works on a project, run this in the project and commit `.claude/settings.json`. The file names the marketplace and enables the plugin for everyone who trusts the project folder.
 
 ```sh
-mkdir -p /path/to/your-app/.claude/skills/best-in-class-ios
-curl -L https://github.com/maltehedderich/best-in-class-ios/archive/refs/heads/skill.tar.gz \
-  | tar -xz --strip-components 1 -C /path/to/your-app/.claude/skills/best-in-class-ios
+claude plugin marketplace add maltehedderich/best-in-class-ios --scope project
+claude plugin install best-in-class-ios@maltehedderich --scope project
 ```
+
+If you installed an earlier version by linking `dist/best-in-class-ios` into `~/.claude/skills/`, delete that link, or Claude Code loads the skill twice.
+
+### Codex, Antigravity and other agents
+
+With [Node.js](https://nodejs.org/):
+
+```sh
+npx skills add maltehedderich/best-in-class-ios      # for this project
+npx skills add maltehedderich/best-in-class-ios -g   # for all your projects
+```
+
+The [skills CLI](https://skills.sh/) asks which agents to install the skill for, Claude Code among them. `npx skills update` updates it. To load the skill by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity. The evals below ran on Claude Code only, so other agents are untested.
+
+### Without a package manager
+
+Download the skill's folder into the folder where your agent looks for skills:
+
+```sh
+mkdir -p ~/.claude/skills
+curl -fsSL https://github.com/maltehedderich/best-in-class-ios/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components 2 -C ~/.claude/skills best-in-class-ios-main/skills/best-in-class-ios
+```
+
+For Codex, replace `~/.claude/skills` with `~/.agents/skills`; for Antigravity, with `~/.gemini/config/skills`. To share it through one project's repository, use the project's `.claude/skills` or `.agents/skills`. To update, delete the `best-in-class-ios` folder and run the command again, so that files removed from the skill don't stay behind.
 
 ### With the book's full text (optional)
 
-The `skill` branch holds the wiki only, without the book's text. The full build also bundles the book's chapters as markdown, so the agent can open a complete code listing where a wiki page shows a shortened one. The book's text is Jordan Morgan's copyright, so you build this version yourself and it stays on your machine: don't commit it or share it. You also need [uv](https://docs.astral.sh/uv/).
+The installs above hold the wiki only, without the book's text. The full build also bundles the book's chapters as markdown, so the agent can open a complete code listing where a wiki page shows a shortened one. The book's text is Jordan Morgan's copyright, so you build this version yourself and it stays on your machine: don't commit it or share it. You also need [uv](https://docs.astral.sh/uv/).
 
-1. Clone `main` and change into it: `git clone https://github.com/maltehedderich/best-in-class-ios.git && cd best-in-class-ios`
+1. Clone the repository and change into it: `git clone https://github.com/maltehedderich/best-in-class-ios.git && cd best-in-class-ios`
 2. Download `best-in-class-ios-58.pdf` from [bestinclassiosapp.com](https://www.bestinclassiosapp.com/#downloads) into `raw/`.
 3. Extract the chapters: `uv run tools/extract.py`
-4. Build the skill: `uv run tools/build_skill.py`
-5. Replace the installed skill with a link to the build:
+4. Build the skill into `dist/best-in-class-ios`: `uv run tools/build_skill.py`
+5. Remove any other install of the skill (`claude plugin uninstall best-in-class-ios@maltehedderich`, or delete its folder), then link the build:
 
    ```sh
-   rm -rf ~/.claude/skills/best-in-class-ios
    ln -s "$PWD/dist/best-in-class-ios" ~/.claude/skills/best-in-class-ios
    ```
 
-Each build replaces the bundle in `dist/` in place, so the link keeps working.
-
-### Update
-
-```sh
-git -C ~/.claude/skills/best-in-class-ios pull
-```
-
-For the full build, run `git pull` in your clone of `main` and build again. A project install has to be downloaded again: delete its folder first, so that files removed from the skill don't stay behind.
+To update, run `git pull` and build again. Each build replaces the bundle in `dist/` in place, so the link keeps working.
 
 ## Use
 
@@ -73,22 +94,6 @@ What to expect from the answers:
 
 We ran 50 tasks written from the book, each with Claude Sonnet and Claude Opus, in three setups: with the skill, with the book's chapters and `grep`, and with nothing. Graders who didn't know which setup produced an answer scored it against the book's key points. With the skill, both models scored 0.94. Without any help they scored 0.64 (Sonnet) and 0.70 (Opus); with the chapters and `grep`, 0.88 and 0.92. The skill loaded for all 10 prompts that should load it and for none of the 10 that shouldn't. Details: [meta/evals/results/iteration-2.md](meta/evals/results/iteration-2.md).
 
-## Other agents
-
-Codex and Google's Antigravity read the same skill format. Clone the `skill` branch where the agent looks for skills:
-
-```sh
-# Codex
-git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.agents/skills/best-in-class-ios
-
-# Antigravity (CLI and app)
-git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.gemini/config/skills/best-in-class-ios
-```
-
-Update with `git -C <that folder> pull`. For one project only, download the files into that project's `.agents/skills/best-in-class-ios` with the `curl` command above; both agents read them there. To load the skill by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity.
-
-The evals above ran on Claude Code only, so Codex and Antigravity are untested.
-
 ## Credit
 
 All of the iOS knowledge in this repository comes from **[A Best-in-Class iOS App](https://www.bestinclassiosapp.com/)** by **Jordan Morgan** ([Swiftjective-C](https://swiftjectivec.com/), [@jordanmorgan10](https://x.com/jordanmorgan10)). Its five books cover accessibility, design, user experience, iOS technologies and frameworks, and a journal of development tips, across more than 1,400 pages.
@@ -108,8 +113,10 @@ The wiki follows [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/ka
 | `wiki/` | The pages: topics, APIs, playbooks, checklists, tools and hubs |
 | `sources/` | One card per chapter |
 | `skill/SKILL.md` | The skill's instructions: how the agent finds a page and applies it |
+| `skills/best-in-class-ios/` | The built skill, without the book's text, that the installs above read. `uv run tools/wiki.py build` regenerates it |
+| `.claude-plugin/` | The Claude Code marketplace that installs it |
 | `raw/` | The book as markdown and images, built locally from the PDF and never committed |
 | `meta/` | Page manifest, templates, verification reports, evals |
 | `tools/`, `tests/` | Extraction, build, lint and packaging scripts, and their tests |
 
-To work on the wiki, start with [AGENTS.md](AGENTS.md): it is the schema and the workflows that agents maintaining the wiki follow. [plan.md](plan.md) has the build phases and [log.md](log.md) what has been done. After a change, run `uv run tools/wiki.py build && uv run tools/wiki.py lint`. GitHub Actions runs these checks and the tests on every pull request, and on `main` it publishes the skill to the `skill` branch ([.github/workflows/skill.yml](.github/workflows/skill.yml)).
+To work on the wiki, start with [AGENTS.md](AGENTS.md): it is the schema and the workflows that agents maintaining the wiki follow. [plan.md](plan.md) has the build phases and [log.md](log.md) what has been done. After a change, run `uv run tools/wiki.py build && uv run tools/wiki.py lint`. GitHub Actions runs them and the tests on every pull request and push to `main`, and fails when `build` would change a file ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
