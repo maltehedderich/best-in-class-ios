@@ -2,6 +2,7 @@
 in skills/ and the Claude Code marketplace that installs it."""
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -85,7 +86,7 @@ OVERVIEW = "# Overview\n\nSee [index](index.md).\n\n## Maintain the wiki\n\nSee 
 def repo(tmp_path):
     root = tmp_path / "repo"
     for rel, text in {
-        "skill/SKILL.md": SKILL, "wiki/alpha.md": ALPHA, "wiki/beta.md": BETA,
+        "skill/SKILL.src.md": SKILL, "wiki/alpha.md": ALPHA, "wiki/beta.md": BETA,
         "sources/ch-one.md": CARD, "raw/chapters/ch-one.md": CHAPTER,
         "index.md": INDEX, "overview.md": OVERVIEW, "log.md": "# Log\n", "backlog.md": "# Backlog\n",
     }.items():
@@ -217,29 +218,29 @@ def test_rebuild_replaces_the_bundle_and_keeps_a_symlink_valid(repo, tmp_path):
 
 
 def test_skill_page_names_are_checked(repo):
-    (repo / "skill/SKILL.md").write_text(SKILL.replace("`beta`", "`nope`").replace("`alpha.md`", "`ghost.md`"))
+    (repo / "skill/SKILL.src.md").write_text(SKILL.replace("`beta`", "`nope`").replace("`alpha.md`", "`ghost.md`"))
     rep = bs.build(repo, out_of(repo))
     assert any("`nope`" in e for e in rep.errors)
     assert any("ghost.md" in e for e in rep.errors)
 
 
 def test_skill_paths_are_checked(repo):
-    (repo / "skill/SKILL.md").write_text(SKILL.replace("references/index.md", "references/missing.md"))
+    (repo / "skill/SKILL.src.md").write_text(SKILL.replace("references/index.md", "references/missing.md"))
     rep = bs.build(repo, out_of(repo))
     assert any("references/missing.md" in e for e in rep.errors)
 
 
 def test_skill_frontmatter(repo):
-    (repo / "skill/SKILL.md").write_text(SKILL.replace("name: best-in-class-ios", "name: other"))
+    (repo / "skill/SKILL.src.md").write_text(SKILL.replace("name: best-in-class-ios", "name: other"))
     assert any("name is" in e for e in bs.build(repo, out_of(repo)).errors)
-    (repo / "skill/SKILL.md").write_text(SKILL.replace('"Guidance for iOS apps."', '"' + "x" * 1100 + '"'))
+    (repo / "skill/SKILL.src.md").write_text(SKILL.replace('"Guidance for iOS apps."', '"' + "x" * 1100 + '"'))
     assert any("1100 characters" in e for e in bs.build(repo, out_of(repo)).errors)
-    (repo / "skill/SKILL.md").write_text("# no frontmatter\n")
+    (repo / "skill/SKILL.src.md").write_text("# no frontmatter\n")
     assert any("frontmatter" in e for e in bs.build(repo, out_of(repo)).errors)
 
 
 def test_no_raw_skips_raw_paths_in_skill(repo):
-    (repo / "skill/SKILL.md").write_text(SKILL + "\nSource text: `references/raw/chapters/`.\n")
+    (repo / "skill/SKILL.src.md").write_text(SKILL + "\nSource text: `references/raw/chapters/`.\n")
     assert bs.build(repo, out_of(repo)).errors == []
     (repo / "raw/chapters/ch-one.md").unlink()
     assert bs.build(repo, out_of(repo), include_raw=False).errors == []
@@ -303,8 +304,19 @@ def test_marketplace_installs_the_shared_bundle():
     assert meta["name"] == entry["name"]
 
 
+def test_only_the_shared_bundle_has_a_skill_md():
+    # `npx skills add` takes the first SKILL.md of a name it finds, and looks in the repository's root folders before
+    # skills/: a second SKILL.md named best-in-class-ios gets installed without references/.
+    root = Path(__file__).resolve().parent.parent
+    if not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    files = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
+    assert [f for f in files if f.rsplit("/", 1)[-1].lower() == "skill.md"] == [f"{bs.SHARED.as_posix()}/SKILL.md"]
+    assert (root / bs.SOURCE).exists()
+
+
 def test_license_file_goes_into_the_bundle(repo):
-    skill = repo / "skill/SKILL.md"
+    skill = repo / "skill/SKILL.src.md"
     skill.write_text(SKILL.replace("description:", 'license: "Not open source: see LICENSE.txt"\ndescription:', 1))
     rep = bs.build(repo, out_of(repo), include_raw=False)
     assert any("LICENSE.txt" in e for e in rep.errors)

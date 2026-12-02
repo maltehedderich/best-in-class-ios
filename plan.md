@@ -101,7 +101,7 @@ best-in-class-ios/
 ├── overview.md                # map of the whole wiki
 ├── backlog.md                 # gaps, unverified currency checks, open questions
 ├── log.md                     # append-only: "## [YYYY-MM-DD] op | subject"
-├── skill/SKILL.md             # the skill's entry point (Phase 8.1); paths point into references/
+├── skill/SKILL.src.md         # the skill's entry point (Phase 8.1), SKILL.md in the bundle; paths point into references/
 ├── tools/
 │   ├── extract.py             # PDF → raw/
 │   ├── manifest.py            # check the manifest, compare it with the digests

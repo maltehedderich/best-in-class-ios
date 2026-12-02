@@ -14,7 +14,7 @@
 
 `build` writes only between `<!-- generated:NAME -->` markers: the `index` block of index.md, the
 `derived` block of every source card and the `backlog` block of backlog.md. It never touches a wiki page.
-Where skill/SKILL.md exists, it then rebuilds skills/best-in-class-ios/ with `tools/build_skill.py` (without
+Where skill/SKILL.src.md exists, it then rebuilds skills/best-in-class-ios/ with `tools/build_skill.py` (without
 raw/), the copy of the skill the repository commits and shares.
 
 `lint` checks the pages in wiki/ against the manifest and the schema in AGENTS.md ("Lint: health
@@ -1261,7 +1261,7 @@ def upsert_block(text: str, name: str, content: str, heading: str) -> str:
 
 def cmd_build(repo: Repo, _: argparse.Namespace) -> int:
     changed = repo.build()
-    if (repo.root / "skill" / "SKILL.md").exists():
+    if (repo.root / bs.SOURCE).exists():
         rep, bundle_changed = bs.build_shared(repo.root)
         for w in rep.warnings:
             print(f"warning: {bs.SHARED}: {w}")

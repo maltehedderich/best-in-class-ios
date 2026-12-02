@@ -34,7 +34,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
-| `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
+| `skill/SKILL.src.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root as `SKILL.md`; its paths point into `references/`. Only the bundle may hold a file named `SKILL.md`: `npx skills add` scans the repository and would install a second one of the same name, without `references/` | agent |
 | `skill/LICENSE.txt` | The skill's terms, which `SKILL.md`'s `license` field names. `build_skill.py` copies it to the bundle's root | human |
 | `LICENSE` | MIT for `tools/`, `tests/` and `.github/`; the content is not under an open source license | human |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py`, `eval_runs.py` | agent |
@@ -338,7 +338,7 @@ One writer takes one cluster of the manifest and writes all of its pages.
 6. Append a log entry: `## [YYYY-MM-DD] query | <question in a few words>`. Put uncovered parts under "Missing pages" or "Open questions" in `backlog.md`.
 7. File a good answer back. If the answer joined several pages into steps that no playbook has, add it as a `playbook`: put an entry in the manifest (cluster, `sources`, `links`), write the page from the template with a citation on every step, run `check`, `build` and `lint`. An answer that only repeats one page is not filed.
 
-When the installed skill consults this wiki from another project, the wiki is read-only: skip steps 6 and 7 and report gaps in the answer. There the answer follows `skill/SKILL.md`: it carries no book citations, which stay on the pages as internal sourcing.
+When the installed skill consults this wiki from another project, the wiki is read-only: skip steps 6 and 7 and report gaps in the answer. There the answer follows `skill/SKILL.src.md`: it carries no book citations, which stay on the pages as internal sourcing.
 
 ### Lint: health check
 
@@ -414,7 +414,7 @@ The eval set measures whether an agent with the skill answers realistic tasks th
 5. **Run.** `uv run tools/eval_runs.py run --model <sonnet|opus> --config <with_skill|raw_grep|no_skill> --iteration N` runs headless `claude -p` sessions in sandboxes under `meta/evals/runs/iteration-N/` (gitignored); a rerun redoes only the runs that failed. `triggers --model <m> --iteration N` runs `triggers.json` three times per prompt. `nav --iteration N` prints how fast the with_skill runs reached a target page. A later iteration that changes only the skill or the wiki may `carry --from <earlier> --iteration N` the baselines instead of rerunning them; carried runs are regraded with the new ones.
 6. **Grade.** `grade-prep --iteration N` writes blind packets (answers labelled A–F across models and configs, the key, out of the graders' sight). One Opus grader per batch follows [meta/templates/eval-grading.md](meta/templates/eval-grading.md) and writes `meta/evals/grading/iteration-N/<batch>.yaml`; `grade-check`, then `grade-merge`. The supervisor reviews the hardest calls and corrects a verdict only with a note in the file.
 7. **Trace.** `trace-prep --iteration N` (with_skill and raw_grep; `--configs` to narrow) writes packets with each answer, the files it read and its search results. One Sonnet tracer per batch follows [meta/templates/eval-trace.md](meta/templates/eval-trace.md) and writes `meta/evals/trace/iteration-N/<batch>.yaml`; `trace-check`, then `trace-merge`.
-8. **Report and analyze.** `report --iteration N` writes `meta/evals/results/iteration-N.md`: the Phase 9 targets, with paired per-task differences and their 95% interval, headline scores per config, per-task scores and navigation. An analyst (Fable) turns the failures into structural fixes, written to `meta/evals/results/iteration-N-analysis.md`. Fix routing in `skill/SKILL.md` and the wiki under the usual rules (every new claim cites the book), never the tasks or the metric, then rebuild the skill and run the next iteration.
+8. **Report and analyze.** `report --iteration N` writes `meta/evals/results/iteration-N.md`: the Phase 9 targets, with paired per-task differences and their 95% interval, headline scores per config, per-task scores and navigation. An analyst (Fable) turns the failures into structural fixes, written to `meta/evals/results/iteration-N-analysis.md`. Fix routing in `skill/SKILL.src.md` and the wiki under the usual rules (every new claim cites the book), never the tasks or the metric, then rebuild the skill and run the next iteration.
 
 ### Ingest a new edition of the book
 

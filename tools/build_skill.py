@@ -16,7 +16,7 @@ it from `main`. A build with the book's text goes to dist/ (gitignored) or outsi
 The bundle:
 
     best-in-class-ios/
-    ├── SKILL.md                # skill/SKILL.md, unchanged
+    ├── SKILL.md                # skill/SKILL.src.md, unchanged
     ├── LICENSE.txt             # skill/LICENSE.txt, unchanged: the terms SKILL.md's `license` field points to
     └── references/
         ├── index.md            # catalog of every page
@@ -55,6 +55,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_NAME = "best-in-class-ios"
 SHARED = Path("skills") / SKILL_NAME  # the bundle without raw/ that the repository commits and shares
+# The skill's source. Not named SKILL.md: installers that scan the repository (`npx skills add`) would find it
+# before SHARED, take it for the skill because it has the same name, and install it without references/.
+SOURCE = Path("skill") / "SKILL.src.md"
 MAX_DESCRIPTION = 1024  # the limit for a skill description
 MAX_SKILL_LINES = 500
 REF = "references"
@@ -220,9 +223,9 @@ def rewrite_links(rel: str, text: str, kept: set[str], root: Path, include_raw: 
 
 
 def assemble(root: Path, stage: Path, include_raw: bool, rep: Report) -> None:
-    skill = root / "skill" / "SKILL.md"
+    skill = root / SOURCE
     if not skill.exists():
-        rep.errors.append("skill/SKILL.md does not exist")
+        rep.errors.append(f"{SOURCE.as_posix()} does not exist")
         return
     if include_raw and not any((root / "raw/chapters").glob("*.md")):
         rep.errors.append("raw/chapters/ is not built: run `uv run tools/extract.py`, or build with --no-raw")

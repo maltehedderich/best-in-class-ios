@@ -116,7 +116,7 @@ The wiki follows [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/ka
 |---|---|
 | `wiki/` | The pages: topics, APIs, playbooks, checklists, tools and hubs |
 | `sources/` | One card per chapter |
-| `skill/SKILL.md` | The skill's instructions: how the agent finds a page and applies it |
+| `skill/SKILL.src.md` | The skill's instructions, copied into the built skill as `SKILL.md`: how the agent finds a page and applies it |
 | `skills/best-in-class-ios/` | The built skill, without the book's text, that the installs above read. `uv run tools/wiki.py build` regenerates it |
 | `.claude-plugin/` | The Claude Code marketplace that installs it |
 | `raw/` | The book as markdown and images, built locally from the PDF and never committed |
