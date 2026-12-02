@@ -1,6 +1,6 @@
 ---
 name: best-in-class-ios
-description: "Wiki of iOS app guidance (from the book A Best-in-Class iOS App) on accessibility, design, user experience, frameworks and developer tools. Use it whenever you build, design, review or scope a screen or feature of an iOS or iPadOS app in SwiftUI or UIKit: VoiceOver, Dynamic Type and other accessibility work; navigation, tab and navigation bars, modals, color, typography, Dark Mode; what to ship in 1.0 or cut; onboarding, paywalls, search, empty and loading states, haptics, undo, context menus, localization, launch time, scrolling; CloudKit sync with CKSyncEngine, widgets, App Intents, Spotlight, Handoff, deep links, notifications, App Clips, sharing, drag and drop; iPad sidebars, keyboard, pointer, windows; simctl Simulator commands, vmmap memory use, launch arguments, Xcode schemes. Also for accessibility, design or UX reviews, even when the book is not named. Not for Swift language questions, compiler errors, crash stack traces, concurrency bugs, unit tests, CI, App Review replies, or other platforms."
+description: "Wiki of iOS app guidance (from the book A Best-in-Class iOS App) on accessibility, design, user experience, frameworks and developer tools. Use it when you build, design, review or scope a screen or feature of an iOS or iPadOS app in SwiftUI or UIKit: VoiceOver, Dynamic Type and other accessibility work; navigation, tab and navigation bars, modals, color, typography, Dark Mode; what to ship in 1.0 or cut; onboarding, paywalls, search, empty and loading states, haptics, undo, context menus, localization, launch time, scrolling; CloudKit sync with CKSyncEngine, widgets, App Intents, Spotlight, Handoff, deep links, notifications, App Clips, sharing, drag and drop; iPad sidebars, keyboard, pointer, windows; iPhone Duo; simctl Simulator commands, vmmap memory use, launch arguments, Xcode schemes. Also for accessibility, design or UX reviews, even if the book is not named. Not for Swift language questions, compiler errors, crash stack traces, concurrency bugs, unit tests, CI, App Review replies, or other platforms."
 ---
 
 # Best-in-Class iOS
@@ -95,6 +95,7 @@ Paths: `references/wiki/<page>.md`. "Rules and code" is where you answer from; "
 | Permissions, secrets, URL handling | `privacy-principles`, `keychain` | | `privacy-and-security-checklist` |
 | iPhone app to iPad app | `ipad-design`, `size-classes`, `sidebars` | `polish-for-ipad` | `ipad-readiness-checklist` |
 | Multiple windows | `multiple-windows` | | |
+| iPhone Duo: resizing across displays and poses, bars at the side, the fold (in `## Since the book`) | `size-classes`, `toolbars`, `safe-area`, `sheets-and-detents` | | |
 | Hardware keyboard shortcuts | `hardware-keyboard-support` | | |
 | Simulator pushes, links, recordings | `simctl` | | |
 | Launch arguments, environment variables, schemes | `launch-arguments`, `environment-variables`, `xcode-schemes` | | |
