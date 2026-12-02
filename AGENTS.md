@@ -35,13 +35,18 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
+| `skill/LICENSE.txt` | The skill's terms, which `SKILL.md`'s `license` field names. `build_skill.py` copies it to the bundle's root | human |
+| `LICENSE` | MIT for `tools/`, `tests/` and `.github/`; the content is not under an open source license | human |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py`, `eval_runs.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build, `test_evals.py` for the eval set, `test_eval_runs.py` for the eval runs and their grading | agent |
-| `dist/` | The built skill. Gitignored | `build_skill.py` |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build and the marketplace, `test_evals.py` for the eval set, `test_eval_runs.py` for the eval runs and their grading | agent |
+| `dist/` | Local skill builds, with the book's text where `raw/` is built. Gitignored. A build with the book's text goes nowhere else in the repo: `build_skill.py` refuses | `build_skill.py` |
+| `skills/best-in-class-ios/` | The built skill without the book's text (`--no-raw`), committed: `npx skills add`, the marketplace and tarball installs read it from `main`. **Generated**: never edit it by hand | `build` |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace `maltehedderich` with one plugin, `best-in-class-ios`, whose source is `skills/best-in-class-ios/`. No `version`, so each change to that folder is an update | agent |
+| `.github/workflows/ci.yml` | CI on every pull request and push to `main`: `build` must change nothing (generated blocks and `skills/`), then `lint` and the tests. Read-only token. `.github/dependabot.yml` keeps its pinned actions current | agent |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
 
-Directories are flat. Categorize through frontmatter, never through folders. Never edit text between `<!-- generated:… -->` markers by hand.
+Directories are flat. Categorize through frontmatter, never through folders. Never edit text between `<!-- generated:… -->` markers, or anything in `skills/`, by hand.
 
 ## The book
 
@@ -452,13 +457,13 @@ uv run tools/describe_images.py status # image descriptions: batches, checks, me
 uv run tools/ingest.py status  # source cards and digests: done / invalid / started / missing (also: ids, prep, check, format, stats)
 uv run tools/manifest.py check # the page manifest: structure, page ranges, links, aliases; exit 1 on errors
 uv run tools/manifest.py coverage  # what the digests teach that no planned page covers (also: risk, stats, show)
-uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, backlog gaps
+uv run tools/wiki.py build     # regenerate index.md, the cards' derived pages, backlog gaps and skills/best-in-class-ios
 uv run tools/wiki.py lint      # structure, citation and link rules; exit 1 on errors (also: lint <slug|cluster>, lint --complete)
 uv run tools/faithfulness.py check     # validate the checkers' reports and the 6.3 decisions (also: check --decided, prep, merge, codediff, digest-prep)
 uv run tools/coverage.py check         # validate the coverage reports (also: units, batches, prep, check --resolved, merge)
 uv run tools/currency.py apple <path>  # an Apple documentation page as text: availability, deprecation, body (also: prep, check, links, rollup, status, merge)
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
-uv run tools/build_skill.py    # wiki → dist/best-in-class-ios (--no-raw: without the book's text, for sharing)
+uv run tools/build_skill.py    # wiki → dist/best-in-class-ios (--no-raw: without the book's text, the variant `build` commits to skills/)
 uv run tools/evals.py check    # validate the eval tasks, triggers and reviews (also: check --reviewed, stats, prep, targets, export)
 uv run tools/eval_runs.py run --model sonnet --config with_skill  # eval runs, grading and trace plumbing, scores, report (also: nav, grade-prep, grade-check, grade-merge, trace-prep, trace-check, trace-merge, triggers, report)
 grep "^## \[" log.md | tail    # recent operations

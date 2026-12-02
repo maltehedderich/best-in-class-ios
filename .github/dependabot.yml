@@ -1,0 +1,12 @@
+# Keeps the actions in .github/workflows/ current. They are pinned by commit, so they don't move on their own.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

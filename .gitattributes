@@ -1,0 +1,2 @@
+# The built skill: `uv run tools/wiki.py build` regenerates it, so GitHub collapses it in diffs.
+skills/** linguist-generated=true

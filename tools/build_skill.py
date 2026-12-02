@@ -9,10 +9,15 @@
     uv run tools/build_skill.py --no-raw        # without raw/: the variant that can be shared
     uv run tools/build_skill.py --out DIR       # another output directory (its name must be the skill name)
 
+`uv run tools/wiki.py build` also writes the shareable variant (without raw/) to skills/best-in-class-ios/, which the
+repository commits: `npx skills add`, the Claude Code marketplace in .claude-plugin/ and the tarball install all read
+it from `main`. A build with the book's text goes to dist/ (gitignored) or outside the repository, never elsewhere in it.
+
 The bundle:
 
     best-in-class-ios/
     ├── SKILL.md                # skill/SKILL.md, unchanged
+    ├── LICENSE.txt             # skill/LICENSE.txt, unchanged: the terms SKILL.md's `license` field points to
     └── references/
         ├── index.md            # catalog of every page
         ├── overview.md         # map of the wiki
@@ -49,6 +54,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_NAME = "best-in-class-ios"
+SHARED = Path("skills") / SKILL_NAME  # the bundle without raw/ that the repository commits and shares
 MAX_DESCRIPTION = 1024  # the limit for a skill description
 MAX_SKILL_LINES = 500
 REF = "references"
@@ -230,6 +236,10 @@ def assemble(root: Path, stage: Path, include_raw: bool, rep: Report) -> None:
 
     shutil.copyfile(skill, stage / "SKILL.md")
     rep.parts["SKILL.md"] = (1, skill.stat().st_size)
+    license = root / "skill" / "LICENSE.txt"
+    if license.exists():
+        shutil.copyfile(license, stage / "LICENSE.txt")
+        rep.parts["LICENSE.txt"] = (1, license.stat().st_size)
 
     for rel, src in files.items():
         text = src.read_text(encoding="utf-8")
@@ -293,6 +303,8 @@ def check_skill(stage: Path, include_raw: bool, rep: Report) -> None:
         rep.errors.append("SKILL.md: description is missing")
     elif len(desc) > MAX_DESCRIPTION:
         rep.errors.append(f"SKILL.md: description has {len(desc)} characters, the limit is {MAX_DESCRIPTION}")
+    if "LICENSE.txt" in str(meta.get("license", "")) and not (stage / "LICENSE.txt").exists():
+        rep.errors.append("SKILL.md: license points to LICENSE.txt, which is not in the bundle (add skill/LICENSE.txt)")
     n_lines = text.count("\n") + 1
     if n_lines > MAX_SKILL_LINES:
         rep.warnings.append(f"SKILL.md has {n_lines} lines; keep it under {MAX_SKILL_LINES}")
@@ -348,6 +360,20 @@ def build(root: Path, out: Path, include_raw: bool = True) -> Report:
     return rep
 
 
+def snapshot(d: Path) -> dict[str, bytes]:
+    """Every file under d, by relative path."""
+    return {p.relative_to(d).as_posix(): p.read_bytes() for p in d.rglob("*") if p.is_file()} if d.is_dir() else {}
+
+
+def build_shared(root: Path) -> tuple[Report, bool]:
+    """Write the shareable bundle (without raw/) to root/skills/best-in-class-ios. Returns the report and whether any
+    file changed. On errors the previous bundle stays."""
+    out = root / SHARED
+    before = snapshot(out)
+    rep = build(root, out, include_raw=False)
+    return rep, not rep.errors and snapshot(out) != before
+
+
 def kb(n: int) -> str:
     return f"{n / 1024:,.0f} KB"
 
@@ -360,6 +386,11 @@ def main(argv: list[str] | None = None) -> int:
     out = args.out.resolve()
     if out.name != SKILL_NAME:
         print(f"error: the output directory must be named {SKILL_NAME!r}, not {out.name!r}", file=sys.stderr)
+        return 2
+    root = ROOT.resolve()
+    if not args.no_raw and out.is_relative_to(root) and not out.is_relative_to(root / "dist"):
+        print(f"error: a build with the book's text goes to dist/ or outside the repository, which commits {SHARED}; "
+              "build with --no-raw", file=sys.stderr)
         return 2
 
     rep = build(ROOT, out, include_raw=not args.no_raw)

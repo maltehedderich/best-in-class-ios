@@ -1,4 +1,7 @@
-"""Tests of tools/build_skill.py: bundle layout, link rewriting and the checks on the finished bundle."""
+"""Tests of tools/build_skill.py: bundle layout, link rewriting and the checks on the finished bundle, the shared copy
+in skills/ and the Claude Code marketplace that installs it."""
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -252,3 +255,60 @@ def test_slug_and_anchors():
 def test_output_name_is_enforced(repo, monkeypatch, capsys):
     monkeypatch.setattr(bs, "ROOT", repo)
     assert bs.main(["--out", str(repo.parent / "wrong-name")]) == 2
+
+
+def test_shared_bundle_goes_to_skills_without_raw(repo):
+    rep, changed = bs.build_shared(repo)
+    out = repo / bs.SHARED
+    assert not rep.errors and changed
+    assert (out / "SKILL.md").exists() and not (out / "references/raw").exists()
+    assert not (repo / "skills" / f".build-{bs.SKILL_NAME}").exists()
+    rep, changed = bs.build_shared(repo)
+    assert not rep.errors and not changed
+
+
+def test_shared_bundle_reports_a_change(repo):
+    bs.build_shared(repo)
+    (repo / "wiki/beta.md").write_text(BETA + "\nOne more rule.\n")
+    rep, changed = bs.build_shared(repo)
+    assert not rep.errors and changed
+    assert "One more rule." in read(repo / bs.SHARED, "references/wiki/beta.md")
+
+
+def test_build_with_the_book_stays_out_of_the_repository(repo, monkeypatch, capsys):
+    monkeypatch.setattr(bs, "ROOT", repo)
+    assert bs.main(["--out", str(repo / bs.SHARED)]) == 2
+    assert not (repo / bs.SHARED).exists()
+    assert bs.main(["--no-raw", "--out", str(repo / bs.SHARED)]) == 0
+    assert bs.main(["--out", str(repo / "dist" / bs.SKILL_NAME)]) == 0
+    assert (repo / "dist" / bs.SKILL_NAME / "references/raw").exists()
+
+
+PLUGIN_ID_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")  # each part of `plugin@marketplace`
+
+
+def test_marketplace_installs_the_shared_bundle():
+    root = Path(__file__).resolve().parent.parent
+    market = json.loads((root / ".claude-plugin/marketplace.json").read_text())
+    assert PLUGIN_ID_PART.match(market["name"]) and ".." not in market["name"]
+    assert market["owner"]["name"]
+    (entry,) = market["plugins"]
+    assert entry["name"] == bs.SKILL_NAME and PLUGIN_ID_PART.match(entry["name"])
+    assert entry["source"] == f"./{bs.SHARED.as_posix()}"
+    # Without a version, Claude Code versions the plugin by commit, so every rebuild reaches users.
+    assert "version" not in entry
+    plugin = root / entry["source"]
+    assert not (plugin / "skills").exists() and not (plugin / ".claude-plugin").exists()  # one skill at its root
+    meta, _ = bs.split_frontmatter((plugin / "SKILL.md").read_text(encoding="utf-8"))
+    assert meta["name"] == entry["name"]
+
+
+def test_license_file_goes_into_the_bundle(repo):
+    skill = repo / "skill/SKILL.md"
+    skill.write_text(SKILL.replace("description:", 'license: "Not open source: see LICENSE.txt"\ndescription:', 1))
+    rep = bs.build(repo, out_of(repo), include_raw=False)
+    assert any("LICENSE.txt" in e for e in rep.errors)
+    (repo / "skill/LICENSE.txt").write_text("Terms.\n")
+    rep = bs.build(repo, out_of(repo), include_raw=False)
+    assert not rep.errors
+    assert read(out_of(repo), "LICENSE.txt") == "Terms.\n"

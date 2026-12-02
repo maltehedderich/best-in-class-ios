@@ -6,6 +6,7 @@
 """Build and lint the wiki (Phase 4).
 
     uv run tools/wiki.py build                 # regenerate index.md, the source cards' derived pages, the backlog gaps
+                                               # and the shared skill in skills/best-in-class-ios
     uv run tools/wiki.py lint                  # structure, citation and link rules; exit 1 on errors
     uv run tools/wiki.py lint NAME ...         # report only these pages (a slug or a cluster id)
     uv run tools/wiki.py lint --complete       # also require every manifest page to exist (Phase 5.3)
@@ -13,6 +14,8 @@
 
 `build` writes only between `<!-- generated:NAME -->` markers: the `index` block of index.md, the
 `derived` block of every source card and the `backlog` block of backlog.md. It never touches a wiki page.
+Where skill/SKILL.md exists, it then rebuilds skills/best-in-class-ios/ with `tools/build_skill.py` (without
+raw/), the copy of the skill the repository commits and shares.
 
 `lint` checks the pages in wiki/ against the manifest and the schema in AGENTS.md ("Lint: health
 check"), and runs `tools/manifest.py check` too. Wiki pages are not required to exist yet: a manifest
@@ -35,6 +38,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_skill as bs
 import manifest as mf
 import yaml
 
@@ -1257,6 +1261,17 @@ def upsert_block(text: str, name: str, content: str, heading: str) -> str:
 
 def cmd_build(repo: Repo, _: argparse.Namespace) -> int:
     changed = repo.build()
+    if (repo.root / "skill" / "SKILL.md").exists():
+        rep, bundle_changed = bs.build_shared(repo.root)
+        for w in rep.warnings:
+            print(f"warning: {bs.SHARED}: {w}")
+        if rep.errors:
+            for e in rep.errors[:50]:
+                print(f"error: {bs.SHARED}: {e}")
+            print(f"{len(rep.errors)} errors: {bs.SHARED} was left as it was", file=sys.stderr)
+            return 1
+        if bundle_changed:
+            changed.append(f"{bs.SHARED.as_posix()}/")
     if not changed:
         print("build: everything up to date")
     elif len(changed) <= 6:
@@ -1288,7 +1303,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=ROOT, help="repository root (default: this repository)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("build", help="regenerate index.md, the cards' derived pages and the backlog gaps").set_defaults(fn=cmd_build)
+    sub.add_parser("build", help="regenerate index.md, the cards' derived pages, the backlog gaps and skills/").set_defaults(fn=cmd_build)
     p = sub.add_parser("lint", help="check the pages against the schema, the manifest and the book")
     p.add_argument("names", nargs="*", help="report only these pages (slug or cluster id)")
     p.add_argument("--complete", action="store_true", help="every manifest page must exist")

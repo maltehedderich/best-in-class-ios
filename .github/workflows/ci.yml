@@ -1,0 +1,43 @@
+# Checks the wiki on every pull request and push to main. `wiki.py build` must leave the tree unchanged: that covers
+# index.md, the generated blocks and skills/best-in-class-ios, the built skill (without the book's text) that users
+# install from main. Then lint and the tests. The copy check against the book's text needs raw/, so it only runs
+# locally: see AGENTS.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Build, lint and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          cache-dependency-glob: tools/*.py
+      - name: Generated files are up to date
+        run: |
+          uv run tools/wiki.py build
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::Run 'uv run tools/wiki.py build' and commit the result."
+            exit 1
+          fi
+      - name: Lint the wiki
+        run: uv run tools/wiki.py lint
+      - name: Test the tools
+        run: uv run --with pytest --with pyyaml pytest tests/
