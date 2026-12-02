@@ -1,6 +1,6 @@
 # Best-in-Class iOS: an agent skill
 
-A skill for Claude Code that lets your coding agent look up the advice in Jordan Morgan's book series *A Best-in-Class iOS App* while it builds, designs or reviews an iOS app. Ask for a VoiceOver-friendly custom control, a paywall, CKSyncEngine sync or an iPad sidebar, and the agent reads the matching page of a 295-page wiki compiled from the book before it answers or writes code.
+A skill for Claude Code, Codex and Antigravity that lets your coding agent look up the advice in Jordan Morgan's book series *A Best-in-Class iOS App* while it builds, designs or reviews an iOS app. Ask for a VoiceOver-friendly custom control, a paywall, CKSyncEngine sync or an iPad sidebar, and the agent reads the matching page of a 295-page wiki compiled from the book before it answers or writes code.
 
 The wiki covers the book's four parts (Accessibility, Design, User Experience, iOS Technologies and Frameworks) and its journal of developer tips, in SwiftUI and UIKit, for iPhone and iPad.
 
@@ -69,7 +69,21 @@ We ran 50 tasks written from the book, each with Claude Sonnet and Claude Opus, 
 
 ## Other agents
 
-The skill is a plain folder: `SKILL.md` with instructions and a `references/` directory of markdown pages. It was built and tested with Claude Code only. An agent that reads skills in this format may be able to use it if you put the folder where that agent looks for skills.
+Codex and Google's Antigravity read the same skill format. Build the skill as above, then link it where the agent looks for skills:
+
+```sh
+# Codex
+mkdir -p ~/.agents/skills
+ln -s "$PWD/dist/best-in-class-ios" ~/.agents/skills/best-in-class-ios
+
+# Antigravity (CLI and app)
+mkdir -p ~/.gemini/config/skills
+ln -s "$PWD/dist/best-in-class-ios" ~/.gemini/config/skills/best-in-class-ios
+```
+
+For one project only, copy the folder into that project's `.agents/skills/`; both agents read it there. To load it by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity.
+
+The evals above ran on Claude Code only. CODEX_RESULT Antigravity is untested; if it doesn't list the skill, copy the folder instead of linking it.
 
 ## Credit
 
