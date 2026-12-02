@@ -4,6 +4,8 @@ A skill for Claude Code, Codex and Antigravity that lets your coding agent look 
 
 The wiki covers the book's four parts (Accessibility, Design, User Experience, iOS Technologies and Frameworks) and its journal of developer tips, in SwiftUI and UIKit, for iPhone and iPad.
 
+It's an unofficial project, published with Jordan's permission (see [Credit](#credit)).
+
 ## Install
 
 You need [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and [Claude Code](https://code.claude.com/). You don't need the book.
@@ -91,7 +93,7 @@ All of the iOS knowledge in this repository comes from **[A Best-in-Class iOS Ap
 
 Jordan gives the series away for free. [Download it from his site](https://www.bestinclassiosapp.com/#downloads) and read it. The wiki summarizes and cross-links the book for agents; the book has the full explanations, screenshots and reasoning.
 
-This project is not affiliated with or endorsed by Jordan Morgan. The book's text, code samples and images are his work and his copyright. This repository does not contain or redistribute the book.
+This is an unofficial project, and Jordan doesn't maintain it. I asked before publishing it, and Jordan said I could share it. The book's text, code samples and images are his work and his copyright. This repository does not contain or redistribute the book.
 
 If a wiki page gets something wrong, open an issue here. Errors in the book itself go to Jordan.
 
