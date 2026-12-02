@@ -38,6 +38,7 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py`, `eval_runs.py` | agent |
 | `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build, `test_evals.py` for the eval set, `test_eval_runs.py` for the eval runs and their grading | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
+| `.github/workflows/skill.yml` | CI: on every pull request and push to `main`, checks that `build` changes nothing, then runs `lint`, the tests and the `--no-raw` build. On `main` it commits that build to the `skill` branch, which users clone as the skill. Never commit to `skill` by hand | agent |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
 

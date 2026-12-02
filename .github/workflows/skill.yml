@@ -1,0 +1,84 @@
+# Checks the wiki on every pull request and push to main. On main, it also builds the skill without the
+# book's text (`build_skill.py --no-raw`) and commits the bundle to the `skill` branch, which users clone
+# into their skills folder. The full build needs the PDF and stays local: see README.md.
+name: Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          cache-dependency-glob: tools/*.py
+      - name: Generated files are up to date
+        run: |
+          uv run tools/wiki.py build
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::Run 'uv run tools/wiki.py build' and commit the result."
+            exit 1
+          fi
+      - name: Lint the wiki
+        run: uv run tools/wiki.py lint
+      - name: Test the tools
+        run: uv run --with pytest --with pyyaml pytest tests/
+      - name: Build the skill
+        run: uv run tools/build_skill.py --no-raw
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-skill
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          cache-dependency-glob: tools/*.py
+      - name: Build the skill
+        run: uv run tools/build_skill.py --no-raw
+      - name: Commit the bundle to the skill branch
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/best-in-class-ios"
+          cp -R dist/best-in-class-ios "$bundle"
+          subject="$(git log -1 --format=%s)"
+
+          # Add one commit per build on top of the branch, so `git pull` stays a fast-forward for users.
+          if git ls-remote --exit-code --heads origin skill > /dev/null; then
+            git fetch --depth 1 origin skill
+            git checkout -B skill FETCH_HEAD
+          else
+            git checkout --orphan skill
+          fi
+          # Empty the index and the working tree (.git stays), then put the bundle in.
+          git read-tree --empty
+          git clean -fdxq
+          cp -R "$bundle/." .
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "The skill has not changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Build from ${GITHUB_SHA::7}: $subject" \
+              -m "https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+          git push origin skill
