@@ -83,7 +83,7 @@ ln -s "$PWD/dist/best-in-class-ios" ~/.gemini/config/skills/best-in-class-ios
 
 For one project only, copy the folder into that project's `.agents/skills/`; both agents read it there. To load it by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity.
 
-The evals above ran on Claude Code only. CODEX_RESULT Antigravity is untested; if it doesn't list the skill, copy the folder instead of linking it.
+The evals above ran on Claude Code only, so Codex and Antigravity are untested. If Antigravity doesn't list the skill, copy the folder instead of linking it.
 
 ## Credit
 
