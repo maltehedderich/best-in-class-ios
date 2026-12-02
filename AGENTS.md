@@ -35,6 +35,8 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
+| `skill/LICENSE.txt` | The skill's terms, which `SKILL.md`'s `license` field names. `build_skill.py` copies it to the bundle's root | human |
+| `LICENSE` | MIT for `tools/`, `tests/` and `.github/`; the content is not under an open source license | human |
 | `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py`, `eval_runs.py` | agent |
 | `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build and the marketplace, `test_evals.py` for the eval set, `test_eval_runs.py` for the eval runs and their grading | agent |
 | `dist/` | Local skill builds, with the book's text where `raw/` is built. Gitignored. A build with the book's text goes nowhere else in the repo: `build_skill.py` refuses | `build_skill.py` |

@@ -301,3 +301,14 @@ def test_marketplace_installs_the_shared_bundle():
     assert not (plugin / "skills").exists() and not (plugin / ".claude-plugin").exists()  # one skill at its root
     meta, _ = bs.split_frontmatter((plugin / "SKILL.md").read_text(encoding="utf-8"))
     assert meta["name"] == entry["name"]
+
+
+def test_license_file_goes_into_the_bundle(repo):
+    skill = repo / "skill/SKILL.md"
+    skill.write_text(SKILL.replace("description:", 'license: "Not open source: see LICENSE.txt"\ndescription:', 1))
+    rep = bs.build(repo, out_of(repo), include_raw=False)
+    assert any("LICENSE.txt" in e for e in rep.errors)
+    (repo / "skill/LICENSE.txt").write_text("Terms.\n")
+    rep = bs.build(repo, out_of(repo), include_raw=False)
+    assert not rep.errors
+    assert read(out_of(repo), "LICENSE.txt") == "Terms.\n"

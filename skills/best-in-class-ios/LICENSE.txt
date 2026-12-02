@@ -1,0 +1,11 @@
+This skill is not released under an open source license.
+
+It summarizes, cites and quotes A Best-in-Class iOS App by Jordan Morgan
+(https://www.bestinclassiosapp.com/), and Jordan agreed to its publication.
+The book's text, code samples and images, including the excerpts in
+references/, are copyright Jordan Morgan.
+
+You may install the skill and use it for your own work. Any other copying or
+redistribution needs permission.
+
+Source and full terms: https://github.com/maltehedderich/best-in-class-ios

@@ -104,6 +104,10 @@ This is an unofficial project, and Jordan doesn't maintain it. I asked before pu
 
 If a wiki page gets something wrong, open an issue here. Errors in the book itself go to Jordan.
 
+## License
+
+The code in `tools/`, `tests/` and `.github/` is under the [MIT License](LICENSE). The wiki and the skill are not under an open source license: they're published with Jordan's permission, and the excerpts from the book they quote are his copyright. You may install the skill and use it for your own work; copying or redistributing the content otherwise needs permission. Details: [LICENSE](LICENSE).
+
 ## How the wiki is made
 
 The wiki follows [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Claude converted the book to markdown, wrote one page per topic, API, task or review checklist, and cited the book page behind every rule and code sample. Separate checkers then compared every page with the book, checked that every takeaway of the book reached a page, and compared every page with Apple's current documentation.

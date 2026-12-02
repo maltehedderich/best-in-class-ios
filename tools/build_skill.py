@@ -17,6 +17,7 @@ The bundle:
 
     best-in-class-ios/
     ├── SKILL.md                # skill/SKILL.md, unchanged
+    ├── LICENSE.txt             # skill/LICENSE.txt, unchanged: the terms SKILL.md's `license` field points to
     └── references/
         ├── index.md            # catalog of every page
         ├── overview.md         # map of the wiki
@@ -235,6 +236,10 @@ def assemble(root: Path, stage: Path, include_raw: bool, rep: Report) -> None:
 
     shutil.copyfile(skill, stage / "SKILL.md")
     rep.parts["SKILL.md"] = (1, skill.stat().st_size)
+    license = root / "skill" / "LICENSE.txt"
+    if license.exists():
+        shutil.copyfile(license, stage / "LICENSE.txt")
+        rep.parts["LICENSE.txt"] = (1, license.stat().st_size)
 
     for rel, src in files.items():
         text = src.read_text(encoding="utf-8")
@@ -298,6 +303,8 @@ def check_skill(stage: Path, include_raw: bool, rep: Report) -> None:
         rep.errors.append("SKILL.md: description is missing")
     elif len(desc) > MAX_DESCRIPTION:
         rep.errors.append(f"SKILL.md: description has {len(desc)} characters, the limit is {MAX_DESCRIPTION}")
+    if "LICENSE.txt" in str(meta.get("license", "")) and not (stage / "LICENSE.txt").exists():
+        rep.errors.append("SKILL.md: license points to LICENSE.txt, which is not in the bundle (add skill/LICENSE.txt)")
     n_lines = text.count("\n") + 1
     if n_lines > MAX_SKILL_LINES:
         rep.warnings.append(f"SKILL.md has {n_lines} lines; keep it under {MAX_SKILL_LINES}")
