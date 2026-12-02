@@ -8,42 +8,46 @@ It's an unofficial project, published with Jordan's permission (see [Credit](#cr
 
 ## Install
 
-You need [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and [Claude Code](https://code.claude.com/). You don't need the book.
+You need [git](https://git-scm.com/) and [Claude Code](https://code.claude.com/). You don't need the book.
 
 ```sh
-git clone https://github.com/maltehedderich/best-in-class-ios.git
-cd best-in-class-ios
-uv run tools/build_skill.py --no-raw
-mkdir -p ~/.claude/skills
-ln -s "$PWD/dist/best-in-class-ios" ~/.claude/skills/best-in-class-ios
+git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.claude/skills/best-in-class-ios
 ```
 
-The build writes the skill to `dist/best-in-class-ios`, and the symlink makes it available in every project. Start a new Claude Code session afterwards; sessions that are already running don't pick it up.
+The `skill` branch holds the built skill. GitHub Actions rebuilds it after every change to `main`, once the wiki's checks pass. Cloning it into `~/.claude/skills/` makes it available in every project. Start a new Claude Code session afterwards; sessions that are already running don't pick it up.
 
-To install it for one project only, and share it with everyone who works on that project, copy the folder instead of linking it:
+To install it for one project only, and share it with everyone who works on that project, download the files without a `.git` folder, so that your project's repository tracks them:
 
 ```sh
-cp -R dist/best-in-class-ios /path/to/your-app/.claude/skills/
+mkdir -p /path/to/your-app/.claude/skills/best-in-class-ios
+curl -L https://github.com/maltehedderich/best-in-class-ios/archive/refs/heads/skill.tar.gz \
+  | tar -xz --strip-components 1 -C /path/to/your-app/.claude/skills/best-in-class-ios
 ```
 
 ### With the book's full text (optional)
 
-The `--no-raw` build holds the wiki only. The full build also bundles the book's chapters as markdown, so the agent can open a complete code listing where a wiki page shows a shortened one. The book's text is Jordan Morgan's copyright, so this build stays on your machine: don't commit it or share it.
+The `skill` branch holds the wiki only, without the book's text. The full build also bundles the book's chapters as markdown, so the agent can open a complete code listing where a wiki page shows a shortened one. The book's text is Jordan Morgan's copyright, so you build this version yourself and it stays on your machine: don't commit it or share it. You also need [uv](https://docs.astral.sh/uv/).
 
-1. Download `best-in-class-ios-58.pdf` from [bestinclassiosapp.com](https://www.bestinclassiosapp.com/#downloads) into `raw/`.
-2. Extract the chapters: `uv run tools/extract.py`
-3. Build the skill: `uv run tools/build_skill.py`
+1. Clone `main` and change into it: `git clone https://github.com/maltehedderich/best-in-class-ios.git && cd best-in-class-ios`
+2. Download `best-in-class-ios-58.pdf` from [bestinclassiosapp.com](https://www.bestinclassiosapp.com/#downloads) into `raw/`.
+3. Extract the chapters: `uv run tools/extract.py`
+4. Build the skill: `uv run tools/build_skill.py`
+5. Replace the installed skill with a link to the build:
 
-The symlink from above keeps working: each build replaces the bundle in `dist/` in place.
+   ```sh
+   rm -rf ~/.claude/skills/best-in-class-ios
+   ln -s "$PWD/dist/best-in-class-ios" ~/.claude/skills/best-in-class-ios
+   ```
+
+Each build replaces the bundle in `dist/` in place, so the link keeps working.
 
 ### Update
 
 ```sh
-git pull
-uv run tools/build_skill.py --no-raw   # or without --no-raw, if you built the full version
+git -C ~/.claude/skills/best-in-class-ios pull
 ```
 
-A symlinked install is updated by the build. A copied one needs copying again.
+For the full build, run `git pull` in your clone of `main` and build again. A project install has to be downloaded again: delete its folder first, so that files removed from the skill don't stay behind.
 
 ## Use
 
@@ -71,21 +75,19 @@ We ran 50 tasks written from the book, each with Claude Sonnet and Claude Opus, 
 
 ## Other agents
 
-Codex and Google's Antigravity read the same skill format. Build the skill as above, then link it where the agent looks for skills:
+Codex and Google's Antigravity read the same skill format. Clone the `skill` branch where the agent looks for skills:
 
 ```sh
 # Codex
-mkdir -p ~/.agents/skills
-ln -s "$PWD/dist/best-in-class-ios" ~/.agents/skills/best-in-class-ios
+git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.agents/skills/best-in-class-ios
 
 # Antigravity (CLI and app)
-mkdir -p ~/.gemini/config/skills
-ln -s "$PWD/dist/best-in-class-ios" ~/.gemini/config/skills/best-in-class-ios
+git clone --depth 1 --branch skill https://github.com/maltehedderich/best-in-class-ios.git ~/.gemini/config/skills/best-in-class-ios
 ```
 
-For one project only, copy the folder into that project's `.agents/skills/`; both agents read it there. To load it by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity.
+Update with `git -C <that folder> pull`. For one project only, download the files into that project's `.agents/skills/best-in-class-ios` with the `curl` command above; both agents read them there. To load the skill by hand, type `$best-in-class-ios` in Codex or `/best-in-class-ios` in Antigravity.
 
-The evals above ran on Claude Code only, so Codex and Antigravity are untested. If Antigravity doesn't list the skill, copy the folder instead of linking it.
+The evals above ran on Claude Code only, so Codex and Antigravity are untested.
 
 ## Credit
 
@@ -110,4 +112,4 @@ The wiki follows [Andrej Karpathy's LLM wiki pattern](https://gist.github.com/ka
 | `meta/` | Page manifest, templates, verification reports, evals |
 | `tools/`, `tests/` | Extraction, build, lint and packaging scripts, and their tests |
 
-To work on the wiki, start with [AGENTS.md](AGENTS.md): it is the schema and the workflows that agents maintaining the wiki follow. [plan.md](plan.md) has the build phases and [log.md](log.md) what has been done. After a change, run `uv run tools/wiki.py build && uv run tools/wiki.py lint`.
+To work on the wiki, start with [AGENTS.md](AGENTS.md): it is the schema and the workflows that agents maintaining the wiki follow. [plan.md](plan.md) has the build phases and [log.md](log.md) what has been done. After a change, run `uv run tools/wiki.py build && uv run tools/wiki.py lint`. GitHub Actions runs these checks and the tests on every pull request, and on `main` it publishes the skill to the `skill` branch ([.github/workflows/skill.yml](.github/workflows/skill.yml)).
