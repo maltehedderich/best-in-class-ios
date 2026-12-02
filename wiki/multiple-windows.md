@@ -10,7 +10,7 @@ sources: [tech-scenes pp.1205-1210, tech-scenes pp.1216-1222]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Multiple windows
@@ -108,4 +108,5 @@ The book's review questions [@tech-scenes pp.1206-1207]:
 - [Drag and drop](drag-and-drop.md): moving data between windows
 - [Context menus](context-menus.md): where "Open in a New Window" goes
 - [QLPreviewController and quickLookPreview](qlpreviewcontroller.md): Quick Look, which opens previews in a prominent window
+- [Navigation on iPad](navigation-on-ipad.md): the iPad structure the book asks you to consider, a split view with a sidebar at regular width
 - Playbooks and checklists that use this page: [iPad readiness checklist](ipad-readiness-checklist.md), [Polish an app for iPad](polish-for-ipad.md)

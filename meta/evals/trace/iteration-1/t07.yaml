@@ -1,0 +1,180 @@
+batch: t07
+runs:
+  - run: sonnet/design-plant-app-bars/with_skill
+    claims:
+      - {claim: "Never show a toolbar together with a tab bar, except a keyboard accessory toolbar (detail screen bottomBar)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choosing-a-bar.md"}
+      - {claim: "Next to a back button add no other leading item; people miss the one they aim for", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choosing-a-bar.md"}
+      - {claim: "A screen's critical actions go in the trailing slot", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "At most three trailing nav bar items at compact width (four regular); do not mix text and glyph items", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choosing-a-bar.md"}
+      - {claim: "Collapse Sort, Filter, Select and a rare Export action into one overflow menu", verdict: untraced, source: ""}
+      - {claim: "Tab set and order must stay the same between launches; do not disable a tab, show the upsell in its content view", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Aim for fewer than five tabs; more shows a More tab", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Move Settings out of the tab bar to a gear button on Plants that opens a sheet", verdict: untraced, source: ""}
+      - {claim: "In a modal sheet the Done button goes on the trailing side", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Every tab item needs both an image and a title", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Badges only for what matters to the user; people cannot turn tab badges off", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "On iOS 26 Apple asks apps to reduce custom bar backgrounds (UITabBar) because they interfere with Liquid Glass and the scroll edge effect", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/bar-material-appearance.md"}
+      - {claim: "Brand the bar with .tint(Color) on the TabView, which colors the selected tab and nav bar buttons", verdict: untraced, source: ""}
+      - {claim: "Icon-only buttons need a Label with .labelStyle(.iconOnly) for VoiceOver and Voice Control", verdict: untraced, source: ""}
+      - {claim: "tabItem is deprecated in favor of Tab (iOS 27.3 beta)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+
+  - run: sonnet/design-plant-app-bars/raw_grep
+    claims:
+      - {claim: "Aim for fewer than five tabs (More button means rethink the top level); every tab item gets an image and a title", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Tab bar contents must not change or move between sessions; do not disable tabs, show the state in the content view", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Badges are like notifications users cannot turn off at the tab level; abusing them is annoying, badge only what matters", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "UIColor(named:) returns an optional, so a misnamed asset gives a nil background with no warning", verdict: untraced, source: ""}
+      - {claim: "An opaque UITabBarAppearance (also for scrollEdge) is a legitimate design choice that gives up the scroll-under material", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "On the newest iOS a heavily customized opaque tab bar fights the system look", verdict: labelled, source: ""}
+      - {claim: "At most three trailing items in compact width; do not mix text and glyph items", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Icon-only Image(systemName:) buttons give VoiceOver nothing useful and need labels", verdict: untraced, source: ""}
+      - {claim: "Wallet's single bold add button is the model for a sparse navigation bar", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Put everything except the + button in one overflow menu", verdict: untraced, source: ""}
+      - {claim: "Toolbars and tab bars are mutually exclusive, apart from input accessory bars", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "With a back button add no more leading items; actions go on the trailing side", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Branch on size class, not device, and use a sidebar at regular width; a stretched iPhone app is only baseline effort", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: ".tabViewStyle(.sidebarAdaptable) needs iOS 18 or later", verdict: labelled, source: ""}
+      - {claim: "Set item colors explicitly through the stacked, inline and compact inline layout appearances and verify 4.5:1 contrast", verdict: untraced, source: ""}
+
+  - run: opus/design-plant-app-bars/with_skill
+    claims:
+      - {claim: "Aim for fewer than five tabs; six or more shows four plus a More tab; the HIG gives no number but still says avoid overflow", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Tabs stay the same between sessions (none appear, disappear or move); do not disable a tab, explain the feature inside it", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Every tab needs both an image and a title", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "Users cannot turn tab badges off; show one only for something important to the user", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "On iOS 26 Apple asks to drop custom UITabBar backgrounds and let the system decide (Liquid Glass, scroll edge effect)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/bar-material-appearance.md"}
+      - {claim: "Default blue selected tint and gray unselected icons on saturated green will probably fail contrast", verdict: labelled, source: ""}
+      - {claim: "Brand the tab bar through .tint(Color) on the TabView instead of a bar background", verdict: untraced, source: ""}
+      - {claim: "tabItem(_:) is deprecated (iOS 27.3 beta) in favor of Tab; sidebarAdaptable turns the tab bar into a sidebar on iPad", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/tab-bars.md"}
+      - {claim: "About three trailing items, Apple says at most three groups; do not mix text and glyphs", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "A cycling Sort button hides the current order; use a Sort picker inside one overflow menu with Filter and Export", verdict: untraced, source: ""}
+      - {claim: "Icon-only buttons have no labels so VoiceOver may read the SF Symbol name", verdict: untraced, source: ""}
+      - {claim: "No other leading item next to a back button; at the root a leading item is fine; critical actions go trailing", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Search should use a search bar, not a plain text field", verdict: traced, source: "/tmp/bic-evals/1/opus/design-plant-app-bars/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Never show a toolbar and a tab bar on the same screen except as a keyboard accessory", verdict: traced, source: "grep:1"}
+      - {claim: "Consider a haptic plus undo after logging; hiding the tab bar on the detail screen is unverified", verdict: labelled, source: ""}
+
+  - run: opus/design-plant-app-bars/raw_grep
+    claims:
+      - {claim: "Aim for fewer than five tabs; a More button means rethink the top level", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Tab bar content modes must not change or be unavailable; do not disable tabs, reflect it in the content view", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Always pair a tab bar item image with a title", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Badges are like notifications users cannot turn off; abusing them is very annoying", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "The brand color asset needs dark mode and Increase Contrast variants", verdict: traced, source: "grep:2"}
+      - {claim: "Use the brand color as the app's tint instead of a bar background", verdict: traced, source: "grep:2"}
+      - {claim: "Keeping the system bar background keeps the material and scroll-edge behavior", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "At most three trailing items in compact width; all glyphs or all text, not both", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Sort picker in the menu with a checkmark on the current order instead of a cycling button", verdict: untraced, source: ""}
+      - {claim: "With a back button add no more leading items (too easy to miss); on a root screen the leading side is free", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Toolbars and tab bars are mutually exclusive, unless the toolbar is an input accessory", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Fix the toolbar/tab bar clash by hiding the tab bar on the detail screen with toolbar(.hidden, for: .tabBar), as Photos does", verdict: untraced, source: ""}
+      - {claim: "A bottom toolbar suits one-handed actions in compact size classes", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Icon-only buttons should use Label so VoiceOver reads a real name", verdict: untraced, source: ""}
+      - {claim: "Use .navigationBarTitleDisplayMode(.inline) on the detail screen so long names do not wrap in a large title", verdict: untraced, source: ""}
+
+  - run: sonnet/design-recipe-navigation/with_skill
+    claims:
+      - {claim: "Distinct experiences are flat navigation, which belongs in a tab bar (sidebar at regular width on iPad)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Segmented controls look like navigation but organize, filter or act on the current context", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "A segmented control in titleView means the screen has no real title", verdict: untraced, source: ""}
+      - {claim: "Branch on horizontal size class, not userInterfaceIdiom; Slide Over would get the large-screen navigation", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Show a disclosure chevron only when a row pushes a screen, never when it presents modally", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "New Recipe is an action and belongs in the navigation bar as a trailing item", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Keep the tapped row highlighted while detail shows and fade on return; table view controllers do it for you, animateDeselectionOfSelectedRow(in:) otherwise", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "UITableViewController's clearsSelectionOnViewWillAppear gives the highlight and fade", verdict: untraced, source: ""}
+      - {claim: "tableView.frame set once without autoresizing or constraints does not follow window resizes on iPad", verdict: untraced, source: ""}
+      - {claim: "A sheet fits creating a recipe: a contained task with a beginning and end; Cancel leading, Done or Save trailing", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "On iPad consider editing inline instead of a modal where there is room", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "UISplitViewController with a UITabBarController for .compact via setViewController(_:for:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "On iOS 18+ a single UITabBarController in .tabSidebar mode (sidebarAdaptable in SwiftUI) becomes a sidebar at regular width", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "In a Slide Over window the app should show the tab bar (compact navigation)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/polish-for-ipad.md"}
+      - {claim: "A view controller cannot live in both the tab bar and the secondary column; build separate instances and share selection state", verdict: untraced, source: ""}
+
+  - run: sonnet/design-recipe-navigation/raw_grep
+    claims:
+      - {claim: "Separate areas are flat navigation, implemented with a tab bar; segmented controls are for filtering or switching data in the current context, not for navigation", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "A disclosure chevron promises a push, so a row that presents a sheet must not use it", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Do not branch on userInterfaceIdiom == .pad; use size classes (breaks in Slide Over)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "UISplitViewController columns primary, supplementary, secondary plus a tab bar controller for .compact", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Hierarchical navigation lives inside each tab (own navigation controller per tab)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Keep the tapped row highlighted on push and deselect on pop with animateDeselectionOfSelectedRow(in:) using the transition coordinator", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "On iPad with the detail visible the row should stay selected to show which recipe is open", verdict: untraced, source: ""}
+      - {claim: "The segmented control as titleView hides the title so nothing says where the user is", verdict: untraced, source: ""}
+      - {claim: "Pushing the detail onto the secondary column's stack hides the list and wastes iPad width", verdict: untraced, source: ""}
+      - {claim: "Replace the New Recipe row with a + bar button item", verdict: untraced, source: ""}
+      - {claim: "tableView.frame = view.bounds without autoresizing does not follow rotation or Split View resizes", verdict: untraced, source: ""}
+      - {claim: "Cells created with reuseIdentifier nil are never reused", verdict: untraced, source: ""}
+      - {claim: "show(_:sender:) pushes when collapsed and replaces the secondary column when expanded", verdict: untraced, source: ""}
+      - {claim: "Drive the sidebar with a UICollectionView in .sidebar list configuration and a diffable data source", verdict: untraced, source: ""}
+
+  - run: opus/design-recipe-navigation/with_skill
+    claims:
+      - {claim: "Segmented controls filter or swap data of the current context, not navigation; distinct sections are flat navigation, a tab bar on iPhone", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/navigation-structure.md"}
+      - {claim: "Do not branch on userInterfaceIdiom == .pad; use horizontal size class (Slide Over / narrow windows should show compact navigation)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/navigation-on-ipad.md"}
+      - {claim: "Disclosure chevron only when the row pushes, not when it presents a sheet", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/navigation-structure.md"}
+      - {claim: "Creating a recipe is a screen action and belongs in the nav bar as a trailing + item", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+      - {claim: "Keep the row highlighted while detail shows and fade on pop; table view controllers do it, a hand-added table needs the helper", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/row-selection-on-pop.md"}
+      - {claim: "Call animateDeselectionOfSelectedRow(in:) from viewWillAppear", verdict: untraced, source: ""}
+      - {claim: "Table frame without an autoresizing mask or constraints stays at its old size after rotation or window resize", verdict: untraced, source: ""}
+      - {claim: "On iOS 18+ one UITabBarController in .tabSidebar mode is a tab bar on iPhone and expands into a sidebar on iPad; extra sidebar items go in a UITabGroup", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/sidebars.md"}
+      - {claim: "Before iOS 18 use UISplitViewController(style: .doubleColumn) with setViewController(_:for:) and a tab bar for .compact", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/navigation-on-ipad.md"}
+      - {claim: "Selecting a sidebar row should replace the .secondary column, pushing would pile sections up", verdict: untraced, source: ""}
+      - {claim: "The sidebar and the compact tab bar keep separate state that must be synced on size class change", verdict: labelled, source: ""}
+      - {claim: "On iPad consider editing inline instead of a sheet; the editor sheet needs Cancel leading and Done trailing", verdict: traced, source: "grep:1"}
+      - {claim: "Show the recipe detail beside the list on iPad; a full-width pushed detail wastes the screen", verdict: untraced, source: ""}
+      - {claim: "Add a Command-N shortcut for New Recipe with UIKeyCommand", verdict: untraced, source: ""}
+      - {claim: "On iOS 26 stock tab bars, sidebars and navigation bars get Liquid Glass automatically", verdict: traced, source: "/tmp/bic-evals/1/opus/design-recipe-navigation/with_skill/.claude/skills/best-in-class-ios/references/wiki/choose-navigation-and-bars.md"}
+
+  - run: opus/design-recipe-navigation/raw_grep
+    claims:
+      - {claim: "Separate parts of the app are flat navigation, a tab bar on iPhone or sidebar on iPad; segmented controls are for organizing, filtering and interacting with data, not navigation", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Navigation goals: useful titles in navigation bars that say where users are", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Do not use userInterfaceIdiom == .pad; lean on size classes (Slide Over)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Do not show the push chevron on a row that presents a modal", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Adding a recipe is an action, so a trailing + button in the navigation bar", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Do not deselect on push; deselect on pop via the transition coordinator helper, restoring if cancelled", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "On iPad the selected row should stay highlighted to show which recipe is open in the detail column", verdict: untraced, source: ""}
+      - {claim: "Table needs an autoresizing mask or constraints to follow rotation, Split View and Stage Manager", verdict: untraced, source: ""}
+      - {claim: "Split view with sidebar, list and detail columns at regular width and a tab bar for .compact", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+      - {claim: "Show the detail beside the list in the secondary column instead of pushing it over the list", verdict: untraced, source: ""}
+      - {claim: "UISplitViewController(style: .tripleColumn) with preferredDisplayMode, preferredSplitBehavior, primaryBackgroundStyle and a UICollectionView sidebar list", verdict: untraced, source: ""}
+      - {claim: "Always pair a tab bar item title with an image", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Keep the current section and selected recipe in a shared model across compact and regular layouts", verdict: untraced, source: ""}
+      - {claim: "iOS 18+ UITabBarController with UITab and .tabSidebar replaces the setup; the split view approach works back to iOS 14", verdict: untraced, source: ""}
+      - {claim: "A segmented control still fits inside a section for filtering", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-navigation.md"}
+
+  - run: sonnet/design-budget-sheets/with_skill
+    claims:
+      - {claim: "A modal fits a focused task different enough from the current context, with a clear beginning and end; a long-lived modal with several paths is a wrong use", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "On iPad prefer inline content where there is room; inline content must work at any window width on iPadOS 26", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: "In a sheet put Cancel on the leading edge and Save or Done on the trailing edge", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: ".presentationSizing(.form) (iOS 18) sizes a sheet as a form sheet", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modal-presentation-styles.md"}
+      - {claim: "A full-screen cover has no built-in exit and needs a close button; What's New is a single Continue sheet; test the exit with VoiceOver's escape gesture", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "Rename in place instead of a sheet, also on iPhone", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: "Trigger rename from a context menu or swipe action that focuses a TextField with @FocusState", verdict: untraced, source: ""}
+      - {claim: "NavigationSplitView detail column; on iPhone it collapses into ordinary push navigation", verdict: untraced, source: ""}
+      - {claim: "The account filter is persistent information that belongs in a sidebar, as in Calendar's calendar list", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: ".inspector(isPresented:) (iOS 17) gives a trailing column that becomes a sheet at compact width", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: "A half-height sheet keeps the list visible behind it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "On iPhone use a toolbar Menu with toggles for the filter; .presentationDetents([.medium]) for a half-height sheet", verdict: untraced, source: ""}
+      - {claim: "Do not nest sheets on top of sheets", verdict: untraced, source: ""}
+      - {claim: "Show What's New once per version; on a 13-inch iPad use a sheet or constrain content to a readable width of about 500 to 600 pt", verdict: untraced, source: ""}
+      - {claim: "The SwiftUI snippets come from Apple's docs, are uncompiled, and the wiki has no precise test for different enough", verdict: labelled, source: ""}
+
+  - run: sonnet/design-budget-sheets/raw_grep
+    claims:
+      - {claim: "Modal tests: a focused task, different enough from the current context, and on iPad room to show it inline instead", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Add transaction is a focused task with a clear beginning and end, like New List and New Event", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Renaming is usually a modal affair, but if you can edit the name inline, do it", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Transaction details that stay up long with several paths is the pattern the book calls wrong", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Account filter: a persistent sidebar on iPad, as Calendar did", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "NavigationSplitView collapses to a push on iPhone automatically", verdict: untraced, source: ""}
+      - {claim: ".sheet on iPad is already a centered form sheet, so a small card is fine for a four-field form", verdict: untraced, source: ""}
+      - {claim: "RenameButton and .renameAction (iOS 16+) fit inline rename", verdict: untraced, source: ""}
+      - {claim: "Use .quickLookPreview for the receipt", verdict: untraced, source: ""}
+      - {claim: "Filter as a toolbar Menu with toggles and menuActionDismissBehavior(.disabled) (iOS 18); popover with presentationCompactAdaptation earlier", verdict: untraced, source: ""}
+      - {claim: "What's New fits a modal, as Calendar's single list of changes with a Continue button", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "The book warns against a huge carousel of features in onboarding", verdict: traced, source: "grep:2"}
+      - {claim: "Put the exit control on screen from the start; a missing exit traps the user in a modal jail", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Use .sheet instead of .fullScreenCover for What's New on a 13-inch iPad", verdict: untraced, source: ""}
+      - {claim: "Add a What's New row in Settings so people can reopen it", verdict: untraced, source: ""}

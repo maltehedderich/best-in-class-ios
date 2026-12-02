@@ -1,0 +1,472 @@
+batch: t06
+runs:
+- run: sonnet/journal-qa-simulator-script/with_skill
+  claims:
+  - claim: Do not rely on `booted` when several simulators run (simctl picks one); name the device by UDID
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: Find a UDID with `xcrun simctl list`; booted devices are marked (Booted)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: xcrun obeys DEVELOPER_DIR, so -x picks an Xcode for one run without `sudo xcode-select --switch`
+    verdict: untraced
+    source: ''
+  - claim: The selected Xcode path comes from xcode-select --print-path; a beta shows Xcode-Beta in it
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl erase` only works on a shut-down device: shutdown, erase, boot, wait with bootstatus'
+    verdict: untraced
+    source: ''
+  - claim: '`simctl erase` wipes the whole simulator (content and settings)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: Stop `recordVideo` with CTRL+C (SIGINT) so the .mov is finalized
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: A plain kill can leave an unplayable recording
+    verdict: untraced
+    source: ''
+  - claim: '`simctl openurl` opens the deep link on the device'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl diagnose` dump holds accounts, file paths, IP addresses and installed apps, so keep it off a ticket'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl install` and `simctl launch` take the app path and the bundle ID'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`log stream`, `launch --terminate-running-process`, `bootstatus -b` and `recordVideo --force` come from the answer''s own knowledge (stated in Caveats)'
+    verdict: labelled
+    source: ''
+  - claim: iOS may show an 'Open in <app>?' confirmation for custom URL schemes that blocks the link until tapped
+    verdict: untraced
+    source: ''
+  - claim: Read the bundle ID from the app's Info.plist (CFBundleIdentifier via PlistBuddy)
+    verdict: untraced
+    source: ''
+  - claim: 'Xcode 27: simulators run in Device Hub and simctl still works'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+- run: opus/journal-qa-simulator-script/with_skill
+  claims:
+  - claim: '`booted` makes simctl pick one simulator when several run, so use a UDID'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: DEVELOPER_DIR changes the Xcode only for one run, unlike `sudo xcode-select --switch` which is machine-wide
+    verdict: untraced
+    source: ''
+  - claim: '`simctl erase` refuses a booted simulator: shut down, erase, then boot and wait until ready'
+    verdict: untraced
+    source: ''
+  - claim: '`simctl erase` resets all content and settings'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: Recording stops with CTRL+C (SIGINT) so the file finishes writing
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`recordVideo --codec=h264`, `launch --stdout`, `bootstatus -b`, `log stream`/`log show` via `simctl spawn` and the crash report folder are own knowledge (stated in the last note)'
+    verdict: labelled
+    source: ''
+  - claim: Read the bundle ID from Info.plist and reject device builds (.ipa, iphoneos) before install
+    verdict: untraced
+    source: ''
+  - claim: '`simctl diagnose` includes personal information, accounts, file paths, IP addresses and installed apps: do not attach it to tickets'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: Xcode 27 has a Record button in Device Hub that saves to the Desktop
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl openurl` opens the deep link'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl list` shows UDIDs'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: '`simctl install` and `simctl launch` by bundle ID'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md
+  - claim: 'Warm start only: the deep link opens while the app already runs, a cold launch takes a different code path'
+    verdict: untraced
+    source: ''
+  - claim: '`print()` output is buffered once the console goes to a file; use Logger/os_log for reliable logs'
+    verdict: untraced
+    source: ''
+  - claim: Both Xcodes share one CoreSimulator service and the newest runs, so a version mismatch needs the release Xcode updated (stated as not from the reference)
+    verdict: labelled
+    source: ''
+- run: sonnet/journal-memory-terminal/with_skill
+  claims:
+  - claim: vmmap is a command-line tool that comes with Xcode's tools and shows a process's memory by region
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: A decoded image costs memory by pixel dimensions (4 bytes per pixel), not file or view size; example 1718 x 2048, 266 KB file, about 13.4 MB in a 200 x 200 view; iOS keeps the buffer
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: '`vmmap --summary`: compare Physical footprint and the Image IO row; book example 13.4M dirty, footprint 69.5M then 56.3M after downsampling'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: vmmap takes a process name, a PID or a .memgraph file
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: Dirty and swapped memory is what needs addressing; clean is just allocated
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: '`-sortBySize` ranks regions by size and `-pages` reports page counts'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: Instruments (Allocations or VM Tracker) shows the same data graphically
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: Export a memory graph with Debug Memory Graph, then File > Export Memory Graph
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: Use `preparingThumbnail(of:)` for a plain thumbnail and the CGImageSource functions for more control
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: Cache downsampled images; take most care with bundle and network images; asset catalog images are generally optimized
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: The book's snippets have a missing `)` and a missing comma
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: '`kCGImageSourceThumbnailMaxPixelSize` is in pixels; the book does not say whether `preparingThumbnail(of:)` takes points or pixels'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: '`prepareThumbnail(of:completionHandler:)` and `byPreparingThumbnail(ofSize:)` make the thumbnail off the main thread; update the image view on main'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: The footprint-sampling shell script is 'my own script, not from the book'
+    verdict: labelled
+    source: ''
+  - claim: Simulator memory numbers differ from a device's, so confirm on a real device
+    verdict: untraced
+    source: ''
+- run: opus/journal-memory-terminal/with_skill
+  claims:
+  - claim: Run vmmap on memory graphs taken before and after the fix and compare Physical footprint and the Image IO row; book example 69.5M and 13.4M, then 56.3M
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: Get a memory graph with Debug Memory Graph, then File > Export Memory Graph
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: vmmap takes a process name or PID; Debug > Attach to Process shows the exact process name
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: '`--summary` coalesces regions; look at the dirty and swapped columns'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: '`-sortBySize`, `-wide` and `-stacks` options; `-stacks` needs Malloc Stack under the scheme''s Run diagnostics'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md
+  - claim: A decoded image uses memory by pixel dimensions at 4 bytes per pixel, not file or view size; iOS keeps the decoded buffer
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: A 12 MP photo decodes to about 46.5 MB and a 48 MP photo to about 185 MB
+    verdict: untraced
+    source: ''
+  - claim: 'CGImageSource downsampling options: ShouldCache false on the source, CreateThumbnailFromImageAlways, ShouldCacheImmediately, WithTransform, ThumbnailMaxPixelSize'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: '`kCGImageSourceThumbnailMaxPixelSize` is in pixels (points times scale); Apple does not say for `preparingThumbnail(of:)`'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: '`preparingThumbnail(of:)` is the simple version; `byPreparingThumbnail(ofSize:)` is the async version that keeps work off the main thread'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: Decode on a serial background queue rather than a concurrent one, not on the main thread
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: The NSCache cost limit, key format and cell-reuse check, and the exact column meanings, are marked as general knowledge, unverified
+    verdict: labelled
+    source: ''
+  - claim: A Debug build with Malloc Stack on uses more memory than a Release build, so compare like with like
+    verdict: untraced
+    source: ''
+  - claim: A small image view does not mean a small buffer
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md
+  - claim: In SwiftUI, call the same cache from `.task` and show the result with `Image(uiImage:)`
+    verdict: untraced
+    source: ''
+- run: sonnet/tech-reading-list-sync/with_skill
+  claims:
+  - claim: Create one long-lived engine early at app launch, where the App is defined
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: 'Never push records yourself: queue .saveRecord for creates and edits and .deleteRecord for deletes; the engine never infers a delete and picks the time to send'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: On .fetchedRecordZoneChanges match recordName to the model id, then update, insert or delete and save; the server is the source of truth
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md
+  - claim: Sync a custom zone in the private database; the default zone and the public database do not work; recordName is the model identifier
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Save stateSerialization on every .stateUpdate, or the whole zone is fetched again at launch
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: 'The engine never creates the zone: queue .saveZone in the .accountChange event, which also fires when the engine starts'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: On sign-out or account switch clear the engine's state and caches and prepare to create the engine again
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Personal fields never queried with NSPredicate go in encryptedValues; encryption cannot be added to fields already in the schema and encrypted fields cannot be indexed
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Archive the record's system fields with NSKeyedArchiver and secure coding (encodeSystemFields)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Do not expect an immediate sync; call fetchChanges/sendChanges only for pull to refresh or retry; they are async throws in Apple's docs
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: In production every operation fails until the schema is deployed in the CloudKit dashboard
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/sync-data-with-cloudkit.md
+  - claim: A batch holds at most 250 records and the initializer leaves the rest queued
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md
+  - claim: iCloud capability, Background Modes, serverRecordChanged re-queueing and first-sign-in upload are marked '(my addition, unverified)' or 'from my own knowledge'
+    verdict: labelled
+    source: ''
+  - claim: SwiftData gives no delete hook, so every delete must go through the sync engine call
+    verdict: untraced
+    source: ''
+  - claim: The state serialization also holds the pending changes, so offline edits survive a relaunch only if it was saved
+    verdict: untraced
+    source: ''
+- run: opus/tech-reading-list-sync/with_skill
+  claims:
+  - claim: Create the engine once at launch in the App and keep it
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Custom zone in the private database; default zone and public database do not work; the engine does not create the zone, so queue it in the account-change event, which also fires at first start
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: recordName is the model's identifier, and the record's system fields are archived with NSKeyedArchiver and secure coding to rebuild the record
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Personal fields in encryptedValues; CloudKit allows encryption only on fields when they are first added
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Every deletion is queued explicitly with .deleteRecord; the engine never notices one
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Save the state token on every .stateUpdate or the whole zone downloads again each launch
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: The server is the source of truth and wins conflicts
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: Do not expect an instant sync; fetchChanges/sendChanges only from pull to refresh or a retry button
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: serverRecordChanged is the app's to handle (take the server's version); the engine retries network, rate-limit and zone-busy errors itself
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md
+  - claim: On any account change the engine resets its own state and drops pending changes, so queue them again; it can be created with no account; clear local caches on sign-out or switch
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cloudkit-account-status.md
+  - claim: A batch holds at most 250 changes; RecordZoneChangeBatch(pendingChanges:) stops when full and leaves the rest queued
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md
+  - claim: Project setup needs the iCloud capability with CloudKit, a container and the Remote notifications background mode
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-sync-layer.md
+  - claim: Deploy the schema to production before shipping, and offer a local export because sync is not the only protection against data loss
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cloudkit-sync-checklist.md
+  - claim: 'SwiftData''s default ModelConfiguration syncs with CloudKit by itself, so pass cloudKitDatabase: .none'
+    verdict: untraced
+    source: ''
+  - claim: Handle zoneNotFound by recreating the zone, unknownItem by deleting locally and zone deletions (.deleted, .purged, .encryptedDataReset) by clearing or re-uploading
+    verdict: untraced
+    source: ''
+- run: sonnet/tech-app-clip-testing/with_skill
+  claims:
+  - claim: The test URL arrives as the user activity's webpageURL, like a real invocation
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: Set _XCAppClipURL in the clip scheme's environment variables; the clip launches directly without the App Clip card; the scheme editor's 'App Clip Invocation URL' field is not what the book uses
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: SwiftUI may deliver Universal Links to onOpenURL instead of onContinueUserActivity, so add .onOpenURL
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: A clip reopened from a notification or the App Switcher gets no URL, so save and restore state
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: 'Local Experiences: Settings > Developer > Local Experiences > Register Local Experience with URL, bundle ID, title, subtitle, call to action, header image; only Development, Ad Hoc or TestFlight builds; they take precedence over App Store Connect; QR, NFC, Messages or Safari invoke it'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: '`sudo swcutil dl -d <domain>` should list the clip''s bundle ID under appclips and the app under applinks; a wrong or missing bundle ID is the usual failure'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: 'Settings > Developer: App Clips Testing Diagnostics, Clear Experience Cache, TestFlight takes up to three experiences'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: A default App Clip experience is required in App Store Connect; card title 30 and subtitle 56 characters; the generated default link needs no server changes
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: The /clip?bike=... URL is an advanced experience, so it needs the association file
+    verdict: untraced
+    source: ''
+  - claim: 'Size report: choose the containing app''s primary scheme, Product > Archive, Distribute App > Development, pick the clip, choose device variants, export, open App Thinning Size Report.txt'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: 'Limits: 10 MB iOS 15 and earlier, 15 MB iOS 16, 100 MB iOS 17+ digital-only or demo link, 25 MB iOS 27.3 (beta); Background Assets reserved for demo clips'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: 'Trim: SF Symbols or SVGs, no image packs, Apple frameworks such as Codable instead of a JSON library, only needed files (a stray README counts), compress audio, APPCLIP compiler flag with #if !APPCLIP'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: HealthKit, Background Tasks and Face ID are unavailable in a clip; Sign in with Apple and Apple Pay work
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: A clip can be deleted with its keychain and shared container, so use an App Group or shared keychain; the full app replaces the clip and must handle the same URLs
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: The wiki does not say whether App Store Connect matches a URL prefix for ?bike=... (stated as a gap)
+    verdict: labelled
+    source: ''
+- run: opus/tech-app-clip-testing/with_skill
+  claims:
+  - claim: Use one clip target for every variant and read the content from the invocation URL parameter in the user activity
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: _XCAppClipURL in the clip scheme's environment variables; URL arrives as webpageURL; the clip launches without the App Clip card; the 'App Clip Invocation URL' field is not the documented route
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: Add several _XCAppClipURL rows and tick only one at a time
+    verdict: untraced
+    source: ''
+  - claim: 'Local Experiences: register under Settings > Developer with bundle ID, title, subtitle, call to action, header image; Development, Ad Hoc or TestFlight builds only; scan with Camera or Code Scanner; they take precedence over App Store Connect; Clear Experience Cache'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: A URL prefix such as https://ride.example.com/clip covers every ?bike= value
+    verdict: untraced
+    source: ''
+  - claim: Clips tied to a physical location need an advanced experience and the associated website file
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: A URL on your own domain with a query parameter needs an advanced experience registered in App Store Connect with the URL prefix
+    verdict: untraced
+    source: ''
+  - claim: '`sudo swcutil dl -d <domain>` shows the clip''s bundle ID under appclips and a wrong bundle ID is the classic failure; Diagnostics checks the site association, experiences and App Clip Code fit; TestFlight takes up to three experiences'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: App Clip Codes are the entry point Apple prefers
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: App Clip Codes can only hold short URLs (stated as own knowledge, not checked against Apple's docs)
+    verdict: labelled
+    source: ''
+  - claim: 'Size report steps and uncompressed limits: 10 MB iOS 15 and earlier, 15 MB iOS 16, 100 MB digital-only or demo link, 25 MB iOS 27.3 beta; Background Assets reserved for demo clips'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: 'Trim list: dependencies, Apple frameworks (Codable), SF Symbols and vector assets, compress audio, stray README, APPCLIP flag with #if !APPCLIP'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md
+  - claim: Frameworks that do nothing in a clip (HealthKit, Core Motion, Background Tasks, Contacts); no background running or Face ID
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: A reopened clip gets no URL; the full app replaces the clip and must handle the URLs; UIKit scenes read the URL in scene(_:willConnectTo:options:) and scene(_:willContinueUserActivityWithType:); onOpenURL for Universal Links
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+  - claim: Offer the full app after the task with .appStoreOverlay and SKOverlay.AppClipConfiguration
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md
+- run: sonnet/tech-airdrop-recipes/with_skill
+  claims:
+  - claim: 'There is no AirDrop framework: it comes through the share sheet; a custom model needs a type, a Transferable conformance, ShareLink and an onOpenURL import'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Make the model Transferable with CodableRepresentation(contentType:) on a static UTType(exportedAs:) property
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md
+  - claim: Photo Data becomes base64 inside the JSON, so a recipe with a big photo makes a big file
+    verdict: untraced
+    source: ''
+  - claim: 'Exported Type Identifiers: short description, reverse-DNS identifier (not starting with public, dyn or com.apple), Conforms To public.data and public.json, descriptive extension (three-letter limit not enforced)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md
+  - claim: 'Document Types: same identifier and Handler Rank Owner; set Supports opening documents in place to YES; close and reopen Xcode if it warns'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md
+  - claim: A document type should conform to public.content to be shared over AirDrop; public.json does through public.text
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Receivers take the first representation they support, so list the custom type first; ProxyRepresentation(exporting:) offers text
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md
+  - claim: One Transferable conformance serves copy and paste, drag and drop, the share sheet and saving to disk
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md
+  - claim: ShareLink(item:preview:) with a SharePreview; AirDrop appears automatically and should not be excluded
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: 'Receive with onOpenURL: call startAccessingSecurityScopedResource, read the Data and decode it as JSON'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Balance each successful startAccessingSecurityScopedResource with stopAccessingSecurityScopedResource; leaked access stops the app adding file locations to its sandbox
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: The url.isFileURL check and the stable id for deduplication are marked as the answer's own additions
+    verdict: labelled
+    source: ''
+  - claim: The identifier in UTType(exportedAs:) must match the Info tab exactly; a mismatch means AirDrop works but the app never opens
+    verdict: untraced
+    source: ''
+  - claim: Changing Recipe's fields later can break decoding of older files, so make new fields optional or give defaults
+    verdict: untraced
+    source: ''
+  - claim: 'UIKit: wrap the model in an NSObject adopting UIActivityItemSource and receive the file in scene(_:openURLContexts:)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+- run: opus/tech-airdrop-recipes/with_skill
+  claims:
+  - claim: No AirDrop framework to import; it comes through the share sheet; a custom model needs a custom type, Document Types registration, Transferable, ShareLink and onOpenURL
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: 'Exported type fields: short description, reverse-DNS identifier not starting with public, dyn or com.apple, Conforms To, descriptive extension; Document Types with the same identifier and Handler Rank Owner'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md
+  - claim: A type must conform to public.content for AirDrop; public.json covers it through public.text
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Info.plist keys UTExportedTypeDeclarations and CFBundleDocumentTypes with their sub-keys; set Supports opening documents in place to YES and reopen Xcode if it warns
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md
+  - claim: CodableRepresentation(contentType:) uses JSON by default; wrap the exported type in a static UTType(exportedAs:) property
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md
+  - claim: ShareLink(item:preview:) with SharePreview; keep the standard square.and.arrow.up icon
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/share-sheet.md
+  - claim: 'Receive with onOpenURL: start security-scoped access, read the Data and decode it as JSON'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Filter the incoming URL with url.isFileURL and UTType(filenameExtension:)?.conforms(to:) because onOpenURL also gets deep links
+    verdict: untraced
+    source: ''
+  - claim: The book's AirDrop code starts security-scoped access and never releases it; Apple says to balance it with stopAccessingSecurityScopedResource
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md
+  - claim: Calling stop only when start returned true and reading the file anyway when it returns false is stated as own knowledge, unverified
+    verdict: labelled
+    source: ''
+  - claim: New ID on import, a text fallback and photo-size advice (base64 about a third bigger) are stated as own knowledge, unverified
+    verdict: labelled
+    source: ''
+  - claim: The receiver takes the first type it supports, so keep the custom type first
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md
+  - claim: A friend without the app gets a .recipe file they cannot open
+    verdict: untraced
+    source: ''
+  - claim: Make later-added fields optional or write a custom init(from:) so older and newer files still import
+    verdict: untraced
+    source: ''
+  - claim: AirDrop only works between real devices; in the Simulator test the import by sharing to Files and opening the .recipe file
+    verdict: untraced
+    source: ''

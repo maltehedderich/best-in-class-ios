@@ -10,7 +10,7 @@ sources: [a11y-navigation pp.180-184, a11y-reading p.147, a11y-notifications pp.
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Accessibility scrolling and page turns
@@ -115,3 +115,4 @@ The gestures are on [VoiceOver gestures](voiceover-gestures.md).
 - [UIAccessibilityCustomRotor](uiaccessibilitycustomrotor.md): the rotor search direction that the scroll direction resembles
 - [Accessible navigation](accessible-navigation.md): scrolling as one of the three navigation APIs
 - [Screen and layout change notifications](screen-change-notifications.md): telling VoiceOver that the screen or the layout changed
+- [Custom accessibility actions](custom-accessibility-actions.md): named actions that give VoiceOver and Switch Control users the shortcuts touch users get

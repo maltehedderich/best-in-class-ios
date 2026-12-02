@@ -1,0 +1,472 @@
+batch: t06
+runs:
+- run: opus/cross-journal-continuity/with_skill
+  claims:
+  - claim: A searchable NSUserActivity only indexes what the user has viewed, so content that must be searchable whether or not it was opened belongs in Core Spotlight
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md
+  - claim: An activity carries at most about 3 KB before other APIs are needed; send identifiers or the minimum, never whole data models (Messages hands off the thread, not the draft)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md
+  - claim: 'Handoff prerequisites: same developer Team ID, same Apple ID, Bluetooth and Wi-Fi on; list the activity type in NSUserActivityTypes in Info.plist'
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md
+  - claim: A work Mac often signs in to a different Apple ID or has Handoff turned off by device management; the System Settings > General > AirDrop & Handoff toggle
+    verdict: untraced
+    source: ''
+  - claim: Keep a strong reference to a searchable activity (else it is deallocated and stops being current)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md
+  - claim: The SwiftUI .userActivity modifier keeps the activity current while the view is on screen and replaces a manual becomeCurrent()
+    verdict: untraced
+    source: ''
+  - claim: CSSearchableIndex.default() is for prototyping only; use a named index with a protection class in production
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md
+  - claim: Always set displayName on the attribute set, or the item may not appear at all
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md
+  - claim: The Core Spotlight index is on-device and never synced, so each device indexes its own entries and keeps the index in step (delete and re-index on change)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md
+  - claim: Set relatedUniqueIdentifier to the item's ID and give the activity the same attribute set so the two link and the search weight is boosted without a duplicate result
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md
+  - claim: A tapped Spotlight result arrives as CSSearchableItemActionType, with the ID in userInfo under CSSearchableItemActivityIdentifier
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md
+  - claim: Put a version number in the activity payload so an older or newer build can reject what it cannot handle
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md
+  - claim: For a large first index use beginBatch()/endBatch(withClientState:) on a named index, and consider a reindexing extension
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md
+  - claim: App Intents entities adopting IndexedEntity can be indexed with indexAppEntities(_:); then leave isEligibleForSearch false on the activity
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md
+  - claim: supportsContinuationStreams for unsynced text and .handlesExternalEvents(matching:) for macOS windows (the answer calls both its own, unverified knowledge)
+    verdict: labelled
+    source: ''
+- run: opus/cross-journal-continuity/raw_grep
+  claims:
+  - claim: An NSUserActivity is only indexed when the user views something, so old entries never opened on a device never reach Spotlight; use Core Spotlight
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-spotlight.md
+  - claim: A user activity cannot carry more than about 3 KB; carry identifiers or the minimum needed to resume, not photo Data
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-handoff.md
+  - claim: Link the Core Spotlight item and the activity with relatedUniqueIdentifier; Spotlight then shows the Core Spotlight entry and ranks it higher
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-spotlight.md
+  - claim: Handoff needs the same Apple ID on both devices, Bluetooth and Wi-Fi on, and the same developer Team ID
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-handoff.md
+  - claim: An MDM profile on a work Mac can turn Handoff off
+    verdict: untraced
+    source: ''
+  - claim: List the activity type under NSUserActivityTypes in the Info.plist of every target
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-handoff.md
+  - claim: Always set displayName; an item without it can silently not appear
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-spotlight.md
+  - claim: attributeSet.textContent makes the body text searchable
+    verdict: untraced
+    source: ''
+  - claim: The on-device index is never shared or synced, so every device indexes its own copy
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-spotlight.md
+  - claim: 'Keep the index current: re-index an entry when it is edited and delete it when the entry is deleted'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-spotlight.md
+  - claim: Never set isEligibleForPublicIndexing for private journal entries
+    verdict: untraced
+    source: ''
+  - claim: Read the tapped item's ID from userInfo[CSSearchableItemActivityIdentifier] of the CSSearchableItemActionType activity
+    verdict: untraced
+    source: ''
+  - claim: The .userActivity modifier makes the activity current while the view is visible, so no becomeCurrent() call is needed
+    verdict: untraced
+    source: ''
+  - claim: supportsContinuationStreams moves text that has not synced yet
+    verdict: untraced
+    source: ''
+  - claim: Version the payload with a number in userInfo so old and new builds do not crash on it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-handoff.md
+- run: sonnet/cross-streak-celebration/with_skill
+  claims:
+  - claim: 'Playfulness rule: use as much as needed but as little as possible; too frequent delight saturates'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/playfulness.md
+  - claim: A playful touch must not be the only route to something people may want; revealing an image only by tilting is the book's mistake
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/playfulness.md
+  - claim: Never put a core action behind a gesture alone
+    verdict: traced
+    source: grep:2
+  - claim: Keep micro animations under about a second, snappy, additive and cancelable, with little motion on frequent interactions
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/micro-animations.md
+  - claim: With Reduce Motion on the animation does not run and the user sees the end state
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: 'HIG: do not animate into and out of blurs when Reduce Motion is on; use an opaque background when Reduce Transparency is on'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: 'Map each part of an element to its own setting: scale to Reduce Motion, blur to Reduce Transparency'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: The book's EnvironmentKey sample reads a static defaultValue from UIAccessibility, it is unknown whether that follows live changes, and the sample looks inverted
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/environmentkey.md
+  - claim: System @Environment accessibility values update the view live when the user changes a setting
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: sensoryFeedback(.success, trigger:) plays a haptic when the trigger changes (iOS 17) and the system decides whether it plays
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md
+  - claim: Haptics and sound are not motion, so they stay on when Reduce Motion is on
+    verdict: untraced
+    source: ''
+  - claim: A DynamicProperty struct reading the two environment values exposes live named answers such as allowsMotion
+    verdict: untraced
+    source: ''
+  - claim: symbolEffect(.bounce) skips itself under Reduce Motion
+    verdict: untraced
+    source: ''
+  - claim: Mark decorative views accessibilityHidden(true) and post an AccessibilityNotification.Announcement for the result
+    verdict: untraced
+    source: ''
+  - claim: Confetti drawn with TimelineView and Canvas and tilt read from Core Motion (the answer calls these its own, unverified knowledge)
+    verdict: labelled
+    source: ''
+- run: sonnet/cross-streak-celebration/raw_grep
+  claims:
+  - claim: Do not throw a party or banners for routine actions; a little feedback goes a long way
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-feedback.md
+  - claim: Reserve the full confetti for rarer moments so delight stays special and does not saturate
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: A snapshot blur of the screen is expensive and is what Reduce Transparency users opt out of
+    verdict: untraced
+    source: ''
+  - claim: 'Reduce Motion: dial back or skip animations; the interface shows its end state'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: 'Reduce Transparency: replace the material with a more opaque or solid fill'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: Mark confetti accessibilityHidden and post a VoiceOver announcement of the streak
+    verdict: untraced
+    source: ''
+  - claim: Treat Low Power Mode as a reason to use fewer particles or skip the effect
+    verdict: untraced
+    source: ''
+  - claim: 'The tilt example passes three tests: not critical, not in the way, and another way to get the same result'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: Offer a traditional route to what tilt reveals, not tilt alone
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: The New Year's party hat is novelty that builds on the UI, is ignorable and does not block
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: Wrap a repeated compound check in a custom EnvironmentKey
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: Do not merge motion and transparency into one Bool; the scale follows Reduce Motion and the blur follows Reduce Transparency
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: A static defaultValue read from UIAccessibility is evaluated once and never updates; derive from live environment values instead
+    verdict: untraced
+    source: ''
+  - claim: The @Entry macro needs Xcode 16 or later
+    verdict: untraced
+    source: ''
+  - claim: 'UIImpactFeedbackGenerator(style: .light) or sensoryFeedback for the check-off haptic'
+    verdict: untraced
+    source: ''
+- run: opus/cross-streak-celebration/with_skill
+  claims:
+  - claim: Feedback animations should stay under a second; a 2.5 s burst on every check-off is too long
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/micro-animations.md
+  - claim: Delight wears off when people see it too often; people open the app to get something done
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/playfulness.md
+  - claim: Every blur must respect Reduce Transparency and every animation Reduce Motion; with Reduce Motion on the user sees the end state
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: Tilt-only access is the mistake the playfulness guidance warns about; anything people may want needs a normal way in
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/playfulness.md
+  - claim: A core action must never be reachable only through a gesture
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md
+  - claim: The party hat is a small seasonal touch on existing UI, tied to a moment, rare and ignorable
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/playfulness.md
+  - claim: The EnvironmentKey's static defaultValue does not update while the app runs, unlike the system values
+    verdict: untraced
+    source: ''
+  - claim: 'The printed EnvironmentKey sample looks inverted: it turns the animation off when motion is allowed'
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/environmentkey.md
+  - claim: A combined Bool merges two decisions; confetti follows Reduce Motion and the blur follows Reduce Transparency
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: Under Reduce Transparency swap .ultraThinMaterial for .ultraThickMaterial and re-check the text on it
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: Keep one modifier chain and feed the flag into it; do not return two views or write an .if extension
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: Test by turning on Reduce Motion and Reduce Transparency in Settings with the screen open; it must change on return without a relaunch
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: iOS 26.4 adds accessibilityPrefersCrossFadeTransitions; use cross-fades instead of slides when true
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-streak-celebration/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: DynamicProperty wrapper, phaseAnimator, symbolEffect, sensoryFeedback, the announcement and the Gregorian-calendar detail (the answer calls these its own knowledge)
+    verdict: labelled
+    source: ''
+  - claim: The decorative party hat should be hidden from VoiceOver
+    verdict: untraced
+    source: ''
+- run: opus/cross-streak-celebration/raw_grep
+  claims:
+  - claim: Use as much as needed but as little as possible; too many novel touches become a roadblock
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: Micro animations should stay under a second
+    verdict: traced
+    source: grep:4
+  - claim: Haptics can reinforce an action on a check-off
+    verdict: traced
+    source: grep:4
+  - claim: 'Reduce Motion: no particles or bounce, show a simple fade'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: 'Reduce Transparency: a solid background instead of the material'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: The tilt example is approved only when the feature is not critical, not annoying and there is another way to reach it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: Tilt-only also excludes people with a mounted phone and Switch Control or VoiceOver users
+    verdict: untraced
+    source: ''
+  - claim: The party hat matches the book's Christmas and birthday-balloon novelty examples
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/design-playfulness.md
+  - claim: Accessibility settings must apply right away without restarting the app
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-adaptable.md
+  - claim: The EnvironmentKey's static let defaultValue does not update when Reduce Motion is switched on while the app runs
+    verdict: untraced
+    source: ''
+  - claim: A combined flag merges two separate settings; each setting should drive its own effect
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: The printed sample passes nil to animation exactly when motion is allowed (inverted)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-preferences.md
+  - claim: A DynamicProperty wrapper around the environment values updates automatically
+    verdict: untraced
+    source: ''
+  - claim: sensoryFeedback(.success, trigger:) for the check-off haptic
+    verdict: untraced
+    source: ''
+  - claim: Post an AccessibilityNotification.Announcement, hide decoration with accessibilityHidden and add accessibilityAction(.escape) on the overlay
+    verdict: untraced
+    source: ''
+- run: sonnet/cross-grocery-quick-actions/with_skill
+  claims:
+  - claim: At most four quick actions, static and dynamic together
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Do not trim dynamic actions to the free slots; assign them all, iOS shows what fits and extras cause no crash
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: 'Apple: the system shows static actions first, then dynamic ones in array order, and does not promise the most recent are shown'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: A task that is always relevant and needs no runtime data (New List) is a static action in Info.plist
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Rebuild the dynamic actions as the data changes (sign-in, sign-out, new order)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Check app state when the action is handled; it can arrive before sign-in or after the data changed
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Assigning a fresh shortcutItems array replaces stale dynamic actions; the book prints no code to remove them
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: SF Symbols through UIApplicationShortcutIcon(systemImageName:) or UIApplicationShortcutItemIconSymbolName; the HIG prefers SF Symbols and no emoji
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: The symbol must exist on the minimum iOS version and the icon is a single-color template (the answer calls this its own, unverified knowledge)
+    verdict: labelled
+    source: ''
+  - claim: 'Make the result obvious before the tap: use New List, not New'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Use list names as titles and add a subtitle only when it carries essential context
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Identify a list by ID in userInfo, not by its title
+    verdict: untraced
+    source: ''
+  - claim: SwiftUI needs an app delegate adaptor and a scene delegate; the book knows no SwiftUI-first way
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: The app delegate's performActionFor is deprecated in iOS 26; use the scene delegate version; from iOS 27 the scene-based life cycle is required
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/uiapplicationshortcutitem.md
+  - claim: Keep connectionOptions.shortcutItem at launch and run it in sceneDidBecomeActive; a running app gets windowScene(_:performActionFor:completionHandler:)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/uiapplicationshortcutitem.md
+- run: sonnet/cross-grocery-quick-actions/raw_grep
+  claims:
+  - claim: At most four Home Screen quick actions, static and dynamic added together
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Do not truncate dynamic actions by hand; assign everything and iOS fills the slots left without a crash
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Static plist items come first, then dynamic ones in array order, so put Reorder first and lists newest first
+    verdict: untraced
+    source: ''
+  - claim: Make Reorder dynamic, not a plist item, since a static action shows up for guests
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Re-check state when the action runs; the account may have changed or there may be no previous order
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: SF Symbols via UIApplicationShortcutItemIconSymbolName in the plist or UIApplicationShortcutIcon(systemImageName:) in code
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: The symbol must exist on the OS version the user runs or no icon renders
+    verdict: untraced
+    source: ''
+  - claim: The system draws the icon as a single-color template, so multicolor and hierarchical styling is lost
+    verdict: untraced
+    source: ''
+  - claim: The built-in UIApplicationShortcutIcon icon types (compose, add and so on) are an alternative
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: 'Copy Matters: the result of the action should be obvious before the tap, so New List instead of New'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: SwiftUI has no native API; use @UIApplicationDelegateAdaptor plus a scene delegate
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Stash connectionOptions.shortcutItem at cold launch and run it when the scene is active; call completionHandler with true or false for a running app
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Look a list up by ID in userInfo, not by title
+    verdict: untraced
+    source: ''
+  - claim: Update dynamic actions as data changes and when the list is opened, deleted or signed in or out
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Use a subtitle such as 'Repeat your last delivery' or 'Open list' to remove ambiguity
+    verdict: untraced
+    source: ''
+- run: opus/cross-grocery-quick-actions/with_skill
+  claims:
+  - claim: At most four quick actions with static ones counting toward the limit; extras cause no crash and capping is unnecessary
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: The system fills the menu with static actions first, then dynamic ones in array order, and drops what does not fit
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Add Reorder as a dynamic action only when it applies, and still check the account state in the handler
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: SwiftUI has no built-in route for quick actions; use @UIApplicationDelegateAdaptor with an app delegate that sets up a scene delegate
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/uiapplicationshortcutitem.md
+  - claim: SF Symbols are the recommended icons and the HIG says not to use emoji instead
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: 'Symbol limits: minimum iOS version, custom symbols via templateImageName, one-color drawing, Apple-feature licensing (the answer calls these its own knowledge)'
+    verdict: labelled
+    source: ''
+  - claim: Titles say what happens before the tap and are short enough not to truncate when translated; New List instead of New
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Add a subtitle only if it carries information people need
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Assigning shortcutItems replaces the old array, so deleted or renamed lists disappear
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Handle both a launch from a quick action (willConnectTo, run in sceneDidBecomeActive) and a running app (performActionFor)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/uiapplicationshortcutitem.md
+  - claim: Clear the stored launch shortcut so it does not run again (the answer calls this its own)
+    verdict: labelled
+    source: ''
+  - claim: The app delegate's performActionFor is deprecated in iOS 26; from iOS 27 apps must use scenes
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/uiapplicationshortcutitem.md
+  - claim: Rebuild the menu whenever the app leaves the foreground, as Apple's sample does in sceneWillResignActive
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Debug a cold launch from a quick action with the scheme's 'Wait for the executable to be launched' and a breakpoint in scene(_:willConnectTo:options:)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/cross-grocery-quick-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/quick-actions.md
+  - claim: Translate the static title through InfoPlist.strings or a String Catalog
+    verdict: untraced
+    source: ''
+- run: opus/cross-grocery-quick-actions/raw_grep
+  claims:
+  - claim: At most four quick actions counting Info.plist and code; iOS fills the remaining slots and ignores the rest without crashing
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: iOS keeps the first items in the array, so put Reorder first and then the lists, most recent first
+    verdict: untraced
+    source: ''
+  - claim: Reorder must be added in code, not Info.plist, because static actions appear before anyone signs in
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Remove Reorder on sign-out because dynamic actions stay on the Home Screen after the app closes
+    verdict: untraced
+    source: ''
+  - claim: Handle a Reorder tap from a signed-out user (a stale menu) by showing sign-in
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: SwiftUI has no built-in handling; use @UIApplicationDelegateAdaptor with an app delegate that sets up a SceneDelegate
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: '''New'' is too vague; Find versus Find Nearest Store; use New List'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Use subtitles only when they add important information
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Keep titles short and localize them
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: Tapping Reorder should open a review and confirm screen rather than place the order
+    verdict: untraced
+    source: ''
+  - claim: SF Symbols via UIApplicationShortcutIcon(systemImageName:) or the UIApplicationShortcutItemIconSymbolName key
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md
+  - claim: The symbol must exist on the minimum iOS version and the icon is one colour
+    verdict: untraced
+    source: ''
+  - claim: Apple's license limits some symbols, and custom symbols work via UIApplicationShortcutIcon(templateImageName:) or UIApplicationShortcutItemIconFile
+    verdict: untraced
+    source: ''
+  - claim: Identify lists by ID, never by title
+    verdict: untraced
+    source: ''
+  - claim: Debug a launch from a quick action with Edit Scheme > Run > Info > Launch > 'Wait for the executable to be launched' and a breakpoint in scene(_:willConnectTo:options:)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/tech-quick-actions.md

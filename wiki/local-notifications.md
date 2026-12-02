@@ -10,7 +10,7 @@ sources: [tech-notifications pp.1229-1233]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Local notifications and triggers
@@ -88,4 +88,5 @@ When the notification is tapped, the app delegate reads `userInfo["chapter"]`, b
 
 - [Notifications](notifications.md): when to ask permission, what to send, interruption levels
 - [UNUserNotificationCenter and its delegate](unusernotificationcenter.md): the delegate, the permission request and the `didReceive` handler
+- [Privacy principles and permissions](privacy-principles.md): giving each permission prompt its context, and checking a permission before every use
 - Checklists that use this page: [Notification checklist](notification-checklist.md)

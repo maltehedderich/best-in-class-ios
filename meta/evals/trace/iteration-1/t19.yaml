@@ -1,0 +1,170 @@
+batch: t19
+runs:
+  - run: sonnet/ux-run-summary-review/with_skill
+    claims:
+      - {claim: "Keep distance as a Measurement and format it with MeasurementFormatter, locale left at the default; a number before a fixed unit name ('miles remain.') is wrong outside the US", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "String(format: '%.2f') ignores locale: German gets 3.10 instead of 3,10, Arabic digits and separators are wrong", verdict: untraced, source: ""}
+      - {claim: "Use textAlignment .natural instead of .left; the book sees almost no reason for .left", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Text must be able to grow: scroll view, Auto Layout; largest accessibility size can quadruple the point size; 'Tap here to complete your purchase' truncation example", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localize-an-app.md"}
+      - {claim: "Fix the share button with UIButton.Configuration (wrapping title, min height 44, no fixed width); a .system button title does not scale with Dynamic Type; set adjustsFontForContentSizeCategory and numberOfLines = 0", verdict: untraced, source: ""}
+      - {claim: "Check each color that carries a meaning per territory; name it by meaning (success) and pick it by locale in one place, as the book's zh_CN sample does (consider)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "In China red is the color of luck and success, so green/red semantics partly invert", verdict: labelled, source: ""}
+      - {claim: "Color alone fails colour-blind users; let words and an icon carry the result", verdict: untraced, source: ""}
+      - {claim: "Slogans and slang must be localized and used deliberately, or they turn into nonsense in another language", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Brief translators with the intent in the comment: parameter; PR is runner jargon; VoiceOver speaks the emoji as 'fire'", verdict: untraced, source: ""}
+      - {claim: "Run -NSDoubleLocalizedString, -NSForceRightToLeftWritingDirection, a metric -AppleLocale and the largest accessibility size before launch", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Measurement.FormatStyle via formatted(_:) is an alternative from iOS 15; MeasurementFormatter is not deprecated", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Locale.measurementSystem needs iOS 16; below that use Locale.current.usesMetricSystem", verdict: untraced, source: ""}
+      - {claim: "String catalog Localizable.xcstrings is filled by Xcode from the code on each build", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Catalog details: per-language translation state, migrate via right-click, Arabic has six plural forms, no deployment-target blocker, prefer String(localized:) (answer says this comes from Apple docs, not the wiki)", verdict: labelled, source: ""}
+  - run: sonnet/ux-run-summary-review/raw_grep
+    claims:
+      - {claim: "Wrap the value in a Measurement and let MeasurementFormatter choose the unit and number format; the book recommends it", verdict: traced, source: "grep:2"}
+      - {claim: "%.2f always uses a '.' decimal separator; Germany expects 5,43 and Saudi Arabia may expect Arabic-Indic digits", verdict: untraced, source: ""}
+      - {claim: "Use textAlignment .natural everywhere; .left hugs the wrong edge in Arabic", verdict: untraced, source: ""}
+      - {claim: "UIButton.Configuration wraps text and grows with content; use a minimum height instead of a fixed one", verdict: untraced, source: ""}
+      - {claim: "German runs roughly 30% longer than English and will truncate the button title", verdict: untraced, source: ""}
+      - {claim: "Set numberOfLines = 0 and adjustsFontForContentSizeCategory = true so labels follow Dynamic Type changes", verdict: untraced, source: ""}
+      - {claim: "Color meaning differs by territory (red is lucky or positive in China); check each supported territory", verdict: traced, source: "grep:2"}
+      - {claim: "Color alone also fails colour-blind users; add an icon or text", verdict: untraced, source: ""}
+      - {claim: "Slang is fine if used tactfully, but needs a native reviewer per locale", verdict: traced, source: "grep:2"}
+      - {claim: "Give translators real context in comments; use simpler copy such as 'New personal best!'", verdict: untraced, source: ""}
+      - {claim: "The headline needs the .header accessibility trait", verdict: untraced, source: ""}
+      - {claim: "MeasurementFormatter unitOptions .naturalScale lets Foundation pick km vs mi; the unit follows the region, not the language", verdict: untraced, source: ""}
+      - {claim: "String Catalogs: built-in plurals (Arabic six forms), per-language translation status, key extraction, Migrate to String Catalog, compiled to older formats", verdict: untraced, source: ""}
+      - {claim: "Test with Xcode's Double-Length Pseudolanguage and Right-to-Left Pseudolanguage scheme options", verdict: untraced, source: ""}
+      - {claim: "Use Date.FormatStyle rather than fixed date formats; Saudi Arabia may expect the Hijri calendar", verdict: untraced, source: ""}
+  - run: opus/ux-run-summary-review/with_skill
+    claims:
+      - {claim: "Keep the value as a Measurement and format it with MeasurementFormatter: it follows the device locale, converts the unit, translates its name, writes the number the local way; set locale only to force one; a fixed 'miles' unit is wrong outside the US", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/measurement.md"}
+      - {claim: "The button can be cut off: text must be able to grow, up to four times at the largest accessibility size; 'Tap here to complete your purchase' example", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/text-direction-and-length.md"}
+      - {claim: "German runs roughly 30% longer, so the 260 pt German title will not fit", verdict: untraced, source: ""}
+      - {claim: "textAlignment .left keeps text left in RTL; use .natural; the book sees almost no reason for .left", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/text-direction-and-length.md"}
+      - {claim: "Red means luck or joy in China, so the meaning of the colors changes by market", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cultural-color-meaning.md"}
+      - {claim: "Color must not be the only signal: colorblind users and the Color Filters setting; add an icon", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cultural-color-meaning.md"}
+      - {claim: "If a color varies by market, choose it in one named place (a locale-checking computed property, like the book's success color)", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cultural-color-meaning.md"}
+      - {claim: "In Chinese stock tickers green means a price is going down", verdict: labelled, source: ""}
+      - {claim: "Slang is fine if used with care, but a clever line that is not adapted turns into nonsense", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/internationalization.md"}
+      - {claim: "Explain the slang in the translator comment and tell translators they may adapt the tone; PR can be read as public relations", verdict: untraced, source: ""}
+      - {claim: "Set adjustsFontForContentSizeCategory = true or labels do not resize live when the text size changes", verdict: untraced, source: ""}
+      - {claim: "Test with -NSShowNonLocalizedStrings, -NSDoubleLocalizedString, -NSForceRightToLeftWritingDirection, a metric -AppleLocale or App Region, and a scheme per market throughout the work", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+      - {claim: "Xcode collects strings into Localizable.xcstrings on each build; Xcode 26 generates typed symbols and translator comments; Xcode 27 agents add languages and translate", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-run-summary-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/internationalization.md"}
+      - {claim: "A catalog handles plurals and device variants; Arabic has six plural forms, Japanese and Chinese one", verdict: untraced, source: ""}
+      - {claim: "Migrate via right-click Migrate to String Catalog; catalogs compile to the old formats so the minimum iOS version stays", verdict: labelled, source: ""}
+  - run: opus/ux-run-summary-review/raw_grep
+    claims:
+      - {claim: "Hard-coded miles is wrong outside the US (nearly every other territory is metric); use Measurement with MeasurementFormatter, which uses the device locale", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "The formatter translates the unit and writes the number in the locale's way (comma separator, Arabic digits), unlike a fixed '.' format", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "textAlignment = .left pins Arabic text to the wrong side; use .natural", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "In China red usually means luck or joy, so red/green meanings differ by market", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "Color alone should not carry the meaning; pair it with an icon", verdict: traced, source: "grep:3"}
+      - {claim: "'Smoked' can translate as tobacco, 'PR' is US jargon (PB or Bestzeit elsewhere), German needs du or Sie, Japanese a politeness level", verdict: untraced, source: ""}
+      - {claim: "Text must be able to grow instead of truncating (scroll views, Auto Layout; four times at the largest accessibility size)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "Button copy: use a verb plus noun such as 'Share Run' instead of 'Tap here'", verdict: traced, source: "grep:5"}
+      - {claim: "Build the next-run text from a real localized date with a placeholder so translators can reorder the sentence (DateFormatter with doesRelativeDateFormatting)", verdict: untraced, source: ""}
+      - {claim: "Set adjustsFontForContentSizeCategory and numberOfLines = 0 on labels", verdict: untraced, source: ""}
+      - {claim: "Format durations with DateComponentsFormatter or Duration.formatted, not mm:ss; pace needs the same care", verdict: untraced, source: ""}
+      - {claim: "MeasurementFormatter unitOptions = [] gives the locale's preferred unit; .providedUnit plus converted(to:) overrides it", verdict: untraced, source: ""}
+      - {claim: "Use UIActivityViewController for sharing so WeChat and Weibo appear in China", verdict: untraced, source: ""}
+      - {claim: "Test with -NSForceRightToLeftWritingDirection, -NSDoubleLocalizedString, -NSShowNonLocalizedStrings and a scheme per market with Options > App Region", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "String Catalogs: Xcode 15+, no OS requirement, Migrate to String Catalog, plural variations, Arabic six plural forms (answer says this is general Xcode knowledge, not the book)", verdict: labelled, source: ""}
+  - run: sonnet/ux-scanner-haptics/with_skill
+    claims:
+      - {claim: "Do not skip iPad: an early return on the .pad idiom is the mistake; Core Haptics plays on paired game controllers", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "The system decides whether a haptic plays (hardware, foreground, Haptics setting); Apple says not to check device type before triggering feedback", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Button and UIButton do not play haptics by default for a reason; a haptic on every button is probably too much; use them where the tap has an outcome; keep haptics supporting, not overpowering", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Add an in-app off switch: a Bool in UserDefaults checked at the top of the helper", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Scanner outcomes map to the notification family: success when nothing went wrong, warning when it worked only in part, error when it failed (most aggressive)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "Something snapping into place is an impact haptic (.light or .medium)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "The wrapper pattern with UIImpactFeedbackGenerator.FeedbackStyle and UINotificationFeedbackGenerator.FeedbackType, one function per family", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "UIFeedbackGenerator.init() and UIImpactFeedbackGenerator.init(style:) are deprecated in iOS 27; replacements init(view:) (iOS 17.5) and init(style:view:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "prepare() only helps if called before the triggering event; calling it right before firing gives no latency benefit", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "SwiftUI: sensoryFeedback(_:trigger:) (iOS 17) plays a SensoryFeedback value (.success, .warning, .error, .selection, .impact(weight:intensity:)) when the trigger changes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "The closure form of sensoryFeedback chooses feedback from old and new values and returning nil plays nothing; the trigger type must be Equatable", verdict: untraced, source: ""}
+      - {claim: "The book's OCR sample handles only success and failure, so partial results are easy to forget", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "Test haptics on a real iPhone because the Simulator does not play them", verdict: untraced, source: ""}
+      - {claim: "Debounce repeated barcode callbacks and fire the drag haptic only when the target section changes (answer marks the drag code and scan debounce as its own, uncompiled)", verdict: labelled, source: ""}
+      - {claim: "Core Haptics is not needed because the stock patterns cover these cases", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+  - run: sonnet/ux-scanner-haptics/raw_grep
+    claims:
+      - {claim: "Don't skip iPad: Core Haptics routes to paired game controllers that support haptics", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "On hardware with no haptics the calls do nothing and cost nothing; check CHHapticEngine.capabilitiesForHardware().supportsHaptics only when using Core Haptics directly", verdict: untraced, source: ""}
+      - {claim: "The book's wrapper calls prepare() and fires at once, so prepare() does nothing useful; keeping generators alive lets prepare() cut latency", verdict: untraced, source: ""}
+      - {claim: "Offer an opt-out toggle for haptics (a Boolean in user defaults)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Use .warning when you got part of the result but not all of it (the OCR example)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Debounce the scan callback: capture delegates fire repeatedly for the same barcode", verdict: untraced, source: ""}
+      - {claim: "Snapping into place is an impact haptic; styles include .rigid and .medium", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Use selection feedback as the dragged item crosses into a different section", verdict: untraced, source: ""}
+      - {claim: "Call the drag haptic from UITableViewDropDelegate/UICollectionViewDropDelegate dropSessionDidUpdate and performDropWith", verdict: untraced, source: ""}
+      - {claim: "Button and UIButton do not play haptics by default; every button playing haptics is probably too much; use them for outcomes such as placing an order", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "A button that also triggers a notification haptic would fire two at once", verdict: untraced, source: ""}
+      - {claim: ".sensoryFeedback(_:trigger:) in iOS 17, its other types, the Equatable requirement and the closure form returning nil (answer says this is its own knowledge, not in the book)", verdict: labelled, source: ""}
+      - {claim: ".sensoryFeedback does not read the app's hapticsEnabled setting; gate it with the closure form (answer marks the SwiftUI part as its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Core Haptics is not needed: stock haptics cover about 99% of cases and people recognize them", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "The Simulator plays no haptics, so test on a real iPhone", verdict: untraced, source: ""}
+  - run: opus/ux-scanner-haptics/with_skill
+    claims:
+      - {claim: "Scanner uses the notification family: .success found, .error not found (most aggressive), .warning for a task that only partly worked", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "Impact is for something snapping into place; use a .medium or .rigid impact; haptics are tuned by feel, not designed in Figma", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Play a selection tick each time the drop target moves to a different section", verdict: untraced, source: ""}
+      - {claim: "UIButton and Button deliberately do not play haptics; a haptic on every tap becomes noise; add one only where a button has a real result; stock controls already have haptics", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Don't skip iPad; the system decides from hardware, foreground state and the Haptics setting; Apple says not to check device type", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Apple Pencil Pro on a compatible iPad plays haptics through UICanvasFeedbackGenerator (iPadOS 17.5); game controllers through Core Haptics", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "Add an in-app switch, a Boolean in UserDefaults checked at the top of every haptic call", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "SwiftUI .sensoryFeedback(_:trigger:) (iOS 17) plays .success, .warning, .error, .selection or .impact(weight:intensity:) when the trigger changes", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Plain init() and init(style:) are deprecated in iOS 27; use init(view:) and init(style:view:) (iOS 17.5+)", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "prepare() keeps the Taptic Engine ready for a few seconds; calling it just before firing does not help; call it when the event becomes likely", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "Always show the outcome on screen too; the haptic should never be the only way the user finds out", verdict: untraced, source: ""}
+      - {claim: "Core Haptics (CHHapticEngine) is for custom patterns; the stock patterns are better here because people already know what they mean", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-scanner-haptics/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "The scanner debounce, the sensoryFeedback closure with a nil return and a new id per scan, and the drop-delegate wiring (answer says these are its own, uncompiled)", verdict: labelled, source: ""}
+  - run: opus/ux-scanner-haptics/raw_grep
+    claims:
+      - {claim: "Don't skip iPad: the book calls an idiom guard a common mistake", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Haptic calls on hardware that cannot play them do nothing and cost nothing", verdict: untraced, source: ""}
+      - {claim: "Core Haptics also plays through supported game controllers paired to an iPad", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Apple Pencil Pro can play haptics", verdict: untraced, source: ""}
+      - {claim: "UIButton and Button don't play haptics by default, deliberately; don't throw haptics on every control", verdict: traced, source: "grep:2"}
+      - {claim: "Use haptics where a tap has a result, such as an order or a post", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Scanner mapping: notification .success, .error, and .warning for partly read text (the OCR case)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Things snapping into place are impact haptics (.medium or .rigid)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "A selection haptic as the drag crosses sections, because the current choice changes like a picker wheel", verdict: untraced, source: ""}
+      - {claim: "A wrapper plus a user setting to turn haptics off, stored as a Boolean in user defaults", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Call prepare() shortly before a haptic is likely (scanner appears, drag begins) to cut latency", verdict: untraced, source: ""}
+      - {claim: "Scanners report the same barcode many times a second, so play a haptic only when the result changes", verdict: untraced, source: ""}
+      - {claim: "The haptic should never be the only signal; pair it with visible or VoiceOver feedback", verdict: untraced, source: ""}
+      - {claim: ".sensoryFeedback (iOS 17+): plays when the watched value changes; closure form returning nil plays nothing; .increase, .decrease, .start, .stop, .levelChange, .alignment", verdict: untraced, source: ""}
+      - {claim: "Core Haptics (CHHapticEngine, AHAP files) is the next step for custom patterns, but stock patterns are recognized", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+  - run: sonnet/ux-packing-list-undo/with_skill
+    claims:
+      - {claim: "Do not drive the buttons from the data model (.disabled on items.isEmpty); use UndoManager canUndo and canRedo", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md"}
+      - {claim: "Register the inverse of each change with registerUndo(withTarget:) at the moment the change runs", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md"}
+      - {claim: "Observe the manager's notifications (NSUndoManagerCheckpoint, DidUndoChange, DidRedoChange, DidCloseUndoGroup) to react to undo and redo", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md"}
+      - {claim: "Name each action with setActionName so the alert reads 'Undo Delete Socks'", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Before an undo runs, check the target still exists", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Highlight the restored row so people see what the undo changed", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Use the standard arrow.uturn.backward and arrow.uturn.forward symbols for undo and redo in a toolbar", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Shake alert needs a view controller that can become first responder; in SwiftUI wrap it in a view controller representable", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "The wrapper must override undoManager to return the store's manager, because the window's default manager knows nothing about the store", verdict: untraced, source: ""}
+      - {claim: "You cannot present the system undo alert yourself", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Tell people undo exists (few know the shake): a banner such as 'Socks deleted · Undo' or always-visible buttons", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Shake to Undo can be switched off in Settings (UIAccessibility.isShakeToUndoEnabled), another reason for buttons", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Consider a Recently Deleted list as a way back from deletion", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Command-Z and Shift-Command-Z work once the manager is in the responder chain; the book prints Command-R for redo and Apple's HIG disagrees; the three-finger swipe direction in iOS 27 docs differs from the book", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Test the shake in the Simulator via Device > Shake Gesture", verdict: untraced, source: ""}
+  - run: sonnet/ux-packing-list-undo/raw_grep
+    claims:
+      - {claim: "Bind the buttons to UndoManager canUndo and canRedo, not to the item list; the undo manager is the source of truth", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "UndoManager isn't observable, so the store must republish canUndo and canRedo", verdict: untraced, source: ""}
+      - {claim: "Listen to the manager's notifications (DidUndoChange, DidRedoChange, DidCloseUndoGroup, Checkpoint), fully qualified in Swift", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Shake alert goes to the first responder; SwiftUI needs a view controller representable overriding canBecomeFirstResponder", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "The hosting controller overrides undoManager to return the store's manager so shake and Command-Z use it", verdict: untraced, source: ""}
+      - {claim: "Each mutation registers its own inverse with registerUndo and setActionName so the alert reads 'Undo Delete Socks'", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Check that the target still exists before undo; stale undo entries after a sync", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Briefly highlight the restored row so people see what the undo did", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "arrow.uturn.forward is the Redo symbol for the toolbar (the book prints only arrow.uturn.backward results)", verdict: untraced, source: ""}
+      - {claim: "Shake can be turned off in Settings; UIAccessibility.isShakeToUndoEnabled and shakeToUndoDidChangeNotification report it; buttons are the fallback", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-notifications.md"}
+      - {claim: "Many people don't know the shake or gestures exist", verdict: traced, source: "grep:1"}
+      - {claim: "Toolbar undo and redo buttons also help VoiceOver and Switch Control users", verdict: untraced, source: ""}
+      - {claim: "Multiple .onDelete deletions land in one run-loop event, so the manager groups them and one undo restores them all", verdict: untraced, source: ""}
+      - {claim: "The undo stack lives in memory and is lost when the app is killed", verdict: untraced, source: ""}
+      - {claim: "Make PackingItem a value type (struct) because the undo closures capture snapshots of it", verdict: untraced, source: ""}

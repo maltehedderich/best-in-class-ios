@@ -10,7 +10,7 @@ sources: [design-modality pp.503-505, ux-transitions pp.771-772, ux-search pp.71
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Half-height sheets and detents
@@ -74,3 +74,4 @@ VoiceOver dismissal of a bottom sheet is on [Dismissing modals with VoiceOver](a
 - [Custom view controller transitions](custom-view-controller-transitions.md): why a bottom sheet needs no custom transition
 - [UIPresentationController](uipresentationcontroller.md): the presentation controller that decides a presented view's final frame
 - [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): the escape gesture for sheets
+- [Navigation on iPad](navigation-on-ipad.md): the iPad structure the book asks you to consider, a split view with a sidebar at regular width

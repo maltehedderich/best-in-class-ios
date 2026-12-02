@@ -1,0 +1,178 @@
+batch: t01
+runs:
+  - run: sonnet/a11y-expense-sheet-review/with_skill
+    claims:
+      - {claim: "Give VoiceOver users a way out of the sheet: override accessibilityPerformEscape() to call close() and return true, plus a visible Close button", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Set accessibilityViewIsModal = true on the plain UIView sheet so VoiceOver skips the list behind it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Post .screenChanged with the sheet's element when it takes over the screen, and a notification when it closes; pass an element sparingly, only when the focus target is near certain", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Check Reduce Motion for the slide animation", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "The bare UIView dimming view with a tap recognizer is not an accessibility element, so VoiceOver users cannot find or activate it", verdict: untraced, source: ""}
+      - {claim: "The thumb UIImageView is not an accessibility element by default", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Override accessibilityActivate() on the slide control and call the same method the full slide calls, return true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Make the control one element with a label, the button trait and a hint", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "accessibilityRespondsToUserInteraction = true tells the accessibility engine (Switch Control) a non-control view is interactive", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "Destructive actions ask for confirmation, at least while Switch Control runs; a confirmation for settling is a suggestion", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Drop the 'Slide to' wording from the accessibility label because VoiceOver users double tap", verdict: untraced, source: ""}
+      - {claim: "Flatten ExpenseCell: subviews off, isAccessibilityElement = true on the cell, one label that leads with the item; the wiki's own samples omit the cell line", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "Add accessibilityUserInputLabels with a short name for Voice Control", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "Post .layoutChanged when the split switch reveals new text fields", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Stock buttons and bar buttons with text titles already get a label and the button trait", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-expense-sheet-review/raw_grep
+    claims:
+      - {claim: "A plain UIView sheet that mimics a modal needs accessibilityViewIsModal so VoiceOver does not pick up the list behind it", verdict: traced, source: "grep:2"}
+      - {claim: "Override accessibilityPerformEscape (two-finger escape gesture) to dismiss, call the close code and return true", verdict: traced, source: "grep:2"}
+      - {claim: "Add a visible button that dismisses the sheet", verdict: traced, source: "grep:2"}
+      - {claim: "Post .screenChanged or .layoutChanged with the element that should take focus (sheet content, restored bar button)", verdict: traced, source: "grep:2"}
+      - {claim: "The dimming view is not an accessibility element, so VoiceOver cannot find or activate it", verdict: untraced, source: ""}
+      - {claim: "Override accessibilityActivate on the pan-only slide control and run the same logic as the full slide", verdict: traced, source: "grep:2"}
+      - {claim: "Make the control one element with label, hint and button trait; use 'Settle up' as the accessibility label", verdict: untraced, source: ""}
+      - {claim: "A confirmation step is worth considering because a double tap is easier to trigger by accident than a drag", verdict: untraced, source: ""}
+      - {claim: "accessibilityViewIsModal only hides siblings; the nav bar sits outside, so hide it or present from the nav controller's view", verdict: untraced, source: ""}
+      - {claim: "Combine ExpenseCell into one element: isAccessibilityElement = true on the cell, one joined label, subviews hidden", verdict: untraced, source: ""}
+      - {claim: "If the cell has actions, add them as custom actions", verdict: untraced, source: ""}
+      - {claim: "Post .layoutChanged with the revealed view when the split switch shows new fields", verdict: traced, source: "grep:2"}
+      - {claim: "Dynamic Type labels need preferredFont plus adjustsFontForContentSizeCategory and numberOfLines = 0", verdict: untraced, source: ""}
+      - {claim: "A decorative image gets isAccessibilityElement = false", verdict: untraced, source: ""}
+      - {claim: "A real UIViewController sheet presentation gives modality, the escape gesture and focus handling for free", verdict: untraced, source: ""}
+
+  - run: opus/a11y-expense-sheet-review/with_skill
+    claims:
+      - {claim: "Override accessibilityPerformEscape (two-finger Z), call the same close path, return true (false if dismissal fails)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Set accessibilityViewIsModal = true so VoiceOver ignores the views beneath the sheet", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Add a visible close button as an exit for VoiceOver users", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Post .screenChanged with the sheet's element on appear and reset focus on close", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Present Totals as a real UIViewController with sheetPresentationController detents; the system handles modality and focus", verdict: labelled, source: ""}
+      - {claim: "accessibilityViewIsModal only hides siblings, and the navigation bar sits outside the controller's view", verdict: labelled, source: ""}
+      - {claim: "Reduce the slide animation when Reduce Motion is on", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Make the slide control one element and run the same method from accessibilityActivate()", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Give the control a label, the button trait and a hint", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "accessibilityUserInputLabels gives a short Voice Control name for the control and the cell", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "Consider a confirmation alert on the activate path, at least while Switch Control runs", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Flatten the expense row into one element with the item first; add a UIAccessibilityCustomAction later if the icon gets a function", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "A UISwitch without an accessibilityLabel is read as just 'Switch button, on'; set the label even when a visible label sits next to it", verdict: untraced, source: ""}
+      - {claim: "Post .layoutChanged when the switch reveals fields; moving focus is fine when it is almost certainly the next step", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-expense-sheet-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "The dimming view is not an accessibility element and does not respond to the escape gesture", verdict: untraced, source: ""}
+
+  - run: opus/a11y-expense-sheet-review/raw_grep
+    claims:
+      - {claim: "Give VoiceOver users a visible dismiss button or override accessibilityPerformEscape (two-finger escape gesture) on a sheet that closes only by tap", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "A plain UIView that mimics a modal needs accessibilityViewIsModal = true so VoiceOver ignores the table behind it", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Post .screenChanged with an element when a new view takes over the screen, on open and on close", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Post .layoutChanged when a switch reveals a new control (the 18+ birthday picker example)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Run the slide control's completion code from accessibilityActivate() so a double tap does a full slide", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Give the custom control the button trait, a label and a hint", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Flatten the row: hide the subviews from VoiceOver and build one label on the cell", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Test with Screen Curtain, toggled by a three-finger triple tap", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "The dimming area is not an accessibility element, so VoiceOver cannot focus it", verdict: untraced, source: ""}
+      - {claim: "accessibilityViewIsModal only hides siblings; the nav bar's Totals button sits outside the controller's view and stays reachable", verdict: untraced, source: ""}
+      - {claim: "A UISwitch needs its own accessibilityLabel, otherwise VoiceOver reads just 'Switch button, on'", verdict: untraced, source: ""}
+      - {claim: "preferredFont(forTextStyle:) with adjustsFontForContentSizeCategory is the correct Dynamic Type setup", verdict: untraced, source: ""}
+      - {claim: "Image views are hidden from VoiceOver by default, so headerDivider.isAccessibilityElement = false only makes intent explicit", verdict: untraced, source: ""}
+      - {claim: "A real view controller with UISheetPresentationController gives modal behavior, scrub-to-dismiss and focus handling", verdict: untraced, source: ""}
+      - {claim: "Consider a confirmation alert inside settle() because settling is a big action", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-recipe-rotor/with_skill
+    claims:
+      - {claim: "Give section titles the header trait so the Headings rotor finds them; a custom heading without it is invisible to that rotor", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "In SwiftUI add the header trait with .accessibilityAddTraits(.isHeader)", verdict: untraced, source: ""}
+      - {claim: "With the Headings rotor, one swipe moves from Ingredients to Method", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "A category no system rotor covers (steps with timers) calls for a custom rotor", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "For rows in another view without identity, tag them with accessibilityRotorEntry(id:in:) and share a @Namespace passed down", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "Build the rotor with .accessibilityRotor('Timers') { ForEach ... AccessibilityRotorEntry(..., in: namespace) }", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "Attach the rotor to the ScrollView (or an element directly inside); Apple's examples add .accessibilityElement(children: .contain) there, not .combine", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "Rotor targets must be accessibility elements; .accessibilityElement(children: .combine) on each step row makes it one", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "A rotor that never shows up usually means its entry targets are not accessibility elements", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "For offscreen entries use ScrollViewReader and a trailing closure on the entry that calls scrollTo", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "The user twists two fingers to pick the rotor, then swipes up or down between its items", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "Make the combined step row read its timer, for example 'Timer, 10 minutes'", verdict: labelled, source: ""}
+      - {claim: "Combine each IngredientRow into one element with a label like '200 grams flour'", verdict: untraced, source: ""}
+      - {claim: "Give HeroImage a real label or hide it with .accessibilityHidden(true) if decorative", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-recipe-rotor/raw_grep
+    claims:
+      - {claim: "A custom header-like element without the header trait is invisible to the system Headings rotor", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "Mark headings in SwiftUI with .accessibilityAddTraits(.isHeader)", verdict: traced, source: "grep:1"}
+      - {claim: "Attach .accessibilityRotor to a container and point each entry at a view tagged with .accessibilityRotorEntry(id:in:) with the same namespace", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "Views in another view (MethodSection) pair with the rotor through an identifier plus a namespace passed into them", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "A rotor does not show up if its targets are not accessible items; .accessibilityElement(children: .combine) opts a view without the container trait in", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "Step must be Identifiable with a stable ID; do not generate a new UUID() in the view body", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "Combined step rows read as one item instead of three swipes", verdict: untraced, source: ""}
+      - {claim: "If the timer chip is a Button, .combine may break it; use .ignore, an explicit label and .accessibilityAction(named:)", verdict: untraced, source: ""}
+      - {claim: "Say the timer in the step's spoken label instead of relying on the chip's icon", verdict: untraced, source: ""}
+      - {claim: "Combine each IngredientRow with .accessibilityElement(children: .combine) so a row is one swipe", verdict: untraced, source: ""}
+      - {claim: "With a non-lazy VStack every entry exists in the tree and VoiceOver scrolls to the target", verdict: untraced, source: ""}
+      - {claim: "With LazyVStack, use ScrollViewReader plus the AccessibilityRotorEntry trailing closure that calls scrollTo", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "A single custom rotor such as Steps moves to the next item with each swipe up or down; rotate two fingers to select it", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+
+  - run: opus/a11y-recipe-rotor/with_skill
+    claims:
+      - {claim: "Mark section titles as headings so the built-in Headings rotor jumps from Ingredients to Method", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "In SwiftUI the header trait is added with .accessibilityAddTraits(.isHeader)", verdict: untraced, source: ""}
+      - {claim: ".accessibilityHeading(.h1/.h2) heading levels (iOS 15+) let users filter by level", verdict: labelled, source: ""}
+      - {claim: "A custom rotor fits a group of items no built-in rotor covers (Steps, Steps with Timers)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "Steps in a plain VStack need .accessibilityRotorEntry(id:in:) and a @Namespace passed down from the parent", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "Entry closure with proxy.scrollTo brings off-screen steps into view (ScrollViewReader)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "Put .accessibilityElement(children: .contain) on the scroll container, not .combine which merges the whole screen", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrotor.md"}
+      - {claim: "A custom rotor that does not appear usually has entries that are not accessibility elements", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "Make each StepRow one element with .accessibilityElement(children: .ignore) and an explicit accessibilityLabel", verdict: untraced, source: ""}
+      - {claim: "Keep the timer chip reachable with .accessibilityAction(named:) on the step row, started from the Actions rotor", verdict: untraced, source: ""}
+      - {claim: "Combine IngredientRow with .accessibilityElement(children: .combine) so an ingredient is one swipe", verdict: untraced, source: ""}
+      - {claim: "Hide a purely decorative HeroImage with .accessibilityHidden(true)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-reading-order.md"}
+      - {claim: "Keep rotor names short and plural because VoiceOver reads them as the dial turns", verdict: untraced, source: ""}
+      - {claim: "Test by twisting two fingers to find the rotors; left and right swipes still go through every element", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-recipe-rotor/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-rotor.md"}
+      - {claim: "The simulator and Accessibility Inspector do not reproduce rotor behavior well", verdict: untraced, source: ""}
+
+  - run: opus/a11y-recipe-rotor/raw_grep
+    claims:
+      - {claim: "Mark section titles as headings; the built-in Headings rotor then jumps between them", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "In SwiftUI add the header trait with .accessibilityAddTraits(.isHeader)", verdict: traced, source: "grep:1"}
+      - {claim: "Make each step one VoiceOver element with .ignore and an explicit label (number, text, timer)", verdict: untraced, source: ""}
+      - {claim: "Add custom rotors (Steps, Timed Steps) for a category the system rotors do not cover", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "SwiftUI matches rotor entries to views by identifier plus namespace; create the namespace in the parent and tag each step with .accessibilityRotorEntry(id:in:)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "An entry trailing closure that calls proxy.scrollTo scrolls the target into view (ScrollViewReader)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "The scrollTo closure is not strictly required with a non-lazy VStack but is needed with LazyVStack", verdict: untraced, source: ""}
+      - {claim: "Folding the row into one element hides the chip's button; accessibilityAction(named:) keeps it reachable", verdict: untraced, source: ""}
+      - {claim: "A rotor that shows up but does not move focus usually points at something that is not an accessibility element", verdict: untraced, source: ""}
+      - {claim: "Combine IngredientRow with .accessibilityElement(children: .combine) so an ingredient is one swipe", verdict: untraced, source: ""}
+      - {claim: "Use short rotor names and do not add more rotors than needed; localize the names", verdict: untraced, source: ""}
+      - {claim: "Test with VoiceOver by twisting two fingers to find the rotors and flicking up and down", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "The simulator and Accessibility Inspector do not reproduce rotor behavior well", verdict: untraced, source: ""}
+      - {claim: "RecipeStep must be Identifiable with a stable id", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+      - {claim: "The book's sample mixes customRotorNames and customRotorNamespace; use one name", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-rotor.md"}
+
+  - run: sonnet/a11y-podcast-row-actions/with_skill
+    claims:
+      - {claim: "Flattening the row takes the buttons' functions out of the accessibility engine; they must come back as custom actions", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "In SwiftUI add custom actions to the row with .accessibilityAction(named:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Name each action for what it does and call the same logic the buttons call", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "VoiceOver says Actions Available, swipe up or down to pick, and the rotor has an Actions entry; Voice Control and Switch Control offer the actions too", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "An unnamed .accessibilityAction { } is the default action", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Show state changes (Downloaded, In queue, Played) in label or value and make action names reflect state (Remove download)", verdict: untraced, source: ""}
+      - {claim: "Optionally hide the icon buttons while VoiceOver runs via @Environment(\\.accessibilityVoiceOverEnabled)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Add a short .accessibilityInputLabels name because the long label is too long to say in Voice Control", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "On iOS 18 accessibilityActions(category:_:) groups actions", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: ".combine does less to control spoken output and combined buttons have quirks; .ignore plus actions gives the cleanest result", verdict: untraced, source: ""}
+      - {claim: "Magic Tap works anywhere on screen whatever has focus and is for the screen's single most important action; a podcast player plays and pauses", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+      - {claim: "SwiftUI .accessibilityAction(.magicTap) and UIKit accessibilityPerformMagicTap() call the same method the button calls; UIKit returns true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+      - {claim: "Put Magic Tap on the screen's root container so it works wherever focus is", verdict: untraced, source: ""}
+      - {claim: "Keep the visible play/pause button properly labeled because Magic Tap is a shortcut, not a replacement", verdict: untraced, source: ""}
+      - {claim: "The book describes the gesture inconsistently (two-finger double tap vs two-finger tap); Apple's guide says a two-finger tap stops and resumes speech", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+
+  - run: sonnet/a11y-podcast-row-actions/raw_grep
+    claims:
+      - {claim: "Flattening the row opts its subviews out of the accessibility engine, so the buttons' functions are lost unless exposed as custom actions", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Expose each button with .accessibilityAction(named:) on the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "VoiceOver says Actions Available; users swipe up or down to choose an action", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "An unnamed .accessibilityAction { } is the row's default double-tap action, for the primary action such as play", verdict: untraced, source: ""}
+      - {claim: "Name actions for the current state (Download becomes Remove download)", verdict: untraced, source: ""}
+      - {claim: "Put dynamic state in .accessibilityValue, not in the label; add .isButton only if the default action is a real tap target", verdict: untraced, source: ""}
+      - {claim: ".accessibilityElement(children: .contain) keeps the children as separate elements navigated in order", verdict: traced, source: "grep:1"}
+      - {claim: ".accessibilityElement(children: .combine) keeps the buttons as separate stops", verdict: untraced, source: ""}
+      - {claim: "Custom actions also show up in Switch Control", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Custom actions also show up in Voice Control's action menu", verdict: untraced, source: ""}
+      - {claim: "Magic Tap is a two-finger gesture that works anywhere on screen; podcast players play and pause with it", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "In SwiftUI use .accessibilityAction(.magicTap) { player.togglePlayPause() }", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Attach Magic Tap to the screen's root container or once at the app root (TabView); SwiftUI looks up the hierarchy from the focused element", verdict: untraced, source: ""}
+      - {claim: "Keep the visible play/pause button with a state-based label; mention Magic Tap in help or onboarding", verdict: untraced, source: ""}
+      - {claim: "Use .accessibilityAdjustableAction on the scrubber; the .allowsDirectInteraction trait is only for a real touch surface", verdict: untraced, source: ""}

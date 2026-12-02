@@ -10,7 +10,7 @@ sources: [design-color pp.532-534, tech-dark-mode pp.1102-1104, tech-dark-mode p
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Dark Mode
@@ -71,5 +71,6 @@ Environment Overrides is described on [Testing Dynamic Type](dynamic-type-testin
 - [App themes](app-themes.md): why a light, dark or system picker is not a theme
 - [Dark Mode checklist](dark-mode-checklist.md): the checks for both appearances
 - [Color starts with typography](color-hierarchy.md): ranking content with text colors and their shades
+- [Tint and accent color](tint-and-accent-color.md): where iOS applies the app's tint, and the brand color as a likely fit for it
 - [PencilKit](pencilkit.md): the canvas and tool picker, and what PencilKit leaves to you
 - Checklists that use this page: [Stress-test a design against real data](design-robustness-checklist.md)

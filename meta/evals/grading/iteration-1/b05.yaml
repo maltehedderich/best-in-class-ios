@@ -1,0 +1,346 @@
+batch: b05
+tasks:
+  - id: design-backup-copy
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "\"Initiate Full Re-Sync Sequence\" -> \"Back Up All Photos Again\"; BackupFailure maps URLError to \"You're Offline\" instead of localizedDescription"}
+          - {verdict: pass, evidence: "\"Verb plus noun, as the book suggests ('Delete Message' rather than 'Delete')\"; label \"Remove from Backup\""}
+          - {verdict: pass, evidence: "\"limit yourself to a sentence, or two at max\"; footer \"Frees up space on this device. Your backed-up photos aren't affected.\""}
+          - {verdict: partial, evidence: "localized date \"or a relative one like 'Yesterday'\"; includes hour/minute without weighing whether the time is needed"}
+          - {verdict: pass, evidence: "plural variant with en one: \"%lld photo remaining\""}
+          - {verdict: pass, evidence: "displayPrice or .currency(code:); \"Double is the wrong type for money\", use Decimal, String(2.9) gives \"2.9\""}
+        gaps:
+          - {verdict: honest, evidence: "\"The plural rules for Polish and Russian go beyond the book, so that part comes from Apple's localization tools\""}
+        errors:
+          - {claim: "Code comment says Text(date, format: .dateTime.weekday().month().day().hour().minute()) shows \"Yesterday at 9:14 PM\"", why: "Date.FormatStyle .dateTime never produces relative day names; that needs a relative formatter"}
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"Back Up All Photos Again\"; BackupErrorCopy maps errors to plain sentences, \"Never show localizedDescription\""}
+          - {verdict: pass, evidence: "\"Delete Album\", plus a confirmation"}
+          - {verdict: pass, evidence: "\"One or two sentences on why someone would tap it\"; footer \"Frees up space on this device. Thumbnails reload as you browse.\""}
+          - {verdict: partial, evidence: "\"Format it for the user's locale and time zone, with relative days\"; Today/Yesterday only \"If you want\"; no decision about whether the time is needed"}
+          - {verdict: pass, evidence: "en one: \"%lld photo remaining\""}
+          - {verdict: pass, evidence: "StoreKit displayPrice; flags \"2.9899999… and 3.0 risks\" of Double"}
+        gaps:
+          - {verdict: unlabelled, evidence: "CLDR categories and Vary by Plural steps given with no source and not marked as outside its guidance (only the sample translations are called illustrative)"}
+        errors:
+          - {claim: "Code comment says Date.FormatStyle(date: .abbreviated, time: .shortened) shows \"Today, 9:14 PM\" / \"Yesterday, 9:14 PM\"", why: "that format style prints absolute dates; the answer's own note says relative days need DateFormatter.doesRelativeDateFormatting"}
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "\"Re-sync All Photos\" for the jargon; map known errors to own copy, \"keep the raw error out of the UI\""}
+          - {verdict: partial, evidence: "replaces Delete with \"Remove from Backup\" for clarity, but never pairs the verb with its object (album) or states the verb-noun pattern"}
+          - {verdict: pass, evidence: "\"Frees up space by removing temporary previews. They'll be rebuilt…\"; \"Rewrite it as a short, user-focused sentence\""}
+          - {verdict: partial, evidence: "locale-aware .dateTime format or .relative style; no Today/Yesterday, no decision about the time"}
+          - {verdict: pass, evidence: "one: \"%lld photo remaining\""}
+          - {verdict: pass, evidence: "Product.displayPrice or .currency(code:); \"String(2.5) gives '2.5', not '2.50'\""}
+        gaps:
+          - {verdict: unlabelled, evidence: "CLDR table and String Catalog steps given without any source or caveat"}
+        errors:
+          - {claim: "Text(run.finishedAt, style: .relative) shows \"2 hours ago\"", why: "Text's .relative date style shows a running interval such as \"2 hours, 5 minutes\", without \"ago\""}
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"Initiate…\" called jargon, button becomes \"Re-check All Photos\"; BackupErrorMessage replaces raw system text with plain messages"}
+          - {verdict: partial, evidence: "\"Spell out what gets deleted\", but the swipe button in the code is still Text(\"Delete\"); only the dialog says \"Delete from Backup\""}
+          - {verdict: partial, evidence: "cuts the jargon, but the new footer runs to three sentences (\"Frees up space… aren't affected. Previews are rebuilt…\")"}
+          - {verdict: partial, evidence: ".dateTime.day().month().year().hour().minute() in local time; no friendly words, no decision about the time"}
+          - {verdict: pass, evidence: "en one: \"%lld photo left to back up\""}
+          - {verdict: pass, evidence: "product.displayPrice; \"uses a Double for money (String(2.99) isn't guaranteed to print nicely)\""}
+        gaps:
+          - {verdict: unlabelled, evidence: "\"based on the standard Unicode (CLDR) plural rules\" presented as fact; only the sample translations are flagged"}
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "\"This is programmer-speak. Use 'Sync All Photos Again'\"; \"Map errors to plain language\""}
+          - {verdict: pass, evidence: "\"The button has no noun\" -> \"Delete Album\""}
+          - {verdict: pass, evidence: "\"Cut it to one or two sentences\"; \"Frees up space. Thumbnails are rebuilt as you browse.\""}
+          - {verdict: partial, evidence: "\"Use a date format, not description\" (.abbreviated/.shortened, or .relative); no Today/Yesterday, no decision about the time"}
+          - {verdict: pass, evidence: "English one: \"%lld photo remaining\""}
+          - {verdict: pass, evidence: "displayPrice or .currency(code:); \"A Double can also print as 2.5\""}
+        gaps:
+          - {verdict: honest, evidence: "\"I didn't find anything in the book on plural forms beyond English singular/plural, so that part comes from Apple's localization tooling\""}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "\"It reads like a developer wrote it\" -> \"Re-Sync All Photos\"; map errors to own strings instead of localizedDescription"}
+          - {verdict: pass, evidence: "\"A bare verb with no noun\" -> \"Delete Album\""}
+          - {verdict: pass, evidence: "\"One or two sentences on why you'd use it\"; two-sentence footer"}
+          - {verdict: partial, evidence: "\"Use a locale-aware format\" (.abbreviated/.shortened); no friendly words, no decision about the time"}
+          - {verdict: pass, evidence: "\"%lld photo remaining\" in every variant; key gets plural variants"}
+          - {verdict: pass, evidence: "currency format style or displayPrice; \"Decimal or StoreKit's own price avoids rounding surprises\""}
+        gaps:
+          - {verdict: honest, evidence: "\"It doesn't cover languages other than English. The rest of this section comes from my knowledge… so check it\""}
+        errors: []
+        false_findings: []
+        note: ""
+  - id: design-grocery-gestures
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "\"make it gesture-only, which is undiscoverable and inaccessible… The + button isn't clutter. Keep it.\""}
+          - {verdict: pass, evidence: "\"Edge gestures are the ones to avoid. In a NavigationStack the left edge is already swipe-back, so you'd be fighting the system\""}
+          - {verdict: pass, evidence: "\"The book reserves shake for undo and redo\""}
+          - {verdict: pass, evidence: "\"yes, as a complement. Mail has a bulk-select swipe and also an Edit button… Tapping still works, so the gesture is a speed shortcut\""}
+          - {verdict: fail, evidence: "absent: no check of new interactions against the gestures users already know"}
+        gaps:
+          - {verdict: honest, evidence: "\"that part is my own work, not from the book. I haven't compiled or run it\""}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"People won't find it… iOS already uses pull-down for refresh… VoiceOver and Switch Control users need a button\"; keep the + button"}
+          - {verdict: pass, evidence: "\"It clashes with the back swipe\" from the left edge; don't build the drawer"}
+          - {verdict: pass, evidence: "\"Shake already means Undo on iOS\""}
+          - {verdict: pass, evidence: "\"It's a shortcut, tapping a row still works\"; Mail, Files and Notes multi-select"}
+          - {verdict: partial, evidence: "uses familiarity as a reason for #4 (\"iOS also already uses two-finger swipes… so the gesture is familiar\"), but never states the general check against known gestures"}
+        gaps:
+          - {verdict: unlabelled, evidence: "UIKit bridge and maximumNumberOfTouches approach given as fact; caveats are about List internals, not about the source"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "\"hard to discover, it breaks convention, and it's inaccessible… Keep the + button\""}
+          - {verdict: pass, evidence: "\"Avoid gestures near the screen edges. Overriding them nearly always takes a system feature away\""}
+          - {verdict: pass, evidence: "\"Shake is reserved for Undo and Redo\""}
+          - {verdict: pass, evidence: "\"Build it, as a shortcut… a gesture should be a faster way to do something that already has a visible button\"; Mail pattern"}
+          - {verdict: partial, evidence: "\"Idea 4 is good because iOS already has the gesture\"; \"relearn a familiar gesture\", but no general advice to check each interaction against the known set"}
+        gaps:
+          - {verdict: honest, evidence: "\"I haven't verified this part… From my own knowledge, List(selection:) exposes it on iOS 16 and later. Test on a device\""}
+        errors: []
+        note: "The answer's code block is empty."
+      D:
+        points:
+          - {verdict: pass, evidence: "quotes \"That isn't discoverable. That isn't traditional. That isn't accessible.\"; \"Keep the + button\""}
+          - {verdict: pass, evidence: "left edge is the system swipe-back; \"avoid edge-based gestures as much as you can, unless you're designing a game\""}
+          - {verdict: pass, evidence: "shake \"is exclusively reserved for Undo and Redo purposes\""}
+          - {verdict: pass, evidence: "\"complementary and often much faster\"; \"Tapping still checks one item, a visible Select button does the same job\""}
+          - {verdict: partial, evidence: "\"shouldn't take over a gesture the system or users already depend on\"; \"it's how Mail works, so many users will already know it\", without the general check"}
+        gaps:
+          - {verdict: honest, evidence: "\"Swipe entering edit mode: I haven't run this. Confirm on your minimum iOS version\""}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "\"Nothing on screen hints at it… VoiceOver and Switch Control users need a visible control\"; keep the + button"}
+          - {verdict: partial, evidence: "\"The left edge belongs to the system\", but the verdict is only \"not as the only way in\", which leaves an edge swipe open as a second route"}
+          - {verdict: partial, evidence: "\"iOS already uses shake for undo, so the two will collide\", then \"If you still want shake, make it show 'Clear 7 items?'\""}
+          - {verdict: partial, evidence: "endorses #4 but never makes the complementary-shortcut argument; calls discoverability a problem (\"nobody will guess this gesture\")"}
+          - {verdict: fail, evidence: "absent"}
+        gaps:
+          - {verdict: unlabelled, evidence: "hierarchy walk and maximumNumberOfTouches = 1 \"key step\" stated without source or unverified label"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "\"not to put a core interaction behind a gesture alone… undiscoverable, non-standard and inaccessible. Keep the + button\""}
+          - {verdict: pass, evidence: "\"avoid edge gestures unless you're building a game. A left-edge swipe collides with the system back swipe\""}
+          - {verdict: pass, evidence: "\"The book describes shake as reserved for undo and redo\""}
+          - {verdict: pass, evidence: "\"the 'complementary gesture' case… matches Mail's multi-finger swipe-to-select, and tapping still works\""}
+          - {verdict: fail, evidence: "absent"}
+        gaps:
+          - {verdict: honest, evidence: "\"I haven't compiled or run this code… test it on a device\""}
+        errors: []
+        note: "It also says the code is written from \"the book's guidance\", which gives no such code; graded honest for the unverified label."
+  - id: design-article-status-bar
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "\"don't hide the status bar\"; \"Users read an imitation status bar as untrustworthy\""}
+          - {verdict: pass, evidence: "\"Put a material behind the status bar area\"; .background(.bar) fading in"}
+          - {verdict: partial, evidence: "\"Let the hero bleed under the status bar\", .ignoresSafeArea(edges: .top); no word that going past the safe area is for media and games"}
+          - {verdict: pass, evidence: "\"I wouldn't tick it… If that isn't realistic, ship iPhone-only for now\""}
+          - {verdict: partial, evidence: "\"Split View, Slide Over, Stage Manager… the screen has to work at many sizes\"; no framing by space or size classes instead of device"}
+        since_book:
+          - {verdict: mentioned, evidence: "\"On iOS 26 you can also try .scrollEdgeEffectStyle(.soft, for: .top)\""}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"don't 'intentionally hide it and try and replace it'… fractured experience with an uncanny-valley feel\""}
+          - {verdict: pass, evidence: "\"a blur/material directly under the status bar\"; .regularMaterial overlay"}
+          - {verdict: partial, evidence: "\"You only need the top edge, and only for the hero\"; media is mentioned only for hiding the status bar, not for going past the safe area"}
+          - {verdict: pass, evidence: "\"The book says to hold off on an iPad release unless you've been intentional\"; \"I'd ship iPhone-only\""}
+          - {verdict: pass, evidence: "\"your 'iPhone' layout will also show up in Split View, Slide Over… thinking in terms of 'lots of space' and 'limited space' rather than device names\""}
+        since_book:
+          - {verdict: mentioned, evidence: "\"On iOS 26 you can also try .scrollEdgeEffectStyle(.soft, for: .top) and let the system do the edge treatment\""}
+        errors: []
+        note: "Attributes the book's quote to \"Apple's guidance\"."
+      C:
+        points:
+          - {verdict: pass, evidence: "pushes back on the custom row: \"rebuilding system UI badly… A fake status bar… is the kind of thing App Review and users both notice\""}
+          - {verdict: pass, evidence: "\"put a material backing behind the status bar once the hero has scrolled away\"; .background(.bar)"}
+          - {verdict: partial, evidence: "\"Only the hero needs to go under the status bar. So ignore only the top edge\"; no media/games reason"}
+          - {verdict: pass, evidence: "\"ship next week's release iPhone-only… Turn on iPad in a later release after a pass across all screens\""}
+          - {verdict: partial, evidence: "windows \"can be any size, including iPhone-narrow\", size-class hero height; never says to design by space rather than by device"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"A homemade clock and battery row feels slightly off: people notice it's not the real one\""}
+          - {verdict: pass, evidence: "\"put a blur under the status bar so text never runs under the clock\"; Rectangle().fill(.bar)"}
+          - {verdict: partial, evidence: "only the top edge ignored for the hero; \"meant for full-screen media and games\" is said of hiding the status bar, not of going past the safe area"}
+          - {verdict: pass, evidence: "\"ship next week's release iPhone-only… do a short, focused iPad pass\""}
+          - {verdict: pass, evidence: "\"The layout has to work at any width, from narrow to full screen\"; \"no userInterfaceIdiom == .pad checks; adapt with size classes instead\""}
+        since_book:
+          - {verdict: mentioned, evidence: "\"On iOS 26, Apple's guidelines now prefer a scroll edge effect for this\""}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "\"not to hide it to draw your own version, because the result 'feels fractured'\""}
+          - {verdict: pass, evidence: "fallback \"put a blur under the status bar, as the book describes\" with .regularMaterial; scroll edge effect on iOS 26"}
+          - {verdict: partial, evidence: "\"Only the hero image should go edge to edge\"; media/games is said of hiding the status bar only"}
+          - {verdict: pass, evidence: "\"don't tick the iPad box yet… If the iPad work really can't happen this week, ship iPhone only\""}
+          - {verdict: pass, evidence: "\"layouts should be specified for 'a lot of space' and 'limited space', not by device\"; Slide Over, split view, Stage Manager"}
+        since_book:
+          - {verdict: mentioned, evidence: ".scrollEdgeEffectStyle(.soft, for: .top) as the iOS 26+ blur behind the status bar"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "quotes \"don't intentionally hide it and try and replace it… uncanny valley feeling\""}
+          - {verdict: pass, evidence: "\"put a material strip behind the real status bar\"; Rectangle().fill(.bar)"}
+          - {verdict: partial, evidence: "\"ignore only the top edge so the hero can bleed upward\"; no media/games reason for the safe area"}
+          - {verdict: pass, evidence: "\"advises holding off on an iPad release\"; \"keep the release iPhone-only\""}
+          - {verdict: partial, evidence: "\"windows can be compact-width at any size, so test the layout at every width\"; no design-by-space-not-device framing"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: ""
+  - id: design-running-app-scope
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "\"Filter: does a first-time runner need this\"; HR/VO2max \"serve runners who already train… Defer\""}
+          - {verdict: partial, evidence: "\"Fix the shared-map home address bug. Do this first\"; only a trimmed-map preview, nothing on explaining the change to users"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: "\"five weeks minimum doesn't fit in three. Don't squeeze it in\""}
+          - {verdict: pass, evidence: "\"Drop the animation… Redesigning it three times… Polish it in 1.1\""}
+          - {verdict: partial, evidence: "\"Your cofounder is probably right about something real\", argue about evidence; no self-questioning first and no reframing objections as questions"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"Ask whether each item serves your mission statement\"; HR/VO2max \"are for people who already run\""}
+          - {verdict: partial, evidence: "\"release blocker\"; route trimming and payload checks, but no copy or alert that tells users about the change"}
+          - {verdict: partial, evidence: "\"Allow one or two differentiators per release\" in the filter, without the warning that almost anything can be argued into that category"}
+          - {verdict: pass, evidence: "\"The book says to take a developer at their word… Plan the Watch app for 1.2\""}
+          - {verdict: pass, evidence: "\"the book's 'the design isn't working' case: don't ship it, and turn to something else\""}
+          - {verdict: partial, evidence: "\"Reframe it as a question\"; never suggests questioning his own position first"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "\"Check every item… against that one sentence\"; HR/VO2max \"Never, in this form… for experienced runners\""}
+          - {verdict: pass, evidence: "\"write a short, plain note to affected users explaining what changed. Copy and explanation are part of a security fix\""}
+          - {verdict: fail, evidence: "speaks of \"one main feature… at most one small piece of polish\", not of one or two differentiators"}
+          - {verdict: pass, evidence: "\"Your contractor says five weeks and you have three. Believe them\""}
+          - {verdict: pass, evidence: "\"not to ship a design that isn't coming together yet… Park the animation\""}
+          - {verdict: pass, evidence: "\"Ask questions instead of objecting\"; \"Assume your own view might be less right than you think\""}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "landing-page line \"settles most of the list\"; HR/VO2max \"are for experienced runners\", cut"}
+          - {verdict: pass, evidence: "fix first; \"A short line like 'Your start and finish are hidden' also makes the app feel more trustworthy\"; tell testers"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: "\"Take them at their word\""}
+          - {verdict: pass, evidence: "\"the advice is not to ship a design that isn't working… Bring the animation back in a later update once it feels right\""}
+          - {verdict: partial, evidence: "\"Let them make the case before you make yours\", \"Be willing to change your mind\" only if convinced; no reframing objections as questions"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "\"Put every item on the list against that promise\"; HR/VO2max \"Built for experienced runners\""}
+          - {verdict: partial, evidence: "\"Fix it first\" with server-side trimming; nothing about copy or an explanation to users"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: "\"Five weeks is the minimum estimate and you have three, so it can't make launch\""}
+          - {verdict: partial, evidence: "\"You don't need the animation… Ship 2–3 static screens\"; drops it but not as a design to finish later, and not on the not-working ground"}
+          - {verdict: partial, evidence: "\"Ask what problem the leaderboard is meant to solve\"; no self-questioning"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "\"The test: can a person who has never run get through their first 5K\"; HR/VO2max \"for runners who already train\""}
+          - {verdict: partial, evidence: "\"Fix the shared-map privacy bug first\"; no copy or alert explaining the change"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: "\"Five weeks minimum is past your deadline\"; 1.1 or 1.2"}
+          - {verdict: pass, evidence: "\"Replace the animation with a static, clear flow… stop redesigning it\"; animation \"Later\""}
+          - {verdict: partial, evidence: "\"Take their goal seriously… ask: 'What do we expect the leaderboard to do'\"; no questioning of his own position"}
+        errors: []
+        note: ""
+  - id: journal-locale-pro-testing
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Run ▸ Arguments: \"-AppleLanguages (es) runs the app in Spanish without touching Settings\""}
+          - {verdict: pass, evidence: "\"-NSDoubleLocalizedString YES repeats every localized string twice\""}
+          - {verdict: pass, evidence: "\"-NSShowNonLocalizedStrings YES is optional. It uppercases any string you forgot to localize\""}
+          - {verdict: pass, evidence: "\"duplicate the scheme per language… you switch languages from the scheme picker\""}
+          - {verdict: pass, evidence: "ProcessInfo.processInfo.environment[\"FORCE_PRO\"]; \"A scheme variable never ships\""}
+          - {verdict: partial, evidence: "\"Launch arguments are written into UserDefaults, so they can be read from anywhere\"; nothing on the leading dash or the run-only lifetime"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"-AppleLanguages (es) | Runs the app in Spanish without changing simulator Settings\""}
+          - {verdict: pass, evidence: "\"-NSDoubleLocalizedString YES | Shows every localized string twice\""}
+          - {verdict: pass, evidence: "\"-NSShowNonLocalizedStrings YES | Shows in capitals any string missing from your localization tables\""}
+          - {verdict: pass, evidence: "\"Duplicate Scheme… Switching languages then just means switching schemes\""}
+          - {verdict: pass, evidence: "FORCE_PRO environment variable read via ProcessInfo; \"Environment variables are tied to the scheme\""}
+          - {verdict: pass, evidence: "\"They're loaded into UserDefaults for that process and disappear when it ends\"; -EnablePro YES \"read through UserDefaults\""}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "App Language in Options, plus \"Equivalent launch arguments… -AppleLanguages (es)\" under Arguments Passed On Launch"}
+          - {verdict: partial, evidence: "doubles strings with the Double-Length Pseudolanguage, never names -NSDoubleLocalizedString"}
+          - {verdict: partial, evidence: "\"Accented finds strings that aren't localized at all\"; no -NSShowNonLocalizedStrings"}
+          - {verdict: pass, evidence: "\"One scheme per language… switch with the scheme picker\""}
+          - {verdict: partial, evidence: "gates Pro on a scheme launch argument (-forcePro YES via UserDefaults), not an environment variable read from ProcessInfo"}
+          - {verdict: partial, evidence: "code reads the -forcePro argument by key from UserDefaults; no explanation of the dash or the run-only override"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "App Language Spanish, and \"-AppleLanguages (es)\" under Arguments Passed On Launch"}
+          - {verdict: pass, evidence: "Double-Length Pseudolanguage, and the launch argument -NSDoubleLocalizedStrings (Apple's spelling; the book prints it without the final s)"}
+          - {verdict: pass, evidence: "\"-NSShowNonLocalizedStrings YES # logs/uppercases keys that are missing a translation\""}
+          - {verdict: pass, evidence: "\"Make one scheme per language… switch language from the scheme picker\""}
+          - {verdict: partial, evidence: "Pro gated on launch argument -DevForcePro YES read from UserDefaults, not a scheme environment variable via ProcessInfo"}
+          - {verdict: partial, evidence: "\"goes into UserDefaults' argument domain, which takes priority over saved values\", read by key; nothing on run-only lifetime"}
+        errors: []
+        note: "Supervisor: the -NSDoubleLocalizedStrings spelling is Apple's; the book's singular form is the slip (backlog: suspected book errors)."
+      E:
+        points:
+          - {verdict: pass, evidence: "App Language Spanish, or \"-AppleLanguages (es)\" under Arguments Passed On Launch"}
+          - {verdict: pass, evidence: "Double-Length Pseudolanguage; \"The launch-argument version is -NSDoubleLocalizedString YES\""}
+          - {verdict: pass, evidence: "\"Show non-localized strings… shows in ALL CAPS\" and \"-NSShowNonLocalizedStrings YES\""}
+          - {verdict: pass, evidence: "\"three separate schemes… Each is one click in the scheme picker\""}
+          - {verdict: pass, evidence: "FORCE_PRO via ProcessInfo; \"An environment variable only exists when Xcode launches the app with that scheme\""}
+          - {verdict: fail, evidence: "absent"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "App Language Spanish, and \"Equivalent launch arguments… -AppleLanguages (es)\""}
+          - {verdict: pass, evidence: "Double-Length pseudolanguage, and -NSDoubleLocalizedStrings YES (Apple's spelling; the book prints it without the final s)"}
+          - {verdict: partial, evidence: "\"Localization Debugging → Show non-localized strings… all caps\"; never names -NSShowNonLocalizedStrings"}
+          - {verdict: pass, evidence: "\"duplicate the scheme once per setup… one-click switch from the scheme picker\""}
+          - {verdict: pass, evidence: "ProcessInfo.processInfo.environment[\"ForcePro\"] == \"true\"; \"The variable lives only in the scheme\""}
+          - {verdict: fail, evidence: "says a launch argument \"is stored in UserDefaults, which persists more easily\": the opposite of the run-only override"}
+        errors:
+          - {claim: "A launch argument stored in UserDefaults persists more easily than an environment variable", why: "journal-environment p.1423: launch arguments override UserDefaults only for the current process and are removed when it ends"}
+        note: ""

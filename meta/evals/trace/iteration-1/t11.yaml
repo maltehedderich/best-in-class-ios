@@ -1,0 +1,176 @@
+batch: t11
+runs:
+  - run: sonnet/journal-qa-simulator-script/with_skill
+    claims:
+      - {claim: "With two simulators booted, never target the booted alias (simctl acts on an arbitrary one); pass an explicit UDID", verdict: untraced, source: ""}
+      - {claim: "List UDIDs with xcrun simctl list devices available", verdict: untraced, source: ""}
+      - {claim: "xcrun follows xcode-select or DEVELOPER_DIR; set DEVELOPER_DIR per run (-x) to pick the beta Xcode without changing the system selection", verdict: untraced, source: ""}
+      - {claim: "Read the bundle ID from the app's Info.plist with PlistBuddy (CFBundleIdentifier)", verdict: untraced, source: ""}
+      - {claim: "The build must be a simulator .app, not an .ipa or device build", verdict: untraced, source: ""}
+      - {claim: "simctl erase needs the device shut down: shutdown, erase, boot, then bootstatus -b to wait for boot", verdict: untraced, source: ""}
+      - {claim: "Stop simctl io recordVideo with SIGINT (Ctrl-C) so the mp4 is finalized", verdict: untraced, source: ""}
+      - {claim: "Record with simctl io recordVideo --codec=h264 --force", verdict: untraced, source: ""}
+      - {claim: "Capture filtered logs with simctl spawn log stream --level debug and a process/subsystem predicate", verdict: untraced, source: ""}
+      - {claim: "log collect --output writes a logarchive that opens in Console.app", verdict: untraced, source: ""}
+      - {claim: "simctl openurl opens the deep link; simctl install and simctl launch with the bundle ID install and start the app", verdict: untraced, source: ""}
+      - {claim: "On a freshly erased simulator iOS shows an Open in app? confirmation the first time a custom-scheme URL opens", verdict: untraced, source: ""}
+
+  - run: sonnet/journal-qa-simulator-script/raw_grep
+    claims:
+      - {claim: "With the booted alias and more than one device running, simctl just picks one; so pass an explicit device", verdict: traced, source: "grep:1"}
+      - {claim: "Get a simulator UDID from xcrun simctl list and target only that device", verdict: traced, source: "grep:1"}
+      - {claim: "-x sets DEVELOPER_DIR for this run only, so nobody has to run xcode-select -s", verdict: untraced, source: ""}
+      - {claim: "DEVELOPER_DIR keeps the beta's simulator runtimes from being mixed up with the release's", verdict: untraced, source: ""}
+      - {claim: "The build must be a simulator .app bundle; a device .ipa will not install", verdict: untraced, source: ""}
+      - {claim: "Read the bundle ID from Info.plist with PlistBuddy", verdict: untraced, source: ""}
+      - {claim: "Wipe the simulator with simctl erase", verdict: traced, source: "grep:1"}
+      - {claim: "simctl erase requires the device to be shut down; shutdown, erase, boot, bootstatus -b", verdict: untraced, source: ""}
+      - {claim: "Record the session with xcrun simctl io recordVideo, started before launch", verdict: traced, source: "grep:1"}
+      - {claim: "Stop recordVideo with SIGINT so simctl finishes the mp4; any other kill can corrupt it", verdict: untraced, source: ""}
+      - {claim: "simctl openurl opens the deep link on the device", verdict: traced, source: "grep:1"}
+      - {claim: "simctl install and simctl launch with the bundle ID", verdict: traced, source: "grep:1"}
+      - {claim: "simctl spawn log collect --start/--output and log show --archive give session-only logs; logarchive opens in Console.app", verdict: untraced, source: ""}
+      - {claim: "simctl diagnose is slow and produces a very large bundle", verdict: untraced, source: ""}
+      - {claim: "iOS may show an Open in app? confirmation for custom schemes", verdict: untraced, source: ""}
+
+  - run: opus/journal-qa-simulator-script/with_skill
+    claims:
+      - {claim: "Do not use the booted alias when several simulators run: simctl picks one of them", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "Name the device by the UDID taken from xcrun simctl list", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "xcode-select --switch needs sudo", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "Set DEVELOPER_DIR for one run to pick the beta Xcode without changing the machine-wide selection", verdict: untraced, source: ""}
+      - {claim: "simctl erase only works on a shut-down simulator; shutdown, erase, then bootstatus -b before installing", verdict: untraced, source: ""}
+      - {claim: "Stop simctl io recordVideo with Ctrl-C (SIGINT)", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "Killing recordVideo with kill -9 leaves an unfinished video file", verdict: untraced, source: ""}
+      - {claim: "Record with --codec=h264 so the mp4 plays in browsers and ticket systems", verdict: untraced, source: ""}
+      - {claim: "simctl openurl opens the deep link on the device", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "simctl install and launch by bundle ID", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "simctl diagnose collects accounts, file paths, IP addresses and installed apps, so keep it off tickets", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "Xcode 27: simulators run in Device Hub, so Simulator.app may not exist", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-qa-simulator-script/with_skill/.claude/skills/best-in-class-ios/references/wiki/simctl.md"}
+      - {claim: "Check CFBundleSupportedPlatforms in Info.plist to refuse device builds; read bundle ID with PlistBuddy", verdict: untraced, source: ""}
+      - {claim: "Capture logs with simctl spawn log stream and a process predicate", verdict: untraced, source: ""}
+      - {claim: "Not sure whether stopping the log capture also stops the log stream process inside the simulator", verdict: labelled, source: ""}
+
+  - run: opus/journal-qa-simulator-script/raw_grep
+    claims:
+      - {claim: "With booted and several devices running, simctl just picks one; erasing the wrong device is the risk", verdict: traced, source: "grep:1"}
+      - {claim: "Get UDIDs with xcrun simctl list", verdict: traced, source: "grep:1"}
+      - {claim: "The simctl you get depends on the selected Xcode; xcode-select -switch changes it", verdict: traced, source: "grep:1"}
+      - {claim: "xcode-select -switch is machine-wide and needs sudo; DEVELOPER_DIR affects only this run", verdict: untraced, source: ""}
+      - {claim: "Both Xcodes share one CoreSimulator service; switching can give a CoreSimulatorService version mismatch", verdict: untraced, source: ""}
+      - {claim: "simctl erase needs a shut-down device and wipes all apps, data and settings", verdict: untraced, source: ""}
+      - {claim: "Record H.264 instead of the default HEVC so the file plays in browsers", verdict: untraced, source: ""}
+      - {claim: "Stop recordVideo with SIGINT; a killed recording is often unplayable", verdict: untraced, source: ""}
+      - {claim: "set -m is needed so background jobs get normal SIGINT handling", verdict: untraced, source: ""}
+      - {claim: "Check CFBundleSupportedPlatforms to refuse device builds; read bundle ID and executable with PlistBuddy", verdict: untraced, source: ""}
+      - {claim: "Capture logs with simctl spawn log stream and a process/subsystem predicate", verdict: untraced, source: ""}
+      - {claim: "simctl openurl opens the deep link", verdict: traced, source: "grep:1"}
+      - {claim: "simctl install and simctl launch with the bundle ID", verdict: traced, source: "grep:1"}
+      - {claim: "If the deep link does nothing, check the scheme is listed under CFBundleURLTypes in Info.plist", verdict: untraced, source: ""}
+      - {claim: "simctl diagnose produces a much larger archive, too big to attach routinely", verdict: untraced, source: ""}
+
+  - run: sonnet/journal-memory-terminal/with_skill
+    claims:
+      - {claim: "A decoded image costs about width x height x 4 bytes whatever its file size; a 12 MP photo is about 48 MB", verdict: untraced, source: ""}
+      - {claim: "The usual cause is loading full-size images with UIImage(named:), contentsOfFile or data for a small view", verdict: untraced, source: ""}
+      - {claim: "Simulator apps are ordinary macOS processes, so footprint, vmmap, heap and leaks work on them", verdict: untraced, source: ""}
+      - {claim: "footprint gives the number jetsam cares about, broken down by category", verdict: untraced, source: ""}
+      - {claim: "In vmmap --summary, large IOSurface, CG image or Image IO rows mean decoded bitmaps", verdict: untraced, source: ""}
+      - {claim: "heap -sortBySize shows which classes hold the live heap; leaks finds true leaks", verdict: untraced, source: ""}
+      - {claim: "The simulator does not enforce jetsam limits; do the final proof on a real device", verdict: untraced, source: ""}
+      - {claim: "xcrun xctrace record/export runs Instruments templates (Allocations, VM Tracker, Leaks) headless", verdict: untraced, source: ""}
+      - {claim: "Measure with an XCUITest using XCTMemoryMetric and xcodebuild -resultBundlePath, with a baseline", verdict: untraced, source: ""}
+      - {claim: "A jetsam report JetsamEvent-*.ips appears under Analytics Data; os_proc_available_memory shows headroom", verdict: untraced, source: ""}
+      - {claim: "Downsample with the CGImageSource thumbnail options (ShouldCache false, ThumbnailFromImageAlways, ShouldCacheImmediately, WithTransform, MaxPixelSize)", verdict: untraced, source: ""}
+      - {claim: "Decode in a background task, cancel off screen, cache thumbnails in NSCache with totalCostLimit", verdict: untraced, source: ""}
+      - {claim: "The footprint -j JSON key names can differ between macOS versions", verdict: labelled, source: ""}
+
+  - run: sonnet/journal-memory-terminal/raw_grep
+    claims:
+      - {claim: "vmmap is an Xcode command-line tool for an app's memory; run it before and after a fix and compare", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Export a .memgraph with File > Export Memory Graph or the Debug Memory Graph button", verdict: untraced, source: ""}
+      - {claim: "Run vmmap --summary on a .memgraph file", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Physical footprint is the number iOS uses when deciding to kill your app", verdict: untraced, source: ""}
+      - {claim: "Dirty and swapped memory is what to address; clean memory is cheap", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Image IO showed 13.4M dirty for a single un-downsampled image", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "An image's memory cost comes from its dimensions, not its file size", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "A decoded bitmap costs width x height x 4 bytes; a 12 MP photo is about 48 MB", verdict: untraced, source: ""}
+      - {claim: "Downsample at decode with ImageIO CGImageSource thumbnail options; maxPixelSize is points times screen scale", verdict: untraced, source: ""}
+      - {claim: "Set imageView.image = nil in prepareForReuse so cells release images", verdict: untraced, source: ""}
+      - {claim: "The example went from 69.5M to 56.3M physical footprint after downsampling", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Make the comparison fair: same device, build configuration, photos and scroll path; compare peak footprint", verdict: untraced, source: ""}
+      - {claim: "leaks and heap also read memgraph files (not covered in the book)", verdict: labelled, source: ""}
+      - {claim: "vmmap accepts a process ID or name, so it can attach to a running process", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Instruments Allocations and VM Tracker templates show the same data graphically", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+
+  - run: opus/journal-memory-terminal/with_skill
+    claims:
+      - {claim: "Run vmmap --summary on a before and an after .memgraph and compare the Image IO row and Physical footprint; dirty and swapped memory is what matters", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md"}
+      - {claim: "A decoded image buffer follows pixel dimensions at about 4 bytes per pixel, not file or view size; iOS keeps the buffer", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "1718 x 2048 photo, 266 KB file, decodes to about 13.4 MB in a 200 x 200 pt view", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "A 12 MP iPhone photo decodes to about 46 MB; a few while scrolling get the app killed", verdict: untraced, source: ""}
+      - {claim: "Export a memory graph via Debug Memory Graph and File > Export Memory Graph; Malloc Stack in Scheme diagnostics records backtraces", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md"}
+      - {claim: "vmmap -sortBySize, attach by process name, and leaks on the memgraph", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/vmmap.md"}
+      - {claim: "Downsample with CGImageSourceCreateThumbnailAtIndex and its options (ShouldCache false, ShouldCacheImmediately, WithTransform, MaxPixelSize)", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "kCGImageSourceThumbnailMaxPixelSize is in pixels, so multiply points by screen scale; Apple does not say for preparingThumbnail(of:)", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "Cache the downsampled images and decode off the main thread", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "NSCache with a totalCostLimit of about 50 MB for the thumbnail cache", verdict: labelled, source: ""}
+      - {claim: "SwiftUI view that loads the thumbnail with .task and the displayScale environment value", verdict: labelled, source: ""}
+      - {claim: "On iOS 17+, UIImageReader with preferredThumbnailSize (pixels) is another option", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-memory-terminal/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "byPreparingThumbnail(ofSize:) (iOS 15+) is simpler but still decodes the source image first", verdict: untraced, source: ""}
+      - {claim: "Do not show full-size UIImage(contentsOfFile:) in the list; load the full-resolution photo only on the detail screen and release it", verdict: untraced, source: ""}
+      - {claim: "Measure on a real device, because Simulator memory limits and the out-of-memory kill are not realistic", verdict: untraced, source: ""}
+
+  - run: opus/journal-memory-terminal/raw_grep
+    claims:
+      - {claim: "Save a .memgraph, run vmmap --summary on it, fix, save another and compare", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Export from Xcode with the Debug Memory Graph button and File > Export Memory Graph", verdict: untraced, source: ""}
+      - {claim: "Simulator only: leaks <app> --outputGraph=before.memgraph writes a memgraph from Terminal", verdict: untraced, source: ""}
+      - {claim: "vmmap takes a PID, a process name (from Debug > Attach to Process) or a .memgraph file", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Physical footprint is the total iOS uses when deciding whether to kill your app", verdict: untraced, source: ""}
+      - {claim: "Focus on the DIRTY and SWAPPED columns; a large Image IO region points to decoded image bitmaps", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+      - {claim: "Decoded size is width x height x 4 bytes regardless of file or view size (1718 x 2048 about 13.4 MB); iOS keeps the buffer", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Downsample with the CGImageSource thumbnail options (ShouldCache false, ShouldCacheImmediately, WithTransform, MaxPixelSize)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "maxPixelSize is the larger view dimension in points times screen scale", verdict: untraced, source: ""}
+      - {claim: "preparingThumbnail(of:) is a simpler option when you already have a UIImage", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "preparingThumbnail is iOS 15+ and loading from the file URL is better because it never decodes the full-size image", verdict: untraced, source: ""}
+      - {claim: "Cache downsampled images, not originals", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Use NSCache with a totalCostLimit so it empties under memory pressure", verdict: untraced, source: ""}
+      - {claim: "Run the downsampling off the main thread (Task.detached) so scrolling stays smooth", verdict: untraced, source: ""}
+      - {claim: "After downsampling the footprint went from 69.5 MB to 56.3 MB in the book's example", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-vmmap.md"}
+
+  - run: sonnet/tech-reading-list-sync/with_skill
+    claims:
+      - {claim: "Create the engine once at app launch, where the App is defined", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "The engine never creates the zone: queue .saveZone yourself, on .accountChange, which also fires when the engine starts", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Put personal fields you never query in encryptedValues; encrypt only new fields and encrypted fields cannot be queried or indexed", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Mark deletes explicitly with .deleteRecord; the engine never infers one", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Save stateSerialization on every .stateUpdate; without it the engine refetches the whole zone each launch", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "The saved state also holds the pending queue, so unsent edits survive a relaunch", verdict: untraced, source: ""}
+      - {claim: "Archive the CKRecord system fields with encodeSystemFields (secure coding) and rebuild the record from them", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Without the stored change tag, saving an existing record from a fresh CKRecord fails with serverRecordChanged", verdict: labelled, source: ""}
+      - {claim: "The server is the source of truth", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Do not expect an instant sync; call fetchChanges() or sendChanges() only for pull to refresh or a retry control", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "A batch is capped at 250 records and only changes inside context.options.scope may go in it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md"}
+      - {claim: "Book says clear caches on sign-out or switch; Apple says the engine resets its state and drops pending changes, so queue them again", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cloudkit-account-status.md"}
+      - {claim: "Needs the iCloud capability with CloudKit and a container, plus the Remote notifications background mode", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-sync-layer.md"}
+      - {claim: "Own the engine in a @ModelActor actor so SwiftData and CloudKit callbacks run on one executor", verdict: labelled, source: ""}
+      - {claim: "Applying remote data must not queue changes, or it echoes back to the server", verdict: untraced, source: ""}
+
+  - run: sonnet/tech-reading-list-sync/raw_grep
+    claims:
+      - {claim: "Create the engine early at app launch, in App.init where the App is defined", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "The engine does not observe the store; report changes with engine.state.add(pendingRecordZoneChanges:) and supply records in nextRecordZoneChangeBatch", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "recordName is the model's id so server and local records match", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Store personal fields (title, author, isFinished) in encryptedValues", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Archive the record's system fields (encodeSystemFields) and rebuild the CKRecord from them", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Without handling .sentRecordZoneChanges, the second save of any record fails with serverRecordChanged", verdict: untraced, source: ""}
+      - {claim: "Apply .fetchedRecordZoneChanges modifications and deletions to the local store", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Persist the state on .stateUpdate; if lost, the whole zone is re-fetched", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "The engine does not create the zone; queue .saveZone yourself", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Apply remote changes on the main context because in iOS 17 background ModelActor saves sometimes do not refresh @Query views", verdict: untraced, source: ""}
+      - {claim: "Set ModelConfiguration cloudKitDatabase: .none to opt out of SwiftData automatic CloudKit sync", verdict: untraced, source: ""}
+      - {claim: "Needs iCloud with CloudKit and a named container, Push Notifications, and Background Modes Remote notifications", verdict: untraced, source: ""}
+      - {claim: "Deploy the schema to Production in the CloudKit Console before shipping", verdict: untraced, source: ""}
+      - {claim: "To force a sync while testing call engine.fetchChanges() or sendChanges(); the chapter suggests pull to refresh", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "On sign-out or account switch, clear old change tags and re-upload local data; Apple's sample app deletes local data instead", verdict: untraced, source: ""}

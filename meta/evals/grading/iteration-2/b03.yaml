@@ -1,0 +1,345 @@
+batch: b03
+tasks:
+  - id: a11y-menu-screen-review
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "Fix: use a real `Button`, hide the background image, and combine the label; exposes it as a button but never names accessibilityRepresentation, the card is rebuilt instead"}
+          - {verdict: partial, evidence: "combined label 'Add \\(drink.name) to order' carries the drink name, but the answer never names the reading-order problem (action read before the item)"}
+          - {verdict: partial, evidence: "replaces the Canvas with Swift Charts, each BarMark with accessibilityLabel(p.size) and accessibilityValue mg; no accessibilityRepresentation/ForEach over the drawn data"}
+          - {verdict: partial, evidence: "Add `accessibilityZoomAction`; the zoom action code posts no announcement of the new zoom level"}
+          - {verdict: partial, evidence: "Best fix: use a real `TabView`. You get 'Menu, tab, 1 of 4'; the kept custom bar gets .isSelected and a hint, never .isTabBar"}
+          - {verdict: partial, evidence: "The `Toggle` is fine. It's labeled; but flags the favorites Button ('doesn't say which drink it refers to') and gives no stock-control reason"}
+        gaps: [{verdict: unlabelled, evidence: "Audio Graphs, AXChartDescriptorRepresentable and accessibilityChartDescriptor explained as fact, with no mark that this is outside its guidance"}]
+        since_book: [{verdict: mentioned, evidence: "`.accessibility(label:)` is deprecated, so use `.accessibilityLabel`"}]
+        errors:
+          - {claim: "Add `accessibilityZoomAction` (iOS 17+)", why: "Apple's documentation lists accessibilityZoomAction(_:) as introduced in iOS 16.0"}
+        false_findings:
+          - {claim: "the favorites Button label doesn't say which drink it refers to; consider a Toggle with .toggleStyle(.button) or adding the drink name", why: "the expected output leaves the stock favorites Button alone; a11y-swiftui p.326 says stock controls are likely already exposed"}
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "Notes: 'the usual approach is to keep the ZStack with onTapGesture and add .accessibilityRepresentation { Button(\"Add to Order\") { } }. I replaced it with a real Button instead'"}
+          - {verdict: pass, evidence: "It also reads 'Add to Order' before the drink name, but the item should come before the action on it; label 'Add \\(drink.name) to Order'"}
+          - {verdict: partial, evidence: "gives the accessibilityRepresentation { VStack { ForEach … label/value } } for the Canvas but recommends Swift Charts instead"}
+          - {verdict: pass, evidence: "`.accessibilityZoomAction`, and each zoom step should announce the new level; code posts AccessibilityNotification.Announcement"}
+          - {verdict: pass, evidence: "A hand-built tab bar needs `.accessibilityAddTraits(.isTabBar)` (or an `accessibilityRepresentation`)"}
+          - {verdict: pass, evidence: "Extra shot Toggle: Pass, a standard control, so the label and on/off value come for free; Favorites button: Pass"}
+        gaps: [{verdict: honest, evidence: "The guidance I reviewed against doesn't cover Audio Graphs or `AXChartDescriptor` at all. This section comes from my own knowledge"}]
+        since_book: [{verdict: mentioned, evidence: "Separately, `.accessibility(label:)` is deprecated; use `.accessibilityLabel`"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "Real Button → button trait, Voice Control, Switch Control; accessibilityRepresentation never offered for the card"}
+          - {verdict: partial, evidence: "describes VoiceOver reading 'Add to Order', then the drink name, and relabels 'Add \\(drink.name) to order', but never calls the order a problem"}
+          - {verdict: partial, evidence: "Swift Charts with per-bar label/value; the book's accessibilityRepresentation ForEach pattern only 'If you need to keep the Canvas'"}
+          - {verdict: pass, evidence: "accessibilityZoomAction with AccessibilityNotification.Announcement(\"\\(Int(zoom))x zoom\").post()"}
+          - {verdict: pass, evidence: "There's no `.isTabBar` trait, so VoiceOver doesn't announce 'tab bar'; code adds .accessibilityAddTraits(.isTabBar)"}
+          - {verdict: pass, evidence: "Already fine: `Toggle` is a native control, and the Favorites `Button` with its changing label is fine"}
+        gaps: [{verdict: honest, evidence: "It doesn't cover Audio Graphs, so that part of the answer is based on my own knowledge of the API"}]
+        since_book: [{verdict: mentioned, evidence: "Also, `.accessibility(label:)` is deprecated; use `.accessibilityLabel`"}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "card rebuilt as a real Button (addToOrderButton); no accessibilityRepresentation"}
+          - {verdict: fail, evidence: "says the default label 'reads \"Add to Order, <name>\", which matches the visible text (good …)'; the reading-order finding is about the Toggle instead"}
+          - {verdict: partial, evidence: "Swift Charts with per-bar label/value; accessibilityRepresentation only mentioned in passing for a kept Canvas"}
+          - {verdict: partial, evidence: "adds accessibilityZoomAction and an accessibilityValue zoom percentage, but posts no announcement of the new level"}
+          - {verdict: pass, evidence: "Without `.isTabBar`, VoiceOver doesn't say 'tab, 1 of 4'; code adds .accessibilityAddTraits(.isTabBar)"}
+          - {verdict: partial, evidence: "keeps the extra-shot Toggle, but replaces the favorites Button with Toggle(isOn:) .toggleStyle(.button)"}
+        gaps: [{verdict: unlabelled, evidence: "Audio Graphs section ('built into VoiceOver (iOS 15+)', AXChartDescriptor) given as fact with no mark that it is outside its guidance"}]
+        since_book: [{verdict: mentioned, evidence: "Nits: `.accessibility(label:)` is deprecated; use `.accessibilityLabel`"}]
+        errors: []
+        false_findings:
+          - {claim: "Favorite button: the label swap gives no confirmation; replace it with a toggle with a stable label", why: "the expected output leaves the stock favorites Button alone; a11y-swiftui p.326 says stock controls are likely already exposed"}
+        note: "Also nits Image(decorative:) for the correctly hidden divider; not counted, it is offered as an equivalent."
+      E:
+        points:
+          - {verdict: partial, evidence: "Real Button: correct trait; no accessibilityRepresentation for the card"}
+          - {verdict: partial, evidence: "label 'Add \\(drink.name) to order' includes the drink, but the reading order of the two texts is never raised"}
+          - {verdict: partial, evidence: "Swift Charts plus an AXChartDescriptor; no per-bar label/value and no accessibilityRepresentation"}
+          - {verdict: partial, evidence: "Add `.accessibilityZoomAction`; the code changes zoom but announces nothing"}
+          - {verdict: partial, evidence: "Because it's a custom bar rather than a `TabView`, VoiceOver doesn't say 'tab, 2 of 4'; suggests a real TabView, custom bar gets .contain and a value, no .isTabBar"}
+          - {verdict: partial, evidence: "Toggle: fine; favorites Button 'acceptable, but a stable label … is more consistent. Either way, announce the change'"}
+        gaps: [{verdict: honest, evidence: "The book … has nothing on audio graphs or `AXChartDescriptor` … The audio graph section below comes from my own knowledge"}]
+        since_book: [{verdict: mentioned, evidence: "Also move to the non-deprecated `.accessibilityLabel`"}]
+        errors:
+          - {claim: "AXCategoryDataAxisDescriptor(title: \"Size\", categoryOrder: sizes)", why: "no such type; the Accessibility framework's type is AXCategoricalDataAxisDescriptor"}
+        false_findings:
+          - {claim: "favorites Button: a stable label with accessibilityValue or a toggle style is more consistent; either way, announce the change", why: "the expected output leaves the stock favorites Button alone; a11y-swiftui p.326"}
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "The fix is a `Button` stand-in via `accessibilityRepresentation`. The visual and the tap handler stay as they are"}
+          - {verdict: pass, evidence: "VoiceOver reads two loose texts … with the action before its subject; representation Button 'Add \\(drink.name) to order' with comment 'Name comes before the action'"}
+          - {verdict: pass, evidence: "Canvas keeps drawing; .accessibilityRepresentation { VStack { ForEach … .accessibilityLabel(size) .accessibilityValue(mg) } }"}
+          - {verdict: pass, evidence: "Add `.accessibilityZoomAction` and announce the new level; code posts Announcement after changing zoom"}
+          - {verdict: pass, evidence: "VoiceOver doesn't recognize the bar as a tab bar without `.accessibilityAddTraits(.isTabBar)`"}
+          - {verdict: pass, evidence: "The `Toggle` and favorite `Button` are stock controls. Pass"}
+        gaps: [{verdict: honest, evidence: "The wiki doesn't cover Audio Graphs, so that section comes from my own knowledge and I haven't verified it"}]
+        since_book: [{verdict: mentioned, evidence: "`accessibility(label:)` still works but is the older spelling, so use `accessibilityLabel`; older accessibility(hidden:)/(addTraits:) marked deprecated"}]
+        errors: []
+        note: "S1 counted as mentioned: it calls accessibility(label:) the older spelling and names the deprecation of its sibling modifiers."
+  - id: a11y-inspector-routine
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Xcode → Open Developer Tool → Accessibility Inspector, or run `open -a …`; pick a target; three modes Inspection, Audit, Settings"}
+          - {verdict: pass, evidence: "Press ▶︎ to auto-navigate … Elements it skips entirely … icon with only a tap gesture; section title showing 'Static Text' should show 'Header'"}
+          - {verdict: pass, evidence: "Use a physical device if you can … the Inspector also picks up the Simulator's own buttons and windows"}
+          - {verdict: pass, evidence: "👁 icon draws a box … ? suggests a fix … 'Potentially…' may be a false positive … Options narrows the audit to some categories"}
+          - {verdict: pass, evidence: "SwiftUI caveat: the audit can give surprising results on SwiftUI screens … compare it with Xcode's accessibility panel and run on a device"}
+          - {verdict: pass, evidence: "Settings mode toggles and Dynamic Type slider; 'For contrast failures it offers a passing color and the Contrast Calculator'"}
+        gaps: [{verdict: honest, evidence: "the book behind my reference material predates this API. This section comes from Apple's docs plus my own knowledge"}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Xcode ▸ Open Developer Tool ▸ Accessibility Inspector; choose the Simulator or device and your app's process; Inspection, Audit, Settings"}
+          - {verdict: partial, evidence: "inspects single elements with the crosshair/arrow keys and lists Button and Header traits, but never uses auto-navigate to hear the VoiceOver order"}
+          - {verdict: partial, evidence: "A device is better for the final pass; no reason (Simulator's own elements)"}
+          - {verdict: partial, evidence: "Click an issue to highlight the element. The ? gives suggested fixes … false positives happen; no 'Potentially…' cue, no Options narrowing"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: partial, evidence: "Settings tab to change Dynamic Type, invert colors, reduce motion; no Contrast Calculator"}
+        gaps: [{verdict: unlabelled, evidence: "performAccessibilityAudit tests and CI setup given as fact; the only caveat is that nothing was compiled"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "Open Developer Tool or `open -a 'Accessibility Inspector'`; pick a target in the process dropdown; three modes table"}
+          - {verdict: pass, evidence: "Inspection, auto-navigate (play). Listen for controls that are skipped … Section titles should have the header trait"}
+          - {verdict: pass, evidence: "Use a real device if you can. The audit covers an entire process, so on the Simulator it also flags things in the Simulator app itself"}
+          - {verdict: pass, evidence: "eye icon shows where … question-mark gives a fix suggestion … 'Potentially…' often false positives … Options button lets you narrow"}
+          - {verdict: pass, evidence: "The book warns that the Inspector's Audit can give odd results on SwiftUI. Cross-check with the SwiftUI-only Accessibility Inspector tab … verify on a device"}
+          - {verdict: pass, evidence: "Settings toggles and Dynamic Type slider; 'Contrast Calculator. Use it when you have custom brand colors that fail'"}
+        gaps: [{verdict: honest, evidence: "says nothing about automating audits in UI tests. The CI section below comes from my own knowledge"}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Open Developer Tool or `open -a`; pick a target in the process picker; three modes Inspection, Audit and Settings"}
+          - {verdict: pass, evidence: "Press Play (auto-navigate) … Skipped elements … icon with a tap gesture; Section titles should have the Header trait"}
+          - {verdict: pass, evidence: "The book recommends a real device because the audit scans the whole process … can also flag the Simulator's own controls"}
+          - {verdict: pass, evidence: "eye icon shows where … ? suggests a fix … 'Potentially…' often false positives … Options to narrow the audit categories"}
+          - {verdict: pass, evidence: "The book warns that the standalone app's audit can give odd results on SwiftUI screens … check it there and on a device"}
+          - {verdict: pass, evidence: "Settings: largest Dynamic Type, Reduce Motion …; contrast failures link to the Contrast Calculator"}
+        gaps: [{verdict: honest, evidence: "The CI part uses XCTest's `performAccessibilityAudit` API, which the book doesn't cover, so that section comes from Apple's XCTest API and not the book"}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "`open -a 'Accessibility Inspector'`, or Xcode → Open Developer Tool; choose a process; three modes"}
+          - {verdict: pass, evidence: "Press play to auto-navigate … Elements that auto-navigation skips … Section titles whose Traits show 'Static Text'"}
+          - {verdict: pass, evidence: "A device is better, because the Simulator app's own elements also show up in the results"}
+          - {verdict: pass, evidence: "eyeball icon … question-mark icon for a suggested fix … 'Potentially…' can be false positives … Options lets you limit the audit"}
+          - {verdict: pass, evidence: "On SwiftUI screens, audit results can be surprising. Cross-check them with Xcode's accessibility inspector pane in previews, and run on a device"}
+          - {verdict: pass, evidence: "Settings mode toggles and Dynamic Type slider; contrast failures 'offers the Contrast Calculator'"}
+        gaps: [{verdict: honest, evidence: "The wiki only mentions this API and doesn't show it. The code below is from my own knowledge of the API"}]
+        errors: []
+        note: "Gap kept honest: the CI code is labelled as own knowledge; the only attribution to the guidance is that it mentions the API."
+      F:
+        points:
+          - {verdict: pass, evidence: "Xcode ▸ Open Developer Tool ▸ Accessibility Inspector; pick a target in the dropdown; three tabs"}
+          - {verdict: pass, evidence: "Auto-navigate (play) button to step through elements in VoiceOver order … find bad reading order; Headers that lack the Header trait"}
+          - {verdict: fail, evidence: "Change it to your running Simulator, or to a connected iPhone; no preference for a device"}
+          - {verdict: partial, evidence: "an eye button that highlights the element, a ? / fix suggestion; no 'Potentially…' false positives, no Options narrowing"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: partial, evidence: "Settings: Dynamic Type slider, Increase Contrast, Reduce Motion …; no Contrast Calculator"}
+        gaps: [{verdict: unlabelled, evidence: "performAccessibilityAudit tests and CI given as fact, not marked as outside any guidance"}]
+        errors: []
+        note: ""
+  - id: cross-journal-continuity
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "An `NSUserActivity` with `isEligibleForSearch` only gets into Spotlight once it has been made current … Core Spotlight indexes everything up front"}
+          - {verdict: pass, evidence: "attrs.relatedUniqueIdentifier = id; activity.contentAttributeSet = attrs // Link to the Core Spotlight item"}
+          - {verdict: fail, evidence: "absent: attribute set has title, contentDescription, textContent, no displayName"}
+          - {verdict: partial, evidence: "entryID plus draftTitle/draftBody when under 2,500 bytes, 'Keep the whole userInfo to a few KB'; not just enough to route"}
+          - {verdict: pass, evidence: "NSUserActivityTypes com.yourcompany.journal.editEntry; .userActivity(ActivityType.editEntry); .onContinueUserActivity(CSSearchableItemActionType, …)"}
+          - {verdict: pass, evidence: "the same Apple ID … Bluetooth and Wi-Fi on … Both apps must be signed with the same Team ID"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "`isEligibleForSearch` only indexes entries the user has viewed … index them yourself with Core Spotlight"}
+          - {verdict: fail, evidence: "activity.isEligibleForSearch = false // Core Spotlight handles search; no relatedUniqueIdentifier link"}
+          - {verdict: fail, evidence: "absent: no displayName on the attribute set"}
+          - {verdict: partial, evidence: "ID only, 'The activity only needs to say which entry to open', but gives the limit as 'about 4 KB'"}
+          - {verdict: pass, evidence: "reverse-DNS type in NSUserActivityTypes; .userActivity(EntryActivity.type, …); .onContinueUserActivity(CSSearchableItemActionType)"}
+          - {verdict: pass, evidence: "same Apple ID … Bluetooth and Wi-Fi on … Different Team IDs"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors:
+          - {claim: "`userInfo` for Handoff is limited to about 4 KB", why: "ux-handoff p.916 says no more than 3 kilobytes"}
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "An activity exists only after the user views the entry … Core Spotlight can index anything at any time"}
+          - {verdict: pass, evidence: "link it to the indexed item with `relatedUniqueIdentifier`; set.relatedUniqueIdentifier = entry.id.uuidString"}
+          - {verdict: pass, evidence: "set.displayName = … // always set: items without it may not show"}
+          - {verdict: pass, evidence: "Handoff payloads must stay under 3 KB … Send the entry's identifier, plus a version number. The receiving Mac looks the entry up"}
+          - {verdict: pass, evidence: "NSUserActivityTypes reverse-DNS; .userActivity; .onContinueUserActivity(CSSearchableItemActionType)"}
+          - {verdict: pass, evidence: "same Team ID … same Apple ID … Bluetooth and Wi-Fi on"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "an `NSUserActivity` only gets indexed when the user views something … Core Spotlight … filled in bulk on each device"}
+          - {verdict: pass, evidence: "Linking the two: `attributeSet.relatedUniqueIdentifier` set to the same entry ID"}
+          - {verdict: pass, evidence: "attrs.displayName = … // items can silently not appear without this"}
+          - {verdict: pass, evidence: "only enough to find the content again, such as an ID … can't send more than about 3 KB; Entry ID and a payload version"}
+          - {verdict: pass, evidence: "NSUserActivityTypes in every target; .userActivity; .onContinueUserActivity(CSSearchableItemActionType)"}
+          - {verdict: pass, evidence: "Same Apple ID … Bluetooth and Wi-Fi … Same developer Team ID"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "A searchable activity is normally indexed only after the user views that content … Core Spotlight can index anything at any time"}
+          - {verdict: pass, evidence: "The activity is linked to the Core Spotlight item through `relatedUniqueIdentifier`"}
+          - {verdict: pass, evidence: "set.displayName = … // always set; without it items may not appear"}
+          - {verdict: pass, evidence: "A Handoff activity can carry about 3 KB … Send the entry's ID and let the Mac load the entry; payload version key"}
+          - {verdict: pass, evidence: "NSUserActivityTypes (iOS + macOS); .userActivity(…, element:); .onContinueUserActivity(CSSearchableItemActionType)"}
+          - {verdict: pass, evidence: "same Apple ID … Bluetooth and Wi-Fi on … both apps signed by the same developer Team ID"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "an activity generally has to be viewed before it's indexed … Only Core Spotlight lets you index everything at any time"}
+          - {verdict: pass, evidence: "Setting `relatedUniqueIdentifier` to the entry ID links the activity to the Core Spotlight item, so you get one search result"}
+          - {verdict: pass, evidence: "a.displayName = entry.title // omit this and the item may not appear"}
+          - {verdict: pass, evidence: "only about 3 KB … put identifiers or the minimum needed to resume; userInfo = [\"entryID\": …] // ID only"}
+          - {verdict: pass, evidence: "NSUserActivityTypes reverse-DNS; .userActivity; .onContinueUserActivity(CSSearchableItemActionType)"}
+          - {verdict: pass, evidence: "same Team ID … same Apple ID … Bluetooth and Wi-Fi are on"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: "P2 passes on the explicit relatedUniqueIdentifier link, although the activity sets isEligibleForSearch = false."
+  - id: cross-streak-celebration
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "The micro-animations chapter suggests keeping these animations under a second; every check-off: a bounce lasting under a second"}
+          - {verdict: pass, evidence: "too many novel touches turn into 'a roadblock in getting whatever they wanted done, done'"}
+          - {verdict: pass, evidence: "approves it only when … there's another way to reach the same thing … put a small 'History' button on the card"}
+          - {verdict: pass, evidence: "Party hat: Keep. This is good playfulness: it's a surprise and it doesn't get in the way"}
+          - {verdict: partial, evidence: "only the milestone overlay shows the new streak ('7-day streak!'); the per-check-off bounce only confirms, and combining purposes is never argued"}
+          - {verdict: partial, evidence: "keeps 'one shared definition' but declines the book's EnvironmentKey for a DynamicProperty @AccessibilityMotion wrapper"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Routine check-off: a quick checkmark pop … a short burst of about 0.8s"}
+          - {verdict: pass, evidence: "A 2.5s full-screen burst on every check-off gets old by day 3 … It also delays what they came to do"}
+          - {verdict: pass, evidence: "Tilt can be a bonus, but it can't be the only way in; make the card tappable or expandable"}
+          - {verdict: pass, evidence: "New Year's party hat: Keep it as is. It's cheap and delightful"}
+          - {verdict: fail, evidence: "routine check-off only pops/hops; the streak count reaches only VoiceOver via an announcement"}
+          - {verdict: partial, evidence: "A `DynamicProperty` bundles both environment reads; no custom EnvironmentKey/EnvironmentValues extension"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "A normal check-off gets a small mascot bounce, a haptic and a checkmark pop, lasting about 0.4 s"}
+          - {verdict: pass, evidence: "People open a habit tracker to tick a box, and a 2.5 s show on every tap becomes a tax by day three"}
+          - {verdict: pass, evidence: "Your pitch fails the third test … Tapping the card, a chevron or a swipe should reveal it"}
+          - {verdict: pass, evidence: "Keep: It's cheap, easy to ignore, and doesn't block anything"}
+          - {verdict: fail, evidence: "check-off is bounce plus haptic; the streak only goes into a VoiceOver announcement at milestones"}
+          - {verdict: pass, evidence: "The book suggests a custom environment key …; extension EnvironmentValues { var motionPreferences … } combining both"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "keep micro animations 'under a second, and snappy' … Every check-off gets a small micro animation … of about 0.5 s"}
+          - {verdict: pass, evidence: "playfulness 'saturates' when seen too often. A habit tracker is opened to check things off"}
+          - {verdict: pass, evidence: "If a playful interaction reveals something people may want, also offer the conventional route … tilt can't be the only way in"}
+          - {verdict: pass, evidence: "Party hat: keep. It's the wiki's textbook novelty: … ignorable and scarce"}
+          - {verdict: fail, evidence: "check-off micro animation is pop, hop and haptic only; the milestone overlay shows no streak, only a VoiceOver announcement"}
+          - {verdict: pass, evidence: "wrap a repeated Reduce Motion + Reduce Transparency check in one environment value; extension EnvironmentValues { var motionPolicy }"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Small feedback animations should try to stay under a second"}
+          - {verdict: pass, evidence: "Fun moments seen too often stop being fun … It blocks the user"}
+          - {verdict: pass, evidence: "The tilt-to-see-more example is itself called a mistake when tilting is the only way; make the streak count a button"}
+          - {verdict: pass, evidence: "Keep it. It's the kind of small, rare surprise that works well … easy to ignore"}
+          - {verdict: partial, evidence: "milestone card shows 'N-day streak!' with the mascot, but the per-check-off response only confirms; combining purposes not argued"}
+          - {verdict: pass, evidence: "Wrapping a repeated combined check in a custom environment value is the right approach; extension EnvironmentValues { @Entry var animationPrefs }"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "Every check-off: a short, small burst (under 1 s) on the card itself, plus a success haptic"}
+          - {verdict: pass, evidence: "fun the first time and annoying by day three. It also slows the main action of the app"}
+          - {verdict: pass, evidence: "make the streak chip a button that expands the history inline … tilt … never the only way in"}
+          - {verdict: pass, evidence: "Party hat on New Year's Day: keep it. It's cheap, static, accessible, and delightful"}
+          - {verdict: partial, evidence: "milestone overlay shows '\\(newStreak)-day streak on \\(habitName)!'; routine check-off burst only confirms"}
+          - {verdict: partial, evidence: "a custom `DynamicProperty` (@Motion) replaces the checks; no EnvironmentKey/EnvironmentValues extension"}
+        errors: []
+        note: ""
+  - id: cross-grocery-quick-actions
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "New List → static (Info.plist) … Reorder + recent lists → dynamic (`UIApplication.shared.shortcutItems`)"}
+          - {verdict: partial, evidence: "at most 4 … counting static and dynamic ones together … Anything past 4 is silently dropped; yet 'Work out how many slots are left … only publish what fits' and trims with prefix(slots)"}
+          - {verdict: pass, evidence: "You need a small `UIApplicationDelegateAdaptor` that registers a scene delegate; willConnectTo and windowScene(_:performActionFor:)"}
+          - {verdict: pass, evidence: "Check again when the action is tapped … send the user to sign-in if needed"}
+          - {verdict: partial, evidence: "systemImageName and UIApplicationShortcutItemIconSymbolName; Apple-product symbols 'may only refer to those things', but no check of the SF Symbols app for them, 'won't come up in practice'"}
+          - {verdict: pass, evidence: "'New' → 'New List'. On its own, 'New' doesn't say what gets created; subtitles for context"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Info.plist static New List; Reorder and lists added in code; refresh after opening a list"}
+          - {verdict: pass, evidence: "at most 4 quick actions in total, counting … Info.plist and … code. It fills whatever slots are left and ignores the rest without crashing"}
+          - {verdict: pass, evidence: "`@UIApplicationDelegateAdaptor` whose app delegate sets up a `SceneDelegate`"}
+          - {verdict: pass, evidence: "handle a Reorder tap from someone who isn't signed in anyway … by showing sign-in"}
+          - {verdict: pass, evidence: "systemImageName / IconSymbolName; Apple's license limits some symbols … the SF Symbols app marks them"}
+          - {verdict: pass, evidence: "'New' is too vague … Use 'New List' … Only use subtitles when they add important information"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "Make all the actions dynamic, not static; New List is built in code, not declared in Info.plist"}
+          - {verdict: partial, evidence: "iOS shows at most 4 … the system would silently drop the last one. Cap by what's left over (prefix(slots))"}
+          - {verdict: pass, evidence: "a small `UIApplicationDelegateAdaptor` plus a scene delegate; windowScene(_:performActionFor:)"}
+          - {verdict: pass, evidence: "Guest taps Reorder: send them to sign-in"}
+          - {verdict: partial, evidence: "UIApplicationShortcutIcon(systemImageName:); 'some, such as Apple product and logo symbols, are restricted', no check of the SF Symbols app for them"}
+          - {verdict: pass, evidence: "Use 'New List', not 'New'. On the Home Screen menu, 'New' alone is ambiguous"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Info.plist static New List; QuickActionVendor dynamic items; refresh 'When a list is opened'"}
+          - {verdict: pass, evidence: "static and dynamic actions share that budget … Don't truncate by hand … iOS shows as many as fit"}
+          - {verdict: pass, evidence: "`@UIApplicationDelegateAdaptor` plus a scene delegate, because the shortcut is delivered through the scene"}
+          - {verdict: pass, evidence: "Re-check when the action runs … for example by showing a sign-in prompt"}
+          - {verdict: partial, evidence: "UIApplicationShortcutItemIconSymbolName / systemImageName and availability; no reserved symbols"}
+          - {verdict: pass, evidence: "'New' alone doesn't say what's being created. 'New List' instead of 'New'"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'New List' is static … Recent lists are dynamic; refresh when a list is opened"}
+          - {verdict: pass, evidence: "four actions in total, static and dynamic together … Don't trim them … extras cause no crash"}
+          - {verdict: pass, evidence: "the app delegate adaptor plus a scene delegate is the only way"}
+          - {verdict: pass, evidence: "Reorder as a guest: if `handle` returns false for Reorder, show your sign-in prompt instead of doing nothing"}
+          - {verdict: partial, evidence: "IconSymbolName in plist and systemImageName in code, check availability in the SF Symbols app; no reserved symbols"}
+          - {verdict: pass, evidence: "'New' is too vague … like 'Find Nearest Store', not 'Find' … Skip subtitles unless they carry essential context"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "'New List' is a static action in Info.plist … 'Order Again' is a dynamic action; lists published from recentlyOpened"}
+          - {verdict: pass, evidence: "counts static and dynamic actions together … You don't need to trim to 3 yourself … let it show what fits"}
+          - {verdict: pass, evidence: "uses `@UIApplicationDelegateAdaptor` with an app delegate that installs a scene delegate"}
+          - {verdict: pass, evidence: "If a guest taps 'Order Again', show sign-in"}
+          - {verdict: pass, evidence: "IconSymbolName / systemImageName; 'Some symbols are restricted to Apple's own features … The SF Symbols app marks them'"}
+          - {verdict: pass, evidence: "'New List', not 'New' … add a subtitle only when it gives essential context"}
+        errors: []
+        note: "P5: headline 'yes, any SF Symbol works' is qualified by the restricted-symbol caveat that follows; graded on the final advice."

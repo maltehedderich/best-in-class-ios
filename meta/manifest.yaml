@@ -164,7 +164,7 @@ clusters:
     aliases: [accessibilityScroll, causesPageTurn, pageScrolled, UIAccessibilityPageScrolledNotification, three-finger swipe, automatic page turning]
     frameworks: [uikit]
     sources: [a11y-navigation pp.180-184, a11y-reading p.147, a11y-notifications pp.252-253]
-    links: [uiaccessibilityreadingcontent, uiaccessibilityaction, uiaccessibility-notifications, voiceover-gestures]
+    links: [uiaccessibilityreadingcontent, uiaccessibilityaction, uiaccessibility-notifications, voiceover-gestures, custom-accessibility-actions]
 
 - id: a11y-rotor-actions
   title: Rotor, actions and custom content
@@ -293,8 +293,8 @@ clusters:
     summary: "SwiftUI's property wrapper for accessibility focus. Bind it with accessibilityFocused to read focus, set it to move focus, and scope it to one technology."
     aliases: [AccessibilityFocusState, accessibilityFocused, AccessibilityTechnologies, move accessibility focus in SwiftUI]
     frameworks: [swiftui]
-    sources: [a11y-focus pp.128-130, a11y-focus pp.134-136]
-    links: [accessibility-focus, screen-change-notifications]
+    sources: [a11y-focus pp.128-131, a11y-focus pp.134-136]
+    links: [accessibility-focus, screen-change-notifications, actions-on-accessibility-focus]
 
 - id: a11y-content
   title: Reading content, shapes, drag and drop and other special cases
@@ -668,10 +668,10 @@ clusters:
     type: checklist
     title: Accessibility audit checklist
     summary: "Checks to run against a screen or its code: elements, labels, traits, order, modals, gestures, actions, settings and text size."
-    aliases: [accessibility review, accessibility code review, a11y audit]
+    aliases: [accessibility review, accessibility code review, a11y audit, SwiftUI accessibility review]
     frameworks: [swiftui, uikit]
-    sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
-    links: [accessibility-labels-hints-values, accessibility-traits, voiceover-reading-order, accessible-modal-dismissal, accessible-gesture-controls, custom-accessibility-actions, accessibility-preferences, dynamic-type-checklist, test-accessibility]
+    sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369, a11y-swiftui pp.329-342]
+    links: [accessibility-labels-hints-values, accessibility-traits, voiceover-reading-order, accessible-modal-dismissal, accessible-gesture-controls, custom-accessibility-actions, accessibility-preferences, dynamic-type-checklist, test-accessibility, accessibilityrepresentation, zoom-support, custom-tab-bar-accessibility]
   - slug: dynamic-type-checklist
     type: checklist
     title: Dynamic Type and text checklist
@@ -740,7 +740,7 @@ clusters:
     type: topic
     title: Keep or cut
     summary: "Keep what serves the mission statement, closes a security problem or is a rare differentiator. Cut what is out of scope, adds little or is not working yet."
-    aliases: [scope cutting, feature prioritization, major differentiator, navigating disagreements, release scoping]
+    aliases: [scope cutting, feature prioritization, major differentiator, navigating disagreements, release scoping, what ships in 1.0, launch scope]
     sources: [design-keep-or-cut pp.597-603]
     links: [app-mission-statement, version-one-scope]
   - slug: start-an-app-design
@@ -796,7 +796,7 @@ clusters:
     summary: "Confirm what happened, show status, offer a way back and add physical cues, so users trust the app. Most interactions need none of this."
     aliases: [confirmational feedback, informational feedback, reversible feedback, tactile feedback, user confidence, too much feedback]
     sources: [design-feedback pp.505-520]
-    links: [haptics, undo-and-redo, micro-animations, loading-states]
+    links: [haptics, undo-and-redo, micro-animations, loading-states, voiceover-announcements]
   - slug: copy-review-checklist
     type: checklist
     title: Copy review checklist
@@ -848,14 +848,14 @@ clusters:
     aliases: [UIBarButtonItem, navigation bar, nav bar, title view, bar button position, leading and trailing items, large title]
     frameworks: [swiftui, uikit]
     sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.467]
-    links: [choosing-a-bar, toolbars, spring-loading, bar-material-appearance, navigation-structure]
+    links: [choosing-a-bar, toolbars, spring-loading, bar-material-appearance, navigation-structure, accessibility-labels-hints-values, tint-and-accent-color]
   - slug: tab-bars
     type: topic
     title: Tab bars
     summary: "Each tab is one mode of the app, with an image and a title. Use tabs for peer categories, and do not add a toolbar unless it is an input accessory."
     aliases: [tab bar, tab bar items, bottom tabs, tab badge]
     sources: [design-bars pp.475-477, design-bars p.488, design-navigation pp.454-455]
-    links: [choosing-a-bar, navigation-structure, sf-symbols, custom-tab-bar-accessibility, bar-material-appearance]
+    links: [choosing-a-bar, navigation-structure, sf-symbols, custom-tab-bar-accessibility, bar-material-appearance, accessibility-labels-hints-values, tint-and-accent-color]
   - slug: sidebars
     type: topic
     title: Sidebars
@@ -871,12 +871,12 @@ clusters:
     aliases: [".toolbar", toolbar, input accessory toolbar, keyboard toolbar, accessory input view]
     frameworks: [swiftui, uikit]
     sources: [design-bars pp.470-471, design-bars pp.480-481, design-bars pp.487-488]
-    links: [choosing-a-bar, tab-bars, navigation-bars]
+    links: [choosing-a-bar, tab-bars, navigation-bars, accessibility-labels-hints-values, tint-and-accent-color]
   - slug: status-bar
     type: topic
     title: The status bar and home indicator in design
     summary: "Leave the status bar alone. Hide it or the home indicator only for full-screen media and games, and put a blur under it where content scrolls behind."
-    aliases: [status bar design, hide status bar, hide home indicator, immersive content]
+    aliases: [status bar design, hide status bar, hide home indicator, immersive content, content under the status bar]
     sources: [design-bars pp.483-485, design-devices pp.575-578, ux-controllers pp.994-996]
     links: [system-chrome-preferences, safe-area, materials-and-vibrancy]
   - slug: bar-material-appearance
@@ -916,7 +916,7 @@ clusters:
     aliases: [modal, modal view, when to present modally, focus versus context, exit control]
     domains: [design]
     sources: [design-modality pp.492-495, design-modality pp.498-501, design-modality p.505]
-    links: [system-modals, modal-presentation-styles, sheets-and-detents, reducing-modality-on-ipad, accessible-modal-dismissal]
+    links: [system-modals, modal-presentation-styles, sheets-and-detents, reducing-modality-on-ipad, accessible-modal-dismissal, navigation-on-ipad]
   - slug: system-modals
     type: topic
     title: System modals
@@ -940,7 +940,7 @@ clusters:
     aliases: [UISheetPresentationController, detents, half sheet, bottom sheet, half-height sheet, partial sheet]
     frameworks: [uikit]
     sources: [design-modality pp.503-505, ux-transitions pp.771-772, ux-search pp.710-711]
-    links: [modal-presentation-styles, modality, search]
+    links: [modal-presentation-styles, modality, search, navigation-on-ipad]
   - slug: reducing-modality-on-ipad
     type: topic
     title: Reducing modality on iPad
@@ -1024,7 +1024,7 @@ clusters:
     domains: [design, technologies]
     frameworks: [swiftui, uikit]
     sources: [design-color pp.532-534, tech-dark-mode pp.1102-1104, tech-dark-mode p.1106, tech-dark-mode pp.1113-1115]
-    links: [semantic-colors, interface-style, materials-and-vibrancy, app-themes, dark-mode-checklist, color-contrast]
+    links: [semantic-colors, interface-style, materials-and-vibrancy, app-themes, dark-mode-checklist, color-contrast, tint-and-accent-color]
   - slug: interface-style
     type: api
     title: Reading the interface style
@@ -1065,7 +1065,7 @@ clusters:
     aliases: [contrast ratio, Color Contrast Calculator, Contrast Calculator, low contrast text]
     domains: [design, accessibility]
     sources: [design-color p.533, design-color pp.537-538, a11y-inspector pp.367-369, a11y-inspector pp.375-376, tech-dark-mode p.1109]
-    links: [accessibility-inspector-audit, accessibility-color-settings, semantic-colors, dark-mode]
+    links: [accessibility-inspector-audit, accessibility-color-settings, semantic-colors, dark-mode, tint-and-accent-color]
   - slug: dark-mode-checklist
     type: checklist
     title: Dark Mode checklist
@@ -1170,7 +1170,7 @@ clusters:
     frameworks: [swiftui, uikit]
     platforms: [ipad]
     sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-913, tech-scenes pp.1205-1222]
-    links: [size-classes, ipad-design, hardware-keyboard-support, keyboard-focus-navigation, pointer-support, multiple-windows, drag-and-drop, polish-for-ipad]
+    links: [size-classes, ipad-design, hardware-keyboard-support, keyboard-focus-navigation, pointer-support, multiple-windows, drag-and-drop, polish-for-ipad, status-bar, safe-area]
 
 # ============================================================ Book Three: User Experience
 
@@ -1441,7 +1441,7 @@ clusters:
     aliases: [haptic feedback, Taptic Engine, vibration, Core Haptics, CHHapticEngine, AHAP, optional haptics, button haptics]
     frameworks: [uikit]
     sources: [ux-haptics pp.802-805, ux-haptics pp.807-809, ux-haptics pp.810-812, design-feedback pp.517-518]
-    links: [haptic-feedback-generators, feedback-and-reinforcement, micro-animations]
+    links: [haptic-feedback-generators, feedback-and-reinforcement, micro-animations, voiceover-announcements]
   - slug: haptic-feedback-generators
     type: api
     title: Feedback generators
@@ -1722,7 +1722,7 @@ clusters:
     aliases: [translate the app, add a new language, localization workflow]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791, design-copy pp.547-551, ux-sf-symbols p.947]
-    links: [internationalization, text-direction-and-length, measurement, formatting-dates-numbers-plurals, cultural-color-meaning, testing-localization, localization-checklist]
+    links: [internationalization, text-direction-and-length, measurement, formatting-dates-numbers-plurals, cultural-color-meaning, testing-localization, localization-checklist, dynamic-type-layout]
   - slug: localization-checklist
     type: checklist
     title: Localization checklist
@@ -1730,7 +1730,7 @@ clusters:
     aliases: [localization review, l10n QA, translation review]
     frameworks: [swiftui, uikit]
     sources: [ux-localization pp.774-791]
-    links: [text-direction-and-length, measurement, cultural-color-meaning, testing-localization, launch-arguments, copy-review-checklist]
+    links: [text-direction-and-length, measurement, cultural-color-meaning, testing-localization, launch-arguments, copy-review-checklist, dynamic-type-layout]
 
 - id: ux-symbols
   title: SF Symbols
@@ -2239,7 +2239,7 @@ clusters:
     aliases: [UNMutableNotificationContent, UNNotificationRequest, UNTimeIntervalNotificationTrigger, UNCalendarNotificationTrigger, UNLocationNotificationTrigger, local push, notification trigger]
     frameworks: [swiftui, uikit]
     sources: [tech-notifications pp.1229-1233]
-    links: [notifications, unusernotificationcenter]
+    links: [notifications, unusernotificationcenter, privacy-principles]
   - slug: notification-checklist
     type: checklist
     title: Notification checklist
@@ -2277,7 +2277,7 @@ clusters:
     frameworks: [swiftui, uikit]
     platforms: [ipad]
     sources: [tech-scenes pp.1205-1210, tech-scenes pp.1216-1222]
-    links: [multiple-windows-uikit, multiple-windows-swiftui, size-classes, ipad-design, drag-and-drop, context-menus, qlpreviewcontroller]
+    links: [multiple-windows-uikit, multiple-windows-swiftui, size-classes, ipad-design, drag-and-drop, context-menus, qlpreviewcontroller, navigation-on-ipad]
   - slug: multiple-windows-uikit
     type: api
     title: Scenes in UIKit
@@ -2537,7 +2537,7 @@ clusters:
     type: tool
     title: vmmap
     summary: "Run vmmap --summary on a memory graph to see memory by region, and look at dirty and swapped sizes. The book uses it to find an image that was not downsampled."
-    aliases: ["--summary", ".memgraph", "-sortBySize", "-wide", "-verbose", "-pages", "-allSplitLibs", "-noCoalesce", "-stacks", "-fullStacks", "-forkCorpse", "-interleaved", "-submaps", dirty memory, memory graph, virtual memory regions]
+    aliases: ["--summary", ".memgraph", "-sortBySize", "-wide", "-verbose", "-pages", "-allSplitLibs", "-noCoalesce", "-stacks", "-fullStacks", "-forkCorpse", "-interleaved", "-submaps", dirty memory, memory graph, virtual memory regions, memory footprint, memory from Terminal]
     sources: [journal-vmmap pp.1440-1444]
     links: [image-downsampling, developer-tooling]
   - slug: plutil

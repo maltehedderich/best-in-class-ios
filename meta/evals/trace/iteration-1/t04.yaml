@@ -1,0 +1,181 @@
+batch: t04
+runs:
+  - run: opus/a11y-dynamic-type-review/with_skill
+    claims:
+      - {claim: "A custom font (fixed 20 pt AvenirNext) must go through UIFontMetrics scaledFont(for:) and the label needs adjustsFontForContentSizeCategory = true", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "A text-style font without adjustsFontForContentSizeCategory is right when assigned and never changes after, so the duration label ignores later setting changes", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Set numberOfLines = 0 so text can wrap; text that conveys information must not truncate at larger sizes", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "Switch the top row stack to a vertical axis at accessibility sizes, deciding on isAccessibilityCategory and not on individual text styles", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: ".firstBaseline alignment makes no sense in a vertical stack, so use .leading when flipped", verdict: untraced, source: ""}
+      - {claim: "Sizes a custom control takes from its text (padding, height, corner radius) should come from UIFontMetrics scaledValue(for:)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "Use >= constraints, not ==, so the badge can grow with its text", verdict: untraced, source: ""}
+      - {claim: "Pin the badge label to the badge margins instead of a fixed 64x24 frame so the pill grows with the text", verdict: untraced, source: ""}
+      - {claim: "Small static screens such as About must scroll too; put the content in a UIScrollView at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "In UIKit scroll view layout, constrain content to contentLayoutGuide and use frameLayoutGuide for constraints on the scroll view's own frame", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "Labels with adjustsFontForContentSizeCategory update themselves, so a registerForTraitChanges setNeedsLayout block is not what makes Dynamic Type work (manual registration is for hand-built fonts and values)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "UIFont(name:size:) returns an optional and the label silently falls back to the default font if it is nil", verdict: untraced, source: ""}
+      - {claim: "Test by changing Text Size from Control Center while the screen is open, and check the smallest size and the largest accessibility size on the smallest iPhone", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "White text on systemOrange has roughly 2:1 contrast, below 4.5:1 (answer says: from my own knowledge)", verdict: labelled, source: ""}
+      - {claim: "VoiceOver reads the badge as fire, 12; add an accessibilityLabel such as 12-day streak (answer says: from my own knowledge)", verdict: labelled, source: ""}
+
+  - run: opus/a11y-dynamic-type-review/raw_grep
+    claims:
+      - {claim: "Every UIKit label needs both preferredFont(forTextStyle:) or UIFontMetrics and adjustsFontForContentSizeCategory = true", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "A label with only the preferred font reads the size once and kind of supports Dynamic Type; it does not follow later setting changes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "A fixed-size custom font needs UIFontMetrics (scaledFont(for:)) to scale", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Single-line labels truncate once text grows; avoid truncating text that explains or informs, so let it wrap (numberOfLines = 0)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Switch the row to a vertical axis when isAccessibilityCategory is true", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Scale custom control sizes (width, height, corner radius) with UIFontMetrics scaledValue instead of fixed constants", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "A fixed 64x24 badge box does not grow; pin the label to layout margins and use width >= height so the pill grows", verdict: untraced, source: ""}
+      - {claim: "Derive cornerRadius from bounds.height / 2 in layoutSubviews so the badge stays a pill", verdict: untraced, source: ""}
+      - {claim: "A plain UIView has no baseline in a .firstBaseline stack; override forFirstBaselineLayout / forLastBaselineLayout to the label", verdict: untraced, source: ""}
+      - {claim: "About screens clip at large sizes; embed content in a scroll view so it can grow and everything can be reached", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Constrain scroll view content to contentLayoutGuide and take width from readableContentGuide so it never scrolls horizontally", verdict: untraced, source: ""}
+      - {claim: "A cell column pinned to layoutMarginsGuide on all four sides lets self-sizing rows grow", verdict: untraced, source: ""}
+      - {claim: "The registerForTraitChanges setNeedsLayout block is unnecessary because labels with adjustsFontForContentSizeCategory adjust on their own", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Test at the smallest and largest sizes with Xcode Environment Overrides, moving the slider while the screen is on screen, so changes show live", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Use .leading alignment for the vertical stack at accessibility sizes", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-icon-scaling/with_skill
+    claims:
+      - {claim: "Scale glyphs that show where a tap leads or how to do something; the book has no cut-and-dried rule", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Merchant photo: do not scale it (answer says: this call is my judgment)", verdict: labelled, source: ""}
+      - {claim: "UIImageView and UIButton adopt UIAccessibilityContentSizeCategoryImageAdjusting; set adjustsImageSizeForAccessibilityContentSizeCategory = true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Use vector artwork (PDF), add to the asset catalog with Preserve Vector Data and a single scale", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "A fixed equalToConstant 24x24 pin wins at every size; use greaterThanOrEqualToConstant", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "The image only grows in the accessibility categories (AX1 and up), so test there and not at XL", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "On a UIButton use setImage(_:for:); a background image does not scale; image insets stay fixed as the image grows", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "A fixed row height or other fixed height clips or fights the icon; use automatic row heights", verdict: untraced, source: ""}
+      - {claim: "Consider flipping the row stack to vertical when isAccessibilityCategory is true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Fallback: UIFontMetrics scaledValue(for:) for the constraint constants, refreshed when the content size category changes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "System tab bar and UIBarButtonItem show the large content viewer for free: largeContentSizeImage defaults to nil and UIKit uses the item image", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "A custom bar joins the large content viewer with showsLargeContentViewer, largeContentImage and a UILargeContentViewerInteraction; Apple reserves it for items that must stay small, like tab bar buttons", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "largeContentTitle and scalesLargeContentImage on the tab bar button (vector art scales up cleanly)", verdict: untraced, source: ""}
+      - {claim: "Mark the decorative category icon isAccessibilityElement = false because the label carries the meaning", verdict: untraced, source: ""}
+      - {claim: "SwiftUI: SF Symbols scale with Dynamic Type automatically, other images use ScaledMetric, accessibilityShowsLargeContentViewer() is the viewer equivalent", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+
+  - run: sonnet/a11y-icon-scaling/raw_grep
+    claims:
+      - {claim: "The book's test: does Apple scale similar glyphs, and would a user struggle without it for an icon that says what something is or where a tap goes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Category icons should scale: glyphs that identify a row next to Dynamic Type text, the Mail Mailboxes case", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Merchant photo should not scale: it is content, not a glyph; give it an accessibility label or hide it if decorative", verdict: untraced, source: ""}
+      - {claim: "Fixed width and height constraints block image adjusting; use inequality (>=) constraints", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Supply vector assets (PDF) with Preserve Vector Data and Single Scale so scaling stays smooth", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "The system only adjusts the image at accessibility categories (isAccessibilityCategory); below that the icon stays at its base size", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "To scale arbitrary values and controls through the normal sizes use UIFontMetrics scaledValue instead of image adjusting", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Refresh the scaled constraint in traitCollectionDidChange, or registerForTraitChanges on iOS 17 and later", verdict: untraced, source: ""}
+      - {claim: "Use one approach or the other, not both, or the sizes will compound", verdict: untraced, source: ""}
+      - {claim: "Consider flipping the row stack from horizontal to vertical at accessibility sizes, as the Dynamic Type chapter suggests", verdict: traced, source: "grep:3"}
+      - {claim: "On bar button items, largeContentSizeImage shows a large modal with glyph and title on touch and hold at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "System tab bar does not grow its icons because bar height is fixed; it shows a large HUD on long-press and a custom bar should do the same", verdict: untraced, source: ""}
+      - {claim: "Custom bar code: UILargeContentViewerItem, showsLargeContentViewer, largeContentTitle, largeContentImage, scalesLargeContentImage, UILargeContentViewerInteraction on the container, gesture exclusion (answer says: from my own knowledge of UIKit, not the book)", verdict: labelled, source: ""}
+      - {claim: "Merchant photo: avoid a fixed size or aspect-ratio constraint that breaks at large text", verdict: untraced, source: ""}
+      - {claim: "Test via Settings Larger Text and the Accessibility Inspector Dynamic Type slider", verdict: untraced, source: ""}
+
+  - run: opus/a11y-icon-scaling/with_skill
+    claims:
+      - {claim: "Scale a glyph that shows what something is, where a tap leads or how to do something; if Apple scales a similar glyph in its own apps, do the same; no strict rule", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Merchant photo: leave it unscaled (answer says: this is my call rather than a rule)", verdict: labelled, source: ""}
+      - {claim: "UIImageView and UIButton adopt the image-adjusting protocol; switch on adjustsImageSizeForAccessibilityContentSizeCategory", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Use vector artwork: PDF, asset catalog Single Scale and Preserve Vector Data", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "equalToConstant 24 pins the icon at every size; use greaterThanOrEqualToConstant", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Keep a content mode that allows scaling; if nothing grows, check it first", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "The flag scales the image only at accessibility categories (AX1 and up); below that the icon stays at its size", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "For smooth growth at every size use UIFontMetrics scaledValue for the constraint; scaledValue runs once, so call it again when the size changes", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/uifontmetrics.md"}
+      - {claim: "registerForTraitChanges needs iOS 17; older versions use didChangeNotification or traitCollectionDidChange", verdict: untraced, source: ""}
+      - {claim: "On a UIButton set the icon with setImage(_:for:); a background image never scales and image insets stay at their original size", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "System bar items get the long-press large content viewer for free; largeContentSizeImage can set a sharper image", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "A custom bar needs showsLargeContentViewer, largeContentTitle, largeContentImage on each item and a UILargeContentViewerInteraction; Apple reserves the viewer for controls that must stay small; viewer shows at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md"}
+      - {claim: "Put one interaction on the bar so the user can slide from tab to tab and lift to select; give way to gestureRecognizerForExclusionRelationship (answer says: my own and not tested)", verdict: labelled, source: ""}
+      - {claim: "Mark the decorative icon isAccessibilityElement = false; tab buttons get the tabBar accessibility trait", verdict: untraced, source: ""}
+      - {claim: "Test via Settings Larger Text, Accessibility Inspector or Environment Overrides, switching between AX1 and AX5", verdict: untraced, source: ""}
+
+  - run: opus/a11y-icon-scaling/raw_grep
+    claims:
+      - {claim: "Book's test: Apple scales similar glyphs, and the icon tells what something does or where a tap goes and users could not see it unscaled; category icons pass (Mail mailbox icons grow)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Merchant photo: do not grow it, it is content not a glyph", verdict: untraced, source: ""}
+      - {claim: "On bar button items, largeContentSizeImage shows a large modal of the glyph on touch and hold at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "System tab bar uses UILargeContentViewerInteraction (iOS 13+); custom bar needs showsLargeContentViewer, largeContentTitle, largeContentImage, scalesLargeContentImage and the interaction on the container with a delegate to slide and select", verdict: untraced, source: ""}
+      - {claim: "Export PDF vector assets, check Preserve Vector Data and Single Scale; Render As Template if tinted", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Fixed constraints always win; change to inequality constraints so the image view can grow", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Image adjusting only takes effect at the accessibility sizes (isAccessibilityCategory is true)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Scale the constraint with UIFontMetrics scaledValue and reapply it when the size changes so the icon grows in step with text", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "registerForTraitChanges on iOS 17 and traitCollectionDidChange before iOS 17", verdict: untraced, source: ""}
+      - {claim: "Use one option or the other, not both; leave the adjusting flag off with the UIFontMetrics approach", verdict: untraced, source: ""}
+      - {claim: "UIImageView defaults adjustsImageSizeForAccessibilityContentSizeCategory to false", verdict: untraced, source: ""}
+      - {claim: "Custom SF Symbols via applyingSymbolConfiguration(textStyle: .body) size the symbol to match text", verdict: untraced, source: ""}
+      - {claim: "The large content viewer only turns on at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "Make an existing long-press gesture wait for the viewer via gestureRecognizerForExclusionRelationship; largeContentTitle does not replace accessibilityLabel", verdict: untraced, source: ""}
+      - {claim: "Test with Xcode Environment Overrides, dragging Dynamic Type through the AX range", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+
+  - run: sonnet/a11y-onboarding-motion/with_skill
+    claims:
+      - {claim: "Skip the .if extension: its two branches are different view types so identity changes, and SwiftUI cannot interpolate them so animations degrade to a fade", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md"}
+      - {claim: "Keep one modifier chain and feed the setting into the values; nil is the inert value for the animation", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md"}
+      - {claim: "Lay the screen out in its end state and only set the start state and animate when motion is allowed, otherwise Reduce Motion users get invisible rows (shipped more than once)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "Read accessibilityReduceMotion from the environment and pass nil to the animation modifier while it is on", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "A staggered delay is still motion, so drop it under Reduce Motion", verdict: untraced, source: ""}
+      - {claim: "iOS 26.4 accessibilityPrefersCrossFadeTransitions: with Reduce Motion, avoid slides and prefer cross-fades", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "Reduce Transparency: swap ultraThinMaterial for ultraThickMaterial or an opaque fill, and re-check the text that sat on the blur", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "Hard-coded white on a thin material over a photo is the contrast weak spot; use .primary and verify with Accessibility Inspector (answer says: my judgment, not something the book prescribes)", verdict: labelled, source: ""}
+      - {claim: "Replace the fixed .system(size:) font with a text style plus fontWeight(.semibold) and wrap the content in a ScrollView", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: ".title3 is the style closest to 20 pt", verdict: untraced, source: ""}
+      - {claim: "At accessibility sizes FeatureRow should flip its HStack to a vertical layout", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "Bold Text makes rows wrap so check the layout; Differentiate Without Color matters for color-only cues", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "VoiceOver: each row as one element, decorative icon hidden, dismiss button reachable (answer says: untested, I haven't seen FeatureRow)", verdict: labelled, source: ""}
+      - {claim: "Test by toggling each setting in Settings while the sheet is open, and flip them from the Mac with Accessibility Inspector Settings mode", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "iOS 26 Liquid Glass: Reduce Motion and Reduce Transparency change it, so test custom elements with the settings on", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+
+  - run: sonnet/a11y-onboarding-motion/raw_grep
+    claims:
+      - {claim: "Conditional modifiers with if/else give two different view types so identity changes and the animation breaks to a fade", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "When the branch flips the view can be recreated and lose its state", verdict: untraced, source: ""}
+      - {claim: "Keep the same modifiers and make their values inert when the preference is on; nil for the animation", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Under Reduce Motion skip the animation and show the end state; .animation(nil, value:) makes the rows appear instantly", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-preferences.md"}
+      - {claim: "A short cross-fade is generally acceptable under Reduce Motion and the slide is what bothers vestibular users", verdict: untraced, source: ""}
+      - {claim: "Use the accessibilityReduceTransparency environment value; swap ultraThinMaterial for ultraThickMaterial or a solid color", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-preferences.md"}
+      - {claim: "Read colorSchemeContrast and when it is .increased take that into account in color choices (answer adds a darker scrim)", verdict: traced, source: "grep:1"}
+      - {claim: "A hard-coded .system(size:) font does not scale; use a text style such as .headline", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Use ScaledMetric if you need a custom size", verdict: untraced, source: ""}
+      - {claim: "Wrap the content in a ScrollView because rows overflow at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "In light mode ultraThinMaterial turns light so white text suffers; prefer .primary and .secondary or force the scheme", verdict: untraced, source: ""}
+      - {claim: "VoiceOver: combine each FeatureRow with accessibilityElement(children: .combine), mark titles isHeader, hide the decorative image with accessibilityHidden(true)", verdict: untraced, source: ""}
+      - {claim: "AnyShapeStyle wrapper is needed for a ternary between two materials", verdict: untraced, source: ""}
+      - {claim: "Test by toggling Reduce Motion, Reduce Transparency, Increase Contrast and large text in Settings, with the settings applied live", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Check contrast with the Accessibility Inspector contrast audit and use Xcode environment overrides", verdict: untraced, source: ""}
+
+  - run: opus/a11y-onboarding-motion/with_skill
+    claims:
+      - {claim: "The .if extension returns two view types so identity changes and SwiftUI fades instead of animating; writing the view twice with if/else has the same problem and two copies to keep in step", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md"}
+      - {claim: "Choose values with a ternary inside the modifier; pass a no-effect value such as nil for animation(_:value:)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md"}
+      - {claim: "Lay out the end state by default and use the hidden start state only when motion is allowed, so rows appear at once with Reduce Motion", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "With Reduce Motion on, skip the animation entirely", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "The vertical slide is most likely what bothered the user, and fading rows one after another also counts as motion", verdict: untraced, source: ""}
+      - {claim: "Reduce Transparency: make the background opaque or use ultraThickMaterial, which only behaves like a solid color; then check text contrast", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-transparency.md"}
+      - {claim: "A fixed .system(size:) ignores the user's text size; use a text style with fontWeight(.semibold) and put the rows in a ScrollView", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "20 pt is the default size of .title3", verdict: untraced, source: ""}
+      - {claim: "Bold Text works automatically with text styles; check that rows still look right when they wrap", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "White text on a light material fails contrast; force a dark scheme, follow colorSchemeContrast (answer says: my own advice, not from the guide)", verdict: labelled, source: ""}
+      - {claim: "VoiceOver: Image(decorative:) for the background and accessibilityElement(children: .combine) per row (answer says: my own advice, not from the guide)", verdict: labelled, source: ""}
+      - {claim: "Switch Control: animations that delay access to the controls get in the way; the same nil animation covers it", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "iOS 26.4 accessibilityPrefersCrossFadeTransitions says avoid slides and use cross-fades; iOS 26 Reduce Motion and Reduce Transparency change Liquid Glass, so test custom elements", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md"}
+      - {claim: "Test by changing the settings in Settings with the sheet open and checking it updates right away; flip them from the Mac in Accessibility Inspector Settings mode", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md"}
+      - {claim: "fontWeight(_:) on View needs iOS 16 and if expressions as values need Swift 5.9", verdict: untraced, source: ""}
+
+  - run: opus/a11y-onboarding-motion/raw_grep
+    claims:
+      - {claim: "The .if extension gives back two different view types so SwiftUI treats them as two different views; bugs are hard to debug if you do not know identity", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "When the condition flips SwiftUI removes the view and inserts a new one, resetting state inside it (including FeatureRow)", verdict: untraced, source: ""}
+      - {claim: "Settings such as Reduce Motion can change while the screen is open and the view must update without a restart", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Keep the same modifiers and pass inert values (0, nil, 1); the change breaks to a fade with a conditional modifier", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Set up the interface in the animation's end state and only move to the start state when motion is allowed, or rows stay invisible", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "The 30 pt slide triggers vestibular symptoms; remove it and a plain opacity fade is the substitute Apple recommends", verdict: untraced, source: ""}
+      - {claim: "Reduce Transparency: use a solid or near-solid background (thicker material acts more like a solid color)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-preferences.md"}
+      - {claim: "Increase Contrast (colorSchemeContrast): use a thicker material or a darker dim layer", verdict: untraced, source: ""}
+      - {claim: "In Light Mode ultraThinMaterial turns light so white text becomes unreadable; pin the view to dark with environment colorScheme or use .primary", verdict: untraced, source: ""}
+      - {claim: "A fixed .system(size: 20) never scales; use a text style such as .title3 (20 pt at default, per the book's table) with a weight; Bold Text then works automatically", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Wrap the content in a ScrollView so it still fits at accessibility sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "VoiceOver: mark the photo Image(decorative:) and combine each row with accessibilityElement(children: .combine)", verdict: untraced, source: ""}
+      - {claim: "For a check shared across screens, the book suggests a custom EnvironmentKey instead of repeating the boolean logic", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-preferences.md"}
+      - {claim: "Test by toggling Reduce Motion while the sheet is open and checking the settings in light mode too", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-adaptable.md"}
+      - {claim: "Use Xcode Environment Overrides or Accessibility Inspector to flip the settings", verdict: untraced, source: ""}

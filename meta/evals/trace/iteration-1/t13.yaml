@@ -1,0 +1,171 @@
+batch: t13
+runs:
+  - run: sonnet/tech-episode-dark-mode/with_skill
+    claims:
+      - {claim: "Elevation: iOS draws elevated surfaces (a sheet) slightly lighter than the view behind, so a hard-coded .black merges the transcript sheet into the episode screen", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Use .systemBackground and .label instead of hard-coded black/white and delete the style branching; they adapt automatically", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "UIKit code that depends on the interface style must refresh when the traits change (traitCollectionDidChange); reading userInterfaceStyle once in viewDidLoad goes stale", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "Contrast floor is 4.5:1 and the target for small text is 7:1", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode-checklist.md"}
+      - {claim: "Use .secondaryLabel for dimmer footnote text instead of a fixed gray", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "A brand color should be one named asset catalog color with a light and a dark value, plus a high-contrast pair", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "traitCollectionDidChange is deprecated since iOS 17; observe with registerForTraitChanges(_:handler:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "iOS flips the style when the app goes to the background for the multitasking snapshot, so an appearance_changed event logs changes the user never made", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "traitCollectionDidChange fires for any trait change such as size class, not only appearance", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "UIColor(named:) loads an asset catalog color and the system resolves the matching variant at draw time (answer credits Apple docs)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "System materials such as .systemThinMaterial blur adapt to Dark Mode on their own", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md"}
+      - {claim: "Vibrancy setup: label in the vibrancy view's contentView nested in the blur view's contentView, with .secondaryLabel as the vibrancy style", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md"}
+      - {claim: "Support Dark Mode through system APIs, not an in-app theme picker", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "A bright image gets a dark variant in the same asset catalog image set and iOS swaps it with no code change", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Verify with Environment Overrides in Xcode or Control Center on a device, toggling while the sheet is open", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+  - run: sonnet/tech-episode-dark-mode/raw_grep
+    claims:
+      - {claim: "A hand-rolled isDark theme should be avoided in favor of system APIs", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Elevation: pure black everywhere removes the system's lighter elevated colors, so a modal over the root view cannot be told apart", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "A hand-rolled theme also loses the system's high-contrast variants", verdict: untraced, source: ""}
+      - {claim: "Use .systemBackground and .label, and .secondaryLabel for dim footnote text", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Contrast: at least 4.5:1, and 7:1 for small text", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "A custom color goes in the asset catalog with an Any/Dark pair, or a dynamic provider UIColor { trait in ... }", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Load the asset catalog color with UIColor(named: 'BrandTeal')", verdict: untraced, source: ""}
+      - {claim: "iOS flips the style while snapshotting on backgrounding, producing extra light/dark flips", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "traitCollectionDidChange is deprecated as of iOS 17; use registerForTraitChanges", verdict: untraced, source: ""}
+      - {claim: "Guard the analytics call with traitCollection.hasDifferentColorAppearance(comparedTo:) on iOS 16 and earlier", verdict: untraced, source: ""}
+      - {claim: "A transcript that reads the style once stays the wrong color when the user flips Dark Mode or the dusk schedule switches; UIKit notifies through traitCollectionDidChange", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "A bright image gets a dark variant in the asset catalog and iOS swaps it automatically, no code change", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "System materials adapt to Dark Mode on their own", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Verify with Xcode's Environment Overrides button or Control Center on a device", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+  - run: opus/tech-episode-dark-mode/with_skill
+    claims:
+      - {claim: "Elevation: in Dark Mode iOS draws a sheet's background slightly lighter than the screen behind; plain .black does not respond, so the sheet merges with the episode screen", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Style-dependent UIKit code must refresh in traitCollectionDidChange; checking once in viewDidLoad goes stale when Automatic Dark Mode turns on at dusk", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "Use .systemBackground and .label instead of hand-made light/dark switching", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode-checklist.md"}
+      - {claim: "Contrast minimum is 4.5:1 for color pairs such as footnote text", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode-checklist.md"}
+      - {claim: "Use .secondaryLabel for the footnote text", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode-checklist.md"}
+      - {claim: "A custom color is one named color with a light and a dark value (asset catalog or UIColor(dynamicProvider:))", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode-checklist.md"}
+      - {claim: "traitCollectionDidChange fires on every trait change (size class, text size, rotation), not only light/dark", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "iOS briefly redraws the app in the other mode for the app-switcher snapshot, so each backgrounding likely logs a false mode change", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "traitCollectionDidChange is deprecated since iOS 17; use registerForTraitChanges for the light/dark trait only", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md"}
+      - {claim: "Filter the snapshot redraw by logging only while the scene is foreground (activationState)", verdict: labelled, source: ""}
+      - {claim: "Add a Dark appearance to the image set in the asset catalog (Appearances Any, Dark); iOS switches with no code", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Labels need adjustsFontForContentSizeCategory = true to resize when the text size changes while the screen is open", verdict: untraced, source: ""}
+      - {claim: "System materials handle Dark Mode on their own and vibrancy in .secondaryLabel style keeps the header text readable", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md"}
+      - {claim: "On iOS 26 standard materials are still right for a header inside the content layer", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md"}
+      - {claim: "Verify live switching with Environment Overrides in Xcode or Control Center on a device", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+  - run: opus/tech-episode-dark-mode/raw_grep
+    claims:
+      - {claim: "Contrast minimum 4.5:1, 7:1 for custom colors and especially small text like footnotes", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: ".secondaryLabel is the system color for secondary text with light, dark and elevated versions built in", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Hard-coded black cannot do elevation: iOS uses slightly lighter backgrounds for screens shown on top of other screens", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "A hand-rolled applyTheme also fails to handle Increased Contrast", verdict: untraced, source: ""}
+      - {claim: "Use .systemBackground and .label, then applyTheme is not needed", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Make the brand color a Color Set in the asset catalog with Any and Dark versions, or UIColor { traits in ... } in code", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Load the Color Set with UIColor(named:)", verdict: untraced, source: ""}
+      - {claim: "When the app goes to the background iOS toggles the style for app-switcher snapshots, so the style pops back and forth each time the user leaves", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Log only when hasDifferentColorAppearance is true and the scene is foregroundActive", verdict: untraced, source: ""}
+      - {claim: "A transcript that reads userInterfaceStyle once in viewDidLoad stays white when the scheduled Dark Mode turns on at dusk", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "viewDidLoad runs before the controller is in the window, so its traits may not match the real appearance yet", verdict: untraced, source: ""}
+      - {claim: "Add a Dark version of the image in the asset catalog (Appearances Any, Dark); iOS switches automatically", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: ".systemThinMaterial blur adapts to Dark Mode by itself", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Do not set a textColor on the vibrant headerLabel because that would override the vibrancy", verdict: untraced, source: ""}
+      - {claim: "On iOS 17 traitCollectionDidChange is deprecated; registerForTraitChanges([UITraitUserInterfaceStyle.self]) replaces it", verdict: untraced, source: ""}
+  - run: sonnet/tech-board-drag-reorder/with_skill
+    claims:
+      - {claim: "Reordering with a diffable data source only works if you subclass it and implement canMoveRowAt and moveRowAt, which delete and re-insert the item in the snapshot and apply without animation", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "Set dragDelegate, dropDelegate and dragInteractionEnabled = true; the default is true on iPhone from iOS 15, so set it for iOS 14 and earlier", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "The drag delegate returns a UIDragItem wrapping an NSItemProvider and sets localObject", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "The drop delegate proposes .move with .insertAtDestinationIndexPath and performDropWith stays empty because the data source subclass reorders", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "Guard dropSessionDidUpdate with tableView.hasActiveDrag so a table accepts only drags that started in it", verdict: untraced, source: ""}
+      - {claim: "Do not add a custom UILongPressGestureRecognizer because it would fight the table's own recognizer", verdict: untraced, source: ""}
+      - {claim: "Round the drag preview with UIDragPreviewParameters visiblePath (UIBezierPath) returned from the item's previewProvider", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/uidraginteraction.md"}
+      - {claim: "The Archive view installs a UIDropInteraction; canHandle accepts only in-app task drags read from localObject, sessionDidUpdate returns UIDropProposal(.move), performDrop reads the item", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/uidraginteraction.md"}
+      - {claim: "Highlight the drop target in sessionDidEnter and reset it in sessionDidExit and sessionDidEnd", verdict: untraced, source: ""}
+      - {claim: "Place the archive bar as a sibling below the columns, not inside a table, so the tables' auto-scroll zones do not overlap it", verdict: untraced, source: ""}
+      - {claim: "Drop targets should be obvious and lenient, so make the archive hit area generous", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/share-content.md"}
+      - {claim: "Built-in table drags supply VoiceOver drag descriptors ('Drag Item' in the Actions rotor); the archive view needs accessibilityDropPointDescriptors with a UIAccessibilityLocationDescriptor and should be one accessibility element so its label does not swallow the drop", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md"}
+      - {claim: "Add direct Archive, Move up and Move down custom actions per cell, and handle cross-column moves in performDropWith via coordinator.items and coordinator.drop(_:toRowAt:)", verdict: labelled, source: ""}
+      - {claim: "The snapshot item must be Hashable by a stable identity such as id, or deleteItems and insertItems silently miss", verdict: untraced, source: ""}
+      - {claim: "Drag and drop is hard or impossible for many VoiceOver and Switch Control users, so do not make it the only route", verdict: untraced, source: ""}
+  - run: sonnet/tech-board-drag-reorder/raw_grep
+    claims:
+      - {claim: "dragInteractionEnabled defaults to true on iPad and false on iPhone, so long-press does nothing on iPhone until set; a long-press lifts the row and the table auto-scrolls near its edges", verdict: untraced, source: ""}
+      - {claim: "With a diffable data source, subclass it and override canMoveRowAt and moveRowAt; the subclass is where the move methods are exposed", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "The drop delegate can stay almost empty because the data source subclass reconciles the data", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "In moveRowAt delete the item, insert it before or after the destination item and apply the snapshot with animatingDifferences: false", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "The Archive view is a plain UIDropInteraction on a custom view", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "Pass the source column to the archive drop through session.localContext", verdict: untraced, source: ""}
+      - {claim: "The table's drop delegate should cancel drags that started in a different column", verdict: untraced, source: ""}
+      - {claim: "Use localObject and localContext for in-app drags because they avoid an async item-provider round trip", verdict: untraced, source: ""}
+      - {claim: "Return true from dragSessionIsRestrictedToDraggingApplication to forbid drags to other apps", verdict: untraced, source: ""}
+      - {claim: "Round the lifted row with UIDragPreviewParameters and a UIBezierPath in previewProvider", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "Make the drop zone obvious: scale and border in sessionDidEnter, reset in sessionDidExit", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "Handle the archive in the model first, then update the snapshot, because the drop animation finishes against the removed item", verdict: untraced, source: ""}
+      - {claim: "Put the Archive view below the stack so it never covers the last rows; if it floats over the tables add a bottom contentInset", verdict: untraced, source: ""}
+      - {claim: "Add a non-drag path for accessibility, since drag and drop is hard with VoiceOver and Switch Control: Archive, Move up and Move down custom actions", verdict: untraced, source: ""}
+      - {claim: "The book's accessibility chapter covers exposing drag and drop to assistive technology", verdict: traced, source: "grep:1"}
+  - run: opus/tech-board-drag-reorder/with_skill
+    claims:
+      - {claim: "Reorder by subclassing UITableViewDiffableDataSource and overriding canMoveRowAt and moveRowAt; reordering only works with the subclass", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "Set dragDelegate, dropDelegate and dragInteractionEnabled = true; true by default on iPhone from iOS 15, false through iOS 14", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "Propose a move only when tableView.hasActiveDrag, otherwise .forbidden, so a task cannot be dropped into a different column", verdict: labelled, source: ""}
+      - {claim: "The Archive view is a custom view with a UIDropInteraction that accepts only in-app drags carrying TaskItems in localObject", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/uidraginteraction.md"}
+      - {claim: "Highlight the drop target when a drag enters and reset it when the drag leaves or the drop lands", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md"}
+      - {claim: "After a drop show a banner with an Undo button and register the undo with UndoManager", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md"}
+      - {claim: "Also offer Archive as a swipe action and in a context menu so dragging is not the only way", verdict: untraced, source: ""}
+      - {claim: "Give the Archive view a drop point descriptor for VoiceOver; table views provide their own VoiceOver drag sources; test with the Actions rotor", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md"}
+      - {claim: "If TaskItem's Hashable includes mutable fields, editing a task breaks diffing; hash by id only", verdict: untraced, source: ""}
+      - {claim: "moveRowAt applies the snapshot without animation because the table has already moved the row", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+      - {claim: "Multi-item drag: tap other rows with a free finger to add them to the running drag (itemsForAddingTo)", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md"}
+      - {claim: "undoManager comes from the responder chain; the board view controller or window must provide one or shake to undo and Cmd-Z will not reach it", verdict: untraced, source: ""}
+      - {claim: "Show and hide the archive hint in dragSessionWillBegin and dragSessionDidEnd (own knowledge, not verified)", verdict: labelled, source: ""}
+      - {claim: "Shrink the dropped row into the archive icon with a retargeted drop preview (UIDragPreviewTarget, retargetedPreview(with:))", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/uidraginteraction.md"}
+      - {claim: "A single-item reorder in the same table goes through moveRowAt, so performDropWith stays empty", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md"}
+  - run: opus/tech-board-drag-reorder/raw_grep
+    claims:
+      - {claim: "dragInteractionEnabled is off by default on iPhone and on by default on iPad, the usual reason long-press does nothing on iPhone", verdict: untraced, source: ""}
+      - {claim: "The system long-press lift is built in, so do not add your own UILongPressGestureRecognizer because the two would conflict", verdict: untraced, source: ""}
+      - {claim: "Subclass the diffable data source and override canMoveRowAt and moveRowAt; the methods are only exposed there", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "Set dragDelegate and dropDelegate; the drop delegate returns .move with .insertAtDestinationIndexPath", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "For a move within the same table the data source's moveRowAt does the work, so performDropWith can stay empty but must exist", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "localObject carries the task and its source column so the archive drop is synchronous with no NSItemProvider loading", verdict: untraced, source: ""}
+      - {claim: "Each column accepts only drops that started in the same table (tableView.hasActiveDrag)", verdict: untraced, source: ""}
+      - {claim: "dragSessionIsRestrictedToDraggingApplication stops tasks being dropped into other apps on iPad", verdict: untraced, source: ""}
+      - {claim: "Hash TaskItem by id only so a title edit does not break deleteItems/insertItems lookups", verdict: untraced, source: ""}
+      - {claim: "In moveRowAt apply the snapshot without animation because the table has already moved the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+      - {claim: "A multi-item drag does not go through moveRowAt and must be handled in performDropWith with the coordinator", verdict: untraced, source: ""}
+      - {claim: "Table rows built with the standard drag APIs get VoiceOver drag descriptors automatically", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-scenarios.md"}
+      - {claim: "The custom Archive view needs accessibilityDropPointDescriptors so it shows up as a drop target", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-scenarios.md"}
+      - {claim: "Always offer a way to archive without dragging: a swipe action or a UIAccessibilityCustomAction, plus Move up and Move down actions", verdict: untraced, source: ""}
+      - {claim: "Make the drop target obvious with a highlight on enter and exit", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-drag-and-drop.md"}
+  - run: sonnet/tech-hike-low-power/with_skill
+    claims:
+      - {claim: "In Low Power Mode skip expensive animations, make blur opaque and pause background networking, while keeping what is critical", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "SwiftUI has no environment value for Low Power Mode, so wrap ProcessInfo in one observable object", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Read isLowPowerModeEnabled at init and re-read on NSProcessInfoPowerStateDidChange; do not read it only in onAppear", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md"}
+      - {claim: "The mode changes mid-session: users toggle it from Control Center and iOS turns it off at 80% charge", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "With Adaptive Power the mode can turn on by itself below 20%", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "@Observable needs iOS 17+; on older targets use ObservableObject with @StateObject as ProcessUtil does", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md"}
+      - {claim: "On iOS 26 observe the typed ProcessInfo.PowerStateDidChangeMessage; the notification still works", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Honor Reduce Motion and Reduce Transparency too: the same cut for a different reason", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Live blur over a moving map is expensive because the system re-composites it every frame", verdict: untraced, source: ""}
+      - {claim: "Stop weather polling in Low Power Mode and refresh on appear or manual refresh", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "A 10 s upload cadence keeps the cellular radio awake and is probably the biggest drain", verdict: untraced, source: ""}
+      - {claim: "Batch uploads every 60-120 s in Low Power Mode (per-feature numbers are the answer's own judgment)", verdict: labelled, source: ""}
+      - {claim: "Reduce location cost with desiredAccuracy, distanceFilter, activityType .fitness and pausesLocationUpdatesAutomatically (own knowledge, not the wiki)", verdict: labelled, source: ""}
+      - {claim: "Consider also backing off at ProcessInfo.thermalState .serious or higher using the same wrapper", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md"}
+      - {claim: "Profile a 30-minute recording with and without the mode in Instruments (Energy Log, Power Profiler)", verdict: untraced, source: ""}
+  - run: sonnet/tech-hike-low-power/raw_grep
+    claims:
+      - {claim: "Wrap ProcessInfo in one observable wrapper that every feature reads, each deciding its own cutback", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Use isLowPowerModeEnabled and observe NSProcessInfoPowerStateDidChange to react in real time", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Read it live: users toggle it from Control Center, iOS turns it off at 80% charge, and a value read once in onAppear goes stale", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Waking the radio every 10 seconds is the biggest win to cut", verdict: untraced, source: ""}
+      - {claim: "Batch buffered GPS points about every 60 s in Low Power Mode and flush at the end (numbers are starting points beyond the book)", verdict: labelled, source: ""}
+      - {claim: "Stretch the weather interval or refresh only on foreground or a meaningful move; avoid aggressive network calls that only refresh caches", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Stop animating the gradient header in Low Power Mode and show a static gradient", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Honor Reduce Motion too, since it is a separate setting", verdict: untraced, source: ""}
+      - {claim: "Swapping a TimelineView(.animation) for a static view schedules no frames, better than animating at speed zero", verdict: untraced, source: ""}
+      - {claim: "Swap vibrancy and blur for opaque colors in Low Power Mode", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Use opaque cards for Reduce Transparency as well", verdict: untraced, source: ""}
+      - {claim: "Do not stop location for a recording hike; reduce its cost with larger distanceFilter, nearest-ten-meters accuracy and .fitness activityType (the book only mentions location in passing)", verdict: labelled, source: ""}
+      - {claim: "Add ProcessInfo.thermalStateDidChangeNotification to the same wrapper and treat .serious or .critical like Low Power Mode", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Pause the header animation and map updates when the app is in the background or the screen is off (scenePhase)", verdict: untraced, source: ""}
+      - {claim: "Profile with Instruments' Energy Log and Location Energy to confirm the real costs", verdict: untraced, source: ""}

@@ -10,7 +10,7 @@ sources: [design-color p.533, design-color pp.537-538, a11y-inspector pp.367-369
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Color contrast
@@ -70,5 +70,6 @@ The full audit workflow is on [Auditing a screen with Accessibility Inspector](a
 - [Semantic colors](semantic-colors.md): system colors that start with good contrast, and the Dark Mode chapter's targets for custom colors
 - [Dark Mode](dark-mode.md): the appearance where contrast mistakes are easiest to make
 - [Color starts with typography](color-hierarchy.md): ranking content with text colors and their shades
+- [Tint and accent color](tint-and-accent-color.md): where iOS applies the app's tint, and the brand color as a likely fit for it
 - [Reduce Transparency](reduce-transparency.md): opaque backgrounds instead of blur
 - Checklists that use this page: [Dark Mode checklist](dark-mode-checklist.md), [Design review checklist](design-review-checklist.md)

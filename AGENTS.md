@@ -28,15 +28,15 @@ This repo turns Jordan Morgan's book series *A Best-in-Class iOS App* (May 2025 
 | `meta/verify/` | Faithfulness check: one report per cluster in `reports/` (findings, not edits), one decision per finding in `decisions/`, and the merged `report.md` (generated) | agent, `tools/faithfulness.py merge` |
 | `meta/verify/currency/` | Currency pass: `facts.md` (cross-cutting changes since the book, with their Apple sources) and one report per cluster (a verdict for every version-sensitive claim and open question of its pages); the merged `meta/verify/currency.md` (generated) | agent, `tools/currency.py merge` |
 | `meta/verify/coverage/` | Coverage check: one report per batch of chapters (a verdict for every takeaway and Tips section, with the gaps and, later, how each was resolved), and the merged `meta/verify/coverage.md` (generated) | agent, `tools/coverage.py merge` |
-| `meta/evals/` | The eval set: `tasks/<book>.yaml` (tasks written from the raw chapters), `files/` (code the tasks hand over), `review/` (a fresh checker's verdicts), `triggers.json` (prompts that should and should not load the skill), the generated `targets.yaml` and `evals.json`. `runs/` is gitignored | agent, `tools/evals.py` |
+| `meta/evals/` | The eval set: `tasks/<book>.yaml` (tasks written from the raw chapters), `files/` (code the tasks hand over), `review/` (a fresh checker's verdicts), `triggers.json` (prompts that should and should not load the skill), the generated `targets.yaml` and `evals.json`, `grading/` (the graders' verdicts per run batch), `trace/` (the claim-traceability checks), `results/` (one committed report per eval iteration, without answer text). `runs/` is gitignored | agent, `tools/evals.py`, `tools/eval_runs.py` |
 | `wiki/<slug>.md` | Knowledge pages | agent |
 | `index.md` | Catalog of all pages. **Generated** | `build` |
 | `overview.md` | Map of the whole wiki | agent |
 | `backlog.md` | Gaps, open questions, suspected book errors, unverified currency checks | `build` + agent |
 | `log.md` | Append-only operations log | agent |
 | `skill/SKILL.md` | The skill's entry point: description, routing, lookup protocol, how to apply the guidance. `build_skill.py` copies it to the bundle's root; its paths point into `references/` | agent |
-| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py` | agent |
-| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build, `test_evals.py` for the eval set | agent |
+| `tools/` | `extract.py`, `ingest.py`, `manifest.py`, `wiki.py`, `faithfulness.py`, `coverage.py`, `currency.py`, `build_skill.py`, `evals.py`, `eval_runs.py` | agent |
+| `tests/` | `test_wiki.py`: one test per lint rule, on a tiny fixture repository; `test_faithfulness.py`, `test_coverage.py`, `test_currency.py` for the three checks, `test_build_skill.py` for the skill build, `test_evals.py` for the eval set, `test_eval_runs.py` for the eval runs and their grading | agent |
 | `dist/` | The built skill. Gitignored | `build_skill.py` |
 
 Layers: `raw/` is the source of truth and nobody edits it. `sources/` and `wiki/` belong to the LLM. This file is the schema, and `CLAUDE.md` only imports it.
@@ -406,6 +406,10 @@ The eval set measures whether an agent with the skill answers realistic tasks th
 2. A fresh checker verifies each file against the cited pages (`uv run tools/evals.py prep <book>`, rubric [meta/templates/eval-verification.md](meta/templates/eval-verification.md)) and writes `meta/evals/review/<book>.yaml`. Every finding then gets a `resolution` (fixed or rejected); `check --reviewed` is the gate.
 3. `uv run tools/evals.py targets` writes the wiki pages whose `sources` overlap each key point (the pages a run should reach); `export` writes `meta/evals/evals.json` in skill-creator's format. `meta/evals/triggers.json` is skill-creator's trigger set as is.
 4. Changing a task after the runs started makes old and new scores incomparable: log it as `eval`, and rerun the conditions it affects.
+5. **Run.** `uv run tools/eval_runs.py run --model <sonnet|opus> --config <with_skill|raw_grep|no_skill> --iteration N` runs headless `claude -p` sessions in sandboxes under `meta/evals/runs/iteration-N/` (gitignored); a rerun redoes only the runs that failed. `triggers --model <m> --iteration N` runs `triggers.json` three times per prompt. `nav --iteration N` prints how fast the with_skill runs reached a target page. A later iteration that changes only the skill or the wiki may `carry --from <earlier> --iteration N` the baselines instead of rerunning them; carried runs are regraded with the new ones.
+6. **Grade.** `grade-prep --iteration N` writes blind packets (answers labelled A–F across models and configs, the key, out of the graders' sight). One Opus grader per batch follows [meta/templates/eval-grading.md](meta/templates/eval-grading.md) and writes `meta/evals/grading/iteration-N/<batch>.yaml`; `grade-check`, then `grade-merge`. The supervisor reviews the hardest calls and corrects a verdict only with a note in the file.
+7. **Trace.** `trace-prep --iteration N` (with_skill and raw_grep; `--configs` to narrow) writes packets with each answer, the files it read and its search results. One Sonnet tracer per batch follows [meta/templates/eval-trace.md](meta/templates/eval-trace.md) and writes `meta/evals/trace/iteration-N/<batch>.yaml`; `trace-check`, then `trace-merge`.
+8. **Report and analyze.** `report --iteration N` writes `meta/evals/results/iteration-N.md`: the Phase 9 targets, with paired per-task differences and their 95% interval, headline scores per config, per-task scores and navigation. An analyst (Fable) turns the failures into structural fixes, written to `meta/evals/results/iteration-N-analysis.md`. Fix routing in `skill/SKILL.md` and the wiki under the usual rules (every new claim cites the book), never the tasks or the metric, then rebuild the skill and run the next iteration.
 
 ### Ingest a new edition of the book
 
@@ -456,5 +460,6 @@ uv run tools/currency.py apple <path>  # an Apple documentation page as text: av
 uv run --with pytest --with pyyaml pytest tests/   # tests of the lint rules
 uv run tools/build_skill.py    # wiki → dist/best-in-class-ios (--no-raw: without the book's text, for sharing)
 uv run tools/evals.py check    # validate the eval tasks, triggers and reviews (also: check --reviewed, stats, prep, targets, export)
+uv run tools/eval_runs.py run --model sonnet --config with_skill  # eval runs, grading and trace plumbing, scores, report (also: nav, grade-prep, grade-check, grade-merge, trace-prep, trace-check, trace-merge, triggers, report)
 grep "^## \[" log.md | tail    # recent operations
 ```

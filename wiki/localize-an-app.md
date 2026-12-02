@@ -10,7 +10,7 @@ sources: [ux-localization pp.774-791, design-copy pp.547-551, ux-sf-symbols p.94
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Localize an app
@@ -63,5 +63,6 @@ When this playbook is done, the app reads right in another territory: its string
 - [Dates, numbers and plurals in copy](formatting-dates-numbers-plurals.md): dates by context, number styles and plurals
 - [Color meaning across cultures](cultural-color-meaning.md): a color chosen by locale
 - [Speech attributes for attributed strings](accessibility-speech-attributes.md): speaking a phrase in its own language
+- [Layouts that survive large text](dynamic-type-layout.md): stacks that flip, labels that wrap and scroll views when text grows
 - [Localization checklist](localization-checklist.md): the review before you ship a language
 - [Copy review checklist](copy-review-checklist.md): the review of the strings themselves

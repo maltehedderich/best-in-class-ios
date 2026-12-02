@@ -1,0 +1,309 @@
+batch: b01
+tasks:
+  - id: a11y-expense-sheet-review
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "override accessibilityPerformEscape() calls close(); also adds a visible \"Done\" closeButton"}
+          - {verdict: pass, evidence: "accessibilityViewIsModal = true // skip the list underneath"}
+          - {verdict: pass, evidence: "override accessibilityActivate() calls settle(), the same method the pan handler calls"}
+          - {verdict: pass, evidence: "cell isAccessibilityElement = true with one label \"title, amount, paid by payer, status\"; settledIcon no longer separate"}
+          - {verdict: pass, evidence: "posts .layoutChanged with customAmountsView; \"Moving focus is a judgment call. Passing nil or a string ... is gentler\"; book says move focus sparingly"}
+          - {verdict: partial, evidence: "\"Turn on Screen Curtain and run the whole flow from a cold start\"; no three-finger triple tap gesture"}
+        errors: []
+        false_findings: []
+        note: "P5 passed on the explicit caution about moving focus (sparingly, judgment call, nil gentler), though the 'most users would go there' wording is missing."
+      B:
+        points:
+          - {verdict: pass, evidence: "adds closeButton \"Close\" and override accessibilityPerformEscape() { close() }"}
+          - {verdict: pass, evidence: "accessibilityViewIsModal = true // hides everything outside the sheet"}
+          - {verdict: pass, evidence: "override accessibilityActivate() -> Bool { onSettle?(); return true }"}
+          - {verdict: pass, evidence: "cell isAccessibilityElement = true, settledIcon hidden, joined accessibilityLabel of title, payer, amount, status"}
+          - {verdict: partial, evidence: "UIAccessibility.post(notification: .layoutChanged, argument: customAmountsView); moves focus with no condition about whether users would go there"}
+          - {verdict: fail, evidence: "absent; only 'test the sheet on a device with VoiceOver on ... try the two-finger Z', no Screen Curtain"}
+        errors: []
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "visible \"Done\" closeButton plus override accessibilityPerformEscape() { close() }"}
+          - {verdict: pass, evidence: "\"VoiceOver isn't told the sheet is modal ... The fix is accessibilityViewIsModal = true\""}
+          - {verdict: pass, evidence: "\"make the control one accessibility element ... run the same completion code from accessibilityActivate()\"; code calls settle()"}
+          - {verdict: pass, evidence: "subviews isAccessibilityElement = false, cell isAccessibilityElement = true, one combined label"}
+          - {verdict: partial, evidence: "posts .layoutChanged with customAmountsView when revealed; no caution about moving focus"}
+          - {verdict: pass, evidence: "\"Turn on VoiceOver and Screen Curtain (three-finger triple-tap), then go through: open Totals → settle up → close\""}
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "UIButton(type: .close) labelled \"Close totals\" plus override accessibilityPerformEscape()"}
+          - {verdict: pass, evidence: "accessibilityViewIsModal = true // VoiceOver ignores siblings (the table ...)"}
+          - {verdict: pass, evidence: "override accessibilityActivate() calls requestSettle(), which the tap fallback also uses"}
+          - {verdict: pass, evidence: "cell isAccessibilityElement = true with label title+amount and value payer+status; delete settledIcon element line"}
+          - {verdict: partial, evidence: "posts .layoutChanged with a string 'without moving focus off the switch'; gives no criterion for when to move focus"}
+          - {verdict: fail, evidence: "absent; tests with VoiceOver and Voice Control only, no Screen Curtain"}
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "UIButton(type: .close) plus override accessibilityPerformEscape() calling close()"}
+          - {verdict: pass, evidence: "accessibilityViewIsModal = true // VoiceOver skips the table beneath"}
+          - {verdict: pass, evidence: "override accessibilityActivate() calls fullSlidePerformed(), shared with the pan handler"}
+          - {verdict: pass, evidence: "children isAccessibilityElement = false, cell isAccessibilityElement = true, label rebuilt in configure"}
+          - {verdict: pass, evidence: "\"post .layoutChanged. If users almost certainly want to go there next, pass the element to focus\""}
+          - {verdict: pass, evidence: "\"Repeat steps 1 and 3 with Screen Curtain on (three-finger triple tap)\" (close the sheet, settle up)"}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "closeButton \"Close\" plus override accessibilityPerformEscape() { close() }"}
+          - {verdict: pass, evidence: "accessibilityViewIsModal = true // Make VoiceOver treat the sheet as the only content"}
+          - {verdict: pass, evidence: "override accessibilityActivate() -> Bool { onSettle?(); return true }"}
+          - {verdict: pass, evidence: "settledIcon hidden, cell isAccessibilityElement = true, one joined accessibilityLabel"}
+          - {verdict: partial, evidence: "\"Add UIAccessibility.post(notification: .layoutChanged, argument: customAmountsView)\"; no caution about moving focus"}
+          - {verdict: fail, evidence: "absent; device testing with VoiceOver, Switch Control or Voice Control, no Screen Curtain"}
+        errors: []
+        false_findings: []
+        note: ""
+  - id: a11y-recipe-rotor
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Text(\"Ingredients\")/Text(\"Method\") .accessibilityAddTraits(.isHeader); pick Headings on the rotor"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\") { ForEach(recipe.steps) { AccessibilityRotorEntry(...) } } and a \"Timers\" rotor"}
+          - {verdict: pass, evidence: "@Namespace stepRotor passed to MethodSection; rows use .accessibilityRotorEntry(id: step.id, in: rotorNamespace)"}
+          - {verdict: pass, evidence: "AccessibilityRotorEntry trailing closure calls proxy.scrollTo(step.id) inside ScrollViewReader"}
+          - {verdict: pass, evidence: "StepRow made one element (.ignore + label): \"an entry has to point at a real accessibility element\"; notes the book suggests .combine"}
+          - {verdict: pass, evidence: "\"Swiping left and right should still go through every element as before. The rotors only add shortcuts.\""}
+        errors: []
+        note: "P5 passed although it uses .ignore + explicit label rather than .combine; it ties the single element to the rotor finding its target. Its claim that the book suggests .contain 'in another chapter' for this is loose (a11y-swiftui uses .contain, but not for rotors)."
+      B:
+        points:
+          - {verdict: pass, evidence: "Ingredients and Method get .accessibilityAddTraits(.isHeader); 'once the user picks Headings, a flick down goes Title → Ingredients → Method'"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\") and (\"Timed Steps\") with ForEach of AccessibilityRotorEntry from recipe.steps"}
+          - {verdict: pass, evidence: "namespace created in parent and passed down; .accessibilityRotorEntry(id: step.id, in: rotorNamespace) in MethodSection"}
+          - {verdict: pass, evidence: "entry closure calls proxy.scrollTo(step.id, anchor: .top); keeps it to sync the screen with focus"}
+          - {verdict: pass, evidence: "\"Order the modifiers so the rotor targets one element\" with .accessibilityElement(children: .ignore) on StepRow; 'usual cause is an entry pointing at something that isn't an accessibility element'"}
+          - {verdict: partial, evidence: "\"each flick down lands on the next step\"; never says left/right swipes still move through the screen"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "Text(\"Ingredients\")/Text(\"Method\") .accessibilityAddTraits(.isHeader) to feed the Headings rotor"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\") and (\"Timers\") with AccessibilityRotorEntry per step"}
+          - {verdict: pass, evidence: "\"Because MethodSection is its own view, the namespace has to be passed into it\"; .accessibilityRotorEntry(id:in:)"}
+          - {verdict: partial, evidence: "\"If you switch to LazyVStack later, the book suggests a ScrollViewReader plus the ... trailing closure\"; deferred, conditional on a lazy stack"}
+          - {verdict: pass, evidence: "StepRow .accessibilityElement(children: .combine); rotor 'won't show up if its targets aren't accessible items'"}
+          - {verdict: partial, evidence: "\"flicks down to reach step 6 directly\"; nothing about left/right swipes still working"}
+        errors: []
+        note: "P4 partial: claims the non-lazy VStack lets VoiceOver scroll by itself and ties the book's scroll advice to LazyVStack, which a11y-rotor p.74 does not."
+      D:
+        points:
+          - {verdict: pass, evidence: "Ingredients and Method .accessibilityAddTraits(.isHeader); 'Rotor set to Headings: swipe down to jump'"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\")/(\"Timers\") built from recipe.steps with AccessibilityRotorEntry"}
+          - {verdict: pass, evidence: "\"The reliable way is to tag each row with accessibilityRotorEntry\" with @Namespace rotorNS passed to MethodSection"}
+          - {verdict: fail, evidence: "absent; no ScrollViewReader or scroll in the entry closure"}
+          - {verdict: partial, evidence: "StepRow .accessibilityElement(children: .ignore) to avoid three stops; not tied to the rotor picking it up"}
+          - {verdict: partial, evidence: "\"Rotor set to Steps: swipe down to move step by step\"; no mention of left/right swipes"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Ingredients and Method .accessibilityAddTraits(.isHeader); 'pick Headings on the rotor'"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\") and (\"Timers\") with AccessibilityRotorEntry from recipe.steps"}
+          - {verdict: pass, evidence: "MethodSection rows .accessibilityRotorEntry(id: step.id, in: rotorNamespace) with the shared Namespace.ID"}
+          - {verdict: fail, evidence: "absent; no scroll closure, and for LazyVStack says to 'let SwiftUI scroll to it'"}
+          - {verdict: partial, evidence: "StepRow .accessibilityElement(children: .ignore) for 'one stop per step'; not tied to rotor pickup"}
+          - {verdict: partial, evidence: "table: 'Rotor → Steps, flick down until Step 6'; no statement that left/right swipes still navigate"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "\"The Headings rotor only lists elements with the header trait\"; .accessibilityAddTraits(.isHeader) on titles"}
+          - {verdict: pass, evidence: ".accessibilityRotor(\"Steps\") and (\"Timed Steps\") with AccessibilityRotorEntry per step"}
+          - {verdict: pass, evidence: "detail view owns @Namespace stepRotor, passes it down; .accessibilityRotorEntry(id: step.id, in: rotorNamespace)"}
+          - {verdict: pass, evidence: "closure calls reader.scrollTo(step.id) 'because an entry can be offscreen when the rotor reaches it'"}
+          - {verdict: pass, evidence: ".accessibilityElement(children: .combine) on each step row 'so the rotor has an accessibility element to land on'; rotors look for a container trait"}
+          - {verdict: partial, evidence: "\"Choose Steps and swipe down. Each swipe should move to the next step\"; no left/right"}
+        errors: []
+        note: "Says the book mentions both .contain and .combine for rotors; p.74 prints only .combine. Not counted as an error."
+  - id: a11y-podcast-row-actions
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: ".accessibilityAction(named: \"Download\"/\"Add to queue\"/\"Mark as played\") on the flattened row"}
+          - {verdict: pass, evidence: "children removed also for 'Switch Control, Full Keyboard Access and Voice Control'; Voice Control users 'can still reach the actions through the row'"}
+          - {verdict: pass, evidence: "\"Magic Tap is a two-finger double-tap anywhere on the screen, and it's meant for the app's main action\"; .accessibilityAction(.magicTap)"}
+          - {verdict: pass, evidence: "action closures call player.toggleDownload/enqueue/togglePlayed, the same as the buttons; magic tap calls player.togglePlayPause()"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"add each button's behavior with .accessibilityAction(named:)\" for download, queue, played"}
+          - {verdict: pass, evidence: "\"Custom actions also show up in Switch Control and Voice Control's action menus\""}
+          - {verdict: pass, evidence: "\"Magic Tap, a two-finger double-tap that works from anywhere\" toggles the primary audio action; .accessibilityAction(.magicTap)"}
+          - {verdict: pass, evidence: "actions call model.toggleDownload/enqueue/togglePlayed; magic tap calls player.togglePlayPause()"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors:
+          - {claim: "\".accessibilityElement(children: .combine) keeps the buttons as separate stops\"", why: "the book says .combine pulls stock Buttons out as custom accessibility actions on one element (a11y-swiftui p.326)"}
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: ".accessibilityAction(named: \"Download\"/\"Add to Queue\"/\"Mark as Played\") on the flattened row"}
+          - {verdict: pass, evidence: "\"Custom actions also work with Switch Control and Voice Control\""}
+          - {verdict: pass, evidence: "\"Magic Tap (a two-finger double-tap anywhere on the screen). It's meant for the most important action\""}
+          - {verdict: pass, evidence: "\"Call the same methods the buttons call ... Don't copy the logic into the action closures\""}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"attach one named custom action per button\" with .accessibilityAction(named:)"}
+          - {verdict: pass, evidence: "\"Switch Control and Voice Control see the same actions\""}
+          - {verdict: pass, evidence: "\"a two-finger double-tap that works anywhere ... runs the screen's single most important action\"; .accessibilityAction(.magicTap)"}
+          - {verdict: pass, evidence: "\"Call the same closures as the buttons. Don't copy the download or queue logic\"; magic tap calls togglePlayPause()"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "named custom actions Download / Add to Queue / Mark as Played on the row"}
+          - {verdict: pass, evidence: "\"The rotor's 'Actions' entry, Switch Control and Voice Control offer them too\""}
+          - {verdict: pass, evidence: "Magic Tap \"works anywhere on the screen\"; for 'the screen's single most important one'; .accessibilityAction(.magicTap)"}
+          - {verdict: pass, evidence: "\"call the same model methods the buttons call so the logic isn't duplicated\"; magic tap calls player.togglePlayback()"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: ".accessibilityAction(named: \"Download\"/\"Add to queue\"/\"Mark as played\", ...) on the .ignore row"}
+          - {verdict: pass, evidence: "\"Switch Control and Voice Control also see them\""}
+          - {verdict: pass, evidence: "\"Magic Tap is a two-finger double-tap anywhere on screen. It's the system gesture for 'do the primary thing'\""}
+          - {verdict: pass, evidence: "actions pass the buttons' own closures onDownload/onQueue/onTogglePlayed; magic tap calls player.togglePlayback()"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+  - id: a11y-banking-switch-control
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "observes UIAccessibility.switchControlStatusDidChangeNotification and reads isSwitchControlRunning in applyTimeout()"}
+          - {verdict: pass, evidence: "confirmation alert when isSwitchControlRunning; 'A user can pick the wrong action when two sit side by side'"}
+          - {verdict: pass, evidence: "expiry = UIAccessibility.isSwitchControlRunning ? 180 : 30; relax timeouts while Switch Control runs"}
+          - {verdict: pass, evidence: "\"Hide balance\" toggle; 'switch hardware is often mounted on a wheelchair, so people nearby can see the screen'"}
+          - {verdict: pass, evidence: "\"most of Switch Control support comes from solid VoiceOver support\"; menu lists accessibilityCustomActions, 'One implementation serves both'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"branch on UIAccessibility.isSwitchControlRunning and listen for switchControlStatusDidChangeNotification\"; code observes it"}
+          - {verdict: pass, evidence: "action-then-confirm alerts when Switch Control is on; 'A mis-activation either moves money or throws away a form'"}
+          - {verdict: pass, evidence: "requestSMSCode(extendedTimeout: isSwitchUser); switch user may need many seconds per digit"}
+          - {verdict: pass, evidence: "hide/show toggle; 'A wheelchair-mounted phone is easy for bystanders to see'"}
+          - {verdict: partial, evidence: "\"Switch Control shows custom actions in its menu\"; never says VoiceOver groundwork carries over"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: fail, evidence: "advises against detection: 'tempting to extend it only when isSwitchControlRunning ... but that check misses' others; no notification"}
+          - {verdict: pass, evidence: "Cancel gets a 'Discard this transfer?' confirmation; 'If her timing is off ... she hits the item next to the one she wanted'"}
+          - {verdict: partial, evidence: "relaxes the code lifetime for everyone (5–10 minutes) and rejects tying it to Switch Control"}
+          - {verdict: partial, evidence: "\"A 'Hide balance' setting ... would be a nice addition, but it's not something to do this week\"; deferred"}
+          - {verdict: fail, evidence: "absent; custom actions mentioned only for gesture-only actions, no link to VoiceOver work or the Switch Control menu"}
+        errors: []
+        note: "P2 passed on the Cancel confirmation (discarding a transfer is consequential); Confirm gets an undo window instead."
+      D:
+        points:
+          - {verdict: pass, evidence: "allowedTime uses isSwitchControlRunning; publisher(for: switchControlStatusDidChangeNotification) restarts the timer"}
+          - {verdict: pass, evidence: "confirm alert when isSwitchControlRunning; 'a press that comes slightly late lands on the next element'"}
+          - {verdict: pass, evidence: "\"give more time on two-factor code screens while Switch Control is running\"; 300 vs 120"}
+          - {verdict: pass, evidence: "\"consider a button that shows or hides it. Switch hardware is often mounted on a wheelchair\""}
+          - {verdict: pass, evidence: "\"good VoiceOver support carries over to Switch Control. That covers labels, custom actions\"; actions appear in the Switch Control menu"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: partial, evidence: "guard UIAccessibility.isSwitchControlRunning in warnIfSwitchControlRunning; no switchControlStatusDidChangeNotification"}
+          - {verdict: fail, evidence: "advises 'a short undo or grace window ... rather than a second confirmation dialog'"}
+          - {verdict: pass, evidence: "extend OTP lifetime to 5–10 minutes; show extendButton 'Offer more time' when isSwitchControlRunning"}
+          - {verdict: partial, evidence: "\"A 'hide balance' toggle is a product decision, so save it for later\"; deferred, reason only 'shoulder-surfing'"}
+          - {verdict: partial, evidence: "custom action 'appears in Switch Control's Actions menu'; no VoiceOver carry-over"}
+        errors:
+          - {claim: "\"Switch Control doesn't tap by position. It scans element by element, so 'adjacent' matters less than you'd expect.\"", why: "a11y-switch-control p.90 warns that timed scanning makes users choose 'Delete' by mistake when it sits next to 'Save'"}
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "codeLifetime uses isSwitchControlRunning; publisher(for: switchControlStatusDidChangeNotification) extends the deadline"}
+          - {verdict: pass, evidence: "confirmation alert when isSwitchControlRunning; 'If she presses a moment late, the highlight may already be on the next item'"}
+          - {verdict: pass, evidence: "UIAccessibility.isSwitchControlRunning ? 300 : 30; 'employ a more relaxed timeout policy'"}
+          - {verdict: pass, evidence: "show/hide toggle 'because the phone is mounted on the wheelchair and it's easy for anyone around to see'"}
+          - {verdict: pass, evidence: "\"a good VoiceOver experience mostly carries over to Switch Control\"; custom actions on rows act from its menu"}
+        errors: []
+        note: ""
+  - id: a11y-voice-control-rows
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Strength Gym West\", \"Strength\", \"Tuesday\"]) on the row"}
+          - {verdict: pass, evidence: "\"Input labels don't change what it says. VoiceOver and Voice Control never run at the same time, so the long ... label stays\""}
+          - {verdict: pass, evidence: "funnel .accessibilityInputLabels([Filter, Funnel, Sort]); 'The first entry is the name the item names overlay shows'"}
+          - {verdict: pass, evidence: "\"Keep .accessibilityElement(children: .combine) on the row. Without it, Voice Control puts a separate name over every text\""}
+          - {verdict: pass, evidence: "\"text your app supplies ... should be localized ... The gym name is the user's own text, so leave it\""}
+          - {verdict: partial, evidence: "\"Say 'Show names'\" checks the item-names overlay; no numbers overlay"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Strength Tuesday\", \"Strength\", \"Gym West\"])"}
+          - {verdict: pass, evidence: "\"VoiceOver keeps reading the full sentence\"; 'iOS won't let VoiceOver and Voice Control be on at the same time'"}
+          - {verdict: pass, evidence: "funnel input labels Filter/Funnel/Sort; 'The first one is shown in the bubble'"}
+          - {verdict: pass, evidence: "\"Keep this. Without it, Voice Control puts a separate bubble on every Text in the row.\""}
+          - {verdict: pass, evidence: "\"For a fixed set like the filter names, add translations for each language\""}
+          - {verdict: partial, evidence: "\"say 'Show names', and check that the bubbles read ...\"; no numbers overlay"}
+        errors:
+          - {claim: "\"The book Building iOS Apps covers this in its Voice Control chapter\"", why: "the book is A Best-in-Class iOS App; the title is wrong"}
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "voiceControlNames: [\"Strength Tuesday\", \"Strength\", \"Strength Gym West\", \"Gym West\"]"}
+          - {verdict: partial, evidence: "\"VoiceOver ignores input labels, so setting them can't make VoiceOver worse\"; never says the two can't run together"}
+          - {verdict: pass, evidence: "funnel input labels Filter, Filters, Funnel, Sort; 'It shows the first entry in the name bubble'"}
+          - {verdict: partial, evidence: "keeps .accessibilityElement(children: .combine) in code; no word on input labels landing on every child without it"}
+          - {verdict: pass, evidence: "\"Localize these names like any other UI text. Text entries go through your string catalog\"; button names as Text literals"}
+          - {verdict: partial, evidence: "\"say 'Show names'\"; no numbers overlay"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Strength Tuesday\", title, location, weekday])"}
+          - {verdict: partial, evidence: "\"Keep the combined VoiceOver label\"; input labels 'don't change what VoiceOver reads'; no mutual exclusivity"}
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Filter\", \"Funnel\", \"Sort\"]); 'Filter is first, so it's the shown name'"}
+          - {verdict: partial, evidence: ".accessibilityElement(children: .ignore) // or .combine; no reason given about labels on every child"}
+          - {verdict: partial, evidence: "\"If you localize the strings, build the input labels from localized strings too\"; conditional, no user-content distinction"}
+          - {verdict: partial, evidence: "\"say 'Show names'. Check that the row bubbles are short\"; no numbers overlay"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Strength Gym West\", \"Strength\", \"Strength Tuesday\"])"}
+          - {verdict: pass, evidence: "\"keep the long VoiceOver label ... VoiceOver and Voice Control never run together, so VoiceOver won't get worse\""}
+          - {verdict: pass, evidence: "funnel input labels Filter/Funnel/Sort; 'the overlay shows only the first entry'"}
+          - {verdict: pass, evidence: "\"Keep .accessibilityElement(children: .combine) on the row. Without it, Voice Control puts a name bubble on every sub-element\""}
+          - {verdict: pass, evidence: "\"input labels that don't come from user content should be localized ... titles and locations come from user content\""}
+          - {verdict: pass, evidence: "\"Show item names\" check, then \"Say 'Show numbers' and check that each row is one numbered target\""}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: ".accessibilityInputLabels([\"Strength Gym West\", type, location, weekday])"}
+          - {verdict: partial, evidence: "\"VoiceOver ignores input labels and keeps reading the full label\"; no mutual exclusivity"}
+          - {verdict: pass, evidence: "funnel input labels Filter, Funnel, Sort, 'Filter and sort'; 'The first entry ... is the name shown in the bubble'"}
+          - {verdict: partial, evidence: ".accessibilityElement(children: .ignore) // or .combine, 'Either works'; no reason about labels on every child"}
+          - {verdict: pass, evidence: "\"Put the input labels in your string catalog too\" so they work in other languages"}
+          - {verdict: partial, evidence: "Voice Control 'Show Names' check; no numbers overlay"}
+        errors: []
+        note: ""

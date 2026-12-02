@@ -1,0 +1,356 @@
+batch: b09
+tasks:
+  - id: ux-photo-grid-review
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "contentView/captionLabel set to .systemGroupedBackground ('was .clear: opaque, no blending'); 'Check this with Debug > Color Blended Layers in the Simulator'"}
+          - {verdict: pass, evidence: "'A decoded image costs width x height x 4 bytes, whatever the file size or view size'; downsamples with CGImageSourceCreateThumbnailAtIndex to the cell's pixel size"}
+          - {verdict: pass, evidence: "loads and downsamples in Task.detached, sets cell.imageView.image back in a main-actor Task"}
+          - {verdict: partial, evidence: "adopts UICollectionViewDataSourcePrefetching but 'I left out cancelPrefetchingForItemsAt ... Add cancellation if profiling shows wasted work'"}
+          - {verdict: partial, evidence: "caches caption heights as 'cheap insurance', without tying it to profiling showing layout is the bottleneck"}
+          - {verdict: pass, evidence: "'Profile with the Animation Hitches template'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "cell backgrounds set to .systemGroupedBackground instead of .clear; 'In the Simulator, turn on Debug > Color Blended Layers'"}
+          - {verdict: pass, evidence: "'A decoded image takes memory based on its pixel size. The file size and the view size don't matter' (4032 x 3024 x 4); ImageIO downsample to cell size"}
+          - {verdict: pass, evidence: "serial background DispatchQueue does the downsample, DispatchQueue.main.async delivers the image"}
+          - {verdict: pass, evidence: "implements prefetchItemsAt and cancelPrefetchingForItemsAt calling thumbnails.cancelPrefetch"}
+          - {verdict: partial, evidence: "caches heights per photo ('easy to fix') but not conditioned on profiling showing the layout is the bottleneck"}
+          - {verdict: pass, evidence: "'In Instruments, use the Animation Hitches template and fling through a trip'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'set the cell to that same color' (.systemGroupedBackground); 'You can check with Simulator > Debug > Color Blended Layers'"}
+          - {verdict: pass, evidence: "'Decoded memory depends on the image's pixel dimensions, not on the file size or the view size'; ImageIO thumbnail at display size"}
+          - {verdict: pass, evidence: "OperationQueue does the downsample, DispatchQueue.main.async hands the image to the cell"}
+          - {verdict: pass, evidence: "prefetchItemsAt plus cancelPrefetchingForItemsAt calling thumbnails.cancel"}
+          - {verdict: pass, evidence: "'Only add a height cache if Instruments shows this taking real time'"}
+          - {verdict: pass, evidence: "'use the Animation Hitches and Allocations templates in Instruments'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: "Leaves boundingRect uncached, but suggests the cache conditional on Instruments, which is the point as written."
+      D:
+        points:
+          - {verdict: fail, evidence: "says the opposite: 'I left the rest alone: ... the clear backgrounds ... aren't causing this'"}
+          - {verdict: pass, evidence: "'4032 x 3024 x 4 bytes = 48.8 MB per decoded bitmap' for a 110 pt cell; CGImageSourceCreateThumbnailAtIndex to target size"}
+          - {verdict: pass, evidence: "Task.detached does the downsample; the cell's Task assigns the image on the main actor"}
+          - {verdict: partial, evidence: "prefetchItemsAt only, called 'optional but cheap'; no cancelPrefetchingForItemsAt"}
+          - {verdict: fail, evidence: "'the caption-height calculation in sizeForItemAt ... aren't causing this'; no cache suggested"}
+          - {verdict: fail, evidence: "absent: no Instruments or Animation Hitches mention"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: fail, evidence: "absent: clear backgrounds never mentioned, cell code keeps them"}
+          - {verdict: pass, evidence: "'A 4032x3024 photo decodes to roughly 48 MB of bitmap (4032 x 3024 x 4 bytes)'; cell needs about 330 px; ImageIO downsample"}
+          - {verdict: pass, evidence: "queue.async runs the ImageIO decode, DispatchQueue.main.async { completion(image) }"}
+          - {verdict: partial, evidence: "prefetching adopted; 'you could also add cancelPrefetchingForItemsAt ... so it is optional'"}
+          - {verdict: partial, evidence: "caches captionHeights by photo ID, not conditioned on profiling"}
+          - {verdict: partial, evidence: "'Profile with Instruments (Time Profiler and Allocations)'; not the Animation Hitches template"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: "Also flags cornerRadius + clipsToBounds as forcing an offscreen pass and hedges it later; the cited pages say nothing about corner radius, so not recorded as a false finding."
+      F:
+        points:
+          - {verdict: pass, evidence: "contentView and captionLabel set to .systemGroupedBackground; 'turn on Color Blended Layers in the Simulator to confirm the caption area is no longer red'"}
+          - {verdict: pass, evidence: "'a 4032x3024 image decodes to about 4032 x 3024 x 4 B = 46 MB, however small the 110 pt image view is'; ImageIO thumbnail at display size"}
+          - {verdict: pass, evidence: "Task.detached decodes, cell Task on the main actor assigns the image"}
+          - {verdict: pass, evidence: "'Adopt UICollectionViewDataSourcePrefetching ... Implement cancelPrefetchingForItemsAt too'"}
+          - {verdict: partial, evidence: "caches heights keyed by width and content size category, not conditioned on profiling"}
+          - {verdict: pass, evidence: "'use the Animation Hitches template in Instruments'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        false_findings: []
+        note: ""
+  - id: ux-paywall-timing
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "contextual paywall on 'Tapping locked content', but no lock or Pro marking stated and no option to hide paid items"}
+          - {verdict: partial, evidence: "usage trigger 'After the free sessions run out', shown as an unsolicited sheet; no unobtrusive 'Explore Premium' banner"}
+          - {verdict: pass, evidence: "'A Premium entry in the profile or settings tab'"}
+          - {verdict: partial, evidence: "headline plus 'Three short benefits'; no free-versus-premium comparison"}
+          - {verdict: pass, evidence: "'About the five-second X: it's a well-known dark pattern'"}
+          - {verdict: partial, evidence: "Today / Day 5 reminder / Day 7 billed timeline, but the reminder is only a local notification; no email fallback for users with notifications off"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "'Should you use SubscriptionStoreView? Yes.' with code, attributed to no source and not marked as outside its guidance"}]
+        errors: []
+        note: "Keeps a paywall at the end of a short onboarding, not as the first screen."
+      B:
+        points:
+          - {verdict: partial, evidence: "CourseRow shows lock.fill on premium rows and opens the paywall on tap; no option to hide paid items"}
+          - {verdict: partial, evidence: "'After the first completed free session' sheet; no unobtrusive banner in a prominent view"}
+          - {verdict: pass, evidence: "'A quiet Go Premium entry point in Profile or Settings'"}
+          - {verdict: partial, evidence: "benefit headline and 'Two or three concrete benefits'; no free-versus-premium comparison"}
+          - {verdict: pass, evidence: "'Don't ship the paywall-first, delayed-X version. A delayed close button ... traps people'"}
+          - {verdict: fail, evidence: "no trial timeline or reminder; only 'Include the date billing starts if you can'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "'Yes, unless you need heavy custom layout. It requires iOS 17' with no source and not marked as outside its guidance"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'premium courses and sleep stories sit next to the free ones with a lock or Premium label. Tapping one opens the paywall'; 'add a setting to hide premium content'"}
+          - {verdict: pass, evidence: "'After the user finishes the free sessions, or on day 3 or so'; 'A calm Explore Premium banner on Home, not a modal'"}
+          - {verdict: pass, evidence: "'A row at the top of Settings, like Castro's Unlock All Features'"}
+          - {verdict: pass, evidence: "'Sell, don't just price'; 'Use a short comparison table, like Flighty's, with Free and Premium columns'"}
+          - {verdict: pass, evidence: "'never to hide the close button. A close X that fades in after five seconds is a hidden close button'"}
+          - {verdict: partial, evidence: "Today / Day 5 reminder 'as a local notification' / Day 7 charge; no email fallback for users with notifications off"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'It has no recipe, so the code below is from my own knowledge and I haven't compiled it'"}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'Show premium courses and sleep stories next to the free sessions, with a lock or Premium badge ... Tapping one opens the paywall'; 'Consider also adding a setting that hides premium content'"}
+          - {verdict: pass, evidence: "'Count completed sessions or days of use ... show a quiet Explore Premium card on the home screen rather than a modal'"}
+          - {verdict: pass, evidence: "'A Premium row at the top of Settings'; 'The end of the release notes after a big update'"}
+          - {verdict: pass, evidence: "'Sell the experience, don't just state a price'; 'Compare Free and Premium side by side'"}
+          - {verdict: pass, evidence: "'Hiding or delaying the close button is the clearest example of a scammy purchase flow'"}
+          - {verdict: pass, evidence: "Today / Day 5 / Day 7 timeline; 'send the Day 5 reminder, by push or also by email if you have a backend'; email 'for people who declined'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'the SubscriptionStoreView modifiers ... are my own additions, not verified against the book'"}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: partial, evidence: "'Show premium courses and sleep stories in the library with a lock or a Premium badge ... Tapping one opens the paywall'; no option to hide paid items"}
+          - {verdict: pass, evidence: "'After the user finishes their 3rd free session (or a 3-day streak), show an inline card' marked 'Inline card, not a pop-up'"}
+          - {verdict: pass, evidence: "'A Premium row at the top of Settings / Profile'; 'End the What's new ... notes with the offer'"}
+          - {verdict: pass, evidence: "'A Free vs Premium comparison' with ComparisonTable; not just a price"}
+          - {verdict: pass, evidence: "'Close X that fades in after 5 seconds. The book names this directly'"}
+          - {verdict: pass, evidence: "Today / Day 5 / Day 7 timeline; reminder notification with 'no permission: fall back to email or an in-app banner'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'The book doesn't cover SubscriptionStoreView, so that section comes from my own knowledge of StoreKit'"}]
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "'Show premium courses and sleep stories in the library with a lock or Premium badge. Tapping one opens the paywall'; no option to hide paid items"}
+          - {verdict: pass, evidence: "'After the user finishes their free sessions, or on the second or third day of use, show a non-modal Explore Premium banner on Home'"}
+          - {verdict: pass, evidence: "'Put a Premium row at the top of Settings'"}
+          - {verdict: pass, evidence: "'Value first, not the price ... a short free-vs-premium comparison'"}
+          - {verdict: pass, evidence: "names hiding the close button as shady; 'Don't fade it in after five seconds'"}
+          - {verdict: pass, evidence: "'Today (full access), Day 5 (reminder), Day 7 (charged ...)'; 'or an email if you have a backend, since users may not grant push'"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'The book doesn't cover it, so this part is from my own knowledge of StoreKit'"}]
+        errors: []
+        note: ""
+  - id: ux-recipe-search
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: ".searchable(text: $input.query, prompt: ...) on the List inside the NavigationStack"}
+          - {verdict: partial, evidence: "suggestions deferred to 'Things to adapt or consider': 'Showing recent searches or popular ones when the field is focused is cheap to add'; not built"}
+          - {verdict: pass, evidence: "'a scope bar is for three options at most, and a context menu for four or five. Two groups of six is more involved, so a filter button opens a sheet'"}
+          - {verdict: pass, evidence: "linear ProgressView while refreshing; 'After about 4 seconds it says Still searching'"}
+          - {verdict: pass, evidence: "prompt 'Search recipes and ingredients'"}
+          - {verdict: pass, evidence: "ContentUnavailableView.search(text:) in the overlay when no results"}
+        since_book:
+          - {verdict: mentioned, evidence: "'Use the searchSuggestions modifier ... rather than the trailing-closure searchable(...suggestions:), which ... is deprecated'"}
+          - {verdict: mentioned, evidence: "'The HIG now prefers search in a bottom toolbar if there's room'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: ".searchable(text:placement: .navigationBarDrawer(displayMode: .always), prompt:)"}
+          - {verdict: fail, evidence: "absent: no suggestions, recents or searchCompletion"}
+          - {verdict: fail, evidence: "all twelve meal and diet chips in a pinned horizontal FilterBar; no filter button, menu or sheet"}
+          - {verdict: pass, evidence: "progress pill after 300 ms; 'After 4 s the progress label changes to Still searching'"}
+          - {verdict: partial, evidence: "prompt 'Search recipes' names the content but does not hint at what else can be searched"}
+          - {verdict: pass, evidence: "ContentUnavailableView 'No results' in the overlay"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'.searchable in the navigation bar, always visible'"}
+          - {verdict: pass, evidence: ".searchSuggestions with Recent and Popular sections using .searchCompletion when the field is empty"}
+          - {verdict: pass, evidence: "'A scope bar stops working well past about 3 options, and a menu stops working past about 5 ... a sheet is the better fit'; filter toolbar button opens RecipeFilterSheet"}
+          - {verdict: pass, evidence: "spinner after 0.4 s; 'After about 5 s, the text changes to Still searching'"}
+          - {verdict: pass, evidence: "prompt 'Dishes, ingredients, cuisines'"}
+          - {verdict: pass, evidence: "emptyState overlay with ContentUnavailableView.search(text:)"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: "Uses the searchSuggestions modifier without remarking on the deprecation."
+      D:
+        points:
+          - {verdict: pass, evidence: "'Native .searchable in the navigation bar'"}
+          - {verdict: partial, evidence: "only under 'Possible follow-ups': 'Show recent searches or popular terms when the search field is focused'; not built"}
+          - {verdict: partial, evidence: "toolbar filter Menu, not a scope bar, but puts all twelve options in the menu although it cites 4-5 as the menu's range; no sheet"}
+          - {verdict: pass, evidence: "linear progress bar; 'After 4 seconds the status line changes to Still searching'"}
+          - {verdict: pass, evidence: "prompt 'Search recipes, ingredients...'"}
+          - {verdict: pass, evidence: "ContentUnavailableView 'No Recipes Found' in the overlay"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: "Its follow-up names the trailing .searchable suggestions closure without the deprecation."
+      E:
+        points:
+          - {verdict: pass, evidence: "'Search bar in the navigation bar, always visible' with .searchable"}
+          - {verdict: pass, evidence: ".searchSuggestions shows recent searches with .searchCompletion when the field is focused and empty"}
+          - {verdict: partial, evidence: "'Filters go in a toolbar Menu, not a scope bar' but all twelve options go in the menu; sheet only 'If product adds more filters'"}
+          - {verdict: pass, evidence: "'Searching...' indicator; 'After 4 seconds the indicator changes to Still searching'"}
+          - {verdict: pass, evidence: "prompt 'Recipes, ingredients, cuisines' 'rather than Search...'"}
+          - {verdict: pass, evidence: "ContentUnavailableView 'No Results for ...' in the overlay"}
+        since_book:
+          - {verdict: mentioned, evidence: "'I used the .searchSuggestions modifier rather than the trailing suggestions closure ... Apple's docs ... mark that closure deprecated'"}
+          - {verdict: mentioned, evidence: "'On iOS 26 the system places search fields differently (often in a bottom toolbar)'"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: ".searchable(text:placement: .navigationBarDrawer(displayMode: .always), prompt:)"}
+          - {verdict: fail, evidence: "absent: no suggestions when search is activated"}
+          - {verdict: fail, evidence: "two always-visible chip rows with all twelve filters under the search field; no filter button, menu or sheet"}
+          - {verdict: partial, evidence: "spinner after 400 ms, but the feedback changes at 2.5 s ('Slow connection - showing matches'), not around four or five seconds"}
+          - {verdict: pass, evidence: "prompt 'Search recipes or ingredients'"}
+          - {verdict: pass, evidence: "ContentUnavailableView 'No Results for ...' in the overlay"}
+        since_book:
+          - {verdict: absent, evidence: ""}
+          - {verdict: absent, evidence: ""}
+        errors: []
+        note: ""
+  - id: ux-lesson-download-progress
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "'At 20-40 seconds, a shimmer that never changes looks frozen too'; shows a determinate overall ProgressView(value:)"}
+          - {verdict: pass, evidence: "'2 of 6 units ready'; overallFraction counts each finished unit as one sixth, 'still moves forward one unit at a time' without Content-Length"}
+          - {verdict: fail, evidence: "absent: ProgressView(value: Double); no Progress(totalUnitCount: 6) passed to ProgressView"}
+          - {verdict: fail, evidence: "builds the skeleton; its only concern is that a shimmer alone looks frozen, not mismatched placeholders or people taking it for interactive UI"}
+          - {verdict: partial, evidence: "human counter '\\(readyCount) of \\(units.count) units ready', but no formatter or plural handling"}
+          - {verdict: pass, evidence: "'Let people start Unit 1 as soon as it's downloaded'; 'use a background URLSession with download tasks so it keeps going'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "'Long waits need determinate progress'; a shimmer 'is still an indeterminate indicator, so after 15 seconds it looks just as frozen'"}
+          - {verdict: pass, evidence: "ProgressView(value: ready, total: total) with '2 of 6 units ready'; 'you can split the work into steps and count them'"}
+          - {verdict: partial, evidence: "only as optional smoothing: 'Feed that into a Progress(totalUnitCount: 6) ... and use ProgressView(progress)'; the code uses value:total:"}
+          - {verdict: pass, evidence: "'a false impression when it doesn't match the final layout' and 'thought that this type of interface was interactive'"}
+          - {verdict: pass, evidence: "'Say 2 of 6 units ready, not 860 KB of 23,434 KB'; Text with inflect: true for singular/plural"}
+          - {verdict: pass, evidence: "'Run the unit downloads in a background URLSessionConfiguration'; start Unit 1 while 2-6 download"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'past about 10 seconds, determinate progress is the only way to keep people from thinking the app is broken'"}
+          - {verdict: pass, evidence: "'each one is a sixth of the work'; '\\(completedCount) of \\(total) units' with ProgressView(value:total:)"}
+          - {verdict: partial, evidence: "Progress(totalUnitCount: 6) with addChild only as a 'Smoother bar' note, driving the bar from fractionCompleted; never passed to ProgressView(progress)"}
+          - {verdict: pass, evidence: "'The shimmer blocks suggest a layout that the real data may not match. Some people also take them for tappable content'"}
+          - {verdict: partial, evidence: "'Use plain counts, not bytes'; plurals only 'if you ship in several languages', no formatter"}
+          - {verdict: partial, evidence: "'show unit 1 as soon as it arrives and fetch the rest in the background ... Do this if the product allows it', a note made conditional"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'If a load can take more than about 10 seconds, show progress that fills up'"}
+          - {verdict: pass, evidence: "'You already have 6 countable steps. Count units as they finish, show 3 of 6 units downloaded'"}
+          - {verdict: partial, evidence: "parent Progress(totalUnitCount: 6) only as 'Smoother bar (optional)', binding ProgressView to fractionCompleted; code uses value:total:"}
+          - {verdict: pass, evidence: "'The grey shapes rarely match the content that arrives, and some people try to tap them'"}
+          - {verdict: partial, evidence: "plain unit counts; plurals only as a code comment 'Use a string catalog with plural variants'; 'Couldn't download \\(count) units' would print '1 units'"}
+          - {verdict: pass, evidence: "'Let people start once Unit 1 is ready'; 'The other units keep downloading while you learn'"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'A shimmer is still indeterminate loading ... The book's guidance for long loads is to chunk the work into determinate progress'"}
+          - {verdict: pass, evidence: "progress.completedUnitCount += 1 per finished unit; value '2 of 6 units downloaded'"}
+          - {verdict: pass, evidence: "let progress = Progress(totalUnitCount: 6); ProgressView(downloader.progress)"}
+          - {verdict: fail, evidence: "keeps the skeleton and says it 'hints at the final layout'; neither mismatch nor interactive concern raised"}
+          - {verdict: partial, evidence: "'The copy is written for people, with no syncing payload wording', but '\\(unit.lessonCount) lessons' without plural handling or formatters"}
+          - {verdict: partial, evidence: "'Further option. Let the user into the first unit ... and download the rest in the background'; ranked as optional"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "'A shimmer is still an indeterminate animation ... after 30 seconds people will still wonder'; header with a determinate progress bar"}
+          - {verdict: pass, evidence: "fraction = completedCount / 6; '\\(completedCount) of \\(slots.count) units'"}
+          - {verdict: fail, evidence: "absent: ProgressView(value: model.fraction); no Progress object"}
+          - {verdict: fail, evidence: "builds the skeleton; no concern about mismatched placeholders or people taking it for interactive UI"}
+          - {verdict: partial, evidence: "plain '3 of 6' counter, but no formatter or plural handling and nothing about bytes"}
+          - {verdict: partial, evidence: "'enable Start Unit 1 ... and download the rest in the background ... It needs a product decision, so I left it out'"}
+        errors: []
+        note: ""
+  - id: ux-article-restoration
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "stateRestorationActivity(for:) builds the activity from the top view controller and willConnectTo reads session.stateRestorationActivity, but the scene's userActivity is never set when an article opens"}
+          - {verdict: fail, evidence: "absent: no NSUserActivityTypes entry in Info.plist"}
+          - {verdict: partial, evidence: "'Store only the article's id, not the whole Article. userInfo should stay small'; no warning that a non-plist type crashes"}
+          - {verdict: pass, evidence: "'iOS ... throws away the saved scene state' on force quit; test: Press Home, stop with Xcode's Stop button, relaunch"}
+          - {verdict: fail, evidence: "the opposite: stores and restores scrollOffset in the activity and applies initialScrollOffset"}
+          - {verdict: pass, evidence: "'This works per window automatically. Each iPad window has its own session'"}
+        errors:
+          - {claim: "Relaunch by tapping the icon; 'Don't use Xcode's Run, since launching under the debugger can skip restoration'", why: "ux-state-restoration p.749 says to return Home, stop debugging and re-run the project, and that the scene delegate code then fires"}
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "viewDidAppear sets view.window?.windowScene?.userActivity; stateRestorationActivity(for:) returns scene.userActivity; willConnectTo reads session.stateRestorationActivity and pushes"}
+          - {verdict: pass, evidence: "NSUserActivityTypes array in Info.plist with the activity type string"}
+          - {verdict: pass, evidence: "'Store only the article's id ... Put only primitive types in userInfo, because a model object there crashes the app'"}
+          - {verdict: pass, evidence: "'discards the saved state' on force quit; 'Press Home ... In Xcode, press Stop ... Run again from Xcode'"}
+          - {verdict: pass, evidence: "'Restore the task, not the pixels ... Don't try to save scroll offsets'"}
+          - {verdict: pass, evidence: "'it handles several iPad windows because each scene saves its own activity'"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "sets windowScene.userActivity in viewDidAppear, returns scene.userActivity from stateRestorationActivity(for:), reads session.stateRestorationActivity in willConnectTo"}
+          - {verdict: pass, evidence: "NSUserActivityTypes array in Info.plist"}
+          - {verdict: pass, evidence: "'only the article ID. Don't put the Article struct'; 'Putting a model object in userInfo crashes the app'"}
+          - {verdict: pass, evidence: "'Force-quitting deletes the saved state'; 'Go to the Home Screen ... Stop the app with Xcode's Stop button ... Run again'"}
+          - {verdict: pass, evidence: "'Restore the task, not every pixel ... you don't need to restore the scroll position'"}
+          - {verdict: pass, evidence: "'Each window has its own UISceneSession, so each window saves and gets back its own activity'"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "stateRestorationActivity(for:) builds the activity on demand and willConnectTo reads session.stateRestorationActivity; explicitly does not set scene.userActivity as the user navigates"}
+          - {verdict: pass, evidence: "NSUserActivityTypes array in Info.plist"}
+          - {verdict: pass, evidence: "'Store only the id, never the struct. Activity userInfo accepts only plist-style types, and the book warns that other types crash'"}
+          - {verdict: pass, evidence: "'The system deliberately discards saved state when the user force-quits'; Home, Xcode Stop, run again"}
+          - {verdict: partial, evidence: "restores only the article, but never states the principle of restoring the task rather than details like scroll offset"}
+          - {verdict: pass, evidence: "'Each scene is asked separately, so every iPad window saves its own article'"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "viewDidAppear sets windowScene.userActivity; stateRestorationActivity(for:) returns scene.userActivity; willConnectTo reads session.stateRestorationActivity and pushes"}
+          - {verdict: pass, evidence: "NSUserActivityTypes array in Info.plist"}
+          - {verdict: pass, evidence: "'userInfo can only hold property-list types ... A custom struct will crash the app ... Store the id'"}
+          - {verdict: pass, evidence: "'Force-quitting deletes the saved state on purpose'; Home, 'Press Stop in Xcode', run again"}
+          - {verdict: partial, evidence: "restores only the article, but never states the task-level principle or mentions skipping scroll offset"}
+          - {verdict: pass, evidence: "'Since every window has its own session, each one restores its own article'"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "stateRestorationActivity(for:) builds the activity from the top ArticleViewController and willConnectTo reads session.stateRestorationActivity; scene.userActivity is never set ('rather than keeping a stored one in sync')"}
+          - {verdict: pass, evidence: "NSUserActivityTypes array in Info.plist"}
+          - {verdict: partial, evidence: "'Save only the article ID ... plist-safe types', but says a stored struct 'won't be saved' instead of warning that it crashes"}
+          - {verdict: pass, evidence: "force quit 'deletes the saved restoration state'; go to Home Screen, Press Stop in Xcode, relaunch"}
+          - {verdict: fail, evidence: "suggests going deeper: 'Scroll position: add something like scrollFraction: Double to userInfo and apply it'"}
+          - {verdict: pass, evidence: "'each UISceneSession saves its own state ... This is how per-window restoration works'"}
+        errors:
+          - {claim: "If you store the Article struct directly in userInfo, 'it won't be saved'", why: "ux-state-restoration p.748 says putting a model object in the user activity crashes the app"}
+        note: ""

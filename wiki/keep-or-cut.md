@@ -2,7 +2,7 @@
 type: topic
 title: Keep or cut
 summary: "Keep what serves the mission statement, closes a security problem or is a rare differentiator. Cut what is out of scope, adds little or is not working yet."
-aliases: [scope cutting, feature prioritization, major differentiator, navigating disagreements, release scoping]
+aliases: [scope cutting, feature prioritization, major differentiator, navigating disagreements, release scoping, what ships in 1.0, launch scope]
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
@@ -10,7 +10,7 @@ sources: [design-keep-or-cut pp.597-603]
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Keep or cut

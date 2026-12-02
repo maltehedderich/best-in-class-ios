@@ -1,0 +1,180 @@
+batch: t03
+runs:
+  - run: sonnet/a11y-form-error-focus/with_skill
+    claims:
+      - {claim: "Use @AccessibilityFocusState with .accessibilityFocused(_:equals:) bound to a Hashable enum case on the error Text; assigning the case moves focus there", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "Declare the focus state optional because SwiftUI sets it to nil when focus leaves", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "The error view must be in the hierarchy before focus is assigned, so hop with DispatchQueue.main.async", verdict: labelled, source: ""}
+      - {claim: "The book's own sample waits 0.35 s in onAppear before assigning focus and does not explain why", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "Alternatively post AccessibilityNotification.Announcement(message).post() and leave focus on the button", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md"}
+      - {claim: "Move focus sparingly, only when most users would go there next", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Announcements interrupt current speech by default; an attributed string with a priority attribute changes that", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md"}
+      - {claim: "Do not pass a SwiftUI view to UIAccessibility.post(.screenChanged/.layoutChanged, argument:); it will likely crash", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "If focus moves to the error, VoiceOver reads it", verdict: untraced, source: ""}
+      - {claim: "Verify screen: a Bool @AccessibilityFocusState on the code field, set in onAppear after a 0.35 s delay", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "iOS 26: accessibilityDefaultFocus names the element VoiceOver lands on when the scene appears; Apple's docs mention no delay", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "By default VoiceOver starts on the first element, often the back button; moving focus only helps if it aids orientation", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "@AccessibilityFocusState(for: .voiceOver) limits it to VoiceOver; the book prints a Bool-only signature but uses it with an enum", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "Test with VoiceOver on: submit an invalid form and listen for the error, then push the verify screen", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "If either focus assignment is ignored, increase the delay", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-form-error-focus/raw_grep
+    claims:
+      - {claim: "Use @AccessibilityFocusState with accessibilityFocused(_:equals:) and a Hashable enum, including several cases such as email, password and error, to move focus between views", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "Do not pass SwiftUI views to UIAccessibility.post(.screenChanged, argument:); it can crash; the argument is a UIView in UIKit", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "The DispatchQueue.main.async hop gives SwiftUI time to insert the error view before focus is set", verdict: untraced, source: ""}
+      - {claim: "Reset the focus state to nil first so the same error twice in a row still fires", verdict: untraced, source: ""}
+      - {claim: "Moving focus to the error makes VoiceOver read it, so no separate announcement is needed", verdict: untraced, source: ""}
+      - {claim: "Alternatively post AccessibilityNotification.Announcement(message).post() and leave focus on the button", verdict: untraced, source: ""}
+      - {claim: "Verify screen: a Bool @AccessibilityFocusState set when the view appears", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "Wait 500 ms with Task.sleep in .task for the push transition to finish, or VoiceOver overrides the focus change", verdict: untraced, source: ""}
+      - {claim: "Navigation transitions leave VoiceOver on the first element, the back button, unless you direct focus elsewhere", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "On iOS 17 and later, post AccessibilityNotification.ScreenChanged().post() before setting focus", verdict: untraced, source: ""}
+      - {claim: "Keep a separate @FocusState for the keyboard; it is a different system from accessibility focus", verdict: untraced, source: ""}
+      - {claim: "Keep the heading trait on the title and carry context in the code field's label or hint", verdict: untraced, source: ""}
+      - {claim: "Test on a real device with VoiceOver and try Screen Curtain, a three-finger triple tap", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Focus behavior is unreliable in the simulator", verdict: untraced, source: ""}
+
+  - run: opus/a11y-form-error-focus/with_skill
+    claims:
+      - {claim: "Use @AccessibilityFocusState with a Hashable enum (optional), .accessibilityFocused(_:equals:) on each view, and assign the case to move focus", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "VoiceOver users often do not notice a change on screen unless told, so focus has to be moved", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Do not call UIAccessibility.post(.screenChanged, argument:) with a SwiftUI view; the app will probably crash", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "The book's sample sets focus after a 0.35 s delay in onAppear and does not explain it", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "The delay is probably needed because the error Text does not exist yet when focus is set (untested)", verdict: labelled, source: ""}
+      - {claim: "Alternative to moving focus: AccessibilityNotification.Announcement(message).post()", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md"}
+      - {claim: "Add an 'Error:' accessibility label because the red color does not reach VoiceOver", verdict: untraced, source: ""}
+      - {claim: "Focus the invalid field and put the error in its accessibilityHint instead", verdict: labelled, source: ""}
+      - {claim: "On a second failure the .error assignment still moves focus while VoiceOver is on the button", verdict: untraced, source: ""}
+      - {claim: "By default VoiceOver starts on the first element at the top left, the back button", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Move focus only when nearly certain most users would go there next; choosing for users can be jarring", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "iOS 26: accessibilityDefaultFocus names the element VoiceOver lands on when the view appears; Apple documents no delay", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "@AccessibilityFocusState only moves the VoiceOver cursor; use a separate @FocusState for the keyboard", verdict: labelled, source: ""}
+      - {claim: "Without arguments the focus state follows every assistive technology including Switch Control; @AccessibilityFocusState(for: .voiceOver) limits it, but the book prints a Bool signature and uses an enum", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md"}
+      - {claim: "Test on a device with VoiceOver on: submit an invalid form and listen, then push the verify screen and check the first thing spoken", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+
+  - run: opus/a11y-form-error-focus/raw_grep
+    claims:
+      - {claim: "Use @AccessibilityFocusState with .accessibilityFocused(_:equals:) (Bool form for one view); setting the bound value moves VoiceOver focus to the tagged view", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "The property must be Optional because SwiftUI sets it to nil when focus leaves", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "A short delay is needed because setting focus in the same update that inserts the error view often does nothing", verdict: untraced, source: ""}
+      - {claim: "Add an 'Error:' prefix to the accessibility label because red alone marks the error", verdict: untraced, source: ""}
+      - {claim: "Per-field errors via accessibilityHint or accessibilityValue, or focus the invalid field itself", verdict: untraced, source: ""}
+      - {claim: "An announcement can be posted instead of moving focus: UIAccessibility.post(notification: .announcement, argument:)", verdict: traced, source: "grep:1"}
+      - {claim: "AccessibilityNotification.Announcement(...).post() on iOS 17+ is the SwiftUI way to announce", verdict: untraced, source: ""}
+      - {claim: "An announcement can be cut off by other speech and leaves the user on the button", verdict: untraced, source: ""}
+      - {claim: "Verify screen: wait for the push transition with Task.sleep(500 ms) in .task, or VoiceOver's own focus on the back button wins", verdict: untraced, source: ""}
+      - {claim: "When a new screen is pushed VoiceOver puts focus on the first element, the back button", verdict: untraced, source: ""}
+      - {claim: "The book's example sets focus with DispatchQueue.main.asyncAfter(0.35 s) in onAppear", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "@FocusState controls the keyboard and @AccessibilityFocusState controls the VoiceOver cursor; they are independent", verdict: untraced, source: ""}
+      - {claim: "@AccessibilityFocusState(for: .voiceOver) applies the focus moves to VoiceOver only, not Switch Control", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "Move focus automatically only for a low-cost action that is helpful every time", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-focus.md"}
+      - {claim: "Delays of 0.35 to 0.5 s work reliably for a push; test on a real device", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-flashcard-paging/with_skill
+    claims:
+      - {claim: "Custom paging view: override accessibilityScroll(_:), make the view an element with the .causesPageTurn trait in the initializer, and post .pageScrolled after a successful move", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "Return false on the first and last card; the system then asks the parent view", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "Pass .pageScrolled a position string such as 'Card 3 of 40'; the book's sample passes nil", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "A three-finger swipe and VoiceOver's read-all call accessibilityScroll, read-all with .next", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "Add Next card and Previous card custom actions so paging shows in the rotor's Actions list", verdict: labelled, source: ""}
+      - {claim: "Set accessibilitySpeechLanguage on foreign-language text", verdict: labelled, source: ""}
+      - {claim: "For a flip or reveal tap, override accessibilityActivate() and call the same method the tap calls", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Never make navigation exclusively gesture based; consider Previous and Next buttons while UIAccessibility.isVoiceOverRunning", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Set accessibilityViewIsModal = true on a plain UIView that imitates a presented view controller so VoiceOver skips what is beneath", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Override accessibilityPerformEscape(), call the dismissal code and return true so the two-finger Z closes the popup", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Post .screenChanged with the tip label when the popup appears and .layoutChanged with the lightbulb when it closes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "A tap-outside gesture is invisible to VoiceOver, so give the popup a visible Close button", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "A UIButton already has the .button trait", verdict: untraced, source: ""}
+      - {claim: "Announce when the sync starts and when it ends; observe announcementDidFinishNotification before moving focus if the two compete", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md"}
+      - {claim: "Make the sync overlay modal with accessibilityViewIsModal (the answer calls it an unverified recommendation)", verdict: labelled, source: ""}
+
+  - run: sonnet/a11y-flashcard-paging/raw_grep
+    claims:
+      - {claim: "Gesture-only interaction (pan) must keep an open door for VoiceOver users; navigation cannot be exclusively gesture based", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Make the view an accessibility element with the .causesPageTurn trait so read-all pages on to the next card", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Override accessibilityScroll for the three-finger swipe; return false at the first and last card so the system knows the content ended", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Post .pageScrolled after a successful accessibility scroll", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Override accessibilityPerformEscape (two-finger Z) to dismiss the tip popup and return true", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "accessibilityViewIsModal = true on a view that imitates a modal stops VoiceOver picking up the elements below it", verdict: traced, source: "grep:3"}
+      - {claim: "accessibilityViewIsModal only hides the popup's siblings, so the popup must be a sibling of the deck", verdict: untraced, source: ""}
+      - {claim: "Add a real, visible Close button inside the popup in addition to the escape gesture", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Post .screenChanged with an element to focus: the tip label on open and the lightbulb on close", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Implement a flip or reveal with accessibilityActivate() and give that side the .button trait", verdict: untraced, source: ""}
+      - {claim: "Add Next card and Previous card custom actions reachable by swiping up or down", verdict: untraced, source: ""}
+      - {claim: "Sync overlay: post an .announcement when the sync finishes, queued so a focus change does not cut it off, then move focus with .layoutChanged", verdict: untraced, source: ""}
+      - {claim: "Use adjustsFontForContentSizeCategory for Dynamic Type, a cross-fade for Reduce Motion, and an accessibilityElements order for the toolbar", verdict: untraced, source: ""}
+      - {claim: "Test: two-finger swipe down reads everything and advances through the deck, stopping at the last card; the Z gesture closes the popup", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "If the sync cannot be cancelled the overlay must always go away, including on failure, or VoiceOver users get stuck", verdict: untraced, source: ""}
+
+  - run: opus/a11y-flashcard-paging/with_skill
+    claims:
+      - {claim: "Custom paging view: override accessibilityScroll for the three-finger swipe, add .causesPageTurn so read-all continues, post .pageScrolled, and return false at the first and last card", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "Post .pageScrolled with a position string such as 'Card 4 of 20'", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "Keep one copy of the logic: the gesture handler and the accessibility override call the same method", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Add Next card and Previous card custom actions so the pan is no longer the only way to move", verdict: untraced, source: ""}
+      - {claim: "Override accessibilityActivate() so a VoiceOver double tap flips the card as a tap does", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Assigning accessibilityTraits replaces existing traits; add .causesPageTurn with insert instead", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md"}
+      - {claim: "accessibilityViewIsModal = true on the overlay makes VoiceOver skip the elements beneath it", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Put accessibilityViewIsModal on the full-screen overlay, not the small popup card, because VoiceOver ignores the modal view's siblings", verdict: untraced, source: ""}
+      - {claim: "Override accessibilityPerformEscape for the two-finger Z; a visible Close button is the other exit", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md"}
+      - {claim: "Post .screenChanged with the tip label on open and .layoutChanged with the lightbulb button on dismissal to return focus", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "When the sync work finishes, move VoiceOver focus to the summary or the retry button", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md"}
+      - {claim: "Accessibility notifications must be posted with UIAccessibility.post, not through NotificationCenter", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md"}
+      - {claim: "Give the lightbulb button accessibilityUserInputLabels for Voice Control names", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "Tag the card text with accessibilitySpeechLanguage so VoiceOver uses the right voice (listed as the answer's own judgment)", verdict: labelled, source: ""}
+      - {claim: "Swallow the escape gesture on the sync overlay by returning true (listed as the answer's own judgment)", verdict: labelled, source: ""}
+
+  - run: opus/a11y-flashcard-paging/raw_grep
+    claims:
+      - {claim: "Recipe for a custom paging view: implement accessibilityScroll(_:), add the .causesPageTurn trait, post .pageScrolled with a position string; return false at either end", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Make the deck one accessibility element with .causesPageTurn so read-all pages to the next card automatically", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Add Next card and Previous card custom actions (the answer says it added them beyond the book's recipe)", verdict: labelled, source: ""}
+      - {claim: "Override accessibilityActivate() so a double tap does what a tap does", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "Post .screenChanged with the deck view in viewDidAppear so focus does not land on the back button", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "A view with isAccessibilityElement = true hides its subviews, so keep the lightbulb a sibling or use accessibilityElements", verdict: untraced, source: ""}
+      - {claim: "Tag the card text with accessibilitySpeechLanguage so it is spoken with the right voice", verdict: untraced, source: ""}
+      - {claim: "accessibilityViewIsModal = true on the overlay stops VoiceOver picking up the elements below it", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "The modal overlay must be a sibling of the deck for accessibilityViewIsModal to hide it", verdict: untraced, source: ""}
+      - {claim: "Override accessibilityPerformEscape for the two-finger Z and add a button to dismiss; the Close button is the most reliable fix", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "The Close button also helps Switch Control and Voice Control users, who cannot do the escape gesture", verdict: untraced, source: ""}
+      - {claim: "Post .screenChanged with the tip label on open and .layoutChanged with the lightbulb on dismissal to return focus", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "After the sync, move focus with .screenChanged to the result element", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voiceover.md"}
+      - {claim: "An announcement is easily cut off by other speech and leaves focus on a view that no longer exists", verdict: untraced, source: ""}
+      - {claim: "Give the sync overlay the .updatesFrequently trait", verdict: untraced, source: ""}
+
+  - run: sonnet/a11y-dynamic-type-review/with_skill
+    claims:
+      - {claim: "A fixed UIFont(name:size:) ignores Dynamic Type; scale a custom font with UIFontMetrics scaledFont(for:) and set adjustsFontForContentSizeCategory", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "preferredFont alone is right when assigned but never updates; adjustsFontForContentSizeCategory = true is also needed", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Set numberOfLines = 0 so text can wrap instead of truncating", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Flip the stack to a vertical axis when isAccessibilityCategory is true, re-checked when the size changes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "A vertical stack needs its alignment changed from .firstBaseline or it behaves oddly", verdict: untraced, source: ""}
+      - {claim: "A fixed 64x24 container around scaling text clips at large sizes; static constraints must become dynamic", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Scale padding with UIFontMetrics scaledValue(for:) and recompute it in a trait-change handler", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Put the content in a scroll view, including small static screens such as About", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "White on systemOrange is low contrast, worse at caption size (marked as the answer's own note outside the book pages)", verdict: labelled, source: ""}
+      - {claim: "Pin scroll content to the scroll view's contentLayoutGuide so height is derived from it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/support-dynamic-type.md"}
+      - {claim: "Use .title3 for the scaled brand font because its default size is 20 pt", verdict: untraced, source: ""}
+      - {claim: "Consider limiting the brand font to titles; a suggestion, not a defect", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "A self-sizing cell needs the table view's rowHeight = UITableView.automaticDimension", verdict: untraced, source: ""}
+      - {claim: "Verify by changing Text Size in Control Center while the app is open; the labels should resize at once without reloading", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+      - {claim: "Verify on the smallest iPhone at the largest accessibility size, and at the default and smallest sizes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md"}
+
+  - run: sonnet/a11y-dynamic-type-review/raw_grep
+    claims:
+      - {claim: "A custom font has to go through UIFontMetrics (scaledFont(for:)) to scale", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "preferredFont without adjustsFontForContentSizeCategory is right at creation but stale after a size change", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Set numberOfLines = 0 so labels do not truncate at larger sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "A horizontal row that cannot fit at accessibility sizes must flip to a vertical axis, decided by isAccessibilityCategory", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Fixed-size controls and hard-coded corner radii should scale with the text (UIFontMetrics scaledValue)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Text that explains a feature must not clip at larger sizes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "The About screen needs a scroll view because its content clips at accessibility sizes (the chapter warns about this case)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "registerForTraitChanges for the content size category is correct usage but redundant when labels adjust themselves", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "caption1 is one of the smallest text styles, so the badge text is small by default", verdict: untraced, source: ""}
+      - {claim: "Set textAlignment = .center on wrapped text when the stack alignment is center", verdict: untraced, source: ""}
+      - {claim: "White on systemOrange has about 2.3:1 contrast (called outside this review)", verdict: labelled, source: ""}
+      - {claim: "Self-sizing cells need rowHeight = UITableView.automaticDimension and an estimatedRowHeight", verdict: untraced, source: ""}
+      - {claim: "Test at the smallest size and at AX5 with the Xcode Environment Overrides Text slider, and change the size while the app runs", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-dynamic-type.md"}
+      - {claim: "Pinning the stack to layoutMarginsGuide lets the cell self-size", verdict: untraced, source: ""}
+      - {claim: "Pinning the stack to the scroll view's contentLayoutGuide top and bottom gives the scroll view its content height", verdict: untraced, source: ""}

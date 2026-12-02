@@ -1,0 +1,469 @@
+batch: t20
+runs:
+- run: opus/ux-packing-list-undo/with_skill
+  claims:
+  - claim: Do not enable Undo/Redo from .disabled(store.items.isEmpty); enable the buttons from the undo manager's canUndo and canRedo, since an enabled button that does nothing confuses people
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: React to undo, redo and group changes by observing the manager's notifications (NSUndoManagerCheckpoint, DidCloseUndoGroup, DidUndoChange, DidRedoChange)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md
+  - claim: UndoManager does not tell SwiftUI when it changes, so the store must mirror canUndo/canRedo into @Published properties
+    verdict: untraced
+    source: ''
+  - claim: Every change registers its inverse with registerUndo(withTarget:) (delete registers add, add registers remove) and gets a name via setActionName, so the shake alert reads 'Undo Delete Socks'
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md
+  - claim: Before an undo or redo runs, check that the target still exists and the change still makes sense (do nothing if the item is already back)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: Use undoMenuItemTitle/redoMenuItemTitle for the button labels, and give undo and its matching redo the same action name
+    verdict: untraced
+    source: ''
+  - claim: Use the system symbols arrow.uturn.backward and arrow.uturn.forward for the buttons
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: 'Shake to undo needs a first responder: the first object in the chain that can become first responder handles the shake, and SwiftUI needs a view controller representable to do it'
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: The UndoResponder wrapper is the answer's own code, not printed in the book, and unverified
+    verdict: labelled
+    source: ''
+  - claim: While a TextField has focus it is first responder and shake undoes typing; hand first responder back to the hidden controller when focus leaves (isActive)
+    verdict: untraced
+    source: ''
+  - claim: Some people turn Shake to Undo off (UIAccessibility.isShakeToUndoEnabled) and many never knew it existed, which is a reason to keep the buttons visible; consider a one-time hint after the first delete
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: Hardware-keyboard undo works because the responder returns the store's manager; the HIG uses Shift-Command-Z for redo while the book prints Command-R
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: Also consider a Recently Deleted list or a grace period before items are gone for good
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+  - claim: Do not call beginUndoGrouping() unless you build an Undo All; the default one-group-per-event grouping is right, and every begin needs a matching end or the app crashes
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md
+  - claim: 'Point out what the undo changed: scroll to the restored row and briefly highlight it'
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-packing-list-undo/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md
+- run: opus/ux-packing-list-undo/raw_grep
+  claims:
+  - claim: Do not enable Undo from items.isEmpty; read canUndo/canRedo from the UndoManager, which is the source of truth for what can be undone
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Update the mirrored state from the manager's DidCloseUndoGroup, DidUndoChange and DidRedoChange notifications
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: UndoManager properties are not observable, so copy them into @Published values; do not observe NSUndoManagerCheckpoint because reading canRedo posts it and refresh would loop
+    verdict: untraced
+    source: ''
+  - claim: Each primitive registers its own inverse with registerUndo(withTarget:) closures (insert registers remove and vice versa), so undone steps land on the redo stack
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Name each action with setActionName ('Delete Sunscreen') so the shake alert and the edit menu say what will come back
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: The primitives deliberately do not call setActionName; UndoManager carries the name over to redo
+    verdict: untraced
+    source: ''
+  - claim: Check that the item still exists before undoing or redoing, because sync or other edits may have changed the list
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Call removeAllActions() when loading a different trip so history from another trip is dropped
+    verdict: untraced
+    source: ''
+  - claim: The shake alert needs a first responder that has an undoManager; SwiftUI needs a wrapped UIKit view that overrides canBecomeFirstResponder and undoManager
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Three-finger swipe and keyboard shortcuts for undo/redo work with no extra code once undo is registered with UndoManager
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Keep toolbar undo/redo buttons with the standard SF Symbols (arrow.uturn.backward) even though shake works, because many people do not know the shake
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+  - claim: Shake to Undo can be turned off in Settings, so the buttons are then the only way to undo (check UIAccessibility.isShakeToUndoEnabled)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/a11y-notifications.md
+  - claim: People turn Shake to Undo off under Settings > Accessibility > Touch, often because of tremors or accidental shakes
+    verdict: untraced
+    source: ''
+  - claim: While the add field has focus the text field is first responder and shake undoes typing; isActive gives first responder back to the list when focus leaves
+    verdict: untraced
+    source: ''
+  - claim: Briefly highlight a row that comes back after an undo so people see what changed
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-undo.md
+- run: sonnet/ux-note-menu-review/with_skill
+  claims:
+  - claim: A context menu should hold a few high-value actions in about three groups; 8 dividers and about 7 groups means the grouping tells people nothing
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Nest at most one submenu level; a second level means the menu carries too much
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Menu items should be shortcuts to actions reachable another way; an action only in the menu (Export as PDF) is lost to people who never long-press
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: '''Open'' duplicates a tap and should not be in the menu'
+    verdict: untraced
+    source: ''
+  - claim: Leave the menu title ('Note options') empty by default because the pressed row gives the context
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: 'Show only what applies to the item: Pin becomes Unpin (and Lock becomes Unlock) instead of a toggle with a fixed label'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Give every screen where the item appears the same context menu (PinnedNotesGrid has none)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: An .onTapGesture row is weaker for VoiceOver and Switch Control than a real Button or NavigationLink
+    verdict: untraced
+    source: ''
+  - claim: Context menus and pull-down buttons share the same menu API, so the editor's '...' pull-down can hold the other actions
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Export, Print, Lock, Word Count and Version History belong in the editor's pull-down (the answer calls this its own judgment call)
+    verdict: labelled
+    source: ''
+  - claim: Add leading/trailing swipe actions for Pin and Delete as a second route; on iOS 26 the top of the context menu should match the row's swipe actions
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Use menu icons sparingly and give every item of a group an icon or none (iOS 26 HIG)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Add 'Open in New Window' if the app supports iPad multiple windows
+    verdict: untraced
+    source: ''
+  - claim: Consider a one-time hint such as 'Touch and hold a note for more'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: If users have many folders, a 'Move to...' sheet with a folder picker scales better than a menu; flatten folders into section headers otherwise
+    verdict: untraced
+    source: ''
+- run: sonnet/ux-note-menu-review/raw_grep
+  claims:
+  - claim: The chapter's limit is about three sections; with a divider after every action the dividers stop grouping anything
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Titles are not needed because the pressed row already gives the context
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: An action that results in navigation hits the roughly third-of-a-second menu dismissal, so consider delaying the presentation
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Use .contextMenu with a preview closure to show a destination preview (the editor)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: '''Open'' is redundant because tapping the row already opens the note; delete it'
+    verdict: untraced
+    source: ''
+  - claim: Do not go beyond one nested submenu; deeper nesting means the menu is doing too much
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Pin must change its label and icon to Unpin when the note is already pinned
+    verdict: untraced
+    source: ''
+  - claim: Context menus should be shortcuts, not the only route to an action (Export as PDF only in the menu)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Note-level actions (Lock, Word Count, Print, Version History) fit the editor's '...' pull-down, the way Notes does it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Delete has no safety net; make sure store.delete supports undo
+    verdict: untraced
+    source: ''
+  - claim: Give every note surface (PinnedNotesGrid) the same context menu
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: onTapGesture on a row does not give VoiceOver or keyboard users a proper button or row trait; use NavigationLink or Button
+    verdict: untraced
+    source: ''
+  - claim: Export and Print can also go in a Share button, where people look for them
+    verdict: untraced
+    source: ''
+  - claim: Add .swipeActions for Pin (leading) and Delete (trailing) because they work without discovering the long press
+    verdict: untraced
+    source: ''
+  - claim: Show a one-time hint like 'Touch and hold a note for more options' because many people do not know context menus exist
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+- run: opus/ux-note-menu-review/with_skill
+  claims:
+  - claim: A context menu holds a few high-value shortcuts to things reachable elsewhere, in about three groups, with at most one submenu level; 12 items in 7 groups with a two-level Move submenu breaks that
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Context menus should have no title by default; the pressed row already tells people what the menu is for
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Optionally show a preview of the note instead of an Open item (contextMenu with a preview closure)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: '''Open'' duplicates tapping the row and should be removed'
+    verdict: untraced
+    source: ''
+  - claim: Pin/Unpin and Lock/Unlock labels must follow the note's state; a context menu shows only what applies to the item
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Replace the two-level Move submenu with one 'Move...' button that opens a folder picker sheet showing the tree, search and New Folder
+    verdict: untraced
+    source: ''
+  - claim: Many people do not know context menus exist, so Export as PDF must also be reachable elsewhere (editor toolbar) and the menu only holds shortcuts
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Print overlaps with Export because sharing a PDF through the share sheet already offers Print
+    verdict: untraced
+    source: ''
+  - claim: Word Count and Version History move to the editor's '...' pull-down, which acts on the whole screen's element
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Delete in its own group, marked destructive
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: Make sure Undo works or a Recently Deleted list exists for Delete
+    verdict: untraced
+    source: ''
+  - claim: Use one shared menu for the list and PinnedNotesGrid so the same note behaves the same everywhere
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: .onTapGesture means VoiceOver does not announce the row as a button; use NavigationLink or Button
+    verdict: untraced
+    source: ''
+  - claim: Add swipe actions for Pin (leading) and Delete (trailing); on iOS 26 Apple recommends the swipe actions match the actions at the top of the context menu
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+  - claim: To check the result, find another way to reach every menu item in the app
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-note-menu-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/context-menus.md
+- run: opus/ux-note-menu-review/raw_grep
+  claims:
+  - claim: About three sections at most; do not give people a table of contents of actions to read (11 rows in 8 groups is too many)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Do not default to titles; the element the menu came from gives the context ('Note options' adds nothing)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Use a preview closure so people can see the note's contents when the menu leads to a destination
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: '''Open'' repeats what tapping the row already does and should be removed'
+    verdict: untraced
+    source: ''
+  - claim: The Pin/Unpin and Lock/Unlock labels must match what the action will do
+    verdict: untraced
+    source: ''
+  - claim: Do not nest beyond one submenu; deeper nesting means the menu is pulling too much weight
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Menu actions should be shortcuts also reachable by other means; Export as PDF only in the menu is unreachable for people who never long-press, so add it to the editor toolbar or share menu too
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Deliver high value and mission-critical actions, not a laundry list; Word Count and Version History (inspecting one note) go to the note editor's '...' menu or an Info sheet
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Do not make context menus available in some places but not others (PinnedNotesGrid has none)
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: onTapGesture does not give the row the button trait, so VoiceOver does not announce it as activatable; use NavigationLink(value:)
+    verdict: untraced
+    source: ''
+  - claim: Replace nested folder menus with a single 'Move to Folder...' button that opens a folder picker sheet
+    verdict: untraced
+    source: ''
+  - claim: Let the menu finish dismissing (about 0.33 s) before presenting the sheet
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Keep the preview read-only and lightweight rather than the full NoteEditorView
+    verdict: untraced
+    source: ''
+  - claim: 'Put Delete in its own group, marked destructive (role: .destructive)'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+  - claim: Group the actions into 3 groups with 2 dividers and at most one submenu level
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-context-menus.md
+- run: sonnet/ux-ipad-shortcuts/with_skill
+  claims:
+  - claim: Shortcuts from a keyCommands override show uncategorized in the Command overlay; UIKeyCommands inside UIMenus inserted via buildMenu(with:) are grouped
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Build the shortcuts once in the app delegate's buildMenu(with:), guard builder.system == .main, and insert UIKeyCommand menus with insertChild(atStartOfMenu:)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: If no stock menu fits, insert your own titled UIMenu with insertSibling(_:afterMenu:)
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Delete keyCommands, canBecomeFirstResponder and becomeFirstResponder(); since iOS 15 the focused item is first responder
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Commands target selectors in an @objc protocol (InkwellCommands) and UIKit sends each up the responder chain to the screen that implements it (the answer calls the protocol and menu placement its own design)
+    verdict: labelled
+    source: ''
+  - claim: Keep Archive in the overlay and dim it by returning false from canPerformAction(_:withSender:) instead of removing it, so people learn it exists
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: A screen that does not implement an action dims the item rather than letting a stray press do something (flagged as unverified)
+    verdict: labelled
+    source: ''
+  - claim: UIMenuSystem.main.setNeedsRevalidate() refreshes the menu after selection changes (flagged as not in the book, verify)
+    verdict: labelled
+    source: ''
+  - claim: With selectionFollowsFocus, opening in didSelectRowAt opens the first row reached by arrow; open from tableView(_:performPrimaryActionForRowAt:) which runs on tap or Return
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/keyboard-focus-navigation.md
+  - claim: A pressesBegan override that never calls super swallows every key; handle only your key and pass the rest on to super
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Do not use wantsPriorityOverSystemBehavior; the book cannot think of a good reason and text fields keep their keys
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Use discoverabilityTitle if the overlay text should differ from the menu title
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: On iPadOS 26 the same menus fill the iPad menu bar, and the HIG asks that every function stays reachable in the app's own UI
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: 'Use Command as the main modifier (modifierFlags: .command) and leave system shortcuts such as Command-Space and Command-Z alone'
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Space is also the 'select' key by convention, alongside Return
+    verdict: traced
+    source: /tmp/bic-evals/1/sonnet/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+- run: sonnet/ux-ipad-shortcuts/raw_grep
+  claims:
+  - claim: keyCommands overrides are uncategorized in the overlay; menu-builder commands are grouped under standard menus (File, Edit, View) or custom menus
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: selectionFollowsFocus selects on arrow press, so open from performPrimaryActionForRowAt, which fires on tap or Return, not in didSelectRowAt
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: A pressesBegan override that does not call super swallows keys; the book's sample passes unhandled keys to super
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Keep the command and let validation dim it so users can still see it exists, instead of adding or removing it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Define shortcuts once in buildMenu; since iOS 15 first responder follows focus, so delete canBecomeFirstResponder and becomeFirstResponder()
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: 'Add a custom category with a new UIMenu inserted via insertSibling(afterMenu: .view) and extend it with insertChild(atEndOfMenu:)'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Put the shared @objc action methods on a base class or protocol where several screens share an action
+    verdict: untraced
+    source: ''
+  - claim: The system generally gives a focused text input priority over a Space menu command
+    verdict: untraced
+    source: ''
+  - claim: Return and Space mean 'select' on a focused item, so Space for preview may clash
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Avoid wantsPriorityOverSystemBehavior; the book discourages it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Override validate(_ command:) to set command.title dynamically (for example 'Archive 3 Documents'), calling super otherwise
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: 'Test with a hardware keyboard: hold Command to see the grouped list and the dimmed Archive; arrows only move the highlight and Return opens the document'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Menu actions go through the responder chain, so a screen not in the chain automatically has its commands dimmed or disabled
+    verdict: untraced
+    source: ''
+  - claim: The pressesBegan that never calls super likely also breaks the focus-driven selection
+    verdict: untraced
+    source: ''
+- run: opus/ux-ipad-shortcuts/with_skill
+  claims:
+  - claim: keyCommands shortcuts appear in the overlay with no category; build UIKeyCommands inside UIMenus once in buildMenu(with:) so they sit under File/Edit/View or your own menu
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: With selectionFollowsFocus, open documents from performPrimaryActionForRowAt (tap, or Return on a keyboard-selected row); didSelectRowAt only updates screen state such as the preview
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/keyboard-focus-navigation.md
+  - claim: pressesBegan that never calls super swallows every key; keep raw presses only for your key and pass everything else to super
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Always declare Archive and return false from canPerformAction when nothing is selected so it shows dimmed
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Drop canBecomeFirstResponder and becomeFirstResponder(); since iOS 15 the focused item is first responder
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Put the selectors in a shared @objc protocol so the app delegate can name them without knowing the screens; a screen that does not implement an action is not a target
+    verdict: untraced
+    source: ''
+  - claim: Add a titled Document menu with insertSibling(_:afterMenu:) when the stock menus do not fit
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Use discoverabilityTitle to change the overlay text
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Override validate(_:) to retitle a command from state
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: performPrimaryActionForRowAt needs iOS 16; collection views use collectionView(_:performPrimaryActionForItemAt:)
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/keyboard-focus-navigation.md
+  - claim: Since iOS 15 text input and the focus system get key presses before key commands, so typing a space in search still types a space
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/uikeycommand.md
+  - claim: Do not use wantsPriorityOverSystemBehavior to force Space; Space normally means select on iPad
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: 'The stock main menu may already have a Find item on Command-F; remove it with builder.remove(menu: .find) or UIMainMenuSystem configuration (flagged as unverified)'
+    verdict: labelled
+    source: ''
+  - claim: On iPadOS 26 the menus from buildMenu form the iPad menu bar; disable unavailable items, not hide them, and keep every action reachable in the screen's own UI
+    verdict: traced
+    source: /tmp/bic-evals/1/opus/ux-ipad-shortcuts/with_skill/.claude/skills/best-in-class-ios/references/wiki/hardware-keyboard-support.md
+  - claim: Whether the overlay dims or omits a command on a screen that does not implement it is unverified
+    verdict: labelled
+    source: ''
+- run: opus/ux-ipad-shortcuts/raw_grep
+  claims:
+  - claim: keyCommands shortcuts have no category, so the Command overlay shows them in one flat list
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: selectionFollowsFocus selects a row as soon as it gets focus, and didSelectRowAt opening the document makes arrowing open it
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: A pressesBegan that never calls super drops every other key; pass unhandled presses on to super
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Disabling a command rather than removing it keeps it visible so people know it exists
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Declare shortcuts once in buildMenu(with:) in the File, Edit or View menus or your own menu; the overlay then shows tabs
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Since iOS 15 the focused item is first responder, so remove canBecomeFirstResponder and becomeFirstResponder()
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Selectors go in a shared @objc protocol (InkwellCommands) so the menu does not need to know specific view controllers
+    verdict: untraced
+    source: ''
+  - claim: If nothing in the responder chain implements a command it shows as dimmed
+    verdict: untraced
+    source: ''
+  - claim: Open items in performPrimaryActionForRowAt, which runs on tap or Return
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Keep didSelectRowAt only for selection-driven UI such as updating the preview panel
+    verdict: untraced
+    source: ''
+  - claim: Collection views use performPrimaryActionForItemAt instead of didSelect
+    verdict: untraced
+    source: ''
+  - claim: Override canPerformAction to dim a command and validate(_:) to change its title
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: 'Expected keys: Tab moves between areas, arrows move within the focused area, Return or Space selects; avoid wantsPriorityOverSystemBehavior because it overrides these conventions'
+    verdict: traced
+    source: /tmp/bic-evals/book/chapters/ux-keyboards.md
+  - claim: Move the preview to a Command-Y shortcut, which matches Quick Look on the Mac
+    verdict: untraced
+    source: ''
+  - claim: 'Right after launch there may be no first responder so library commands could show dimmed (flagged: check on a device)'
+    verdict: labelled
+    source: ''

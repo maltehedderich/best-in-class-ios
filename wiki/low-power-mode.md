@@ -10,7 +10,7 @@ sources: [tech-low-power pp.1140-1145]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Low Power Mode
@@ -28,6 +28,8 @@ Low Power Mode (iOS 9; iPad and Mac since iPadOS 15 and macOS Monterey) stretche
 - Don't only read the state in `viewDidLoad()` or `onAppear`; subscribe to the change notification so the app reacts when the mode changes. [@tech-low-power p.1143]
 - Expect the mode to change while the app runs: iOS turns it off by itself once the battery reaches 80 percent, and users toggle it from Control Center. [@tech-low-power p.1143]
 - Wrap `ProcessInfo` in one object that both UIKit and SwiftUI can use: UIKit needs notification observers to stay current, and SwiftUI offers no environment value for the mode. The book's wrapper is on [ProcessInfo](processinfo.md). [@tech-low-power pp.1143-1144]
+
+Backing off when the device runs hot, with `thermalState`, is on [ProcessInfo](processinfo.md).
 
 ## How it works
 

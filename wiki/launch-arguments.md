@@ -10,7 +10,7 @@ sources: ["journal-environment pp.1422-1427", "ux-localization pp.780-783", "ux-
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Launch arguments
@@ -82,6 +82,7 @@ for key in defaults.keys {
 - **Not in the book:** which Apple arguments need no value; pp.1423-1424 say some exist and name none. [@journal-environment p.1424]
 - **Not in the book:** the book's `UserDefaults.standard["EnablePro"]` line on p.1424 is a sketch; the page prints no working lookup for a single key. [@journal-environment p.1424]
 - **Not in the book:** whether `-NSForceRightToLeftWritingDirection` takes a value; the book prints it with none. [@ux-localization p.782]
+- The book prints the long-string argument in the singular, `-NSDoubleLocalizedString`, in both chapters; this page keeps that form. The spelling is unverified here: it is listed as a suspected book error until a checked source settles it. [@ux-localization p.782; @journal-environment pp.1423-1426]
 
 ## Since the book
 

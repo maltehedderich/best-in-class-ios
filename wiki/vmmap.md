@@ -2,7 +2,7 @@
 type: tool
 title: "vmmap"
 summary: "Run vmmap --summary on a memory graph to see memory by region, and look at dirty and swapped sizes. The book uses it to find an image that was not downsampled."
-aliases: ["--summary", ".memgraph", "-sortBySize", "-wide", "-verbose", "-pages", "-allSplitLibs", "-noCoalesce", "-stacks", "-fullStacks", "-forkCorpse", "-interleaved", "-submaps", "dirty memory", "memory graph", "virtual memory regions"]
+aliases: ["--summary", ".memgraph", "-sortBySize", "-wide", "-verbose", "-pages", "-allSplitLibs", "-noCoalesce", "-stacks", "-fullStacks", "-forkCorpse", "-interleaved", "-submaps", "dirty memory", "memory graph", "virtual memory regions", "memory footprint", "memory from Terminal"]
 domains: [tooling]
 frameworks: []
 platforms: [iphone, ipad]
@@ -10,7 +10,7 @@ sources: ["journal-vmmap pp.1440-1444"]
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # vmmap
@@ -63,6 +63,8 @@ The options the book lists [@journal-vmmap pp.1441-1442]:
 
 ## Reading the result
 
+The book's three kinds of memory, in its words: clean is allocated memory, dirty is memory you now use, and compressed is memory untouched for a while that iOS compresses (since iOS 7). A page is about 16 KB. [@journal-vmmap pp.1442-1443]
+
 The summary shows, per region, the size in memory and how much is dirty, swapped or compressed. The book says dirty and swapped memory is what you probably need to address. [@journal-vmmap p.1442]
 
 | What you see | What it means | What to do | Page |
@@ -76,8 +78,6 @@ To pull one framework out of the long output, pipe through `grep` [@journal-vmma
 ```bash
 vmmap --summary test.memgraph | grep "Image IO"
 ```
-
-The book's three kinds of memory, in its words: clean is allocated memory, dirty is memory you now use, and compressed is memory untouched for a while that iOS compresses (since iOS 7). A page is about 16 KB. [@journal-vmmap pp.1442-1443]
 
 ## Tips
 

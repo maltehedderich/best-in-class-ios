@@ -57,5 +57,6 @@ SwiftUI accessibility techniques that have no direct UIKit counterpart, or that 
 - [accessibilityElement(children:)](../wiki/accessibilityelement-children.md) · api · pp.324-329
 - [accessibilityRepresentation](../wiki/accessibilityrepresentation.md) (updated) · api · pp.329-335
 - [Make a custom control accessible](../wiki/make-a-custom-control-accessible.md) (updated) · playbook · pp.329-332
+- [Accessibility audit checklist](../wiki/accessibility-audit-checklist.md) (updated) · checklist · pp.329-342
 - [Accessibility Inspector](../wiki/accessibility-inspector.md) (updated) · tool · pp.335-336
 <!-- /generated:derived -->

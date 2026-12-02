@@ -1,0 +1,167 @@
+batch: t09
+runs:
+  - run: sonnet/design-backup-copy/with_skill
+    claims:
+      - {claim: "A raw error text in an alert is wrong; map errors to your own plain strings, with a generic fallback that says what the user can do", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "localizedDescription arrives in whatever language Foundation picked, so it will not match your translations", verdict: untraced, source: ""}
+      - {claim: "'Initiate Full Re-Sync Sequence' reads like a developer wrote it; reword plainly", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "The cache footer should be one or two sentences on why you would use the option, without jargon", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "A bare 'Delete' needs a noun: use 'Delete Album'", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "An inline destructive Delete button in a list row invites stray taps; use a swipe action with a confirmation, and .buttonStyle(.borderless) for a separate tap target in a row", verdict: untraced, source: ""}
+      - {claim: "Date.description is not localized; use a locale-aware date format (formatted(date:time:), Date.FormatStyle)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "Format a price with a currency format style (.currency(code:) through formatted)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "Use StoreKit's displayPrice for a real App Store price", verdict: untraced, source: ""}
+      - {claim: "'$' + String(Double) hardcodes the symbol and position, drops trailing zeros and blocks translation; keep money out of Double (Decimal) and put the price and '/ month' inside one translatable string because word order differs by language", verdict: untraced, source: ""}
+      - {claim: "Add comment: text to every string so translators know where it appears and that a button is destructive", verdict: untraced, source: ""}
+      - {claim: "Use a string catalog (Localizable.xcstrings), Apple's recommended way since Xcode 15; Xcode adds plural variants for strings with interpolated counts", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "Make the wording agree with the count; '1 items left' is a mistake", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "CLDR plural categories per language (English one/other; Polish one/few/many/other; Russian; Arabic six; CJK other only), Vary by Plural in the catalog, and testing counts 0, 1, 2, 5, 12, 21, 22", verdict: labelled, source: ""}
+      - {claim: "Test other languages with -AppleLanguages or .environment(\\.locale, ...) and check text growth with -NSDoubleLocalizedString and large Dynamic Type", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/localize-an-app.md"}
+  - run: sonnet/design-backup-copy/raw_grep
+    claims:
+      - {claim: "Plural handling: don't branch on count == 1; CLDR plural categories per language; String Catalog with Vary by Plural; Int interpolation becomes %lld key; whole-sentence translations", verdict: labelled, source: ""}
+      - {claim: "Format dates for the context they appear in (not the raw description)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Use formatted(date: .abbreviated, time: .shortened) or Text(date, style: .relative) for the date", verdict: untraced, source: ""}
+      - {claim: "Do not let the error text do the talking; map errors to plain language", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "A button needs a verb-noun label: 'Delete Album' instead of 'Delete'", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Delete should have a confirmation (.confirmationDialog) and an accessibility label naming the album", verdict: untraced, source: ""}
+      - {claim: "'Initiate Full Re-Sync Sequence' is programmer-speak; add a short footer", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Say what 'Clear Cache' clears and show the size next to it, as the book's example does", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Cut the long cache footer to one or two sentences and drop jargon", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Show the size with ByteCountFormatter", verdict: untraced, source: ""}
+      - {claim: "iOS has a localized currency style; format the price with .currency(code:)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Use StoreKit displayPrice; a hard-coded $ is wrong in other locales; a Double can print as 2.5; translators cannot reorder a concatenated string", verdict: untraced, source: ""}
+      - {claim: "Add translator comments to every string (verb vs noun for 'Back Up Now'/'Backup', 'Plan'), and mark brand names as not translatable", verdict: untraced, source: ""}
+      - {claim: "Pseudo-localize with Double-Length and Right-to-Left pseudolanguages; Russian and Polish run 20-30% longer", verdict: untraced, source: ""}
+  - run: opus/design-backup-copy/with_skill
+    claims:
+      - {claim: "'Delete' alone is weak; use verb plus noun ('Delete Album') and say what happens, with the consequences in words the audience understands", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "Never show raw error text (localizedDescription); map known errors to plain sentences that say how to fix it, no blame, no 'Oops' or 'we'", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-copy.md"}
+      - {claim: "'Initiate Full Re-Sync Sequence' is developer-speak; say what it does", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "The cache footer should be one or two sentences on why someone would tap it, not a paragraph of jargon", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/copy-review-checklist.md"}
+      - {claim: "Date.FormatStyle and formatted(...) use the user's locale and time zone; ByteCountFormatStyle for a cache size", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "For 'Today'/'Yesterday' use DateFormatter with doesRelativeDateFormatting; the phrases depend on the locale", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "Take the price from StoreKit's Product.displayPrice; the '$' + String(Double) price has a fixed symbol, rounding risks and untranslatable concatenation; put the price in one key with a placeholder", verdict: untraced, source: ""}
+      - {claim: "Text(String) is not localized, so a string literal fallback never reaches the catalog", verdict: untraced, source: ""}
+      - {claim: "Add comment: to short or ambiguous strings and mark the brand name as not translatable", verdict: untraced, source: ""}
+      - {claim: "Use a String Catalog with plural variants for the photo count; Xcode adds plural variants per language for strings with interpolated counts", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/formatting-dates-numbers-plurals.md"}
+      - {claim: "Plural categories by CLDR (Polish and Russian one/few/many/other; Russian 'one' covers 21), Int interpolation gives %lld (a pre-formatted String gives %@), translate the whole sentence per category, test 1, 2, 5, 21, 22", verdict: untraced, source: ""}
+      - {claim: "String catalogs compile down to .strings/.stringsdict so they work on older deployment targets", verdict: untraced, source: ""}
+      - {claim: "Automatic grammar agreement (inflect: true) probably does not cover Polish or Russian", verdict: labelled, source: ""}
+      - {claim: "Move Delete to a swipe action with a confirmation dialog because a red Delete button per row is risky", verdict: untraced, source: ""}
+      - {claim: "Run with -NSDoubleLocalizedString and the largest Dynamic Type size to check truncation, and -NSShowNonLocalizedStrings to catch unlocalized strings", verdict: traced, source: "/tmp/bic-evals/1/opus/design-backup-copy/with_skill/.claude/skills/best-in-class-ios/references/wiki/localization-checklist.md"}
+  - run: opus/design-backup-copy/raw_grep
+    claims:
+      - {claim: "Copy that depends on a count needs singular and plural wording ('1 photos remaining' is wrong)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Show a localized date, or a friendly word such as 'Yesterday' instead of the actual date", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Delete should be verb plus noun and name exactly what happens, so users understand a button with important consequences", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "A destructive Delete needs a confirmation dialog and should be a swipe action", verdict: untraced, source: ""}
+      - {claim: "Do not let the system error text do the talking; say what happened and what to do next in plain words", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "'Initiate Full Re-Sync Sequence' sounds like a programmer wrote it (cf. 'Initiate Avatar Upload Request')", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Limit the cache footer to a sentence or two and show the cache size in the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+      - {claim: "Long text grows 20-35% in Polish, Russian and German", verdict: untraced, source: ""}
+      - {claim: "Joined strings give translators fragments; '$' is hard-coded and String(2.9) prints '2.9'; Double is the wrong type for money", verdict: untraced, source: ""}
+      - {claim: "Use StoreKit's displayPrice, already localized, inside one localizable string with a placeholder", verdict: untraced, source: ""}
+      - {claim: "Add comments for translators (Text comment: or String(localized:comment:)); 'Back Up Now' is a verb and 'Backup' a noun", verdict: untraced, source: ""}
+      - {claim: "Format a byte count with .byteCount(style: .file)", verdict: untraced, source: ""}
+      - {claim: "Plural rules for Polish and Russian (one/few/many/other), Vary by Plural in the String Catalog, %lld in every form, Export Localizations XLIFF", verdict: labelled, source: ""}
+      - {claim: "Automatic grammar agreement ^[...](inflect: true) supports only a handful of languages, not Polish or Russian", verdict: labelled, source: ""}
+      - {claim: "For a price from your own server use a currency format style (the currency style is localized)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-copy.md"}
+  - run: sonnet/design-grocery-gestures/with_skill
+    claims:
+      - {claim: "Never make a core action gesture-only; add gestures as shortcuts to actions that have a visible control (pull-to-add would be undiscoverable and inaccessible)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "Pull-down on a list means refresh on iOS and fights scrolling at the top", verdict: labelled, source: ""}
+      - {claim: "Avoid gestures near the screen edges", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "In a NavigationStack the left edge is already swipe-back; use a store picker in the nav bar, a menu or a tab bar; NavigationSplitView on iPad", verdict: untraced, source: ""}
+      - {claim: "Shake is reserved for undo and redo; add a visible Clear Checked button registered with UndoManager and a named action so shake restores the items", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "The SwiftUI shake alert needs a view controller representable overriding canBecomeFirstResponder (described, not printed), and Shake to Undo can be turned off in Settings", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Two-finger swipe to check rows is a complementary shortcut like Mail's bulk select next to its Edit button; tapping still works", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "The book disagrees with itself on whether Mail's bulk select uses two or three fingers", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "Consider a one-time TipKit tip to teach the gesture", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "SwiftUI's DragGesture cannot count touches", verdict: untraced, source: ""}
+      - {claim: "The book knows of no SwiftUI band-selection API", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/band-selection.md"}
+      - {claim: "UIKit bridge: a UIPanGestureRecognizer with exactly two touches attached to the List's scroll view, cancelling the scroll pan (the answer calls it its own work, uncompiled)", verdict: labelled, source: ""}
+      - {claim: "Add a custom accessibility action as the VoiceOver / Switch Control equivalent", verdict: traced, source: "grep:1"}
+      - {claim: "VoiceOver consumes the touches so the pan never fires; add a light selection haptic per row crossed", verdict: untraced, source: ""}
+      - {claim: "Fallback in UIKit: return true from collectionView(_:shouldBeginMultipleSelectionInteractionAt:) for the system two-finger bulk-select pan; not available for SwiftUI List", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/band-selection.md"}
+  - run: sonnet/design-grocery-gestures/raw_grep
+    claims:
+      - {claim: "Do not put a core interaction behind a gesture alone: undiscoverable, non-standard, inaccessible", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Pull-down collides with scrolling, rubber-banding and pull-to-refresh", verdict: untraced, source: ""}
+      - {claim: "Avoid edge gestures unless building a game", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "A left-edge swipe collides with the system back swipe in a NavigationStack; use a Menu or store picker, a NavigationSplitView sidebar or a sheet", verdict: untraced, source: ""}
+      - {claim: "Shake is reserved for undo and redo", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Add a visible Clear checked button registered with the undo manager (named action) so the system shake undoes it", verdict: traced, source: "grep:2"}
+      - {claim: "In SwiftUI the shake alert needs a view controller wrapper that returns true from canBecomeFirstResponder", verdict: traced, source: "grep:2"}
+      - {claim: "Two-finger swipe is the complementary-gesture case like Mail's multi-finger select; tapping still works", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Add a hint (tool tip) the first time", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "DragGesture cannot tell one finger from two; a List is a UICollectionView on iOS 16 and later", verdict: untraced, source: ""}
+      - {claim: "Add your own two-touch UIPanGestureRecognizer and set the scroll view's pan maximumNumberOfTouches = 1 so the recognizers do not fight", verdict: untraced, source: ""}
+      - {claim: "The first row touched decides whether the swipe checks or unchecks, as in Mail", verdict: untraced, source: ""}
+      - {claim: "Use UISelectionFeedbackGenerator for a haptic per row", verdict: untraced, source: ""}
+      - {claim: "Finding the UICollectionView by walking the view hierarchy depends on List internals; retest on each iOS release", verdict: untraced, source: ""}
+      - {claim: "Because the gesture is only a shortcut, keep the row tap and add a Check all toolbar action so VoiceOver and Switch Control users can do the same", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+  - run: opus/design-grocery-gestures/with_skill
+    claims:
+      - {claim: "A gesture should be a faster way to something that already has a visible button, never the only way", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "Shake is reserved for Undo and Redo", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "Avoid gestures near the screen edges; overriding them takes a system feature away", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "In a NavigationStack the left edge is swipe back; put a stores menu in the navigation bar and use NavigationSplitView on iPad", verdict: untraced, source: ""}
+      - {claim: "People expect pulling down a list to refresh it", verdict: untraced, source: ""}
+      - {claim: "VoiceOver and Switch Control users need a visible route; they cannot do the two-finger pan, so keep the Select button and per-row buttons", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Make Clear Checked undoable (UndoManager registerUndo, setActionName) so a shake restores the items", verdict: untraced, source: ""}
+      - {claim: "SwiftUI DragGesture cannot require two fingers, and a two-touch UIPanGestureRecognizer competes with the list's own scroll gesture", verdict: untraced, source: ""}
+      - {claim: "collectionView(_:shouldBeginMultipleSelectionInteractionAt:) returning true gives the system two-finger bulk-select pan", verdict: traced, source: "grep:2"}
+      - {claim: "A List bound to a Set selection exposes the two-finger multi-select on iOS 16 and later (marked as unverified own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Collection views that scroll both horizontally and vertically never recognize the bulk-select gesture", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/band-selection.md"}
+      - {claim: "The Mail pattern: a visible Select/Edit button plus a two-finger swipe as the shortcut", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "Use two fingers, not three: a three-finger swipe left or right is Undo/Redo and a three-finger double tap can open Zoom", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+      - {claim: "A TipKit tip (iOS 17+) can teach the shortcut; show it sparingly", verdict: traced, source: "/tmp/bic-evals/1/opus/design-grocery-gestures/with_skill/.claude/skills/best-in-class-ios/references/wiki/gesture-design.md"}
+  - run: opus/design-grocery-gestures/raw_grep
+    claims:
+      - {claim: "A gesture is fine as a faster extra way to something that has a visible control; it should not be the only way", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Pull-down to add is the book's warning case: a shopping list where a swipe is the only way to add an item is not discoverable, traditional or accessible", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "iOS users expect pull-down to refresh; use .refreshable if you add sync", verdict: untraced, source: ""}
+      - {claim: "Avoid edge-based gestures unless designing a game", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "In a NavigationStack the left edge is the system swipe-back; put a store picker in the navigation bar (a Menu, or a sheet for a long list)", verdict: untraced, source: ""}
+      - {claim: "A hidden drawer is poor navigation for VoiceOver users; navigation can't be exclusively gesture based", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-navigation.md"}
+      - {claim: "Shake is exclusively reserved for Undo and Redo", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Add a visible Clear Checked button and register the clear with UndoManager so a shake offers 'Undo Clear Checked Items'", verdict: traced, source: "grep:1"}
+      - {claim: "Users can turn Shake to Undo off (UIAccessibility.isShakeToUndoEnabled), so add a visible undo control", verdict: traced, source: "grep:1"}
+      - {claim: "Mail's multi-select gesture is complementary to a visible button and often much faster; tapping still works", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-gestures.md"}
+      - {claim: "Writing your own two-finger recognizer on a List means reaching into the collection view's pan handling, which is fragile across iOS versions", verdict: untraced, source: ""}
+      - {claim: "A List bound to a Set selection gets the system two-finger swipe multi-select and enters edit mode (the answer asks to confirm it on the minimum iOS version, unrun)", verdict: labelled, source: ""}
+      - {claim: "In SwiftUI the shake alert may need a UIViewControllerRepresentable whose view controller returns true for canBecomeFirstResponder", verdict: traced, source: "grep:1"}
+      - {claim: "In UIKit, implement shouldBeginMultipleSelectionInteractionAt (return true) for the system two-finger bulk selection", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-pointer.md"}
+  - run: sonnet/design-article-status-bar/with_skill
+    claims:
+      - {claim: "Leave the status bar alone; hide it only for full-screen media or games", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Do not hide the status bar to draw your own version; the result feels fractured", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "A fake clock and battery row loses signal, Wi-Fi, Dynamic Island, Control Center and recording indicators, must be kept correct by you and will not match Dynamic Type or Dark Mode", verdict: untraced, source: ""}
+      - {claim: "For content scrolling under the status bar put a blur or an opaque color under it, or design so content never scrolls there", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Only media should go outside the safe area; SwiftUI's opt-out is ignoresSafeArea(edges:), so only the hero bleeds under the status bar", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/safe-area.md"}
+      - {claim: "iOS 26: scrollEdgeEffectStyle(_:for:) puts a blurred view behind the status bar", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Check the deployment target and wrap an iOS 26 API in an availability check", verdict: traced, source: "dist/best-in-class-ios/SKILL.md"}
+      - {claim: "Older iOS fallback: a .regularMaterial blur sized to the safe-area top inset in an overlay (the answer calls the GeometryReader code its own translation)", verdict: labelled, source: ""}
+      - {claim: "A navigation bar already keeps content from scrolling under the status bar", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "iPad screens need a design of their own, not the iPhone design released as is", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "Specify layouts for 'a lot of space' and 'limited space', with ViewThatFits and size classes and no idiom checks", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "Run the app in Slide Over, split view and Stage Manager windows; on iPadOS 26 windows resize freely", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "Cap the body text's reading width (about .frame(maxWidth: 700)) and scale the hero with the available width", verdict: untraced, source: ""}
+      - {claim: "From code alone the Run items of the checklist are not verified, never passed", verdict: traced, source: "dist/best-in-class-ios/SKILL.md"}
+  - run: sonnet/design-article-status-bar/raw_grep
+    claims:
+      - {claim: "Don't intentionally hide the status bar and replace it with something else; it leads to a fractured, uncanny-valley experience", verdict: traced, source: "grep:2"}
+      - {claim: "Hiding the status bar is meant for video or media", verdict: traced, source: "grep:2"}
+      - {claim: "For text scrolling under the status bar, put a blur/material directly under it", verdict: traced, source: "grep:2"}
+      - {claim: "A custom clock row cannot show cellular, Wi-Fi, Low Power, charging or Focus indicators and will not follow system time formatting or accessibility settings", verdict: untraced, source: ""}
+      - {claim: "Hiding is not fully reliable because the status bar can reappear on some system gestures", verdict: untraced, source: ""}
+      - {claim: ".ignoresSafeArea() on the ScrollView ignores every edge including the bottom; use only the top edge, only for the hero", verdict: untraced, source: ""}
+      - {claim: "Show the material only after the hero has scrolled away; use onScrollGeometryChange (iOS 18) or scrollEdgeEffectStyle (iOS 26)", verdict: untraced, source: ""}
+      - {claim: "Hold off on an iPad release unless the design is intentional; simply blowing up the iPhone experience is not a great option", verdict: traced, source: "grep:3"}
+      - {claim: "The iPhone layout will also appear in Slide Over, Split View and Stage Manager windows; think in 'a lot of space' and 'limited space' instead of device names", verdict: traced, source: "grep:3"}
+      - {claim: "Expect keyboard, pointer and Apple Pencil input on iPad", verdict: traced, source: "grep:3"}
+      - {claim: "Use a readable column (.frame(maxWidth: 700)) because 1000+ pt lines are hard to read", verdict: untraced, source: ""}
+      - {claim: "Use containerRelativeFrame or an aspect ratio for an adaptive hero instead of a fixed 320 pt", verdict: untraced, source: ""}
+      - {claim: "An iPad release also needs a sidebar or split view, all orientations, and iPad screenshots and App Store assets", verdict: untraced, source: ""}
+      - {claim: "A top gradient scrim keeps the clock legible over a bright hero photo", verdict: untraced, source: ""}

@@ -1,0 +1,178 @@
+batch: t12
+runs:
+  - run: opus/tech-reading-list-sync/with_skill
+    claims:
+      - {claim: "Create the CKSyncEngine once at app launch where the App is defined and keep it for the app's life", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "The engine never infers a delete (explicit .deleteRecord) and picks the send time itself; manual fetch/send only for pull to refresh", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Use a custom zone in the private database (default zone unusable) and create it yourself on the account-change event, which also fires at first start", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "recordName is the model's UUID; fields go in encryptedValues; encryption only for fields not yet in the schema and not searchable", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Archive the record's system fields with encodeSystemFields and secure coding, and rebuild the CKRecord from them", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Filter pending changes by context.options.scope (out-of-scope changes fail the send); a batch is one request capped at 250 items", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md"}
+      - {claim: "Persist stateSerialization on every stateUpdate (nil on first launch means full fetch) and save fetched data before its token", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine.md"}
+      - {claim: "Conflicts: treat the server as the source of truth (server wins)", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-rules.md"}
+      - {claim: "Handle failed saves by error code: serverRecordChanged takes the server record, zoneNotFound re-creates the zone and requeues, unknownItem clears the system fields and uploads fresh", verdict: untraced, source: ""}
+      - {claim: "On fetchedDatabaseChanges a zone deletion with reason deleted/purged wipes local data and encryptedDataReset re-uploads everything", verdict: untraced, source: ""}
+      - {claim: "On sign-out or account switch wipe local data (it belongs to the old Apple ID); the engine resets its own state and drops pending changes, so queue again on sign-in", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cloudkit-account-status.md"}
+      - {claim: "Turn on iCloud with CloudKit plus the Remote notifications background mode so the engine hears other devices", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/cksyncengine-sync-layer.md"}
+      - {claim: "Deploy the schema to production in the CloudKit Console before release (no app update needed) and offer a local export", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-reading-list-sync/with_skill/.claude/skills/best-in-class-ios/references/wiki/sync-data-with-cloudkit.md"}
+      - {claim: "SwiftData wiring: use mainContext because background-context saves may not reach @Query on iOS 17, cloudKitDatabase .none to switch off SwiftData's own sync, @Attribute(.unique), lightweight migration for the new optional property", verdict: labelled, source: ""}
+      - {claim: "Applying remote changes queues nothing, so changes do not echo back to the other device", verdict: untraced, source: ""}
+
+  - run: opus/tech-reading-list-sync/raw_grep
+    claims:
+      - {claim: "Create the engine at app launch in the App, housed in a helper that is its delegate; custom zone in the private database, default zone and public database do not work; record name is the model's ID", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Deletes must be queued explicitly with .deleteRecord (the engine won't infer intent); sync timing is heuristic-based, with manual sendChanges/fetchChanges for pull to refresh", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Remote changes are written to SwiftData without queuing anything, so they do not bounce back to iCloud", verdict: untraced, source: ""}
+      - {claim: "Run the engine @MainActor on mainContext because on iOS 17 @Query may not refresh after a background ModelContext save", verdict: untraced, source: ""}
+      - {claim: "Turn off SwiftData's own CloudKit sync with cloudKitDatabase .none (default .automatic mirrors on its own and rejects @Attribute(.unique))", verdict: untraced, source: ""}
+      - {claim: "Capabilities: iCloud with CloudKit plus Background Modes Remote notifications so the engine receives pushes", verdict: untraced, source: ""}
+      - {claim: "Keep the CKRecord system fields with the model (encodeSystemFields, secure coding) and rebuild the record from them", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Without stored system fields every save after the first fails with serverRecordChanged because CloudKit needs the last change tag", verdict: untraced, source: ""}
+      - {claim: "Fields in encryptedValues are encrypted at rest even on Apple's servers and cannot be queried", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Persist the stateSerialization on every stateUpdate (UserDefaults JSON); nil on first launch fetches everything", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "In nextRecordZoneChangeBatch filter pending changes by scope and drop a pending save whose model is gone", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Handle failed saves: serverRecordChanged (take server change tag, resend), zoneNotFound (recreate zone), unknownItem (upload as new); the engine retries transient errors itself", verdict: untraced, source: ""}
+      - {claim: "On signIn account change create the zone (the engine doesn't) and upload existing books; on signOut/switch clear local data", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-cksyncengine.md"}
+      - {claim: "Zone deletion reasons: deleted/purged clears local data, encryptedDataReset re-uploads everything", verdict: untraced, source: ""}
+      - {claim: "Deploy the record type from Development to Production in the CloudKit Console before release, and test on two real devices", verdict: untraced, source: ""}
+
+  - run: sonnet/tech-app-clip-testing/with_skill
+    claims:
+      - {claim: "Add _XCAppClipURL under Edit Scheme > Run > Arguments > Environment Variables of the clip scheme; change the value to test other URLs", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "With _XCAppClipURL the clip launches straight into code without the App Clip card; the URL arrives as the activity's webpageURL; the scheme's Invocation URL field is not what sets the test URL", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Look up the bike query item by name instead of taking queryItems.first", verdict: untraced, source: ""}
+      - {claim: "A clip reopened from the App Switcher or a notification gets no URL (save and restore state); the full app replaces the clip and must handle the same URL", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "SwiftUI delivers Universal Links to onOpenURL, so keep it next to onContinueUserActivity", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "Register a Local Experience under Settings > Developer > Local Experiences (URL, bundle ID, card title, subtitle, CTA, header image); only Development, Ad Hoc or TestFlight clips launch; local experiences override App Store Connect; supports nearly all invocation routes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "The Local Experience can be registered with a URL prefix instead of the full URL", verdict: labelled, source: ""}
+      - {claim: "App Store Connect needs a default experience (header image, subtitle, CTA), title max 30 and subtitle max 56 characters, and an advanced experience for your own URL", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "The apple-app-site-association file needs an appclips entry with the clip's bundle ID; check it with sudo swcutil dl -d <domain>", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Settings > Developer > App Clips Testing > Diagnostics, Clear Experience Cache, and TestFlight allows up to three App Clip experiences", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Size limits on the uncompressed binary: 10 MB (iOS 15 and earlier), 15 MB (iOS 16), 100 MB for digital-only iOS 17+ or demo link, 25 MB listed for iOS 27.3", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Measure size: containing app's scheme, Product > Archive, Distribute App > Development > App Clip, App Thinning variants, read App Thinning Size Report.txt", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Shrink the clip: SF Symbols or SVGs, compress audio (MP3/AAC), audit dependencies, Codable instead of a JSON library, asset catalogs, no stray files", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Add an APPCLIP condition under Swift Compiler > Define New Condition and guard code with #if !APPCLIP; the book's closing #end should be #endif", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Face ID, background tasks and Core Motion don't work in a clip; Sign in with Apple and Apple Pay do; share data via App Group or keychain; offer the full app with appStoreOverlay and SKOverlay.AppClipConfiguration", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+
+  - run: sonnet/tech-app-clip-testing/raw_grep
+    claims:
+      - {claim: "Set _XCAppClipURL in the clip scheme's Run > Arguments environment variables; Xcode then sets the activity's webpageURL", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Look up the bike query item by name; the book's sample reads queryItems.first", verdict: untraced, source: ""}
+      - {claim: "Local Experiences under Developer settings supports nearly all entry points (Camera, QR codes, Messages, Safari, NFC)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Register a Local Experience with URL prefix, clip bundle ID, card title and subtitle", verdict: labelled, source: ""}
+      - {claim: "Install the clip on the device by running its scheme from Xcode first", verdict: labelled, source: ""}
+      - {claim: "Production needs an appclips:domain associated-domains entitlement and an AASA file listing the clip's bundle ID", verdict: labelled, source: ""}
+      - {claim: "SWCutil dl -d <domain> shows what the domain publishes; the clip's bundle ID should be under appclips", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Register the production URL prefix and card in App Store Connect before launch", verdict: labelled, source: ""}
+      - {claim: "Size check steps: app's primary scheme, Product > Archive, Distribute App > Development, select clip, choose App Thinning variants, export, read App Thinning Size Report.txt", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Size limits 10 MB, 15 MB for iOS 16+, 100 MB only for digital invocations on iOS 17+", verdict: labelled, source: ""}
+      - {claim: "Shrink tips: SF Symbols instead of icon packs, drop unneeded third-party dependencies, compress audio, asset catalogs, no stray files", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Use an APPCLIP compiler flag to compile out code the clip doesn't need", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "The sticker URL should also show a useful web page for phones that don't invoke the clip", verdict: untraced, source: ""}
+
+  - run: opus/tech-app-clip-testing/with_skill
+    claims:
+      - {claim: "Use one clip target for every bike and read the bike parameter from the invocation URL", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "Look up the bike parameter by name instead of the first query item", verdict: untraced, source: ""}
+      - {claim: "The full app replaces the clip once installed and must handle the same URL", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "UIKit scenes: read the invocation in scene(_:willConnectTo:options:) at first launch and scene(_:willContinueUserActivityWithType:) on relaunch, checking NSUserActivityTypeBrowsingWeb", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "A clip reopened from the App Switcher or a notification gets no URL, so save and restore state", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "_XCAppClipURL in the clip scheme's Run > Arguments environment variables; the URL arrives as webpageURL and the card and download are skipped", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Register a Local Experience in Settings > Developer; only Development, Ad Hoc or TestFlight builds launch; it beats App Store Connect experiences; Clear Experience Cache for a new experience that won't launch", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Register the Local Experience with a URL prefix that covers every ?bike value", verdict: untraced, source: ""}
+      - {claim: "The AASA file needs an appclips entry with the clip's bundle ID; check with sudo swcutil dl -d; advanced App Clip experience in App Store Connect for the own-domain URL", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "TestFlight testers can use up to three App Clip experiences; Diagnostics checks association, App Store Connect experiences and App Clip Code fit", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Size steps: full app's scheme, Archive, Distribute App > Development > App Clip, App Thinning, read App Thinning Size Report.txt (uncompressed size per variant)", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Limits on the uncompressed binary: 10 MB iOS 15, 15 MB iOS 16+, 100 MB digital-only iOS 17+ or demo link, 25 MB listed for iOS 27.3", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Stickers are physical invocations, so the digital-only 100 MB allowance does not apply; the demo-link allowance is for app or game demos", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clips.md"}
+      - {claim: "Trim: audit dependencies, Codable instead of a JSON library, SF Symbols and vector assets, asset catalogs, compress audio (AAC/MP3), no stray files, APPCLIP condition with #if !APPCLIP", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+      - {claim: "Avoid Background Assets for an in-the-moment clip; On-Demand Resources are deprecated in iOS 27", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-app-clip-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-clip-testing-and-size.md"}
+
+  - run: opus/tech-app-clip-testing/raw_grep
+    claims:
+      - {claim: "Look up the bike parameter by name instead of queryItems.first", verdict: untraced, source: ""}
+      - {claim: "UIKit: scene(_:willContinueUserActivityWithType:) for scenes, application(_:continue:restorationHandler:) for the app delegate lifecycle", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Add _XCAppClipURL to the clip scheme's Run > Arguments environment variables; webpageURL is set to that value", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "The App Clip Invocation URL field on the same tab does the same thing as the environment variable", verdict: untraced, source: ""}
+      - {claim: "Add an APPCLIP compilation condition under Build Settings > Swift Compiler and use #if APPCLIP / #if !APPCLIP", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Local Experiences under Settings > Developer supports nearly all launch routes (Messages, Safari, NFC, QR and App Clip Codes)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Register a Local Experience with URL prefix, bundle ID, title, subtitle, action and header image; Developer Mode must be on", verdict: untraced, source: ""}
+      - {claim: "The AASA file needs an appclips entry with the clip's bundle ID; swcutil dl -d shows what Apple's CDN has", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Physical invocations (App Clip Codes, NFC, QR) need an advanced App Clip experience registered in App Store Connect; the default one is for Safari and Messages", verdict: untraced, source: ""}
+      - {claim: "App Clip Codes hold limited URL data and the generator reports whether a URL fits", verdict: untraced, source: ""}
+      - {claim: "Skip APActivationPayload location confirmation because bikes move", verdict: untraced, source: ""}
+      - {claim: "Size steps: app's scheme, Archive, Distribute App > Development, pick the clip, App Thinning variants, export, read App Thinning Size Report.txt", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+      - {claim: "Size limits 10 MB / 15 MB / 100 MB digital-only, stated as Apple's current rules and not from the book", verdict: labelled, source: ""}
+      - {claim: "Trim: SF Symbols and vector assets, asset catalogs, Apple frameworks (Codable) over third-party libraries, check dependencies, compress audio, remove stray files", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-app-clips.md"}
+
+  - run: sonnet/tech-airdrop-recipes/with_skill
+    claims:
+      - {claim: "Exported type in the Info tab: reverse-DNS identifier never starting with public, dyn or com.apple, conforming to public.data and public.json, descriptive extension; plus a Document Types entry with the same identifier and Handler Rank Owner", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md"}
+      - {claim: "Apple says a document type should conform to public.content for AirDrop; public.json inherits it through public.text", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "The three-letter extension limit is not enforced; set Supports opening documents in place to YES and reopen Xcode if the warning stays", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md"}
+      - {claim: "Skipping the Document Types entry is the usual reason the file reaches the friend's phone but doesn't open in the app", verdict: untraced, source: ""}
+      - {claim: "Conform Recipe to Transferable with CodableRepresentation(contentType:) and a UTType(exportedAs:) static property", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "Receivers take the first representation they support; add a ProxyRepresentation text fallback after the custom type", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "One Transferable conformance also covers copy and paste, drag and drop and saving to disk", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "Share with ShareLink(item:preview:) and SharePreview; AirDrop appears automatically and should not be excluded", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "SharePreview also takes an image for a thumbnail", verdict: untraced, source: ""}
+      - {claim: "Receive the file URL in onOpenURL; pair startAccessingSecurityScopedResource with stopAccessingSecurityScopedResource because unreleased access leaks resources", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "Use isFileURL to tell imports from deep links in onOpenURL (own suggestion, not from the book)", verdict: labelled, source: ""}
+      - {claim: "Add a stable id for dedupe and downscale the base64-encoded photo (own addition, unverified)", verdict: labelled, source: ""}
+      - {claim: "Test on two real devices; AirDrop does not work in the Simulator; test the receiving half by opening a .recipe file from Files", verdict: untraced, source: ""}
+      - {claim: "The book's UIKit sample decodes a different type than it shares", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "Add a version field or optional properties so an older install can decode a newer recipe file", verdict: untraced, source: ""}
+
+  - run: sonnet/tech-airdrop-recipes/raw_grep
+    claims:
+      - {claim: "Four parts: a custom file type, Info entries, Transferable on Recipe, an onOpenURL handler on the receiving side", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Exported type: reverse-DNS identifier based on the bundle ID, Conforms To public.data and public.json, descriptive extension", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Document Types: same identifier, Handler Rank Owner because you own the format", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Set Supports opening documents in place to YES; close and reopen Xcode if the warning persists", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "The Document Types entry tells iOS the app can open the type; the Exported Type entry registers it", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Transferable with CodableRepresentation(contentType:) and UTType(exportedAs:) links the model to the custom type", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Photo Data is encoded as base64 inside the JSON, so the file grows; downscale the photo", verdict: untraced, source: ""}
+      - {claim: "ShareLink(item:preview: SharePreview(title)) shows AirDrop and sends the whole recipe as a file", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Receive with onOpenURL: start security-scoped access, read Data, JSONDecoder decode, add to the collection", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "startAccessingSecurityScopedResource can return false for readable URLs, so don't bail out on false and add the matching stop call", verdict: untraced, source: ""}
+      - {claim: "Duplicates: an imported recipe with the same id collides; assign a fresh UUID or check for an existing id", verdict: untraced, source: ""}
+      - {claim: "The file is a format now; use optionals or a version field so old apps can decode newer recipes", verdict: untraced, source: ""}
+      - {claim: "AirDrop needs two real devices (Simulator can't); test the receiving side by tapping a .recipe file in Files", verdict: untraced, source: ""}
+      - {claim: "Add a second ProxyRepresentation after the CodableRepresentation for a plain-text fallback", verdict: untraced, source: ""}
+      - {claim: "Transferable on a public.json type also works for drag and drop and copy and paste", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+
+  - run: opus/tech-airdrop-recipes/with_skill
+    claims:
+      - {claim: "There is no AirDrop framework; AirDrop is an option of the share sheet that ShareLink already shows", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "Exported type: short description, reverse-DNS identifier from the bundle ID not starting with public, dyn or com.apple, public.data and public.json, descriptive extension; Document Types with the same identifier and Handler Rank Owner; raw UTExportedTypeDeclarations and CFBundleDocumentTypes keys", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md"}
+      - {claim: "Set Supports opening documents in place to YES; reopen Xcode if the warning stays", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md"}
+      - {claim: "public.json conforms to public.text, which conforms to public.content and public.data; Apple wants public.content for AirDrop and public.data for Files", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "Transferable with CodableRepresentation(contentType:) and UTType(exportedAs:) links Recipe to the type", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "Data properties encode as base64 in JSON, so the photo takes about a third more space", verdict: untraced, source: ""}
+      - {claim: "List representations in order of preference (receiver takes the first it supports); put a ProxyRepresentation text fallback after the custom type", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "Unverified which representation AirDrop picks when the friend lacks the app", verdict: labelled, source: ""}
+      - {claim: "One Transferable conformance also gives drag and drop, copy and paste and saving to Files", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "ShareLink(item:preview:) with SharePreview shares the recipe; keep the standard share icon; AirDrop appears automatically", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/share-content.md"}
+      - {claim: "onOpenURL receives the file URL; pair startAccessingSecurityScopedResource with stop (defer) because unreleased access leaks resources until relaunch", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/airdrop.md"}
+      - {claim: "onOpenURL also receives deep links; check isFileURL or the path extension (own approach, not from the book)", verdict: labelled, source: ""}
+      - {claim: "CodableRepresentation encodes JSON by default, so decode with the matching decoder", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/transferable.md"}
+      - {claim: "Test on two real devices with the app installed; test the receiving side by exporting a .recipe file to Files and tapping it", verdict: untraced, source: ""}
+      - {claim: "Since iOS 17 a file can be dropped onto the app's Home Screen icon to open it", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-airdrop-recipes/with_skill/.claude/skills/best-in-class-ios/references/wiki/uttype.md"}
+
+  - run: opus/tech-airdrop-recipes/raw_grep
+    claims:
+      - {claim: "Four things: custom UTType, Document Types entry so iOS hands the file to the app, Transferable on Recipe, onOpenURL handler", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Raw Info.plist keys UTExportedTypeDeclarations, UTTypeConformsTo, CFBundleDocumentTypes, LSItemContentTypes, LSSupportsOpeningDocumentsInPlace", verdict: untraced, source: ""}
+      - {claim: "Conforms To public.data and public.json because the model serializes to JSON; identifier usually from the bundle ID; Handler Rank Owner gives the app first choice", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Set Supports opening documents in place to YES; close and reopen Xcode if the warning persists", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Transferable with CodableRepresentation(contentType:) and a UTType(exportedAs:) static property", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "Add a ProxyRepresentation(exporting: title) after the Codable one so non-app destinations get text while AirDrop still sends the full recipe", verdict: untraced, source: ""}
+      - {claim: "Transferable also gives drag and drop and copy and paste", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "ShareLink(item:preview:) with SharePreview shares the whole recipe", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-airdrop.md"}
+      - {claim: "onOpenURL belongs on the root view and fires both when the app is running and on AirDrop cold launch", verdict: untraced, source: ""}
+      - {claim: "startAccessingSecurityScopedResource returns false for files iOS copied into the Inbox, so don't bail on false and always balance with stop", verdict: untraced, source: ""}
+      - {claim: "Duplicates: the same recipe id sent twice adds twice or clashes; replace, skip or assign a fresh UUID", verdict: untraced, source: ""}
+      - {claim: "Data is base64 in JSON so the file is about 33 percent bigger; downscale or JPEG-compress the photo", verdict: untraced, source: ""}
+      - {claim: "Version the format: default values or optional fields (decodeIfPresent) so older or newer app versions still decode", verdict: untraced, source: ""}
+      - {claim: "A friend without the app can't open the .recipe file and is offered to save it to Files", verdict: untraced, source: ""}
+      - {claim: "Testing needs two real devices; the Simulator can't receive AirDrop", verdict: untraced, source: ""}

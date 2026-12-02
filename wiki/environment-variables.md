@@ -10,7 +10,7 @@ sources: ["journal-environment pp.1422-1430", "ux-launch-time pp.639-641"]
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Environment variables
@@ -40,7 +40,7 @@ The difference from a launch argument, as the book draws it [@journal-environmen
 |---|---|---|
 | Entry in Xcode | Not a key and value pair | Name and value fields |
 | Name | Starts with a dash | Any name |
-| Where it lands | `UserDefaults`, for the process | A `[String:String]` dictionary of strings |
+| Where it lands | Overrides or adds a `UserDefaults` value for the current process only; removed when the process ends | A `[String:String]` dictionary of strings |
 
 Read every variable through the environment dictionary [@journal-environment p.1427]:
 
@@ -104,7 +104,7 @@ For the dynamic linker, `man dyld` in Terminal lists the variables, and you add 
 
 ## Related
 
-- [Launch arguments](launch-arguments.md): the dash-prefixed sibling, stored in `UserDefaults`
+- [Launch arguments](launch-arguments.md): the dash-prefixed sibling, which overrides a `UserDefaults` value for one run of the process
 - [Xcode schemes](xcode-schemes.md): the scheme editor and how to keep one scheme per scenario
 - [ProcessInfo](processinfo.md): the type that exposes `environment`
 - [Testing App Clips and their size](app-clip-testing-and-size.md): `_XCAppClipURL` in use

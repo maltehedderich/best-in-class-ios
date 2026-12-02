@@ -1,0 +1,181 @@
+batch: t14
+runs:
+  - run: opus/tech-hike-low-power/with_skill
+    claims:
+      - {claim: "Observe Low Power Mode live instead of reading it once at launch or onAppear: the user toggles it in Control Center and iOS turns it off at 80% charge", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "iOS can turn Low Power Mode on by itself below 20% when Adaptive Power is on", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "In Low Power Mode skip expensive animations and make blur and vibrancy opaque", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Pause background networking and cache-only refreshes (the weather refresh)", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Pause non-critical location work", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Specific values and code for the cuts: about 10 m GPS accuracy, larger distance filter, upload every 60-120 s, weather every 30 min (answer says these and the code are its own)", verdict: labelled, source: ""}
+      - {claim: "The notification only says the state changed, so read isLowPowerModeEnabled again each time it fires", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "SwiftUI has no environment value for Low Power Mode, so wrap it in one observable object and put it in the environment yourself", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "iOS 26 adds the typed ProcessInfo.PowerStateDidChangeMessage; NSProcessInfoPowerStateDidChange still works", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "The power-state notification can arrive on any thread, so deliver it on main", verdict: untraced, source: ""}
+      - {claim: "The recording session should listen for the change itself because SwiftUI onChange will not run reliably while the app is in the background", verdict: untraced, source: ""}
+      - {claim: "On a hike, network and GPS cuts save most, UI cuts only help while the screen is on", verdict: untraced, source: ""}
+      - {claim: "Buffer GPS points locally, send in batches and always flush on stop; waking the cellular radio every 10 s is the biggest drain, even at full battery", verdict: untraced, source: ""}
+      - {claim: "Test by toggling Low Power Mode from Control Center on a device; the UI changes without a relaunch", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md"}
+      - {claim: "Use Xcode's Energy gauge or Instruments to check that the radio wakes less often; Low Power Mode cannot be turned on in the Simulator (answer says it does not know a way)", verdict: untraced, source: ""}
+
+  - run: opus/tech-hike-low-power/raw_grep
+    claims:
+      - {claim: "Wrap ProcessInfo in one object that reads the value at startup and listens for NSProcessInfoPowerStateDidChange", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Users toggle Low Power Mode in Control Center and iOS switches it off at 80% charge, so checking once in onAppear is not enough", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "The notification can arrive on a background thread; move to the main thread before changing a @Published property (answer labels this a fix to the book)", verdict: labelled, source: ""}
+      - {claim: "Thermal state is a close cousin of Low Power Mode; observe thermalStateDidChangeNotification and read thermalState", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "The book's cuts: skip expensive animations, make blur opaque, pause background networking, turn off non-essential location use", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "Pause or reduce weather polling in Low Power Mode as background networking", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "iOS lowers ProMotion refresh rates in Low Power Mode anyway", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-low-power.md"}
+      - {claim: "The recorder should subscribe to the monitor itself, not be driven by .onChange in a view, because views are not updated while the hike records in the background", verdict: untraced, source: ""}
+      - {claim: "Set activityType .fitness and allowsBackgroundLocationUpdates; do not set pausesLocationUpdatesAutomatically because it can stop recording while resting", verdict: untraced, source: ""}
+      - {claim: "Buffer GPS points and upload in batches about every 2 min, since each request powers up the cellular radio for several seconds", verdict: untraced, source: ""}
+      - {claim: "Loosen GPS to about 10 m accuracy and a 20 m distance filter, but do not stop recording the track", verdict: untraced, source: ""}
+      - {claim: "Blur costs GPU every frame because the map moves under it, and flat map elevation is cheaper to draw than realistic 3D terrain", verdict: untraced, source: ""}
+      - {claim: "Also respect Reduce Motion and Reduce Transparency alongside the power policy", verdict: untraced, source: ""}
+      - {claim: "Use separate animated and static header views rather than toggling a repeatForever animation off", verdict: untraced, source: ""}
+      - {claim: "Test with Xcode Simulate Location, the Energy gauge in the Debug Navigator and the Thermal State device condition", verdict: untraced, source: ""}
+
+  - run: sonnet/tech-trip-planner-windows/with_skill
+    claims:
+      - {claim: "Per-window state (selection, edit mode) must not live on a singleton; a singleton is fine for settings every window honors", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Pass the model's identifier to openWindow, not the whole model, and let the window look the model up", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "A model passed by value is a frozen copy that goes stale when edited in another window", verdict: untraced, source: ""}
+      - {claim: "Hashing the whole Trip means an edited trip opens a second window instead of fronting the existing one", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "The whole Trip, including coverImageData, is persisted for state restoration, which is heavy", verdict: untraced, source: ""}
+      - {claim: "Notice when another window deletes the data and either close the window or offer to restore it; the book gives no code", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Do not branch on userInterfaceIdiom == .pad because an iPad window can be narrow in Stage Manager, Split View or Slide Over", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "NavigationSplitView collapses to a stack when the window is compact, so no idiom branch is needed", verdict: untraced, source: ""}
+      - {claim: "Keep selection per window as @State or @SceneStorage in the root view", verdict: untraced, source: ""}
+      - {claim: "supportsMultipleWindows is false without UIApplicationSupportsMultipleScenes in Info.plist", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "WindowGroup(for:) value type must match openWindow(value:), and the model must be Hashable and Codable", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "Open in New Window in a context menu follows the Apple-app convention", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Accept drag and drop on controls with user-editable data such as the cover image so photos move between windows", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "On iPadOS 26 windowed apps get window controls at the leading edge of the toolbar; check leading toolbar buttons", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Test in Stage Manager at the narrowest width with two windows and check each shows current data", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+
+  - run: sonnet/tech-trip-planner-windows/raw_grep
+    claims:
+      - {claim: "AppState.shared mixes shared data with per-window state; things unique to a window do not belong on a singleton, settings every window honors do", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Pass the model's ID to openWindow rather than the whole model; the book recommends the identifier", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "The detail window gets a frozen copy that goes stale, and deleting the trip leaves a zombie window", verdict: untraced, source: ""}
+      - {claim: "Trip is Hashable over every field, so after an edit Open in New Window makes a second window for the same trip", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "The scene's restoration state encodes the full value, including coverImageData", verdict: untraced, source: ""}
+      - {claim: "Use WindowGroup(for: Trip.ID.self) and look the trip up in the store", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Show a Trip deleted state or dismiss when the trip is deleted elsewhere", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "The toolbar in the trip window needs a NavigationStack or the Edit button will not show", verdict: untraced, source: ""}
+      - {claim: "Do not use idiom checks; a Stage Manager or Split View iPad window can be phone-sized", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "NavigationSplitView collapses to a stack at compact width, so use it everywhere", verdict: untraced, source: ""}
+      - {claim: "Per-window selection belongs in @State or @SceneStorage", verdict: untraced, source: ""}
+      - {claim: "Open in New Window in a context menu is the book's recommended pattern", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "SwiftUI lifecycle supports multiple scenes by default; confirm UIApplicationSupportsMultipleScenes is YES in Info.plist", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Allow drops of a photo on the cover image so users can drag from Photos into the window", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Test with two Stage Manager windows and resize to phone width", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+
+  - run: opus/tech-trip-planner-windows/with_skill
+    claims:
+      - {claim: "Selection and edit mode on a singleton are shared by every window; keep per-window state off singletons, a singleton fits data and settings all windows share", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Pass Trip.ID to openWindow and declare WindowGroup(for: Trip.ID.self), looking the trip up in the shared store", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "The window shows a frozen copy of the Trip snapshot that never updates", verdict: untraced, source: ""}
+      - {claim: "SwiftUI uses Hashable to decide whether a window for the value exists and fronts it; a whole-model Hashable changes after edits and opens a duplicate window", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "SwiftUI saves the window's value for state restoration, so a whole Trip with cover image bloats restoration; scene storage is for small values", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-swiftui.md"}
+      - {claim: "When another window deletes or heavily changes the data, the window should notice and offer restore or close itself", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "Do not decide layout with userInterfaceIdiom; an iPad window can be as narrow as an iPhone in Stage Manager", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "NavigationSplitView collapses into a stack in compact widths; the iPhone NavigationStack List(selection:) without navigationDestination does nothing on tap", verdict: untraced, source: ""}
+      - {claim: "Show Open in New Window only when supportsMultipleWindows is true, since openWindow has nowhere to open on iPhone", verdict: untraced, source: ""}
+      - {claim: "Use @SceneStorage so each window restores its own selection", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-swiftui.md"}
+      - {claim: "SceneStorage string-for-UUID bridge, dismissWindow() closing the current window and the restore buffer (answer says these come from its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Window is not available on iPadOS, so use WindowGroup", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md"}
+      - {claim: "UIApplicationSupportsMultipleScenes must be true or supportsMultipleWindows is false", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "The cover photo is user-editable data, so it should accept drops and allow drags between windows", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+      - {claim: "iPadOS 26 window controls sit at the leading toolbar edge; default trailing placement will not collide", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md"}
+
+  - run: opus/tech-trip-planner-windows/raw_grep
+    claims:
+      - {claim: "Per-window state on an app-wide singleton is shared by every window; the book says things unique per window do not belong on a singleton, while shared data and app-wide preferences do", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Apple discourages passing the whole model to openWindow; pass its identifier and let the consumer fetch the model", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "The detail window shows a frozen copy, so edits in the main window never show up", verdict: untraced, source: ""}
+      - {claim: "The window value is encoded for restoration, including coverImageData, which makes the restoration data large", verdict: untraced, source: ""}
+      - {claim: "SwiftUI compares values with Hashable to decide between an existing window and a new one, so an edited trip opens a second window", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "After a relaunch the restored window shows the old copy of the trip", verdict: untraced, source: ""}
+      - {claim: "Watch for the model being deleted and show a message, a way to restore it, or close the window", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Do not check UIDevice.current.userInterfaceIdiom; iPad windows in Stage Manager, Split View or Slide Over can be narrow", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "NavigationSplitView collapses into a stack when the window is narrow, so use it everywhere", verdict: untraced, source: ""}
+      - {claim: "On iPhone the NavigationStack branch's List(selection:) has no NavigationLink or destination so tapping does nothing", verdict: untraced, source: ""}
+      - {claim: "Use @SceneStorage for per-window selection restoration; it should hold small values only", verdict: traced, source: "grep:2"}
+      - {claim: "Hide Open in New Window unless supportsMultipleWindows is true", verdict: untraced, source: ""}
+      - {claim: "Accept drops of a photo on the cover image so people can drag from Photos", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "UIApplicationSupportsMultipleScenes should be YES in Info.plist; new SwiftUI templates set it already", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+      - {claim: "Open in New Window in a context menu with openWindow(value:) is the expected pattern, and the model must be Hashable and Codable", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-scenes.md"}
+
+  - run: sonnet/tech-plant-notifications/with_skill
+    claims:
+      - {claim: "Do not show the system permission prompt at the start of onboarding; first give the reason in terms of what the user gains", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "The system prompt shows only once; if the user declines you can only send them to Settings", verdict: untraced, source: ""}
+      - {claim: "Use the 'Allow notifications so (benefit)' pattern, a starting point rather than a rule", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Ask in context right after the user adds a first plant; a Not now on the pre-prompt does not burn the system prompt", verdict: untraced, source: ""}
+      - {claim: "Watering reminders are local notifications with calendar triggers", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notification-checklist.md"}
+      - {claim: "Calendar-trigger code and the 64 pending-notification limit (answer says these come from its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Group simultaneous reminders with a threadIdentifier or a combined notification, and reschedule when a schedule changes", verdict: untraced, source: ""}
+      - {claim: "Action buttons come from a registered UNNotificationCategory; the HIG advises against actions that only open the app", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Set the notification center delegate at launch, with an app delegate adaptor in SwiftUI", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "willPresent is called only when the app is in the foreground", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notification-checklist.md"}
+      - {claim: "The book says no promotional notifications; the HIG allows marketing only after explicit opt-in, with an in-app setting, never as Time Sensitive", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Focus changes presentation not delivery; only Time Sensitive and Critical break through, and routine watering should not be Time Sensitive", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Time Sensitive uses an entitlement and Critical needs Apple's approval", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Request .providesAppNotificationSettings so Settings shows a button, and open the screen from userNotificationCenter(_:openSettingsFor:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "If permission is denied show a button that opens system Settings, and check getNotificationSettings() each time the screen appears", verdict: untraced, source: ""}
+
+  - run: sonnet/tech-plant-notifications/raw_grep
+    claims:
+      - {claim: "Do not show the push prompt instantly in onboarding; always give a reason (the book says so)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "The system prompt can only be shown once; after Don't Allow you have to send the user to Settings", verdict: untraced, source: ""}
+      - {claim: "Show a pre-prompt with the 'Allow notifications so (benefit)' pattern before requesting", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Ask in context after the first plant and schedule; call requestAuthorization only after the pre-prompt Continue; Not now keeps the system prompt unused", verdict: untraced, source: ""}
+      - {claim: "Request .providesAppNotificationSettings and implement userNotificationCenter(_:openSettingsFor:) to open your own settings", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Use local notifications with UNCalendarNotificationTrigger for a specific time or day", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "iOS keeps at most 64 pending local notifications; group many reminders with threadIdentifier or a summary", verdict: untraced, source: ""}
+      - {claim: "Add a notification category with Watered and Snooze actions", verdict: untraced, source: ""}
+      - {claim: "Always call completionHandler() in didReceive", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Push notifications are not meant for promotional sales and people turn them off if abused", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Offer marketing as a separate opt-in toggle, default off, not bundled with reminders", verdict: untraced, source: ""}
+      - {claim: "Send marketing with interruptionLevel .passive so it never breaks through a Focus; the level can be set server-side", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "A notification is delivered whatever Focus is active; Focus only dictates presentation, and Time Sensitive breaks through", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Time Sensitive needs the Time Sensitive Notifications capability on the App ID, and App Review discourages abusing it", verdict: untraced, source: ""}
+      - {claim: "If permission is denied show a banner with a button that opens UIApplication.openSettingsURLString", verdict: untraced, source: ""}
+
+  - run: opus/tech-plant-notifications/with_skill
+    claims:
+      - {claim: "Do not prompt on the first onboarding screen; give the benefit first with 'Allow notifications so…'", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "iOS will not show the system prompt again after Don't Allow, so you can only send people to Settings", verdict: untraced, source: ""}
+      - {claim: "Ask right after the user saves the first plant's schedule", verdict: untraced, source: ""}
+      - {claim: "Use one repeating UNCalendarNotificationTrigger per plant and weekday; DateComponents matches only the fields you set", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md"}
+      - {claim: "Weekday numbering starts at 1 for Sunday, so Tuesday is 3 and Friday is 6", verdict: untraced, source: ""}
+      - {claim: "Register a category with actions at launch; didReceive gets the action identifier; call completionHandler() on every path", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Set the delegate at launch (@UIApplicationDelegateAdaptor in SwiftUI) and implement willPresent or a foreground reminder is not shown", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/unusernotificationcenter.md"}
+      - {claim: "iOS keeps only about 64 pending local notifications (answer says this is from its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "The book says no promotional notifications; Apple's HIG allows marketing only with explicit opt-in, an in-app setting, and never as Time Sensitive; Turn Off also kills the reminders", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Send marketing with the interruption-level passive key in aps so it goes quietly to Notification Center", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Focus changes presentation not delivery; only Time Sensitive and Critical break through; Active does not override Scheduled Summary", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Do not make reminders Time Sensitive to get past Focus; reserve it for action now or within the hour, users can turn it off, Critical needs an Apple entitlement", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md"}
+      - {claim: "Add a Focus help note in the app and keep a Due today list, badge and widget so a silenced reminder is still findable", verdict: untraced, source: ""}
+      - {claim: "Request .providesAppNotificationSettings and implement openSettingsFor so Settings links to the preferences screen", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/unusernotificationcenter.md"}
+      - {claim: "When permission is denied, show a Turn on in Settings button using UIApplication.openNotificationSettingsURLString after checking authorizationStatus", verdict: untraced, source: ""}
+
+  - run: opus/tech-plant-notifications/raw_grep
+    claims:
+      - {claim: "iOS shows the system permission prompt only once; after Don't Allow the only way back is Settings", verdict: untraced, source: ""}
+      - {claim: "Do not show the push prompt instantly in onboarding; give a reason and use the 'Allow notifications so (benefit)' pattern", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Ask right after the first plant and schedule, behind your own explanation screen; Not now leaves the system prompt available", verdict: untraced, source: ""}
+      - {claim: "Provisional authorization delivers quietly to Notification Center", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Watering reminders are local notifications with UNCalendarNotificationTrigger", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "64 pending local notification limit, stable identifiers, actions and threadIdentifier grouping (answer puts these under beyond the book)", verdict: labelled, source: ""}
+      - {claim: "Always call completionHandler() in didReceive", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Push notifications are not meant for promotional sales; people turn them off if abused", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "App Review Guideline 4.5.4 requires explicit opt-in for promotional pushes (answer says this rule is not from the book)", verdict: labelled, source: ""}
+      - {claim: "Send marketing with interruption level passive so it does not break through Focus; the level can be set server-side", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "A notification is delivered whatever Focus is on; Active and Passive do not break through Focus or override scheduled delivery, Time Sensitive and Critical do", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Time Sensitive is for immediate action; do not make all reminders Time Sensitive", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Time Sensitive needs the Time Sensitive Notifications capability in Xcode and Critical needs a special Apple entitlement", verdict: untraced, source: ""}
+      - {claim: "Request .providesAppNotificationSettings and implement openSettingsFor to open the preferences screen", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-notifications.md"}
+      - {claim: "Read notificationSettings() on launch and foreground and deep link with UIApplication.openNotificationSettingsURLString when notifications are off", verdict: untraced, source: ""}

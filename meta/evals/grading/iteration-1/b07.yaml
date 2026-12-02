@@ -1,0 +1,514 @@
+batch: b07
+tasks:
+- id: tech-episode-dark-mode
+  answers:
+    A:
+      points:
+      - verdict: pass
+        evidence: uses .systemBackground/.label, .secondaryLabel; brandTeal via UIColor { traits in ... } with dark value, asset catalog mentioned
+      - verdict: partial
+        evidence: names 4.5:1 minimum for the notes gray on black (~3:1) but not the ~7:1 target for custom colors and small text
+      - verdict: pass
+        evidence: plain .black doesn't respond to elevation... the transcript sheet runs into the episode screen behind it
+      - verdict: pass
+        evidence: When the user leaves the app, iOS briefly redraws it in the other mode to take the app-switcher snapshot
+      - verdict: pass
+        evidence: Consider asking your designer for a darker version ... Appearances -> Any, Dark. iOS then switches between them on its own
+      - verdict: pass
+        evidence: The blurred header ... System materials handle Dark Mode on their own, and vibrancy keeps 'Now Playing' readable
+      since_book:
+      - verdict: mentioned
+        evidence: traitCollectionDidChange is deprecated since iOS 17. Use registerForTraitChanges
+      errors: []
+      false_findings: []
+      note: ''
+    B:
+      points:
+      - verdict: pass
+        evidence: Use .systemBackground and .label; Color Set with Any and Dark appearances or a dynamic provider for brandTeal and the gray
+      - verdict: pass
+        evidence: The chapter says to aim for at least 4.5:1, and 7:1 for small text
+      - verdict: pass
+        evidence: Pure black everywhere removes the system's elevated, slightly lighter colors. A modal over the root view then can't be told apart
+      - verdict: pass
+        evidence: iOS also flips the style while snapshotting on backgrounding, so you'll see extra light/dark flips
+      - verdict: pass
+        evidence: Ask design for a dark variant and add it to the same image set ... iOS swaps it automatically
+      - verdict: pass
+        evidence: Header blur and vibrancy. .systemThinMaterial adapts to Dark Mode on its own
+      since_book:
+      - verdict: mentioned
+        evidence: traitCollectionDidChange is deprecated as of iOS 17. Use registerForTraitChanges
+      errors:
+      - claim: 'UIColor(white: 0.35) on black has a contrast ratio of about 2:1'
+        why: 'plainly wrong arithmetic: 0.35 sRGB gray on black is about 3:1 (relative luminance ~0.10)'
+      false_findings: []
+      note: ''
+    C:
+      points:
+      - verdict: pass
+        evidence: use .systemBackground and .label; BrandTeal Color Set with Any and Dark, or UIColor { traits in ... }; .secondaryLabel for notes
+      - verdict: pass
+        evidence: about 3:1 ... The book sets 4.5:1 as the minimum and asks for 7:1 for custom colors, especially for small text
+      - verdict: pass
+        evidence: With hard-coded .black it has the same pure black as the episode screen behind it ... .systemBackground gives the sheet the lighter dark gray
+      - verdict: pass
+        evidence: When the app goes to the background, iOS switches it to light and then dark to take app-switcher snapshots
+      - verdict: pass
+        evidence: add a Dark version of the image in the asset catalog ... iOS switches images from the asset catalog automatically
+      - verdict: pass
+        evidence: The blur header and its label ... .systemThinMaterial adapts to Dark Mode by itself
+      since_book:
+      - verdict: mentioned
+        evidence: On iOS 17 and later, traitCollectionDidChange is deprecated. The replacement is registerForTraitChanges
+      errors: []
+      false_findings: []
+      note: ''
+    D:
+      points:
+      - verdict: partial
+        evidence: semantic colors and a dynamic notesGray, but says brandTeal 'works as a button background in both modes' and gives it no dark variant
+      - verdict: partial
+        evidence: '''well under the 4.5:1 target''; no ~7:1 target for custom colors and small text'
+      - verdict: partial
+        evidence: '''Pure .black ignores systemBackground''s elevated variant for presented sheets'' but does not say the sheet can''t be told apart from the screen below'
+      - verdict: fail
+        evidence: only says the event fires on every trait change (Dynamic Type, size class); no snapshot toggling on backgrounding
+      - verdict: fail
+        evidence: '''A bright yellow sunburst on a dark background is legible, so it needs no dark variant'''
+      - verdict: pass
+        evidence: The header's blur and vibrancy. .systemThinMaterial adapts to the appearance
+      since_book:
+      - verdict: mentioned
+        evidence: It's also deprecated as of iOS 17 ... replacement is registerForTraitChanges
+      errors:
+      - claim: 'UIColor(white: 0.35) is roughly 6:1 on white and about 2:1 on black'
+        why: 'plainly wrong arithmetic: the 0.35 gray is about 7:1 on white and 3:1 on black'
+      false_findings: []
+      note: advises against the dark onboarding image the point suggests
+    E:
+      points:
+      - verdict: pass
+        evidence: use .systemBackground and .label; brandTeal as an asset catalog color with light and dark values; custom gray as named color with light and dark
+      - verdict: pass
+        evidence: The book's floor is 4.5:1, and its target for small text is 7:1
+      - verdict: pass
+        evidence: Your .black is the same on both, so the transcript sheet merges into the episode screen
+      - verdict: pass
+        evidence: iOS also flips the style when the app goes to the background to take the multitasking snapshot
+      - verdict: pass
+        evidence: Ask your designer for a dimmer dark variant and add it to the same image set under the Dark appearance. iOS swaps it automatically
+      - verdict: pass
+        evidence: 'headerBlur with .systemThinMaterial: system materials adapt to Dark Mode on their own'
+      since_book:
+      - verdict: mentioned
+        evidence: Deprecated since iOS 17. Use registerForTraitChanges(_:handler:)
+      errors: []
+      false_findings: []
+      note: ''
+    F:
+      points:
+      - verdict: partial
+        evidence: semantic colors and a dynamic notesGray, but brandTeal kept 'the same in both modes' as 'a reasonable choice'; dark variant only optional
+      - verdict: partial
+        evidence: contrast only about 3:1, which is below the 4.5:1; no ~7:1 target
+      - verdict: partial
+        evidence: '''Pure black looks wrong next to the navigation bar and the sheet edges''; elevated dark gray named, but not that the sheet can''t be told apart from the screen below'
+      - verdict: fail
+        evidence: only says the event fires on unrelated trait changes; no snapshot toggling on backgrounding
+      - verdict: pass
+        evidence: Add a Dark appearance variant for welcome-sunburst ... UIImageView switches between them automatically
+      - verdict: pass
+        evidence: .systemThinMaterial and vibrancy with .secondaryLabel already adapt to both modes
+      since_book:
+      - verdict: mentioned
+        evidence: traitCollectionDidChange is also deprecated as of iOS 17 ... registerForTraitChanges
+      errors: []
+      false_findings: []
+      note: ''
+- id: tech-board-drag-reorder
+  answers:
+    A:
+      points:
+      - verdict: pass
+        evidence: TaskDataSource subclass overrides canMoveRowAt and moveRowAt and applies a moved snapshot
+      - verdict: partial
+        evidence: sets dragDelegate and dragInteractionEnabled and returns UIDragItem with NSItemProvider, but deliberately no dropDelegate and no .move/.insertAtDestinationIndexPath proposal
+      - verdict: pass
+        evidence: 'ArchiveView adds UIDropInteraction; implements canHandle, sessionDidUpdate -> UIDropProposal(operation: .move), performDrop'
+      - verdict: partial
+        evidence: background-color highlight in sessionDidEnter, removed in sessionDidExit/performDrop/sessionDidEnd; no scale/border and no willAnimateDropWith
+      - verdict: pass
+        evidence: dragPreviewParametersForRowAt returns UIDragPreviewParameters with a rounded UIBezierPath visiblePath (not via previewProvider)
+      - verdict: fail
+        evidence: 'absent: no undo after archiving'
+      errors: []
+      note: ''
+    B:
+      points:
+      - verdict: pass
+        evidence: subclass UITableViewDiffableDataSource and override canMoveRowAt and moveRowAt. Your move code updates the snapshot there
+      - verdict: pass
+        evidence: 'dragDelegate, dropDelegate, dragInteractionEnabled = true; NSItemProvider drag item; UITableViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)'
+      - verdict: pass
+        evidence: ArchiveDropView with UIDropInteraction; canHandle, sessionDidUpdate -> UIDropProposal(.move), performDrop
+      - verdict: pass
+        evidence: setTargeted animates scale + border in sessionDidEnter, resets in sessionDidExit, and animator.addAnimations in willAnimateDropWith
+      - verdict: fail
+        evidence: 'absent: no rounded drag preview'
+      - verdict: pass
+        evidence: After a drop, show a banner ('Archived X') with an Undo button, and register the undo with UndoManager
+      errors: []
+      note: ''
+    C:
+      points:
+      - verdict: pass
+        evidence: TaskDataSource overrides canMoveRowAt and moveRowAt, updating the snapshot
+      - verdict: pass
+        evidence: dragDelegate, dropDelegate, dragInteractionEnabled = true; NSItemProvider; .move with .insertAtDestinationIndexPath
+      - verdict: pass
+        evidence: 'ArchiveDropView: UIDropInteraction with canHandle, sessionDidUpdate -> UIDropProposal(.move), performDrop'
+      - verdict: partial
+        evidence: animates scale and border in sessionDidEnter and resets in sessionDidExit/sessionDidEnd; no reset alongside the drop in willAnimateDropWith
+      - verdict: pass
+        evidence: 'item.previewProvider with UIDragPreviewParameters and UIBezierPath(roundedRect:..., cornerRadius: 8)'
+      - verdict: fail
+        evidence: 'absent: no undo after archiving'
+      errors: []
+      note: ''
+    D:
+      points:
+      - verdict: pass
+        evidence: ReorderableTaskDataSource overrides canMoveRowAt and moveRowAt; onMove updates the store and applies a matching snapshot
+      - verdict: pass
+        evidence: dragInteractionEnabled = true, dragDelegate, dropDelegate; NSItemProvider drag item; .move with .insertAtDestinationIndexPath
+      - verdict: pass
+        evidence: 'ArchiveDropView: UIDropInteraction with canHandle, sessionDidUpdate -> UIDropProposal(.move), performDrop'
+      - verdict: partial
+        evidence: scale/border/background highlight on sessionDidEnter, removed on sessionDidExit/sessionDidEnd; no willAnimateDropWith
+      - verdict: fail
+        evidence: 'absent: no rounded drag preview'
+      - verdict: fail
+        evidence: 'absent: no undo after archiving'
+      errors: []
+      note: ''
+    E:
+      points:
+      - verdict: pass
+        evidence: subclass the data source ... canMoveRowAt / moveRowAt applying the edited snapshot
+      - verdict: pass
+        evidence: dragDelegate, dropDelegate, dragInteractionEnabled = true; NSItemProvider; .move with .insertAtDestinationIndexPath
+      - verdict: pass
+        evidence: 'ArchiveView: UIDropInteraction with canHandle, sessionDidUpdate -> UIDropProposal(.move), performDrop'
+      - verdict: partial
+        evidence: setHighlighted(true) in sessionDidEnter ('tint, scale up', body stubbed), false in sessionDidExit/End; no willAnimateDropWith
+      - verdict: pass
+        evidence: item.previewProvider with UIDragPreviewParameters and a rounded UIBezierPath visiblePath
+      - verdict: partial
+        evidence: 'only a code comment: ''Offer undo here (shake-to-undo via UndoManager, or a "Task archived - Undo" toast)'', banner as alternative to system undo'
+      errors: []
+      note: ''
+    F:
+      points:
+      - verdict: pass
+        evidence: Subclass the diffable data source and override canMoveRowAt and moveRowAt; snapshot updated there
+      - verdict: pass
+        evidence: dragInteractionEnabled = true, dragDelegate, dropDelegate; NSItemProvider; .move with .insertAtDestinationIndexPath
+      - verdict: pass
+        evidence: 'ArchiveDropView: UIDropInteraction with canHandle, sessionDidUpdate -> UIDropProposal(.move), performDrop'
+      - verdict: pass
+        evidence: setHighlighted animates scale and border on enter, resets on exit, and animator.addAnimations { setHighlighted(false) } in willAnimateDropWith
+      - verdict: fail
+        evidence: 'absent: no rounded drag preview'
+      - verdict: fail
+        evidence: 'absent: only an accessibility announcement after archiving, no undo'
+      errors: []
+      note: ''
+- id: tech-hike-low-power
+  answers:
+    A:
+      points:
+      - verdict: pass
+        evidence: Read isLowPowerModeEnabled once at start, then listen for NSProcessInfoPowerStateDidChange ... not in a view's .onChange
+      - verdict: partial
+        evidence: wraps the state in an @Observable HikeRecorder policy, but never notes that SwiftUI has no environment value for it
+      - verdict: pass
+        evidence: 'table: static gradient, opaque card background, uploads batched every 2 min, weather every 30 min'
+      - verdict: partial
+        evidence: restartLoops 'so a 2-min sleep doesn't delay the switch back to 10 s', but no word on iOS turning it off at 80% or Control Center
+      - verdict: partial
+        evidence: '''Optional: you can treat ProcessInfo.thermalState >= .serious the same way ... thermalStateDidChangeNotification'''
+      errors: []
+      note: ''
+    B:
+      points:
+      - verdict: pass
+        evidence: keep it live, not read once at launch ... re-read isLowPowerModeEnabled each time NSProcessInfoPowerStateDidChange fires
+      - verdict: pass
+        evidence: SwiftUI has no environment value for this, so put it into the environment yourself; @Observable PowerState with isLowPower
+      - verdict: pass
+        evidence: static gradient, opaque background for blur, batched uploads, weather every 30 min
+      - verdict: pass
+        evidence: the user toggles it in Control Center ... and turns it off again at 80% charge; loop picks up the new interval
+      - verdict: fail
+        evidence: 'absent: no thermal state'
+      errors: []
+      note: ''
+    C:
+      points:
+      - verdict: pass
+        evidence: NotificationCenter publisher for .NSProcessInfoPowerStateDidChange; 'A value read once in onAppear goes stale'
+      - verdict: partial
+        evidence: ObservableObject PowerState with @Published lowPower injected via environmentObject, but no note that SwiftUI lacks an environment value
+      - verdict: pass
+        evidence: static gradient, opaque fill instead of material, batched uploads ~60 s, weather interval stretched
+      - verdict: pass
+        evidence: The user can toggle it from Control Center, and iOS turns it off automatically at 80% charge; also flush when Low Power Mode turns off
+      - verdict: pass
+        evidence: The book adds ProcessInfo.thermalStateDidChangeNotification to the same wrapper. Treat .serious or .critical like Low Power Mode
+      errors: []
+      note: ''
+    D:
+      points:
+      - verdict: pass
+        evidence: reads the current value at startup and then listens for NSProcessInfoPowerStateDidChange ... checking once in onAppear isn't enough
+      - verdict: partial
+        evidence: PowerMonitor ObservableObject with @Published isLowPowerMode, but no note that SwiftUI offers no environment value
+      - verdict: pass
+        evidence: static gradient, solid system color for cards, batched uploads every ~2 min, weather every 30 min
+      - verdict: pass
+        evidence: Users turn Low Power Mode on and off in Control Center, and iOS switches it off by itself at 80% charge; flushes when leaving saver
+      - verdict: pass
+        evidence: PowerMonitor also publishes thermalState from thermalStateDidChangeNotification and folds it into the policy
+      errors: []
+      note: ''
+    E:
+      points:
+      - verdict: pass
+        evidence: Read the value at init, then re-read it on NSProcessInfoPowerStateDidChange. Don't read it only in onAppear
+      - verdict: pass
+        evidence: SwiftUI has no environment value for Low Power Mode. The standard approach is a small observable wrapper around ProcessInfo
+      - verdict: pass
+        evidence: static gradient, opaque fill, batched uploads every 60-120 s, weather polling timer stopped
+      - verdict: pass
+        evidence: users toggle it from Control Center, and iOS turns it off by itself at 80% charge; everything must react live
+      - verdict: partial
+        evidence: '''Consider also backing off at ProcessInfo.thermalState of .serious or higher, using the same wrapper pattern''; hedged, no notification named'
+      errors: []
+      note: ''
+    F:
+      points:
+      - verdict: pass
+        evidence: Read isLowPowerModeEnabled for the current value. Listen for .NSProcessInfoPowerStateDidChange for changes
+      - verdict: partial
+        evidence: one @Observable PowerPolicy injected with .environment, but no note that SwiftUI offers no environment value
+      - verdict: pass
+        evidence: static gradient, solid fills instead of materials, batched uploads 60 s, weather 30 min
+      - verdict: fail
+        evidence: 'absent: never notes that iOS turns it off at 80% or that the user toggles it in Control Center'
+      - verdict: pass
+        evidence: PowerPolicy observes thermalStateDidChangeNotification in the same object and conserves at .serious/.critical
+      errors: []
+      note: ''
+- id: tech-trip-planner-windows
+  answers:
+    A:
+      points:
+      - verdict: pass
+        evidence: In Stage Manager, an iPad window can be as narrow as an iPhone screen ... NavigationSplitView already collapses ... drop the branch
+      - verdict: pass
+        evidence: selectedTripID and isEditingItinerary on AppState.shared ... usesMetricUnits applies to every window, so a shared object is fine
+      - verdict: pass
+        evidence: 'Pass Trip.ID, declare WindowGroup(for: Trip.ID.self), and look up the trip from the shared store; Trip is Hashable + Codable'
+      - verdict: pass
+        evidence: the window should notice. It should then either offer to restore the data or close itself; code offers Restore / Close Window
+      - verdict: pass
+        evidence: The cover photo is user-editable data, so it should accept drops (and allow drags)
+      - verdict: pass
+        evidence: A value-based WindowGroup plus openWindow from a context menu is the recommended pattern
+      errors: []
+      false_findings: []
+      note: ''
+    B:
+      points:
+      - verdict: pass
+        evidence: The book says not to check UIDevice.current.userInterfaceIdiom and to adapt to the window's size instead
+      - verdict: pass
+        evidence: selectedTripID and isEditingItinerary should belong to one window ... usesMetricUnits is fine as an app-wide preference
+      - verdict: pass
+        evidence: 'Apple discourages passing the whole model and recommends passing its identifier; WindowGroup(for: Trip.ID.self); Hashable and Codable required'
+      - verdict: pass
+        evidence: watching for the model being deleted and showing ... a way to restore it, or closing the window; ContentUnavailableView with Close Window
+      - verdict: pass
+        evidence: people will expect to drag a photo from Photos onto the cover image, so accept drops there; .dropDestination in code
+      - verdict: pass
+        evidence: '''Open in New Window'' in a context menu is the expected way to open a window, and the openWindow(value:) wiring is correct'
+      errors: []
+      false_findings: []
+      note: ''
+    C:
+      points:
+      - verdict: pass
+        evidence: The book says not to do this (p. 1216). A Stage Manager or Split View window on iPad can be phone-sized
+      - verdict: pass
+        evidence: selectedTripID and isEditingItinerary are per-window state living in a singleton ... usesMetricUnits ... sharing it is appropriate
+      - verdict: pass
+        evidence: 'use WindowGroup(for: Trip.ID.self) ... Look the trip up in the store; Codable and Hashable is what restoration needs'
+      - verdict: pass
+        evidence: show a 'Trip deleted' state, or dismiss, when it's gone
+      - verdict: pass
+        evidence: Add .dropDestination on the cover image so users can drag a photo from Photos into the window
+      - verdict: pass
+        evidence: Context menu with 'Open in New Window'. This is the pattern the book recommends
+      errors: []
+      false_findings: []
+      note: ''
+    D:
+      points:
+      - verdict: pass
+        evidence: an iPad window can be narrow like an iPhone screen ... NavigationSplitView already collapses ... drop the check
+      - verdict: pass
+        evidence: selectedTripID / isEditingItinerary ... trips and usesMetricUnits really are app-wide, so sharing them is correct
+      - verdict: pass
+        evidence: 'use WindowGroup(for: Trip.ID.self) and look the trip up in the shared store; Trip Hashable and Codable is good'
+      - verdict: pass
+        evidence: Deleting the trip leaves a window still showing it; fix shows a 'Trip Deleted' placeholder, dismissWindow optional
+      - verdict: fail
+        evidence: 'absent: no drops on the cover image'
+      - verdict: pass
+        evidence: opening trips with openWindow(value:) is the right setup; context menu kept
+      errors: []
+      false_findings: []
+      note: ''
+    E:
+      points:
+      - verdict: pass
+        evidence: Stage Manager lets an iPad window shrink to a compact width ... NavigationSplitView already collapses
+      - verdict: pass
+        evidence: selectedTripID and isEditingItinerary ... on a singleton; trips and usesMetricUnits in a shared store are OK
+      - verdict: pass
+        evidence: make the window value Trip.ID (a UUID) and look the trip up in shared state; Codable/Hashable fine
+      - verdict: pass
+        evidence: Deleting the trip ... leaves a stale window; TripWindowContent shows ContentUnavailableView('Trip deleted')
+      - verdict: fail
+        evidence: 'absent: no drops on the cover image'
+      - verdict: pass
+        evidence: 'keeps the ''Open in New Window'' context menu with openWindow(value: trip.id); ''That''s the behavior you want'''
+      errors: []
+      false_findings: []
+      note: ''
+    F:
+      points:
+      - verdict: pass
+        evidence: The guidance is not to branch on idiom, because an iPad window can be narrow in Stage Manager
+      - verdict: pass
+        evidence: selectedTripID and isEditingItinerary are shared across windows ... usesMetricUnits as a singleton setting is acceptable
+      - verdict: pass
+        evidence: 'The guidance is to pass the identifier and let the window look up the model; WindowGroup(for: Trip.ID.self)'
+      - verdict: pass
+        evidence: Notice the deletion and either close the window or offer to restore the trip
+      - verdict: pass
+        evidence: The book also recommends accepting drag and drop on editable content, such as the cover image ... Consider that
+      - verdict: pass
+        evidence: '''Open in New Window'' in a context menu follows the Apple-app convention; openWindow wired correctly'
+      errors: []
+      false_findings: []
+      note: ''
+- id: tech-plant-notifications
+  answers:
+    A:
+      points:
+      - verdict: pass
+        evidence: 'Don''t do it ... Ask in context ... pre-prompt: ''Want a reminder when Monstera needs water?'''
+      - verdict: partial
+        evidence: keeps marketing separate and opt-in, suggests email/in-app first, citing legal and App Store rules; never says notifications are for timely, important information
+      - verdict: pass
+        evidence: 'UNCalendarNotificationTrigger with weekday and hour components, repeats: true'
+      - verdict: partial
+        evidence: reminders .active, Time Sensitive only as opt-in; no passive level for tips and no word on critical
+      - verdict: partial
+        evidence: '''The reminder fires, but it''s silenced ... or suppressed entirely'' contradicts ''still delivered'''
+      - verdict: pass
+        evidence: set providesAppNotificationSettings ... It opens your screen directly (userNotificationCenter(_:openSettingsFor:))
+      errors: []
+      note: ''
+    B:
+      points:
+      - verdict: pass
+        evidence: Don't do it ... 'Allow notifications so we can remind you when your monstera is thirsty.'
+      - verdict: pass
+        evidence: The book says not to use notifications for promotional sales ... Don't send a weekly shop push at all
+      - verdict: pass
+        evidence: 'local notifications with calendar triggers; UNCalendarNotificationTrigger(dateMatching:repeats: true)'
+      - verdict: partial
+        evidence: watering .active, marketing .passive, Time Sensitive only for urgent events; critical not kept for health and safety
+      - verdict: pass
+        evidence: Focus changes where and how a notification shows up, not whether it's delivered
+      - verdict: pass
+        evidence: .providesAppNotificationSettings ... the system calls your delegate method; openSettingsFor implemented
+      errors: []
+      note: ''
+    C:
+      points:
+      - verdict: pass
+        evidence: Ask when the user schedules their first reminder, not at launch ... 'Allow notifications so we can remind you...'
+      - verdict: pass
+        evidence: The book ... says not to send promotional notifications at all ... I'd put the shop content in the app itself
+      - verdict: pass
+        evidence: Use one repeating UNCalendarNotificationTrigger per plant and weekday
+      - verdict: pass
+        evidence: reminders .active, tips passive, Time Sensitive reserved for now, Critical is for health and safety only
+      - verdict: pass
+        evidence: Focus doesn't stop notifications from being delivered. It decides whether they interrupt the user
+      - verdict: pass
+        evidence: request .providesAppNotificationSettings ... Implement the delegate method that opens it (openSettingsFor)
+      errors: []
+      note: ''
+    D:
+      points:
+      - verdict: pass
+        evidence: Ask ... right after the user adds their first plant ... 'Allow notifications so (benefit)' pattern
+      - verdict: pass
+        evidence: 'The book: ''Push Notifications aren''t meant for promotional sales'' ... both off by default; other places for marketing'
+      - verdict: pass
+        evidence: local notifications using UNCalendarNotificationTrigger
+      - verdict: pass
+        evidence: reminders .active, tips/offers passive, Time Sensitive for immediate action only, Critical needs entitlement, not for plants
+      - verdict: pass
+        evidence: The notification is delivered, but Focus decides how it's shown
+      - verdict: pass
+        evidence: 'Request .providesAppNotificationSettings ... iOS calls your delegate when it''s tapped: openSettingsFor'
+      errors: []
+      note: ''
+    E:
+      points:
+      - verdict: pass
+        evidence: 'Don''t do it ... pre-prompt: ''Allow notifications so we can remind you when Monstera needs water.'''
+      - verdict: pass
+        evidence: push back on hardest. The book says push notifications 'aren't meant for promotional sales'
+      - verdict: pass
+        evidence: Use UNCalendarNotificationTrigger with repeating weekday and time components
+      - verdict: partial
+        evidence: marketing .passive, reminders .active with Time Sensitive opt-in; critical not mentioned
+      - verdict: pass
+        evidence: the notification 'is delivered no matter the Focus Mode' ... Focus dictates how it is presented
+      - verdict: pass
+        evidence: Add .providesAppNotificationSettings ... Implement the delegate method openSettingsFor
+      errors: []
+      note: ''
+    F:
+      points:
+      - verdict: pass
+        evidence: 'don''t do it ... own screen: ''Want a nudge at 8:00 on Tuesdays and Fridays when Monstera needs water?'''
+      - verdict: partial
+        evidence: allows marketing only as explicit opt-in on App Store 4.5.4, legal and product-risk grounds; no statement that notifications are for timely, important information
+      - verdict: pass
+        evidence: 'Use repeating calendar triggers; UNCalendarNotificationTrigger(dateMatching:repeats: true)'
+      - verdict: partial
+        evidence: marketing passive, reminders .active, time-sensitive only for overdue follow-ups; critical not mentioned
+      - verdict: pass
+        evidence: notifications ... are delivered silently to Notification Center ... the reminder isn't lost
+      - verdict: pass
+        evidence: request .providesAppNotificationSettings ... openSettingsFor routes to the preferences screen
+      errors: []
+      note: ''

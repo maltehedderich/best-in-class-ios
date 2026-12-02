@@ -1,0 +1,169 @@
+batch: t02
+runs:
+  - run: opus/a11y-podcast-row-actions/with_skill
+    claims:
+      - {claim: "Flattening with .accessibilityElement(children: .ignore) hides the row's buttons; give each hidden function back as a named custom action on the row", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "VoiceOver says 'Actions Available' on the row, swipe up/down picks an action, and the rotor has an Actions entry", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Custom actions also show up in Switch Control and Voice Control", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Name each action for what it does and run the logic in its handler (.accessibilityAction(named:))", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Make the action names follow the state (Remove Download, Mark as Unplayed) instead of a generic Toggle name", verdict: untraced, source: ""}
+      - {claim: "Put the downloaded/played state in the row's label, since the icons are hidden", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "Call the same methods the buttons call; don't copy the logic into the action closures", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+      - {claim: "Keep the row's default activation: check a NavigationLink row with VoiceOver, or add .accessibilityAddTraits(.isButton) and .accessibilityAction for an .onTapGesture row", verdict: untraced, source: ""}
+      - {claim: "Hold back extra detail with .accessibilityCustomContent so VoiceOver reads it only on 'More Content'", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "iOS 18: group actions with accessibilityActions(category:_:)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-accessibility-actions.md"}
+      - {claim: "Add .accessibilityInputLabels with a short name for Voice Control and Full Keyboard Access", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "Magic Tap is a two-finger double-tap that works anywhere regardless of focus and runs the screen's single most important action, e.g. play/pause in a podcast player; use it only where one action clearly is that", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+      - {claim: "Put the .magicTap modifier on the screen's container, not only on the button, so it works wherever focus is", verdict: untraced, source: ""}
+      - {claim: "SwiftUI's .accessibilityAction(.magicTap) closure returns nothing; in UIKit override accessibilityPerformMagicTap() and return true", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-podcast-row-actions/with_skill/.claude/skills/best-in-class-ios/references/wiki/magic-tap.md"}
+      - {claim: "Without a Magic Tap handler VoiceOver sends the gesture to system audio play/pause via MPRemoteCommandCenter (marked as own knowledge, unverified)", verdict: labelled, source: ""}
+  - run: opus/a11y-podcast-row-actions/raw_grep
+    claims:
+      - {claim: "Flattening with .ignore removes the child buttons from accessibility; keep the flattened row and add each button back as a custom action", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "VoiceOver says 'Actions available' on the row and swipe up/down toggles through the actions", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Custom actions also work with Switch Control and Voice Control", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Call the same methods the buttons call; don't duplicate logic in the action closures", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-actions.md"}
+      - {claim: "Change toggle action names with the state (Download vs Remove Download)", verdict: untraced, source: ""}
+      - {claim: "Put the downloaded/played state in .accessibilityValue", verdict: untraced, source: ""}
+      - {claim: "A plain .accessibilityAction { } sets what the row's default double-tap does", verdict: untraced, source: ""}
+      - {claim: ".accessibilityHint is optional because users can turn hints off", verdict: untraced, source: ""}
+      - {claim: ".buttonStyle(.borderless) keeps each button separately tappable inside a List row", verdict: untraced, source: ""}
+      - {claim: "Post AccessibilityNotification.Announcement(...) on iOS 17+ to confirm the result of an action", verdict: untraced, source: ""}
+      - {claim: "Magic Tap is a two-finger double-tap for the most important action on the screen; podcast players play and pause", verdict: traced, source: "grep:1"}
+      - {claim: "SwiftUI installs Magic Tap with .accessibilityAction(.magicTap)", verdict: traced, source: "grep:1"}
+      - {claim: "Keep Magic Tap for this one whole-screen action, not per-element actions like download", verdict: traced, source: "grep:1"}
+      - {claim: "Attach Magic Tap to the root container; iOS checks the focused element first, then works up through its parents", verdict: untraced, source: ""}
+      - {claim: "With no Magic Tap handler iOS sends it to the system Now Playing app as play/pause; handling MPRemoteCommandCenter togglePlayPauseCommand makes it work from the list too", verdict: untraced, source: ""}
+  - run: sonnet/a11y-banking-switch-control/with_skill
+    claims:
+      - {claim: "Auto scanning moves focus on a timer of about one second per element", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "While Switch Control is on, relax timeouts, with the two-factor code screen as the example (UIAccessibility.isSwitchControlRunning)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Neither the wiki nor Apple's HIG gives a timeout duration; the HIG says to minimize time-boxed UI because assistive-technology users need more time", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Start the code lifetime at 5 minutes and change the server-side lifetime too (marked as the answer's own number)", verdict: labelled, source: ""}
+      - {claim: "On expiry keep the screen and offer a 'Send a new code' button instead of dismissing (marked as own suggestion)", verdict: labelled, source: ""}
+      - {claim: "Set textContentType = .oneTimeCode so iOS suggests the SMS code (marked as own knowledge, not verified)", verdict: labelled, source: ""}
+      - {claim: "Make the interface more error tolerant while Switch Control runs: confirm consequential actions, e.g. 'Delete' picked by accident next to 'Save'; re-read the flag via switchControlStatusDidChangeNotification", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Give buttons clear accessibility labels because VoiceOver work (labels, custom actions) carries over to Switch Control", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Consider a show/hide toggle for sensitive information, since switch hardware is often wheelchair-mounted and bystanders see the screen; the book hedges it as 'consider'", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "If a task takes a switch user five steps where a touch user needs one swipe, shorten it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Custom actions appear in the Switch Control menu, so one UIAccessibilityCustomAction serves VoiceOver and switch users", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "A view with a gesture recognizer is invisible to Switch Control: set isAccessibilityElement = true with the button trait, or accessibilityRespondsToUserInteraction = true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Focus scans top-to-bottom then left-to-right; fix a bad scan order with accessibilityNavigationStyle", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Strip entrance animations while Switch Control runs", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Switch Control is not available in Simulator; add a switch in Settings and set up the Accessibility Shortcut to turn it off; use Voice Control as a quick first pass", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+  - run: sonnet/a11y-banking-switch-control/raw_grep
+    claims:
+      - {claim: "If Switch Control is on, use a more relaxed timeout policy, e.g. for a two-factor code view", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Branch on UIAccessibility.isSwitchControlRunning and listen for switchControlStatusDidChangeNotification", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Ask the backend for a 3-5 minute code lifetime and send a flag from the client when Switch Control is on", verdict: untraced, source: ""}
+      - {claim: "Make expiry recoverable: resend automatically or focus a 'Send new code' button", verdict: untraced, source: ""}
+      - {claim: "Don't announce each countdown tick; keep the countdown label out of the accessibility order", verdict: untraced, source: ""}
+      - {claim: "Always confirm destructive actions, doubly so with Switch Control on, because 'Delete' can be chosen by accident next to 'Save'", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Separate Cancel and Confirm: more spacing or vertical stack with Confirm at the bottom", verdict: untraced, source: ""}
+      - {claim: "Order the scan summary, Cancel, Confirm by setting accessibilityElements", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Add a show/hide toggle for sensitive information because a wheelchair-mounted phone is visible to bystanders", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Default the balance to hidden when Switch Control is on and remember the user's choice", verdict: untraced, source: ""}
+      - {claim: "Use accessibilityLabel and accessibilityValue so VoiceOver doesn't read the bullet characters", verdict: untraced, source: ""}
+      - {claim: "Switch Control shows custom actions (with optional SF Symbol image) in its menu, replacing several scans with one pick", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Skip entrance animations when isSwitchControlRunning because they delay the scan", verdict: untraced, source: ""}
+      - {claim: "Use accessibilityNavigationStyle = .combined plus accessibilityElements to group long forms so a section can be skipped in one step", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Verify by turning on Switch Control in Settings with the screen as the switch and ask the consultant to put the customer in front of a build", verdict: untraced, source: ""}
+  - run: opus/a11y-banking-switch-control/with_skill
+    claims:
+      - {claim: "Consider a show/hide toggle for sensitive information; the switch is mounted on a wheelchair so the screen faces bystanders", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Relax timeouts while Switch Control runs; the two-factor code screen is the named example", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Apple's HIG says to minimize time-limited UI because assistive-technology users need more time; neither source gives a duration", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "The 5- and 10-minute code lifetimes are the answer's own choices and must match the server", verdict: labelled, source: ""}
+      - {claim: "Set .oneTimeCode on the code field so iOS offers the SMS code (marked as own experience, unverified)", verdict: labelled, source: ""}
+      - {claim: "On expiry keep what she typed and offer 'Send a new code' on the same screen (marked as own experience, unverified)", verdict: labelled, source: ""}
+      - {claim: "Confirm consequential actions, especially while Switch Control runs; 'Delete' next to 'Save' is the book's example", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Move Cancel to the navigation bar's left button so it sits at the top of the scan and Confirm at the bottom", verdict: untraced, source: ""}
+      - {claim: "The setting can change while the screen is open, so observe switchControlStatusDidChangeNotification and read it again", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Cut steps for switch users: a task that takes five steps where a touch user needs one swipe should be shortened", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Custom views need isAccessibilityElement = true with the button trait, or accessibilityRespondsToUserInteraction = true, or the scan may skip them", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Test on a real device (no Switch Control in Simulator), add a switch in Settings, set up the Accessibility Shortcut to turn it off", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Anything reachable with Voice Control is reachable with Switch Control, so run a quick Voice Control pass", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "VoiceOver labels and custom actions carry over to Switch Control", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-banking-switch-control/with_skill/.claude/skills/best-in-class-ios/references/wiki/switch-control.md"}
+      - {claim: "Without the label override VoiceOver would read the bullet dots of a hidden balance aloud", verdict: untraced, source: ""}
+  - run: opus/a11y-banking-switch-control/raw_grep
+    claims:
+      - {claim: "Add a second confirmation step for consequential actions when Switch Control is on; 'Delete' next to 'Save' is the book's example", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "For a two-factor screen with Switch Control on, employ a more relaxed timeout policy", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Show/hide toggle for sensitive information, because the phone is wheelchair-mounted and anyone nearby can see the screen", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "A good VoiceOver experience mostly carries over to Switch Control", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Check isSwitchControlRunning at tap time, so there is no need to observe the setting changing", verdict: untraced, source: ""}
+      - {claim: "The alert's buttons are adjacent too, so a transfer goes out only after two wrong presses; use specific titles like 'Send 250.00' rather than 'OK'", verdict: untraced, source: ""}
+      - {claim: "Increase spacing or put a non-interactive element between the two buttons in scan order", verdict: untraced, source: ""}
+      - {claim: "Guard Cancel the same way only if cancelling throws away a lot of typed input", verdict: untraced, source: ""}
+      - {claim: "textContentType .oneTimeCode is probably the biggest time saver on the code screen", verdict: untraced, source: ""}
+      - {claim: "Don't send the server a Switch Control flag (disability data); give everyone a 3-5 minute lifetime, which meets WCAG 2.2.1", verdict: untraced, source: ""}
+      - {claim: "Hide the balance by default while Switch Control runs until the user chooses", verdict: untraced, source: ""}
+      - {claim: "Add the show/hide action as an accessibilityCustomAction so it shows in the Switch Control menu; also add custom actions to list rows", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Group dashboard sections with accessibilityNavigationStyle = .combined and an ordered accessibilityElements", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-switch-control.md"}
+      - {claim: "Test on a device in Settings > Accessibility > Switch Control, using Full Screen or camera head movement as the switch", verdict: untraced, source: ""}
+      - {claim: "Giving the toggle to all users also stops VoiceOver reading the balance aloud in public", verdict: untraced, source: ""}
+  - run: sonnet/a11y-voice-control-rows/with_skill
+    claims:
+      - {claim: "Voice Control shows the accessibility label in the bubble unless the element has input labels", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Keep the long label for VoiceOver and add short input labels with .accessibilityInputLabels; VoiceOver and Voice Control never run together", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "The bubble shows only the first input label, but saying any entry works; put the name you want displayed first", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Keep .accessibilityElement(children: .combine) before the input labels; without it every subview gets its own bubble", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Localize input labels that don't come from user content, using Text(LocalizedStringKey)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "A flattened row's hidden favorite star should become a custom action (.accessibilityAction(named:))", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-list-cell-accessible.md"}
+      - {claim: "Names must be short and distinct: add location or time when two workouts collide, and keep calories and duration out of the name", verdict: untraced, source: ""}
+      - {claim: "For the funnel button list every natural name in the input labels (Filter, Funnel, Sort)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Once input labels are set they replace the label as the speakable names, so the real label 'Filter' must be in the array, first", verdict: untraced, source: ""}
+      - {claim: "Alias 'Sort' only if the button opens one sheet covering both filtering and sorting; give a separate sort action its own control", verdict: untraced, source: ""}
+      - {claim: "Use Label(\"Filter\", systemImage:) so VoiceOver and Voice Control get a real name from the start", verdict: untraced, source: ""}
+      - {claim: "Voice Control doesn't run in Simulator, so test on a device", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+      - {claim: "Test with VoiceOver off, Siri 'Turn on Voice Control', 'Show item names', and a verb like 'Tap ...' because saying only the name just shows suggestions", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+      - {claim: "Flexible Item Names with Apple Intelligence loosens matching, is on by default for supported English devices, but explicit input labels still work everywhere", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+      - {claim: "Input labels also help Full Keyboard Access users", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+  - run: sonnet/a11y-voice-control-rows/raw_grep
+    claims:
+      - {claim: "Voice Control shows the accessibility label as the item name by default, so the bubble is the whole sentence", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "accessibilityInputLabels changes what Voice Control shows and listens for, not what VoiceOver reads; the first entry is shown", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Put a short distinguishing name first (type plus day), since that is what appears in the bubble", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Voice Control shows a disambiguation list when several rows share a name", verdict: untraced, source: ""}
+      - {claim: "Don't put calories or duration in the input labels", verdict: untraced, source: ""}
+      - {claim: "With .combine the label is built from the children and an explicit .accessibilityLabel overrides it", verdict: untraced, source: ""}
+      - {claim: "The input labels apply to the combined element; without .combine an input label lands on every element of the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Build input labels from localized strings too, since Voice Control matches the user's language", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Give the funnel button several names (Filter, Funnel, Sort) in the input labels", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "An icon-only button needs an .accessibilityLabel, otherwise it gets the SF Symbol's default name", verdict: untraced, source: ""}
+      - {claim: "Don't give two different controls the same name; give each its own labels", verdict: untraced, source: ""}
+      - {claim: "Pass plain strings to the SwiftUI .accessibilityInputLabels([...]) modifier", verdict: untraced, source: ""}
+      - {claim: "Test with Voice Control's item names overlay and check that the row bubbles are short", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+  - run: opus/a11y-voice-control-rows/with_skill
+    claims:
+      - {claim: "Keep the long combined label for VoiceOver and add short input labels on top", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "The overlay shows the first input label, any entry activates the element, and with no input labels it shows the accessibility label", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "VoiceOver and Voice Control never run at the same time, so VoiceOver users hear the same as before", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Keep .accessibilityElement(children: .combine); without it Voice Control puts a bubble on every Text in the row", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Add the other names people are likely to say; any entry in the array works", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Make the first entry as distinct as possible: type plus weekday, or type plus a short date if workouts share a weekday", verdict: untraced, source: ""}
+      - {claim: "Localize input labels you write yourself; names from user data need no localizing", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Apple says input labels should be in descending order of importance and Full Keyboard Access uses them too", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "A Label(\"Filter\", systemImage:) gives VoiceOver the 'Filter' name, so only input labels need adding", verdict: untraced, source: ""}
+      - {claim: "Only add 'Sort' if no other button on the screen does sorting", verdict: untraced, source: ""}
+      - {claim: "UIKit equivalent is accessibilityUserInputLabels with NSLocalizedString entries", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-input-labels.md"}
+      - {claim: "Voice Control doesn't work in Simulator; test on a device with VoiceOver off, Siri 'Turn on Voice Control', then show item names", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+      - {claim: "Show numbers and check that each row is one numbered element, not several", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+      - {claim: "When two rows share a name Voice Control asks which one by showing numbers (marked as from memory, not checked)", verdict: labelled, source: ""}
+      - {claim: "iOS 27 Flexible Item Names on supported Apple Intelligence devices lets people refer to items more loosely, is on by default and can be turned off", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-voice-control-rows/with_skill/.claude/skills/best-in-class-ios/references/wiki/voice-control.md"}
+  - run: opus/a11y-voice-control-rows/raw_grep
+    claims:
+      - {claim: "Voice Control uses the element's accessibility label as its name in the Show names overlay", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Input labels replace the name for Voice Control only; the first is shown, any activates the element, VoiceOver is unchanged", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "VoiceOver and Voice Control can't be on at the same time, so a long VoiceOver sentence and short Voice Control names don't affect each other", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Keep .accessibilityElement(children: .combine) or Voice Control puts a separate bubble on every Text in the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Use words that are visible in the row for the input labels", verdict: untraced, source: ""}
+      - {claim: "Keep the first entry short and mostly unique (type plus day); avoid numbers like duration or calories", verdict: untraced, source: ""}
+      - {claim: "If the user says a name matching several rows Voice Control asks her to pick one, so shorter fallback names are safe", verdict: untraced, source: ""}
+      - {claim: "A NavigationLink or Button row has the button trait; an .onTapGesture row needs .accessibilityAddTraits(.isButton) so 'Tap ...' works", verdict: untraced, source: ""}
+      - {claim: "Label(\"Filter\", systemImage:) gives VoiceOver a proper name for an icon-only button", verdict: untraced, source: ""}
+      - {claim: "Only add 'Sort' if there is no separate sort control, otherwise 'Tap Sort' is ambiguous", verdict: untraced, source: ""}
+      - {claim: "Localize input labels (Text from a LocalizedStringKey) when they don't come from user input", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Test with the item names overlay and verb-noun commands ('Tap ...') for each name", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}
+      - {claim: "Use the Accessibility Inspector to check the label is still the long sentence", verdict: untraced, source: ""}
+      - {claim: "The book's examples: the flattened Starbucks row gets 'Espresso Starbucks' and the gear gets Settings, Cog, Gear", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-voice-control.md"}

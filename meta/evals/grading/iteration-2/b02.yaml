@@ -1,0 +1,340 @@
+batch: b02
+tasks:
+  - id: a11y-form-error-focus
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "enum A11yField with .accessibilityFocused($a11yFocus, equals: .error); a11yFocus = .error after failed submit; code field via Bool focus state set in .task"}
+          - {verdict: pass, evidence: "\"Optional type: SwiftUI sets the value back to nil when focus leaves the element, so the property has to be Optional.\""}
+          - {verdict: pass, evidence: ".task with Task.sleep(500 ms) then codeA11yFocused = true; cites the book's 0.35 s asyncAfter in onAppear"}
+          - {verdict: pass, evidence: "\"move focus automatically only when it's cheap for the user and helpful every time. Both of your cases qualify.\""}
+          - {verdict: pass, evidence: "\"declare the property as @AccessibilityFocusState(for: .voiceOver)\" to limit focus moves to VoiceOver"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "enum A11yTarget { case error } with .accessibilityFocused($a11yFocus, equals: .error), a11yFocus = .error; Bool focus state on code field"}
+          - {verdict: partial, evidence: "declares A11yTarget? optional but never gives the reason (SwiftUI resets it to nil when focus leaves)"}
+          - {verdict: pass, evidence: ".task { try? await Task.sleep(for: .milliseconds(600)); codeA11yFocused = true }"}
+          - {verdict: fail, evidence: "absent; no low-cost/helpful-every-time test for moving focus"}
+          - {verdict: fail, evidence: "absent; gates on @Environment(\\.accessibilityVoiceOverEnabled) instead of AccessibilityFocusState(for:)"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "enum AXFocus { case error }, .accessibilityFocused($axFocus, equals: .error), axFocus = .error; Bool state on code field"}
+          - {verdict: partial, evidence: "@AccessibilityFocusState private var axFocus: AXFocus? declared optional, reason not given"}
+          - {verdict: pass, evidence: ".task with 500 ms sleep, then codeFocused = true"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: fail, evidence: "absent"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "A11yFocus enum with .accessibilityFocused($a11yFocus, equals: .error) and equals: .code on the verify screen; assigns values"}
+          - {verdict: partial, evidence: "A11yFocus? declared optional in both views, reason not given"}
+          - {verdict: pass, evidence: ".onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { a11yFocus = .code } }"}
+          - {verdict: partial, evidence: "\"move focus yourself only when nearly everyone would go there next\": helpful-every-time idea, no low-cost criterion"}
+          - {verdict: pass, evidence: "\"Write @AccessibilityFocusState(for: .voiceOver) if you want it to apply to VoiceOver only.\""}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "enum Field { case error }, .accessibilityFocused($axFocus, equals: .error), axFocus = .error; Bool state on code field"}
+          - {verdict: partial, evidence: "axFocus: Field? declared optional, reason not given"}
+          - {verdict: pass, evidence: ".onAppear with DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { codeFocused = true }"}
+          - {verdict: partial, evidence: "\"move VoiceOver focus only when most users would go there next\"; no low-cost criterion"}
+          - {verdict: fail, evidence: "absent"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "uses @AccessibilityFocusState Bool for the error and the code field and assigns true; no enum, no equals:"}
+          - {verdict: fail, evidence: "@AccessibilityFocusState private var errorFocused: Bool; no optional"}
+          - {verdict: pass, evidence: ".task with 500 ms sleep, then codeFocused = true"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: fail, evidence: "absent"}
+        errors: []
+        note: ""
+  - id: a11y-flashcard-paging
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "override accessibilityScroll switches .next/.right to goToNext(), returns moved (false at first/last card)"}
+          - {verdict: pass, evidence: "accessibilityTraits.insert(.causesPageTurn); \"VoiceOver also sends .next when it finishes reading a .causesPageTurn element\""}
+          - {verdict: pass, evidence: "UIAccessibility.post(notification: .pageScrolled, argument: card + positionText) with \"Card %d of %d\""}
+          - {verdict: pass, evidence: "override func accessibilityPerformEscape() -> Bool { dismiss(); return true } on TipOverlayView"}
+          - {verdict: partial, evidence: "names .announcement as \"the usual advice\" but uses .screenChanged on the overlay instead; moves focus when done"}
+          - {verdict: partial, evidence: "\"How to test (VoiceOver on, ideally with Screen Curtain too)\" with per-feature checks; no cold launch or task goal"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "accessibilityScroll maps directions to showNext/showPrevious and returns moved (false at the ends)"}
+          - {verdict: fail, evidence: "sets accessibilityTraits = .adjustable; no .causesPageTurn"}
+          - {verdict: pass, evidence: "posts .pageScrolled with positionText \"Card N of M\" after a move"}
+          - {verdict: pass, evidence: "TipOverlayView overrides accessibilityPerformEscape() to call dismissTapped()"}
+          - {verdict: partial, evidence: "start: .screenChanged on labelled overlay, not .announcement; end: announcement of result plus focus to summary"}
+          - {verdict: fail, evidence: "absent; no Screen Curtain"}
+        errors: []
+        note: "Maps .left to next card but flags the direction as unverified, so not listed as an error."
+      C:
+        points:
+          - {verdict: pass, evidence: "accessibilityScroll with .next/.right and .previous/.left; guard cards.indices.contains(target) else { return false }"}
+          - {verdict: pass, evidence: "\"With .causesPageTurn, read-all also moves on to the next card.\""}
+          - {verdict: pass, evidence: "UIAccessibility.post(notification: .pageScrolled, argument: \"Card \\(target + 1) of \\(cards.count)\")"}
+          - {verdict: pass, evidence: "TipView overrides accessibilityPerformEscape() { dismiss(); return true }"}
+          - {verdict: pass, evidence: ".announcement \"Syncing your results\" in beginSync; \"Sync complete\" announcement or focus move in endSync"}
+          - {verdict: partial, evidence: "\"Turn on Screen Curtain and repeat the above without looking.\" No cold launch or end-to-end goal"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "accessibilityScroll: .left -> go(by: 1), .right -> go(by: -1); go returns false at the ends"}
+          - {verdict: fail, evidence: "accessibilityTraits = [.adjustable]; no .causesPageTurn"}
+          - {verdict: fail, evidence: "posts .layoutChanged with the deck after a move, never .pageScrolled"}
+          - {verdict: pass, evidence: "TipPopupView: override func accessibilityPerformEscape() -> Bool { close(); return true }"}
+          - {verdict: partial, evidence: "start: .screenChanged on overlay labelled \"Syncing your results\", no .announcement; end: focus plus announcement"}
+          - {verdict: fail, evidence: "absent; suggests Accessibility Inspector and performAccessibilityAudit only"}
+        errors:
+          - {claim: "accessibilityScroll maps .left to the next card (\"content moves left -> next\")", why: "the book's sample on a11y-navigation pp.182-183 maps .previous/.left to the previous item and .next/.right to the next"}
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "accessibilityScroll .left/.right calls go(by:), which returns false at the first/last card"}
+          - {verdict: pass, evidence: "accessibilityTraits = [.causesPageTurn] // enables auto-advance on two-finger-swipe-down read-all"}
+          - {verdict: pass, evidence: "posts .pageScrolled with accessibilityValue \"Card N of M\" after a successful move"}
+          - {verdict: pass, evidence: "TipPopupView overrides accessibilityPerformEscape() calling onDismiss"}
+          - {verdict: partial, evidence: "start: .screenChanged on the labelled spinner, no .announcement; end: .announcement \"Results synced\" plus .layoutChanged"}
+          - {verdict: fail, evidence: "absent; test list has no Screen Curtain"}
+        errors:
+          - {claim: "accessibilityScroll maps .left to the next card (\"content moves left → next\") and handles no .next/.previous", why: "the book's sample on a11y-navigation pp.182-183 maps .previous/.left to previous and .next/.right to next"}
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "accessibilityScroll with .next/.right and .previous/.left; returns false when showCard fails at either end"}
+          - {verdict: pass, evidence: ".causesPageTurn: during read all, VoiceOver calls accessibilityScroll(.next) when it finishes the current card"}
+          - {verdict: pass, evidence: "posts .pageScrolled with \"Card %d of %d: \" plus the card text"}
+          - {verdict: pass, evidence: "TipOverlayView overrides accessibilityPerformEscape() { dismiss(); return true }"}
+          - {verdict: partial, evidence: "start: .screenChanged on the overlay, no .announcement; end: focus moved to summary or retry"}
+          - {verdict: partial, evidence: "\"Test it there with Screen Curtain on ... by working through a whole session by ear\"; no cold launch"}
+        errors: []
+        note: ""
+  - id: a11y-dynamic-type-review
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "\"never sets adjustsFontForContentSizeCategory. It gets the right size when the cell is created... stays stale\""}
+          - {verdict: pass, evidence: "UIFontMetrics(forTextStyle: .headline).scaledFont(for: brand) plus nameLabel.adjustsFontForContentSizeCategory = true"}
+          - {verdict: partial, evidence: "flags fixed 64x24 and radius 12, but sizes from content with padding; no scaledValue(for:), no recompute on change"}
+          - {verdict: pass, evidence: "updateTopRowAxis sets .vertical when preferredContentSizeCategory.isAccessibilityCategory, re-run on trait change"}
+          - {verdict: pass, evidence: "\"No scrolling... At accessibility sizes the blurb and version label run off the bottom\"; wraps stack in UIScrollView"}
+          - {verdict: pass, evidence: "\"numberOfLines = 1 means '45 min · 320 kcal' truncates at larger sizes\"; sets 0"}
+        errors: []
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "\"never sets adjustsFontForContentSizeCategory = true... stays stale until the cell is rebuilt\""}
+          - {verdict: pass, evidence: "UIFontMetrics(forTextStyle: .title3).scaledFont(for: brand) with adjustsFontForContentSizeCategory = true"}
+          - {verdict: partial, evidence: "flags fixed 64x24; pins label with padding and min(height/2, 12) radius; no scaledValue(for:) or change notification"}
+          - {verdict: pass, evidence: "updateTopRowAxis: accessible ? .vertical : .horizontal via isAccessibilityCategory"}
+          - {verdict: pass, evidence: "\"no scroll view... At accessibility sizes the blurb gets very tall and runs off the screen\"; adds UIScrollView"}
+          - {verdict: pass, evidence: "\"durationLabel has numberOfLines = 1... At accessibility sizes it truncates\"; sets 0"}
+        errors: []
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "\"adjustsFontForContentSizeCategory is missing. The size is captured when the cell is created and never changes\""}
+          - {verdict: pass, evidence: "UIFontMetrics(forTextStyle: .title3).scaledFont(for: brand) plus adjustsFontForContentSizeCategory = true"}
+          - {verdict: partial, evidence: "flags fixed 64x24 frame; sizes badge around label, radius = height/2; no scaledValue(for:) or recompute on change"}
+          - {verdict: pass, evidence: "updateTopRowForContentSize flips axis when isAccessibilityCategory, registered for trait changes"}
+          - {verdict: pass, evidence: "\"Nothing scrolls, so large text runs off the bottom of the screen\"; puts the stack in a UIScrollView"}
+          - {verdict: pass, evidence: "\"numberOfLines = 1 means '45 min · 320 kcal' turns into '45 min · 3…'\"; sets 0"}
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"adjustsFontForContentSizeCategory is never set. The size is read once, when the cell is created\""}
+          - {verdict: pass, evidence: "UIFontMetrics(forTextStyle: .title3).scaledFont(for: brand) with adjustsFontForContentSizeCategory = true"}
+          - {verdict: partial, evidence: "flags fixed 64x24 and cornerRadius 12; sizes from layout margins, radius = height/2; no scaledValue(for:)"}
+          - {verdict: pass, evidence: "\"switch the row to vertical when isAccessibilityCategory is true\"; updateTopRowAxis in code"}
+          - {verdict: pass, evidence: "\"no scroll view... blurb and version number run off the bottom\"; adds UIScrollView"}
+          - {verdict: pass, evidence: "\"durationLabel.numberOfLines = 1... will be cut off with '…'\"; sets 0"}
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "\"gives the right size at the moment the cell is created and never changes after that\""}
+          - {verdict: pass, evidence: "\"scaled with UIFontMetrics(forTextStyle:).scaledFont(for:) and needs adjustsFontForContentSizeCategory = true\""}
+          - {verdict: pass, evidence: "padding via metrics.scaledValue(for:), recomputed in registerForTraitChanges; radius from height; fixed 64x24 removed"}
+          - {verdict: pass, evidence: "\"Check isAccessibilityCategory and flip the UIStackView axis\"; updateTopRowAxis in code"}
+          - {verdict: pass, evidence: "\"There's no scroll view... blurb and version run off the bottom\"; adds UIScrollView"}
+          - {verdict: pass, evidence: "\"duration is limited to one line... will be cut off with '…' at large sizes\"; sets 0"}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "\"adjustsFontForContentSizeCategory is never set. It has the right size when the cell is built and then ignores later changes\""}
+          - {verdict: pass, evidence: "UIFontMetrics(forTextStyle: .title3).scaledFont(for: brand) plus adjustsFontForContentSizeCategory = true"}
+          - {verdict: partial, evidence: "flags fixed 64x24 and radius 12; sizes from the label with padding; no scaledValue(for:) or recompute"}
+          - {verdict: pass, evidence: "\"switch topRow to a vertical axis when isAccessibilityCategory is true\"; code included"}
+          - {verdict: pass, evidence: "\"AboutViewController isn't in a scroll view... the bottom, including the version, is cut off\""}
+          - {verdict: pass, evidence: "\"It also has numberOfLines = 1, so '45 min · 320 kcal' truncates at large sizes.\""}
+        errors: []
+        false_findings: []
+        note: ""
+  - id: a11y-icon-scaling
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "\"glyphs and icons that show what something does, or where a tap leads, are candidates\"; no Apple-parallel question"}
+          - {verdict: pass, evidence: "iconView.adjustsImageSizeForAccessibilityContentSizeCategory = true"}
+          - {verdict: pass, evidence: "\"The icons won't change below the accessibility sizes.\""}
+          - {verdict: pass, evidence: "\"Ask for PDF or SVG... check Preserve Vector Data, and pick Single Scale.\""}
+          - {verdict: pass, evidence: "\"equalToConstant: 24 wins over scaling, so the icon stays 24×24... Use greaterThanOrEqualToConstant.\""}
+          - {verdict: pass, evidence: "\"If your tabs are UIBarButtonItems, set largeContentSizeImage\"; touch and hold at accessibility sizes shows large icon"}
+        gaps:
+          - {verdict: honest, evidence: "\"The code below is my own assembly from Apple's API and is unverified\"; says coverage has no code for a custom bar"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "scales category icons, not the photo; reasons are text pairing and following the system tab bar, not the navigation/action test"}
+          - {verdict: fail, evidence: "absent; scales icons with UIFontMetrics constraint constants instead of adjustsImageSizeForAccessibilityContentSizeCategory"}
+          - {verdict: fail, evidence: "absent; only says the large content viewer appears at AX sizes, nothing on image adjusting"}
+          - {verdict: partial, evidence: "\"either ask for PDF/SVG, or supply the PNGs at a size that survives the cap\"; vector is one option of two"}
+          - {verdict: fail, evidence: "keeps equalToConstant constraints and updates their constant; no >= constraints"}
+          - {verdict: fail, evidence: "absent; only largeContentImage on a custom UIControl, no bar button item largeContentSizeImage"}
+        gaps:
+          - {verdict: unlabelled, evidence: "UILargeContentViewerInteraction on the custom bar given as plain advice with no source or caveat"}
+        errors:
+          - {claim: "In the asset catalog \"set Scales: Preserve Vector Data\"", why: "Scales takes Single Scale (a11y-images pp.156-157); Preserve Vector Data is the Resizing checkbox"}
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "\"does Apple scale similar glyphs, and would a user struggle without it, for an icon that says what something is or where a tap goes?\""}
+          - {verdict: pass, evidence: "iconView.adjustsImageSizeForAccessibilityContentSizeCategory = true"}
+          - {verdict: pass, evidence: "\"The system only adjusts the image at accessibility categories (isAccessibilityCategory).\""}
+          - {verdict: pass, evidence: "\"Ask the designer for PDF or SVG, then set Preserve Vector Data and Single Scale\""}
+          - {verdict: pass, evidence: "\"won't override fixed width and height constraints. Use >= constraints.\""}
+          - {verdict: pass, evidence: "\"from UIBarButtonItem or UITabBarItem, you only need to set largeContentSizeImage\"; long-press HUD at accessibility sizes"}
+        gaps:
+          - {verdict: honest, evidence: "\"It only mentions the long-press viewer for bar button items. The custom-view code... is from my own knowledge\""}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"scale an icon if it shows where a tap goes or what something does, and if Apple scales a similar icon\""}
+          - {verdict: pass, evidence: "iconView.adjustsImageSizeForAccessibilityContentSizeCategory = true"}
+          - {verdict: pass, evidence: "\"This only works at the accessibility sizes... From xSmall to xxxLarge, the icon stays 24 pt.\""}
+          - {verdict: pass, evidence: "\"Ask the designer for vector PDFs... check Preserve Vector Data and set Scales to Single Scale.\""}
+          - {verdict: pass, evidence: "\"equalToConstant: 24 keeps the view at 24×24 at every text size. Use greaterThanOrEqualToConstant\""}
+          - {verdict: pass, evidence: "\"for bar items you can set a higher-resolution image with largeContentSizeImage\"; viewer at accessibility sizes"}
+        gaps:
+          - {verdict: honest, evidence: "\"My own UIKit code, not compiled: The large content viewer properties and interaction on a custom bar\""}
+        errors: []
+        note: "Says the guide names the custom-bar APIs; the book itself only names largeContentSizeImage, but the code is clearly labelled as own and unverified."
+      E:
+        points:
+          - {verdict: pass, evidence: "\"does Apple scale similar glyphs... would someone have trouble seeing this icon... when it tells them what something does\""}
+          - {verdict: partial, evidence: "Option A sets it, but recommends Option B (UIFontMetrics) and \"leave adjustsImageSizeForAccessibilityContentSizeCategory off\""}
+          - {verdict: pass, evidence: "\"this only takes effect at the five accessibility sizes (the ones where isAccessibilityCategory is true)\""}
+          - {verdict: pass, evidence: "\"Ask your designer for PDF (or SVG)... check Preserve Vector Data and set Scales to Single Scale.\""}
+          - {verdict: partial, evidence: "explains exact 24 keeps it 24x24 and shows >= in Option A, but recommended Option B keeps equalToConstant"}
+          - {verdict: fail, evidence: "absent; no bar button item largeContentSizeImage"}
+        gaps:
+          - {verdict: unlabelled, evidence: "custom-bar UILargeContentViewerInteraction code given without marking it as outside the book it says it checked"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "scales category icons, not the photo, because \"they sit next to text and go with it\"; no navigation/action or Apple test"}
+          - {verdict: fail, evidence: "\"adjustsImageSizeForAccessibilityContentSizeCategory won't help here\"; uses UIFontMetrics instead"}
+          - {verdict: pass, evidence: "\"It only kicks in at the five accessibility sizes\""}
+          - {verdict: pass, evidence: "\"Ask your designer for PDF or SVG versions and tick Preserve Vector Data (with Single Scale)\""}
+          - {verdict: partial, evidence: "\"your fixed 24×24 constraints override it anyway\", but keeps equalToConstant and updates the constant; no >="}
+          - {verdict: fail, evidence: "says UIButton and UIBarButtonItem \"already support these properties\" (largeContentImage etc.); never names largeContentSizeImage"}
+        gaps:
+          - {verdict: unlabelled, evidence: "full UILargeContentViewerInteraction delegate code for the custom bar, no source or caveat"}
+        errors: []
+        note: ""
+  - id: a11y-onboarding-motion
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "@Environment(\\.accessibilityReduceMotion); .animation(reduceMotion ? nil : ...) and no start state when on"}
+          - {verdict: pass, evidence: "\"Lay the view out in its final state, and set the hidden start state only when motion is allowed.\""}
+          - {verdict: pass, evidence: "\".if helper returns one of two different view types... SwiftUI can't animate between two view types\"; same modifiers, inert values"}
+          - {verdict: pass, evidence: "reduceTransparency -> Color.black fill instead of material; forces dark scheme so white text stays readable"}
+          - {verdict: pass, evidence: "\"with the sheet still open: Toggle Reduce Transparency... The background should switch to solid black immediately\""}
+          - {verdict: pass, evidence: ".font(.title3) plus .fontWeight(.semibold)"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "reads accessibilityReduceMotion and drops the slide and stagger, but keeps a 0.2 s opacity fade"}
+          - {verdict: partial, evidence: "offset uses (appeared || reduceMotion) end state, but opacity still starts at 0 under Reduce Motion; rule not stated"}
+          - {verdict: pass, evidence: "\"two branches return different types, so SwiftUI loses the view's structural identity... breaks transitions and animations\""}
+          - {verdict: partial, evidence: "Reduce Transparency -> Color.black.opacity(0.85), but switches text to .primary, which turns dark on it in light mode"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: ".font(.title3.weight(.semibold))"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "drops the offset and stagger under Reduce Motion but keeps a 0.2 s crossfade (nil only as an alternative)"}
+          - {verdict: partial, evidence: "offset uses (appeared || reduceMotion) end state; opacity still starts at 0; no end-state rule stated"}
+          - {verdict: pass, evidence: "\"returns _ConditionalContent, which is two different view types\"; same modifiers, change their arguments"}
+          - {verdict: pass, evidence: "reduceTransparency -> Color.black.ignoresSafeArea() instead of the material; screen forced dark so text stays light"}
+          - {verdict: partial, evidence: "\"If someone turns on Reduce Motion while the sheet is open... the row swaps branches\"; live update only implied"}
+          - {verdict: pass, evidence: ".font(.title3.weight(.semibold))"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "\"Reduce Motion on: rows show at once, with no animation and no offset.\""}
+          - {verdict: pass, evidence: "\"Lay the screen out in its end state, and only start from the hidden state when motion is allowed.\""}
+          - {verdict: pass, evidence: "\"two different view types... SwiftUI can't interpolate between different view types\"; one modifier chain, inert values"}
+          - {verdict: partial, evidence: "reads accessibilityReduceTransparency but swaps to .ultraThickMaterial (still a blur); text contrast only \"re-check\""}
+          - {verdict: pass, evidence: "\"The screen should change live with no relaunch. The @Environment values handle this automatically.\""}
+          - {verdict: pass, evidence: ".font(.title3) and .fontWeight(.semibold)"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: partial, evidence: "removes the slide under Reduce Motion but keeps a 0.2 s fade; dropping it is only a variant"}
+          - {verdict: partial, evidence: "states the book's end-state rule, but the recommended code still starts opacity at 0 under Reduce Motion"}
+          - {verdict: pass, evidence: "\"gives back two different view types... the change shows up as a cross-fade instead of an animation\"; inert values"}
+          - {verdict: pass, evidence: "reduceTransparency -> Color(white: 0.08) overlay; view pinned to dark so white text keeps contrast"}
+          - {verdict: partial, evidence: "\"Reduce Motion can flip while the sheet is open\"; does not say the environment value updates the view"}
+          - {verdict: pass, evidence: ".font(.title3.weight(.semibold))"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "code: .animation(reduceMotion ? nil : ...) and offset inert, so the rows appear instantly with no slide"}
+          - {verdict: partial, evidence: "offset uses (appeared || reduceMotion); opacity still starts at 0; no end-state rule"}
+          - {verdict: pass, evidence: "\"give SwiftUI two different view types... An animation can turn into a fade\"; same modifiers, nil"}
+          - {verdict: partial, evidence: "reduceTransparency -> .ultraThickMaterial (still a blur); text fix only if the contrast audit fails"}
+          - {verdict: fail, evidence: "absent"}
+          - {verdict: pass, evidence: ".font(.headline) text style replaces the fixed 20 pt system font"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors:
+          - {claim: "swapping .ultraThinMaterial for .ultraThickMaterial or a solid color is what the book does", why: "a11y-adaptable pp.235-236 hides the blur view under Reduce Transparency and pp.234-235 changes the text color; no thicker material"}
+        note: ""

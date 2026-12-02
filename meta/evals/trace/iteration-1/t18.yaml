@@ -1,0 +1,166 @@
+batch: t18
+runs:
+  - run: opus/ux-recipe-search/with_skill
+    claims:
+      - {claim: "Put search in the navigation bar with the standard searchable field", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "A search bar that starts hidden is easy for VoiceOver users to miss", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "navigationBarDrawer(displayMode: .always) keeps the search bar on screen", verdict: untraced, source: ""}
+      - {claim: "Give the field a prompt that names what can be searched, not a bare Search", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "A scope bar suits about three options at most; use a menu for four or five filters and a sheet for more", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "menuActionDismissBehavior(.disabled) keeps the filter menu open after each tap", verdict: untraced, source: ""}
+      - {claim: "Show active filters as removable chips under the search bar, one tap removes one", verdict: untraced, source: ""}
+      - {claim: "Debounce typing by 300 ms and cancel the previous request with task(id:) so stale results cannot replace newer ones", verdict: untraced, source: ""}
+      - {claim: "Show a Searching progress indicator while results load", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "After about four seconds change the message to say the search is still running", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "Show an empty or error state with ContentUnavailableView when nothing comes back or the request fails", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/polish-a-list-screen.md"}
+      - {claim: "Show recent searches when the field gets focus, using searchSuggestions and searchCompletion", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "Use the searchSuggestions modifier, not the trailing suggestions closure of searchable, which Apple marks deprecated in the iOS 27.3 beta", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "On iOS 26 the system places search fields differently, often in a bottom toolbar", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "Post an AccessibilityNotification announcement with the result count when results arrive", verdict: untraced, source: ""}
+  - run: opus/ux-recipe-search/raw_grep
+    claims:
+      - {claim: "Search in the navigation bar with searchable, which is what iOS users expect", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "A search bar that is hidden until you scroll is easy for VoiceOver users to miss", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "A scope bar stops working well past about three options", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "A menu fits four or five filters; more involved filtering belongs in a sheet", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Announce the result count with AccessibilityNotification, label chips Remove X filter, expose active filter count on the button", verdict: untraced, source: ""}
+      - {claim: "Active filters show as chips that people can remove with one tap", verdict: untraced, source: ""}
+      - {claim: "Debounce the backend request by 300 ms and cancel older requests with task(id:)", verdict: untraced, source: ""}
+      - {claim: "Show the spinner only if the request takes longer than about 0.4 s so fast responses do not flash it", verdict: untraced, source: ""}
+      - {claim: "After about five seconds change the text to Still searching", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Give feedback on where a search stands, with a progress view or spinner, because a static screen looks frozen", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Show matches already on the device on every keystroke while the backend request runs", verdict: untraced, source: ""}
+      - {claim: "On failure keep the local matches with a Retry banner, or show a full-screen error with Try Again", verdict: untraced, source: ""}
+      - {claim: "Show an empty data view when there are no results", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "ContentUnavailableView.search(text:) for no results, with a Clear Filters button when filters are likely the cause", verdict: untraced, source: ""}
+      - {claim: "When the empty field is focused show recent and popular searches", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+  - run: sonnet/ux-lesson-download-progress/with_skill
+    claims:
+      - {claim: "If a load can take more than about 10 seconds, determinate progress is the only way to keep people from thinking the app is broken", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "A skeleton shimmer is still indeterminate loading", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Chunk the work into countable steps and pair them with a label that updates as each step finishes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Skeleton placeholders suggest a layout the data may not match, and some people take them for tappable content", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Show text or a count once a load runs past about five seconds", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "The HIG is softer than the book and allows placeholders while content loads", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "The progress bar should move only when real work finishes (truthful progress)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "ProgressView(value:total:) drives a determinate bar from completed and total counts", verdict: untraced, source: ""}
+      - {claim: "A parent Progress(totalUnitCount: 6) with addChild(_:withPendingUnitCount:) gives a smoother fractionCompleted, while completedUnitCount only changes when a child finishes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/progress.md"}
+      - {claim: "Each URLSessionTask exposes a progress object to add as a child", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/progress.md"}
+      - {claim: "Say what is happening and use plain counts, not bytes or the word Loading", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "The loading chapter does not cover failed loads; the HIG points to ContentUnavailableView for a full failure", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Run two or three units concurrently with a TaskGroup, and show unit 1 as soon as it arrives while the rest load in the background", verdict: untraced, source: ""}
+      - {claim: "The system ProgressView already behaves sensibly with Reduce Motion; a custom shimmer should check accessibilityReduceMotion", verdict: untraced, source: ""}
+      - {claim: "Test the wait with Network Link Conditioner on a device", verdict: untraced, source: ""}
+  - run: sonnet/ux-lesson-download-progress/raw_grep
+    claims:
+      - {claim: "A shimmer skeleton is a form of indeterminate loading", verdict: traced, source: "grep:1"}
+      - {claim: "For long loads chunk the work into countable operations to get determinate progress (six requests, 2 of 6 units)", verdict: traced, source: "grep:1"}
+      - {claim: "Progress object feeds ProgressView for a determinate bar", verdict: traced, source: "grep:1"}
+      - {claim: "Write loading copy for people, not programmers", verdict: traced, source: "grep:1"}
+      - {claim: "A label such as 2 of 6 goes a long way when determinate loading is not measurable", verdict: traced, source: "grep:1"}
+      - {claim: "The skeleton also hints at the final layout", verdict: untraced, source: ""}
+      - {claim: "Run the six requests in a task group to cut the wait more than any UI change", verdict: untraced, source: ""}
+      - {claim: "Failed units show Try Again that retries only the failed ones", verdict: untraced, source: ""}
+      - {claim: "Skip the shimmer when Reduce Motion is on (accessibilityReduceMotion)", verdict: untraced, source: ""}
+      - {claim: "Hide skeleton rows from VoiceOver and give the header an accessibilityValue like 2 of 6 units downloaded", verdict: untraced, source: ""}
+      - {claim: "Let the user into the first unit as soon as it is ready and download the rest in the background", verdict: untraced, source: ""}
+      - {claim: "redacted(reason: .placeholder) with a shimmer for the pending skeleton rows", verdict: untraced, source: ""}
+  - run: opus/ux-lesson-download-progress/with_skill
+    claims:
+      - {claim: "A shimmering skeleton is still indeterminate loading, like a spinner", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "If a load can take more than about 10 seconds, show determinate progress, otherwise the app looks broken", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "If a load runs past about 5 seconds, show text such as 2 of 6 and plan for it even if you do not expect slow loads", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Skeleton shapes rarely match the content that arrives and some people try to tap them", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "The HIG is friendlier to placeholders", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "The HIG placeholders mean short loads where content replaces them quickly, not a 40-second blocking download", verdict: untraced, source: ""}
+      - {claim: "Count units as they finish and move the bar per unit when bytes cannot be measured", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Animate the bar smoothly when it moves", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/loading-states.md"}
+      - {claim: "Let people start once Unit 1 is ready, downloading in order two at a time", verdict: untraced, source: ""}
+      - {claim: "Show a still-working message if nothing has finished for about 8 seconds", verdict: untraced, source: ""}
+      - {claim: "A retry downloads only the units that failed", verdict: untraced, source: ""}
+      - {claim: "Parent Progress(totalUnitCount: 6) with each URLSessionTask.progress added via addChild(_:withPendingUnitCount:), bound through fractionCompleted", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-lesson-download-progress/with_skill/.claude/skills/best-in-class-ios/references/wiki/progress.md"}
+      - {claim: "Fetch the small JSON first and the large audio per lesson on demand to shorten the wait", verdict: untraced, source: ""}
+      - {claim: "Bar and rows read their status to VoiceOver, with one announcement when everything finishes; no shimmer so no Reduce Motion handling", verdict: untraced, source: ""}
+      - {claim: "Test on Network Link Conditioner and with airplane mode partway through", verdict: untraced, source: ""}
+  - run: opus/ux-lesson-download-progress/raw_grep
+    claims:
+      - {claim: "A skeleton shimmer is a form of indeterminate loading", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "Chunk work into countable operations and show a label like 2 of 4 workouts loaded with a smoothly animated bar", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "A skeleton can give a false impression when it does not match the final layout", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "Some people think a skeleton interface is interactive", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "WidgetKit placeholders are fine because they match the real layout one to one", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "If loading takes more than about 5 seconds, say so, or the app may seem stalled", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "Use plain words (2 of 6 units, not kilobytes) and get singular and plural right", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "The best loading screen is one people never see: use background updates where you can", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "SwiftUI ProgressView accepts a Progress directly", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-loading-states.md"}
+      - {claim: "Show the real course list at once with a status per row and let people start Unit 1 while the rest download", verdict: untraced, source: ""}
+      - {claim: "Download two at a time in course order so the first unit is ready soonest", verdict: untraced, source: ""}
+      - {claim: "Report progress within a unit with URLSession bytes(for:) or a download delegate, fed into a parent Progress with one child per unit", verdict: untraced, source: ""}
+      - {claim: "Show failures and offer a retry so one failed request does not leave the screen stuck", verdict: untraced, source: ""}
+      - {claim: "VoiceOver announcements per ready unit, a readable N of 6 value, and inflect for plurals", verdict: untraced, source: ""}
+      - {claim: "Without a shimmer there is no need for special Reduce Motion handling", verdict: untraced, source: ""}
+  - run: sonnet/ux-article-restoration/with_skill
+    claims:
+      - {claim: "Force quitting from the app switcher deletes the saved state on purpose, and a launch crash on device does too, to prevent a crash loop", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Test by triggering the activity, going Home, stopping in Xcode and running again", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Restore through the scene's NSUserActivity; each scene saves its own activity so each iPad window restores its own item", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Delete restorationIdentifier, encode/decodeRestorableState and the app delegate shouldSave/shouldRestore methods", verdict: labelled, source: ""}
+      - {claim: "Register the activity type in Info.plist NSUserActivityTypes, matching activityType, one type per scene type", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Store only an identifier in userInfo, primitive types only, since a model object crashes the app", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/nsuseractivity.md"}
+      - {claim: "Add a version key to the payload so a future build can reject or migrate old payloads", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/nsuseractivity.md"}
+      - {claim: "Set the window scene's userActivity as the user navigates", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "Set the activity in viewDidAppear, and set a nil-article activity when the user returns to the list", verdict: untraced, source: ""}
+      - {claim: "Opt in by returning scene.userActivity from stateRestorationActivity(for:) and call becomeCurrent in sceneDidBecomeActive", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "In willConnectTo read connectionOptions.userActivities.first, falling back to session.stateRestorationActivity", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "For slow loading use scene(_:restoreInteractionStateWith:) with extendStateRestoration and completeStateRestoration", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "On a locked device the restoration data is encrypted and session.stateRestorationActivity can be nil at first", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "Apps built with the iOS 27 SDK must use the scene life cycle, so the manifest must be in Info.plist", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Restore the task, not the pixels: bringing back the article is enough, no scroll offsets", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+  - run: sonnet/ux-article-restoration/raw_grep
+    claims:
+      - {claim: "Use scene-based restoration with NSUserActivity; each scene saves its own activity so every iPad window restores its own article", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "The old view-controller restoration APIs are deprecated, so move off them", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Register the activity type in Info.plist NSUserActivityTypes", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Delete restorationIdentifier, encode/decodeRestorableState, shouldSaveSecureApplicationState and shouldRestoreSecureApplicationState and willFinishLaunching restoration code", verdict: untraced, source: ""}
+      - {claim: "Store only the id; userInfo takes only plist-style types and other types crash", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Build the activity on demand inside stateRestorationActivity(for:) from what the window shows, instead of mutating scene.userActivity as the user navigates", verdict: untraced, source: ""}
+      - {claim: "Read connectionOptions.userActivities.first ?? session.stateRestorationActivity in willConnectTo", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "For slow loads implement scene(_:restoreInteractionStateWith:) and call extendStateRestoration then completeStateRestoration", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Force quitting discards saved state on purpose, as does a launch crash, to avoid a crash loop", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Test by opening the article, pressing Home, stopping in Xcode and running again", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Pressing Home is what triggers stateRestorationActivity(for:) on each scene", verdict: untraced, source: ""}
+      - {claim: "Multiple windows must be enabled in the scene manifest for the iPad windows to restore", verdict: untraced, source: ""}
+  - run: opus/ux-article-restoration/with_skill
+    claims:
+      - {claim: "Force quitting deletes the preserved state on purpose so a restoration bug cannot cause a crash loop", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Apps built with the iOS 27 SDK must use the scene life cycle; Apple recommends a per-scene NSUserActivity and keeps the view-controller process only for apps without scenes", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Each window has its own scene session so it saves and restores its own activity", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Register the activity type in Info.plist and use the same string as activityType", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Store only the article id in userInfo, simple types only, since a model object crashes the app", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/nsuseractivity.md"}
+      - {claim: "Restore the task, not every pixel; no need for the scroll position", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Set windowScene.userActivity in viewDidAppear because view.window is nil earlier, and set it to nil on the list", verdict: untraced, source: ""}
+      - {claim: "Opt in by returning scene.userActivity from stateRestorationActivity(for:) and call becomeCurrent in sceneDidBecomeActive", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "Read connectionOptions.userActivities.first, then session.stateRestorationActivity, in willConnectTo", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Set windowScene.userActivity again right after restoring so the window still restores if killed before navigation", verdict: untraced, source: ""}
+      - {claim: "If loading may take more than a second or two, extend state restoration so the launch image stays up, then complete it", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "On a locked device the saved activity is encrypted and stateRestorationActivity starts out nil", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration-uikit.md"}
+      - {claim: "Closing a window in the iPad app switcher discards that scene's session and activity, so it does not come back", verdict: untraced, source: ""}
+      - {claim: "Test by going Home, pressing Stop in Xcode and running again, not force quitting", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-article-restoration/with_skill/.claude/skills/best-in-class-ios/references/wiki/state-restoration.md"}
+      - {claim: "Removing the old restorationIdentifier and encode/decode methods is the answer's own advice, unverified", verdict: labelled, source: ""}
+  - run: opus/ux-article-restoration/raw_grep
+    claims:
+      - {claim: "Force quitting deletes saved state on purpose, and so does a launch crash, to avoid a crash loop", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Swiping away a single window on iPad discards that window's session", verdict: untraced, source: ""}
+      - {claim: "The view-controller restoration APIs are deprecated; in a scene-based app each window restores its own NSUserActivity", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Remove the old restorationIdentifier, restorationClass, encode/decode, withRestorationIdentifierPath and shouldSave/shouldRestore code completely so two systems do not conflict", verdict: untraced, source: ""}
+      - {claim: "Register the activity type in Info.plist NSUserActivityTypes", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "userInfo can hold only property-list types, a custom struct crashes the app, so store the id and look it up at launch", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Set requiredUserInfoKeys on the activity", verdict: untraced, source: ""}
+      - {claim: "Set the window scene's userActivity as the user navigates", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Create a new activity each time and set it to nil on the list so an old id cannot linger", verdict: untraced, source: ""}
+      - {claim: "In willConnectTo read connectionOptions.userActivities.first ?? session.stateRestorationActivity", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Return scene.userActivity from stateRestorationActivity(for:) and call becomeCurrent in sceneDidBecomeActive", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "For an async lookup use scene(_:restoreInteractionStateWith:) with extendStateRestoration so the launch screen stays up", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "With the async version drop the willConnectTo fallback to avoid pushing twice, and always call completeStateRestoration even on failure", verdict: untraced, source: ""}
+      - {claim: "Test by going Home, then Stop in Xcode, then running again", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-state-restoration.md"}
+      - {claim: "Pressing Stop while the app is still in the foreground means the save never happens", verdict: untraced, source: ""}

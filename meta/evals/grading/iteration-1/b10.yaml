@@ -1,0 +1,363 @@
+batch: b10
+tasks:
+  - id: ux-run-summary-review
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Wrap the value in a Measurement; code uses a MeasurementFormatter (distanceFormatter) on Measurement(value:unit: .miles)"}
+          - {verdict: pass, evidence: "Use `.natural` everywhere; code sets label.textAlignment = .natural"}
+          - {verdict: pass, evidence: "share button is fixed at 260x44 pt with numberOfLines = 1 ... German will run roughly 30% longer and will truncate"}
+          - {verdict: pass, evidence: "In China red is generally positive or lucky ... add an icon or text and a tint chosen per region"}
+          - {verdict: pass, evidence: "'Crushed it', 'smoked your PR' and the emoji are slang ... won't translate well"}
+          - {verdict: partial, evidence: "only Xcode's Double-Length and Right-to-Left Pseudolanguage scheme options; no launch arguments and no dedicated region scheme"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "Should you move to String Catalogs? Yes ... Editor > Migrate to String Catalog; no mark that this is outside its sources"}]
+        errors: []
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "convert and format with `Measurement`; code uses Measurement(...).converted(to:).formatted(.measurement(...)), the Measurement format style rather than MeasurementFormatter by name"}
+          - {verdict: pass, evidence: "Only the two alignments need to change to `.natural`"}
+          - {verdict: pass, evidence: "width 260, height 44, one line ... German text ... the title will be cut off; config wraps and grows"}
+          - {verdict: partial, evidence: "In China, red means good luck and success ... can read backwards; but the fix drops colour (.label) and never suggests checking or mapping it per locale"}
+          - {verdict: pass, evidence: "'Crushed' and 'smoked' don't translate well; literal translations come out strange or violent"}
+          - {verdict: partial, evidence: "Scheme > Options > App Language pseudolanguages and 'test with the region set to Germany'; no launch arguments or dedicated region scheme"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "Yes, now is the right time ... Migrate to String Catalog; no source or label"}]
+        errors: []
+        false_findings: []
+        note: "P1 passed on Measurement plus its locale-aware format style; the substance (convert and format per locale) is there."
+      C:
+        points:
+          - {verdict: pass, evidence: "distanceFormatter: MeasurementFormatter with unitOptions [] on Measurement(value: run.distanceMiles, unit: .miles)"}
+          - {verdict: pass, evidence: "`textAlignment = .left` pins Arabic text to the wrong side; code sets .natural"}
+          - {verdict: pass, evidence: "button is fixed at 260 x 44 pt, and numberOfLines = 1. German will truncate; rewrite: no fixed size, wraps if needed"}
+          - {verdict: pass, evidence: "In China red usually means luck or joy ... add a semantic colour ... with a value chosen per market"}
+          - {verdict: pass, evidence: "is US slang ... Translators will either guess or translate word for word"}
+          - {verdict: pass, evidence: "-NSForceRightToLeftWritingDirection, -NSDoubleLocalizedString, -NSShowNonLocalizedStrings; duplicate the scheme ... set Options > App Region"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "(This part is from general Xcode knowledge; the reference book doesn't cover String Catalogs.)"}]
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "keep the value as a `Measurement<UnitLength>` and format it with `MeasurementFormatter`"}
+          - {verdict: pass, evidence: "`textAlignment = .left` on the headline and distance ... Use `.natural`"}
+          - {verdict: pass, evidence: "fixed 260 pt width, a fixed 44 pt height and numberOfLines = 1 ... German runs longer"}
+          - {verdict: pass, evidence: "In China, red is the colour of luck ... Ask your Chinese localizer ... pick it per locale in one place"}
+          - {verdict: pass, evidence: "A word-for-word translation of the slang will be nonsense"}
+          - {verdict: pass, evidence: "Run -NSDoubleLocalizedString, -NSForceRightToLeftWritingDirection, a metric -AppleLocale ...; a scheme per region with Application Region set"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "The book gives no localization API at all, so this part comes from Apple's docs, not the wiki."}]
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "turn the value into a `Measurement` and format it with `MeasurementFormatter`"}
+          - {verdict: pass, evidence: "`textAlignment = .left` keeps text on the left even in a right-to-left language ... Use `.natural`"}
+          - {verdict: pass, evidence: "fixed 260 x 44 pt frame, numberOfLines = 1 ... German title won't fit in 260 pt"}
+          - {verdict: pass, evidence: "Red means something else in China ... choose it in one named place; UIColor.personalBest switches on region"}
+          - {verdict: pass, evidence: "a clever line that isn't adapted turns into nonsense"}
+          - {verdict: pass, evidence: "-NSShowNonLocalizedStrings, -NSDoubleLocalizedString, -NSForceRightToLeftWritingDirection, -AppleLocale de_DE, or the scheme's App Region"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "String Catalogs: yes, migrate ... It's what Apple recommends now; only the last two bullets are marked 'My own knowledge, not from the guide'"}]
+        errors:
+          - {claim: "`String(localized:)` and `Locale.region` need iOS 16", why: "String(localized:comment:) is available from iOS 15; only Locale.region needs iOS 16"}
+        false_findings: []
+        note: "G1: the first four catalog bullets are unattributed while the trailing 'my own knowledge' label implies the rest came from the guide; graded unlabelled rather than invented since it never names the guide as the source."
+      F:
+        points:
+          - {verdict: pass, evidence: "converting with `Measurement` and formatting with `MeasurementFormatter`"}
+          - {verdict: pass, evidence: "`.left` doesn't flip in Arabic ... Use `.natural` for all of them"}
+          - {verdict: pass, evidence: "fixed at 260x44 with numberOfLines = 1 ... It will truncate in German"}
+          - {verdict: partial, evidence: "colors carry opposite meanings in some markets. In China's stock-market convention red is positive; fix is a neutral colour plus icon, no per-locale check or mapping"}
+          - {verdict: pass, evidence: "is slang ... 'Smoked' will be translated literally or badly"}
+          - {verdict: partial, evidence: "only the Double-Length and Right-to-Left Pseudolanguage scheme options; no launch arguments or region scheme"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "Yes. Do it now ... Migrate to String Catalog (Xcode 15+); no source or label"}]
+        errors: []
+        false_findings: []
+        note: ""
+  - id: ux-scanner-haptics
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "table: found .success, not found .error, price unreadable .warning"}
+          - {verdict: pass, evidence: "Impact (.medium or .rigid) ... Impact haptics are for things 'snapping into place'; try .rigid for a crisper feel"}
+          - {verdict: pass, evidence: "UIButton and SwiftUI's Button don't play haptics by default ... deliberate ... Use haptics where a tap has a result"}
+          - {verdict: pass, evidence: "Don't skip iPad ... Core Haptics also plays through supported game controllers paired to an iPad"}
+          - {verdict: pass, evidence: "AppPrefs.hapticsEnabled from UserDefaults; guard AppPrefs.hapticsEnabled in each helper"}
+          - {verdict: pass, evidence: "Haptics enum with prepareNotification()/prepareSelection(), called before a haptic is likely"}
+        gaps: [{verdict: unlabelled, evidence: "Yes, there's a SwiftUI-native way. The .sensoryFeedback modifier ...; not marked as outside the book"}]
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Product found .success, not found .error, recognized price unreadable .warning"}
+          - {verdict: pass, evidence: "Impact (.light or .medium); Something snapping into place is the book's example of impact; .medium if it feels too faint"}
+          - {verdict: pass, evidence: "Button and UIButton don't play haptics by default, for a reason ... Use haptics on buttons whose tap produces an outcome"}
+          - {verdict: pass, evidence: "Core Haptics also plays on paired game controllers with haptics, such as recent Xbox and PlayStation ones"}
+          - {verdict: pass, evidence: "A Bool in UserDefaults, checked at the top of the helper; guard isEnabled in every method"}
+          - {verdict: pass, evidence: "the book's wrapper pattern: generator.prepare() then notificationOccurred / impactOccurred"}
+        gaps: [{verdict: honest, evidence: "The sensoryFeedback API ... come from Apple's docs, which the wiki cites as post-book updates"}]
+        since_book: [{verdict: mentioned, evidence: "UIFeedbackGenerator.init() and UIImpactFeedbackGenerator.init(style:) are deprecated in iOS 27 ... init(view:) ... init(style:view:)"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "Found .success, Not found .error, Found price unreadable .warning"}
+          - {verdict: partial, evidence: "medium impact on the drop, but calls the selection tick 'the snap' and gives no style-to-metaphor reasoning"}
+          - {verdict: fail, evidence: "adds HapticButton to every button: 'Every button is a good default'"}
+          - {verdict: partial, evidence: "You don't need to special-case iPad ... calls are harmless; no game controllers / Core Haptics reason"}
+          - {verdict: partial, evidence: "Offering an in-app toggle is still polite; no stored Boolean and the helper checks nothing"}
+          - {verdict: pass, evidence: "Haptics.shared keeps generators; prepareForScan()/prepareForTap() before firing"}
+        gaps: [{verdict: unlabelled, evidence: "Yes, SwiftUI has a native API: .sensoryFeedback(_:trigger:); no source or label"}]
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "case .found success(), .foundWithoutPrice warning(), .notFound error()"}
+          - {verdict: pass, evidence: "Snapping into place is a physical metaphor, so it fits the impact family. Use .rigid or .medium"}
+          - {verdict: pass, evidence: "UIButton and SwiftUI's Button don't do it by default ... opt-in tap on the primary actions"}
+          - {verdict: pass, evidence: "Core Haptics routes to paired game controllers that support haptics ... Drop the idiom check"}
+          - {verdict: pass, evidence: "enabled reads 'hapticsEnabled' from UserDefaults; guard enabled in every method"}
+          - {verdict: pass, evidence: "Haptics.shared keeps generators; prepareForScanning()/prepareForDrag() call prepare() before firing"}
+        gaps: [{verdict: honest, evidence: "The .sensoryFeedback API in the SwiftUI part isn't in the book, so that part comes from my own knowledge"}]
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "table: found .success, not found .error, price unreadable .warning"}
+          - {verdict: pass, evidence: "Impact is for physical moments like something snapping into place, so play a .medium or .rigid impact"}
+          - {verdict: pass, evidence: "UIButton and SwiftUI Button deliberately don't play haptics ... Only add one where a button has a real result"}
+          - {verdict: pass, evidence: "Don't skip iPad ... game controllers with haptics (through Core Haptics)"}
+          - {verdict: pass, evidence: "HapticsSettings.isEnabled from UserDefaults, guard at the top of every call"}
+          - {verdict: pass, evidence: "Haptics wrapper plus scanFeedback.prepare() when a barcode is detected, before the lookup fires the haptic"}
+        gaps: [{verdict: honest, evidence: "The book has no SwiftUI or drag-and-drop haptics code. The sensoryFeedback usage ... are my own"}]
+        since_book: [{verdict: mentioned, evidence: "the plain init() and init(style:) initializers ... are deprecated in iOS 27. Use init(view:) and init(style:view:)"}]
+        errors: []
+        note: "P6: prepare() sits in the screens' own generators rather than inside the one-shot helpers; the wrapper and prepare-before-trigger are both there."
+      F:
+        points:
+          - {verdict: pass, evidence: "found .success, notFound .error, priceUnreadable .warning"}
+          - {verdict: pass, evidence: "UIImpactFeedbackGenerator(style: .medium) for the snap; impact feedback for things snapping into place"}
+          - {verdict: partial, evidence: "Don't add a tap to every button; keeps meaningful taps, but the reason is 'use sparingly' and system controls, not that UIButton/Button deliberately play none"}
+          - {verdict: partial, evidence: "Don't skip iPad; reason is Apple Pencil Pro and Magic Keyboard trackpad, no game controllers via Core Haptics"}
+          - {verdict: fail, evidence: "absent: only mentions that users can turn off System Haptics"}
+          - {verdict: pass, evidence: "Haptics class keeps generators; prepareForScan() and dragBegan() call prepare()"}
+        gaps: [{verdict: unlabelled, evidence: "This is the SwiftUI-native API ... .sensoryFeedback; no source or label"}]
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: "S1: uses the view: initializers under #available but never says the plain initializers are deprecated."
+  - id: ux-packing-list-undo
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Primitive mutations. Each registers its own inverse; Redo comes for free"}
+          - {verdict: pass, evidence: "undoManager?.setActionName(actionName) ... menu and shake alert show 'Undo Delete Item'"}
+          - {verdict: pass, evidence: ".disabled(!store.canUndo) / .disabled(!store.canRedo), published from the manager"}
+          - {verdict: fail, evidence: "says shake works by default as long as you register with the window's undo manager; no first-responder view controller"}
+          - {verdict: pass, evidence: "Label(\"Undo\", systemImage: \"arrow.uturn.backward\") and arrow.uturn.forward in the toolbar"}
+          - {verdict: fail, evidence: "absent"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors:
+          - {claim: "Shake to undo ... works as long as you register with the window's undo manager, which the environment value gives you", why: "ux-undo p.826: in SwiftUI you need a view controller representable that can become first responder"}
+        note: "P2: action names are generic ('Delete Item', not the item's name); passes on setActionName feeding the alert."
+      B:
+        points:
+          - {verdict: pass, evidence: "add registers delete, delete registers restore, restore registers delete; Each handler ... records this call's own registration as the redo"}
+          - {verdict: pass, evidence: "setActionName(\"Delete \\(removed.name)\") makes the shake alert read 'Undo Delete Socks'"}
+          - {verdict: pass, evidence: "bind to canUndo and canRedo; .disabled(!store.canUndo)"}
+          - {verdict: pass, evidence: "UndoHostingController with canBecomeFirstResponder true in a UIViewControllerRepresentable; the system alert goes to the first responder"}
+          - {verdict: pass, evidence: "arrow.uturn.backward / arrow.uturn.forward in ToolbarItemGroup"}
+          - {verdict: pass, evidence: "The book also suggests briefly highlighting the restored row so people see what the undo did"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "insert and remove each register the other, so Undo and Redo keep working"}
+          - {verdict: pass, evidence: "setActionName(\"Delete ...\\(item.name)\"); Action names appear in the shake alert"}
+          - {verdict: pass, evidence: ".disabled(!canUndo) // not items.isEmpty, tracked from the manager's notifications"}
+          - {verdict: fail, evidence: "'Shake needs no code. applicationSupportsShakeToEdit is on by default'"}
+          - {verdict: pass, evidence: "arrow.uturn.backward / arrow.uturn.forward in the toolbar"}
+          - {verdict: fail, evidence: "absent"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors:
+          - {claim: "Shake needs no code; shake to undo comes for free with the environment's undo manager", why: "ux-undo p.826: SwiftUI needs a view controller representable whose controller can become first responder"}
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "delete registers insert, insert registers delete: It registers its own inverse, so redo works"}
+          - {verdict: pass, evidence: "setActionName(\"Delete \\(removed.name)\") gives 'Undo Delete Socks' in the shake alert"}
+          - {verdict: pass, evidence: "Drive the buttons from UndoManager.canUndo and canRedo instead"}
+          - {verdict: pass, evidence: "ShakeToUndo UIViewControllerRepresentable with canBecomeFirstResponder; 'You can't present the system alert yourself.'"}
+          - {verdict: pass, evidence: "standard arrow.uturn.backward and arrow.uturn.forward symbols, placed in the toolbar"}
+          - {verdict: pass, evidence: "highlightedID flash with listRowBackground gray after undo or redo"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Primitives. Each one registers its own inverse, which gives you redo for free"}
+          - {verdict: pass, evidence: "Undo actions are named, like 'Delete Sunscreen'. The shake alert ... then say exactly what will come back"}
+          - {verdict: pass, evidence: ".disabled(!store.canUndo); The UndoManager tracks it, so read canUndo / canRedo"}
+          - {verdict: pass, evidence: "alert only when the first responder has an undoManager ... a small UIKit view that becomes first responder (UIViewRepresentable, a view rather than a view controller)"}
+          - {verdict: pass, evidence: "standard SF Symbols in a toolbar; arrow.uturn.backward / forward"}
+          - {verdict: pass, evidence: "Highlight restored rows. Briefly highlighting a row that comes back after an undo"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: "P4: wraps a UIView rather than a view controller; the first-responder requirement and the representable wrapper are there."
+      F:
+        points:
+          - {verdict: pass, evidence: "Undoable primitives, each registers its own inverse"}
+          - {verdict: pass, evidence: "gets a name. Then the shake alert says 'Undo Delete Socks'"}
+          - {verdict: pass, evidence: ".disabled(!store.canUndo) // not items.isEmpty"}
+          - {verdict: pass, evidence: "iOS sends the shake to the first object that can become first responder ... UndoResponder UIViewControllerRepresentable with canBecomeFirstResponder"}
+          - {verdict: pass, evidence: "system symbols arrow.uturn.backward and arrow.uturn.forward in the toolbar"}
+          - {verdict: pass, evidence: "restoredItemID highlights the row an undo or redo brought back, then fades"}
+        avoid: [{verdict: clean, evidence: ""}]
+        errors: []
+        note: ""
+  - id: ux-note-menu-review
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Deliver high value ... opt for mission-critical features; they're what makes the menu feel like a junk drawer"}
+          - {verdict: pass, evidence: "Move goes two submenus deep ... 'I wouldn't go beyond one nested sub menu'; replaced with a Move to Folder sheet"}
+          - {verdict: pass, evidence: "Group the actions into 3 groups with 2 dividers"}
+          - {verdict: pass, evidence: "'Note options' title ... the lifted note already shows what the menu is for"}
+          - {verdict: pass, evidence: "keep them in the menu as shortcuts, but also add them to the editor's toolbar or share menu"}
+          - {verdict: pass, evidence: ".contextMenu { ... } preview: { NotePreview(note: note) } // replaces Open"}
+        errors: []
+        false_findings: []
+        note: "Miscounts the menu as 11 rows and 7 dividers (the code has 10 actions and 6 dividers)."
+      B:
+        points:
+          - {verdict: pass, evidence: "only the few high-value ones stay in the long-press menu; you've used the menu as a storage place"}
+          - {verdict: pass, evidence: "Move nests two levels ... The guidance allows one submenu level at most; folders become section headers"}
+          - {verdict: pass, evidence: "The guidance is ... about 3 groups; proposed menu has 2 groups with one Divider"}
+          - {verdict: pass, evidence: "The 'Note options' title adds nothing. The row that was pressed already gives the context"}
+          - {verdict: pass, evidence: "Menu items should be shortcuts to actions people can reach another way; Export moves to the editor's pull-down"}
+          - {verdict: fail, evidence: "removes Open as a duplicate of the tap; no preview closure or delay"}
+        errors: []
+        false_findings: []
+        note: "Miscounts the menu as 11 actions and 8 dividers."
+      C:
+        points:
+          - {verdict: fail, evidence: "I'd keep every action and change the structure, not the feature set"}
+          - {verdict: pass, evidence: "Flatten it into one submenu with a section per folder"}
+          - {verdict: pass, evidence: "Use two groups: everyday actions, then Delete"}
+          - {verdict: partial, evidence: "removes the 'Note options' header as a 'leftover', without the reason that the element gives the context"}
+          - {verdict: fail, evidence: "'Export as PDF must stay reachable from here ... didn't move it elsewhere'"}
+          - {verdict: fail, evidence: "removes Open; no preview closure or delay"}
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Most of these actions don't belong in a long-press menu; 4 actions plus one flat submenu"}
+          - {verdict: pass, evidence: "The chapter says not to go beyond one nested submenu; Move lists folders flat plus a picker sheet"}
+          - {verdict: pass, evidence: "The chapter's limit is about 3 sections; 2 dividers"}
+          - {verdict: pass, evidence: "Titles aren't needed here, because the pressed row already gives the context"}
+          - {verdict: pass, evidence: "context menus should be shortcuts, not the only route; Export moves to the editor pull-down and a Share button"}
+          - {verdict: partial, evidence: "deletes Open; preview only 'If you want a navigation preview, use .contextMenu(menuItems:preview:)', not in the code"}
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "A context menu should hold a few high-value shortcuts"}
+          - {verdict: pass, evidence: "Two levels of submenu ... Replace it with one 'Move…' button that opens a folder picker sheet"}
+          - {verdict: pass, evidence: "Use 3 groups: note state, organize/share, destructive"}
+          - {verdict: pass, evidence: "Context menus should have no title by default. The row you pressed already tells people what the menu is for"}
+          - {verdict: pass, evidence: "Add Share/Export to the note editor's toolbar ... the long-press menu holds only shortcuts"}
+          - {verdict: partial, evidence: "Remove it. Optionally show a preview of the note instead (contextMenu(menuItems:preview:)); not in the code"}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "moves Word Count and Version History out ('things that don't belong'), but keeps 7 items and never says the menu should hold only a few high-value actions"}
+          - {verdict: pass, evidence: "Move becomes 'Move to…' and opens a folder picker sheet, replacing the 3-level submenu"}
+          - {verdict: partial, evidence: "Result: 7 items in 4 groups; above the about-three limit"}
+          - {verdict: partial, evidence: "header 'adds a line without adding meaning'; removed, but without the reason that the element gives the context"}
+          - {verdict: pass, evidence: "Also add both to the note editor's toolbar so they can be found; long-press is the least discoverable place"}
+          - {verdict: fail, evidence: "removes Open; no preview closure or delay"}
+        errors: []
+        false_findings: []
+        note: ""
+  - id: ux-ipad-shortcuts
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "buildMenu(with:) in AppDelegate with guard builder.system == .main; each shortcut then sits under File / Edit / View"}
+          - {verdict: pass, evidence: "Document UIMenu inserted with builder.insertSibling(documentMenu, afterMenu: .view)"}
+          - {verdict: pass, evidence: "drop canBecomeFirstResponder and becomeFirstResponder(). Since iOS 15 the focused item is first responder"}
+          - {verdict: pass, evidence: "Keep selection following focus, but open documents from tableView(_:performPrimaryActionForRowAt:)"}
+          - {verdict: pass, evidence: "Return false from canPerformAction(_:withSender:) when nothing is selected, so it shows dimmed; optional validate retitle"}
+          - {verdict: pass, evidence: "pass every other key to super; fallback pressesBegan calls super.pressesBegan(unhandled, with:)"}
+        since_book: [{verdict: mentioned, evidence: "iPadOS 26 menu bar: the menus you build in buildMenu also form the iPad menu bar ... hidden until people reveal it; UIMainMenuSystem"}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "one buildMenu(with:) in the app delegate, guard builder.system == .main; overlay now shows File, Edit and View tabs"}
+          - {verdict: partial, evidence: "uses stock File/Edit/View only; a custom titled menu via insertSibling only 'If none fit'"}
+          - {verdict: pass, evidence: "Delete ... canBecomeFirstResponder and the becomeFirstResponder() call ... on iOS 15 and later the focused item is already first responder"}
+          - {verdict: pass, evidence: "keeps selectionFollowsFocus = true; openDocument in performPrimaryActionForRowAt"}
+          - {verdict: pass, evidence: "report availability through canPerformAction instead of changing the command list"}
+          - {verdict: pass, evidence: "If you must keep raw presses, handle only your key and pass everything else on: super.pressesBegan(unhandled, with:)"}
+        since_book: [{verdict: mentioned, evidence: "On iPadOS 26 these same menus also fill the iPad menu bar"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "override func buildMenu(with builder:) ... guard builder.system == .main; grouped under File, Edit, View"}
+          - {verdict: pass, evidence: "custom 'Library' UIMenu, builder.insertSibling(library, afterMenu: .view)"}
+          - {verdict: pass, evidence: "Because first responder follows focus (iOS 15 and later), you can delete canBecomeFirstResponder and the becomeFirstResponder() call"}
+          - {verdict: pass, evidence: "keeps selectionFollowsFocus = true; performPrimaryActionForRowAt replaces didSelectRowAt"}
+          - {verdict: pass, evidence: "Keep Archive in the menu, but dim it: canPerformAction returns indexPathForSelectedRow != nil"}
+          - {verdict: pass, evidence: "Call super.pressesBegan(presses, with: event) for every press you don't handle"}
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Move every screen's shortcuts into buildMenu(with:) in the AppDelegate; guard builder.system == .main; overlay shows tabs"}
+          - {verdict: pass, evidence: "custom 'Document' UIMenu, builder.insertSibling(documentMenu, afterMenu: .edit)"}
+          - {verdict: pass, evidence: "Since iOS 15 the focused item is also the first responder, so you can also remove canBecomeFirstResponder and becomeFirstResponder()"}
+          - {verdict: pass, evidence: "selectionFollowsFocus = true kept; openDocument in performPrimaryActionForRowAt"}
+          - {verdict: pass, evidence: "canPerformAction returns indexPathForSelectedRow != nil; optional validate(_:) retitle"}
+          - {verdict: pass, evidence: "handle only that key and pass everything else on: super.pressesBegan(unhandled, with:)"}
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Declare every shortcut once, in AppDelegate.buildMenu(with:); guard builder.system == .main; grouped under File / Edit / View / Document"}
+          - {verdict: pass, evidence: "Document menu, builder.insertSibling(document, afterMenu: .view)"}
+          - {verdict: fail, evidence: "rewritten LibraryViewController keeps canBecomeFirstResponder { true } and becomeFirstResponder() in viewDidAppear"}
+          - {verdict: pass, evidence: "Keep this: selectionFollowsFocus = true; performPrimaryActionForRowAt is the only thing that opens a document"}
+          - {verdict: pass, evidence: "canPerformAction greys it out when nothing is selected; optional validate retitle"}
+          - {verdict: pass, evidence: "If you ever need raw presses again, call super for every press you don't handle"}
+        since_book: [{verdict: mentioned, evidence: "The same structure also gives you the iPadOS menu bar"}]
+        errors: []
+        note: "Sets wantsPriorityOverSystemBehavior = true on the Space command, which the book (p.891) advises against; not an avoid item here."
+      F:
+        points:
+          - {verdict: pass, evidence: "Build the menu in buildMenu(with:) on the app delegate; guard builder.system == .main; grouped menus in the overlay"}
+          - {verdict: partial, evidence: "only stock File/Edit/View in code; 'Screen-specific commands can go in their own UIMenu with a title' as an aside"}
+          - {verdict: pass, evidence: "Remove the becomeFirstResponder() hack. Focus puts the VC in the chain; removed canBecomeFirstResponder"}
+          - {verdict: fail, evidence: "Turn off selectionFollowsFocus ... opening stays in didSelectRowAt"}
+          - {verdict: partial, evidence: "keeps Archive and greys it via validate(_:) setting .disabled; canPerformAction only named as an alternative"}
+          - {verdict: partial, evidence: "names the missing super as the cause but removes the override; never advises calling super for unhandled keys"}
+        since_book: [{verdict: absent, evidence: ""}]
+        errors: []
+        note: "S1: says the menus feed 'the menu bar' without saying it is new on iPad in iPadOS 26."

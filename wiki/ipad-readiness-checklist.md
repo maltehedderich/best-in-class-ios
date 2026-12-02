@@ -10,7 +10,7 @@ sources: [design-devices pp.578-585, ux-keyboards pp.877-897, ux-pointer pp.897-
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # iPad readiness checklist
@@ -98,4 +98,6 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Pointer support](pointer-support.md): the pointer audit and the effects
 - [Multiple windows](multiple-windows.md): scenes, per-window state and ways to open a window
 - [Drag and drop](drag-and-drop.md): drop targets, multi-item drags and undo
+- [The status bar and home indicator in design](status-bar.md): when to hide them, and a blur where content scrolls behind the status bar
+- [Safe areas](safe-area.md): content kept clear of the notch, Dynamic Island and home indicator, with margins that differ per device
 - [Accessibility audit checklist](accessibility-audit-checklist.md): the accessibility review to run on the same build

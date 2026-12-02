@@ -10,7 +10,7 @@ sources: [ux-localization pp.774-791]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Localization checklist
@@ -86,3 +86,4 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Launch arguments](launch-arguments.md): the localization arguments and the values they take
 - [Speech attributes for attributed strings](accessibility-speech-attributes.md): speaking a phrase in its own language
 - [Copy review checklist](copy-review-checklist.md): dates, number styles and plurals in the copy
+- [Layouts that survive large text](dynamic-type-layout.md): stacks that flip, labels that wrap and scroll views when text grows

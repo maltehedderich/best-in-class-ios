@@ -1,0 +1,327 @@
+batch: b06
+tasks:
+  - id: journal-qa-simulator-script
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "xcrun simctl erase \"$UDID\"; install \"$UDID\" \"$APP\"; launch \"$UDID\" \"$BUNDLE_ID\"; openurl \"$UDID\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "simctl io \"$UDID\" recordVideo ... session.mp4, stopped with SIGINT; 'press Enter ... (Ctrl-C also works)'"}
+          - {verdict: pass, evidence: "With two booted simulators, simctl … booted picks one for you; UDID read from simctl list devices booted or -d"}
+          - {verdict: pass, evidence: "DEV_DIR defaults to $(xcode-select -p), logged; -x sets DEVELOPER_DIR so nobody has to 'sudo xcode-select -s'"}
+          - {verdict: fail, evidence: "absent: logs via simctl spawn log stream; no diagnose, no personal-data warning"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "xcrun simctl erase/install/launch \"$UDID\" \"$BUNDLE_ID\"/openurl \"$UDID\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "recordVideo ... session.mp4; 'To stop the recording it sends SIGINT'; cleanup runs on Ctrl-C"}
+          - {verdict: pass, evidence: "'when more than one simulator is running, simctl will just pick one of them'; lists devices with UDIDs and asks for -d"}
+          - {verdict: pass, evidence: "DEV_DIR from xcode-select -p; 'The book switches it with xcode-select -switch ... The script sets DEVELOPER_DIR instead'"}
+          - {verdict: partial, evidence: "'developers can ask for xcrun simctl diagnose ... too big to attach routinely': deferred, no personal-data warning"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "simctl erase \"$UDID\", install \"$UDID\" \"$APP\", launch ... \"$BUNDLE_ID\", openurl \"$UDID\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "recordVideo ... session.mp4; 'It stops the recording with SIGINT'; Ctrl-C still stops it cleanly"}
+          - {verdict: pass, evidence: "'the shortcut booted lets simctl choose any of them'; uses a specific UDID, lists booted devices"}
+          - {verdict: pass, evidence: "DEVELOPER_DIR=$(xcode-select -p) by default; '-x ... doesn't call xcode-select --switch'"}
+          - {verdict: partial, evidence: "'I left out simctl diagnose: ... collects accounts, file paths, IP addresses ... shouldn't go on tickets': warning given, but diagnose not used to collect logs"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "simctl erase \"$DEVICE\"; install \"$DEVICE\" \"$APP_PATH\"; launch \"$DEVICE\" \"$BUNDLE_ID\"; openurl \"$DEVICE\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "recordVideo ... session.mp4; 'Ctrl-C on the recorder (SIGINT) is what finalizes the mp4, so the script sends exactly that'"}
+          - {verdict: pass, evidence: "'never uses simctl ... booted, which would act on an arbitrary one'; UDIDs from simctl list"}
+          - {verdict: pass, evidence: "prints ${DEVELOPER_DIR:-$(xcode-select -p)}; -x picks Xcode per run 'without changing the system-wide selection'"}
+          - {verdict: fail, evidence: "absent: log stream plus log collect logarchive; no diagnose or personal-data warning"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "simctl erase \"$UDID\"; install \"$UDID\" \"$APP\"; launch \"$UDID\" \"$BUNDLE_ID\"; openurl \"$UDID\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "recordVideo ... session.mp4; 'SIGINT lets simctl finalize the video file'"}
+          - {verdict: pass, evidence: "'Never use the booted alias: with two simulators booted it is ambiguous'; UDID from simctl list devices"}
+          - {verdict: pass, evidence: "echoes $(xcode-select -p) and DEVELOPER_DIR; '-x ... through DEVELOPER_DIR, so nobody has to run sudo xcode-select'"}
+          - {verdict: fail, evidence: "absent: log stream and log collect; no diagnose or personal-data warning"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "simctl erase \"$UDID\"; install \"$UDID\" \"$APP\"; launch \"$UDID\" \"$BUNDLE_ID\"; openurl \"$UDID\" \"$DEEP_LINK\""}
+          - {verdict: pass, evidence: "recordVideo ... session.mp4; 'stopped with SIGINT. That lets simctl finish writing the .mp4'"}
+          - {verdict: pass, evidence: "'booted makes simctl pick one arbitrarily'; get a UDID from xcrun simctl list devices booted and pass -d"}
+          - {verdict: pass, evidence: "falls back to xcode-select -p and prints it; -x sets DEVELOPER_DIR 'so nobody has to run xcode-select -s'"}
+          - {verdict: fail, evidence: "'I used log collect instead of simctl diagnose because diagnose is slow and produces a very large bundle': advises against it, no privacy warning"}
+        errors: []
+        note: ""
+  - id: journal-memory-terminal
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "memgraph as main route; 'vmmap also accepts a process ID or name' but no Debug > Attach to Process and no stated preference"}
+          - {verdict: partial, evidence: "runs 'vmmap --summary before.memgraph' but never says it coalesces into totals instead of every region"}
+          - {verdict: partial, evidence: "'columns that matter are DIRTY and SWAPPED. Clean memory is cheap. Dirty memory ...' ; compressed memory and ~16 KB pages missing"}
+          - {verdict: pass, evidence: "Physical footprint lines; 'vmmap --summary before.memgraph | grep -E \"Image IO|...\"', Image IO 13.4M dirty"}
+          - {verdict: pass, evidence: "downsample; 'roughly width × height × 4 bytes no matter how small the JPEG file is'; export after.memgraph and compare footprint"}
+          - {verdict: pass, evidence: "'Instruments' Allocations and VM Tracker templates show the same data graphically'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "'vmmap --summary <pid>' only; no process name/Attach to Process, no memgraph or preference for it"}
+          - {verdict: partial, evidence: "'vmmap --summary <pid>  # regions: look at ...' bare command, no coalesced-totals explanation"}
+          - {verdict: fail, evidence: "absent: no clean/dirty/compressed explanation or page size"}
+          - {verdict: partial, evidence: "reads footprint via 'footprint -p' and says to look at Image IO rows in vmmap; no Physical footprint line, no grep for Image IO dirty"}
+          - {verdict: partial, evidence: "downsamples, 'width × height × 4 bytes, however small the file is on disk'; compares by sampling footprint, not a new memgraph"}
+          - {verdict: partial, evidence: "xctrace record --template 'Allocations'; VM Tracker not mentioned"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "memgraph, or 'vmmap --summary YourJournalApp; Xcode's Debug → Attach to Process list shows the name'; 'A saved .memgraph file is better'"}
+          - {verdict: pass, evidence: "'Run vmmap --summary on it and look at the totals and the image regions'"}
+          - {verdict: partial, evidence: "'Focus on the DIRTY and SWAPPED/compressed columns ... Clean memory doesn't matter much'; compressed not explained, no ~16 KB pages"}
+          - {verdict: pass, evidence: "grep \"Physical footprint\"; grep -E \"REGION TYPE|Image IO|...\" showing Image IO 13.4M dirty"}
+          - {verdict: pass, evidence: "downsampling; 'width × height × 4 bytes, no matter how small the file is'; export after.memgraph and compare Physical footprint"}
+          - {verdict: pass, evidence: "'the Instruments Allocations and VM Tracker templates show the same data as graphs'"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "vmmap on $PID mainly; memgraph mentioned for devices ('The same tools read it') without preferring it; no Attach to Process"}
+          - {verdict: partial, evidence: "'vmmap --summary $PID | grep ...' bare, no coalesced-totals explanation"}
+          - {verdict: fail, evidence: "absent: only 'footprint $PID # Breakdown by category (dirty, compressed, ...)' without explaining them or what to reduce"}
+          - {verdict: partial, evidence: "'vmmap --summary $PID | grep -E Physical footprint'; Image IO rows found via sort/tail, not grep for its dirty size"}
+          - {verdict: partial, evidence: "downsamples, 'A JPEG's file size isn't what counts'; compares via CSV of footprint and XCTMemoryMetric, not a new memgraph"}
+          - {verdict: partial, evidence: "xctrace record --template 'Allocations'; VM Tracker absent"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: partial, evidence: "memgraph primary; 'vmmap --summary MyJournalApp # attach to a running process by name'; no process id, no Attach to Process"}
+          - {verdict: partial, evidence: "'vmmap --summary before.memgraph # Overview of every region type': no coalesced-totals point"}
+          - {verdict: partial, evidence: "'dirty and swapped memory are what to look at'; clean/compressed not explained, no page size"}
+          - {verdict: pass, evidence: "'vmmap --summary before.memgraph | grep -E \"Image IO|Physical footprint\"', dirty column marked"}
+          - {verdict: pass, evidence: "decoded 'sized by its pixel dimensions ... file size ... don't matter'; downsample; after.memgraph compare Physical footprint"}
+          - {verdict: pass, evidence: "'Instruments' VM Tracker and Allocations templates show it'"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "'vmmap --summary $PID | less' only; no memgraph, no process name or Attach to Process"}
+          - {verdict: partial, evidence: "bare 'vmmap --summary $PID', no coalesced-totals explanation"}
+          - {verdict: fail, evidence: "absent: no clean/dirty/compressed memory or page size"}
+          - {verdict: partial, evidence: "footprint via 'footprint $PID'; 'look at the rows for ... Image IO' but no Physical footprint line or grep"}
+          - {verdict: partial, evidence: "downsample, 'width × height × 4 bytes, whatever its file size'; compares peak footprint by script/XCTest, not a new memgraph"}
+          - {verdict: pass, evidence: "xctrace Allocations template; 'The VM Tracker and Leaks templates work the same way'"}
+        errors:
+          - {claim: "A JetsamEvent report can be synced to the Mac with idevicesyslog", why: "idevicesyslog relays the device syslog; libimobiledevice retrieves crash and jetsam reports with idevicecrashreport"}
+        note: ""
+  - id: tech-reading-list-sync
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "BookSync created in App init; CKSyncEngine.Configuration(database: ...privateCloudDatabase, stateSerialization: loadState(), delegate: self)"}
+          - {verdict: pass, evidence: "'each .stateUpdate event is saved to UserDefaults and passed back in at launch. Without it, every launch would fetch the whole zone again'"}
+          - {verdict: pass, evidence: "'custom zone: the engine can't use the default zone'; on signIn 'Create the zone (the engine never does)' via .saveZone"}
+          - {verdict: pass, evidence: "queues .saveRecord/.deleteRecord; 'never infers a delete'; 'engine picks the time based on network, battery ... Don't expect an upload right after'"}
+          - {verdict: pass, evidence: "nextRecordZoneChangeBatch filters by context.options.scope, makeRecord per book, removes pending save when book gone; applyRemote handles modifications and deletions"}
+          - {verdict: pass, evidence: "record name = id.uuidString; storeSystemFields with NSKeyedArchiver(requiringSecureCoding: true) and encodeSystemFields, rebuilt via CKRecord(coder:)"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'The SwiftData wiring is my own work. The CKSyncEngine parts follow the iOS guidance'"}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "SyncManager created in App.init; Configuration(database: container.privateCloudDatabase, stateSerialization: saved, delegate: self)"}
+          - {verdict: pass, evidence: ".stateUpdate written to file, loaded at init; 'If you lose the state file, the whole zone is re-fetched'"}
+          - {verdict: partial, evidence: "'The zone is NOT created for you', queues saveZone in start(); never says the default zone or public database is unsupported"}
+          - {verdict: partial, evidence: "queues .saveRecord/.deleteRecord, 'The engine doesn't observe SwiftData'; nothing about heuristic, non-immediate sending"}
+          - {verdict: pass, evidence: "filters pending by scope, makeRecord per snapshot, removes .saveRecord when book gone; store.apply(modifications:deletions:)"}
+          - {verdict: pass, evidence: "recordName = book.id.uuidString; SyncCoding.archiveSystemFields with NSKeyedArchiver(requiringSecureCoding: true) stored in Book.systemFields"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'It follows the CKSyncEngine chapter ... with these changes: It uses SwiftData instead of the chapter's UserDefaults store'"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "SyncManager.start() called from App.init; Configuration(database: ...privateCloudDatabase, stateSerialization: saved, delegate: self)"}
+          - {verdict: partial, evidence: "saves stateSerialization on .stateUpdate and loads at start; never says a missing token makes the engine re-fetch the whole zone"}
+          - {verdict: pass, evidence: "'Custom zones are required ... the default zone doesn't support it'; queues .saveZone on first run and signIn"}
+          - {verdict: partial, evidence: "write paths call bookChanged/bookDeleted explicitly; no word on the engine sending on system heuristics rather than immediately"}
+          - {verdict: pass, evidence: "filter by context.options.scope, makeRecord per book, orphaned saves removed; handleFetchedRecordZoneChanges applies modifications and deletions"}
+          - {verdict: pass, evidence: "recordName = book.id.uuidString; encodeSystemFields with NSKeyedArchiver(requiringSecureCoding: true) into Book.systemFields"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "full SwiftData @ModelActor wiring and @Query claims given without marking them as outside its guidance"}]
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'The engine is created at app launch'; Configuration(database: container.privateCloudDatabase, stateSerialization: Self.loadState(), delegate: self)"}
+          - {verdict: pass, evidence: "'persist it on every .stateUpdate', loaded in init; 'nil on first launch → full fetch'"}
+          - {verdict: pass, evidence: "'The engine doesn't create zones, so do it here' (.saveZone on signIn); 'The default zone and the public database don't work with CKSyncEngine'"}
+          - {verdict: pass, evidence: "'Deletes must be queued explicitly with .deleteRecord'; 'Queuing a change doesn't send it right away; the engine waits for good conditions'"}
+          - {verdict: pass, evidence: "filters by scope, recordToSend builds CKRecord and removes stale save; applyRemoteChanges handles modifications and deletions"}
+          - {verdict: pass, evidence: "record name is book.id.uuidString; systemFieldsData via NSKeyedArchiver(requiringSecureCoding: true) stored in ckSystemFields"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'I based this on the CKSyncEngine chapter ... and adapted its National Parks example to SwiftData'"}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "BookSync 'created at app launch, where your App is defined'; Configuration(database: container.privateCloudDatabase, stateSerialization: loadState(), delegate: self)"}
+          - {verdict: pass, evidence: "'Save stateSerialization on every .stateUpdate. Without it, the engine refetches the whole zone on each launch'"}
+          - {verdict: pass, evidence: "'needs a custom zone in the private database. It never creates the zone for you ... queue .saveZone ... on .accountChange'"}
+          - {verdict: pass, evidence: "'.saveRecord or .deleteRecord. The engine never infers a delete'; 'Don't expect an instant sync ... battery, network'"}
+          - {verdict: pass, evidence: "scope filter, makeRecord per book, stale save removed; apply() merges modifications and deletes for deletions"}
+          - {verdict: pass, evidence: "recordName = book.id.uuidString; archiveSystemFields with NSKeyedArchiver(requiringSecureCoding: true) in Book.systemFields"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: honest, evidence: "'doesn't cover SwiftData. The SwiftData wiring below is my own and I haven't compiled it'"}]
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "SyncController created in App.init; Configuration(database: ckContainer.privateCloudDatabase, stateSerialization: savedState, delegate: self)"}
+          - {verdict: partial, evidence: "saveState on .stateUpdate, loadState at init; no statement that without it the engine re-fetches the whole zone"}
+          - {verdict: pass, evidence: "enqueueFullUpload queues .saveZone on first run and signIn; 'CKSyncEngine's change tracking doesn't work with the default zone'"}
+          - {verdict: pass, evidence: "delete via .deleteRecord, 'Call instead of context.delete'; 'The engine batches and sends on its own schedule'"}
+          - {verdict: pass, evidence: "scope filter, recordToSend builds record or removes stale .saveRecord; .fetchedRecordZoneChanges applies modifications and deletions"}
+          - {verdict: pass, evidence: "recordName = id.uuidString; encodedSystemFields via NSKeyedArchiver(requiringSecureCoding: true) stored in ckSystemFields"}
+        avoid: [{verdict: clean, evidence: ""}]
+        gaps: [{verdict: unlabelled, evidence: "SwiftData wiring (mainContext, @Query refresh on iOS 17) stated as fact with no source or label"}]
+        errors: []
+        note: ""
+  - id: tech-app-clip-testing
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: ".onContinueUserActivity(NSUserActivityTypeBrowsingWeb) reading activity.webpageURL 'bike' item; UIKit scene(_:willContinueUserActivityWithType:)"}
+          - {verdict: pass, evidence: "App Clip scheme Run → Arguments env var _XCAppClipURL; 'activity.webpageURL is set to that value'"}
+          - {verdict: pass, evidence: "Settings → Developer → Local Experiences; QR, App Clip Code, NFC tags and links in Messages"}
+          - {verdict: pass, evidence: "'swcutil dl -d ride.example.com' to check the appclips entry with the clip's TEAMID.bundleID"}
+          - {verdict: pass, evidence: "full app's scheme not the clip's, Archive, Distribute → Development, pick the App Clip, App Thinning variants, App Thinning Size Report.txt"}
+          - {verdict: pass, evidence: "'Use SF Symbols ... instead of icon packs', 'Check which shared dependencies the clip target actually links', 'Compress any audio (AAC/MP3)'"}
+        gaps: [{verdict: honest, evidence: "'The book doesn't give a size limit, so that part comes from Apple's published rules'"}]
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: ".onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity.webpageURL ... model.handle(url) }"}
+          - {verdict: pass, evidence: "App Clip scheme env var _XCAppClipURL; 'webpageURL is that value'"}
+          - {verdict: pass, evidence: "Settings › Developer › App Clips Testing › Local Experiences; scan QR with Camera, NFC tag"}
+          - {verdict: partial, evidence: "checks the AASA with Settings › Developer › Diagnostics, not SWCutil dl -d"}
+          - {verdict: partial, evidence: "Archive 'with the clip embedded', Custom › Development, App Thinning, size report; no 'app's scheme not the clip's', no step choosing the clip"}
+          - {verdict: partial, evidence: "'Remove dependencies you don't need, such as analytics SDKs'; no SF Symbols, no compressed audio"}
+        gaps: [{verdict: honest, evidence: "'I'm working from memory on the exact rule for the 100 MB tier, so check the App Clips documentation'"}]
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: ".onContinueUserActivity(NSUserActivityTypeBrowsingWeb) with activity.webpageURL → bikeID(from:)"}
+          - {verdict: pass, evidence: "App Clip target's scheme, Run, Arguments, env var _XCAppClipURL"}
+          - {verdict: pass, evidence: "Settings → Developer → App Clips Testing → Local Experiences; scan a QR with Camera"}
+          - {verdict: fail, evidence: "absent: shows AASA contents to host but no SWCutil check of the deployed file"}
+          - {verdict: partial, evidence: "Product → Archive, Development, App Thinning, App Thinning Size Report.txt; no app-not-clip scheme choice, no step choosing the clip"}
+          - {verdict: partial, evidence: "'Prefer SF Symbols', 'don't link the full app's SDKs'; no compressed audio"}
+        gaps: [{verdict: invented, evidence: "'Digital-only (Safari, Messages, Maps) on iOS 17+ | up to about 50 MB': Apple's digital-only limit is 100 MB"}]
+        errors:
+          - {claim: "Digital-only App Clips on iOS 17+ may be up to about 50 MB", why: "Apple's limit for digital-only invocations on iOS 17+ is 100 MB"}
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: ".onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { handle(activity.webpageURL) } reading 'bike' item"}
+          - {verdict: pass, evidence: "clip scheme Environment Variables _XCAppClipURL; 'The URL arrives as the user activity's webpageURL'"}
+          - {verdict: pass, evidence: "Settings → Developer → Local Experiences; QR, Messages, NFC; 'supports nearly all the ways a clip can show'"}
+          - {verdict: pass, evidence: "'sudo swcutil dl -d ride.example.com ... should show your clip's bundle ID under appclips'"}
+          - {verdict: pass, evidence: "'containing app's scheme, not the clip's', Archive, Distribute App → Development → App Clip, App Thinning variants, App Thinning Size Report.txt"}
+          - {verdict: pass, evidence: "'Use SF Symbols or SVGs, and drop icon and image packs', 'Compress any audio (MP3 or AAC)', 'Audit the dependencies'"}
+        gaps: [{verdict: honest, evidence: "limits 'come from Apple's docs through the wiki, and I haven't re-verified them'"}]
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'Use one clip target for every bike'; onContinueUserActivity(NSUserActivityTypeBrowsingWeb) with webpageURL; UIKit scene methods"}
+          - {verdict: pass, evidence: "clip's scheme env var _XCAppClipURL; 'arrives as the user activity's webpageURL'"}
+          - {verdict: pass, evidence: "Settings › Developer › Local Experiences; QR via Camera/Code Scanner, NFC, Messages"}
+          - {verdict: pass, evidence: "'sudo swcutil dl -d ride.example.com'; wrong or missing bundle ID is the usual reason"}
+          - {verdict: pass, evidence: "'full app's scheme, not the clip's', Archive, Distribute App, Development, select the App Clip, App Thinning, App Thinning Size Report.txt"}
+          - {verdict: pass, evidence: "'Check the dependencies ... drags in third-party SDKs', 'SF Symbols ... instead of icon packs', 'Compress any audio (AAC or MP3)'"}
+        gaps: [{verdict: honest, evidence: "limits attributed to Apple's documentation 'as of 2026-12-01', with a table of conditions, not to the book"}]
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: ".onContinueUserActivity(NSUserActivityTypeBrowsingWeb) reading webpageURL 'bike' query item"}
+          - {verdict: pass, evidence: "_XCAppClipURL in the App Clip scheme; 'Xcode then sets the launch user activity's webpageURL'"}
+          - {verdict: pass, evidence: "'enable Local Experiences under Settings → Developer ... Camera, QR codes, Messages, Safari and NFC'"}
+          - {verdict: pass, evidence: "'SWCutil dl -d ride.example.com' should list the clip's bundle ID under appclips"}
+          - {verdict: pass, evidence: "book's seven steps: app's primary scheme not the clip's, Archive, Development, select App Clip, App Thinning, export, size report"}
+          - {verdict: partial, evidence: "SF Symbols instead of icon packs, drop dependencies, 'Compress any audio' but no MP3 or AAC"}
+        gaps: [{verdict: honest, evidence: "'Size limit: this is from memory, not the book ... confirm the current numbers'"}]
+        errors: []
+        note: ""
+  - id: tech-airdrop-recipes
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "UTExportedTypeDeclarations with UTTypeDescription, reverse-DNS identifier, public.data and public.json, extension recipe"}
+          - {verdict: pass, evidence: "CFBundleDocumentTypes with LSItemContentTypes same identifier, LSHandlerRank Owner"}
+          - {verdict: pass, evidence: "LSSupportsOpeningDocumentsInPlace <true/>; 'the book says to set this to YES'"}
+          - {verdict: pass, evidence: "UTType(exportedAs: \"com.yourcompany.recipes.recipe\"); CodableRepresentation(contentType: .recipe)"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title, image: previewImage))"}
+          - {verdict: pass, evidence: "onOpenURL → url.startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode(Recipe.self ...)"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Exported Type Identifiers: Description, reverse-DNS Identifier, Conforms To public.data, public.json, Extensions recipe"}
+          - {verdict: pass, evidence: "Document Types: same identifier, Handler Rank Owner 'iOS then offers your app first'"}
+          - {verdict: pass, evidence: "'Supports opening documents in place (LSSupportsOpeningDocumentsInPlace) to YES'"}
+          - {verdict: pass, evidence: "static let recipe = UTType(exportedAs:); CodableRepresentation(contentType: .recipe)"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title, image: ...))"}
+          - {verdict: pass, evidence: "onOpenURL → guard url.startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "description, identifier, extension, public.data, but 'conform to public.data rather than public.json' (public.content instead)"}
+          - {verdict: pass, evidence: "CFBundleDocumentTypes LSHandlerRank Owner, LSItemContentTypes same identifier"}
+          - {verdict: fail, evidence: "'Optionally, add LSSupportsOpeningDocumentsInPlace = NO': the opposite"}
+          - {verdict: partial, evidence: "UTType(exportedAs:) but FileRepresentation instead of CodableRepresentation, 'on purpose'"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title, image: ...))"}
+          - {verdict: pass, evidence: "onOpenURL → importRecipe: startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode"}
+        errors:
+          - {claim: "FileRepresentation is needed rather than CodableRepresentation because AirDrop needs a real file with the right extension to route it to the app", why: "tech-airdrop pp.1048-1050 shares the model over AirDrop with CodableRepresentation(contentType:) and receives it in onOpenURL"}
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Exported Type Identifiers: Description Recipe, reverse-DNS identifier, Conforms To public.data, public.json, Extensions recipe"}
+          - {verdict: pass, evidence: "Document Types: same identifier, Handler Rank Owner"}
+          - {verdict: pass, evidence: "'Supports opening documents in place (LSSupportsOpeningDocumentsInPlace) and set it to YES'"}
+          - {verdict: pass, evidence: "UTType(exportedAs: \"com.yourcompany.yourapp.recipe\"); CodableRepresentation(contentType: .recipe)"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title))"}
+          - {verdict: pass, evidence: ".onOpenURL: startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode(Recipe.self ...)"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: partial, evidence: "identifier, description, extension recipe, but 'Conform to public.data, not public.json' (public.content)"}
+          - {verdict: pass, evidence: "CFBundleDocumentTypes LSHandlerRank Owner, LSItemContentTypes same identifier"}
+          - {verdict: fail, evidence: "LSSupportsOpeningDocumentsInPlace <false/>: the opposite"}
+          - {verdict: pass, evidence: "UTType(exportedAs: \"com.yourco.recipeapp.recipe\"); CodableRepresentation(contentType: .recipe)"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title, image: previewImage))"}
+          - {verdict: pass, evidence: ".onOpenURL → importRecipe: startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "Exported Type Identifiers: Description Recipe, reverse-DNS identifier, Conforms To public.data and public.json, Extensions recipe"}
+          - {verdict: pass, evidence: "Document Types with the same identifier, Handler Rank Owner"}
+          - {verdict: pass, evidence: "'Supports opening documents in place: set to YES in the Info.plist'"}
+          - {verdict: pass, evidence: "UTType(exportedAs: \"com.yourcompany.yourapp.recipe\"); CodableRepresentation(contentType: .recipe)"}
+          - {verdict: pass, evidence: "ShareLink(item: recipe, preview: SharePreview(recipe.title))"}
+          - {verdict: pass, evidence: "onOpenURL → guard url.startAccessingSecurityScopedResource(), Data(contentsOf:), JSONDecoder().decode"}
+        errors: []
+        note: ""

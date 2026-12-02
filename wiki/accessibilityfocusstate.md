@@ -6,11 +6,11 @@ aliases: [AccessibilityFocusState, accessibilityFocused, AccessibilityTechnologi
 domains: [accessibility]
 frameworks: [swiftui]
 platforms: [iphone, ipad]
-sources: [a11y-focus pp.128-130, a11y-focus pp.134-136]
+sources: [a11y-focus pp.128-131, a11y-focus pp.134-136]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # AccessibilityFocusState
@@ -23,6 +23,7 @@ A SwiftUI struct, used as a property wrapper, that holds accessibility focus. Sw
 - If focus should move between several views from code → use an optional `Hashable` enum, bind each view to one case with `equals:`, and assign the case you want focused. [@a11y-focus p.134]
 - If a field should have focus when the screen appears → the book's sample assigns the state in `onAppear`, after a 0.35-second delay it does not explain (see Gotchas). [@a11y-focus p.130]
 - If only one technology matters → create the state with `AccessibilityFocusState(for:)` and an `AccessibilityTechnologies` value such as `.voiceOver`. [@a11y-focus pp.134-135]
+- If the focus state should trigger an action automatically → first check that the action is low cost and would be helpful, not obnoxious, every time; the test is on [Running actions when an element gains focus](actions-on-accessibility-focus.md). [@a11y-focus pp.130-131]
 
 UIKit's focus methods are on [Accessibility focus](accessibility-focus.md).
 

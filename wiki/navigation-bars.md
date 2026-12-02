@@ -10,7 +10,7 @@ sources: [design-bars pp.470-475, design-bars pp.486-487, design-navigation p.46
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Navigation bars
@@ -82,4 +82,6 @@ The trailing items depend on the context more than any other part [@design-bars 
 - [Custom view controller transitions](custom-view-controller-transitions.md): replacing the push and pop animation
 - [Search](search.md): the search bar and where it goes
 - [The status bar and home indicator in design](status-bar.md): when to hide the status bar and home indicator
+- [Labels, hints and values](accessibility-labels-hints-values.md): the accessibility label an image-only button needs
+- [Tint and accent color](tint-and-accent-color.md): where iOS applies the app's tint, such as the back button, and the brand color as a likely fit for it
 - Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

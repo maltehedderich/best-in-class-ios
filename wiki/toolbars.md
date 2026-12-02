@@ -10,7 +10,7 @@ sources: [design-bars pp.470-471, design-bars pp.480-481, design-bars pp.487-488
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Toolbars
@@ -69,4 +69,6 @@ The chapter's API names belong to the navigation bar: its leading and trailing i
 - [Navigation bars](navigation-bars.md): where actions go at regular size classes, and the trailing items
 - [Navigation structure](navigation-structure.md): the navigation chapter's version of the toolbar rule, and why a toolbar action may still present a modal view
 - [Pull-down buttons](pull-down-buttons.md): pull-down buttons for actions on an item or a screen
+- [Labels, hints and values](accessibility-labels-hints-values.md): the accessibility label an image-only button needs
+- [Tint and accent color](tint-and-accent-color.md): where iOS applies the app's tint, such as the back button, and the brand color as a likely fit for it
 - Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

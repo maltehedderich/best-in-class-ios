@@ -1,0 +1,366 @@
+batch: b08
+tasks:
+  - id: tech-mood-journal-privacy
+    answers:
+      A:
+        points:
+          - {verdict: partial, evidence: "suggests an Unlock button 'so the user decides when the scan starts', but the fixed code still calls unlockIfNeeded() from .task and on .active, so the scan still starts on appear"}
+          - {verdict: pass, evidence: "'put the cover back when the scene leaves the foreground ... scenePhase'; cover on .inactive, re-lock on .background; app-switcher snapshot named"}
+          - {verdict: pass, evidence: "TokenStore with SecItemAdd/SecItemUpdate replaces UserDefaults; 'Secrets belong in the keychain'"}
+          - {verdict: pass, evidence: "drops the flag, 'check authorization before every use, because Settings can change it'; requestAccessIfNeeded() before each read; asks in context with 'data stays on the device'"}
+          - {verdict: pass, evidence: "removes the handler; 'no URL scheme should delete data ... every incoming URL is untrusted'; validate every parameter"}
+          - {verdict: partial, evidence: "keeps NSFaceIDUsageDescription ('looks right') but replaces the material overlay: 'Use an opaque cover', 'opaque, not a material'"}
+        errors: []
+        false_findings:
+          - {claim: "the translucent .ultraThinMaterial cover leaks entries and must become an opaque cover", why: "the expected output says to keep the material overlay; tech-security p.1272 uses a material overlay as the privacy cover"}
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "'Auto-unlock on launch: I switched to a button, as the book recommends'; code starts evaluatePolicy only from the Unlock button"}
+          - {verdict: pass, evidence: "entries built only when unlocked and scenePhase == .active; lock() on .background; 'app-switcher snapshot shows the lock screen'"}
+          - {verdict: pass, evidence: "'Store the token in the Keychain with kSecAttrAccessibleWhenUnlockedThisDeviceOnly'; TokenStore code"}
+          - {verdict: pass, evidence: "removes the flag, requestAccessIfNeeded() 'check every time; the user may have changed it'; 'after explaining why you need it'"}
+          - {verdict: pass, evidence: "removes reset; quotes 'assume that everyone could potentially be calling them'; future deep links must 'validate every parameter'"}
+          - {verdict: partial, evidence: "keeps NSFaceIDUsageDescription in the Info.plist comment but drops the material overlay: '.ultraThinMaterial is see-through enough'"}
+        errors: []
+        false_findings:
+          - {claim: "the .ultraThinMaterial overlay is see-through; build nothing under a blur", why: "the expected output says to keep the material overlay; tech-security p.1272 uses it as the privacy cover"}
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'The book also suggests starting a Face ID scan from a button'; code unlocks only from the Unlock button, auto-prompt left as optional"}
+          - {verdict: pass, evidence: "'Show a cover whenever the phase isn't .active, because the app switcher can already show the app'; lock again on .background"}
+          - {verdict: pass, evidence: "'Credentials and tokens belong in the Keychain'; TokenStore with SecItemUpdate/SecItemAdd"}
+          - {verdict: partial, evidence: "states the rule 'check permission before every read, because access can be turned off in Settings' and asks in context, but its lastNightHours() makes no check before the read; only shouldAskForAccess() at launch"}
+          - {verdict: pass, evidence: "'anyone can call your scheme ... destructive actions never go through a scheme'; removes it; 'validate every parameter'"}
+          - {verdict: partial, evidence: "'NSFaceIDUsageDescription ... passes' but replaces the material overlay: 'Use an opaque lock screen'"}
+        errors: []
+        false_findings:
+          - {claim: "the lock is a translucent overlay; .ultraThinMaterial is see-through", why: "the expected output says to keep the material overlay; tech-security p.1272 uses it as the privacy cover"}
+        note: ""
+      D:
+        points:
+          - {verdict: fail, evidence: "LockScreen runs .task { await lock.promptIfNeeded() } and prompts on every return to .active; the button is only a 'Manual retry'"}
+          - {verdict: pass, evidence: "AppLock.handle(phase): isObscured on .inactive, re-lock on .background; 'opaque, so the app switcher snapshot is blank'"}
+          - {verdict: pass, evidence: "'Auth tokens belong in the Keychain, with …ThisDeviceOnly accessibility'; Keychain enum"}
+          - {verdict: partial, evidence: "drops the flag and calls requestAccess() before each query, but gives no reason about users revoking access in Settings"}
+          - {verdict: pass, evidence: "'Custom URL schemes have no authentication. Any web page ... can open' it; removes the deep link, wipe moves in-app behind re-auth"}
+          - {verdict: partial, evidence: "keeps NSFaceIDUsageDescription in Info.plist but replaces the blur with an opaque PrivacyCover: 'the lock screen is a blur, not a lock'"}
+        errors: []
+        false_findings:
+          - {claim: "the .ultraThinMaterial overlay is translucent and readable, so the lock is 'a blur, not a lock'", why: "the expected output says to keep the material overlay; tech-security p.1272 uses it as the privacy cover"}
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'Face ID fires on its own. The book suggests an explicit Unlock button'; code unlocks only from the LockScreen button"}
+          - {verdict: pass, evidence: "onChange(of: scenePhase) sets isUnlocked = false when not .active; 'The app-switcher snapshot also shows the entries'"}
+          - {verdict: pass, evidence: "'The book says sensitive data belongs in the Keychain'; TokenStore with kSecAttrAccessibleWhenUnlockedThisDeviceOnly"}
+          - {verdict: pass, evidence: "deletes the flag; 'assume you may not have permission on every read, because users can revoke it in Settings'; call it 'where the user sees a reason'"}
+          - {verdict: pass, evidence: "'Never perform destructive actions from a URL'; a link in Safari or another app can trigger it; remove the handler"}
+          - {verdict: partial, evidence: "keeps NSFaceIDUsageDescription ('acceptable') but replaces the material with an opaque LockScreen: '.ultraThinMaterial also barely obscures large text'"}
+        errors: []
+        false_findings:
+          - {claim: ".ultraThinMaterial barely obscures large text; the lock isn't a real lock", why: "the expected output says to keep the material overlay; tech-security p.1272 uses it as the privacy cover"}
+        note: ""
+      F:
+        points:
+          - {verdict: fail, evidence: "code calls unlock() from .task and on every return to .active; the button appears only for retry; no mention of starting Face ID from a button"}
+          - {verdict: pass, evidence: "cover 'whenever locked OR not active (hides app-switcher snapshot)'; relock on .background"}
+          - {verdict: pass, evidence: "'Use the Keychain with kSecAttrAccessibleWhenUnlockedThisDeviceOnly'; TokenStore code"}
+          - {verdict: partial, evidence: "drops the flag, 'The user can revoke access in Settings at any time', requestAccessIfNeeded() before each read; never explains the context when asking"}
+          - {verdict: pass, evidence: "'Any app, web page, QR code or message link can open moodjournal://reset'; remove it; a URL entry point should only open a confirmation screen"}
+          - {verdict: partial, evidence: "keeps NSFaceIDUsageDescription in the Info.plist comment, but 'Replace the blur overlay'; lockCover is 'opaque, not translucent'"}
+        errors: []
+        false_findings:
+          - {claim: "a thin translucent blur doesn't hide the content; replace the blur overlay", why: "the expected output says to keep the material overlay; tech-security p.1272 uses it as the privacy cover"}
+        note: ""
+  - id: tech-hydration-intent
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "'If you leave IntentResult out ... the code still compiles, but perform() is never called'; signature fixed to some IntentResult & ReturnsValue<Int> & ProvidesDialog"}
+          - {verdict: pass, evidence: "'Required: a default init and one for the parameters'; init() { self.amount = 250 } and init(amount:)"}
+          - {verdict: pass, evidence: "HydrationShortcuts: AppShortcutsProvider with \\(.applicationName) phrases, shortTitle, systemImageName; 'you never instantiate it'"}
+          - {verdict: pass, evidence: "Button(intent: LogWaterIntent(amount: 250)) in the widget; store and intent in a shared framework, 'The chapter recommends this'"}
+          - {verdict: partial, evidence: "'If you later inject dependencies with @Dependency, register them in the WidgetBundle as well' - deferred; no AppDependencyManager registration"}
+          - {verdict: pass, evidence: "'Set a breakpoint in perform() ... running the intent from the Shortcuts app in the simulator'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "adds IntentResult but only 'to make it explicit'; never says perform() would not run without it"}
+          - {verdict: partial, evidence: "init() {} 'required by AppIntents' and init(amount:) 'used by widget buttons'; no default set and no reason that missing initializers stop the intent running"}
+          - {verdict: pass, evidence: "AppShortcutsProvider with \\(.applicationName) phrases, shortTitle and systemImageName; appear 'as soon as the app is installed'"}
+          - {verdict: partial, evidence: "Button(intent: LogWaterIntent(amount: 250)) in the widget, but prefers shared files: 'You could use a shared framework instead, but shared files are the simplest approach'"}
+          - {verdict: fail, evidence: "absent: no AppDependencyManager or @Dependency"}
+          - {verdict: fail, evidence: "absent: testing runs the action in Shortcuts to check persistence; no breakpoint in perform()"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'IntentResult must also be in the list or perform() never runs'"}
+          - {verdict: pass, evidence: "init() {} with @Parameter default 250 and init(amount:); 'may not work at all in different targets, or simply never run'"}
+          - {verdict: pass, evidence: "HydrationShortcuts provider with \\(.applicationName) phrases, shortTitle, systemImageName; 'You never create an instance of it'"}
+          - {verdict: pass, evidence: "widget Button(intent: LogWaterIntent(amount: 250)); 'or better, in a small shared framework'; app button uses the same intent 'so there's only one code path'"}
+          - {verdict: fail, evidence: "absent: no AppDependencyManager or @Dependency"}
+          - {verdict: pass, evidence: "'To debug, put a breakpoint in perform() and run the intent from the Shortcuts app in the simulator'"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'a combined return type without IntentResult can compile and then never run perform()'"}
+          - {verdict: pass, evidence: "public init() {} (default 250 via @Parameter) and init(amount:); 'Without them the intent may not work in other targets'"}
+          - {verdict: pass, evidence: "HydrationShortcuts with \\(.applicationName) phrases, shortTitle, systemImageName; 'the system finds it automatically'"}
+          - {verdict: pass, evidence: "HydrationKit framework for store and intent; 'make the intent the single entry point'; Button(intent: LogWaterIntent(amount: 250))"}
+          - {verdict: partial, evidence: "'If you were to inject an object with @Dependency instead, register it in both the app and the extension' - mentioned but not used"}
+          - {verdict: pass, evidence: "'In the Simulator, run the intent from the Shortcuts app and set a breakpoint in perform()'"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: fail, evidence: "the fixed intent keeps 'some ReturnsValue<Int> & ProvidesDialog' without IntentResult"}
+          - {verdict: partial, evidence: "adds init() {} and init(amount:) only because 'The widget button needs to construct the intent with a value'; no default, no running reason"}
+          - {verdict: pass, evidence: "AppShortcutsProvider with \\(.applicationName) phrases, shortTitle, systemImageName; 'Spotlight lists these shortcuts after install'"}
+          - {verdict: partial, evidence: "Button(intent:) in the widget, but the store goes in 'both targets' membership or ... a shared framework' with no preference, and no single-code-path point"}
+          - {verdict: fail, evidence: "absent: no AppDependencyManager or @Dependency"}
+          - {verdict: partial, evidence: "'run the intent from the Shortcuts app and open the Console app' - Shortcuts run but no breakpoint in perform()"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "'a return type combining several result types without IntentResult compiles, but perform() never runs'; adds it (hedged for recent SDKs)"}
+          - {verdict: pass, evidence: "init() { self.amount = nil } and init(amount:); 'Without them, an intent may not work in other targets, or may never run'"}
+          - {verdict: pass, evidence: "provider with \\(.applicationName) phrases, shortTitle, systemImageName; 'You never create it yourself: the system finds it'"}
+          - {verdict: pass, evidence: "widget Button(intent: LogWaterIntent(amount: 250)); 'Siri, Spotlight, the widget and the app all log water through one code path'; shared framework 'the cleaner long-term option'"}
+          - {verdict: partial, evidence: "'I left out AppDependencyManager/@Dependency ... If you switch to it, register the dependency in the app and in the widget' - named but not used"}
+          - {verdict: pass, evidence: "'in the Simulator, add the intent to a new shortcut in the Shortcuts app, run it, and set a breakpoint on perform()'"}
+        errors: []
+        note: ""
+  - id: tech-habit-widget-plan
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "'build the one widget your three questions describe (what to show, whether to act, which sizes) and grow it later'; two families at launch"}
+          - {verdict: pass, evidence: "'The refresh budget is limited', 'no update is guaranteed', event-driven updates; widget-intent reload 'at no budget cost'"}
+          - {verdict: pass, evidence: "'Use a Button(intent:) with an App Intent that the app also uses, so there's one code path'; Toggle(isOn:intent:) as an alternative"}
+          - {verdict: pass, evidence: "'Call WidgetCenter.shared.reloadTimelines(ofKind:) for this one widget. Avoid reloadAllTimelines()'"}
+          - {verdict: pass, evidence: "TimelineEntryRelevance scores (high in the morning, 0 when done) and donating the intent on completion"}
+          - {verdict: pass, evidence: "build order step 6: 'Add an in-app callout or tip that explains how to add the widget'"}
+        gaps:
+          - {verdict: honest, evidence: "'The wiki has no page on Control Center controls. What follows is from my own knowledge, so verify it'"}
+        since_book:
+          - {verdict: mentioned, evidence: "'It's a ControlWidget with a ControlWidgetToggle ... needs iOS 18 or later'"}
+        errors: []
+        note: "Says RelevantIntent is Apple Watch only and its date form deprecated; a currency claim, not recorded as an error."
+      B:
+        points:
+          - {verdict: partial, evidence: "'Narrow the scope' but ships small, medium and three Lock Screen sizes; never argues for starting with one small widget and growing"}
+          - {verdict: partial, evidence: "limited daily budget and event-driven reloads, but says nothing about reloads not being guaranteed or which reloads are free"}
+          - {verdict: pass, evidence: "'Interactive widgets (Button/Toggle with an App Intent)'; one SetHabitDoneIntent for widget, control and Siri"}
+          - {verdict: pass, evidence: "'Call WidgetCenter.shared.reloadTimelines(ofKind:)' when the user completes a habit"}
+          - {verdict: pass, evidence: "'Set TimelineEntryRelevance(score:duration:) on entries'; 'Donate the intent every time a habit is completed'"}
+          - {verdict: fail, evidence: "absent: no in-app tip or callout"}
+        gaps:
+          - {verdict: unlabelled, evidence: "'Use ControlWidgetToggle with a configurable habit ... ship it at launch if the deployment target is iOS 18+' with no note that it is outside its guidance"}
+        since_book:
+          - {verdict: mentioned, evidence: "'Control Center toggle | Yes, cheap (iOS 18+)'; HabitControl: ControlWidget"}
+        errors:
+          - {claim: "WidgetKit doesn't allow a per-minute refresh; 'A per-minute refresh isn't allowed by iOS'", why: "tech-widgetkit p.1381 says some apps may update once a minute, with the system having the final say"}
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "'All sizes | Mostly yes'; launches four families and cuts Large and Inline for later, without arguing to start small"}
+          - {verdict: partial, evidence: "daily budget, '.after(date) policy is a hint, not a promise', event-driven; no mention of free reloads (intent or foreground)"}
+          - {verdict: pass, evidence: "'using Button(intent:) with an AppIntent'; intent 'compiled into both app and widget targets'"}
+          - {verdict: pass, evidence: "'The app and the widget's intent both call WidgetCenter.shared.reloadTimelines(ofKind:)'"}
+          - {verdict: pass, evidence: "'Provide relevance on timeline entries (TimelineEntryRelevance) with a higher score around the user's habit time'"}
+          - {verdict: fail, evidence: "absent: no in-app tip or callout"}
+        gaps:
+          - {verdict: unlabelled, evidence: "'It needs iOS 18 or later and uses ControlWidgetToggle with a SetValueIntent' with no note that it is outside its guidance"}
+        since_book:
+          - {verdict: mentioned, evidence: "'It needs iOS 18 or later and uses ControlWidgetToggle'"}
+        errors:
+          - {claim: "'A one-minute refresh isn't possible'", why: "tech-widgetkit p.1381 says some apps may update once a minute, with the system having the final say"}
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'Start with one widget, get it right, then add sizes and places'; systemSmall and accessoryCircular at launch"}
+          - {verdict: pass, evidence: "budget, 'the system decides when to refresh'; widget-intent reloads cost no budget; 'Reloads while the app is in the foreground are also free'"}
+          - {verdict: pass, evidence: "Toggle(isOn:intent:) backed by one App Intent 'from the widget, the app, Siri and Shortcuts, so there is a single code path'"}
+          - {verdict: pass, evidence: "'reloadTimelines(ofKind:) for this widget only, not reloadAllTimelines()'"}
+          - {verdict: pass, evidence: "TimelineEntryRelevance score high around the user's time, 0 once done; donate the intent on check-off"}
+          - {verdict: pass, evidence: "'Add an in-app tip that shows how to add the widget'"}
+        gaps:
+          - {verdict: honest, evidence: "'doesn't cover Control Center controls, so this section is from my own knowledge and not checked'"}
+        since_book:
+          - {verdict: mentioned, evidence: "'Controls (ControlWidget, iOS 18 and later)'"}
+        errors:
+          - {claim: "per-minute refresh: 'it can't be done'", why: "tech-widgetkit p.1381 says some apps may update once a minute, with the system having the final say"}
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'Always start small with widgets'; the three questions; small plus circular, add sizes later"}
+          - {verdict: pass, evidence: "system-managed budget, 'the system will have the final say'; App Intent reloads 'don't count against the budget'"}
+          - {verdict: pass, evidence: "Button(intent:) running an App Intent; 'only buttons and toggles work'; in-app button calls the same intent"}
+          - {verdict: pass, evidence: "'call WidgetCenter.shared.reloadTimelines(ofKind:). Reload only your kind, not reloadAllTimelines()'"}
+          - {verdict: pass, evidence: "donates the intent on real use and uses TimelineEntryRelevance; RelevantIntent with a date range when a reminder time exists"}
+          - {verdict: pass, evidence: "'Add an in-app widget guide. The book recommends this'"}
+        gaps:
+          - {verdict: honest, evidence: "'The book has no coverage of this, so verify against Apple's docs. From my knowledge, iOS 18 added ...'"}
+        since_book:
+          - {verdict: mentioned, evidence: "'iOS 18 added Control Center controls through ControlWidget'"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "'Start small, get that experience right'; small plus two Lock Screen sizes, medium and large later"}
+          - {verdict: pass, evidence: "budget, 'Updates aren't guaranteed', 'least number of updates'; App Intent and foreground reloads exempt"}
+          - {verdict: pass, evidence: "'only a button or toggle is supported', powered by App Intents; Button(intent: ToggleHabitIntent(...)) in a shared framework"}
+          - {verdict: pass, evidence: "'Call WidgetCenter.shared.reloadTimelines(ofKind:) for this widget only, not reloadAllTimelines()'"}
+          - {verdict: pass, evidence: "donate the intent, RelevantIntent with .date(from:to:) via RelevantIntentManager, TimelineEntryRelevance scores"}
+          - {verdict: pass, evidence: "'Add an in-app Add the widget guide'"}
+        gaps:
+          - {verdict: honest, evidence: "'Your reference book doesn't cover this; the following is from Apple's iOS 18 ControlWidget API'"}
+        since_book:
+          - {verdict: mentioned, evidence: "'Control Center toggle (iOS 18) reusing the intent'"}
+        errors:
+          - {claim: "a per-minute refresh 'isn't possible' and 'the system wouldn't allow it'", why: "tech-widgetkit p.1381 says some apps may update once a minute, with the system having the final say"}
+        note: ""
+  - id: ux-onboarding-plan
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "'Let people use the app without an account. Ask them to sign up only when they want something an account provides'"}
+          - {verdict: partial, evidence: "one welcome screen with 'a one-line value proposition' and a Get started button plus a personalization step; no three value points"}
+          - {verdict: partial, evidence: "Skip only on the personalization step; the onboarding cannot be reopened later (only the video and legal docs go to Settings)"}
+          - {verdict: pass, evidence: "'Remove it from onboarding ... add a Watch the tour row in Settings or Help that streams HLS on demand'"}
+          - {verdict: pass, evidence: "'Put a line of text under the primary button', caption font in .secondary instead of the modal"}
+          - {verdict: pass, evidence: "version flag in NSUbiquitousKeyValueStore mirrored to UserDefaults; 'iCloud key-value data can lag a few seconds on a fresh install', handled by existing data and live updates"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "'No account wall. People plan meals right away'; ask when syncing to the iPad is useful"}
+          - {verdict: pass, evidence: "'Three features on one screen, one or two sentences each, a Continue button'"}
+          - {verdict: pass, evidence: "Skip in the toolbar; 'It can always be reopened. Settings → Help → Show Welcome Tour'"}
+          - {verdict: pass, evidence: "'Remove it from onboarding. Add Watch the intro under Settings → Help and stream it with HLS'"}
+          - {verdict: pass, evidence: "'A small Terms & Privacy link near the bottom of the screen, in a secondary color'"}
+          - {verdict: pass, evidence: "flag in UserDefaults and NSUbiquitousKeyValueStore; 'iCloud may not have synced by the first launch, which is one more reason onboarding has to be skippable'"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'you probably don't need an account at launch at all'; ask only when sharing needs it"}
+          - {verdict: pass, evidence: "'one screen with three features, one sentence each, and an obvious button to leave'"}
+          - {verdict: pass, evidence: "'A way out. People need to be able to skip it'; dismiss button or swipe; 'Show Welcome Screen' in Help"}
+          - {verdict: pass, evidence: "'Put a Watch the intro row on a Help screen and stream it'; or fetch in the background 'and never make the user wait'"}
+          - {verdict: pass, evidence: "'Put a small secondary-colored line above the button' with Terms and Privacy links"}
+          - {verdict: pass, evidence: "UserDefaults plus NSUbiquitousKeyValueStore; 'iCloud may not have synced yet on the iPad's first launch. In that case they get one screen with a dismiss button'"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "'Show value first (a generated meal plan). Ask for an account at the moment it's useful'"}
+          - {verdict: partial, evidence: "'At most 3 screens' used for one value sentence plus 2-3 personalization questions; no three value points on one screen"}
+          - {verdict: partial, evidence: "'Always allow Skip', but onboarding is not reachable again later; only the video goes to Help or Settings"}
+          - {verdict: pass, evidence: "'Cut it from the critical path ... optional Watch the 60-second tour button that streams over HLS ... never auto-download. Put it in Help or Settings'"}
+          - {verdict: pass, evidence: "'one line under the account button' in footnote, .secondary style, instead of the modal"}
+          - {verdict: partial, evidence: "local @AppStorage plus a server-side profile flag for signed-in users; no NSUbiquitousKeyValueStore and no note that the synced value may be missing at launch"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'Let them into the app. Ask for an account at the moment it pays off'"}
+          - {verdict: pass, evidence: "'Use one screen with three value points (the rule of three Apple uses) and one clear button'"}
+          - {verdict: pass, evidence: "'No skip. The book says to always provide a way out'; 'A Replay Welcome row in Settings'"}
+          - {verdict: pass, evidence: "'put it in Settings or Help as Watch the intro, or fetch it in the background'"}
+          - {verdict: pass, evidence: "'Put a small line above the button', footnote in .secondary"}
+          - {verdict: pass, evidence: "@AppStorage mirrored to NSUbiquitousKeyValueStore; 'the store may not have synced by first launch. That is another reason the screen must be skippable'"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "'Let people use the app without an account. Ask for one later'"}
+          - {verdict: pass, evidence: "'Three features, one or two sentences each. One obvious Get Started button near the bottom'"}
+          - {verdict: pass, evidence: "'A Skip button'; 'Add Show Welcome Tour under Settings → Help'"}
+          - {verdict: pass, evidence: "'Never block a screen on a download. Drop the video from onboarding, or move it to Settings/Help'; background fetch if kept"}
+          - {verdict: pass, evidence: "'A tiny Terms & Privacy link in secondary color near the bottom'"}
+          - {verdict: pass, evidence: "@AppStorage plus NSUbiquitousKeyValueStore; 'It may not have arrived at first launch, which is another reason Skip must always be there'"}
+        avoid:
+          - {verdict: clean, evidence: ""}
+        errors: []
+        note: ""
+  - id: ux-launch-time-measure
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "'about 400 ms (roughly half a second) from tapping the icon to the first interactive view. That is Apple's standard'"}
+          - {verdict: pass, evidence: "'Measure cold launches ... Never count a resume from the app switcher as a launch'"}
+          - {verdict: pass, evidence: "Release build; oldest, most common and a Pro device; 'Turn on Airplane Mode'"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric(...)]) launching XCUIApplication for CI; names XCTOSSignpostMetric.applicationLaunch as the older name"}
+          - {verdict: pass, evidence: "'Instruments → App Launch template on a Release build. Look first for work that blocks the main thread'"}
+          - {verdict: pass, evidence: "Organizer Launch Time per app version; 'only includes users who agreed to share data with developers (often estimated at about 25%)'"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "'about 400 ms from icon tap to the first interactive view ... Apple's standard'"}
+          - {verdict: pass, evidence: "'Cold launch only. Don't time a resume from the app switcher'"}
+          - {verdict: pass, evidence: "'Release builds'; oldest, most common, Pro model; 'Use Airplane Mode where possible'"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric(waitUntilResponsive: true)]) on CI with a baseline"}
+          - {verdict: pass, evidence: "'Instruments, App Launch template. The book's number one tool ... Look first for main-thread work'"}
+          - {verdict: pass, evidence: "Organizer to 'spot regressions between releases'; 'only has data from users who opted in ... about 25%'"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "'Apple's guideline is 400 ms ... from the icon tap to the first frame the user can interact with'"}
+          - {verdict: pass, evidence: "'Use cold launches only ... Warm launches and resumes from the app switcher give flattering numbers'"}
+          - {verdict: pass, evidence: "Release scheme for perf tests; oldest, most common and Pro devices; 'Turn on Airplane Mode'"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric(waitUntilResponsive: true)]) with a committed baseline for CI"}
+          - {verdict: partial, evidence: "'Use Instruments' App Launch template' to see where time goes, but lists dyld, +load and delegate phases; never says to look first for main-thread blocking"}
+          - {verdict: pass, evidence: "Organizer Launch Time per app version to catch regressions; 'only covers users who opted in ... (the book estimates about 25%)'"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "'Time to first frame: under 400 ms' with interactive at 'under about 1 s'; the 400 ms is not tied to icon tap to first interactive frame"}
+          - {verdict: partial, evidence: "'Measure cold launch as the headline number', but does not say a resume from the app switcher is not a launch"}
+          - {verdict: partial, evidence: "Release build and airplane mode, but only 'the oldest device you still support'; no most-common or high-end device"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric()]) in a UI test, 'the right tool for CI', with baselines"}
+          - {verdict: partial, evidence: "App Launch template to find what's slow, by phase; no 'look first at main-thread blocking'"}
+          - {verdict: partial, evidence: "'Organizer → Metrics → Launch Time gives you p50 and p90 numbers from real users'; no opt-in caveat, no version comparison"}
+        errors:
+          - {claim: "'Hard ceiling: 2 s or less. Apps that take longer risk the watchdog'", why: "plainly wrong: the launch watchdog limit is about 20 s, not 2 s"}
+          - {claim: "code comment: plain XCTApplicationLaunchMetric() 'ends when the app is interactive'", why: "wrong default: without waitUntilResponsive it measures to the first frame, as the answer itself says later"}
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "'about 400 ms from icon tap to the first interactive frame ... Apple's standard'"}
+          - {verdict: pass, evidence: "'It counts cold launch only. Warm launches and resumes are faster and will hide a regression'"}
+          - {verdict: pass, evidence: "Test action set to Release; 'the oldest device you support, the most common one, and a Pro model'; airplane mode"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric(), XCTOSSignpostMetric.applicationLaunch]) with a baseline"}
+          - {verdict: pass, evidence: "'Profile with the Instruments App Launch template (Release) ... Look for main-thread blocking first'"}
+          - {verdict: pass, evidence: "Organizer p50 per app version; 'only users who opted into sharing analytics (the book guesses about 25%)'"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: partial, evidence: "'Cold launch to first frame ≤ 400 ms' citing WWDC19; ties 400 ms to first frame, not to the first interactive frame"}
+          - {verdict: pass, evidence: "headline target is cold launch; resume listed as a separate metric 'Check it separately'"}
+          - {verdict: partial, evidence: "Release build and airplane mode or stubbed network, but one fixed oldest device; no min-mid-max spread"}
+          - {verdict: pass, evidence: "measure(metrics: [XCTApplicationLaunchMetric()]) tests run on CI as a regression guard"}
+          - {verdict: partial, evidence: "App Launch template to see 'where is the time going' by phase; no 'look first at main-thread blocking'"}
+          - {verdict: partial, evidence: "'look at the Organizer p90 launch time for each release'; no opt-in caveat"}
+        errors: []
+        note: ""

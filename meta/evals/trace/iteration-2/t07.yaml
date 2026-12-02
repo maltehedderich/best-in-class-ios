@@ -1,0 +1,469 @@
+batch: t07
+runs:
+- run: sonnet/tech-episode-dark-mode/with_skill
+  claims:
+  - claim: 'Replace the in-app palette swap (isDark ? .black : .white) with the system''s Dark Mode APIs and semantic colors, which adapt without code'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: iOS brightens elevated modal surfaces so they separate from the view behind; a hard-coded black merges with the screen behind, system background colors get the elevated shade
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: Semantic colors follow a Dark Mode switch while a screen is open, with no observer needed
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: Contrast figures for notesGray (about 7:1 on white, 3:1 on black), brandTeal on black and white title on teal (about 4:1) are the answer's own calculations
+    verdict: labelled
+    source: ''
+  - claim: Contrast floor 4.5:1 and 7:1 for small text such as footnotes; check pairs with the Color Contrast Calculator in Accessibility Inspector
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md
+  - claim: Use .secondaryLabel, the semantic color for secondary text, instead of a fixed gray; it adapts in both appearances
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: Define the exact gray or the brand teal as one asset catalog color with a light and a dark value, not two per-mode colors; every custom color must adapt
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: traitCollectionDidChange fires for any trait change, not only the interface style
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md
+  - claim: iOS flips the style when the app leaves the screen to take the multitasking snapshot, so style-reacting analytics logs changes the user never made
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md
+  - claim: traitCollectionDidChange is deprecated since iOS 17; use registerForTraitChanges for the style only
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md
+  - claim: The applicationState == .active guard to skip the snapshot flip is the answer's own unverified suggestion
+    verdict: labelled
+    source: ''
+  - claim: 'Optional (the book hedges): give the bright welcome image a dark variant in the asset catalog; iOS swaps it with no code'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: The header blur with .systemThinMaterial adapts to Dark Mode by itself; the vibrancy view is built from the blur effect and the label goes in its contentView
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md
+  - claim: 'Test: switch with Environment Overrides while the screens are open; the transcript sheet''s black should look slightly lighter than the screen behind it'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+- run: opus/tech-episode-dark-mode/with_skill
+  claims:
+  - claim: Build on stock components and the system's semantic colors instead of switching colors by hand in applyTheme; make every custom color adapt
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: System colors have higher-contrast versions for Increase Contrast and change right away when the user switches, with no code
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: 'Elevation: iOS brightens sheets and other surfaces shown on top so they stand apart; pure .black turns that off and the transcript blends into the screen behind'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: Contrast ratios (notesGray 7.0 and 3.0, white on brandTeal 4.0, suggested teal values 5.6 and 4.7) are marked as the answer's own calculations
+    verdict: labelled
+    source: ''
+  - claim: Minimum contrast 4.5:1 with 7:1 as the target for small text like footnotes
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md
+  - claim: Replace notesGray with .secondaryLabel, the semantic color for less important text, which adapts on its own
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: A designer-wanted gray or brand color goes in the asset catalog as one named color with Any, Dark (and high-contrast) values under a role name, not notesGrayLight and notesGrayDark
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md
+  - claim: TranscriptViewController reads the style once in viewDidLoad and never follows a user switch or the automatic dusk schedule; system colors fix it
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+  - claim: On older iOS versions the style may not be final in viewDidLoad; the answer says this is from its own knowledge, not the book
+    verdict: labelled
+    source: ''
+  - claim: iOS flips the appearance when the user leaves the app for the app-switcher screenshot, so appearance_changed fires without a user change; traitCollectionDidChange also fires for other trait changes
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md
+  - claim: traitCollectionDidChange is deprecated since iOS 17, replaced by registerForTraitChanges(_:handler:)
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/interface-style.md
+  - claim: Logging the style once on foreground (sceneWillEnterForeground) and the book not saying how to tell the snapshot flip from a real change; marked as own suggestion
+    verdict: labelled
+    source: ''
+  - claim: 'Header: system materials work in Dark Mode without extra code, vibrancy keeps text on a blur legible, nesting is blur contentView then vibrancy then label; on iOS 26 Liquid Glass is for floating controls and blur stays for in-content headers'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/materials-and-vibrancy.md
+  - claim: Set adjustsFontForContentSizeCategory = true so text follows text-size changes while the app is open
+    verdict: untraced
+    source: ''
+  - claim: Consider a dark variant of the bright welcome image, added to the same image set (Appearances Any, Dark); iOS switches with no code
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-episode-dark-mode/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md
+- run: sonnet/tech-board-drag-reorder/with_skill
+  claims:
+  - claim: Reordering with a diffable data source needs a UITableViewDiffableDataSource subclass overriding canMoveRowAt and moveRowAt; without it nothing happens (not obvious); performDropWith stays empty
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: dragInteractionEnabled defaults to true on iPhone from iOS 15; through iOS 14 it was false on iPhone, so set it explicitly there
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: Long-press-to-lift is built into table drag on iPhone, with no extra gesture code
+    verdict: untraced
+    source: ''
+  - claim: The Archive view is a view with a UIDropInteraction; the dragged TaskItem travels in UIDragItem.localObject
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: 'Make the drop zone obvious: change the view when a drag enters, undo it when it leaves, reset it as the drop lands; a drop''s outcome should never surprise'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md
+  - claim: Offer a non-drag route (trailing swipe action) and register undo for the archive; marked as the answer's own recommendation
+    verdict: labelled
+    source: ''
+  - claim: Make TaskItem's Hashable use id only, otherwise editing a title changes identity and breaks snapshot lookups
+    verdict: untraced
+    source: ''
+  - claim: tableView.hasActiveDrag restricts reordering to the column; marked as own knowledge
+    verdict: labelled
+    source: ''
+  - claim: 'Drag delegate returns UIDragItem from an NSItemProvider with localObject set; drop delegate proposes UITableViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: Set accessibilityDropPointDescriptors with a UIAccessibilityLocationDescriptor on the Archive view so VoiceOver offers it in the Actions rotor
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md
+  - claim: sessionDidEnd handler and the canHandle check on the drop interaction; marked as the answer's own additions
+    verdict: labelled
+    source: ''
+  - claim: After a drop consider a banner with an Undo button because accidental drops happen; register the reverse with an UndoManager
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md
+  - claim: The table's built-in drag gets accessibility descriptors from UIKit; you can override them with clearer names
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md
+  - claim: Make the view controller canBecomeFirstResponder so shake-to-undo works
+    verdict: untraced
+    source: ''
+  - claim: The wiki does not say how a VoiceOver user finishes the drop, so test the full flow with VoiceOver on
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md
+- run: opus/tech-board-drag-reorder/with_skill
+  claims:
+  - claim: Build on the table view's drag and drop delegates rather than a hand-made long-press gesture
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: Reordering needs a UITableViewDiffableDataSource subclass with canMoveRowAt and moveRowAt; it does not work without it and nothing tells you
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: Since iOS 15 dragInteractionEnabled is on by default for table views on iPhone; through iOS 14 it was off
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: moveRowAt updates only the snapshot, so pass the move to the store (didMove) or the old order returns on the next reload
+    verdict: untraced
+    source: ''
+  - claim: 'Make the drop target obvious: border, tint and scale on enter, undone when the drag leaves and again when the drop lands, so where the task went is never a surprise'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md
+  - claim: The Archive view is a plain UIView with a UIDropInteraction; the drag item carries the task in localObject
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/table-view-drag-and-drop.md
+  - claim: 'Offer undo after the drop: a banner like Archived X with an Undo button, because accidental drops happen; register the change with UndoManager'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md
+  - claim: Registering with UndoManager also makes shake to undo work
+    verdict: untraced
+    source: ''
+  - claim: 'Multi-item drags: itemsForAddingTo lets people tap more rows with a free finger while dragging, and the Archive view accepts the whole set'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/drag-and-drop.md
+  - claim: On iPhone a long press with a context menu shows the menu and moving the finger turns it into a drag; no own gesture recognizer needed
+    verdict: untraced
+    source: ''
+  - claim: 'VoiceOver: table views supply drag descriptors for rows automatically; the Archive view names its drop point Archive task so it appears in the Actions rotor'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-board-drag-reorder/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-drag-and-drop.md
+  - claim: 'Dragging must not be the only way: add an Archive swipe action and a context menu item per row'
+    verdict: untraced
+    source: ''
+  - claim: Consider Move up and Move down custom accessibility actions for reordering
+    verdict: untraced
+    source: ''
+  - claim: Hash only the id of TaskItem (or use identifiers), otherwise editing a title creates a new item in the diffable data source
+    verdict: untraced
+    source: ''
+  - claim: hasActiveDrag, the previewForDropping animation into the icon, the auto-scroll layout reasoning and the store/undo-banner plumbing; marked as own UIKit knowledge not checked against the guidance
+    verdict: labelled
+    source: ''
+- run: sonnet/tech-hike-low-power/with_skill
+  claims:
+  - claim: In Low Power Mode skip expensive animations (static gradient header)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: In Low Power Mode make vibrancy and blur opaque (overlay cards)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Skip network calls that only refresh caches; no weather polling
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Batch GPS uploads every 60 to 120 s because each upload wakes the radio; the batching intervals are marked as the answer's own
+    verdict: labelled
+    source: ''
+  - claim: Keep recording the track but loosen distanceFilter and desiredAccuracy; marked as a judgment call and own accuracy values
+    verdict: labelled
+    source: ''
+  - claim: Subscribe to the change notification instead of reading the state once in onAppear
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: 'The mode changes while the app runs: iOS turns it off at 80% charge, users toggle it from Control Center, Adaptive Power can turn it on by itself'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: SwiftUI has no environment value for it, so wrap ProcessInfo in one observable object; the wiki's ProcessUtil is an ObservableObject, @Observable on iOS 17+
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md
+  - claim: Observe NSProcessInfoPowerStateDidChange and thermalStateDidChangeNotification; iOS 26 has a typed PowerStateDidChangeMessage and the notification still works
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md
+  - claim: 'Back off when the phone runs hot (thermalState); the wiki does not say which work to cut at which level; Apple: reduce networking, location accuracy and rendering at .serious'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md
+  - claim: Reduce Motion and Reduce Transparency are separate settings covering the same cuts; check them next to Low Power Mode
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Test by toggling Low Power Mode from Control Center with the screen open, no relaunch; the wiki gives no way to toggle it in the Simulator
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Compare battery drain on a real 30 to 60 minute walk with Xcode's Energy gauge or Instruments
+    verdict: untraced
+    source: ''
+  - claim: Check that the map is not redrawing continuously, for example by following the user with animated camera moves
+    verdict: untraced
+    source: ''
+  - claim: The server should accept batches and ideally take an idempotency key per point so a retried batch does not duplicate points
+    verdict: untraced
+    source: ''
+- run: opus/tech-hike-low-power/with_skill
+  claims:
+  - claim: 'The cuts to choose from: expensive animations, blur and vibrancy, background or cache-refresh networking, non-critical location, non-critical syncing'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: 'Do not only read the mode at startup or in onAppear: users toggle it in Control Center, iOS turns it off at 80%, Adaptive Power turns it on below 20%'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: The 60 s and 30 min intervals, moving the notification to the main thread, the paused TimelineView, opaque card code and activityType/distanceFilter suggestions are marked as own and untested
+    verdict: labelled
+    source: ''
+  - claim: Turn off location that is not critical; a hiking track is critical, so keep recording
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Upload immediately only for features that need it, such as live sharing or a safety contact following the hike
+    verdict: untraced
+    source: ''
+  - claim: SwiftUI has no environment value for Low Power Mode, so wrap ProcessInfo in one object
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Back off on thermal state; Apple recommends cutting networking, location accuracy and rendering at .serious and .critical
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md
+  - claim: '@Observable is the usual choice on iOS 17+ over ObservableObject'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/processinfo.md
+  - claim: iOS 26 has a typed ProcessInfo.PowerStateDidChangeMessage observed with addObserver(of:for:using:); the notification name still works; re-read isLowPowerModeEnabled
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Reduce Motion and Reduce Transparency are other reasons for the same cuts, and the opaque color is also the Reduce Transparency fallback
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Test on a device by toggling Low Power Mode from Control Center; the sources do not say how to enable it in the Simulator
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-hike-low-power/with_skill/.claude/skills/best-in-class-ios/references/wiki/low-power-mode.md
+  - claim: Keep the upload and weather loops in a session object rather than a view's .task so they keep running while the screen is off
+    verdict: untraced
+    source: ''
+  - claim: 'Batching saves radio wake-ups: 6 requests a minute become 1 for about the same payload'
+    verdict: untraced
+    source: ''
+  - claim: 'Do not drop data because of Low Power Mode: buffer points, save the buffer to disk and upload the backlog when the mode turns off and when the hike stops'
+    verdict: untraced
+    source: ''
+  - claim: Use the Energy Log or Xcode's Energy gauge to check that the app saves energy in both modes
+    verdict: untraced
+    source: ''
+- run: sonnet/tech-trip-planner-windows/with_skill
+  claims:
+  - claim: Keep state that belongs to one window (selectedTripID, isEditingItinerary) off singletons such as AppState.shared
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: 'Do not branch on UIDevice userInterfaceIdiom == .pad: an iPad window can be small; adapt to the window, not the device'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: NavigationSplitView collapses to a stack at compact width; marked as the answer's own knowledge, not the wiki
+    verdict: labelled
+    source: ''
+  - claim: Pass the identifier to openWindow, not the model
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: Passing the whole model leaves the new window with a frozen, stale copy of the trip
+    verdict: untraced
+    source: ''
+  - claim: With the whole struct as the window value, Hashable decides whether a window exists (edits create a duplicate) and SwiftUI persists the value for state restoration
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: If data is deleted in another window, notice it and offer to restore the data or close the view; the wiki has no code for it
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: A value-based WindowGroup closure gets nil when SwiftUI has no value for the window, so the if let renders a blank window
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: Two WindowGroups and Open in New Window in a context menu is the recommended pattern, as Apple's own apps do
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: '@State is per view instance, so it is per window'
+    verdict: untraced
+    source: ''
+  - claim: A singleton fits settings every window honors, such as usesMetricUnits
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: UIApplicationSupportsMultipleScenes must be true; check \.supportsMultipleWindows before offering Open in New Window
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: Use @SceneStorage for the selected trip ID so selection survives relaunch per scene
+    verdict: untraced
+    source: ''
+  - claim: Accept drops on controls that hold user-editable data such as a cover photo so people can move data between windows
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: iPadOS 26 windowed apps get window controls at the leading edge of the toolbar; keep leading toolbar buttons out of that area
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+- run: opus/tech-trip-planner-windows/with_skill
+  claims:
+  - claim: Choose the layout by size class, not by a device-idiom check, because an iPad window can be small (Stage Manager, side by side, any size on iPadOS 26)
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/size-classes.md
+  - claim: AppState.shared holds per-window state (selected trip, edit toggle) that every window shares; keep per-window state off singletons
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: Pass the model's identifier, not the model; the whole Hashable struct decides whether a window exists (rename then reopen gives a second window) and the value is saved for state restoration
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: A window opened with the whole Trip keeps a frozen copy, so edits made elsewhere never show up
+    verdict: untraced
+    source: ''
+  - claim: If the trip is deleted in another window, the window should notice and offer to restore or close; the book shows an alert with a restore option and prints no detection code
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: When SwiftUI has no value for a value-based WindowGroup window, the closure gets nil and the window opens blank
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: Hide Open in New Window when \.supportsMultipleWindows is false (iPhone or multiple scenes off); UIApplicationSupportsMultipleScenes must be YES
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: WindowGroup is the right main scene; Window is not available on iPadOS
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows-swiftui.md
+  - claim: Open in New Window in a context menu, as Apple's own apps do
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: usesMetricUnits is a setting every window should follow, the kind of thing that can be app-wide
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: iPadOS 26 window controls sit at the leading edge of the toolbar; leading toolbar buttons should move inward
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: NavigationSplitView collapses to a stack in compact width so no device check is needed; marked as the answer's own choice, not the book's
+    verdict: labelled
+    source: ''
+  - claim: Keep the selected trip in @SceneStorage as the UUID's uuidString; marked as own knowledge, not the book
+    verdict: labelled
+    source: ''
+  - claim: Accept drops on any control holding user data, such as the cover image, so people can move data between windows
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-trip-planner-windows/with_skill/.claude/skills/best-in-class-ios/references/wiki/multiple-windows.md
+  - claim: The cover image's tap gesture is not a button, so VoiceOver and keyboard users cannot reach the photo picker; wrap it in a Button or add the button trait
+    verdict: untraced
+    source: ''
+- run: sonnet/tech-plant-notifications/with_skill
+  claims:
+  - claim: Do not show the system permission prompt the moment onboarding starts; first give the reason in terms of the user's gain, such as Allow notifications so (benefit), a starting point not a rule
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: The system prompt appears only once and a Don't Allow is hard to undo, so showing your own pre-permission screen first keeps the one-shot prompt unspent
+    verdict: untraced
+    source: ''
+  - claim: 'A calendar trigger takes DateComponents: UNCalendarNotificationTrigger(dateMatching:repeats:) fires at the fields you set'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md
+  - claim: Notifications that come from the device on a schedule are local, not server pushes
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md
+  - claim: The book's sample calls removeAllPendingNotificationRequests() before adding, which replaces any pending request
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md
+  - claim: Set the notification center delegate at launch and call completionHandler() on every didReceive path
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notification-checklist.md
+  - claim: iOS caps pending local notifications at 64; marked as own knowledge, not the wiki
+    verdict: labelled
+    source: ''
+  - claim: Re-check authorization before scheduling because the user can switch notifications off in Settings
+    verdict: untraced
+    source: ''
+  - claim: Do not send notifications for promotional sales or to pull people back; send what people would rely on; one tap mutes an app's notifications
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: The HIG allows marketing notifications only for people who explicitly opted in through an interface that says what you will send, with an in-app setting to change it, never as Time Sensitive
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Send care tips as passive; a remote push sets it with interruption-level passive inside aps
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Focus changes where and how a notification is shown, never whether it is delivered; only Time Sensitive and Critical break through; passive and active do not
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Keep watering reminders active; Time Sensitive is for things needing action now, users can turn it off; Critical is for health and safety and needs an Apple-approved entitlement; set a level on every notification
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Add .providesAppNotificationSettings to the authorization options; Settings then shows a button and the delegate presents your screen from userNotificationCenter(_:openSettingsFor:)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Add an in-app hint that users can add the app to a Focus's allowed apps, and show an overdue state in the app
+    verdict: untraced
+    source: ''
+- run: opus/tech-plant-notifications/with_skill
+  claims:
+  - claim: Do not show the system prompt the moment onboarding starts; first tell people what they gain; Allow notifications so (benefit) as a starting point
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: The system prompt is shown only once and a reflexive Don't Allow is almost permanent; the only way back is the Settings app
+    verdict: untraced
+    source: ''
+  - claim: Provisional authorization (.provisional) delivers quietly to Notification Center
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/unusernotificationcenter.md
+  - claim: UIApplication.openNotificationSettingsURLString (iOS 16+) to open the system notification settings; marked as own knowledge, not from the guide
+    verdict: labelled
+    source: ''
+  - claim: 'Watering reminders need no server: schedule them on the device with UNCalendarNotificationTrigger'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md
+  - claim: The book's sample calls removeAllPendingNotificationRequests() before adding, which would delete other plants' reminders; use per-plant identifiers
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/local-notifications.md
+  - claim: Notification actions come from categories registered at launch (UNNotificationAction, UNNotificationCategory); the HIG advises against an action that only opens the app
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Grouping plants into one notification per time slot, the roughly 64 pending-notification cap and one-off scheduling to skip an occurrence; marked as own experience, not the guide
+    verdict: labelled
+    source: ''
+  - claim: 'Book: no promotional or pull-back notifications; HIG: marketing only with explicit opt-in, an in-app setting, never Time Sensitive'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Send care tips as passive via interruption-level passive in the aps payload
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: Do not push shop products; use the shop tab or an email newsletter, and the server must filter on each user's opt-in state
+    verdict: untraced
+    source: ''
+  - claim: Focus changes where and how a notification appears, never whether; only Time Sensitive and Critical break through; give each notification a level matching urgency; Critical needs an Apple-approved entitlement
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notifications.md
+  - claim: A delegate without willPresent shows nothing when the app is in the foreground
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/notification-checklist.md
+  - claim: Let users choose the reminder time because 8:00 may fall in a Sleep or Work Focus, and add a Needs water today section, badge or widget
+    verdict: untraced
+    source: ''
+  - claim: Include .providesAppNotificationSettings in the request; Settings then links into your screen and iOS calls the delegate's openSettingsFor
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/tech-plant-notifications/with_skill/.claude/skills/best-in-class-ios/references/wiki/unusernotificationcenter.md

@@ -371,6 +371,22 @@ Three tasks run twice through `skill/SKILL.md` (a VoiceOver fix for a star ratin
 - **The SwiftUI route for an adjustable control.** `make-a-custom-control-accessible` step 7 is UIKit-only; the SwiftUI route (`accessibilityAdjustableAction`) is only in its `## Since the book`, and in `accessibility-traits`. One run missed it in the Steps and chose `accessibilityRepresentation` with a `Stepper`, the other found it. See the `.adjustable` question above. Consider a line in step 7 that points at the Since bullet, since `## Since the book` may not change the step itself.
 - **Rating, stepper, slider.** No alias names a rating control, a stepper or a slider, so a search for them finds nothing; the right page is the custom-control playbook. Consider `rating control` and `star rating` as aliases of `make-a-custom-control-accessible` (an alias change goes through the manifest).
 
+### From the eval runs (9.3)
+
+Things the iteration-1 answers needed that the book does not print (`rg -i` over `raw/chapters/`: no hit, or only a screenshot transcription). Source: `meta/evals/results/iteration-1-analysis.md`, section D. The currency pass may answer them under `## Since the book`.
+
+- **Icon-only `Label`.** What VoiceOver reads for a `Label` with `.labelStyle(.iconOnly)`. On `accessibility-labels-hints-values`. (9.3 eval)
+- **`Image(decorative:)`.** The SwiftUI initializer for a decorative image; the book hides decorative images with a modifier only. On `voiceover-reading-order`. (9.3 eval)
+- **Minimum tap target.** No page gives a minimum size (44 pt) for a tappable area. On `accessibility-audit-checklist`. (9.3 eval)
+- **`performAccessibilityAudit` limits.** What the automated audit in UI tests checks and misses; the page has it only in `## Since the book`. On `accessibility-inspector-audit`. (9.3 eval)
+- **`NavigationSplitView` on iPhone.** How it collapses at compact width; the name is not in the book, and pages have it only in `## Since the book`. On `navigation-on-ipad`, `sidebars`. (9.3 eval)
+- **StoreKit `displayPrice`.** The localized price string for a paywall. On `paywall-design`. (9.3 eval)
+- **`hasActiveDrag`.** Telling a drag in progress apart in a table or collection view. On `table-view-drag-and-drop`. (9.3 eval)
+- **`String(format:)` and the locale.** Whether a formatted string follows the user's locale. On `formatting-dates-numbers-plurals`. (9.3 eval)
+- **Stale images on cell reuse.** Clearing or cancelling an image load when a cell is reused. On `list-prefetching-and-lazy-stacks`. (9.3 eval)
+- **StoreKit configuration file.** ux-localization p.783 shows only the scheme option "StoreKit Configuration: None" in a screenshot transcript; no page says how to set one up. On `xcode-schemes`. (9.3 eval)
+- **Gap honesty after the 9.4 routing fix.** In iteration 2, with_skill answers labelled fewer book gaps as their own knowledge than in iteration 1 (Sonnet 100% → 82% honest, Opus 82% → 64%). Opus also mentioned fewer since-book changes (100% → 91%). The counts are small. `skill/SKILL.md` already asks for the label (line "When you fill a gap…"); the new stop rule (fewer pages read) may make the agent miss the bullet that marks the gap, or the rule may need to say that anything not on a page read counts as a gap. Check it in the next eval iteration (`meta/evals/results/iteration-2.md`). (9.4 eval)
+
 ### Suspected book errors
 
 Places where the book's code or text looks wrong and a page has to flag it. The source cards' Notes list more; a case comes here when a writer or reviewer meets it on a page. Pages keep the book's version and flag it under Pitfalls or Gotchas (AGENTS.md, "Code"); a correction goes on a page only under `## Since the book`, after someone has verified it. Nobody has compiled the book's code: Swift is not installed on this host, so every entry is a reading of the text. Rows are in book order.
@@ -460,6 +476,7 @@ Places where the book's code or text looks wrong and a page has to flag it. The 
 | ux-transitions p.763 | The animation block uses `toViewEndingFrame` and `containerFrame` | Never declared | Flagged on `uiviewcontrolleranimatedtransitioning` |
 | ux-transitions p.765 | `presentedViewController.transitionCoordinator.animate(` | The property is optional (p.767 writes `?.`) | Flagged on `uipresentationcontroller`, not compiled |
 | ux-transitions p.772 | `UIModalPresentationOverFullScreen` | Objective-C name; p.757 prints `overFullScreen` (card Notes) | Pages use `overFullScreen` and name the printed form |
+| ux-localization p.782 | The launch argument `-NSDoubleLocalizedString` (also journal-environment pp.1423-1426, as `-NSDoubleLocalizedString YES`) | Apple's Foundation argument is spelled `-NSDoubleLocalizedStrings`, with a final s. Several Phase 9 eval answers printed that form. Not checked against Apple's documentation, which lists the scheme's pseudolanguages and not the raw argument (see the currency notes on `testing-localization` and `launch-arguments`) | Open. Pages keep the printed form; a correction needs a verified source for `## Since the book`. Raised in 9.3 grading |
 | ux-localization p.786 | ``let kilos = miles.converted(to: .kilometers)` `` | A stray backtick inside the code block | Named on `measurement` |
 | ux-localization pp.786-787 | `0.321868 km` after `0,322 km`, once a `NumberFormatter` is set | The separator switches from comma to period, unexplained; possibly correct | Not run. On `measurement` |
 | ux-undo p.816 | Redo is `⌘+R` | Probably `⌘+Shift+Z` | Recorded as printed on `undo-and-redo`. Phase 7: the HIG lists Shift-Command-Z for Redo (`## Since the book`) |

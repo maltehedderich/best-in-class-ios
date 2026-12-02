@@ -1,0 +1,172 @@
+batch: t17
+runs:
+  - run: sonnet/ux-photo-grid-review/with_skill
+    claims:
+      - {claim: "Reading a full-resolution JPEG from disk on the main thread in cellForItemAt blocks scrolling and misses the frame deadline (8.33 ms at 120 Hz, 16.7 ms at 60 Hz); file I/O belongs on a background queue", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/scrolling-performance.md"}
+      - {claim: "A decoded image costs width x height x 4 bytes whatever the file size or view size (a 4032 x 3024 photo is about 48 MB)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "iOS keeps the decoded buffer and decoding is expensive, so a fling through hundreds of photos balloons memory", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "The decode happens lazily at render time, which adds to the hitching", verdict: untraced, source: ""}
+      - {claim: "Downsample with CGImageSourceCreateThumbnailAtIndex, capping the size at the cell's pixel size (the max pixel size is in pixels)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "Set kCGImageSourceShouldCacheImmediately so the decode happens on the background thread", verdict: untraced, source: ""}
+      - {claim: "kCGImageSourceCreateThumbnailWithTransform respects EXIF orientation", verdict: untraced, source: ""}
+      - {claim: "Cache the downsampled thumbnails so scrolling back does not decode again", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "NSCache with a 64 MB totalCostLimit and the screen-scale handling of the thumbnail size (the answer calls them its own choices)", verdict: labelled, source: ""}
+      - {claim: "Guard against cell reuse once loading is async: cancel the task in prepareForReuse and check the cell's photo ID before assigning the image", verdict: untraced, source: ""}
+      - {claim: "Adopt UICollectionViewDataSourcePrefetching so thumbnails are usually ready before the cell appears", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/list-prefetching-and-lazy-stacks.md"}
+      - {claim: "Replace .clear backgrounds with the collection view's actual color so cells are opaque and not blended; check with Debug > Color Blended Layers in the Simulator", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cell-layout-and-blending.md"}
+      - {claim: "Cache the caption heights measured with boundingRect instead of measuring on every sizeForItemAt call", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cell-layout-and-blending.md"}
+      - {claim: "Drop the cached caption heights and invalidate the layout when the width or the text size category changes", verdict: untraced, source: ""}
+      - {claim: "Profile with the Animation Hitches template in Instruments to confirm the fix", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/scrolling-performance.md"}
+  - run: sonnet/ux-photo-grid-review/raw_grep
+    claims:
+      - {claim: "Every new cell doing a disk read and decode on the main thread blocks main and causes the hitches while flinging", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Decoded memory comes from the image's dimensions at 4 bytes per pixel (about 46 MB for 4032 x 3024), however small the image view is", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "The system keeps the decoded buffers around, so memory grows to gigabytes over a fling", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Decode a thumbnail at the display size with ImageIO (CGImageSource thumbnail functions), off the main thread", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Cache the downsampled result", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Cancel or ignore the async work when a cell is reused, so a slow load cannot overwrite the image of the photo now in the cell", verdict: untraced, source: ""}
+      - {claim: "Adopt UICollectionViewDataSourcePrefetching so thumbnails are ready before cells are on screen, and implement cancelPrefetchingForItemsAt", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Flow layout asks for the size of every item when it lays out or invalidates, so hundreds of boundingRect text measurements run on the main thread", verdict: untraced, source: ""}
+      - {claim: "Calculating a cell's height is a source of choppy scrolling, so cache the computed caption height", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "The cached height depends on the caption, the width and the Dynamic Type size, so key the cache on them", verdict: untraced, source: ""}
+      - {claim: "Transparent .clear backgrounds are blended on every frame; give the views the grid's opaque color", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "kCGImageSourceThumbnailMaxPixelSize is in pixels, so multiply the cell width by displayScale", verdict: untraced, source: ""}
+      - {claim: "ShouldCache false stops ImageIO caching the full-size image; ShouldCacheImmediately true forces the decode onto the background thread instead of the main thread at first draw", verdict: untraced, source: ""}
+      - {claim: "NSCache evicts under memory pressure, so the cache cannot cause unbounded growth", verdict: untraced, source: ""}
+      - {claim: "Verify with the Animation Hitches template in Instruments and Color Blended Layers in the Simulator", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+  - run: opus/ux-photo-grid-review/with_skill
+    claims:
+      - {claim: "A decoded image takes memory by its pixel size (width x height x 4 bytes), not file size or view size, and iOS keeps the buffers so memory keeps climbing", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "Downsample each photo to the cell's pixel size (the thumbnail max pixel size is in pixels, so multiply by the display scale)", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "Data(contentsOf:) reads from disk on the main thread in cellForItemAt; I/O belongs off main, and a 120 Hz frame has about 8.3 ms", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/scrolling-performance.md"}
+      - {claim: "UIImage(data:) defers decoding until the image is first drawn, so the decode also runs on the main thread during Core Animation's commit", verdict: untraced, source: ""}
+      - {claim: "Adopt UICollectionViewDataSourcePrefetching, do the work on a background queue and keep thumbnails in a cache that cells read from", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/list-prefetching-and-lazy-stacks.md"}
+      - {claim: "A flow layout calls sizeForItemAt for every item each time the layout is prepared or invalidated, so a few hundred boundingRect calls each time", verdict: untraced, source: ""}
+      - {claim: "Cache each caption height per photo", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cell-layout-and-blending.md"}
+      - {claim: "Clear the height cache and invalidate the layout when the width or the text size changes, or captions get clipped", verdict: untraced, source: ""}
+      - {claim: "Clear backgrounds force blending on every frame; set the cells to the grid's solid color so they are opaque; check with Color Blended Layers (green instead of red)", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/cell-layout-and-blending.md"}
+      - {claim: "Decode on a serial queue rather than a concurrent one when handling many images in a collection view", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "kCGImageSourceShouldCacheImmediately makes the decode happen on the background queue", verdict: untraced, source: ""}
+      - {claim: "Each cell must check that it still shows the same photo when the async image arrives, because the cell may have been reused", verdict: untraced, source: ""}
+      - {claim: "Check memory with a memory graph and vmmap --summary before and after, looking at the Image IO row and the physical footprint", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-downsampling.md"}
+      - {claim: "Check hitches with the Animation Hitches template in Instruments; they point to the commit phase", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-photo-grid-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/scrolling-performance.md"}
+      - {claim: "NSCache holds the thumbnails, and registerForTraitChanges needs iOS 17 (use traitCollectionDidChange before that)", verdict: untraced, source: ""}
+  - run: opus/ux-photo-grid-review/raw_grep
+    claims:
+      - {claim: "Data(contentsOf:) is a blocking file read on the main thread for every cell, which causes the stutter", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "UIImage(data:) does not decode right away; the decode happens when Core Animation first draws the image, on the main thread just before the frame is sent", verdict: untraced, source: ""}
+      - {claim: "Decoded memory depends on the pixel dimensions (width x height x 4 bytes), not on file size or view size", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Create a thumbnail at the displayed size using ImageIO, off the main thread, and cache the result", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Set kCGImageSourceShouldCacheImmediately so the decode also happens on the background thread", verdict: untraced, source: ""}
+      - {claim: "Use UICollectionViewDataSourcePrefetching to start loading thumbnails before their cells appear", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Each cell must check that it still shows the same photo when the async image arrives, or reused cells show the wrong photo", verdict: untraced, source: ""}
+      - {claim: "Clear cell backgrounds force blending; set the cell to the grid's color so it is opaque; check with Simulator Debug > Color Blended Layers", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "cornerRadius plus clipsToBounds on the image view does not trigger an offscreen render pass", verdict: untraced, source: ""}
+      - {claim: "Measuring captions with boundingRect in sizeForItemAt is cheap for a few hundred short captions; add a height cache only if Instruments shows it taking real time", verdict: untraced, source: ""}
+      - {claim: "kCGImageSourceCreateThumbnailFromImageAlways renders from the full photo; otherwise ImageIO might return the tiny EXIF thumbnail", verdict: untraced, source: ""}
+      - {claim: "kCGImageSourceThumbnailMaxPixelSize limits the longest edge, so scale it by the aspect ratio for aspect-fill", verdict: untraced, source: ""}
+      - {claim: "NSCache releases memory automatically when the system is low on memory", verdict: untraced, source: ""}
+      - {claim: "Confirm with the Animation Hitches template in Instruments", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-scrolling.md"}
+      - {claim: "Also use the Allocations template, and test on a real device because Simulator timings do not reflect device performance", verdict: untraced, source: ""}
+  - run: sonnet/ux-paywall-timing/with_skill
+    claims:
+      - {claim: "Do not put the paywall first: try to avoid a pitch right after launch, since even a well-made paywall is received worse there", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Never hide the close button; a hidden or delayed close button is what the book calls trashy or scammy", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "A freemium app uses discoverable paid features plus metering; the onboarding paywall is for apps that cannot work without a subscription", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Show paid content in place with a lock or Premium label so tapping it opens the paywall; add a Settings row (like Castro) and a calm Explore Premium banner instead of a modal", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Meter the paywall on finished actions or days of use and show it once; the book gives no thresholds, so pick and test them yourself", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Let people play the first minute or two of a sleep story before the paywall (the answer says this is its own suggestion)", verdict: labelled, source: ""}
+      - {claim: "If marketing insists on a launch paywall, run an A/B test with retention and ratings as the metrics", verdict: untraced, source: ""}
+      - {claim: "Sell the experience instead of only a price, and show free and paid side by side in a comparison table without running down the free tier", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Show the trial timeline: Today with full access, Day 5 a reminder, Day 7 the charge", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/add-a-paywall.md"}
+      - {claim: "Offer the free trial (Try it Free for 7 Days) only to people still eligible for it; showing it to someone who used it costs trust", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Include what App Review and the HIG expect: subscription name and duration, localized billing amount, Restore Purchases, Terms and Privacy links, and a description of what people get before asking them to subscribe", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "SubscriptionStoreView merchandises a subscription group with localized prices and a purchase button, and takes custom control styles that leave room for marketing content", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "The SubscriptionStoreView recipe (prominentPicker, multiline button label, storeButton, policy destinations, onInAppPurchaseCompletion) and the claim that it handles intro-offer eligibility and restore (the answer says this is from its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Read subscription state with Transaction.currentEntitlements and Transaction.updates, or subscriptionStatusTask in SwiftUI", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Show the metered paywall after the session ends, not during it, and never on top of a sleep story", verdict: untraced, source: ""}
+  - run: sonnet/ux-paywall-timing/raw_grep
+    claims:
+      - {claim: "A paywall straight after launch feels icky and should be avoided; the gap from launch to the first sales prompt is the time to paywall", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Hiding the close button on a paywall is a shady tactic; show a visible close button from the first frame", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Discoverability: show premium items with a lock or Premium badge and open the paywall when one is tapped", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "After metered actions or days of use show a non-modal Explore banner instead of an unrequested modal paywall", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A Premium row at the top of Settings, and a manage-subscription area showing the renewal date and current tier", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A soft onboarding offer: a skippable last screen after two or three value screens with an obvious Not now, tested against no onboarding paywall", verdict: untraced, source: ""}
+      - {claim: "Settle the marketing question with an A/B test comparing trial starts, 7-day retention and 1-star reviews that mention paywall or scam", verdict: untraced, source: ""}
+      - {claim: "Lead with value: a free-versus-premium comparison (Flighty) that does not diminish the free tier", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Offer the trial copy (Try it Free for 7 Days) only while the user is eligible and stop showing it once used; let StoreKit decide", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Trial timeline Today, Day 5, Day 7, backed by a reminder push notification or an email if you have a backend", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A Your 7-day trial has started confirmation with a Remind Me option after purchase (Apple's Ocean Journal pattern)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "The paywall needs Restore Purchases, Terms and Privacy links and the auto-renewal disclosure, which App Review expects", verdict: untraced, source: ""}
+      - {claim: "Offer monthly alongside yearly and pre-select yearly without hiding monthly", verdict: untraced, source: ""}
+      - {claim: "Test the trial, expired and already-used states with a StoreKit configuration file", verdict: untraced, source: ""}
+      - {claim: "Use SubscriptionStoreView on iOS 17 or later for localized prices, trial-eligibility text, restore and policy links (the answer says the book does not cover it and this is from its own knowledge)", verdict: labelled, source: ""}
+  - run: opus/ux-paywall-timing/with_skill
+    claims:
+      - {claim: "A sales pitch right after launch is received badly even when the paywall is well made; people feel bad about an app that opens by selling", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Hiding or delaying the close button is scammy; shortcuts with payments are the quickest way to a bad reputation; show the close button from the first frame", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Show premium content in place marked with a lock or Premium badge, tapping opens the paywall; touch points in Settings and the end of release notes; consider a setting that hides premium content", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Meter completed sessions or days and show an Explore Premium banner instead of a modal; by then people probably enjoy the app", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Threshold of 3 sessions and never showing a paywall modal as a session ends (the answer says these are its own suggestion and judgment)", verdict: labelled, source: ""}
+      - {claim: "Onboarding may end with a soft offer only after the value screens; with a free tier no hard onboarding paywall is needed", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-timing.md"}
+      - {claim: "Sell the experience rather than only a price, ideally one visual per feature, and compare Free and Premium side by side without running down the free tier", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Break the trial into Today, Day 5 reminder and Day 7 charge, and send the reminder by push, plus email if you have a backend", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/subscription-management.md"}
+      - {claim: "Change the copy per purchase state and offer the trial only while the person is eligible; a trial offered after use is not forgiven", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "HIG and App Review requirements: subscription name, period, what it includes, localized price, intro offer length and the price after it, Restore Purchases, Terms and Privacy links", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "SubscriptionStoreView shows localized prices and a purchase button, and its control styles leave room for taller marketing content", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "SubscriptionStoreView handles intro-offer eligibility on its own (the button says Try it free only when it applies) and provides restore, redeem-code, policy and cancel buttons", verdict: untraced, source: ""}
+      - {claim: "isEligibleForIntroOffer can be true with no intro offer set up, so also check the product has one; use subscriptionStatusTask for entitlement and Transaction.updates for purchases made elsewhere", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-paywall-timing/with_skill/.claude/skills/best-in-class-ios/references/wiki/paywall-design.md"}
+      - {claim: "Schedule the Day 5 reminder as a local notification with UNCalendarNotificationTrigger, and ask for notification permission in context rather than at launch", verdict: untraced, source: ""}
+      - {claim: "Offer marketing an A/B test of a content-gated paywall plus metered banner against the launch paywall, measuring trial starts, trial-to-paid conversion, rating and refund rate", verdict: untraced, source: ""}
+  - run: opus/ux-paywall-timing/raw_grep
+    claims:
+      - {claim: "A sales pitch right after launch makes people feel bad about the app; the gap from launch to the first sales prompt is the time to paywall", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Hiding the close button and dishonest copy are named as shady; shortcuts with payments are the quickest way to a bad reputation", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A screen that only shows a price is shoving a price point at people instead of selling; show what free users get and what Premium adds", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Compare launch paywall against the alternative with an A/B test measuring trial-to-paid rate, refunds, first-week cancellations, day-30 retention and rating", verdict: untraced, source: ""}
+      - {claim: "Discoverability: premium courses and sleep stories in the library with a lock or Premium badge, tapping opens the paywall", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A Premium row at the top of Settings and the offer at the end of a big update's release notes", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Action-based: after a count of sessions or days show an inline card or banner instead of a pop-up modal", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Never interrupt a session in progress or block a free sleep story at bedtime; show at most one unrequested prompt", verdict: untraced, source: ""}
+      - {claim: "Hide all trial wording once someone has used their trial", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "A Free versus Premium comparison that does not make the free tier look worse than it is", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Trial timeline: Today unlocked, Day 5 reminder, Day 7 charge, cancel anytime before", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "Make the billed amount the most prominent price, show an approximate monthly equivalent only as a smaller secondary line, and offer a monthly plan as an option", verdict: untraced, source: ""}
+      - {claim: "Show Restore Purchases and links to the Terms and the Privacy Policy on the paywall", verdict: untraced, source: ""}
+      - {claim: "Let people request a refund inside the app with Transaction.beginRefundRequest and show the renewal date and current plan", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-purchases.md"}
+      - {claim: "SubscriptionStoreView handles localized prices, eligible-only trial wording, restore, policy links and Family Sharing flows (the answer says the book does not cover it and this is from its own knowledge)", verdict: labelled, source: ""}
+  - run: sonnet/ux-recipe-search/with_skill
+    claims:
+      - {claim: "Use .searchable in the navigation bar, the standard placement, with the system clear button", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "The search prompt names what can be found instead of a bare Search", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "A scope bar is for three options at most, a context menu for four or five, and a more involved filter set goes in a sheet opened from a filter button", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "Show active filters as removable chips under the nav bar so people can see and undo them with one tap", verdict: untraced, source: ""}
+      - {claim: "Keep the previous results on screen while a new search runs so the list does not blank or flicker", verdict: untraced, source: ""}
+      - {claim: "Show a progress indicator while results load, and after about 4 seconds update it with a Still searching message", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search-refinements.md"}
+      - {claim: "Debounce typing and cancel the previous request with .task(id:) so a slow response cannot overwrite a newer one (the answer says this is its own knowledge, not the wiki)", verdict: labelled, source: ""}
+      - {claim: "Show ContentUnavailableView.search when nothing matches", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/empty-states.md"}
+      - {claim: "A failed request shows an empty-data-style error view with a Retry button in the actions closure", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/empty-states.md"}
+      - {claim: "List is already lazy for 2,000 rows, filtering happens on the backend and body does no filtering work", verdict: untraced, source: ""}
+      - {claim: "Pull to refresh with .refreshable reloads what is on screen", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/polish-a-list-screen.md"}
+      - {claim: "Announce the result count to VoiceOver with AccessibilityNotification.Announcement (the answer says this is its own knowledge)", verdict: labelled, source: ""}
+      - {claim: "Show recent or popular searches on focus with the searchSuggestions modifier and searchCompletion, rather than the trailing-closure searchable form deprecated in the iOS 27.3 beta", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "iOS 26: the HIG prefers search in a bottom toolbar if there is room, and searchToolbarBehavior(.minimize) gives the compact button style", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-recipe-search/with_skill/.claude/skills/best-in-class-ios/references/wiki/search.md"}
+      - {claim: "If the backend returns all 2,000 recipes per query, add paging using onAppear of the last rows", verdict: untraced, source: ""}
+  - run: sonnet/ux-recipe-search/raw_grep
+    claims:
+      - {claim: "Use native .searchable in the navigation bar; follow the platform's search conventions", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Use a placeholder that hints at what to search for instead of a bare Search", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "A scope bar with more than 3 options has outgrown the pattern; 4 to 5 filter options fit a context menu behind a filter button; more involved goes in a sheet", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Show active filters as removable chips under the search field so people can undo them with one tap", verdict: untraced, source: ""}
+      - {claim: "Debounce typing by 300 ms and cancel the previous request with .task(id:) so a slow earlier response cannot overwrite a newer one", verdict: untraced, source: ""}
+      - {claim: "Show progress feedback while the search runs and update the message after about 4 to 5 seconds (Still searching)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Keep the old results on screen while loading, dim the list slightly and show a thin progress bar; only the first load gets a full spinner", verdict: untraced, source: ""}
+      - {claim: "A failed search keeps the last results and shows a retry banner", verdict: untraced, source: ""}
+      - {claim: "Show an empty data view when a search has no results, hinting at what to do next", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Use ContentUnavailableView.search with a Clear filters button for empty results", verdict: untraced, source: ""}
+      - {claim: "A plain List over Identifiable rows is lazy, so 2,000 rows are fine, and the server does the filtering", verdict: untraced, source: ""}
+      - {claim: "Pull to refresh with .refreshable runs the search again without debounce", verdict: untraced, source: ""}
+      - {claim: "Show recent searches or popular terms when the field is focused, using the searchable suggestions closure with searchCompletion", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-search.md"}
+      - {claim: "Turn the meal type into a search token with .searchable(text:tokens:) on iOS 16 and later", verdict: untraced, source: ""}
+      - {claim: "The navigationBarDrawer displayMode .always keeps the search field visible for VoiceOver", verdict: untraced, source: ""}

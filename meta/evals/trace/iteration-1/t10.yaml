@@ -1,0 +1,172 @@
+batch: t10
+runs:
+  - run: opus/design-article-status-bar/with_skill
+    claims:
+      - {claim: "Do not hide the status bar and draw your own: a homemade one feels fractured, slightly off", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Hide the status bar only for full-screen media and games, not for reading", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "A fake status row falls behind on low-power colors, charging, Dynamic Island, cellular and Wi-Fi states", verdict: untraced, source: ""}
+      - {claim: ".ignoresSafeArea() on the whole ScrollView frees every edge so text sits under the status bar, home indicator and landscape notch; use .ignoresSafeArea(edges: .top) for only the hero", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/safe-area.md"}
+      - {claim: "Put a blur under the status bar once content scrolls under it; best to avoid content scrolling under it at all (navigation bar)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Use Rectangle().fill(.bar) as the system material under the real status bar", verdict: untraced, source: ""}
+      - {claim: "onScrollGeometryChange needs iOS 18; on older targets use a GeometryReader and a preference key", verdict: untraced, source: ""}
+      - {claim: "iOS 26: Apple's guidelines prefer a scroll edge effect, .scrollEdgeEffectStyle(.soft, for: .top), for the blur behind the status bar", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "The default status bar style now switches light or dark by itself to keep contrast", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/status-bar.md"}
+      - {claim: "Stretching the iPhone screen is not iPad-ready: iPad screens need a layout designed on purpose", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "Cap the body text column width (maxWidth about 680) for a readable line length on iPad", verdict: traced, source: "grep:2"}
+      - {claim: "A fixed 320 pt full-width hero becomes a thin strip on a wide window and scaledToFill crops the photo; base the height on width or size class", verdict: untraced, source: ""}
+      - {claim: "In Stage Manager and iPadOS 26 windowed mode windows resize freely and the app is not told the setup, so the layout must work at any width", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "iPad checklist: keyboard shortcuts, pointer hover effects, multiple windows, drag and drop, no userInterfaceIdiom == .pad checks, adapt with size classes; test with keyboard and pointer", verdict: traced, source: "/tmp/bic-evals/1/opus/design-article-status-bar/with_skill/.claude/skills/best-in-class-ios/references/wiki/ipad-readiness-checklist.md"}
+      - {claim: "Once iPad support is enabled it is hard to take back because iPad users expect it to keep working", verdict: untraced, source: ""}
+  - run: opus/design-article-status-bar/raw_grep
+    claims:
+      - {claim: "Do not hide the status bar to replace it with your own: fractured experience, uncanny valley feeling", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-devices.md"}
+      - {claim: "A fake status bar cannot show Focus, Low Power, charging, hotspot, call or recording indicators, and removes tap-the-status-bar-to-scroll-to-top", verdict: untraced, source: ""}
+      - {claim: "Hide the status bar only temporarily, such as when playing video", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "Full .ignoresSafeArea() puts body text under the notch or Dynamic Island in landscape and under the home indicator", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-devices.md"}
+      - {claim: "The usual fix, which the book also recommends, is .ignoresSafeArea(edges: .top) only so the hero bleeds upward", verdict: untraced, source: ""}
+      - {claim: "Put a material or blur strip behind the real status bar so scrolling text stays legible", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-devices.md"}
+      - {claim: ".fill(.bar) is the system bar material and adapts to light and dark; .ultraThinMaterial lets more image through", verdict: untraced, source: ""}
+      - {claim: "onScrollGeometryChange needs iOS 18; otherwise show the material always or use a GeometryReader preference", verdict: untraced, source: ""}
+      - {claim: "A navigation bar, even a transparent one, already handles the backing for the status bar; the book calls this the better way", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "A stretched layout is only a baseline effort for iPadOS; hold off on an iPad release unless the design is intentional", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-devices.md"}
+      - {claim: "Full-width body text on a landscape iPad gives lines of 150+ characters that tire the reader; a maxWidth column fixes the basic case", verdict: untraced, source: ""}
+      - {claim: "A fixed 320 pt hero becomes a thin strip on a wide screen; scale it with width within bounds", verdict: untraced, source: ""}
+      - {claim: "Multitasking (Split View, Slide Over, Stage Manager) can give compact width at any size, so test every width", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-bars.md"}
+      - {claim: "As far as I know, once a version ships with iPad support App Store rules do not let you drop it", verdict: labelled, source: ""}
+      - {claim: "iPhone apps still run on iPad in compatibility mode, so iPad users are not locked out", verdict: untraced, source: ""}
+  - run: sonnet/design-running-app-scope/with_skill
+    claims:
+      - {claim: "Fix the shared-map privacy bug first; it is the one item that is a liability", verdict: untraced, source: ""}
+      - {claim: "Trim the start and end of shared routes (200-500 m) or let the user pick the map start point", verdict: untraced, source: ""}
+      - {claim: "Check whether already shared links can be revoked or re-rendered", verdict: untraced, source: ""}
+      - {claim: "Audio interval cues are the product; test with screen locked, music playing, headphones connecting and disconnecting", verdict: untraced, source: ""}
+      - {claim: "Add haptics as a backup and make the audio session duck other audio instead of stopping it", verdict: untraced, source: ""}
+      - {claim: "Minimal static onboarding: goal, permissions with a reason each, a first workout", verdict: untraced, source: ""}
+      - {claim: "Onboarding that feels off after three redesigns is trying to do too much; ship the plain version", verdict: untraced, source: ""}
+      - {claim: "Heart-rate zones and VO2max trends are for trained runners; VO2max estimates from beginner data are shaky", verdict: untraced, source: ""}
+      - {claim: "AI coach chat has the highest surface area for wrong or unsafe advice, plus moderation and cost", verdict: untraced, source: ""}
+      - {claim: "Cut the Apple Watch app (five weeks) to 1.1 or 1.2", verdict: untraced, source: ""}
+      - {claim: "Custom app icons are pure polish; do them later", verdict: untraced, source: ""}
+      - {claim: "A leaderboard tells a slow beginner they are last and needs accounts, friend graphs, invites, privacy settings and moderation", verdict: untraced, source: ""}
+      - {claim: "With the cofounder, ask what the leaderboard should do and how you would know it worked", verdict: untraced, source: ""}
+      - {claim: "Offer a smaller social version: friends who ran this week, streak view, cheer reaction", verdict: untraced, source: ""}
+      - {claim: "Make it a decision with a date and a metric such as week-4 retention; if they insist, trade scope", verdict: untraced, source: ""}
+  - run: sonnet/design-running-app-scope/raw_grep
+    claims:
+      - {claim: "Ask whether each item serves the mission statement", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Security fixes get made room for and ship first; never cut the privacy fix", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Allow one or two differentiators per release", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "If a developer says something is out of scope, take them at their word (Apple Watch app)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Do not ship a design that is not working (onboarding animation after three redesigns)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Onboarding rule of three: three value points, one call to action, plus a skip button", verdict: traced, source: "grep:3"}
+      - {claim: "AI coach is the most fun-or-new item and least tied to the mission, so it can wait", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Cut the first and last 200-500 m of shared routes on the server and in the map preview image; let people pick a privacy zone radius", verdict: untraced, source: ""}
+      - {claim: "Check URL, thumbnail, metadata and API response for raw coordinates; use an unguessable token instead of a sequential ID", verdict: untraced, source: ""}
+      - {claim: "Audio cues must work with the screen locked, in the background, with music playing and headphones in or out", verdict: untraced, source: ""}
+      - {claim: "A ranked leaderboard can make beginners quit; it needs accounts, friend graphs, invites and privacy controls", verdict: untraced, source: ""}
+      - {claim: "A leaderboard is empty on day one with no users", verdict: untraced, source: ""}
+      - {claim: "Stop arguing about the feature, agree on criteria from the mission statement, and reframe objections as questions", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Give the cofounder a decision of their own and set a review date 1-2 weeks after launch with real data", verdict: untraced, source: ""}
+      - {claim: "Offer alternatives: shareable week cards, streaks, a private invite-a-friend link", verdict: untraced, source: ""}
+  - run: opus/design-running-app-scope/with_skill
+    claims:
+      - {claim: "A 1.0 is one main feature, a few supporting ones and at most one small piece of polish; cut features, not quality", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/version-one-scope.md"}
+      - {claim: "Check every item against the one-sentence mission", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "A security bug ships first, at full quality, no matter what", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "Copy and explanation (a note to affected users) are part of a security fix", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "Trim the route in the data on the server and re-process already shared runs (own code, not from the guide)", verdict: labelled, source: ""}
+      - {claim: "Audio session .playback with .duckOthers, audio in UIBackgroundModes, compute intervals from start date not chained Timers (own knowledge, not the guide)", verdict: labelled, source: ""}
+      - {claim: "Test audio cues with screen locked, music from another app, AirPods, a phone call, 30 minutes in background; add a haptic with each cue", verdict: untraced, source: ""}
+      - {claim: "Watch app: believe the contractor's five weeks and plan it for 1.x", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "Three redesigns that still feel off means the design is not working; do not ship it, park the animation", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "Onboarding: always a skip button, shown once via an @AppStorage flag, reopenable from Settings", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/first-run-experience.md"}
+      - {claim: "No account before the first run, no paywall on the first screen, onboarding scrolls and works at the largest Dynamic Type", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/first-run-experience.md"}
+      - {claim: "Items that do not serve the mission (HR zones, AI coach, alternate icons, leaderboard) wait for later", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "With the cofounder, ask questions instead of objecting; if you lose, accept it", verdict: traced, source: "/tmp/bic-evals/1/opus/design-running-app-scope/with_skill/.claude/skills/best-in-class-ios/references/wiki/keep-or-cut.md"}
+      - {claim: "Agree on a date and a test (week-2 retention, what testers ask for) and decide the social feature for 1.1", verdict: untraced, source: ""}
+      - {claim: "A leaderboard needs friend invites, privacy controls and moderation, which does not fit three weeks, and shares running data with others", verdict: untraced, source: ""}
+  - run: opus/design-running-app-scope/raw_grep
+    claims:
+      - {claim: "The home-address bug is a security fix: fix it before anything else, quickly and without lowering quality", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "The mission statement (landing page line) settles most of the scope list", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Hide the first and last 200-400 m of shared routes plus a user hidden zone, on the server, and apply it to old links", verdict: untraced, source: ""}
+      - {claim: "Audio session .playback with .duckOthers, background audio; add a haptic and a notification alongside each spoken cue", verdict: untraced, source: ""}
+      - {claim: "Test a full 30-minute session with the phone locked, music playing and AirPods connecting and disconnecting", verdict: untraced, source: ""}
+      - {claim: "Three redesigns that still feel off means the design is not working; do not ship it, bring the animation back later", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Plain onboarding gets a Skip button", verdict: traced, source: "grep:2"}
+      - {claim: "Apple Watch app: contractor says five weeks, take them at their word, 1.x", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "HR zones and alternate icons do not serve the mission, so they are cut or deferred", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "AI coach is risky: wrong injury or medical advice, ongoing costs, moderation", verdict: untraced, source: ""}
+      - {claim: "With the cofounder, judge the feature against the mission together and let them make the case first", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "A ranking discourages beginners and adds location exposure while a privacy leak is being fixed", verdict: untraced, source: ""}
+      - {claim: "Give the cofounder what they want via share cards and milestone shares", verdict: untraced, source: ""}
+      - {claim: "Be willing to change your mind if they make a convincing case", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-keep-or-cut.md"}
+      - {claim: "Agree on a date and condition so it is deferred, not dropped; decide with 1.0 sharing data for 1.1", verdict: untraced, source: ""}
+  - run: sonnet/journal-locale-pro-testing/with_skill
+    claims:
+      - {claim: "Set App Language in the scheme (Run, Options) to test a language without touching the simulator Settings", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "The App Language menu lists pseudolanguages: Double-Length, Right-to-Left, Accented, Bounded String, Tall", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "Localization Debugging, Show non-localized strings, shows non-localized strings in all caps", verdict: traced, source: "grep:1"}
+      - {claim: "-AppleLanguages (es) launch argument; give the language code, not the name", verdict: traced, source: "grep:1"}
+      - {claim: "A launch argument for doubled strings shows every localized string twice (-NSDoubleLocalizedStrings YES)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "Duplicate the scheme once per setup and set App Language and App Region on each", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "Fix long-string truncation by letting text wrap and grow with lineLimit(nil), not by shrinking fonts or fixed widths", verdict: untraced, source: ""}
+      - {claim: "Also run at a large Dynamic Type size since long strings and large text fail in the same places", verdict: untraced, source: ""}
+      - {claim: "Unlock Pro with a scheme environment variable ForcePro=true checked before the real entitlement", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "The variable lives only in the scheme, so it does not exist in a normal App Store build", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "Wrap the check in #if DEBUG so release does not compile it (my addition, not the book's)", verdict: labelled, source: ""}
+      - {claim: "The book's samples mismatch flag names (ForcePro, SHOULD_FORCE_PLUS, SHOLD_CREATE_DEMO_DATA); the name in code must match the scheme exactly", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "The Run action builds Debug and Archive uses Release by default", verdict: untraced, source: ""}
+      - {claim: "Use an environment variable, not a launch argument, for the Pro toggle (the book's author prefers it)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "A launch argument is stored in UserDefaults, which persists more easily than a scheme-only environment variable", verdict: untraced, source: ""}
+  - run: sonnet/journal-locale-pro-testing/raw_grep
+    claims:
+      - {claim: "-AppleLanguages (es) runs the app in Spanish without touching Settings; change to (de) later", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "-NSDoubleLocalizedString YES repeats every localized string, a stand-in for German's longer text", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "-NSShowNonLocalizedStrings YES uppercases any string you forgot to localize", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Duplicate the scheme per language (MyApp (German)), set App Language and App Region, tick Shared", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "Xcode's App Language menu also offers a Double-Length Pseudolanguage (I recall; the book does not cover it)", verdict: labelled, source: ""}
+      - {claim: "Scheme arguments exist only in that Xcode run configuration and never go into the built app", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "The book suggests an environment variable in the scheme to unlock Pro", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Add a compile-time #if DEBUG guard so Release builds do not contain the check", verdict: labelled, source: ""}
+      - {claim: "Read the flag from ProcessInfo.processInfo.environment", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Check the override first, then fall back to the real entitlement, in one function every Pro gate uses", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Add the variable under Run, Arguments, Environment Variables in the scheme", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Archive uses the Release build configuration by default", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-localization.md"}
+      - {claim: "App Store and TestFlight builds come from Archive and nothing launches them from your scheme", verdict: untraced, source: ""}
+      - {claim: "Prefer an environment variable to a launch argument for Pro; launch arguments land in UserDefaults", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Add a StoreKit configuration file (Run, Options, StoreKit Configuration) to test the purchase flow without real money", verdict: untraced, source: ""}
+  - run: opus/journal-locale-pro-testing/with_skill
+    claims:
+      - {claim: "A scheme setting changes the language only for the app's process, while changing Language & Region in Settings changes the whole simulator", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-arguments.md"}
+      - {claim: "Duplicate the scheme and set App Language and App Region in Run, Options", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "App Region (not language) sets currency symbols, decimal separators and date formats (region advice, my own addition)", verdict: labelled, source: ""}
+      - {claim: "Localization Debugging, Show non-localized strings, shows unlocalized strings in ALL CAPS", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-arguments.md"}
+      - {claim: "-AppleLanguages (es) and -NSShowNonLocalizedStrings YES under Arguments Passed On Launch, with a checkbox each; use the language code", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-arguments.md"}
+      - {claim: "Pick the Double-Length pseudolanguage at the bottom of the App Language menu (-NSDoubleLocalizedString YES); Right-to-Left and Accented also exist", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "Doubled strings are a stress test for longer languages like German; look for cut-off titles and button text running to the edges", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "Doubled strings are longer than German but real German still needs a check for compound words that will not wrap", verdict: untraced, source: ""}
+      - {claim: "Check a SwiftUI screen in a #Preview with the locale environment value set to es", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/testing-localization.md"}
+      - {claim: "An environment variable only exists when Xcode launches with that scheme; TestFlight and App Store installs never have it", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "Wrapping the check in #if DEBUG removes it from release builds (my own addition)", verdict: labelled, source: ""}
+      - {claim: "Confirm Run Info Build Configuration is Debug and SWIFT_ACTIVE_COMPILATION_CONDITIONS has DEBUG for Debug only", verdict: untraced, source: ""}
+      - {claim: "Check the flag first, then fall back to the real entitlement, in the one place that decides Pro", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "The variable name must match exactly; a typo fails silently", verdict: traced, source: "/tmp/bic-evals/1/opus/journal-locale-pro-testing/with_skill/.claude/skills/best-in-class-ios/references/wiki/environment-variables.md"}
+      - {claim: "Archive uses Release by default, so forcePro is a constant false in anything you ship", verdict: untraced, source: ""}
+  - run: opus/journal-locale-pro-testing/raw_grep
+    claims:
+      - {claim: "-AppleLanguages (es) runs the app in Spanish without changing simulator Settings; (de) later", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "-AppleLocale es_ES changes the region, so currency, decimal separators and date formats follow it", verdict: untraced, source: ""}
+      - {claim: "-NSDoubleLocalizedString YES shows every localized string twice to test German-length text", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "-NSShowNonLocalizedStrings YES shows unlocalized strings in capitals", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Launch arguments are loaded into UserDefaults for that process only and disappear when it ends", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Only localized strings get doubled; Text(verbatim:) and plain String variables do not", verdict: untraced, source: ""}
+      - {claim: "Xcode's Run, Options menus (App Language, App Region, Double-Length, Right-to-Left, Accented pseudolanguages) and duplicate schemes marked Shared", verdict: untraced, source: ""}
+      - {claim: "The book suggests an environment variable such as ForcePro, tied to the scheme so App Store users never have it", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Also wrap the check in #if DEBUG so release contains no such code (beyond the book)", verdict: labelled, source: ""}
+      - {claim: "Add FORCE_PRO = 1 under Edit Scheme, Run, Arguments, Environment Variables", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "Route the entitlement check through one place: override first, then the real purchase state", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "DEBUG is set in SWIFT_ACTIVE_COMPILATION_CONDITIONS for Debug only; Archive builds Release by default", verdict: untraced, source: ""}
+      - {claim: "Avoid a launch argument for Pro; the book prefers an environment variable", verdict: traced, source: "/tmp/bic-evals/book/chapters/journal-environment.md"}
+      - {claim: "A launch-argument key would persist on the device if code ever wrote it to UserDefaults; an environment variable cannot be persisted", verdict: untraced, source: ""}
+      - {claim: "Add a StoreKit Configuration file and select it under Run, Options, StoreKit Configuration so purchases run locally with no sandbox account", verdict: untraced, source: ""}

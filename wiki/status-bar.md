@@ -2,7 +2,7 @@
 type: topic
 title: The status bar and home indicator in design
 summary: "Leave the status bar alone. Hide it or the home indicator only for full-screen media and games, and put a blur under it where content scrolls behind."
-aliases: [status bar design, hide status bar, hide home indicator, immersive content]
+aliases: [status bar design, hide status bar, hide home indicator, immersive content, content under the status bar]
 domains: [design]
 frameworks: []
 platforms: [iphone, ipad]
@@ -10,7 +10,7 @@ sources: [design-bars pp.483-485, design-devices pp.575-578, ux-controllers pp.9
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # The status bar and home indicator in design

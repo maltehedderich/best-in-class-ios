@@ -10,7 +10,7 @@ sources: [design-color pp.520-530]
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Color starts with typography
@@ -19,7 +19,7 @@ The book sums up color on iOS in three rules: get the colors of your text right,
 
 ## Rules
 
-1. Start with the colors of your text, after your brand color. They decide how users find their way through the hierarchy by eye. [@design-color pp.523-524]
+1. Start with the colors of your text, after your brand color. They decide how users find their way through the hierarchy by eye. [@design-color pp.523-524] Where the brand color goes as the app's tint is on [Tint and accent color](tint-and-accent-color.md).
 2. Settle four text colors before anything else: headings, subheadings, body text, and description or callout text. [@design-color p.529]
 3. Pick the background color early too, since it shapes how the chunks of content on it should look. [@design-color pp.528-529]
 4. Black works for the boldest, most eye-catching text, the heading. [@design-color p.524]

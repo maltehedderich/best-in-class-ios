@@ -10,7 +10,7 @@ sources: [design-feedback pp.505-520]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-02
 ---
 
 # Feedback and reinforcement
@@ -85,4 +85,5 @@ The author describes confidence as a line, not a spectrum: people love an app or
 - [Micro animations](micro-animations.md): animation that informs and reinforces, held to the same restraint
 - [Loading states](loading-states.md): status while content loads, a form of informational feedback
 - [Playfulness](playfulness.md): physical responses such as a button that scales down when pressed
+- [VoiceOver announcements](voiceover-announcements.md): posting a spoken announcement when a change updates the interface
 - Checklists that use this page: [Design review checklist](design-review-checklist.md)

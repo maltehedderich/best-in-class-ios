@@ -686,3 +686,80 @@ Append-only record of operations, newest at the bottom. Format and operation nam
   - Book slips the checkers met (`.systemLabel` on tech-dark-mode p.1107, `init(for:) where Value == Bool` on a11y-focus p.135, the two LAContext policies on tech-security p.1269, and the toolbar remedy on design-bars p.485 against p.488) are already in `backlog.md`, so nothing new was added there.
 - Gate: `evals.py check --reviewed` 0 errors, 0 warnings. `targets` covers 50 tasks; `export` writes `meta/evals/evals.json` (50 evals, 322 expectations). 210 tests pass. `wiki.py lint` reports 0 errors, 0 warnings.
 - Open: 9.2, the runs (with the skill, raw chapters with grep, no skill). Headless runs need `--add-dir` and `--allowedTools Read Grep Glob` (see 8.3).
+
+## [2026-12-02] eval | Phase 9.2: runs, iteration 1
+- Wrote `tools/eval_runs.py` (run, nav, grade-prep/check/merge, trace-prep/check/merge, triggers, report) and `tests/test_eval_runs.py`, with the rubrics `meta/templates/eval-grading.md` and `meta/templates/eval-trace.md`. `AGENTS.md` lists the tool, its tests and the new `meta/evals/` directories.
+- Runs: 50 tasks × 3 configs × 2 models (Sonnet 5.5, Opus 5.5), one run each, 300 runs, 0 errors. Headless `claude -p` in a sandbox per run. `--isolated` gives each run project settings only, so the user's CLAUDE.md and other skills stay out, and installs the skill as a project skill. with_skill: Read, Grep, Glob, Skill on the bundle. raw_grep: Read, Grep, Glob on a copy of the 107 raw chapters, no skill. no_skill: Read, Grep, Glob only. Transcripts live in `meta/evals/runs/iteration-1/` (gitignored).
+- Triggers: the 20 queries of `triggers.json`, 3 runs each, in the real user environment (about 40 other skills installed). Sonnet 19/20, Opus 18/20. False positives: CloudKit unit tests with XCTest (both models), App Review 5.1.1 purpose string (Opus).
+- Fixes along the way:
+  - Opus hit the 5-hour usage limit mid-run. A run that ends in an error result is no longer counted as finished, and a trigger run that errors raises instead of counting as "not triggered". The rate-limited runs were redone, and Opus triggers were remeasured (a first 20/20 was discarded).
+  - Navigation no longer counts reads of the task's own input files (`files/`).
+- Judgment calls:
+  - The nav metric counts Skill, Read, Grep and Glob calls; the Skill call is read 1.
+  - Targets are the topic, api and tool pages whose sources overlap a key point (`targets.yaml`). Playbooks and checklists count as synthesis, not as targets, even where they answered the task. The definition stays fixed for comparison across iterations.
+  - One run per cell, so a 0.01–0.03 difference in mean points is within noise.
+
+## [2026-12-02] eval | Phase 9.3: grading and claim tracing, iteration 1
+- Grading: 10 blind batches (5 tasks × 6 answers each, labels shuffled, `key.json` kept from graders), one Opus grader each, rubric `eval-grading.md`. Graders saw only the task, its key points and the cited raw pages. The b01 pilot tuned the rubric (parentheses are optional, the action alone in a two-part point is partial, deferred suggestions are partial), and b01 was rescored. `grade-check` reports 0 errors; `grade-merge` wrote `grading.json` for 300 runs.
+- Supervisor correction in b05: the book prints `-NSDoubleLocalizedString` (ux-localization p.782, journal-environment pp.1423-1426), but Apple's argument is `-NSDoubleLocalizedStrings`. Two answers that printed Apple's spelling were moved from partial to pass, and their "errors" were removed. The slip goes to `backlog.md`.
+- Tracing: 20 Sonnet batches of 10 runs (with_skill and raw_grep), rubric `eval-trace.md`. Each claim is traced, untraced or labelled against the files the run read and the search results it saw. The pilot showed that raw_grep runs take their guidance from Grep output, so packets now carry each run's search results (as `grep:N`, cut at 6,000 characters; several tracers checked the cut part in the transcript). `trace-check` reports 0 errors; `trace-merge` wrote `trace.json` for 200 runs.
+- Results (`meta/evals/results/iteration-1.md`):
+
+  | | Sonnet with_skill | Sonnet raw_grep | Sonnet no_skill | Opus with_skill | Opus raw_grep | Opus no_skill |
+  |---|---|---|---|---|---|---|
+  | Points | 0.89 | 0.86 | 0.62 | 0.92 | 0.93 | 0.68 |
+  | Traced share | 75% | 56% | – | 76% | 58% | – |
+  | Since-book mentioned | 100% | 36% | 55% | 100% | 36% | 55% |
+  | Errors per answer | 0.04 | 0.06 | 0.32 | 0.08 | 0.06 | 0.12 |
+  | Target page in ≤3 reads | 52% | | | 70% | | |
+  | Mean tokens | 70k | 36k | 12k | 85k | 50k | 17k |
+
+- Targets:
+  - Target page in ≤3 reads: FAIL for both models.
+  - with_skill beats both baselines on points: PASS for Sonnet, FAIL for Opus (0.92 vs 0.93, within noise).
+  - Trigger accuracy ≥95%: PASS for Sonnet (95%), FAIL for Opus (90%).
+- Main navigation cause: about 40% of with_skill runs open a playbook or checklist first, as SKILL.md's task table routes them. Sonnet did not load the skill in 3 tasks (running-app scope, memory from the terminal, a simulator QA script).
+- Limits:
+  - Blinding is partial, since some with_skill answers mention "the wiki".
+  - Tracer verdicts on cut search results rest partly on the transcript.
+- Next: the Fable failure analysis, written to `meta/evals/results/iteration-1-analysis.md`.
+
+## [2026-12-02] eval | Phase 9.4: wiki fixes from the iteration-1 analysis
+
+- Manifest (C1-C4): `accessibility-audit-checklist` gets `a11y-swiftui pp.329-342`, links to `accessibilityrepresentation`, `zoom-support`, `custom-tab-bar-accessibility`, and the alias "SwiftUI accessibility review"; `accessibilityfocusstate` widens to `a11y-focus pp.128-131` and links `actions-on-accessibility-focus`; the B5 and B8 links; aliases for `keep-or-cut` ("what ships in 1.0", "launch scope"), `vmmap` ("memory footprint", "memory from Terminal") and `status-bar` ("content under the status bar"), all unowned before.
+- Pages with new content (B1-B4, B6): `accessibility-audit-checklist` (four SwiftUI items from a11y-swiftui pp.330-342: representation, tab bar trait, sort priority, zoom action), `accessibilityfocusstate` (one line and a link for the focus-action test, pp.130-131), `environment-variables` (launch arguments override a `UserDefaults` value for the current process and are removed when it ends, pp.1423), `vmmap` (clean, dirty and compressed memory and the page size moved to the top of Reading the result, no new claims), `lacontext` (the cover is a blur view; the sample's overlay fills a `Rectangle` with `.thinMaterial`, pp.1270-1273).
+- Navigation only (B5, B7, B8): `color-hierarchy`, `dark-mode`, `color-contrast`, `low-power-mode`, `accessibility-scrolling`, `modality`, `sheets-and-detents`, `multiple-windows`, `feedback-and-reinforcement`, `haptics`, `local-notifications`, `localization-checklist`, `localize-an-app`, `tab-bars`, `toolbars`, `navigation-bars`, `ipad-readiness-checklist`. Alias-only frontmatter: `keep-or-cut`, `status-bar`.
+- `launch-arguments`: a Tips bullet that the book prints `-NSDoubleLocalizedString` in the singular in both chapters and that the spelling is unverified (already under "Suspected book errors"). `testing-localization` does not print the name, so it gets no flag.
+- Backlog: a "From the eval runs (9.3)" subsection under Open questions with the ten section-D items. They add 11 currency questions without a verdict, so `currency.py check` now reports 16 errors (5 from the 8.1 items were there before); the next currency pass answers them.
+- Judgment calls: the four SwiftUI checklist items go into the existing groups, not a new SwiftUI group. The sort-priority item says "containers", not "combined element", because the book's example is a plain container. The B7 sentence is purely navigational ("Backing off when the device runs hot … is on ProcessInfo"), so it needs no citation.
+- `build`, `lint` and `manifest.py check`: 0 errors, 0 warnings.
+
+## [2026-12-02] eval | Phase 9.4: iteration 2 started, paused at the usage limit
+- Applied the Fable analysis (`meta/evals/results/iteration-1-analysis.md`): SKILL.md fixes A1-A4 (routing to topic pages, task table with a "Rules and code" column, new description of 1,018 characters, two "Apply it" lines); wiki and manifest fixes are in the entry above. Rebuilt `dist/` (0 errors). Wiki lint 0 errors, 0 warnings.
+- `tools/eval_runs.py`: new `carry` (reuse unchanged baseline runs; they are regraded blind) and `trace-prep --configs`; 2 new tests, 76 pass. Carried 200 raw_grep and no_skill runs from iteration 1 into iteration 2.
+- The with_skill reruns hit the account's 5-hour limit: sonnet 14/50 and opus 10/50 finished; the rest ended in an error result, which `run` reruns automatically. The iteration-2 trigger runs started at the same time and need a rerun (`triggers` stops on a failed run).
+- Resume: `run --model sonnet|opus --config with_skill --iteration 2 --isolated --jobs 4`; `triggers --model sonnet|opus --iteration 2`; `nav`; `grade-prep --iteration 2` and 10 blind Opus graders; `trace-prep --iteration 2 --configs with_skill` and 10 Sonnet tracers; `grade-merge`, `trace-merge`, `report --iteration 2`; then plan.md, the log and the commit.
+
+## [2026-12-02] eval | Phase 9.4: iteration 2 results, Phase 9 done
+- Iteration 2 reran with_skill for both models after the SKILL.md routing fixes and the wiki fixes from the iteration-1 analysis. The baselines (raw_grep, no_skill) were carried from iteration 1 with `carry` and regraded blind next to the new answers. Ten Opus graders and ten Sonnet tracers did the work; the trigger set was rerun three times per prompt for each model. Report: `meta/evals/results/iteration-2.md`.
+- Targets, Sonnet then Opus:
+  - Target page within 3 reads: 98% and 98% (iteration 1: 52% and 70%).
+  - Points: with_skill 0.94 and 0.94; raw_grep 0.88 and 0.92; no_skill 0.64 and 0.70.
+  - Triggers: 20/20 and 20/20 (iteration 1: 19/20 and 18/20).
+  - All six target rows pass.
+- How firm the score win is:
+  - Grader noise, measured on the 200 carried baseline answers graded twice: 2–10% of point verdicts changed, and each config's mean moved by at most 0.02.
+  - The report now shows paired per-task differences with a seeded bootstrap 95% interval.
+  - With_skill beats no_skill clearly for both models (+0.30 and +0.24).
+  - Sonnet beats raw_grep too: +0.058, CI +0.030 to +0.091, 21 wins and 4 losses.
+  - **Opus beats raw_grep only narrowly:** +0.023, CI −0.005 to +0.053, 18 wins and 9 losses. Iteration 1 had −0.001. The target holds on the mean, but the margin is within noise. Opus already does well from the raw chapters with grep, so the wiki's advantage for Opus is cost and navigation more than correctness.
+- Traced share of with_skill claims: Sonnet 82% (iteration 1: 75%), Opus 75% (76%). The tracers' untraced themes are mostly guidance the book does not have: CLDR plural categories, `UndoManager` observability, `sensoryFeedback` trigger rules, simctl shutdown and boot, SwiftData with CKSyncEngine, `SubscriptionStoreView`, the 44 pt hit target, and SwiftUI's `navigationBarDrawer`. The wiki cannot add these without a book page, so they stay out. Notes: `meta/work/eval-analysis/iteration-2/notes.md` (gitignored).
+- Regressions to watch:
+  - Gap honesty for with_skill fell: Sonnet 100% → 82% honest, Opus 82% → 64%. Opus's since_book mentions fell from 100% to 91%.
+  - These rest on a handful of gap and since-book items per config, so they are noisy. A likely cause is the new SKILL.md stop rule ("answer from a topic, api or tool page"): runs read fewer pages and miss more `**Not in the book:**` bullets.
+  - Listed in backlog.md as a follow-up for the next skill change.
+- Supervisor corrections:
+  - b05: removed an error whose stated reason was "no iOS 27 exists"; per facts.md, iOS 27 shipped in 2026.
+  - b08: the grader left iOS 27 dates as non-errors, which is right.
+- Tools: `eval_runs.py` gained `carry` and `trace-prep --configs`, and `report` now prints paired differences (`paired_difference`). 77 tests in `tests/test_eval_runs.py`. AGENTS.md "Evaluate the skill" now describes the run, grade, trace, report and analyze steps (steps 5–8).
+- Caveat: SKILL.md's new task-table rows follow the eval topics. They are written as general features, but iteration 2 is not a held-out test of them. A future eval should add tasks the routing table was not tuned on.

@@ -46,5 +46,5 @@ Accessibility focus marks the element that VoiceOver, Switch Control and similar
 <!-- generated:derived -->
 - [Accessibility focus](../wiki/accessibility-focus.md) · topic · pp.126-128, pp.130-133
 - [Running actions when an element gains focus](../wiki/actions-on-accessibility-focus.md) · topic · pp.130-131
-- [AccessibilityFocusState](../wiki/accessibilityfocusstate.md) (updated) · api · pp.128-130, pp.134-136
+- [AccessibilityFocusState](../wiki/accessibilityfocusstate.md) (updated) · api · pp.128-131, pp.134-136
 <!-- /generated:derived -->

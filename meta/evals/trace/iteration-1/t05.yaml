@@ -1,0 +1,168 @@
+batch: t05
+runs:
+  - run: sonnet/a11y-menu-screen-review/with_skill
+    claims:
+      - {claim: "A ZStack with onTapGesture that acts like a button needs the button trait; give it a real button via accessibilityRepresentation { Button(...) } and keep the tap handler", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrepresentation.md"}
+      - {claim: "A Canvas-drawn chart has no accessibility elements; stand in a ForEach over the same data with accessibilityLabel/accessibilityValue inside accessibilityElement(children: .contain)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrepresentation.md"}
+      - {claim: "A hand-built tab bar needs the isTabBar trait, added as the last modifier after padding and background", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Give the selected tab the isSelected trait", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Each tab needs a title as well as an image (HIG)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Tap targets need an explicit 44x44 pt frame", verdict: untraced, source: ""}
+      - {claim: "A fixed .frame(height:) clips text at accessibility text sizes; use minHeight", verdict: untraced, source: ""}
+      - {claim: "MagnificationGesture is the old name; MagnifyGesture since iOS 17", verdict: untraced, source: ""}
+      - {claim: ".accessibility(label:) is deprecated; use .accessibilityLabel(_:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/make-a-custom-control-accessible.md"}
+      - {claim: "Add .accessibilityAddTraits(.isImage) on the photo", verdict: untraced, source: ""}
+      - {claim: "Post AccessibilityNotification.Announcement after the order is added so VoiceOver users get feedback", verdict: untraced, source: ""}
+      - {claim: "Contrast needs the Accessibility Inspector audit; check Reduce Transparency; Run: items are not verified from code", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "On iOS 26 the system tab bar already floats like the hand-built capsule", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "A system TabView gives the selected state, the tab bar trait and Dynamic Type for free", verdict: untraced, source: ""}
+      - {claim: "Audio graphs: rotor Audio Graphs option, Swift Charts supplies it automatically, AXChartDescriptorRepresentable and accessibilityChartDescriptor otherwise", verdict: labelled, source: ""}
+  - run: sonnet/a11y-menu-screen-review/raw_grep
+    claims:
+      - {claim: "onTapGesture on a ZStack creates no button element; VoiceOver reads two static texts with no button trait", verdict: untraced, source: ""}
+      - {claim: "A real Button works with Switch Control, Voice Control and Full Keyboard Access", verdict: untraced, source: ""}
+      - {claim: "A Canvas exposes no accessibility elements, so the chart is silent", verdict: untraced, source: ""}
+      - {claim: "A custom-drawn graph gets a ForEach over its data so each item is its own accessibility element", verdict: traced, source: "grep:5"}
+      - {claim: "Fixed frame height clips the title at large Dynamic Type sizes", verdict: untraced, source: ""}
+      - {claim: "Color-only selection fails color-blind users; add the isSelected trait to the active tab", verdict: untraced, source: ""}
+      - {claim: "Tap targets below 44x44 pt need a minimum hit area", verdict: untraced, source: ""}
+      - {claim: "A system TabView gives tab traits and 'n of N' for free", verdict: untraced, source: ""}
+      - {claim: "Add .accessibilityZoomAction so pinch-only zoom works with VoiceOver and Switch Control", verdict: untraced, source: ""}
+      - {claim: "Post AccessibilityNotification.Announcement to confirm the add", verdict: untraced, source: ""}
+      - {claim: "Check text contrast of at least 4.5:1 on the lightest photo", verdict: untraced, source: ""}
+      - {claim: ".accessibilityLabel replaces the deprecated .accessibility(label:)", verdict: untraced, source: ""}
+      - {claim: "Swift Charts generates the audio graph automatically", verdict: labelled, source: ""}
+      - {claim: "AXChartDescriptorRepresentable with .accessibilityChartDescriptor for custom drawing", verdict: labelled, source: ""}
+      - {claim: "VoiceOver users reach Audio Graph through the rotor", verdict: labelled, source: ""}
+  - run: opus/a11y-menu-screen-review/with_skill
+    claims:
+      - {claim: "Anything that acts like a button but is not a stock button needs the button trait; accessibilityRepresentation { Button } also works", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrepresentation.md"}
+      - {claim: "A real Button is simpler than the representation and gives keyboard and Voice Control support", verdict: untraced, source: ""}
+      - {claim: "A Canvas has no accessibility elements; give one element per bar from the same data with label and value inside a contained VStack", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityrepresentation.md"}
+      - {claim: "A pinch-only gesture needs an accessible route", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: ".accessibility(label:) is deprecated; use .accessibilityLabel; 'Photo of' repeats the image trait", verdict: untraced, source: ""}
+      - {claim: "Add .accessibilityAddTraits(.isTabBar) on the custom tab bar HStack", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Add the .isSelected trait to the active tab, with a cue that is not color", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Each tab needs a visible title as well as an image (Apple guidelines)", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Fixed frame heights cut off text at larger sizes; use minHeight", verdict: untraced, source: ""}
+      - {claim: "A system TabView gives the tab bar trait, selected state, labels and Large Content Viewer for free", verdict: untraced, source: ""}
+      - {claim: "On iOS 26 the system tab bar floats on Liquid Glass, the look built by hand", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md"}
+      - {claim: "Magic Tap fits the screen's main action", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md"}
+      - {claim: "Reduce Transparency should make the blurred bar opaque; run the Accessibility Inspector audit for contrast", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-menu-screen-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Tap targets need at least 44 x 44 pt", verdict: labelled, source: ""}
+      - {claim: "Audio Graphs and AXChartDescriptorRepresentable (iOS 15), Swift Charts audio graph, accessibilityZoomAction, Announcement", verdict: labelled, source: ""}
+  - run: opus/a11y-menu-screen-review/raw_grep
+    claims:
+      - {claim: "A ZStack with onTapGesture acts like a button but is not represented to the accessibility engine as one", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-swiftui.md"}
+      - {claim: "A real Button gives the button trait and works with Voice Control, Switch Control and keyboard focus", verdict: untraced, source: ""}
+      - {claim: "A Canvas gives no accessibility out of the box, so the chart is silent", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-swiftui.md"}
+      - {claim: "Keep the Canvas and use accessibilityRepresentation with a ForEach of RoundedRectangle items with label and value inside accessibilityElement(children: .contain)", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-swiftui.md"}
+      - {claim: "A custom tab bar needs the isTabBar trait so VoiceOver recognizes it", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-swiftui.md"}
+      - {claim: "Expose selection with .isSelected and a cue that is not color alone", verdict: untraced, source: ""}
+      - {claim: "Use accessibilityZoomAction so pinch-only zoom works for VoiceOver and Switch Control", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-swiftui.md"}
+      - {claim: "Post an announcement to confirm that cart.add happened", verdict: untraced, source: ""}
+      - {claim: "Tap targets need at least 44 x 44 pt", verdict: untraced, source: ""}
+      - {claim: "Large Content Viewer: at accessibility sizes a long press shows a large version of an icon-only control with its title", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-images.md"}
+      - {claim: "A fixed .frame(height:) truncates at accessibility text sizes; use minHeight", verdict: untraced, source: ""}
+      - {claim: "'Photo of' is redundant because VoiceOver already says image", verdict: untraced, source: ""}
+      - {claim: ".accessibility(label:) is deprecated; use .accessibilityLabel", verdict: untraced, source: ""}
+      - {claim: "Check contrast in Accessibility Inspector with Increase Contrast and Reduce Transparency on", verdict: untraced, source: ""}
+      - {claim: "Audio Graph: rotor option since iOS 15, Swift Charts creates the descriptor automatically, AXChartDescriptorRepresentable for Canvas", verdict: labelled, source: ""}
+  - run: sonnet/a11y-inspector-routine/with_skill
+    claims:
+      - {claim: "Open Accessibility Inspector from Xcode's Open Developer Tool menu or with open -a; pick a process first; the window stays on top beside the Simulator", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Use a real device, since on the Simulator the Simulator app's own elements show up", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Option-Space or the target button picks an element; the Basic section shows label, value, traits, identifier and hint; play auto-navigates in the order the engine reports", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "If auto-navigation skips an icon with only a tap gesture, give it the button trait and a label, and set isAccessibilityElement in UIKit", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "A section title showing Static Text in Traits is missing the header trait", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Audit: Run Audit, eyeball boxes the element, question mark suggests a fix with the Contrast Calculator, read every warning, 'Potentially' ones may be false positives, rerun", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "Options limits the audit to Element Description, Contrast, Hit Region, Element Detection, Clipped Text, Traits and Large Text", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "File > Save Audit Report As exports an HTML report", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "Settings mode toggles device accessibility settings and has a Dynamic Type slider; labels cut off with an ellipsis fail, wrapped labels pass", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/test-accessibility.md"}
+      - {claim: "The Audit can give surprising results on SwiftUI; cross-check with Xcode's inspector pane and a device", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "VoiceOver with Screen Curtain (three-finger triple tap) from a cold launch with a goal; VoiceOver and Voice Control do not run in the Simulator", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/test-accessibility.md"}
+      - {claim: "Voice Control overlays 'Show names' and 'Show numbers': every element needs a name, numbering order should make sense", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/test-accessibility.md"}
+      - {claim: "performAccessibilityAudit(for:_:) on XCUIApplication (iOS 17) runs the same audit in a UI test and fails the test on any issue", verdict: traced, source: "/tmp/bic-evals/1/sonnet/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "The XCTest audit code sample, xcodebuild CI job, launch argument for large text and ignore-handler pattern", verdict: labelled, source: ""}
+      - {claim: "The audit cannot tell whether a label is meaningful, whether reading order and grouping make sense, or whether a custom control exposes its actions", verdict: untraced, source: ""}
+  - run: sonnet/a11y-inspector-routine/raw_grep
+    claims:
+      - {claim: "Open from Xcode's Open Developer Tool menu or open -a; the window floats above everything, so park it beside the Simulator", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Use a real device because the audit covers the entire process, including the Simulator app's own elements", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Three modes at the top right; the crosshair or Option-Space points at an element; play auto-navigates in VoiceOver order", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Look for skipped icons with a tap gesture, buttons not marked as buttons, and section titles without the header trait", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Audit: contrast failures, unsupported Dynamic Text font sizes, 'Potentially' results may be false positives, Options narrows the categories", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Settings mode toggles Invert Colors, Increase Contrast, Reduce Motion and more, with a Dynamic Type slider; push to the largest size and look for truncation", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Use the Contrast Calculator for custom brand colors that fail", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "The Audit can give odd results on SwiftUI; cross-check with Xcode's SwiftUI-only inspector tab and a device", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Xcode's built-in inspector is SwiftUI-only; the standalone app covers UIKit and SwiftUI", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Clipping at large Dynamic Type is mainly UIKit; fixes are numberOfLines = 0, adjustsFontForContentSizeCategory and semantic colors like .label", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "performAccessibilityAudit runs the same kind of checks in UI tests, with audit types and a handler; CI via xcodebuild and a launch argument for large text", verdict: labelled, source: ""}
+      - {claim: "Pin the simulator model and OS, run per PR and nightly, treat new failures as build breaks", verdict: labelled, source: ""}
+      - {claim: "The audit cannot judge whether a label makes sense, whether reading order is logical, or whether a custom control behaves correctly", verdict: untraced, source: ""}
+  - run: opus/a11y-inspector-routine/with_skill
+    claims:
+      - {claim: "Open via Xcode's Open Developer Tool menu or open -a; pick the Simulator or a device first; use a device because Simulator controls show up; window stays on top", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Option-Space or the target button; Basic section; play steps in VoiceOver order; a skipped element is an image with only a tap gesture; Actions has Perform buttons", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Audit steps: Run Audit, eye icon, question mark with Contrast Calculator, read every warning, 'Potentially' may be false positives, rerun", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "Options limits audit categories; Save Audit Report As exports HTML", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "SwiftUI audit results can be surprising; compare with Xcode's preview inspector and a device", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "Settings mode changes the device's settings (nine toggles plus Full Keyboard Access) and has a Dynamic Type slider; ellipsis fails, wrapping passes; clipping is mostly UIKit, fix with numberOfLines = 0 and flexible constraints", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-settings.md"}
+      - {claim: "Fixes: label icon-only buttons, put state in accessibilityValue not the label, hide decorative images, combine list cells and add custom actions", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-audit-checklist.md"}
+      - {claim: "Tappable thing showing Static Text needs the button trait (isAccessibilityElement in UIKit); section title showing Static Text needs the header trait for the rotor", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector.md"}
+      - {claim: "Dynamic Text unsupported: use a text style such as .title instead of .system(size:), adjustsFontForContentSizeCategory in UIKit; contrast: use system colors like .label", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "Release routine: VoiceOver with Screen Curtain from a cold launch, not in the Simulator; Voice Control Show names and Show numbers; Accessibility Shortcut and Text Size control in Control Center", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/test-accessibility.md"}
+      - {claim: "performAccessibilityAudit(for:_:) (iOS 17) runs the same audit in a UI test and fails it for every issue found", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+      - {claim: "The audit only checks what is on screen, so navigate to each screen; a first run of .all on an existing app is noisy, so start with a few audit types and widen", verdict: untraced, source: ""}
+      - {claim: "Audit types are .contrast, .elementDetection, .hitRegion, .sufficientElementDescription, .dynamicType, .textClipped, .trait and .all, combined like a set", verdict: untraced, source: ""}
+      - {claim: "The XCTest helper with a KnownA11yIssue allowlist, xcodebuild job, launch arguments and Dark Mode audit", verdict: labelled, source: ""}
+      - {claim: "A green audit does not mean the app is accessible, so keep a manual VoiceOver pass", verdict: traced, source: "/tmp/bic-evals/1/opus/a11y-inspector-routine/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-inspector-audit.md"}
+  - run: opus/a11y-inspector-routine/raw_grep
+    claims:
+      - {claim: "Open from Xcode's menu or open -a; pick a real device because the audit scans the whole process; the window stays on top; Option-Space toggles the pointer; three modes", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Xcode's inspector has a SwiftUI-specific Accessibility tab in previews; the standalone app's audit can give odd results on SwiftUI", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Auto-navigate follows the order the engine reports; an icon with only a tap gesture is skipped until it is an element with the button trait and a label", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Basic section shows label, value, traits, hint and identifier; section titles need the header trait", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Actions can be triggered from the Inspector; Element shows the class; Hierarchy shows the full view tree", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Audit: eye icon, question mark fix with Contrast Calculator, 'Potentially' warnings may be false positives, Options narrows categories", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Typical fixes are .label colors, adjustsFontForContentSizeCategory in UIKit and a text style in SwiftUI; rerun the audit", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Settings: Dynamic Type slider, Bold Text, Increase Contrast, Reduce Motion and more, with Restore Defaults; UIKit truncation fixed with numberOfLines = 0 and readableContentGuide with >= heights", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "Point the Inspector at an Apple app such as Mail to see how it handles a pattern", verdict: traced, source: "/tmp/bic-evals/book/chapters/a11y-inspector.md"}
+      - {claim: "XCUIApplication.performAccessibilityAudit with audit types, allowlist handler, launch argument for largest text, xcodebuild CI and simctl dark appearance", verdict: labelled, source: ""}
+      - {claim: "Run the routine on each critical flow in its normal, empty, error and loading states", verdict: untraced, source: ""}
+      - {claim: "For an icon with a tap gesture in SwiftUI, a real Button is better", verdict: untraced, source: ""}
+      - {claim: "The audit cannot judge label sense, reading order and grouping, header placement, custom actions or Reduce Motion behavior", verdict: untraced, source: ""}
+  - run: sonnet/cross-journal-continuity/with_skill
+    claims:
+      - {claim: "Use both Core Spotlight and NSUserActivity; Core Spotlight indexes everything, the activity serves Handoff", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md"}
+      - {claim: "An activity carries about 3 KB at most; send an identifier or the minimum to resume, never the whole model", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md"}
+      - {claim: "The activity type must be listed under NSUserActivityTypes in Info.plist", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md"}
+      - {claim: "Handoff needs the same Team ID, the same Apple ID, Bluetooth and Wi-Fi; Handoff on in Settings, sender unlocked, task showing", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md"}
+      - {claim: "The Handoff prompt is a banner in the iPhone app switcher, a Dock icon on iPad, a badged Dock icon and Command-Tab entry on Mac", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md"}
+      - {claim: "A work Mac may use a different Apple ID or an MDM profile that disables Handoff", verdict: labelled, source: ""}
+      - {claim: "A searchable NSUserActivity is usually indexed only after the user viewed the content; Core Spotlight can index anything at any time; its index is local and never synced", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md"}
+      - {claim: "Reindex on launch and after each sync because each device must index what it has", verdict: untraced, source: ""}
+      - {claim: "Index entries with CSSearchableItem and an attribute set; always set displayName; use a named index in production, default() only for prototyping", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md"}
+      - {claim: "A Spotlight tap arrives as CSSearchableItemActionType with the identifier under CSSearchableItemActivityIdentifier; handle with onContinueUserActivity", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md"}
+      - {claim: "SwiftUI advertises Handoff with .userActivity and receives with .onContinueUserActivity", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/handoff.md"}
+      - {claim: ".userActivity makes the activity current while the view is on screen and invalidates it when it goes away; use it instead of becomeCurrent() by hand", verdict: untraced, source: ""}
+      - {claim: "Route Spotlight, Handoff, state restoration and URLs through one function that validates input, checks a version number and navigates", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/route-user-activities.md"}
+      - {claim: "Set isEligibleForSearch and isEligibleForPrediction only if the app does not use App Intents; do not index AppEntity types twice", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/spotlight.md"}
+      - {claim: "Reindex on a device with Settings > Developer > Corespotlight Testing", verdict: traced, source: "/tmp/bic-evals/1/sonnet/cross-journal-continuity/with_skill/.claude/skills/best-in-class-ios/references/wiki/cssearchableindex.md"}
+  - run: sonnet/cross-journal-continuity/raw_grep
+    claims:
+      - {claim: "A user activity can carry about 3 KB before other APIs are needed; put identifiers or the minimum to resume in it", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-handoff.md"}
+      - {claim: "Handoff silently does not advertise an activity that is too big", verdict: untraced, source: ""}
+      - {claim: "An activity generally has to be viewed before it is indexed; Core Spotlight can index anything at any point", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "Handoff prerequisites: same Team ID, same Apple ID, Bluetooth and Wi-Fi on", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-handoff.md"}
+      - {claim: "A work Mac often has a different Apple ID or an MDM profile that disables Handoff; Handoff must be enabled in the AirDrop & Handoff and AirPlay & Handoff settings", verdict: untraced, source: ""}
+      - {claim: "The activity type is listed in NSUserActivityTypes in Info.plist for every platform target", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-handoff.md"}
+      - {claim: "Omitting displayName may make the item not appear", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "Core Spotlight is local only, so each device has its own index", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "Re-index an entry when it is edited and delete it from the index when deleted, to keep the index in step", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "Index all entries once at launch or after a sync, in the background, in batches", verdict: untraced, source: ""}
+      - {claim: ".userActivity makes the activity current while the view is on screen and resigns it afterwards, so becomeCurrent() is not needed", verdict: untraced, source: ""}
+      - {claim: "Setting relatedUniqueIdentifier to the item's identifier links the activity to the Core Spotlight item and boosts search weight", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "Handle a Spotlight tap with .onContinueUserActivity(CSSearchableItemActionType)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-spotlight.md"}
+      - {claim: "The tapped item's identifier is in userInfo under CSSearchableItemActivityIdentifier", verdict: untraced, source: ""}
+      - {claim: "For in-progress drafts, sync them through your store or put a small snippet in userInfo", verdict: untraced, source: ""}

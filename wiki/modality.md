@@ -10,7 +10,7 @@ sources: [design-modality pp.492-495, design-modality pp.498-501, design-modalit
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Modality
@@ -77,4 +77,5 @@ The VoiceOver side of the exit (the escape gesture and the close button) is on [
 - [Dismissing modals with VoiceOver](accessible-modal-dismissal.md): the escape gesture and an exit that works without sight
 - [Navigation structure](navigation-structure.md): hierarchical, flat and experience-driven navigation
 - [In-app browsing with Safari](safari-view-controller.md): showing web pages in the Safari view controller
+- [Navigation on iPad](navigation-on-ipad.md): the iPad structure the book asks you to consider, a split view with a sidebar at regular width
 - Playbooks and checklists that use this page: [Design review checklist](design-review-checklist.md), [Choose navigation and bars for an app](choose-navigation-and-bars.md)

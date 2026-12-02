@@ -1,0 +1,466 @@
+batch: t02
+runs:
+- run: sonnet/a11y-form-error-focus/with_skill
+  claims:
+  - claim: In SwiftUI move VoiceOver focus with @AccessibilityFocusState bound through accessibilityFocused(_:equals:) to the error text and to the code field
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: Never pass a SwiftUI view to UIAccessibility.post(notification:argument:); the app will likely crash
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: Move VoiceOver focus yourself only when nearly everyone would go there next (the error after a failed submit)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: Assign focus after the error Text exists, so defer it one run-loop turn with DispatchQueue.main.async
+    verdict: untraced
+    source: ''
+  - claim: 'Reset the focus state to nil first so a repeated failure re-triggers focus (answer: my addition, not in the book)'
+    verdict: labelled
+    source: ''
+  - claim: 'Alternative: speak the error with AccessibilityNotification.Announcement(message).post() and leave focus where it is'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: Use an announcement or a focus move, not both, or VoiceOver reads the error twice
+    verdict: untraced
+    source: ''
+  - claim: Red text alone is not enough for users with color-vision differences; add an icon or an 'Error:' prefix
+    verdict: untraced
+    source: ''
+  - claim: A new screen focuses its first element, often the back button; override only if that element does not help orient the user
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: The book's sample waits 0.35 s before assigning focus on appear without saying why; test whether a shorter delay works
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: 'iOS 26: accessibilityDefaultFocus names where VoiceOver lands when the scene appears, no delay; check deployment target, keep onAppear as fallback (exact signature flagged unverified)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: Pass a plain string, not a view, to .screenChanged for spoken context
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: 'Test with VoiceOver on a device: trigger each change and listen for where focus lands'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+- run: opus/a11y-form-error-focus/with_skill
+  claims:
+  - claim: In SwiftUI use @AccessibilityFocusState with a Hashable enum and accessibilityFocused(_:equals:); assigning the case moves focus
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: Passing a SwiftUI view as the argument of UIAccessibility.post crashes ('SwiftValue is not a known serializable element')
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: Move focus yourself only when nearly everyone would go there next
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: 'Focus beats an announcement alone: the user can swipe back to re-hear the error and the next swipe lands on the email field'
+    verdict: untraced
+    source: ''
+  - claim: The error Text does not exist yet in the update that sets errorMessage, which is why focus is assigned later
+    verdict: untraced
+    source: ''
+  - claim: The book's sample uses a 0.35 s delay without explaining it; test whether a shorter delay works
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: 'Set the focus state to nil first, then to .error, so an identical repeat error re-triggers (answer: own experience, untested)'
+    verdict: labelled
+    source: ''
+  - claim: iOS 17+ AccessibilityNotification.Announcement(error).post() speaks a message; use it for status messages while a request runs, then move focus when done
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: 'Per-field errors: focus the first failed field and give it accessibilityHint(error) (answer: own suggestion, not in the book)'
+    verdict: labelled
+    source: ''
+  - claim: 'Plain @AccessibilityFocusState follows VoiceOver, Switch Control and others; @AccessibilityFocusState(for: .voiceOver) limits it to VoiceOver'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: On a new screen ask whether the first focused element (the back button) helps orient the user; if not, point focus at the code field
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: 'iOS 26 accessibilityDefaultFocus(_:_:) names the element VoiceOver lands on first when the view appears; Apple mentions no delay; use #available with the onAppear fallback'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-form-error-focus/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibilityfocusstate.md
+  - claim: 'VoiceOver focus and keyboard focus are separate; @FocusState brings up the keyboard (answer: own knowledge, not from the book)'
+    verdict: labelled
+    source: ''
+  - claim: Put the explanatory text before the field so a user who swipes back hears what the code is for
+    verdict: untraced
+    source: ''
+  - claim: Give the error Text an accessibilityLabel prefixed with 'Error:'
+    verdict: untraced
+    source: ''
+- run: sonnet/a11y-flashcard-paging/with_skill
+  claims:
+  - claim: A custom paging view must override accessibilityScroll(_:), add the .causesPageTurn trait and post .pageScrolled
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: VoiceOver pages with a three-finger swipe; with .causesPageTurn read-all moves on to the next card
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: Return false from accessibilityScroll on the first and last card; the system relies on the result
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: Pass .pageScrolled a position string rather than nil; posting the same string again tells the user the bounds are reached
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: 'VoiceOver sends .next when read-all finishes a causesPageTurn element (answer: Apple, from memory); handle .next, .previous, .left, .right'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: An icon-only button needs an accessibilityLabel even on a real UIButton; a hint is optional and only where it helps
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-labels-hints-values.md
+  - claim: A plain UIView popup that imitates a modal needs accessibilityViewIsModal = true so VoiceOver ignores the views beneath
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md
+  - claim: Give VoiceOver users a visible Close button and override accessibilityPerformEscape() (two-finger Z), returning true
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md
+  - claim: Set the dimmer view's isAccessibilityElement to false
+    verdict: untraced
+    source: ''
+  - claim: After presenting the popup post .screenChanged with the tip, on dismissal .layoutChanged with the lightbulb; never pass a SwiftUI view as the argument
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: For a modal loading indicator post an announcement when the sync starts and another (or move focus) when it ends
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: 'Announcements interrupt speech by default; control it with an attributed string and accessibilitySpeechAnnouncementPriority (answer: Apple, from memory)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: Observe announcementDidFinishNotification and check the success flag to act after the announcement
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: Test with Screen Curtain and run Accessibility Inspector's audit for unlabeled elements
+    verdict: untraced
+    source: ''
+  - claim: 'Voice Control users may need accessibilityUserInputLabels on the lightbulb (answer: listed under ''Not covered'', unchecked)'
+    verdict: labelled
+    source: ''
+- run: opus/a11y-flashcard-paging/with_skill
+  claims:
+  - claim: A custom view that pages must handle the three-finger swipe with accessibilityScroll(_:), the .causesPageTurn trait and the .pageScrolled notification
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: Never make a gesture the only way to move around
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md
+  - claim: A tap-outside popup needs accessibilityViewIsModal = true (else VoiceOver reads the views behind), an accessibilityPerformEscape() override and a visible Close button
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-modal-dismissal.md
+  - claim: Pan handler and accessibility override call the same methods; override accessibilityActivate() so a gesture-only action works
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md
+  - claim: accessibilityScroll must return false at the first or last card; VoiceOver relies on it
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: Pass .pageScrolled the new position string; the same string again tells the user the end is reached
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: VoiceOver sends .next when it finishes reading a .causesPageTurn element
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-scrolling.md
+  - claim: 'Custom actions ''Next card''/''Previous card'', card word in the pageScrolled string and .accessibilitySpeechLanguage tagging (answer: my own additions)'
+    verdict: labelled
+    source: ''
+  - claim: 'Consider visible Previous/Next buttons: the HIG asks for onscreen alternatives to gestures, which also helps Voice Control and limited dexterity'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessible-gesture-controls.md
+  - claim: Set dimmingView.isAccessibilityElement = false
+    verdict: untraced
+    source: ''
+  - claim: Post .screenChanged with the tip text when it appears (a view covering the screen) and .layoutChanged with the lightbulb button on dismissal
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/screen-change-notifications.md
+  - claim: accessibilityViewIsModal only hides sibling views, so add the overlay to the window to cover nav and tab bars; or present the tip as a view controller with .overFullScreen
+    verdict: untraced
+    source: ''
+  - claim: The icon-only lightbulb button needs an accessibilityLabel
+    verdict: untraced
+    source: ''
+  - claim: For a modal loading indicator the usual advice is an announcement; when the sync ends announce the result or move focus
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-flashcard-paging/with_skill/.claude/skills/best-in-class-ios/references/wiki/voiceover-announcements.md
+  - claim: An announcement posted right after .screenChanged could cut off one or the other
+    verdict: untraced
+    source: ''
+- run: sonnet/a11y-dynamic-type-review/with_skill
+  claims:
+  - claim: A custom font such as AvenirNext-Heavy at 20 pt ignores Dynamic Type; scale it with UIFontMetrics scaledFont(for:) and set adjustsFontForContentSizeCategory
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md
+  - claim: Keep a custom font for titles and headers only
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-custom-fonts.md
+  - claim: preferredFont(forTextStyle:) without adjustsFontForContentSizeCategory has the right size when built, then ignores later changes
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type.md
+  - claim: Labels whose text can grow need numberOfLines = 0 so they do not truncate
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md
+  - claim: Flip a side-by-side stack to a vertical axis at accessibility sizes, deciding with isAccessibilityCategory and not individual text styles
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: Re-run the axis switch on size changes with registerForTraitChanges on UITraitPreferredContentSizeCategory
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: A fixed-size container (64x24 pill, fixed corner radius) does not grow with its text; sizes taken from the text should scale
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/uifontmetrics.md
+  - claim: Size the badge from its label with padding and derive the corner radius from the height
+    verdict: untraced
+    source: ''
+  - claim: A small static About screen clips at large sizes; put it in a scroll view
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: 'Constrain content to the scroll view''s contentLayoutGuide and use frameLayoutGuide for the frame (answer: from Apple docs)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: Labels with a text style and adjustsFontForContentSizeCategory follow size changes themselves
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type.md
+  - claim: The cell needs the table view's rowHeight = UITableView.automaticDimension to self-size
+    verdict: untraced
+    source: ''
+  - claim: UIFont(name:) returns nil if the font is not bundled, so add a ?? system font fallback
+    verdict: untraced
+    source: ''
+  - claim: Test on the smallest iPhone at the largest accessibility size and change the size in Control Center while the screen is open
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md
+  - claim: White text on .systemOrange has low contrast
+    verdict: untraced
+    source: ''
+- run: opus/a11y-dynamic-type-review/with_skill
+  claims:
+  - claim: A custom font must be scaled with UIFontMetrics(forTextStyle:).scaledFont(for:) and needs adjustsFontForContentSizeCategory = true
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md
+  - claim: UIFont(name:) returns nil for a wrong font name and the label silently falls back to the 17 pt system font, which does not scale
+    verdict: untraced
+    source: ''
+  - claim: preferredFont without adjustsFontForContentSizeCategory gives the right size at creation and never changes after
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type.md
+  - claim: Labels whose text can grow use numberOfLines = 0 (name, duration, About title and version)
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-checklist.md
+  - claim: Flip the UIStackView axis to vertical when isAccessibilityCategory is true, and set it at creation as well as on change
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: Badge size should come from the label plus padding scaled with UIFontMetrics.scaledValue(for:), updated whenever the size changes
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/uifontmetrics.md
+  - claim: Set the badge corner radius to bounds.height / 2 in layoutSubviews so it stays a pill
+    verdict: untraced
+    source: ''
+  - claim: Small static About screens clip at large sizes; put the content in a UIScrollView
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: registerForTraitChanges -> setNeedsLayout in About is unnecessary; Auto Layout re-lays out by itself when label sizes change
+    verdict: untraced
+    source: ''
+  - claim: The app icon does not need to grow; image scaling is for icons that help navigate or explain an action
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Use the view's traitCollection rather than UIApplication.shared.preferredContentSizeCategory; the two can differ when traits are overridden
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: 'Scroll view: pin content to contentLayoutGuide and use frameLayoutGuide (answer: standard Auto Layout, not from the guide)'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-layout.md
+  - claim: 'iOS 18+: UIKit picks up size changes in layoutSubviews by itself'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type-uikit.md
+  - claim: Run the Accessibility Inspector audit ('Dynamic Text font sizes are unsupported'); change size from Control Center; check smallest iPhone at largest size
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-dynamic-type-review/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type.md
+  - claim: VoiceOver reads the badge as 'fire, 12'; give it an accessibilityLabel such as '12-day streak'
+    verdict: untraced
+    source: ''
+- run: sonnet/a11y-icon-scaling/with_skill
+  claims:
+  - claim: Glyphs and icons that show what something does or where a tap leads are candidates for scaling; the book has no cut-and-dried rule
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: 'Leave the merchant photo out of image adjusting (answer: my judgment, not a wiki rule)'
+    verdict: labelled
+    source: ''
+  - claim: Tab bar icons stay small; Apple reserves the large content viewer for items that must stay small, such as tab bar buttons; touch and hold shows the glyph large with its title
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Ship vector artwork (PDF) in the asset catalog with Preserve Vector Data and Single Scale, and set adjustsImageSizeForAccessibilityContentSizeCategory = true
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: equalToConstant keeps the icon at 24x24 at every size; use greaterThanOrEqualToConstant
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: On a UIButton use setImage(_:for:); a background image does not scale and image insets stay fixed
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Do not adopt the protocol on custom controls; use UIFontMetrics for anything else
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Icons probably do not change below the accessibility sizes (code comment); unverified on a device, so test
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: 'To track every size step use UIFontMetrics scaledValue(for: 24) and update the constraint in traitCollectionDidChange'
+    verdict: untraced
+    source: ''
+  - claim: A custom bar opts in with showsLargeContentViewer, largeContentImage and a UILargeContentViewerInteraction on the container
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: For UIBarButtonItem set largeContentSizeImage; when nil UIKit scales the item's image
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: UIKit .tabBar trait goes on the container; an element with it returns false for isAccessibilityElement
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md
+  - claim: Label each tab and mark the selected one
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md
+  - claim: Switch the row's stack to vertical at accessibility sizes via isAccessibilityCategory and keep the icon top-aligned
+    verdict: untraced
+    source: ''
+  - claim: Test via Settings > Accessibility > Display & Text Size > Larger Text > Larger Accessibility Sizes or Xcode environment overrides
+    verdict: untraced
+    source: ''
+- run: opus/a11y-icon-scaling/with_skill
+  claims:
+  - claim: Scale the category icons (they sit beside text; Apple scales similar icons); a photo is no vector icon, and image adjusting is for images with vector data
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: 'At accessibility sizes consider shrinking the merchant photo or letting it scroll away (answer: my own suggestion)'
+    verdict: labelled
+    source: ''
+  - claim: Tab bar icons stay small; the large content viewer is for controls that must stay small, tab bar buttons the main example; long press shows a large icon and title
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: 'equalToConstant: 24 pins the icon at every size; use greaterThanOrEqualToConstant'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Use vector PDFs with Preserve Vector Data and Single Scale; set adjustsImageSizeForAccessibilityContentSizeCategory = true (UIImageView, UIButton, NSTextAttachment adopt it) and keep a content mode that allows scaling
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Image adjusting acts only at accessibility sizes; the icon stays 24 pt from xSmall to xxxLarge
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: To grow at every size use UIFontMetrics scaledValue(for:), which runs once, so recompute it on size change
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/uifontmetrics.md
+  - claim: Do not combine a scaledValue constraint with adjustsImageSizeForAccessibilityContentSizeCategory; the two compete
+    verdict: untraced
+    source: ''
+  - claim: 'registerForTraitChanges needs iOS 17, and isSelected for the selected state (answer: own additions, not from the guide)'
+    verdict: labelled
+    source: ''
+  - claim: One UILargeContentViewerInteraction on the bar, not per button, lets the user slide between tabs and lift to select
+    verdict: untraced
+    source: ''
+  - claim: 'Large content viewer API names: showsLargeContentViewer, largeContentImage, and largeContentSizeImage on bar items'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/image-scaling-for-accessibility-sizes.md
+  - claim: Put the .tabBar trait on the container (isAccessibilityElement false) and give every tab a label
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-icon-scaling/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-tab-bar-accessibility.md
+  - claim: UILargeContentViewerInteraction.gestureRecognizerForExclusionRelationship resolves conflicts with the bar's own gestures
+    verdict: untraced
+    source: ''
+  - claim: Switching back to UITabBarController gets the large content viewer and tab trait for free
+    verdict: untraced
+    source: ''
+  - claim: Give the merchant photo an accessibilityLabel or set isAccessibilityElement = false if decorative
+    verdict: untraced
+    source: ''
+- run: sonnet/a11y-onboarding-motion/with_skill
+  claims:
+  - claim: 'Skip the .if extension: its two branches are different view types, so identity changes and animations fall back to a fade; keep one modifier chain with inert values'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md
+  - claim: Lay out in the end state and set the hidden start state only when motion is allowed, else rows stay invisible
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: With Reduce Motion on the animation does not run and the screen shows its final state at once
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: The slide is the vestibular trigger, so drop the offset entirely
+    verdict: untraced
+    source: ''
+  - claim: Read @Environment(\.accessibilityReduceMotion) and pass nil to .animation(_:value:) while it is on
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: '.animation(_:) without value: is deprecated since iOS 15'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: 'Reduce Transparency: leave the blur out or swap .ultraThinMaterial for .ultraThickMaterial, which is not opaque (use a solid color for that)'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-transparency.md
+  - claim: Re-check the white text's contrast over whatever replaces the blur
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-transparency.md
+  - claim: Replace .system(size:) with a text style and keep the weight with .fontWeight(.semibold)
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: .title3 is the style closest to 20 pt
+    verdict: untraced
+    source: ''
+  - claim: Wrap the content in a ScrollView so it fits at accessibility sizes
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+  - claim: 'iOS 26.4 accessibilityPrefersCrossFadeTransitions: avoid slide animations and prefer cross-fades'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: 'A gentle opacity-only fade is a reasonable middle path (answer: my suggestion, not the book''s)'
+    verdict: labelled
+    source: ''
+  - claim: 'iOS 26 Liquid Glass: Reduce Motion and Reduce Transparency modify it; standard components adapt, test custom blur and animation'
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: Toggle each setting while the screen is open and check it updates live; Accessibility Inspector can flip settings from the Mac
+    verdict: traced
+    source: /tmp/bic-evals/2/sonnet/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/adapt-to-accessibility-settings.md
+- run: opus/a11y-onboarding-motion/with_skill
+  claims:
+  - claim: 'Skip the .if helper: it returns two view types, SwiftUI cannot animate between them and fades, and the identity change causes hard-to-trace bugs'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md
+  - claim: 'Keep one modifier chain with inert values: nil for .animation, end-state values for opacity and offset'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/swiftui-conditional-modifiers.md
+  - claim: Lay out in the end state; set the hidden start state only when motion is allowed, else views stay invisible
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-motion.md
+  - claim: Read @Environment(\.accessibilityReduceMotion) and (\.accessibilityReduceTransparency)
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-environment-values.md
+  - claim: Use Image(decorative:) for the background photo so VoiceOver skips it
+    verdict: untraced
+    source: ''
+  - claim: Wrap the rows in a ScrollView so large text sizes scroll
+    verdict: untraced
+    source: ''
+  - claim: 'A fade-only option for Reduce Motion users (answer: my own suggestion beyond the guidance)'
+    verdict: labelled
+    source: ''
+  - claim: iOS 26.4 accessibilityPrefersCrossFadeTransitions says the user wants cross-fades instead of slides
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-environment-values.md
+  - claim: 'Reduce Transparency: remove the blur, use .ultraThickMaterial (not fully opaque) or a solid color, and re-check the text on the new background'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-transparency.md
+  - claim: A thick material in light appearance is near-white so white text disappears; force .environment(\.colorScheme, .dark); white text over a photo is risky
+    verdict: untraced
+    source: ''
+  - claim: Increase Contrast is reported through colorSchemeContrast (.increased); thickening the material is the answer's own choice
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-environment-values.md
+  - claim: '.system(size: 20) locks the text; use a text style (.title3 is 20 pt at default) plus .fontWeight(.semibold) to keep the weight'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/dynamic-type.md
+  - claim: 'Make each FeatureRow read as one element with .accessibilityElement(children: .combine)'
+    verdict: untraced
+    source: ''
+  - claim: Switch FeatureRow's HStack to vertical at accessibility sizes with dynamicTypeSize.isAccessibilitySize
+    verdict: untraced
+    source: ''
+  - claim: 'Test: toggle Reduce Transparency in Settings and return, the background changes at once and text stays readable'
+    verdict: traced
+    source: /tmp/bic-evals/2/opus/a11y-onboarding-motion/with_skill/.claude/skills/best-in-class-ios/references/wiki/reduce-transparency.md

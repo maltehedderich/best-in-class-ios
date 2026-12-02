@@ -1,0 +1,172 @@
+batch: t16
+runs:
+  - run: opus/tech-habit-widget-plan/with_skill
+    claims:
+      - {claim: "Set supportedFamilies (without it every size is offered); systemSmall covers Home Screen and StandBy, accessoryCircular the Lock Screen; StandBy and CarPlay (iOS 26) show the small family scaled up without its background", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Buttons and toggles on a locked device stay inactive until unlock; of the accessory families only accessoryCircular and accessoryRectangular can hold them", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "A widget viewed often typically gets 40 to 70 refreshes a day; timeline entries at least about 5 minutes apart; the system decides", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Reloads caused by the widget's own intent and reloads while the app is in the foreground cost no budget", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Reload one widget with reloadTimelines(ofKind:) instead of reloadAllTimelines(), which can deplete the budget; iOS 26 WidgetPushHandler server pushes are budgeted too", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/add-a-widget.md"}
+      - {claim: "A timeline provider vends dated entries plus a reload policy such as atEnd", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Toggle(isOn:intent:) shows its new state at once, before perform() finishes (iOS 17 and later)", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Write one App Intent used by widget, app and Siri; keep shared data in an App Group; the intent runs in the widget extension process", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "TimelineEntryRelevance scores are only compared with each other (keep one scale); a score of 0 or lower means not relevant", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/smart-stack-relevance.md"}
+      - {claim: "Donate the intent, which should adopt PredictableIntent, so the widget can surface as a suggestion", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/smart-stack-relevance.md"}
+      - {claim: "RelevantIntent / RelevantIntentManager only affect Apple Watch; date(from:to:) is deprecated in iOS 26", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/smart-stack-relevance.md"}
+      - {claim: "iOS 26 clear and tinted looks remove the background and tint content white; read widgetRenderingMode and use widgetAccentable()", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Control Center control via ControlWidget and ControlWidgetToggle (iOS 18 and later); symbol, title and on/off state", verdict: labelled, source: ""}
+      - {claim: "The shared check-off intent should be a SetValueIntent", verdict: untraced, source: ""}
+      - {claim: "If syncing to a server or CloudKit, write to the shared store, mark the change pending, and let the app push it next run", verdict: untraced, source: ""}
+  - run: opus/tech-habit-widget-plan/raw_grep
+    claims:
+      - {claim: "Start small with one widget; not all widgets need to support every size", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Small covers Home Screen, Today and StandBy on iPhone; accessory circular, rectangular and inline are Lock Screen", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Updates spend from a budget; do the fewest useful updates; iOS tunes from the last 24 hours of use", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Reloads from an App Intent, while the app is in the foreground, or on Dynamic Type or accessibility changes do not count against the budget", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Use reloadTimelines(ofKind:) instead of reloadAllTimelines(); reloads over budget risk being ignored", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Only a button or toggle is interactive in a widget; interactivity needs iOS 17 and App Intents", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Share data through an App Group and keep models in a shared framework or package", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Donating the intent makes the widget more likely to be shown on top of a Smart Stack", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "RelevantIntent with date(from:to:) marks the habit's relevant window", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "TimelineEntryRelevance scores on an own scale rank entries; 0 for not relevant", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Timeline of dated entries with the atEnd policy, with the midnight entry known in advance", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Tell people how to add the widget with an in-app guide, since many still do not know how", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Configurable widget with AppIntentConfiguration, WidgetConfigurationIntent and AppIntentTimelineProvider", verdict: untraced, source: ""}
+      - {claim: "Expect the system to ask for an unlock before running the intent from a locked device", verdict: labelled, source: ""}
+      - {claim: "Control Center toggle via the iOS 18 ControlWidget API reusing the same App Intent", verdict: labelled, source: ""}
+  - run: sonnet/ux-onboarding-plan/with_skill
+    claims:
+      - {claim: "Defer sign-up: let people into the app before asking for an account", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/deferred-login.md"}
+      - {claim: "Past three items a list stops being memorable and the features weaken each other", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Avoid a big feature carousel and a terms-and-conditions modal in onboarding", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Always give a Skip button and a way back, such as Settings Help (Things 3 tutorial project)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Show legal text unobtrusively: small, secondary color, near the bottom", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Do not block a screen on a video download; a loading indicator loses customers right there", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Use a Background Assets prefetch pack for onboarding media; on-demand resources are deprecated in iOS 27", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Offer Sign in with Apple or passkeys; apps that create accounts must offer in-app account deletion", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/deferred-login.md"}
+      - {claim: "Branch inside WindowGroup on an AppStorage flag and also write it to NSUbiquitousKeyValueStore as a best-effort flag, so Skip must stay", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Read the synced flag with synchronize() at launch, observe didChangeExternallyNotification; needs the iCloud Key-Value Store entitlement", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "The onboarding view must scroll, work in landscape and at the largest Dynamic Type size", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "@Observable needs iOS 17; the book's Store sample is not an ObservableObject so it does not compile as printed", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Set the viewed flag when the person finishes or skips", verdict: labelled, source: ""}
+      - {claim: "Collect legal consent at account creation instead of at launch", verdict: labelled, source: ""}
+      - {claim: "Move local data created before sign-in into the account at sign-up", verdict: labelled, source: ""}
+  - run: sonnet/ux-onboarding-plan/raw_grep
+    claims:
+      - {claim: "More than about three features dilute memorability of each", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "One screen with three value points and one clear button (rule of three)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Show legal text unobtrusively, in secondary color near the bottom, as Translate does", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Do not make people wait for onboarding video downloads; move it to Settings or Help", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "On-demand resources are an option for fetching onboarding assets", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Always provide a way to skip onboarding", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Make onboarding repeatable from Settings", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Let users into the app before sign-up", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "The screen must scroll, work in landscape and at the largest Dynamic Type size", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Keep a local AppStorage flag and mirror it to NSUbiquitousKeyValueStore; it may not have synced at first launch so the screen must stay skippable", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "If explicit consent is needed, collect it at account creation", verdict: untraced, source: ""}
+      - {claim: "Stream the intro video with AVPlayer from Settings so nothing is downloaded up front", verdict: untraced, source: ""}
+      - {claim: "The iCloud key-value store needs the iCloud capability; call synchronize(); observe didChangeExternallyNotification", verdict: untraced, source: ""}
+      - {claim: "AppStorage inside an ObservableObject does not publish changes to SwiftUI, so put it in the App struct", verdict: untraced, source: ""}
+      - {claim: "When accounts are added later, also store the onboarding flag on the account", verdict: untraced, source: ""}
+  - run: opus/ux-onboarding-plan/with_skill
+    claims:
+      - {claim: "No account wall: ask for an account only when a feature needs it, as late as possible", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/deferred-login.md"}
+      - {claim: "Offer Sign in with Apple or passkeys; in-app account deletion when accounts can be created", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/deferred-login.md"}
+      - {claim: "After about three features people stop remembering and the features compete", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Three features, one or two sentences each, a Continue button, a way to skip and a way back from Settings Help", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Teach other things in context, for example with a TipKit tip", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Terms as a small link near the bottom in a secondary color", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "If explicit consent is needed, put By creating an account you agree on the account step", verdict: untraced, source: ""}
+      - {claim: "Remove the video from onboarding and move it to Settings Help", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Stream the intro video with HLS", verdict: untraced, source: ""}
+      - {claim: "Background Assets prefetch pack for offline video; on-demand resources are deprecated in iOS 27", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Also save the flag to NSUbiquitousKeyValueStore; best effort, may not have synced at first launch, so onboarding stays skippable", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding-state.md"}
+      - {claim: "Existing users who already have data or are signed in count as onboarded after the update", verdict: untraced, source: ""}
+      - {claim: "What's New is a separate screen with its own version-based logic; do not reuse the onboarding flag", verdict: untraced, source: ""}
+      - {claim: "Stress-test: rotate, launch in landscape, largest Dynamic Type size", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-onboarding-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "iCloud key-value storage does not need CloudKit, only its entitlement", verdict: labelled, source: ""}
+  - run: opus/ux-onboarding-plan/raw_grep
+    claims:
+      - {claim: "A sign-up screen before people see value sends many away; ask for an account later", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Store data locally and sync with CloudKit so meals reach iPhone and iPad without an account", verdict: untraced, source: ""}
+      - {claim: "Offer Sign in with Apple and passkeys rather than a new password", verdict: untraced, source: ""}
+      - {claim: "Rule of three: one screen, three features, one obvious button; beyond three memorability drops", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Teach inside the app with sample content, as Craft and Things do", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Terms as a small secondary-colored line with links, as Apple's Translate does", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Ask for explicit consent at the moment the data is first collected", verdict: untraced, source: ""}
+      - {claim: "Take the video out of onboarding and put it on a Help screen", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Stream the intro video with HLS", verdict: untraced, source: ""}
+      - {claim: "Fetch onboarding media with On-Demand Resources, with a tag the system can purge later, and never make the user wait", verdict: traced, source: "grep:2"}
+      - {claim: "Provide a way out (skip) and a way back", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "The screen must work in landscape and at the largest Dynamic Type size", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Store a seen-version number instead of a Bool; bumping it later shows a What's New screen", verdict: untraced, source: ""}
+      - {claim: "Save the flag in UserDefaults and NSUbiquitousKeyValueStore; iCloud may not have synced at first launch", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-onboarding.md"}
+      - {claim: "Copy the cloud value into local storage when it arrives; add the iCloud capability with Key-value storage; CloudKit not needed", verdict: untraced, source: ""}
+  - run: sonnet/ux-launch-time-measure/with_skill
+    claims:
+      - {claim: "Aim for about 400 ms from icon tap to the first interactive view on a cold launch; never time a resume from the app switcher", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "Measure on a Release build, on three devices (oldest, most common, Pro) and in Airplane Mode", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Since iOS 15 the system may prewarm the app; suspect it before crediting a code change", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "XCTApplicationLaunchMetric (with waitUntilResponsive) replaces XCTOSSignpostMetric.applicationLaunch, deprecated in iOS 14", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Set Release on the Test action; the book's figure sets only Run to Release", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Use XCTMeasureOptions with iterationCount = 10", verdict: untraced, source: ""}
+      - {claim: "Set a baseline and a max standard deviation in Xcode's test report so later runs fail on regression", verdict: untraced, source: ""}
+      - {claim: "Baselines are per device; CI simulator numbers differ from a real iPhone, so use CI for relative regressions", verdict: untraced, source: ""}
+      - {claim: "Instruments App Launch template is the number one tool; minimize, prioritize, optimize; main-thread blocking first", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Organizer Launch Time shows time to first frame per version, only from opted-in users (about 25 percent)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "MetricKit delivers field launch data; on iOS 27 MetricManager replaces MXMetricManager", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Do the bare minimum in launch callbacks, load costly data off the main queue, keep the first view hierarchy flat, initialize storage on first use", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "Check for unused linked frameworks, work in a UIApplicationDelegate initializer, and +load initializers", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/performance-checklist.md"}
+      - {claim: "Apps built with the latest SDK must use the UIKit scene-based life cycle (iOS 27)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "Terminate the app between iterations so each is cold, using a prepare step", verdict: labelled, source: ""}
+  - run: sonnet/ux-launch-time-measure/raw_grep
+    claims:
+      - {claim: "400 ms is Apple's standard; count cold launch only; resume is not a launch", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Gate CI on your own baseline, not on 400 ms; a simulator or CI device will not reproduce user numbers", verdict: untraced, source: ""}
+      - {claim: "Build for Release; the book's scheme slide shows Run on Release and Test on Debug", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Measure with XCTOSSignpostMetric.applicationLaunch inside measure(metrics:)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Keep XCTApplicationLaunchMetric as a wall-clock cross-check", verdict: untraced, source: ""}
+      - {claim: "XCTMeasureOptions with iterationCount = 10 (default 5)", verdict: labelled, source: ""}
+      - {claim: "Test on min-mid-max devices and in Airplane Mode", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Prewarming since iOS 15 can make some launches faster with no code change", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Set Baseline via the gray diamond; max percent regression and max standard deviation default 10 percent; .xcbaseline bundle", verdict: labelled, source: ""}
+      - {claim: "Organizer Launch Time shows p50 time to first frame per version; only opted-in users (about 25 percent)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "MetricKit via MXMetricManagerSubscriber delivers aggregated launch data to the app", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Instruments App Launch template: look for main-thread blocking first", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Typical culprits: synchronous loading in the delegate, +load initializers, unused frameworks, dlopen / NSBundle load, heavy first view hierarchy; do the bare minimum and move the rest off main", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Use the same seeded data, launch arguments and a reset install every run; test empty and large stores", verdict: untraced, source: ""}
+      - {claim: "Run the test on every PR or nightly and save the .xcresult with -resultBundlePath", verdict: untraced, source: ""}
+  - run: opus/ux-launch-time-measure/with_skill
+    claims:
+      - {claim: "About 400 ms from icon tap to the first interactive view on cold launches; a resume is not a launch; calibrate by trying a few apps", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "Use Release; Run, Test and Profile each have their own Build Configuration, so set Release on the action you measure with", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Use three devices: oldest supported, most common, a Pro model", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Turn on Airplane Mode to keep network conditions out of the numbers", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Prewarming since iOS 15: suspect it before crediting your own work", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+      - {claim: "XCTApplicationLaunchMetric(waitUntilResponsive:) replaces applicationLaunch (deprecated iOS 14); launch by bundle identifier", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Use XCTMeasureOptions with iterationCount = 10 for more samples and a smaller standard deviation", verdict: untraced, source: ""}
+      - {claim: "Set Baseline in Xcode, saved under xcshareddata/xcbaselines, commit it", verdict: labelled, source: ""}
+      - {claim: "Baselines only hold for the same hardware; XCTest launches are mostly warm; run the test alone", verdict: labelled, source: ""}
+      - {claim: "Organizer Launch Time only includes users who agreed to share data (about 25 percent); Xcode 26 shows a recommended target", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Instruments App Launch template on a Release build; look first for main-thread blocking work", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "On iOS 27 MetricManager replaces MXMetricManager; MXAppLaunchMetric deprecated; TimeToFirstDrawMetric and ExtendedLaunchMetric", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "dyld environment variables in the scheme, listed by man dyld, such as DYLD_PRINT_LIBRARIES", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Do less in launch callbacks, move costly work off main, speed up what is left; initialize storage and location on first use", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/measuring-launch-time.md"}
+      - {claim: "Apps built with the iOS 27 SDK must use the scene-based life cycle; UI setup belongs in the scene delegate", verdict: traced, source: "/tmp/bic-evals/1/opus/ux-launch-time-measure/with_skill/.claude/skills/best-in-class-ios/references/wiki/launch-time.md"}
+  - run: opus/ux-launch-time-measure/raw_grep
+    claims:
+      - {claim: "400 ms standard; cold launches only; warm launches and resumes give flattering numbers", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Track on three devices: oldest supported, most common, a Pro model", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Build for Release; the default scheme runs Test in Debug", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Give performance tests their own scheme or test plan on Release; UI tests do not need @testable import", verdict: untraced, source: ""}
+      - {claim: "Use a physical device, never the Simulator, because the Simulator runs on the Mac's CPU and disk", verdict: untraced, source: ""}
+      - {claim: "Turn on Airplane Mode to keep network latency out of the number", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "XCTest discards the first iteration and reports average and standard deviation; use about 10 iterations, not the default 5", verdict: untraced, source: ""}
+      - {claim: "Seed the test with a production-sized fixture; an empty store launches faster", verdict: untraced, source: ""}
+      - {claim: "Prewarming (iOS 15+) can make field data faster with no code change", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "In MetricKit read histogrammedOptimizedTimeToFirstDraw separately from histogrammedTimeToFirstDraw", verdict: untraced, source: ""}
+      - {claim: "Profile with the Instruments App Launch template on a Release build before cutting code", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Prefer XCTApplicationLaunchMetric(waitUntilResponsive: true) over XCTOSSignpostMetric.applicationLaunch", verdict: untraced, source: ""}
+      - {claim: "Set Baseline in Xcode; default 10 percent standard deviation; baselines stored per device in xcshareddata/xcbaselines", verdict: untraced, source: ""}
+      - {claim: "Organizer Launch Time shows p50 time to first frame per version, only opted-in users (about 25 percent); MetricKit MXMetricManagerSubscriber delivers daily", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}
+      - {claim: "Typical wins: drop unused frameworks, remove +load and static initializers, keep launch callbacks minimal, load data off the main thread, simplify the first screen", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-launch-time.md"}

@@ -10,7 +10,7 @@ sources: [design-bars pp.475-477, design-bars p.488, design-navigation pp.454-45
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Tab bars
@@ -72,4 +72,6 @@ When the tab bar shows its background material, and how to change it: [Bar mater
 - [Bar materials and appearance](bar-material-appearance.md): the tab bar's background material and how to restyle it
 - [Toolbars](toolbars.md): the other bar at the bottom, for actions
 - [Search](search.md): when a tab-based app should give search a tab of its own
+- [Labels, hints and values](accessibility-labels-hints-values.md): the accessibility label an image-only button needs
+- [Tint and accent color](tint-and-accent-color.md): where iOS applies the app's tint, such as the back button, and the brand color as a likely fit for it
 - Playbooks that use this page: [Choose navigation and bars for an app](choose-navigation-and-bars.md)

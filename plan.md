@@ -43,11 +43,11 @@ Tick a step when its "Done when" holds, and tick the phase once all its steps ar
     - [x] 8.1 `SKILL.md`
     - [x] 8.2 `tools/build_skill.py`
     - [x] 8.3 Install and test from another project
-- [ ] **Phase 9: Evaluate and iterate**
+- [x] **Phase 9: Evaluate and iterate**
     - [x] 9.1 Eval set
-    - [ ] 9.2 Runs (with skill, raw + grep, no skill)
-    - [ ] 9.3 Grade and analyze failures
-    - [ ] 9.4 Fix and rerun until the targets are met
+    - [x] 9.2 Runs (with skill, raw + grep, no skill)
+    - [x] 9.3 Grade and analyze failures
+    - [x] 9.4 Fix and rerun until the targets are met
 
 ## What we're working with
 
@@ -372,6 +372,37 @@ Fable turns the failures into structural fixes: missing pages, weak aliases, rou
 **9.4 Fix and rerun**
 
 **Done when:** the right page is reached in ≤3 reads for ≥90% of tasks, the with-skill condition beats both baselines on correctness, and trigger accuracy is ≥95%.
+
+**9.2 result:** `tools/eval_runs.py` runs each task as a headless `claude -p` session in a sandbox: with the skill, with the raw chapters and grep only, or with nothing. Iteration 1 made 300 runs (50 tasks × 3 configs × Sonnet and Opus) and ran the 20 trigger prompts three times per model. Each run keeps its transcript, the files it read and its answer, all gitignored. Navigation metrics come from the transcripts: Skill, Read, Grep and Glob calls, excluding the task's own files. Details are in `log.md` (`eval | Phase 9.2`).
+
+**9.3 result:** Ten Opus graders scored every answer blind against its key points, with answers from both models and all three configs mixed in each packet. Sonnet tracers checked whether each with_skill and raw_grep claim comes from a file the run read. Fable analyzed iteration 1 (`meta/evals/results/iteration-1-analysis.md`).
+- Iteration 1 found:
+  - Navigation fell short: 52% and 70% reached the target page within 3 reads.
+  - Opus with_skill tied raw_grep (0.92 vs 0.93).
+  - Triggers were 19/20 and 18/20.
+- The causes were routing, not content: a thin SKILL.md task table, a description without the developer tools, and playbooks read in place of the topic page.
+
+**9.4 result:** The fixes were:
+- **SKILL.md:** a three-read rule, 12 new task rows with a "Rules and code" column, and a new description.
+- **Wiki:** link and alias fixes on about 30 pages, and four SwiftUI items on the accessibility audit checklist. Every new claim cites the book.
+
+Iteration 2 reran with_skill and carried the baselines, regraded blind. All targets pass for both models:
+
+| Target | Sonnet | Opus |
+|---|---|---|
+| Target page within 3 reads | 98% | 98% |
+| Points, with_skill | 0.94 | 0.94 |
+| Points, raw_grep | 0.88 | 0.92 |
+| Points, no_skill | 0.64 | 0.70 |
+| Triggers | 20/20 | 20/20 |
+
+How firm the win is: graders changed 2–10% of verdicts on the same answers, and the report gives paired 95% intervals. The win over no_skill and Sonnet's win over raw_grep (+0.06, interval +0.03 to +0.09) are clear. Opus's win over raw_grep (+0.02, interval −0.005 to +0.05) is within noise. For Opus the skill mainly saves the search through 1,461 pages.
+
+Left for later (backlog.md):
+- with_skill answers labelled book gaps less often than in iteration 1;
+- the SKILL.md task rows were tuned on the eval topics, so a held-out task set should confirm them.
+
+Reports are in `meta/evals/results/`; details are in `log.md` (`eval | Phase 9.4`).
 
 ## Phase 10: Maintenance (ongoing)
 

@@ -10,7 +10,7 @@ sources: [ux-haptics pp.802-805, ux-haptics pp.807-809, ux-haptics pp.810-812, d
 currency: current
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Haptics
@@ -94,3 +94,4 @@ static func hapticsSelectionFeedback() {
 - [Feedback and reinforcement](feedback-and-reinforcement.md): tactile feedback among the four kinds, and the caution against too much feedback
 - [Micro animations](micro-animations.md): the visual counterpart, such as a disabled element that jiggles while a haptic plays
 - [Playfulness](playfulness.md): small optional delights that stay out of the way
+- [VoiceOver announcements](voiceover-announcements.md): posting a spoken announcement when a change updates the interface

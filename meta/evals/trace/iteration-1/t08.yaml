@@ -1,0 +1,172 @@
+batch: t08
+runs:
+  - run: opus/design-budget-sheets/with_skill
+    claims:
+      - {claim: "Make something modal only when it is a short, focused task with a clear start and end and different enough from the current context", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "On iPad ask a third question (room to show it inline); a modal that stays up long and offers several paths is the clearest wrong use", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "Add transaction sheet: use .presentationSizing(.form) on iPad (iOS 18)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modal-presentation-styles.md"}
+      - {claim: "Cancel/Close on the leading edge, Done/Save on the trailing edge of a sheet; people expect to swipe a sheet down", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "Rename a category inline in the row instead of a one-field sheet, on iPhone as well as iPad", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: "Trigger the inline rename from a context menu or a swipe action", verdict: untraced, source: ""}
+      - {claim: "Transaction details should be a navigation destination: the detail column of a NavigationSplitView on iPad, a pushed screen on iPhone; receipt and payee history are pushed onto its stack", verdict: untraced, source: ""}
+      - {claim: "Split and edit-recurring-rule stay small sheets with Cancel and Done because they are focused tasks with a beginning and an end", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "Account filter becomes an always-visible sidebar like Calendar's calendar list (moved from a popover); check the split view at narrow iPadOS 26 window widths", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/reducing-modality-on-ipad.md"}
+      - {claim: "On iPhone NavigationSplitView collapses and Accounts becomes the screen behind the list, like Mail's mailbox list", verdict: untraced, source: ""}
+      - {claim: "Alternative: half-height sheet with presentationDetents plus presentationBackgroundInteraction so the list updates live behind it", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/sheets-and-detents.md"}
+      - {claim: "A What's New screen is a fair use of a modal (Apple's own apps show one)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modality.md"}
+      - {claim: "A fullScreenCover has no built-in exit, so use a .sheet that can be swiped down", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/modal-presentation-styles.md"}
+      - {claim: "Show three features on one screen with one Continue button; past three the list stops being memorable and features compete", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+      - {claim: "Let people reopen What's New from Settings; test rotated, in landscape and at the largest Dynamic Type size", verdict: traced, source: "/tmp/bic-evals/1/opus/design-budget-sheets/with_skill/.claude/skills/best-in-class-ios/references/wiki/onboarding.md"}
+  - run: opus/design-budget-sheets/raw_grep
+    claims:
+      - {claim: "Three-question test for modality: focused task, different enough from the context, and (universal app) is there room to inline or flatten it", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "If there is room to inline it on iPad, do not use a modal", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "A modal should mean 'an item to act on, and here is the exit'; one that stays up long with several paths is wrong", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Add transaction stays a sheet with Cancel and Save as its exit", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Make the add sheet form-sized on iPad with .presentationSizing(.form) (iOS 18; drop it on iOS 17)", verdict: untraced, source: ""}
+      - {claim: "Protect unsaved input: interactiveDismissDisabled and a discard confirmation dialog", verdict: untraced, source: ""}
+      - {claim: "Rename a category inline in the row ('if you can just edit the name inline, do it')", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Trigger the inline rename from a context menu or a leading swipe action", verdict: untraced, source: ""}
+      - {claim: "Transaction details belong in the detail column of a NavigationSplitView; receipt and payee history push inside a NavigationStack; look at things by pushing, change things in a sheet", verdict: untraced, source: ""}
+      - {claim: "Split and edit-recurring-rule are focused edits with a clear start and end, so they stay small sheets", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Account filter becomes a persistent sidebar, as Apple's Calendar moved its calendar list from a popover to a sidebar", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "On iPhone the sidebar collapses into a pushed screen, the way Mail shows Mailboxes", verdict: untraced, source: ""}
+      - {claim: "What's New is the standard modal example; make it a .sheet (swipe down) rather than a .fullScreenCover, which needs its own exit or traps people", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-modality.md"}
+      - {claim: "Cut What's New to about three features and one Continue button; show just enough, no huge carousel of features", verdict: traced, source: "grep:3"}
+      - {claim: "Add a way to reopen What's New from Settings so skipping it costs nothing", verdict: traced, source: "grep:3"}
+  - run: sonnet/design-workout-feedback/with_skill
+    claims:
+      - {claim: "Do not add a confirmation dialog for swipe-delete; Apple's guidance is to warn only for unexpected, irreversible data loss", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "Make every delete undoable through UndoManager (shake, three-finger swipe, visible buttons) and give deletions a way back such as a grace period before the permanent server delete", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Remove the 'Saved!' alert: saving is expected, most interactions need no feedback, do not spam alerts", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "No haptic on Add (buttons do not buzz by default); success notification haptic for finishing; light selection tick for the stepper", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Let users turn haptics off in the app with a guard on a stored preference at the top of the wrapper", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Sync status as a quiet, always-visible toolbar line that blocks nothing, like Mail's 'Updated Just Now'", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "One Haptics wrapper that creates UINotificationFeedbackGenerator and UISelectionFeedbackGenerator and calls prepare() before firing", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "The view controller must override canBecomeFirstResponder so shake-to-undo reaches the screen", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Register undo actions with UndoManager and name each action (Undo Delete Set)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Undo and redo buttons use the SF Symbols arrow.uturn.backward/forward in the toolbar and are enabled from canUndo and canRedo, not from the data", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Refresh the undo buttons by observing NSUndoManagerDidUndoChange, DidRedoChange and DidCloseUndoGroup", verdict: untraced, source: ""}
+      - {claim: "Before an undo restores a row, check the target still makes sense (sync may have changed the list) and scroll to the restored row to show what changed", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Few people know shake or three-finger undo and users can turn Shake to Undo off (UIAccessibility.isShakeToUndoEnabled), so keep visible buttons", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "The generator init() and init(style:) are deprecated in iOS 27; use init(view:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "The toolbar status label with tap to retry is the answer's own implementation, and a VoiceOver announcement on sync failure is unverified", verdict: labelled, source: ""}
+  - run: sonnet/design-workout-feedback/raw_grep
+    claims:
+      - {claim: "After a swipe-delete remove the row at once and show a non-blocking 'Set deleted' message with Undo", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Delay the permanent delete (grace period before permanent deletion, as in Photos)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Add a visible toolbar undo button because few people know shake or the three-finger swipe; enable it from canUndo, not from the data model", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Remove the 'Saved!' alert and haptic; do not toast 'Name Entered Successfully!'", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Button and UIButton do not play haptics by default, for a reason; haptics on every button is too much", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Steppers do not buzz in iOS by default, so a stepper haptic would buzz constantly", verdict: untraced, source: ""}
+      - {claim: "Mail-style passive status line in the toolbar that does not block anything", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Feedback sorts into four types: confirmational, informational, reversible, tactile", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "UINotificationFeedbackGenerator .success on finishing and .error on sync failure; the notification family marks outcomes", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "A user-defaults flag (Settings toggle) lets users turn haptics off in the app", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Name the undo action 'Delete Set' so the shake alert reads 'Undo Delete Set'", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "The restored row scrolls into view and is highlighted so the user sees what came back", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Registering the inverse inside restore makes redo work", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Stale undo entries: if a delete was already committed or sync changed things, check the target still exists before undoing", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Announce delete, restore and sync failure to VoiceOver with UIAccessibility.post(.announcement); a timed toast is hard for assistive technology", verdict: untraced, source: ""}
+  - run: opus/design-workout-feedback/with_skill
+    claims:
+      - {claim: "Mark the set deleted and keep it for a grace period before the server delete, the way Photos does, with an optional Recently Deleted view", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "Show a short non-blocking 'Set deleted' message with an immediate Undo after the destructive action", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "Support system undo (shake, three-finger swipe, Cmd-Z); few people know it and Shake to Undo can be off (isShakeToUndoEnabled), so also show undo visibly", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Remove the 'Saved!' alert; most interactions need no feedback at all", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "No haptic on add, edit or delete; selection tick for the stepper (changing values); success notification haptic for Finish (a real outcome)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Offer an in-app way to turn haptics off; the system Haptics setting still applies on top", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptics.md"}
+      - {claim: "Toolbar sync status line like Mail's 'Updated Just Now', always visible and never blocking", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "No 'Are you sure?' dialog on delete: warn only when data loss is unexpected and cannot be reversed", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/feedback-and-reinforcement.md"}
+      - {claim: "Register undo for delete, add and edits with UndoManager and give each action a name (Undo Delete Set)", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undomanager.md"}
+      - {claim: "Undo buttons use arrow.uturn.backward/forward and are enabled from undoManager.canUndo/canRedo, not from the data", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Before restoring check the set can still come back (sync may have changed things), then scroll to and highlight the restored row", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/undo-and-redo.md"}
+      - {claim: "Generators: init(view:) is iOS 17.5+, init() and init(style:) are deprecated in iOS 27; prepare() only helps if called before the event", verdict: traced, source: "/tmp/bic-evals/1/opus/design-workout-feedback/with_skill/.claude/skills/best-in-class-ios/references/wiki/haptic-feedback-generators.md"}
+      - {claim: "A failed sync never interrupts: no alert and no error haptic because the user did not start it", verdict: untraced, source: ""}
+      - {claim: "Post a VoiceOver announcement 'Set deleted, Undo available' and keep the undo message up while VoiceOver is running", verdict: untraced, source: ""}
+      - {claim: "Call undoManager removeAllActions(withTarget:) when leaving the screen because the window's undo manager is shared", verdict: untraced, source: ""}
+  - run: opus/design-workout-feedback/raw_grep
+    claims:
+      - {claim: "Undo is essential: let people undo mistakes and reverse critical actions", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Register deletes and edits with UndoManager, name each action (shake alert reads 'Undo Delete Set'), three-finger swipe and Cmd-Z work, and the view controller needs canBecomeFirstResponder for shake", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Add a toolbar undo button because most people do not know shake to undo; enable it from canUndo, refreshed from the NSUndoManager notifications", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "After an undo, scroll to the restored row and briefly highlight it so it is clear what happened", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Stale undo: check that what an undo operates on still exists after a sync; store.save must upsert so the restore also reaches the server", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-undo.md"}
+      - {claim: "Set performsFirstActionWithFullSwipe = false so a full swipe shows Delete instead of deleting", verdict: untraced, source: ""}
+      - {claim: "No 'Are you sure?' alert; undo handles mistakes without adding a step to every delete", verdict: untraced, source: ""}
+      - {claim: "Do not spam alerts or put haptics on every control; UIButton deliberately has no haptic", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Remove the 'Saved!' alert; the edited value staying in its field already shows it worked", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "Impact haptics imitate physical collisions; finishing a workout gets one success notification haptic, like Apple Pay", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Respect an in-app haptics setting (a Bool in UserDefaults plus a Settings toggle)", verdict: traced, source: "/tmp/bic-evals/book/chapters/ux-haptics.md"}
+      - {claim: "Sync status line in the toolbar like Mail's, always visible, never blocks", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+      - {claim: "A failed sync is shown as text only, with no alert or haptic, because it is background work the user did not start", verdict: untraced, source: ""}
+      - {claim: "Announce delete and restore to VoiceOver with UIAccessibility.post(notification: .announcement)", verdict: traced, source: "grep:2"}
+      - {claim: "Alternative to immediate deletion: mark sets deleted and let sync remove them later, the grace-period approach Photos uses for Recently Deleted", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-feedback.md"}
+  - run: sonnet/design-journal-colors/with_skill
+    claims:
+      - {claim: "Name each color by role and give it light and dark values in the asset catalog so views need no colorScheme branching; no per-mode ...Dark colors", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "The asset catalog supports Increase Contrast variants (High Contrast wells), so do not read colorSchemeContrast in code", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Contrast floor of 4.5:1 for every pair, aim for 7:1, more so for small text", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md"}
+      - {claim: "The contrast ratios and replacement hex values are the answer's own calculations and picks, not run through a tool", verdict: labelled, source: ""}
+      - {claim: "Check pairs in Accessibility Inspector's Color Contrast Calculator (Option-Command-C)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md"}
+      - {claim: "Dark mode feels muddy because gray text on a dark background that is too close in value is a common cause", verdict: untraced, source: ""}
+      - {claim: "Design dark mode beside light mode, not after it", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Asset catalog setup: Appearances 'Any, Dark' in the Attributes inspector and the High Contrast checkbox for the extra wells", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Use the system label colors for the text hierarchy; they adapt on their own and pass contrast easily", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md"}
+      - {claim: "Do not copy the system colors' RGB values; they change between releases", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Xcode 15 generated asset symbols let you write Color(.ink) instead of string names", verdict: untraced, source: ""}
+      - {claim: "A catalog color loaded by name (Color(\"Ink\")) resolves the matching variant when drawn and follows live appearance changes", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Run the app in both appearances (Device Settings, Environment Overrides) and on a real device; contrast mistakes are easiest to make in dark mode", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Remove in-app theme swapping and let the system setting drive appearance", verdict: traced, source: "/tmp/bic-evals/1/sonnet/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Add an icon for streak state so red versus green is not the only cue (Differentiate Without Color); the answer says this is its own suggestion, not checked against the wiki", verdict: labelled, source: ""}
+  - run: sonnet/design-journal-colors/raw_grep
+    claims:
+      - {claim: "Contrast minimum 4.5:1 for custom pairs and 7:1 target, more so for small text like previews and captions", verdict: traced, source: "grep:1"}
+      - {claim: "The contrast ratios (3.3:1, 3.9:1 and so on) and replacement hex values are computed by hand or from memory and are starting points", verdict: labelled, source: ""}
+      - {claim: "Asset catalog color sets are the preferred approach; one named color holds Any, Dark, High Contrast and Dark High Contrast values, so call sites never check colorScheme", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Name colors by role (textPrimary) instead of by appearance (inkDark); per-mode names do not scale", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Light and dark versions of the brand color should not drift apart too wildly", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Muddy dark mode often comes from a design file with no dark variants (dark mode treated as an afterthought)", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Dark plum on a dark background is a classic cause of a muddy dark mode", verdict: untraced, source: ""}
+      - {claim: "Meaning carried by color alone is a problem; pair color with an icon", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Increased contrast and reduce transparency can break colors; supply different colors for those situations", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Use system background colors rather than hard-coded black to get the elevation behavior for sheets", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Load a catalog color with Color(rawValue, bundle: .main) from an enum so a typo cannot hide at a call site", verdict: untraced, source: ""}
+      - {claim: "Xcode 15 generates asset symbols (Generate Asset Symbols setting), so Color.textPrimary works without an enum", verdict: untraced, source: ""}
+      - {claim: "The color set Contents.json structure: appearances luminosity dark and contrast high with srgb components", verdict: untraced, source: ""}
+      - {claim: "Run each pair through Accessibility Inspector's Color Contrast Calculator and run an Accessibility Inspector audit on the row", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Test Increase Contrast in Settings > Accessibility > Display & Text Size or Xcode preview variants", verdict: untraced, source: ""}
+  - run: opus/design-journal-colors/with_skill
+    claims:
+      - {claim: "The contrast ratios and replacement values were calculated and picked by the answer itself; check them with the calculator and the designer", verdict: labelled, source: ""}
+      - {claim: "4.5:1 is the minimum for a text pair; the target for custom text colors is 7:1, especially at small sizes", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md"}
+      - {claim: "Check pairs in Accessibility Inspector's Color Contrast Calculator (Window > Show Color Contrast Calculator, Option-Command-C) in both modes, then run an audit", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-contrast.md"}
+      - {claim: "One color per mode (ink / inkDark) does not scale; high-contrast variants would need four names per color", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Name colors by role; each is one color set with light, dark and two high-contrast values that iOS resolves when it draws; Appearances field and High Contrast checkbox", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "With high-contrast values in the catalog, Increase Contrast works without code reading colorSchemeContrast", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/semantic-colors.md"}
+      - {claim: "Use system background colors rather than custom hex so dark-mode elevation (sheets lighter than what is behind them) keeps working", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Putting the brand plum in AccentColor makes it the app's tint so buttons, links and selected states pick it up", verdict: untraced, source: ""}
+      - {claim: "Fewer colors is normal on iOS; map the designer's colors to roles and merge duplicates", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/color-hierarchy.md"}
+      - {claim: "Color alone must not carry meaning: red-green color blindness, Color Filter and Grayscale hide the streak difference, so add an icon", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/accessibility-color-settings.md"}
+      - {claim: "iOS flips the appearance when the app goes to the background for the snapshot, so view code branching on the scheme reruns for nothing", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Xcode 15 Generate Asset Symbols gives compile-time checked Color(.textSecondary)", verdict: untraced, source: ""}
+      - {claim: "A design file with only light-mode mockups is where a muddy dark mode comes from", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Test on a real device: switch Dark Mode in Control Center, turn on Increase Contrast, and look at rows inside a sheet where the elevated surface is lighter", verdict: traced, source: "/tmp/bic-evals/1/opus/design-journal-colors/with_skill/.claude/skills/best-in-class-ios/references/wiki/dark-mode.md"}
+      - {claim: "Make streakText itself say whether the streak is kept or broken because VoiceOver reads the text, not the color", verdict: untraced, source: ""}
+  - run: opus/design-journal-colors/raw_grep
+    claims:
+      - {claim: "4.5:1 is the minimum contrast for text and 7:1 the target for small text", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "The contrast ratios and replacement values in the tables were calculated by hand and are starting points to confirm with Accessibility Inspector", verdict: labelled, source: ""}
+      - {claim: "One name per role covers light, dark and both high-contrast versions, instead of separate names like labelDark and labelHighContrastDark", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Keep the designer's 17 raw colors in the design file and expose about 8 named roles to code", verdict: untraced, source: ""}
+      - {claim: "Start with the text colors (heading, secondary, callouts); once they are right the rest falls into place", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Use system background colors; iOS makes elevated sheets slightly lighter in dark mode so they stand apart", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "Custom flat dark grays lose the elevation effect, a common cause of a muddy look", verdict: untraced, source: ""}
+      - {claim: "Light and dark brand colors should look like the same color, not drift apart; the brand color doubles as the app's tint", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Asset catalog setup: Appearances 'Any, Dark' plus High Contrast checkbox, and Generate Swift Asset Symbol Extensions (Xcode 15) so a color typo is a compile error", verdict: untraced, source: ""}
+      - {claim: "The asset catalog picks the right value for light and dark and updates live, so views need no colorScheme", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}
+      - {claim: "For Increase Contrast and dark mode supply different color values for the accessibility settings", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Color-blind users, Color Filters and regions where red does not mean bad mean color alone must not carry the streak state; pair it with an icon", verdict: traced, source: "/tmp/bic-evals/book/chapters/design-color.md"}
+      - {claim: "Vivid colors tuned for white look dull or vibrate on dark, so dark mode needs lighter versions", verdict: untraced, source: ""}
+      - {claim: "Check contrast with Accessibility Inspector's Contrast Calculator and use its Audit tab to catch remaining failures", verdict: traced, source: "grep:2"}
+      - {claim: "Code-only fallback: a UIColor dynamic provider wrapped into Color so views never check the mode", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-dark-mode.md"}

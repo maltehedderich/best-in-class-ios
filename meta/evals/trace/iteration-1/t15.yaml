@@ -1,0 +1,172 @@
+batch: t15
+runs:
+  - run: sonnet/tech-mood-journal-privacy/with_skill
+    claims:
+      - {claim: "No URL scheme may delete data or an account; treat every incoming URL as untrusted and validate parameters", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-url-schemes.md"}
+      - {claim: "Other apps can register the same URL scheme", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-url-schemes.md"}
+      - {claim: "Replace the reset URL with a destructive Delete all data button in Settings behind the unlock and a confirmation; account resets belong on the server", verdict: untraced, source: ""}
+      - {claim: "UserDefaults is a plain plist readable from unencrypted backups and device extractions", verdict: untraced, source: ""}
+      - {claim: "Secrets such as the session token belong in the keychain", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/keychain.md"}
+      - {claim: "Update, read and delete with SecItemUpdate, SecItemCopyMatching, SecItemDelete; SecItemAdd fails with errSecDuplicateItem when the item exists", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/keychain.md"}
+      - {claim: "Migrate the legacy UserDefaults token into the keychain once and delete the old copy", verdict: untraced, source: ""}
+      - {claim: "Put the cover back when the scene leaves the foreground, using scenePhase (cover on inactive, re-lock on background)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/lacontext.md"}
+      - {claim: "Use an opaque cover and do not build the list while locked, instead of a translucent material over live content", verdict: untraced, source: ""}
+      - {claim: "Add an Unlock button for a failed or cancelled unlock; start Face ID from a button so the user decides when the scan starts", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/lacontext.md"}
+      - {claim: "deviceOwnerAuthentication falls back to the passcode and fails with passcodeNotSet when no passcode is set", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/lacontext.md"}
+      - {claim: "Check HealthKit authorization before every use because the user can change it in Settings; do not rely on a stored flag", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/privacy-principles.md"}
+      - {claim: "HealthKit hides read denial for read-only types, authorizationStatus(for:) only reports write access, use getRequestStatusForAuthorization", verdict: labelled, source: ""}
+      - {claim: "Prompt in context when the user first taps the feature, say the data stays on the device, not during onboarding", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/privacy-principles.md"}
+      - {claim: "App Review requires in-app Delete account for apps with account creation", verdict: untraced, source: ""}
+  - run: sonnet/tech-mood-journal-privacy/raw_grep
+    claims:
+      - {claim: "Remove the destructive moodjournal://reset URL handler; never perform destructive actions from a URL", verdict: untraced, source: ""}
+      - {claim: "VoiceOver can read entries under a blur overlay; do not build the content until unlocked", verdict: untraced, source: ""}
+      - {claim: "Restore the cover on scene changes / backgrounding so the app switcher does not reveal content", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "Start Face ID from an explicit Unlock button rather than automatically", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "deviceOwnerAuthentication throws when no passcode is set; check canEvaluatePolicy and handle it", verdict: untraced, source: ""}
+      - {claim: "Store the journal encryption key in the keychain behind SecAccessControl with userPresence; LAContext alone is a UI gate", verdict: untraced, source: ""}
+      - {claim: "UserDefaults is a plaintext plist included in device backups", verdict: untraced, source: ""}
+      - {claim: "Sensitive data such as the token belongs in the keychain", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "Use kSecAttrAccessibleWhenUnlockedThisDeviceOnly so the token does not migrate through backups", verdict: untraced, source: ""}
+      - {claim: "authorizationStatus(for:) == .sharingAuthorized only reports write access; read denial is hidden; use getRequestStatusForAuthorization", verdict: untraced, source: ""}
+      - {claim: "Assume you may not have permission on every read, since users can revoke it in Settings at any time", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "Request the permission where the user sees a reason (contextual prompt), not at launch", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "NSHealthShareUsageDescription must be in Info.plist or the app crashes on request; enable the HealthKit capability", verdict: untraced, source: ""}
+      - {claim: "UserDefaults is a required-reason API needing a PrivacyInfo.xcprivacy entry (CA92.1)", verdict: labelled, source: ""}
+      - {claim: "App Store requires an in-app account deletion option", verdict: untraced, source: ""}
+  - run: opus/tech-mood-journal-privacy/with_skill
+    claims:
+      - {claim: "Anyone can call your scheme, no URL may do damage or reach user data, destructive actions never go through a scheme; a reverse-DNS identifier does not stop another app registering the same scheme", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-url-schemes.md"}
+      - {claim: "If you keep the scheme, validate every parameter", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/custom-url-schemes.md"}
+      - {claim: "Accept only an allowlist of hosts and act on a URL only after the journal is unlocked", verdict: untraced, source: ""}
+      - {claim: "Build support reset inside the app behind the unlock and a confirmation dialog", verdict: untraced, source: ""}
+      - {claim: "UserDefaults is an unencrypted plist in the app container and ends up in backups", verdict: untraced, source: ""}
+      - {claim: "Credentials belong in the keychain, check every OSStatus, use the most restrictive kSecAttrAccessible value", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/keychain.md"}
+      - {claim: "UserDefaults is a required-reason API: privacy manifest needs NSPrivacyAccessedAPICategoryUserDefaults with reason CA92.1", verdict: labelled, source: ""}
+      - {claim: "VoiceOver and screen recording can read the List under a translucent overlay", verdict: labelled, source: ""}
+      - {claim: "Do not build the journal view until unlocked; use an opaque lock screen", verdict: untraced, source: ""}
+      - {claim: "Cover the content whenever scenePhase is not active (app switcher can show inactive) and lock again on background", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/lacontext.md"}
+      - {claim: "Do not lock on inactive because the Face ID prompt itself makes the scene inactive", verdict: untraced, source: ""}
+      - {claim: "Failed scan needs a retry; start Face ID from a button; handle passcodeNotSet and userCancel with deviceOwnerAuthentication", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/lacontext.md"}
+      - {claim: "Check permission before every read because access can be turned off in Settings", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/privacy-principles.md"}
+      - {claim: "HealthKit hides read denial for read-only types; use statusForAuthorizationRequest; treat empty as no data or no access", verdict: labelled, source: ""}
+      - {claim: "Ask for access where the feature needs it and say why and that data stays on the device; not during onboarding", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-mood-journal-privacy/with_skill/.claude/skills/best-in-class-ios/references/wiki/privacy-principles.md"}
+  - run: opus/tech-mood-journal-privacy/raw_grep
+    claims:
+      - {claim: "Custom URL schemes can be called by anyone; schemes that delete or remove an account are not advised", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-url-schemes.md"}
+      - {claim: "Put Delete all data in Settings behind the unlocked state and a confirmation", verdict: untraced, source: ""}
+      - {claim: "A translucent material is partly readable and VoiceOver or Voice Control can read the list under the overlay; do not build the list until unlocked", verdict: untraced, source: ""}
+      - {claim: "When the app is backgrounded, put the blur back so entries are not revealed in the app switcher", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "Add an Unlock button; start Face ID from a button rather than scanning when the screen appears", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "UserDefaults is an unencrypted plist in the container and included in backups", verdict: untraced, source: ""}
+      - {claim: "Store the session token in the keychain", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "Use kSecAttrAccessibleWhenUnlockedThisDeviceOnly (credited to the book's keychain section)", verdict: untraced, source: ""}
+      - {claim: "Move an existing UserDefaults token to the keychain, delete the old copy and delete the token on sign-out", verdict: untraced, source: ""}
+      - {claim: "Do not assume access because the user opted in before; users can turn permissions off at any time", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+      - {claim: "authorizationStatus(for:) == .sharingAuthorized only works for written types; read denial is hidden; use statusForAuthorizationRequest", verdict: untraced, source: ""}
+      - {claim: "HKHealthStore.isHealthDataAvailable() is false on some devices and must be checked", verdict: untraced, source: ""}
+      - {claim: "Missing NSHealthShareUsageDescription crashes the request and gets the app rejected; HealthKit capability needed", verdict: untraced, source: ""}
+      - {claim: "HealthKit apps must link a privacy policy and the data cannot be used for ads; declare Health and Sensitive Info in the privacy label", verdict: untraced, source: ""}
+      - {claim: "Set textContentType username and password with a SecureField to turn on Password AutoFill", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-security.md"}
+  - run: sonnet/tech-hydration-intent/with_skill
+    claims:
+      - {claim: "A return type combining result types without IntentResult compiles but perform() never runs; put IntentResult first", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Give the intent a default init() and an init taking its parameters or it may not work in other targets", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Apple docs do not say whether init() is synthesized", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Share data between app and widget extension with the App Groups capability on both targets and UserDefaults(suiteName:)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Put the model layer in a shared framework used by app, widget and intent targets", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-shortcuts.md"}
+      - {claim: "An AppShortcutsProvider lists the shortcut so it is available in Siri and Spotlight; one struct, the system finds it automatically", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "Every phrase includes the application name; a shortcut can have several phrases", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "Offer at most 10 App Shortcuts; they show in Spotlight by phrase or app name", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-shortcuts.md"}
+      - {claim: "App Shortcuts require isDiscoverable to be true", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-shortcuts.md"}
+      - {claim: "SiriTipView(intent:isVisible:) and ShortcutsLink advertise shortcuts; Siri lists them for what can I do here", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "Make the intent the single entry point so app button, widget button and Siri run the same code", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-shortcuts.md"}
+      - {claim: "Interactive widgets need iOS 17; only Button and Toggle are interactive; other views show a red X", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "After perform() returns the widget timeline reloads, and a reload from an app intent costs no budget", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Dependencies likely need registering in the WidgetBundle too (book does not show how)", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/app-shortcuts.md"}
+      - {claim: "The default: 250 parameter value is the answer's own addition; AppEntity or AppEnum or needsValueError for spoken amounts", verdict: labelled, source: ""}
+  - run: sonnet/tech-hydration-intent/raw_grep
+    claims:
+      - {claim: "Omitting IntentResult from a multi-part return type compiles but perform() never runs", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Provide a default init and one for the parameters", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Add exactly one AppShortcutsProvider; the system finds it without instantiation", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "The widget button perform() runs in the widget extension process, so a singleton is not shared across processes", verdict: untraced, source: ""}
+      - {claim: "Enable App Groups on app and widget extension targets and keep the shared state in group user defaults", verdict: traced, source: "grep:2"}
+      - {claim: "Put model and intent code in a shared framework", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Call WidgetCenter.shared.reloadAllTimelines() after logging to refresh the widget", verdict: untraced, source: ""}
+      - {claim: "Every phrase must contain applicationName", verdict: untraced, source: ""}
+      - {claim: "Phrases cannot embed an Int parameter; only AppEntity and AppEnum parameters can go in a phrase", verdict: untraced, source: ""}
+      - {claim: "There is a limit of 10 App Shortcuts", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Make the parameter optional and throw needsValueError so Siri asks for the amount", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "If you inject dependencies with Dependency, register them in the WidgetBundle as well as the app", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Debug perform() with a breakpoint by running the intent from the Shortcuts app in the simulator", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "SiriTipView(intent:isVisible:) and ShortcutsLink advertise the shortcut", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Delete and reinstall the app after adding the provider so the system re-indexes the phrases", verdict: untraced, source: ""}
+  - run: opus/tech-hydration-intent/with_skill
+    claims:
+      - {claim: "A return type combining several result types without IntentResult compiles but perform() never runs", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Add an empty init() and init(amount:) or the intent may not work in other targets or never run", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Make the parameter optional and throw needsValueError to ask for a missing value", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "Debug by running the intent from a new shortcut in the Shortcuts app on the Simulator with a breakpoint on perform()", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appintent.md"}
+      - {claim: "One AppShortcutsProvider in the app target; the system finds it and the intent shows in Siri, Spotlight, Shortcuts and the Action Button", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "Every phrase includes the application name; Spotlight shows the shortcut for the phrase or the app name", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "A free-form Int cannot go in a phrase; only AppEntity or AppEnum parameters can", verdict: labelled, source: ""}
+      - {claim: "Keep to 10 App Shortcuts or fewer and put the most useful first", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "SiriTipView only shows something if the intent is listed in the provider", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/appshortcutsprovider.md"}
+      - {claim: "A widget button runs the intent in the widget extension process; share data through App Groups enabled on both targets", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Moving the intent into a framework needs AppIntentsPackage conformances", verdict: labelled, source: ""}
+      - {claim: "When perform() returns the system reloads the widget timeline; intent-triggered reloads use no reload budget", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Only Button and Toggle are interactive in a widget; on a locked device the button does nothing until unlock", verdict: traced, source: "/tmp/bic-evals/1/opus/tech-hydration-intent/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "The intent dialog is not shown in a widget", verdict: untraced, source: ""}
+      - {claim: "Call WidgetCenter.shared.reloadAllTimelines() inside perform() so the widget catches up when run from Siri, Spotlight or the app", verdict: untraced, source: ""}
+  - run: opus/tech-hydration-intent/raw_grep
+    claims:
+      - {claim: "Combining result types without IntentResult compiles but perform() never runs", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Write a no-argument init() plus an init for the parameters yourself", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Siri and Shortcuts run the intent in the app process in the background while a widget button runs it in the widget extension process, each with its own singleton", verdict: untraced, source: ""}
+      - {claim: "Enable App Groups on app and widget targets and store the shared data in the group container", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Put shared model code in a small framework", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "The widget reloads itself after its own button intent runs; other reload triggers use WidgetCenter reloadTimelines(ofKind:)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Give the amount a default of 250; a plain Int cannot go in a Siri phrase, only AppEntity and AppEnum", verdict: untraced, source: ""}
+      - {claim: "The AppShortcutsProvider in the app target is found automatically at install", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Every phrase must include applicationName", verdict: untraced, source: ""}
+      - {claim: "Spotlight shows the shortcut when people search for the app name or the phrase", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "You can provide at most 10 App Shortcuts", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Use the same intent in app button and widget so there is one code path", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "The app re-reads the store when the scene phase becomes active", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Debug with a breakpoint in perform() by running the intent from the Shortcuts app in the simulator", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-siri-shortcuts.md"}
+      - {claim: "Delete and reinstall the app before testing the Siri phrase and Spotlight", verdict: untraced, source: ""}
+  - run: sonnet/tech-habit-widget-plan/with_skill
+    claims:
+      - {claim: "Build the one widget the three questions describe (what to show, act on it, which sizes), ship a focused set and grow later", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Ask for the fewest updates; each update spends from a budget and the system has the final say", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "A frequently viewed widget gets roughly 40 to 70 refreshes a day and entries should be at least about 5 minutes apart", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Button(intent:) check-off needs iOS 17 or later and a reload from a widget intent costs no budget", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Only accessoryCircular and accessoryRectangular can hold buttons; on a locked device buttons are inactive until unlock", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "Set supportedFamilies explicitly or every size is offered; test every offered size for the red X", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "On iOS 26 clear and tinted looks strip the background and tint content; read widgetRenderingMode and use widgetAccentable", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/widgets.md"}
+      - {claim: "Reload only the one widget with WidgetCenter.shared.reloadTimelines(ofKind:), avoid reloadAllTimelines()", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/add-a-widget.md"}
+      - {claim: "A dated entry at the next midnight in the timeline is swapped in by WidgetKit with no refresh spent", verdict: untraced, source: ""}
+      - {claim: "Make the check-off intent idempotent so a double tap or retry cannot double-count", verdict: untraced, source: ""}
+      - {claim: "Check that an extension write reaches the CloudKit sync path", verdict: labelled, source: ""}
+      - {claim: "Toggle(isOn:intent:) shows the new state immediately and allows un-checking", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/interactive-widgets.md"}
+      - {claim: "On iPhone the Smart Stack clues are relevance scores on entries and donated intents; score 0 or lower is never rotated to the top; keep one scale; donate after the action completes; PredictableIntent", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/smart-stack-relevance.md"}
+      - {claim: "RelevantIntent and RelevantIntentManager are an Apple Watch clue only and the date-range form is deprecated", verdict: traced, source: "/tmp/bic-evals/1/sonnet/tech-habit-widget-plan/with_skill/.claude/skills/best-in-class-ios/references/wiki/smart-stack-relevance.md"}
+      - {claim: "Control Center toggle is a ControlWidget with ControlWidgetToggle and SetValueIntent, iOS 18 or later", verdict: labelled, source: ""}
+  - run: sonnet/tech-habit-widget-plan/raw_grep
+    claims:
+      - {claim: "Always start small with widgets; the three questions (useful info, interactive, which sizes); expand later", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Updates draw on a system-managed budget tuned from the previous 24 hours and the system has the final say", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Reloads triggered by an App Intent button tap do not count against the budget", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Reload only your widget kind with reloadTimelines(ofKind:), not reloadAllTimelines()", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Provide dated entries with a policy such as atEnd or after a date so the midnight change needs no minute-level refresh", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Interactive widgets need iOS 17; a Button runs an App Intent then reloads with animation; only buttons and toggles work, no lists", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Use App Intents as the single entry point so the in-app button calls the same intent", verdict: traced, source: "grep:2"}
+      - {claim: "Set isDiscoverable = false on an intent that only makes sense from the widget", verdict: untraced, source: ""}
+      - {claim: "Make the check-off intent idempotent so a double tap does not double count", verdict: untraced, source: ""}
+      - {claim: "Interactions on a locked device may require unlocking first", verdict: labelled, source: ""}
+      - {claim: "Give the button a clear label and make VoiceOver announce the done state", verdict: untraced, source: ""}
+      - {claim: "A static configuration shows one fixed habit; letting users choose needs a dynamic configuration (AppIntentConfiguration)", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "Donate the intent on real use; with the widget in a Smart Stack it is more likely to show on top", verdict: traced, source: "/tmp/bic-evals/book/chapters/tech-widgetkit.md"}
+      - {claim: "RelevantIntent with a date range needs a configurable intent-based widget", verdict: untraced, source: ""}
+      - {claim: "Control Center toggle is a ControlWidget with ControlWidgetToggle and a SetValueIntent, needs iOS 18", verdict: labelled, source: ""}

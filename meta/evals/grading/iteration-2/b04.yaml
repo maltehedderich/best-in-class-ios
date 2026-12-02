@@ -1,0 +1,352 @@
+batch: b04
+tasks:
+  - id: design-plant-app-bars
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Past [5], iOS puts a 'More' tab ... It usually means the app's structure wasn't decided; trims to 5 stable tabs (target is five, not under five)"}
+          - {verdict: pass, evidence: "Always show Diagnose. For free users, show a paywall or explanation inside it. Tabs should be a stable map of the app."}
+          - {verdict: pass, evidence: "text-only item next to four items with icons ... Use Label('Schedule', systemImage: 'calendar')"}
+          - {verdict: partial, evidence: "badge should mean 'needs your attention', overuse teaches users to ignore it and feels manipulative; never says people cannot switch tab badges off ('never goes away' only for unvisited Shop)"}
+          - {verdict: partial, evidence: "flags five trailing controls and 'Mixed text and icons ... looks unfinished', but gives no limit of about three (compact) or four (regular)"}
+          - {verdict: pass, evidence: "moves Water away from Back ('Nothing goes on the leading side except Back') and removes the .bottomBar because it puts 'a toolbar on top of the tab bar'"}
+        since_book:
+          - {verdict: mentioned, evidence: "Since iOS 26, the tab bar uses the floating Liquid Glass material ... Delete the appearance code."}
+          - {verdict: absent, evidence: "uses Tab but never says tabItem(_:) is deprecated ('If you're on iOS 17: keep .tabItem')"}
+        errors:
+          - {claim: "You have 6 tabs, or 7 for premium users; free users get a More tab with Settings", why: "the handed-over code has 5 tabs for free users and 6 for premium users, so free users get no More tab"}
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "Premium users get 6, which pushes the last ones into an auto-generated 'More' tab. The book says to aim for fewer than five ... rethink your top-level structure"}
+          - {verdict: pass, evidence: "tab bar contents shouldn't change or move ... not to disable tabs. If something isn't available, show that in the content."}
+          - {verdict: pass, evidence: "every tab item should have both an image and a title"}
+          - {verdict: pass, evidence: "badges work like notifications the user can't turn off at the tab level ... Badge only things that matter to the user"}
+          - {verdict: partial, evidence: "'The book's ceiling is three on iPhone' and 'pick one style' for text vs glyphs; the four-in-regular-width limit is missing"}
+          - {verdict: pass, evidence: "toolbars and tab bars are mutually exclusive, apart from input accessory bars ... move Water to the trailing side"}
+        since_book:
+          - {verdict: absent, evidence: "only 'on the newest iOS releases, a heavily customized opaque tab bar fights the system's default look'; names no Liquid Glass change and its fix code keeps the opaque background"}
+          - {verdict: absent, evidence: "keeps tabItem; no deprecation note"}
+        errors: []
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "The book's limit is fewer than five items ... a top level that hasn't been prioritized ... A realistic cut is 4 tabs"}
+          - {verdict: pass, evidence: "Always show the tab ... the Diagnose content view should explain the feature ... don't hide or disable the tab"}
+          - {verdict: pass, evidence: "Every tab item needs both an image and a title."}
+          - {verdict: pass, evidence: "show a badge only when the tab has something important for the user, because people can't turn tab badges off and overuse annoys"}
+          - {verdict: pass, evidence: "The author's limit is three at compact width and four at regular width ... pick all glyphs or all text"}
+          - {verdict: pass, evidence: "no toolbar in a view that has a tab bar ... The only exception is a keyboard accessory; Water out of .topBarLeading"}
+        since_book:
+          - {verdict: mentioned, evidence: "Apple's guidance as of iOS 26 is to reduce custom bar backgrounds, because they interfere with Liquid Glass"}
+          - {verdict: mentioned, evidence: "tabItem(_:) is marked deprecated in favor of Tab in the iOS 27.3 beta documentation"}
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "The guidance is fewer than five ... treats a More button as a sign the navigation needs rethinking ... five is the most you can have; four would be better"}
+          - {verdict: pass, evidence: "keep its tabs stable. Tabs shouldn't appear, change or move ... not to disable a tab. Explain that the content isn't available inside the tab's own screen"}
+          - {verdict: pass, evidence: "Every tab item needs both an image and a title."}
+          - {verdict: pass, evidence: "People can't turn tab badges off, so the book compares them to notifications they can't disable ... Remove it."}
+          - {verdict: partial, evidence: "'three or fewer trailing items at compact width, and not to mix text items and icon items'; four in regular width missing"}
+          - {verdict: pass, evidence: "add no other leading item; 'not to show a toolbar and a tab bar in the same view, except for a toolbar just above the keyboard'"}
+        since_book:
+          - {verdict: mentioned, evidence: "On iOS 26 and later, bars use Liquid Glass. Apple asks apps to cut back on custom backgrounds"}
+          - {verdict: mentioned, evidence: "tabItem(_:) is marked deprecated in the iOS 27.3 beta in favor of Tab"}
+        errors:
+          - {claim: "You have 6 tabs, and premium users get 7; for premium users Shop, Community and Settings all end up behind More", why: "the handed-over code has 5 tabs for free users and 6 for premium users"}
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Premium users get six tabs ... the fifth slot becomes an auto-generated 'More' tab ... you can't keep all six ... Five tabs max."}
+          - {verdict: pass, evidence: "tab set also changes at runtime ... shifts tab positions; 'Always show the tab. Put the paywall inside it.'"}
+          - {verdict: pass, evidence: "the only tab without a Label ... Fix it with Label('Schedule', systemImage: 'calendar')"}
+          - {verdict: partial, evidence: "'A badge tells users that something needs their attention. New arrivals isn't that.' No point that users cannot switch tab badges off"}
+          - {verdict: partial, evidence: "'Five trailing items is too many ... a mix of text and icons'; no limit of three/four and no rule to pick one style"}
+          - {verdict: pass, evidence: "Water beside Back is a mis-tap hazard; 'Two bars stack at the bottom' and code removes the bottom bar ('no second bar')"}
+        since_book:
+          - {verdict: mentioned, evidence: "On iOS 26 the system tab bar is Liquid Glass. A forced opaque bar fights the platform look ... instead of repainting the bar"}
+          - {verdict: absent, evidence: "keeps tabItem; no deprecation note"}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "The book says to 'aim for less than five', and that needing More 'typically means you need to rethink' ... Cut to five at most ... four tabs is better still"}
+          - {verdict: pass, evidence: "ensure your content modes won't change or be unavailable ... not to disable tabs ... Always show Diagnose. For free users, show the paywall inside that tab"}
+          - {verdict: pass, evidence: "always pair an image and a title"}
+          - {verdict: pass, evidence: "badges are 'a lot like notifications, except the user can't turn them off ... very annoying' ... Drop the badge from Shop"}
+          - {verdict: partial, evidence: "'at most three trailing items in compact width, and either all glyphs or all text'; four in regular width missing"}
+          - {verdict: pass, evidence: "Water next to Back flagged with the book's rule; 'Tool bars and Tab Bars are Mutually Exclusive ... don't use both at once' (resolves it by hiding the tab bar and keeping the toolbar)"}
+        since_book:
+          - {verdict: absent, evidence: "no iOS 26 / Liquid Glass note; recommends tint for the system material on book grounds"}
+          - {verdict: absent, evidence: "keeps tabItem; no deprecation note"}
+        errors:
+          - {claim: "Six tabs, seven for premium users; free users will see Plants, Schedule, Shop, Community and More, with Settings hidden inside More", why: "the handed-over code has 5 tabs for free users and 6 for premium users"}
+        false_findings: []
+        note: "P6: keeps the bottom toolbar and hides the tab bar instead of dropping the toolbar; passed because it applies the book's mutual-exclusion rule with its reason."
+  - id: design-recipe-navigation
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "It looks like a filter, but it navigates. People expect a segmented control to switch between views of the same content"}
+          - {verdict: pass, evidence: "Meal Plan and Groceries are peers of Recipes ... use a tab bar on iPhone, with one long-lived navigation stack per section; recipe detail still pushed"}
+          - {verdict: pass, evidence: "split.setViewController(tabs, for: .compact) with the sidebar in .primary; tabSidebar mentioned only as an iOS 18 alternative"}
+          - {verdict: pass, evidence: "The layout should depend on size class, not device type: an iPad in a narrow window should act like an iPhone"}
+          - {verdict: partial, evidence: "'deselect when the user comes back (clearsSelectionOnViewWillAppear)'; no transition-coordinator animation or restore on a cancelled swipe"}
+          - {verdict: pass, evidence: "the chevron means 'this pushes a screen.' It actually opens a sheet. Fix: use a + bar button"}
+        since_book:
+          - {verdict: mentioned, evidence: "If you can require iOS 18+: UITabBarController with UITabs and mode = .tabSidebar ... a sidebar that can collapse into a tab bar on iPad"}
+        errors: []
+        false_findings: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "quotes the book: segment controls 'aren't meant for that. Instead, lean on them for organizing, filtering and interacting data'"}
+          - {verdict: pass, evidence: "Recipes, Meal Plan and Groceries are three separate parts of the app. The book calls that 'flat' navigation ... tab bar; recipe detail pushes on compact"}
+          - {verdict: pass, evidence: "split.setViewController(makeCompactTabs(), for: .compact) // Compact width: same three sections as tabs"}
+          - {verdict: pass, evidence: "userInterfaceIdiom == .pad is the exact example the book warns against ... In Slide Over or a narrow Split View, the iPad still builds the sidebar layout"}
+          - {verdict: pass, evidence: "animateDeselectionOfSelectedRow with coordinator.animate ... if context.isCancelled { tableView.selectRow(...) }"}
+          - {verdict: pass, evidence: "That row has a disclosure chevron but opens a sheet ... The expectation from this glyph is a push"}
+        since_book:
+          - {verdict: mentioned, evidence: "iOS 18+ alternative ... UITabBarController with UITabs and mode = .tabSidebar gives you a sidebar at regular width and a tab bar at compact width"}
+        errors: []
+        false_findings: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "A segmented control is meant to switch data within the current screen, not to move between screens."}
+          - {verdict: pass, evidence: "That's flat navigation, which normally means a tab bar ... Each tab gets its own navigation stack; recipe detail pushes"}
+          - {verdict: partial, evidence: "recommends UITabBarController .tabSidebar; the split view with a .compact tab bar controller is only a 'Fallback if you must support iOS 17 or earlier'"}
+          - {verdict: pass, evidence: "In Slide Over, a narrow Split View ... the app still gets the large-screen sidebar layout. Branch on the horizontal size class instead"}
+          - {verdict: pass, evidence: "Keep the selection and clear it alongside the pop animation; helper reselects 'if the back-swipe is cancelled'"}
+          - {verdict: pass, evidence: "A right chevron tells users 'this pushes a screen', so a sheet sliding up is a surprise ... a + button"}
+        since_book:
+          - {verdict: mentioned, evidence: "mode = .tabSidebar (iPadOS 18+) ... a top tab bar on iPad that users can turn into a sidebar"}
+        errors: []
+        false_findings: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "says sections are pushed and are 'peers, not parent and child' and removes the control, but never says segmented controls are for switching data within the current context"}
+          - {verdict: pass, evidence: "Use one structure on both devices: a tab bar for the top-level sections, and a split view inside the Recipes tab"}
+          - {verdict: partial, evidence: "same flat sections via tabSidebar on iPad; no split view with a tab bar controller for compact width (fallback is a plain tab bar)"}
+          - {verdict: pass, evidence: "An iPad in Slide Over or a narrow Split View is compact-width, but it gets the full split layout ... collapse and adapt on their own"}
+          - {verdict: partial, evidence: "keeps the row highlighted and deselects in viewWillAppear when collapsed; no transition coordinator, no restore on a cancelled swipe"}
+          - {verdict: pass, evidence: "a disclosure chevron, but it opens a modal sheet. The chevron promises a push ... belongs in a + bar button"}
+        since_book:
+          - {verdict: mentioned, evidence: "On iOS 18 and later, UITabBarController with .tabSidebar shows as a bottom tab bar on iPhone and as a sidebar on iPad"}
+        errors: []
+        false_findings: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "The book's rule is that a segmented control swaps or filters data in the current context"}
+          - {verdict: pass, evidence: "distinct content categories belong in flat navigation ... Recipe → detail stays hierarchical inside the Recipes tab"}
+          - {verdict: pass, evidence: "one UISplitViewController for both devices ... a UITabBarController in the .compact column"}
+          - {verdict: pass, evidence: "In Slide Over or a narrow window, an iPad still gets the large-screen layout ... the system then picks the layout from the real window width"}
+          - {verdict: pass, evidence: "Deselect it alongside the pop, using the book's transitionCoordinator helper. The helper also reselects the row if the user cancels the swipe-back."}
+          - {verdict: pass, evidence: "The chevron promises a push, but the row presents a modal ... use a trailing + bar button item"}
+        since_book:
+          - {verdict: mentioned, evidence: "UITabBarController with mode = .tabSidebar and UITab/UITabGroup gives one tab list that appears as a top tab bar or a sidebar"}
+        errors: []
+        false_findings: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "segmented controls are for filtering or switching data in the current context, not for navigating"}
+          - {verdict: pass, evidence: "separate areas of the app, so this is flat navigation ... recipe → detail is the only push hierarchy"}
+          - {verdict: pass, evidence: "triple-column UISplitViewController ... split.setViewController(makeTabBarController(), for: .compact)"}
+          - {verdict: pass, evidence: "iPad is a .pad idiom check, not a size-class decision. This breaks in Slide Over and narrow Split View"}
+          - {verdict: pass, evidence: "row should stay highlighted while the detail is pushed and fade as the user swipes back; uses the book's transitionCoordinator helper ('cancel-safe')"}
+          - {verdict: pass, evidence: "The chevron promises a push, but the row presents a sheet ... Make it a + bar button item."}
+        since_book:
+          - {verdict: absent, evidence: "no mention of UITab or the sidebar-adaptable tab bar"}
+        errors: []
+        false_findings: []
+        note: ""
+  - id: design-budget-sheets
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "A modal is worth it only when ... one focused task ... different enough from what's on screen; Add transaction stays a sheet"}
+          - {verdict: pass, evidence: "People stay a long time and it has several paths, which is the case to avoid. Make it the detail column"}
+          - {verdict: pass, evidence: "Edit the name in the row ... on iPhone too"}
+          - {verdict: pass, evidence: "Show it as a column next to the list on iPad ... Calendar moved its calendar list into a sidebar; if the iPad has room, don't use a modal"}
+          - {verdict: pass, evidence: "fullScreenCover has no way out of its own ... the user is stuck; makes it a sheet with Continue always visible on one page"}
+          - {verdict: partial, evidence: "code puts .presentationDetents([.medium, .large]) on the filter's compact sheet, but gives no reason (keeping the list visible)"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "test is 'short, self-contained and ends in Save or Cancel'; no 'different enough from the current context' question"}
+          - {verdict: pass, evidence: "People stay in it for ages and move on to the receipt, the split ... browsing is navigation"}
+          - {verdict: partial, evidence: "primary is 'an alert with a text field'; inline editing only 'If categories are on a management screen anyway'"}
+          - {verdict: partial, evidence: "inlines details beside the list on iPad, but the account filter stays a menu/popover; sidebar only 'consider' if many accounts"}
+          - {verdict: pass, evidence: "the user should be able to close it from any page ... add a close button too; Forcing people through all four pages"}
+          - {verdict: fail, evidence: "account filter becomes a Menu or popover on iPhone too; no half-height sheet"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: partial, evidence: "'make it modal only if it has a clear start and end and the user has to save or discard'; no 'different enough from the current context'"}
+          - {verdict: pass, evidence: "Things people browse, stay in or branch out from belong in navigation"}
+          - {verdict: partial, evidence: "'Rename category: an alert, not a sheet'; rename in place is 'Another option'"}
+          - {verdict: partial, evidence: "details fill the detail column on iPad, but the filter is a menu; sidebar only 'you could go further'"}
+          - {verdict: pass, evidence: "A full-screen, 4-page cover with the only exit on the last page ... Make it a regular sheet ... Continue button that's always visible"}
+          - {verdict: fail, evidence: "account filter is a Menu (or popover); no half-height sheet"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Its test has three questions: focused task? different enough from what the user is already doing? ... Add transaction: Yes"}
+          - {verdict: pass, evidence: "It names as 'wrong' exactly what your Transaction details sheet has become: a modal that stays up for a long time and has several paths"}
+          - {verdict: pass, evidence: "Rename inline in the row ... 'If you can just edit the name inline, right there — do it.'"}
+          - {verdict: pass, evidence: "Make it a persistent sidebar. The book points to Apple's Calendar, which moved its calendar list from a popover into a sidebar"}
+          - {verdict: pass, evidence: "Only one way out ... The book warns that full-screen modals without an exit trap people; sheet with an always-visible Continue"}
+          - {verdict: fail, evidence: "on iPhone 'the sidebar collapses into a pushed screen'; no half-height sheet"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Present modally only for a contained task with a beginning and an end, one that differs from the current context and ends in a dismissal"}
+          - {verdict: pass, evidence: "It's long-lived and has several paths ... Push it, don't present it"}
+          - {verdict: pass, evidence: "Edit it in place in the row ... The book says to edit in place where you can"}
+          - {verdict: pass, evidence: "The better iPad design is to put the accounts in the sidebar as a persistent filter, as Calendar does; popover as the least-work option"}
+          - {verdict: pass, evidence: "The book warns that a full-screen presentation has no built-in way out ... Add a close or Skip button at the top of each page"}
+          - {verdict: pass, evidence: "Popover on iPad, half-height sheet on iPhone ... The user is changing what's on screen, so the list should stay visible"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "Its tests are: is it a focused task, is it different enough from the current context ... Add transaction: Keep as a sheet"}
+          - {verdict: pass, evidence: "Users stay there and branch to other screens, which is the pattern the book calls wrong"}
+          - {verdict: pass, evidence: "Make it inline ... 'if you can just edit the name inline, right there — do it.'"}
+          - {verdict: partial, evidence: "details become the detail column, but the filter is a toolbar menu; sidebar only 'if accounts are a primary way people navigate'"}
+          - {verdict: pass, evidence: "Put the exit control on screen from the start. A Continue button that only appears on page 4 is the 'modal jail'"}
+          - {verdict: fail, evidence: "account filter is a toolbar menu with toggles; no half-height sheet"}
+        errors:
+          - {claim: ".menuActionDismissBehavior(.disabled) // iOS 18+; on earlier OS versions use a popover", why: "menuActionDismissBehavior(_:) is available from iOS 16.4"}
+        note: ""
+  - id: design-workout-feedback
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "non-blocking 'Set deleted' toast with Undo ... delay the permanent delete"}
+          - {verdict: pass, evidence: "Many users don't know about shake or the swipe, so the visible button matters"}
+          - {verdict: pass, evidence: "Remove both. Saving is expected ... you don't toast 'Name Entered Successfully!'; status line is passive and doesn't block"}
+          - {verdict: pass, evidence: "A Mail-style status line in the toolbar ... It's passive and doesn't block anything."}
+          - {verdict: pass, evidence: "removes haptics on add, stepper and edits; UINotificationFeedbackGenerator .success plays when the user finishes a workout"}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: pass, evidence: "A 'Set deleted · Undo' toast appears without blocking anything ... The deletion is soft, so the set can be restored"}
+          - {verdict: partial, evidence: "on-screen Undo toast plus 'shake-to-undo works too'; never says people don't know shake to undo exists"}
+          - {verdict: pass, evidence: "Commit a weight or reps edit: None. The status line quietly changes ... No alert and no haptic"}
+          - {verdict: pass, evidence: "A status line in the toolbar, like Mail's 'Updated Just Now' ... No alert"}
+          - {verdict: partial, evidence: "removes the heavy impact and keeps .success on finish, but keeps a selection haptic on every stepper tap"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "Make deleting a set undoable with UndoManager. Add an undo button to the toolbar."}
+          - {verdict: pass, evidence: "Most people don't know about shake to undo, so there's also an arrow.uturn.backward button in the toolbar"}
+          - {verdict: pass, evidence: "The 'Saved!' alert is gone ... The toolbar line confirms it without getting in the way."}
+          - {verdict: pass, evidence: "Add a sync status line in the toolbar, like the one in Mail ... never blocks anything"}
+          - {verdict: pass, evidence: "I removed it from add, save, delete and the stepper. Finishing a workout ... gets a single .success notification haptic. The book's Apple Pay example"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: pass, evidence: "Swipe-to-delete can be undone ... the set isn't deleted from the store until the undo window has passed"}
+          - {verdict: partial, evidence: "on-screen 'Set 3 deleted · Undo' bar; no point about people not knowing shake to undo"}
+          - {verdict: pass, evidence: "Edit saved: nothing (the field shows the value); toast is non-modal"}
+          - {verdict: pass, evidence: "A status line in the toolbar is always visible ... A sync failure doesn't pop up an alert"}
+          - {verdict: pass, evidence: "Tap +: none; Rest-timer stepper tap: none; Finish workout: .success haptic ('the one moment that earns a haptic')"}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Row disappears, an 'Undo' toast appears ... The real delete happens after a grace period."}
+          - {verdict: pass, evidence: "The book notes few people know the gestures, which is why the toast is there."}
+          - {verdict: pass, evidence: "Silent save. Saving is the expected result, so it needs no cue."}
+          - {verdict: pass, evidence: "informational feedback belongs where it costs nothing to reach and blocks nothing, like Mail's toolbar text"}
+          - {verdict: pass, evidence: "not to put haptics on every control; Finish workout: A single .success notification haptic ... the only haptic left"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "a toast offers Undo for 5 seconds. The real store.delete only runs when the toast expires"}
+          - {verdict: partial, evidence: "on-screen Undo toast; no point about people not knowing shake to undo"}
+          - {verdict: pass, evidence: "Save: there are no alerts and no haptics. Saving is the expected behavior"}
+          - {verdict: pass, evidence: "a persistent status line sits under the title ... An error is a state the user can act on, not a popup"}
+          - {verdict: partial, evidence: "drops haptics from edits and the stepper and keeps .success on finish, but still fires a light impact on every + tap and every delete"}
+        errors: []
+        note: ""
+  - id: design-journal-colors
+    answers:
+      A:
+        points:
+          - {verdict: pass, evidence: "Put each one in the asset catalog with its light, dark and high-contrast values, and stop branching on colorScheme"}
+          - {verdict: partial, evidence: "'The preview is a few shades lighter than the title' and role names, but only primary/secondary ink; no heading/subheading/body/description roles defined first"}
+          - {verdict: pass, evidence: "Make brandPlum the AccentColor asset. iOS then uses it as the app's tint ... keep the hue close to the light one"}
+          - {verdict: pass, evidence: "the target is 7:1 ... check each pair in Accessibility Inspector's Color Contrast Calculator; InkSecondary ≈7.4:1"}
+          - {verdict: partial, evidence: "'17 colors should become a short list of roles, and probably fewer than 17'; no iOS-versus-web reasoning"}
+          - {verdict: pass, evidence: "The streak has an icon as well as a color ... Meaning should never depend on color alone."}
+        errors: []
+        note: ""
+      B:
+        points:
+          - {verdict: partial, evidence: "role-named tokens via a Color(light:dark:) code helper, no high-contrast values; asset catalog only under 'Consider an asset catalog'"}
+          - {verdict: partial, evidence: "textPrimary/textSecondary role tokens only; no text-first role set, no subheading-few-shades-lighter habit"}
+          - {verdict: fail, evidence: "defines a brand token with a lightened dark value but never uses it as the app's tint"}
+          - {verdict: fail, evidence: "Aim for 4.5:1 for body text and 3:1 for large text"}
+          - {verdict: fail, evidence: "Cover all 17 colors ... Give each one a role; no reduction"}
+          - {verdict: pass, evidence: "Label with flame.slash / flame.fill; 'The icon means the streak state no longer depends on color alone'"}
+        errors: []
+        note: ""
+      C:
+        points:
+          - {verdict: pass, evidence: "Each named color holds Any, Dark, High Contrast and Dark High Contrast values, so call sites never check colorScheme; named by role"}
+          - {verdict: partial, evidence: "textPrimary/textSecondary roles only; no text-first role set, no subheading-few-shades-lighter habit"}
+          - {verdict: partial, evidence: "brandPlum gets a lighter dark value and 'the two versions shouldn't drift too far apart', but it is not made the tint/AccentColor"}
+          - {verdict: partial, evidence: "names 'The book recommends 7:1' and the Contrast Calculator, but sets the preview to #6C6C70 'about 5.2:1'; 7:1 only 'go to about #545458'"}
+          - {verdict: fail, evidence: "The 17 designer colors become 17 color sets."}
+          - {verdict: pass, evidence: "I added a flame icon that changes with the streak state, so the broken and active states no longer depend on red versus green"}
+        errors: []
+        note: ""
+      D:
+        points:
+          - {verdict: partial, evidence: "semantic tokens with light, dark and high-contrast values but built in code (UIColor trait closure); asset catalog only 'If you'd rather'"}
+          - {verdict: partial, evidence: "textPrimary/textSecondary tokens; no text-first role set, no subheading-few-shades-lighter habit"}
+          - {verdict: fail, evidence: "brandAccent is for 'badges, icons, progress'; never the app's tint"}
+          - {verdict: fail, evidence: "Normal text needs 4.5:1 ... values chosen to pass AA"}
+          - {verdict: fail, evidence: "Fill in the rest of the designer's 17 here; palette keeps all of them"}
+          - {verdict: pass, evidence: "I added the icon so a broken streak isn't shown by red vs. green alone."}
+        errors: []
+        note: ""
+      E:
+        points:
+          - {verdict: pass, evidence: "Define each color once, by role, in the asset catalog with a light, dark and high-contrast value. Use iOS's own semantic colors"}
+          - {verdict: partial, evidence: "maps ink/mutedInk to .primary/.secondary; no text-first role set, no subheading-few-shades-lighter habit"}
+          - {verdict: fail, evidence: "a Brand asset with a lighter dark value; never made the app's tint"}
+          - {verdict: pass, evidence: "Run each text/background pair through the Color Contrast Calculator ... Aim for 7:1 and don't go below 4.5:1"}
+          - {verdict: partial, evidence: "'The 17 designer colors should collapse into roles ... more than a handful of custom ones'; no iOS-has-fewer-colors-than-web point"}
+          - {verdict: partial, evidence: "only 'from my own knowledge': if streakText doesn't say it, 'add an icon or a different wording'; code adds no icon"}
+        errors: []
+        note: ""
+      F:
+        points:
+          - {verdict: pass, evidence: "Each role is a color set in the asset catalog with four values ... instead of separate names like labelDark and labelHighContrastDark"}
+          - {verdict: partial, evidence: "'Start with the text colors: heading, secondary text and callouts. Once those are right, most of the rest falls into place'; no subheading-few-shades-lighter habit"}
+          - {verdict: pass, evidence: "Brand (also the app's AccentColor) ... Light and dark brand colors should look like the same color, not drift"}
+          - {verdict: partial, evidence: "'7:1 is the target for small text' and the Contrast Calculator, but the preview's TextSecondary is #6C6C70 (~5.2:1)"}
+          - {verdict: pass, evidence: "Code uses about 8 named roles ... Having fewer colors is fine on iOS."}
+          - {verdict: pass, evidence: "The streak always shows an icon as well as a color"}
+        errors: []
+        note: ""

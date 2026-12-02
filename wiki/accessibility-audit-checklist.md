@@ -2,15 +2,15 @@
 type: checklist
 title: Accessibility audit checklist
 summary: "Checks to run against a screen or its code: elements, labels, traits, order, modals, gestures, actions, settings and text size."
-aliases: [accessibility review, accessibility code review, a11y audit]
+aliases: [accessibility review, accessibility code review, a11y audit, SwiftUI accessibility review]
 domains: [accessibility]
 frameworks: [swiftui, uikit]
 platforms: [iphone, ipad]
-sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369]
+sources: [a11y-basics pp.28-34, a11y-voiceover pp.39-50, a11y-rotor pp.52-53, a11y-navigation pp.172-191, a11y-actions pp.83-87, a11y-switch-control pp.89-90, a11y-voice-control pp.106-111, a11y-adaptable pp.228-230, a11y-inspector pp.365-369, a11y-swiftui pp.329-342]
 currency: updated
 currency_checked: 2026-12-01
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 ---
 
 # Accessibility audit checklist
@@ -32,17 +32,20 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [ ] Labels hold no value or hint text. [@a11y-basics p.33] → [Labels, hints and values](accessibility-labels-hints-values.md)
 - [ ] **Consider:** A control whose result isn't obvious from its label has a hint; the book calls the hint less used than the label and says it can help there. [@a11y-basics pp.30-31] → [Labels, hints and values](accessibility-labels-hints-values.md)
 - [ ] Rows and cards that show several labels about one item are read as one element. [@a11y-voiceover pp.43-45] → [Flattening the accessibility hierarchy](flattening-accessibility-hierarchy.md)
+- [ ] A SwiftUI view that acts like a button but is built from an image and text with `onTapGesture`, or a graph drawn in a `Canvas`, reports what it is to the accessibility engine: through `accessibilityRepresentation`, with a `Button` or with a `ForEach` that makes each data point its own element. A `Canvas` has no accessibility of its own. [@a11y-swiftui pp.330-335] → [accessibilityRepresentation](accessibilityrepresentation.md)
 
 ### Traits
 
 - [ ] Everything that acts like a button but isn't a stock button has the button trait. [@a11y-voiceover p.40] → [Accessibility traits](accessibility-traits.md)
 - [ ] Every custom header-like element has the header trait, so the system rotors behave as VoiceOver users expect. [@a11y-rotor pp.52-53; @a11y-inspector p.365] → [Accessibility traits](accessibility-traits.md)
 - [ ] Traits are added, not assigned over, wherever the existing ones must stay: `insert` or `formUnion` in UIKit, `.accessibility(addTraits:)` in SwiftUI. [@a11y-voiceover pp.40-41] → [Accessibility traits](accessibility-traits.md)
+- [ ] A SwiftUI tab bar built without SwiftUI's tab bar APIs is marked as a tab bar with `.accessibilityAddTraits(.isTabBar)`, or represented through `accessibilityRepresentation`. [@a11y-swiftui pp.340-342] → [Accessible custom tab bars](custom-tab-bar-accessibility.md)
 
 ### Reading order and focus
 
 - [ ] Controls that belong together but sit apart in left-to-right, top-to-bottom order are grouped: in a container view with `shouldGroupAccessibilityChildren` in UIKit, in a stack or with `.accessibilityElement(children: .contain)` in SwiftUI. [@a11y-navigation pp.184-186] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
 - [ ] **Run:** With VoiceOver, elements are read in an order that matches how they relate. [@a11y-navigation pp.184-185] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
+- [ ] In SwiftUI containers, the elements have a sensible order: what an action is about comes before the action (the item's name before "Add to Order"). SwiftUI gives every element a sort priority of 0 and reads higher values first; fix the order with `.accessibilitySortPriority`. [@a11y-swiftui pp.336-339] → [VoiceOver reading order and grouping](voiceover-reading-order.md)
 - [ ] If the first element in reading order (such as the back button) does not orient the user, the screen posts `.screenChanged` with a better element when it appears. [@a11y-navigation pp.186-187] → [Screen and layout change notifications](screen-change-notifications.md)
 - [ ] No SwiftUI view is passed as the argument of a `.screenChanged` notification; it can crash the app. [@a11y-navigation pp.187-188] → [Screen and layout change notifications](screen-change-notifications.md)
 - [ ] **Run:** Voice Control's numbers overlay shows elements in a sensible order and grouping. [@a11y-voice-control p.111] → [Voice Control](voice-control.md)
@@ -58,6 +61,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 ### Gestures and actions
 
 - [ ] Every task done by a gesture alone also works through an accessibility action, such as `accessibilityActivate` or Magic Tap. [@a11y-actions pp.84-85; @a11y-voiceover pp.48-49] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
+- [ ] A SwiftUI image that can be zoomed with a pinch also has `.accessibilityZoomAction`, and the action posts an `AccessibilityNotification` announcement with the new zoom level. [@a11y-swiftui pp.339-340] → [Supporting Zoom](zoom-support.md)
 - [ ] If a gesture is the only way to navigate, a button for the same move appears while VoiceOver runs. [@a11y-navigation p.189] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
 - [ ] Gesture-based layouts such as a cover flow explain how to move around in their labels or hints. [@a11y-navigation p.190] → [Gesture-driven controls and navigation](accessible-gesture-controls.md)
 - [ ] Everything the children of a flattened row could do is available as a custom action or through another accessibility API that applies. [@a11y-actions pp.83-84] → [Custom accessibility actions](custom-accessibility-actions.md)
@@ -91,6 +95,7 @@ Go through the items in order. Mark each one pass, fail, not applicable or not v
 - [Test a screen with assistive technologies](test-accessibility.md): how to run VoiceOver, Voice Control and the Inspector for the **Run:** items
 - [Dynamic Type and text checklist](dynamic-type-checklist.md): the text size review that goes with this one
 - [Make a custom control accessible](make-a-custom-control-accessible.md): fixing a failing custom control step by step
+- [accessibilityRepresentation](accessibilityrepresentation.md): a stock control or one element per data point standing in for a custom SwiftUI view
 - [Labels, hints and values](accessibility-labels-hints-values.md): the most common failures
 - [Accessibility traits](accessibility-traits.md): roles and headings
 - [VoiceOver reading order and grouping](voiceover-reading-order.md): order, grouping and decorative elements
